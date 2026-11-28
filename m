@@ -1,93 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795869175;
-	b=QKqeOPzw/3TDWypfsAwwfuayE5UntRDlQ4AKdaA0iXXBE4YiEpQFRAqlnUSNyRRlmZ8K
-	 G8Bo285+DnqgKJ30p+0HgpFlpZcPSX8bKohoLlFGGXhoUE+nxyhDCaxeDMG1sKOdgYaMR
-	 ONE1Rw2iQwXiVAlZwpTyi7yA+Trv4IYpMVwhp58y1Yg7/kuHbb5i7VKeyjs8jEv93xcD1
-	 IGiybydCRY+nXtmGZ6QVhADdY+g61aPYXLzzz9xJCFtZrapkV0XWcpy2GUjGfZMZ4FzOU
-	 y4tVM/tl3I2TK/ihHFm+avxTeFeGkYoruT2+lszCUPdJtw2V1apl7zQwj1CfbF3J1wg==
+	t=1795872687;
+	b=kE+Y6FFXwQ93FQwPoAxAW+xHNoartf7zxYVrPzLoIGR2vehwaiK2yVWO0i+lUkwEwVjV
+	 sl5g3pp9pR1JiCHMeFmWV3uqzBxTvXeJ6c/0IgkSpK3Ys1jck1XH8Ri9RhXFUTIRMdEA/
+	 7iHoF0CdRt/5EjpHSJHwOOlGlBnWSSIlapJafXZhKMTbRrbiG9iwKOBVmDuqKoLnNM396
+	 oy8qUXG2KBazfaUed4IGoM893XO2bVruGxr6BghyT99Awyy8Umu6TYM/Swh2Vzr/Kj10h
+	 Ya9bOIvPGju3R3BVHLiheFE5py7LTIiNAGir4TWQ4bW/7kDf6jDIS8x4eZDGdI51mDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795869175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795872687;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zt+iPZmIeOj5cruHrYUmR20o69ebiE129lft0douzx0=;
-	b=fRVZ18hEK9SawDL3iD628+dkSwiXgTgPH+F1S2tMhc7dmYKIidD3iVJURV9IVEqVPdq8
-	 16JQSHrxLkYRuK8KPYPoLOQpnGi0DQkp6KU7whT9ADye1mF9skwJNKQmDUksNs4cvu95N
-	 ypXxcxoIYeLOAG3cIwcMotbidmHP9Nb8eeXUkjucChMSEzjcl08zGD2DGj3nXePApYe1k
-	 77nYhbjPvP4ta+rCTXQYx7BFFhaqdyEVJ5JNiH9rBKPMHp3++Gn8e1I2xcZ3ESVUIHTm4
-	 bD3C91gcSOjueA9kAtVQpUiQmHiCa1WYasFcVt+52h5VrX9Et4sa2NW597tvkUfvH/g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=6+D7ojb2oXDOZEL51IaokC8wnBnQPJ6hQBVyXoL6hYw=;
+	b=QuQmieE2XBtuAMYADXMcSfDgh5J47vL0CJ45xSK4voInTdOZGiDlJW5ppDIooTE/A7RY
+	 GyjMLDROQrNY+Yld0E43NAS4mkuJxRptTAs7BiYpo+lcBYqadKEbB0BOLpgl2BpTkHM7j
+	 3U3ewbdrsW28AZS0fAbv5CilZc9DDTHnCUo//Uk3MUFwgYVYAJ6TI7+Pd7wP3HBKS6wTT
+	 CAcmsnypEiDlvnvIeTMntVeTBoIRSGtp7PxvSiHnl9+hwy6O8BwD2OgvrcJt/gmOU3y1B
+	 uGpXMuzwRY1y8GajfNHOmiFDQOTRpdOVWo0k1/Xx8w1QQ4/UtoRirSIYy4SJ4084pqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y+vmI/By";
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T+HT08Em;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B24C5606A31C
-	for <platform-driver-x86@vger.kernel.org>; Sat, 28 Nov 2026 12:32:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B24C5606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15435606A31C
+	for <platform-driver-x86@vger.kernel.org>; Sat, 28 Nov 2026 13:31:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15435606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y+vmI/By
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-170135e43c7so18698c88.0
-        for <platform-driver-x86@vger.kernel.org>; Sat, 28 Nov 2026 04:32:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T+HT08Em
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386c71feeeaso5612570eec.0
+        for <platform-driver-x86@vger.kernel.org>; Sat, 28 Nov 2026 05:31:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795869174; x=1796473974; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zt+iPZmIeOj5cruHrYUmR20o69ebiE129lft0douzx0=;
-        b=y+vmI/ByjPM9q09Ze6vRSbIvPsPn/a7rjxxMVkGyfbEfNOOxEjuMPssCPEbZpSLZUf
-         0zb2byr9eppAhrcpCKJoj7s1c5AJMs0AXItKMwNfgoUKgL9a4M7VKmlDh1ZF1AAm7cbC
-         7jZuWzrlA15Os1OllJc2U58ctzu7nn8wgP5MqBJ7roVAjcPIUnhbBoVC2K5coePnC2ul
-         x+S9leEkOl2LGKDrAMQFi64/fc5V6mefS32tZDVj3efZ+lb+vlvHaCGZWGjhuBh9bKeY
-         wP4OMpxLvLzI9tO7nYJcTNKRuFk8t9X8xdSHJQGL8sVpHZrRDChX86UgjlNj3iwMv4Hm
-         EPkQ==
+        d=gmail.com; s=20260707; t=1795872685; x=1796477485; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6+D7ojb2oXDOZEL51IaokC8wnBnQPJ6hQBVyXoL6hYw=;
+        b=T+HT08Em46PTn4En7T4YmTdV7dzjABlXfj4ekayVyaUHe2ONy57PHpD8cjuFQSsC+0
+         sI9ynWUImMFr9WMFJl2FS2mJoH50G51Ul9Q+vXxL49PLg+OlmNaietTeI1S3iG4j8oFn
+         xALSNeDlGF/b1C6cSxf6h+JoW+MYFGiTzAHwnz9iWmJTn1L9FJ2z+ybVNvN+4ixfmC5N
+         qr0kar80xjZHFnujzCVowey2eHTOhlMVUx4z4BO9/Bl4H1MSaFXstnRNgGEGIW5Cboy+
+         o1oNVqKRb80UzG8Vq8ZUdvbz0YHux3sc4yDKJMbaVjFQZni8hDnHftaMgNZnnhtLtKfO
+         9Ncg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795869174; x=1796473974;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1795872685; x=1796477485;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Zt+iPZmIeOj5cruHrYUmR20o69ebiE129lft0douzx0=;
-        b=dxJbvknYHDwEx06e8LLg1j0wn+L/FHTexzfKQ2Benc+ZlwvWuQhQgujkUgX9ZiPEPN
-         c1zDvJqs7SfkT0Oz/Mii3zW7vsOOQ2kK+7QLAGcwTjHXmmI2Z5dcBzoGN1f3H5gq30U4
-         3nWL0MWEnmJ9mvPqn0GPHZR+XfG2SRMr+dY8vNNtGO+8AbxJOYDlNIB6ra8gIaWOMq3S
-         0/TZkxopXsL8Ya7k7dHOxz2Fd6wOmI/xGt7sxZDM68tG9+Q8v6VDzMTj1gtw293enJmF
-         jd0mzryFjcqhkdcJF2F8c+Yk/9LiBj4Po1+ZMMcBikW0DAAhpTf/FrN7Ucm027ULElqY
-         BI9Q==
-X-Forwarded-Encrypted: i=1; AL+hErHDzvrgg9eiYv4ZiSPrLUSU1++kOepdAY6+N0KJ3He7WDZ/rKTMXbvTgdI4/xY3TX6hpsE7tPhUiAulRA1HWod+qyNc@vger.kernel.org
-X-Gm-Message-State: APuU4Z/lsgBaDE55olLaWaXbfNU39uErFMfOAex9a1Wkh2/KsPoiwnPa
-	soRKDmQnWTF22JWFPM0nqLJ3mlPWu4nQJ4c8Nm9XvRNrhxeZjMPxJH/N
-X-Gm-Gg: AZFdTZe1CGBJtYbUxEY6Sr49V5tLd1g7ivJylQ4VLnUiJwDuepQeXUYx3+j2cLYdmss
-	IbOigdf3esikp5Xl0NoucutsKQf3IS20FvxsQFqi9+dxbP6v9JY+5k8PuJ7Hj17MpDIxgc0L2Ow
-	gaBpxutM4IN1Zf0wYFXpvaPvryxOlt+aVfl5ThqCStMI1DujXOLrmKgOguCihnUqznlxK9jRnKu
-	a6mGV0BDAW2HcqWN4Vg6m+HTiqODVi9vFSKk84R0JiOhG7a/TREMyAcRT8PGKzoAKnMO9wGxA5y
-	AGLSUlOp+3Lzsk3pIvSkJmQdnEejLQOV/fXp8Kki9j0D4VeaYd44BeDURu/h9yESYXpbx7GwuqW
-	5hAjTKRF8wr0k0/Spt6RpZLOUcyUR2kioz3ZQkxAO3cbSmy710bKqi8Ebg1QzI0snxClMmZ7FSt
-	qFKCJNZSdTPN/Y0/qcNyoNiPYpxB96R70qIhfc3ww85fgZDchloWsk5a7iTvdc5JZSnMTgn2aXy
-	J3iqCOAsZB80neyn62tuZdao4BqqF/arqhCEIuVeycZL8BkgrgHWNrN/owGXpT/w2r/fk4N35JW
-	M8qgXRRWmd4EGjO5EU4ltA==
-X-Received: by 2002:a05:7022:b0c4:b0:1b3:b455:93db with SMTP id a92af1059eb24-1b5568eec9fmr25825993c88.24.1795869173642;
-        Sat, 28 Nov 2026 04:32:53 -0800 (PST)
-Received: from fedora ([61.85.117.77])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm64500579c88.12.2026.11.28.04.32.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 04:32:53 -0800 (PST)
-From: Do Yun Kim <dykim04162q@gmail.com>
-X-Google-Original-From: Do Yun Kim <dykim04162Q@gmail.com>
-To: matan@svgalib.org
-Cc: Do Yun Kim <dykim04162Q@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Subject: [PATCH] platform/x86: lg-laptop: Advertise platform_profile interface
-Date: Sat, 28 Nov 2026 21:32:29 +0900
-Message-ID: <20261128123235.77998-1-dykim04162Q@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=6+D7ojb2oXDOZEL51IaokC8wnBnQPJ6hQBVyXoL6hYw=;
+        b=nVIL7qaSpWuGOH/21sBK0iTLIS/ygICQVpLloj+Ydm4mI0A/U3PWVX71vKWbtqRrzS
+         ZWUeV7SnuUCOnbZzNqUXVIPzXjRnIlJzJiZVDXoWe8T7pqTXCiRbJoPnPiKd2jXVB+wW
+         StjXpNbqMm7ebABJZRrjr9xCvCSPK7QX69k58zgerWZBr0feDYgwKVLIGvAYUL0//23g
+         C98sAfX5lQ6M/dQssGM2frAbnt3HTaPomMrv/roNYhSQ+StQ1yDd1WaUxBVzoRqr1KB6
+         1O9fCV1YQTsgv/GQZoZ515chwmZD9uzO5GVxr8HKTu9y1ShtpjvDeKZB014CDAyJN+rI
+         kSgg==
+X-Gm-Message-State: APuU4Z8CLd9s4ESpOpxutAdmslDZ47YF3jgBAZLiGb8/RZ0Hg6nN4yBG
+	VF/awkBqvJ775VnmImNRZ6IoNzdKsrjClBRGk7iG23JrspyKCcKG3Q4dWgz/EP5FDRw=
+X-Gm-Gg: AZFdTZfQIrcLJm8R3RbQyuTXm6pSMA9s3VONHfxSklq7WIairTyccNwWBsolStIVhqL
+	MWNdpxbNWzXNYbazO82joscZmzD9MIaE0HsL9Om63hRUMYytQ8yHvD9g6SDmjAt0rkqJ9Wem3l+
+	usyXc8NTHqrPwDb9q1/SjdgpcIJVa8KJJRthCSxbtCAsTCHWDnq8ghu0AKF4HV66UEBwvovNi2C
+	0rV9VyzqUHC9wztTr8F2rwww2joD20Bp8oUOwS0oBFWOLpTgDjnTGsUUSyT588J9SLIre8pLUUb
+	5oazm+MYjfkPuWmMLy4AH4FYFxwRE7zgBwr6G4BF+pGts+r9IK/i2y9UYofY3tmOFWaGp63me79
+	9S32GdP1mC0OD3j4or9EsTTqMOADc+WG0tVaT4c6LCWGypeiVAEeEGarKCOu0c/Ktq+HwH3bpS3
+	fbtbJljNZ3WGQhe3hSDc75+yBna/UZRG2MNzGTiMIYYTdTu7Sr9rrCPfqFNuJvtcpVw+ofR74MI
+	uqQp0SYWJPANMxdMTP8KcPIskM0i3qYFzK0q00IPswscWDm6EVtFpJWVJL1WdlaSHLU1v9p5dgo
+	EPvtkXNvWcsae3X4c5zsunwnvJgMxGGXvEDespmzUn4=
+X-Received: by 2002:a05:7301:fc18:b0:36f:2e77:93e2 with SMTP id 5a478bee46e88-38570f27031mr26530218eec.28.1795872685065;
+        Sat, 28 Nov 2026 05:31:25 -0800 (PST)
+Received: from [0.0.0.0] ([20.89.137.63])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385c6830815sm74962402eec.20.2026.11.28.05.31.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 28 Nov 2026 05:31:24 -0800 (PST)
+Message-ID: <935e17b4-6053-43f5-b384-c5c9952ecd14@gmail.com>
+Date: Sat, 28 Nov 2026 21:31:21 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -97,250 +90,122 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] platform/x86: bitland-mifs-wmi: Add Xiaomi Redmi Book Pro
+ 14 2024
+To: =?UTF-8?Q?Milo=C5=A1_Vlku?= <vlku.milos.fun@gmail.com>,
+ ilpo.jarvinen@linux.intel.com, hansg@kernel.org
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ilya.gladyshev@linux.dev, uselessfire@gmail.com
+References: <20261128074912.20008-1-vlku.milos.fun@gmail.com>
+Content-Language: en-US
+From: Mingyou Chen <qby140326@gmail.com>
+In-Reply-To: <20261128074912.20008-1-vlku.milos.fun@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Create a platform_profile device and wire it to the ACPI calls used by
-/sys/devices/platform/lg-laptop/fan_mode.
+On 11/28/26 15:49, Miloš Vlku wrote:
+> The Redmi Book Pro 14 2024 (board TM2307) uses the same WMAA method
+> (SSDT with OEM Table ID XMCC1806) as the Redmi Book Pro 16 2024 (TM2309)
+> and stores the WMI_FN_SYSTEM_PER_MODE value directly in the EC register
+> QFAN. NTDP in the DSDT maps it onto the DPTF variable ODV1:
+>
+>    QFAN  mode        ODV1
+>    1     balanced    0
+>    2     quiet       2
+>    3     Turbo       1
+>    4     full speed  4
+>
+> Map these as low-power 2, balanced 1, performance 3 and max-power 4.
+> Fn+K only cycles 1 -> 3 -> 2 and never offers full speed, and
+> power-profiles-daemon maps its "performance" profile to platform_profile
+> "performance", so full speed is exposed as max-power and is only used
+> when chosen explicitly.
+>
+> GET returns QFAN for 1..4 and 0 for anything else, for example a 0 left
+> by the default mapping, so read 0 back as balanced. Writing 0 is not
+> useful: from the same 80 C start at the same power, the package cooled
+> by 15.2 C in 150 s at QFAN 0 against 29.5 C at QFAN 1 (n=4 each, no
+> overlap).
+>
+> The firmware also accepts Turbo on battery (QFAN 3 sticks with no
+> charger connected), so add a battery entry for it. WMI_FN_SYSTEM_AC_TYPE
+> is not implemented on this firmware, so skip the AC type check as for
+> the other Xiaomi models.
+>
+> Values measured on BIOS RMAMT4B0P0B0B (bios_release and
+> ec_firmware_release 1.11).
+>
+> This change was prepared with an AI coding assistant (Claude, by
+> Anthropic), which read the ACPI tables and driver code and drafted the
+> patch. The values and behaviour were measured on the hardware by the
+> submitter.
+>
+> Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
-Also call platform_profile_notify() when fan_mode is written to.
+Hi, please make sure the commits are signed by humans.
 
-Manage the device's lifetime manually instead of using devres. The
-device's parent needs to be the synthetic 'lg-laptop' device to match
-other drivers. Using devres here would remove the platform_profile device
-when the driver is unbound, and writing into fan_mode afterwards would
-trigger a use-after-free. (Or require extra tracking code)
+https://docs.kernel.org/process/coding-assistants.html
 
-Signed-off-by: Do Yun Kim <dykim04162Q@gmail.com>
----
- .../admin-guide/laptops/lg-laptop.rst         |   8 ++
- drivers/platform/x86/Kconfig                  |   1 +
- drivers/platform/x86/lg-laptop.c              | 118 +++++++++++++++++-
- 3 files changed, 122 insertions(+), 5 deletions(-)
+Replace with Assisted-by tag instead.
 
-diff --git a/Documentation/admin-guide/laptops/lg-laptop.rst b/Documentation/admin-guide/laptops/lg-laptop.rst
-index c4dd534f91ed..554e2164209d 100644
---- a/Documentation/admin-guide/laptops/lg-laptop.rst
-+++ b/Documentation/admin-guide/laptops/lg-laptop.rst
-@@ -51,6 +51,14 @@ Fan mode
- Writing 0/1/2 to /sys/devices/platform/lg-laptop/fan_mode sets fan mode to
- Optimal/Silent/Performance respectively.
- 
-+Fan mode is also exposed via the
-+Documentation/userspace-api/sysfs-platform_profile.rst interface at
-+/sys/devices/platform/lg-laptop/platform-profile:
-+
-+- "Optimal" maps to ``balanced``
-+- "Silent" maps to ``quiet``
-+- "Performance" maps to ``performance``
-+
- 
- USB charge
- ----------
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 9ce384e0475e..a81bd0b3e25d 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -806,6 +806,7 @@ config LG_LAPTOP
- 	select INPUT_SPARSEKMAP
- 	select NEW_LEDS
- 	select LEDS_CLASS
-+	select ACPI_PLATFORM_PROFILE
- 	help
- 	 This driver adds support for hotkeys as well as control of keyboard
- 	 backlight, battery maximum charge level and various other ACPI
-diff --git a/drivers/platform/x86/lg-laptop.c b/drivers/platform/x86/lg-laptop.c
-index 36ad1e269443..8b3a9a42ed1f 100644
---- a/drivers/platform/x86/lg-laptop.c
-+++ b/drivers/platform/x86/lg-laptop.c
-@@ -23,6 +23,7 @@
- #include <linux/limits.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
-+#include <linux/platform_profile.h>
- #include <linux/string_choices.h>
- #include <linux/types.h>
- #include <linux/unaligned.h>
-@@ -75,6 +76,10 @@ MODULE_PARM_DESC(fw_debug, "Enable printing of firmware debug messages");
- #define LG_OREP_INTERCEPT_WMI_EVENTS	4
- #define LG_OREP_WAKE_ON_LAN		6
- 
-+#define LG_FAN_MODE_OPTIMAL     0
-+#define LG_FAN_MODE_SILENT      1
-+#define LG_FAN_MODE_PERFORMANCE 2
-+
- #define SB_GGOV_METHOD  "\\_SB.GGOV"
- #define GOV_TLED        0x2020008
- #define WM_GET          1
-@@ -111,6 +116,7 @@ struct lg_wmab_buffer_result {
- } __packed;
- 
- static struct platform_device *pf_device;
-+static struct device *platform_profile_device;
- 
- static int battery_limit_use_wmbb;
- static bool kbd_backlight_available;
-@@ -341,6 +347,100 @@ static union acpi_object *lg_wmbb(struct device *dev, u32 method_id, u32 arg1, u
- 	return (union acpi_object *)buffer.pointer;
- }
- 
-+static int fan_mode_set(struct device *dev, u32 mode)
-+{
-+	return lg_wmab_set(dev, WM_FAN_MODE, FIELD_PREP(FAN_MODE_LOWER, mode) |
-+			   FIELD_PREP(FAN_MODE_UPPER, mode));
-+}
-+
-+static int fan_mode_get(struct device *dev, u32 *mode)
-+{
-+	u32 raw_mode;
-+	int ret;
-+
-+	ret = lg_wmab_get(dev, WM_FAN_MODE, &raw_mode);
-+
-+	if (ret < 0)
-+		return ret;
-+
-+	*mode = FIELD_GET(FAN_MODE_LOWER, raw_mode);
-+	return 0;
-+}
-+
-+static int lg_laptop_platform_profile_probe(void *drvdata, unsigned long *choices)
-+{
-+	set_bit(PLATFORM_PROFILE_BALANCED, choices);
-+	set_bit(PLATFORM_PROFILE_QUIET, choices);
-+	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
-+
-+	return 0;
-+}
-+
-+static int lg_laptop_platform_profile_get(struct device *dev,
-+					  enum platform_profile_option *profile)
-+{
-+	u32 fan_mode;
-+	int ret;
-+
-+	ret = fan_mode_get(dev->parent, &fan_mode);
-+	if (ret < 0)
-+		return ret;
-+
-+	switch (fan_mode) {
-+	case LG_FAN_MODE_OPTIMAL:
-+		*profile = PLATFORM_PROFILE_BALANCED;
-+		break;
-+	case LG_FAN_MODE_SILENT:
-+		*profile = PLATFORM_PROFILE_QUIET;
-+		break;
-+	case LG_FAN_MODE_PERFORMANCE:
-+		*profile = PLATFORM_PROFILE_PERFORMANCE;
-+		break;
-+	default:
-+		dev_warn(dev, "unrecognized fan mode 0x%x\n", fan_mode);
-+		return -EOPNOTSUPP;
-+	}
-+
-+	return 0;
-+}
-+
-+static int lg_laptop_platform_profile_set(struct device *dev,
-+					  enum platform_profile_option profile)
-+{
-+	u32 fan_mode;
-+
-+	switch (profile) {
-+	case PLATFORM_PROFILE_BALANCED:
-+		fan_mode = LG_FAN_MODE_OPTIMAL;
-+		break;
-+	case PLATFORM_PROFILE_QUIET:
-+		fan_mode = LG_FAN_MODE_SILENT;
-+		break;
-+	case PLATFORM_PROFILE_PERFORMANCE:
-+		fan_mode = LG_FAN_MODE_PERFORMANCE;
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+
-+	return fan_mode_set(dev->parent, fan_mode);
-+}
-+
-+static const struct platform_profile_ops lg_laptop_platform_profile_ops = {
-+	.probe = lg_laptop_platform_profile_probe,
-+	.profile_get = lg_laptop_platform_profile_get,
-+	.profile_set = lg_laptop_platform_profile_set,
-+};
-+
-+static int lg_laptop_platform_profile_init(struct device *dev)
-+{
-+	platform_profile_device = platform_profile_register(dev,
-+			PLATFORM_NAME, NULL, &lg_laptop_platform_profile_ops);
-+
-+	return PTR_ERR_OR_ZERO(platform_profile_device);
-+}
-+
-+
- static ssize_t fan_mode_store(struct device *dev,
- 			      struct device_attribute *attr,
- 			      const char *buffer, size_t count)
-@@ -354,11 +454,12 @@ static ssize_t fan_mode_store(struct device *dev,
- 	if (value >= 3)
- 		return -EINVAL;
- 
--	ret = lg_wmab_set(dev, WM_FAN_MODE, FIELD_PREP(FAN_MODE_LOWER, value) |
--			  FIELD_PREP(FAN_MODE_UPPER, value));
-+	ret = fan_mode_set(dev, value);
- 	if (ret < 0)
- 		return ret;
- 
-+	platform_profile_notify(platform_profile_device);
-+
- 	return count;
- }
- 
-@@ -368,11 +469,11 @@ static ssize_t fan_mode_show(struct device *dev,
- 	u32 mode;
- 	int ret;
- 
--	ret = lg_wmab_get(dev, WM_FAN_MODE, &mode);
-+	ret = fan_mode_get(dev, &mode);
- 	if (ret < 0)
- 		return ret;
- 
--	return sysfs_emit(buffer, "%lu\n", FIELD_GET(FAN_MODE_LOWER, mode));
-+	return sysfs_emit(buffer, "%u\n", mode);
- }
- 
- static ssize_t usb_charge_store(struct device *dev,
-@@ -1049,14 +1150,20 @@ static int acpi_probe(struct platform_device *pdev)
- 	if (ret < 0)
- 		goto out_platform_device;
- 
-+	ret = lg_laptop_platform_profile_init(&pf_device->dev);
-+	if (ret < 0)
-+		goto out_platform_device;
-+
- 	ret = sysfs_create_group(&pf_device->dev.kobj, &dev_attribute_group);
- 	if (ret)
--		goto out_platform_device;
-+		goto out_platform_profile_device;
- 
- 	battery_hook_register(&battery_hook);
- 
- 	return 0;
- 
-+out_platform_profile_device:
-+	platform_profile_remove(platform_profile_device);
- out_platform_device:
- 	platform_device_unregister(pf_device);
- out_platform_registered:
-@@ -1069,6 +1176,7 @@ static void acpi_remove(struct platform_device *pdev)
- 	sysfs_remove_group(&pf_device->dev.kobj, &dev_attribute_group);
- 
- 	battery_hook_unregister(&battery_hook);
-+	platform_profile_remove(platform_profile_device);
- 	platform_device_unregister(pf_device);
- 	pf_device = NULL;
- 	platform_driver_unregister(&pf_driver);
-
-base-commit: c339f4010dea8b0d754f84ace70cd1b089878ef8
--- 
-2.56.1
-
+> Signed-off-by: Miloš Vlku <vlku.milos.fun@gmail.com>
+> ---
+>
+> Notes:
+>      Tested on the TM2307 on top of pdx86 for-next (61c0dac952b9), built for
+>      7.3.6 for the hardware test: all four profiles apply and read back as
+>      expected on AC and on battery, a stale QFAN of 0 reads back as balanced,
+>      and power-profiles-daemon's power-saver/balanced/performance map to
+>      QFAN 2/1/3. Builds cleanly in-tree with W=1.
+>      
+>      Anton: when we compared tables in October, the TM2309 matched these on
+>      every point, so the same entry should fit with a second DMI match on
+>      board_name TM2309. Happy to add it here if you can test it, or for you
+>      to send it on top.
+>
+>   drivers/platform/x86/bitland-mifs-wmi.c | 23 +++++++++++++++++++++++
+>   1 file changed, 23 insertions(+)
+>
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+> index f71c93aff..9bf705d4e 100644
+> --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> @@ -139,6 +139,22 @@ static const struct bitland_mifs_quirks tm2135_quirks = {
+>   	.skip_ac_type_check = true,
+>   };
+>   
+> +/* GET reports 0 for an out-of-range QFAN value; treat it as balanced. */
+Please remove the AI slop comment.
+> +static const struct bitland_profile_entry tm2307_profile_entries[] = {
+> +	{ PLATFORM_PROFILE_LOW_POWER,	0x02 },
+> +	{ PLATFORM_PROFILE_BALANCED,	0x01 },
+> +	{ PLATFORM_PROFILE_BALANCED,	0x00, .no_set = true },
+> +	{ PLATFORM_PROFILE_PERFORMANCE,	0x03 },
+> +	{ PLATFORM_PROFILE_PERFORMANCE,	0x03, .battery = true },
+> +	{ PLATFORM_PROFILE_MAX_POWER,	0x04 },
+> +};
+> +
+> +static const struct bitland_mifs_quirks tm2307_quirks = {
+> +	.profile_entries = tm2307_profile_entries,
+> +	.num_profile_entries = ARRAY_SIZE(tm2307_profile_entries),
+> +	.skip_ac_type_check = true,
+> +};
+> +
+>   static const struct bitland_profile_entry tm2424_profile_entries[] = {
+>   	{ PLATFORM_PROFILE_LOW_POWER,   0x02 },
+>   	{ PLATFORM_PROFILE_LOW_POWER,   0x0a, true },
+> @@ -169,6 +185,13 @@ static const struct dmi_system_id bitland_mifs_dmi_table[] = {
+>   		},
+>   		.driver_data = (void *)&tm2135_quirks,
+>   	},
+> +	{
+> +		.matches = {
+> +			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "XIAOMI"),
+> +			DMI_EXACT_MATCH(DMI_BOARD_NAME, "TM2307"),
+> +		},
+> +		.driver_data = (void *)&tm2307_quirks,
+> +	},
+>   	{
+>   		.matches = {
+>   			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "XIAOMI"),
