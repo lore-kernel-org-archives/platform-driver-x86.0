@@ -1,71 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795867655;
-	b=ISFwQpaLERdqTzBhmDhFExhNKO6HxC9NIdXnjbhvWP1MerMHzczCA5OWUEeO8PKz2jg9
-	 WQuGcj6asDSBSR5ZckyOfj5hH5dHMZVnbyS7CK0hGHuJtF6G/x1mvRbJC45diAiH2AdXd
-	 95tE1I1eZvz7kerQweftq/LuNrvkMpn0Bq5CTd6ELmVJpf/rmprf+GGw+Som6q5Tg9Sb0
-	 q8T7Cra7qCvHF2uR8CCQ0xbSkTkWfykkZrltygGx2yhQRlZ06PRfiri8IDwYsrLKW3GzC
-	 GL8XNU28nWi0LZZEaVh0TTyRdluO5vMiShgULKyhUzFu3P3w5wJjK9gEMez3bOWdVzQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795867655;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=EfY77nMUd/XMRrZpdy8f9H1Yj7czG2fmNnfdOfTEh4A=;
-	b=c5aD3NtoOWYhWaRU51C0iXFyZIzMqmDgwhGnotzjiTXs21Dbv/0gDW4HlRHjdC/qVUfp
-	 Kx31i1pF/zRGfIkv+zzoDhbv4bc9O4gczU/PmbIYUvuXjEPVKUi9ySp1wj9QMWC9NepMb
-	 kq5LZvlevkuNy+CQaSTGDDZ4p2ssLYI4Hnf8+9zR2wUrWrTGMqWRL7srer+noXFgf58En
-	 7BtsjpRY936z6vp+IMqACvTmnEWd0Cv44YtRCrXoZXWF63S+QqzWVLom2oLkSZJCqhl3D
-	 NM01GTKQFCSbiZ5FiGea0stcjov8V3uNpM08bFpLXhknY/EDKPunrWMJN6ThUHDll1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Lh6857Yw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795869175;
+	b=QKqeOPzw/3TDWypfsAwwfuayE5UntRDlQ4AKdaA0iXXBE4YiEpQFRAqlnUSNyRRlmZ8K
+	 G8Bo285+DnqgKJ30p+0HgpFlpZcPSX8bKohoLlFGGXhoUE+nxyhDCaxeDMG1sKOdgYaMR
+	 ONE1Rw2iQwXiVAlZwpTyi7yA+Trv4IYpMVwhp58y1Yg7/kuHbb5i7VKeyjs8jEv93xcD1
+	 IGiybydCRY+nXtmGZ6QVhADdY+g61aPYXLzzz9xJCFtZrapkV0XWcpy2GUjGfZMZ4FzOU
+	 y4tVM/tl3I2TK/ihHFm+avxTeFeGkYoruT2+lszCUPdJtw2V1apl7zQwj1CfbF3J1wg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795869175;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Zt+iPZmIeOj5cruHrYUmR20o69ebiE129lft0douzx0=;
+	b=fRVZ18hEK9SawDL3iD628+dkSwiXgTgPH+F1S2tMhc7dmYKIidD3iVJURV9IVEqVPdq8
+	 16JQSHrxLkYRuK8KPYPoLOQpnGi0DQkp6KU7whT9ADye1mF9skwJNKQmDUksNs4cvu95N
+	 ypXxcxoIYeLOAG3cIwcMotbidmHP9Nb8eeXUkjucChMSEzjcl08zGD2DGj3nXePApYe1k
+	 77nYhbjPvP4ta+rCTXQYx7BFFhaqdyEVJ5JNiH9rBKPMHp3++Gn8e1I2xcZ3ESVUIHTm4
+	 bD3C91gcSOjueA9kAtVQpUiQmHiCa1WYasFcVt+52h5VrX9Et4sa2NW597tvkUfvH/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y+vmI/By";
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA58606A31C;
-	Sat, 28 Nov 2026 12:07:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAA58606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B24C5606A31C
+	for <platform-driver-x86@vger.kernel.org>; Sat, 28 Nov 2026 12:32:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B24C5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Lh6857Yw
-ARC-Seal: i=1; a=rsa-sha256; t=1795867638; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=h8JqIeVeUdIxnajW+PoP1/fgsxkRVOnptaU2i1dzjTjkCQsGd/19QRSKlHlreY1rlW3Fc1xfBzL2DpshSLlxX26nQ0V3dHa7TeUAbFjxMysNhNs1uMQTv/Svn8Dv8Bk7h0elkPDzkeonx+eqbouW1NLuBDvovvEHoKlH/7rxvDY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1795867638; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=EfY77nMUd/XMRrZpdy8f9H1Yj7czG2fmNnfdOfTEh4A=; 
-	b=AdRUKZLfG+pegqQGHdTN6Mrrq4dqaqUijEEeXpctjK/+rV+KSPGi2GtVdVdAOTUoqVUuUHTQe5Fyd2Rn260RS6GKmFuY+J/eKArzAqUlnZNbXnptkSl47Z4dbSh6jeQv7DIVDjE+AkuDe+sKV9FO5x+ZiWG3Ms/FAKrlcNrghiE=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=Lh6857YwkqpiHZcjCTepz2Fzr9AZuqv8nuqkQsfvJd3a43sFNnccuMGfi0ixaPDASIt4xUnM7y5wc9pOMCIAVxZZxKjoxiEb0oX/0ypPJufAUEDsgaz0OGlZGDMYcovJo0wmlyJL6PWm3yt8p76zOnCPSd4ORgvNOPFiiGTQLM8cw0hfavJQSMNJs6tuQCGwnhRoMSPXsccNpAksdcBCM4ulCDUrTBY5SKsiMeGOtJ9C4IZ+1Zi1yxpTRV1AOL5P2hn90WEIAhlZkv2555KEhVHnRC5gtTX9Mwk9aGbxq9IIkhosTRckMHaP5zdGqtLKXY32mrPbEjpYrTJEl3obrQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=EfY77nMUd/XMRrZpdy8f9H1Yj7czG2fmNnfdOfTEh4A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1795867635726937.8721215312081;
-	Sat, 28 Nov 2026 04:07:15 -0800 (PST)
-Message-ID: <cf6c5f79994e9b1aaa3aca7aac81b00581e89990.camel@rong.moe>
-Subject: Re: [PATCH v3 2/2] HID: lenovo-legion: Add keyboard backlight
- driver for Legion Gen 10
-From: Rong Zhang <i@rong.moe>
-To: ciro.pedrini@gmail.com, Mark Pearson <mpearson-lenovo@squebb.ca>,
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Ike Panhc
- <ikepanhc@gmail.com>, Hans de Goede <hansg@kernel.org>,  Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?=	 <ilpo.jarvinen@linux.intel.com>, Jiri Kosina
- <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: David Cemin <dcemin@nvidia.com>, Werner Sembach
- <wse@tuxedocomputers.com>,  Aaron Erhardt <aer@tuxedocomputers.com>,
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-input@vger.kernel.org
-In-Reply-To: <20261127-legion-lighting-rfc-v3-2-15c55d9f15b7@gmail.com>
-References: <20261127-legion-lighting-rfc-v3-0-15c55d9f15b7@gmail.com>
-		 <20261127-legion-lighting-rfc-v3-2-15c55d9f15b7@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 20:01:03 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y+vmI/By
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-170135e43c7so18698c88.0
+        for <platform-driver-x86@vger.kernel.org>; Sat, 28 Nov 2026 04:32:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795869174; x=1796473974; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Zt+iPZmIeOj5cruHrYUmR20o69ebiE129lft0douzx0=;
+        b=y+vmI/ByjPM9q09Ze6vRSbIvPsPn/a7rjxxMVkGyfbEfNOOxEjuMPssCPEbZpSLZUf
+         0zb2byr9eppAhrcpCKJoj7s1c5AJMs0AXItKMwNfgoUKgL9a4M7VKmlDh1ZF1AAm7cbC
+         7jZuWzrlA15Os1OllJc2U58ctzu7nn8wgP5MqBJ7roVAjcPIUnhbBoVC2K5coePnC2ul
+         x+S9leEkOl2LGKDrAMQFi64/fc5V6mefS32tZDVj3efZ+lb+vlvHaCGZWGjhuBh9bKeY
+         wP4OMpxLvLzI9tO7nYJcTNKRuFk8t9X8xdSHJQGL8sVpHZrRDChX86UgjlNj3iwMv4Hm
+         EPkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795869174; x=1796473974;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Zt+iPZmIeOj5cruHrYUmR20o69ebiE129lft0douzx0=;
+        b=dxJbvknYHDwEx06e8LLg1j0wn+L/FHTexzfKQ2Benc+ZlwvWuQhQgujkUgX9ZiPEPN
+         c1zDvJqs7SfkT0Oz/Mii3zW7vsOOQ2kK+7QLAGcwTjHXmmI2Z5dcBzoGN1f3H5gq30U4
+         3nWL0MWEnmJ9mvPqn0GPHZR+XfG2SRMr+dY8vNNtGO+8AbxJOYDlNIB6ra8gIaWOMq3S
+         0/TZkxopXsL8Ya7k7dHOxz2Fd6wOmI/xGt7sxZDM68tG9+Q8v6VDzMTj1gtw293enJmF
+         jd0mzryFjcqhkdcJF2F8c+Yk/9LiBj4Po1+ZMMcBikW0DAAhpTf/FrN7Ucm027ULElqY
+         BI9Q==
+X-Forwarded-Encrypted: i=1; AL+hErHDzvrgg9eiYv4ZiSPrLUSU1++kOepdAY6+N0KJ3He7WDZ/rKTMXbvTgdI4/xY3TX6hpsE7tPhUiAulRA1HWod+qyNc@vger.kernel.org
+X-Gm-Message-State: APuU4Z/lsgBaDE55olLaWaXbfNU39uErFMfOAex9a1Wkh2/KsPoiwnPa
+	soRKDmQnWTF22JWFPM0nqLJ3mlPWu4nQJ4c8Nm9XvRNrhxeZjMPxJH/N
+X-Gm-Gg: AZFdTZe1CGBJtYbUxEY6Sr49V5tLd1g7ivJylQ4VLnUiJwDuepQeXUYx3+j2cLYdmss
+	IbOigdf3esikp5Xl0NoucutsKQf3IS20FvxsQFqi9+dxbP6v9JY+5k8PuJ7Hj17MpDIxgc0L2Ow
+	gaBpxutM4IN1Zf0wYFXpvaPvryxOlt+aVfl5ThqCStMI1DujXOLrmKgOguCihnUqznlxK9jRnKu
+	a6mGV0BDAW2HcqWN4Vg6m+HTiqODVi9vFSKk84R0JiOhG7a/TREMyAcRT8PGKzoAKnMO9wGxA5y
+	AGLSUlOp+3Lzsk3pIvSkJmQdnEejLQOV/fXp8Kki9j0D4VeaYd44BeDURu/h9yESYXpbx7GwuqW
+	5hAjTKRF8wr0k0/Spt6RpZLOUcyUR2kioz3ZQkxAO3cbSmy710bKqi8Ebg1QzI0snxClMmZ7FSt
+	qFKCJNZSdTPN/Y0/qcNyoNiPYpxB96R70qIhfc3ww85fgZDchloWsk5a7iTvdc5JZSnMTgn2aXy
+	J3iqCOAsZB80neyn62tuZdao4BqqF/arqhCEIuVeycZL8BkgrgHWNrN/owGXpT/w2r/fk4N35JW
+	M8qgXRRWmd4EGjO5EU4ltA==
+X-Received: by 2002:a05:7022:b0c4:b0:1b3:b455:93db with SMTP id a92af1059eb24-1b5568eec9fmr25825993c88.24.1795869173642;
+        Sat, 28 Nov 2026 04:32:53 -0800 (PST)
+Received: from fedora ([61.85.117.77])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm64500579c88.12.2026.11.28.04.32.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 04:32:53 -0800 (PST)
+From: Do Yun Kim <dykim04162q@gmail.com>
+X-Google-Original-From: Do Yun Kim <dykim04162Q@gmail.com>
+To: matan@svgalib.org
+Cc: Do Yun Kim <dykim04162Q@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Subject: [PATCH] platform/x86: lg-laptop: Advertise platform_profile interface
+Date: Sat, 28 Nov 2026 21:32:29 +0900
+Message-ID: <20261128123235.77998-1-dykim04162Q@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -75,465 +97,250 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.1-4 
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 
-Hi Ciro,
+Create a platform_profile device and wire it to the ACPI calls used by
+/sys/devices/platform/lg-laptop/fan_mode.
 
-Thanks for working on this. I believe we are on the right way, but I
-still have several concerns.
+Also call platform_profile_notify() when fan_mode is written to.
 
-On Fri, 2026-11-27 at 01:11 +0000, Ciro Pedrini via B4 Relay wrote:
-> From: Ciro Pedrini <ciro.pedrini@gmail.com>
->=20
-> The keyboard backlight of the Lenovo Legion Pro 7 16IAX10H (2025) has no
-> Linux support: on the test unit nothing ever lit, because the keyboard
-> controller's brightness was 0 from the factory and nothing exposes it.
->=20
-> The ITE 8258 keyboard controller (048d:c197) is the built-in keyboard and
-> carries a vendor protocol on feature report 0x07 (up to 960 bytes): a
-> request, answered by reading the report back. Its hardware brightness,
-> 0..9, is stored in the controller and applies to every LED of the machine
-> (keys, front strip, rear vents, lid logo). The firmware handles Fn+Up and
-> Fn+Down itself and reports the new level on vendor input report 5; it
-> reports every other set there too, the host's and unchanged ones
-> included.
->=20
-> Expose the brightness as a kbd_backlight LED, legion::kbd_backlight, with
-> brightness_hw_changed for the hotkeys so that desktops show their OSD.
-> Only a change of the level is reported there, so the host's own sets and
-> Fn+Space, which come back with the level already known, are not.
-> Unregistering keeps the level (LED_RETAIN_AT_SHUTDOWN): switching it off
-> would be stored by the controller.
->=20
-> The colours stay the controller's own effects, which Fn+Space cycles. The
-> machine's HID LampArray (048d:c193) is left to hid-generic, or to a
-> generic LampArray driver.
->=20
-> Tested on the 16IAX10H (83F5) with 7.3 as a module: brightness from sysfs
-> and KDE, the hotkeys with KDE's OSD, suspend/resume, unbinding and
-> rebinding.
->=20
-> Signed-off-by: Ciro Pedrini <ciro.pedrini@gmail.com>
-> ---
-> Prepared with Claude Code (Claude Opus 5.5) from measurements on the
-> laptop (usbmon captures) and analysis of the vendor's Windows software
-> for interoperability; I reviewed and tested it.
-> ---
->  MAINTAINERS                     |   1 +
->  drivers/hid/Kconfig             |  12 ++
->  drivers/hid/Makefile            |   1 +
->  drivers/hid/hid-ids.h           |   1 +
->  drivers/hid/hid-lenovo-legion.c | 293 ++++++++++++++++++++++++++++++++++=
-++++++
->  5 files changed, 308 insertions(+)
->=20
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index ba7650cb86b0..6c622b50ac9b 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -15187,6 +15187,7 @@ F:=09Documentation/ABI/testing/sysfs-driver-hid-l=
-enovo-go
->  F:=09Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s
->  F:=09drivers/hid/hid-lenovo-go-s.c
->  F:=09drivers/hid/hid-lenovo-go.c
-> +F:=09drivers/hid/hid-lenovo-legion.c
->  F:=09drivers/hid/hid-lenovo.c
-> =20
->  LENOVO YOGA BOOK 9 KEYBOARD DOCK DRIVER
-> diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-> index 2481bc01c435..336be96dcd66 100644
-> --- a/drivers/hid/Kconfig
-> +++ b/drivers/hid/Kconfig
-> @@ -652,6 +652,18 @@ config HID_LENOVO_GO_S
->  =09S. Say M here to compile this driver as a module. The module will be =
-called
->  =09hid-lenovo-go-s.
-> =20
-> +config HID_LENOVO_LEGION
-> +=09tristate "Lenovo Legion laptop keyboard backlight"
-> +=09depends on USB_HID
-> +=09depends on LEDS_CLASS
-> +=09help
-> +=09Support for the LEDs of some Lenovo Legion laptops since 2025, with
-> +=09the brightness changes initiated by predefined shortcuts (e.g.,
-> +=09Fn+Up/Down) reported via brightness_hw_changed.
-> +
-> +=09Say M here to compile this driver as a module. The module will be cal=
-led
-> +=09hid-lenovo-legion.
-> +
->  config HID_LETSKETCH
->  =09tristate "Letsketch WP9620N tablets"
->  =09depends on USB_HID
-> diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
-> index 43a8eb0f389b..713bb1c89861 100644
-> --- a/drivers/hid/Makefile
-> +++ b/drivers/hid/Makefile
-> @@ -78,6 +78,7 @@ obj-$(CONFIG_HID_LCPOWER)=09+=3D hid-lcpower.o
->  obj-$(CONFIG_HID_LENOVO)=09+=3D hid-lenovo.o
->  obj-$(CONFIG_HID_LENOVO_GO)=09+=3D hid-lenovo-go.o
->  obj-$(CONFIG_HID_LENOVO_GO_S)=09+=3D hid-lenovo-go-s.o
-> +obj-$(CONFIG_HID_LENOVO_LEGION)=09+=3D hid-lenovo-legion.o
->  obj-$(CONFIG_HID_LETSKETCH)=09+=3D hid-letsketch.o
->  obj-$(CONFIG_HID_LOGITECH)=09+=3D hid-logitech.o
->  obj-$(CONFIG_HID_LOGITECH)=09+=3D hid-lg-g15.o
-> diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-> index 91319aa6516d..992b9b147e95 100644
-> --- a/drivers/hid/hid-ids.h
-> +++ b/drivers/hid/hid-ids.h
-> @@ -773,6 +773,7 @@
->  #define USB_DEVICE_ID_ITE_LENOVO_YOGA2  0x8350
->  #define I2C_DEVICE_ID_ITE_LENOVO_LEGION_Y720=090x837a
->  #define USB_DEVICE_ID_ITE_LENOVO_YOGA900=090x8396
-> +#define USB_DEVICE_ID_ITE_LENOVO_LEGION_GEN10_KBD=090xc197
->  #define I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_KEYBOARD=090x8987
->  #define I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_G11_KEYBOARD=090x83db
->  #define USB_DEVICE_ID_ITE8595=09=090x8595
-> diff --git a/drivers/hid/hid-lenovo-legion.c b/drivers/hid/hid-lenovo-leg=
-ion.c
-> new file mode 100644
-> index 000000000000..cfd42c52500f
-> --- /dev/null
-> +++ b/drivers/hid/hid-lenovo-legion.c
-> @@ -0,0 +1,293 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * HID driver for the keyboard backlight of Lenovo Legion laptops.
-> + *
-> + * The ITE 8258 keyboard controller (048d:c197) is the built-in keyboard=
- and
-> + * carries Lenovo's vendor lighting protocol on feature report 0x07 (up =
-to
-> + * 960 bytes): a request (struct legion_msg), answered by reading the re=
-port
-> + * back with a GET_FEATURE. Requests and answers may be shorter than the
-> + * report; the answer is ready as soon as the request has been sent.
-> + *
-> + * The backlight brightness is op 0xCE (set) / 0xCD (get), 0..9, stored =
-in the
-> + * controller; it applies to every LED of the machine (keys, front strip=
-, rear
-> + * vents, lid logo). The firmware handles Fn+Up / Fn+Down itself and rep=
-orts
-> + * the new level on vendor input report 5 (struct legion_event). It repo=
-rts
-> + * every other set the same way, also the host's and unchanged levels.
-> + *
-> + * The colours are the controller's own effects. The LEDs can also be ha=
-nded
-> + * to the HID LampArray of the "Lenovo Lighting" device (048d:c193), whi=
-ch
-> + * this driver leaves to others.
-> + */
-> +
-> +#include <linux/build_bug.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/container_of.h>
-> +#include <linux/device.h>
-> +#include <linux/hid.h>
-> +#include <linux/leds.h>
-> +#include <linux/minmax.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/overflow.h>
-> +#include <linux/slab.h>
-> +#include <linux/string.h>
-> +#include <linux/types.h>
-> +
-> +#include <asm/byteorder.h>
-> +#include <asm/rwonce.h>
-> +
-> +#include "hid-ids.h"
-> +
-> +#define LEGION_REPORT_ID=09=090x07
-> +
-> +#define LEGION_OP_GET_BRIGHTNESS=090xcd
-> +#define LEGION_OP_SET_BRIGHTNESS=090xce
-> +#define LEGION_MAX_BRIGHTNESS=09=099
-> +
-> +#define LEGION_EVENT_REPORT_ID=09=090x05
-> +#define LEGION_EVENT_BRIGHTNESS=09=090x02=09/* set by the host, Fn+Up, F=
-n+Space */
-> +#define LEGION_EVENT_BRIGHTNESS_DOWN=090x03=09/* Fn+Down */
-> +
-> +/* Request, and its answer: the value is params[0]. */
-> +struct legion_msg {
-> +=09u8 report_id;
-> +=09u8 op;
-> +=09__le16 len;=09=09=09/* of params */
-> +=09u8 params[];
-> +} __packed;
-> +
-> +#define LEGION_REPORT_PARAM_SIZE=09956
-> +#define LEGION_REPORT_SIZE=09=09960
-> +static_assert(struct_size_t(struct legion_msg, params, LEGION_REPORT_PAR=
-AM_SIZE) =3D=3D
-> +=09      LEGION_REPORT_SIZE);
-> +
-> +struct legion_event {
-> +=09u8 report_id;
-> +=09u8 event;
-> +=09u8 level;=09=09=09/* brightness after the change */
-> +} __packed;
-> +
-> +struct legion_kbd {
-> +=09struct hid_device *hdev;
-> +=09struct mutex lock;=09=09/* one request/answer exchange at a time */
-> +=09struct led_classdev led;
-> +=09u8 level;=09=09=09/* last level set, read or reported */
-> +};
-> +
-> +/*
-> + * Send one request. When @answer is non-NULL, read the controller's ans=
-wer
-> + * and return its value there.
-> + */
-> +static int legion_raw_command(struct legion_kbd *kbd, u8 op, const u8 *p=
-arams,
-> +=09=09=09      size_t len, u8 *answer)
-> +{
-> +=09size_t get_size =3D struct_size_t(struct legion_msg, params, 1);
-> +=09size_t set_size =3D struct_size_t(struct legion_msg, params, len);
-> +=09struct hid_device *hdev =3D kbd->hdev;
-> +=09int ret;
-> +
-> +=09if (len > LEGION_REPORT_PARAM_SIZE)
-> +=09=09return -EINVAL;
-> +
-> +=09/* Not on the stack: usbhid passes the buffer to the USB core for DMA=
-. */
+Manage the device's lifetime manually instead of using devres. The
+device's parent needs to be the synthetic 'lg-laptop' device to match
+other drivers. Using devres here would remove the platform_profile device
+when the driver is unbound, and writing into fan_mode afterwards would
+trigger a use-after-free. (Or require extra tracking code)
 
-Whoops, missed that.
+Signed-off-by: Do Yun Kim <dykim04162Q@gmail.com>
+---
+ .../admin-guide/laptops/lg-laptop.rst         |   8 ++
+ drivers/platform/x86/Kconfig                  |   1 +
+ drivers/platform/x86/lg-laptop.c              | 118 +++++++++++++++++-
+ 3 files changed, 122 insertions(+), 5 deletions(-)
 
-> +=09struct legion_msg *msg __free(kfree) =3D
-> +=09=09kzalloc_flex(*msg, params, max(len, 1));
-> +=09if (!msg)
-> +=09=09return -ENOMEM;
-> +
-> +=09msg->report_id =3D LEGION_REPORT_ID;
-> +=09msg->op =3D op;
-> +=09msg->len =3D cpu_to_le16(len);
-> +=09memcpy(msg->params, params, len);
-> +
-> +=09guard(mutex)(&kbd->lock);
+diff --git a/Documentation/admin-guide/laptops/lg-laptop.rst b/Documentation/admin-guide/laptops/lg-laptop.rst
+index c4dd534f91ed..554e2164209d 100644
+--- a/Documentation/admin-guide/laptops/lg-laptop.rst
++++ b/Documentation/admin-guide/laptops/lg-laptop.rst
+@@ -51,6 +51,14 @@ Fan mode
+ Writing 0/1/2 to /sys/devices/platform/lg-laptop/fan_mode sets fan mode to
+ Optimal/Silent/Performance respectively.
+ 
++Fan mode is also exposed via the
++Documentation/userspace-api/sysfs-platform_profile.rst interface at
++/sys/devices/platform/lg-laptop/platform-profile:
++
++- "Optimal" maps to ``balanced``
++- "Silent" maps to ``quiet``
++- "Performance" maps to ``performance``
++
+ 
+ USB charge
+ ----------
+diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
+index 9ce384e0475e..a81bd0b3e25d 100644
+--- a/drivers/platform/x86/Kconfig
++++ b/drivers/platform/x86/Kconfig
+@@ -806,6 +806,7 @@ config LG_LAPTOP
+ 	select INPUT_SPARSEKMAP
+ 	select NEW_LEDS
+ 	select LEDS_CLASS
++	select ACPI_PLATFORM_PROFILE
+ 	help
+ 	 This driver adds support for hotkeys as well as control of keyboard
+ 	 backlight, battery maximum charge level and various other ACPI
+diff --git a/drivers/platform/x86/lg-laptop.c b/drivers/platform/x86/lg-laptop.c
+index 36ad1e269443..8b3a9a42ed1f 100644
+--- a/drivers/platform/x86/lg-laptop.c
++++ b/drivers/platform/x86/lg-laptop.c
+@@ -23,6 +23,7 @@
+ #include <linux/limits.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
++#include <linux/platform_profile.h>
+ #include <linux/string_choices.h>
+ #include <linux/types.h>
+ #include <linux/unaligned.h>
+@@ -75,6 +76,10 @@ MODULE_PARM_DESC(fw_debug, "Enable printing of firmware debug messages");
+ #define LG_OREP_INTERCEPT_WMI_EVENTS	4
+ #define LG_OREP_WAKE_ON_LAN		6
+ 
++#define LG_FAN_MODE_OPTIMAL     0
++#define LG_FAN_MODE_SILENT      1
++#define LG_FAN_MODE_PERFORMANCE 2
++
+ #define SB_GGOV_METHOD  "\\_SB.GGOV"
+ #define GOV_TLED        0x2020008
+ #define WM_GET          1
+@@ -111,6 +116,7 @@ struct lg_wmab_buffer_result {
+ } __packed;
+ 
+ static struct platform_device *pf_device;
++static struct device *platform_profile_device;
+ 
+ static int battery_limit_use_wmbb;
+ static bool kbd_backlight_available;
+@@ -341,6 +347,100 @@ static union acpi_object *lg_wmbb(struct device *dev, u32 method_id, u32 arg1, u
+ 	return (union acpi_object *)buffer.pointer;
+ }
+ 
++static int fan_mode_set(struct device *dev, u32 mode)
++{
++	return lg_wmab_set(dev, WM_FAN_MODE, FIELD_PREP(FAN_MODE_LOWER, mode) |
++			   FIELD_PREP(FAN_MODE_UPPER, mode));
++}
++
++static int fan_mode_get(struct device *dev, u32 *mode)
++{
++	u32 raw_mode;
++	int ret;
++
++	ret = lg_wmab_get(dev, WM_FAN_MODE, &raw_mode);
++
++	if (ret < 0)
++		return ret;
++
++	*mode = FIELD_GET(FAN_MODE_LOWER, raw_mode);
++	return 0;
++}
++
++static int lg_laptop_platform_profile_probe(void *drvdata, unsigned long *choices)
++{
++	set_bit(PLATFORM_PROFILE_BALANCED, choices);
++	set_bit(PLATFORM_PROFILE_QUIET, choices);
++	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
++
++	return 0;
++}
++
++static int lg_laptop_platform_profile_get(struct device *dev,
++					  enum platform_profile_option *profile)
++{
++	u32 fan_mode;
++	int ret;
++
++	ret = fan_mode_get(dev->parent, &fan_mode);
++	if (ret < 0)
++		return ret;
++
++	switch (fan_mode) {
++	case LG_FAN_MODE_OPTIMAL:
++		*profile = PLATFORM_PROFILE_BALANCED;
++		break;
++	case LG_FAN_MODE_SILENT:
++		*profile = PLATFORM_PROFILE_QUIET;
++		break;
++	case LG_FAN_MODE_PERFORMANCE:
++		*profile = PLATFORM_PROFILE_PERFORMANCE;
++		break;
++	default:
++		dev_warn(dev, "unrecognized fan mode 0x%x\n", fan_mode);
++		return -EOPNOTSUPP;
++	}
++
++	return 0;
++}
++
++static int lg_laptop_platform_profile_set(struct device *dev,
++					  enum platform_profile_option profile)
++{
++	u32 fan_mode;
++
++	switch (profile) {
++	case PLATFORM_PROFILE_BALANCED:
++		fan_mode = LG_FAN_MODE_OPTIMAL;
++		break;
++	case PLATFORM_PROFILE_QUIET:
++		fan_mode = LG_FAN_MODE_SILENT;
++		break;
++	case PLATFORM_PROFILE_PERFORMANCE:
++		fan_mode = LG_FAN_MODE_PERFORMANCE;
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	return fan_mode_set(dev->parent, fan_mode);
++}
++
++static const struct platform_profile_ops lg_laptop_platform_profile_ops = {
++	.probe = lg_laptop_platform_profile_probe,
++	.profile_get = lg_laptop_platform_profile_get,
++	.profile_set = lg_laptop_platform_profile_set,
++};
++
++static int lg_laptop_platform_profile_init(struct device *dev)
++{
++	platform_profile_device = platform_profile_register(dev,
++			PLATFORM_NAME, NULL, &lg_laptop_platform_profile_ops);
++
++	return PTR_ERR_OR_ZERO(platform_profile_device);
++}
++
++
+ static ssize_t fan_mode_store(struct device *dev,
+ 			      struct device_attribute *attr,
+ 			      const char *buffer, size_t count)
+@@ -354,11 +454,12 @@ static ssize_t fan_mode_store(struct device *dev,
+ 	if (value >= 3)
+ 		return -EINVAL;
+ 
+-	ret = lg_wmab_set(dev, WM_FAN_MODE, FIELD_PREP(FAN_MODE_LOWER, value) |
+-			  FIELD_PREP(FAN_MODE_UPPER, value));
++	ret = fan_mode_set(dev, value);
+ 	if (ret < 0)
+ 		return ret;
+ 
++	platform_profile_notify(platform_profile_device);
++
+ 	return count;
+ }
+ 
+@@ -368,11 +469,11 @@ static ssize_t fan_mode_show(struct device *dev,
+ 	u32 mode;
+ 	int ret;
+ 
+-	ret = lg_wmab_get(dev, WM_FAN_MODE, &mode);
++	ret = fan_mode_get(dev, &mode);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	return sysfs_emit(buffer, "%lu\n", FIELD_GET(FAN_MODE_LOWER, mode));
++	return sysfs_emit(buffer, "%u\n", mode);
+ }
+ 
+ static ssize_t usb_charge_store(struct device *dev,
+@@ -1049,14 +1150,20 @@ static int acpi_probe(struct platform_device *pdev)
+ 	if (ret < 0)
+ 		goto out_platform_device;
+ 
++	ret = lg_laptop_platform_profile_init(&pf_device->dev);
++	if (ret < 0)
++		goto out_platform_device;
++
+ 	ret = sysfs_create_group(&pf_device->dev.kobj, &dev_attribute_group);
+ 	if (ret)
+-		goto out_platform_device;
++		goto out_platform_profile_device;
+ 
+ 	battery_hook_register(&battery_hook);
+ 
+ 	return 0;
+ 
++out_platform_profile_device:
++	platform_profile_remove(platform_profile_device);
+ out_platform_device:
+ 	platform_device_unregister(pf_device);
+ out_platform_registered:
+@@ -1069,6 +1176,7 @@ static void acpi_remove(struct platform_device *pdev)
+ 	sysfs_remove_group(&pf_device->dev.kobj, &dev_attribute_group);
+ 
+ 	battery_hook_unregister(&battery_hook);
++	platform_profile_remove(platform_profile_device);
+ 	platform_device_unregister(pf_device);
+ 	pf_device = NULL;
+ 	platform_driver_unregister(&pf_driver);
 
-Since you need to serialize SET_REPORT and GET_REPORT anyway, we can use
-a preallocated buffer as v2 did. Sorry for the confusion.
+base-commit: c339f4010dea8b0d754f84ace70cd1b089878ef8
+-- 
+2.56.1
 
-> +
-> +=09ret =3D hid_hw_raw_request(hdev, LEGION_REPORT_ID, (u8 *)msg, set_siz=
-e,
-> +=09=09=09=09 HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
-> +=09if (ret < 0)
-> +=09=09return ret;
-> +=09if (!answer)
-> +=09=09return 0;
-> +
-> +=09memset(msg, 0, get_size);
-
-I am not sure why this is required.
-
-> +=09ret =3D hid_hw_raw_request(hdev, LEGION_REPORT_ID, (u8 *)msg, get_siz=
-e,
-> +=09=09=09=09 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
-> +=09if (ret < 0)
-> +=09=09return ret;
-> +=09if (ret < get_size || msg->report_id !=3D LEGION_REPORT_ID ||
-> +=09    msg->op !=3D op) {
-> +=09=09hid_dbg(hdev, "unexpected answer to 0x%02x\n", op);
-> +=09=09return -EIO;
-> +=09}
-> +
-> +=09*answer =3D msg->params[0];
-> +=09return 0;
-> +}
-> +
-> +static int legion_simple_command(struct legion_kbd *kbd, u8 op, u8 param=
-,
-> +=09=09=09=09 u8 *answer)
-> +{
-> +=09return legion_raw_command(kbd, op, &param, sizeof(param), answer);
-> +}
-> +
-> +static int legion_brightness_set(struct led_classdev *led,
-> +=09=09=09=09 enum led_brightness value)
-> +{
-> +=09struct legion_kbd *kbd =3D container_of(led, struct legion_kbd, led);
-> +=09u8 old =3D READ_ONCE(kbd->level);
-> +=09int ret;
-> +
-> +=09if (value > led->max_brightness)
-> +=09=09return -EINVAL;
-> +
-> +=09/* Before sending: the report of this set may come before we return. =
-*/
-> +=09WRITE_ONCE(kbd->level, value);
-> +=09ret =3D legion_simple_command(kbd, LEGION_OP_SET_BRIGHTNESS, value, N=
-ULL);
-> +=09if (ret)
-> +=09=09WRITE_ONCE(kbd->level, old);
-
-This is very fragile. Could you serialize legion_brightness_{set,get}()
-and legion_raw_event() with kbd->lock, rather than deferring the
-serialization to legion_raw_command()? Note that in this manner you'll
-need to add a lockdep assertion to the latter.
-
-Thanks,
-Rong
-
-> +
-> +=09return ret;
-> +}
-> +
-> +static enum led_brightness legion_brightness_get(struct led_classdev *le=
-d)
-> +{
-> +=09struct legion_kbd *kbd =3D container_of(led, struct legion_kbd, led);
-> +=09u8 value;
-> +=09int ret;
-> +
-> +=09ret =3D legion_simple_command(kbd, LEGION_OP_GET_BRIGHTNESS, 0, &valu=
-e);
-> +=09if (ret) {
-> +=09=09hid_dbg(kbd->hdev, "reading the brightness failed: %d\n", ret);
-> +=09=09return ret;
-> +=09}
-> +
-> +=09if (value > led->max_brightness) {
-> +=09=09hid_dbg(kbd->hdev, "brightness out of range: %u\n", value);
-> +=09=09return -EIO;
-> +=09}
-> +
-> +=09WRITE_ONCE(kbd->level, value);
-> +=09return value;
-> +}
-> +
-> +static int legion_raw_event(struct hid_device *hdev, struct hid_report *=
-report,
-> +=09=09=09    u8 *data, int size)
-> +{
-> +=09const struct legion_event *ev =3D (const struct legion_event *)data;
-> +=09struct legion_kbd *kbd =3D hid_get_drvdata(hdev);
-> +
-> +=09if (size < sizeof(*ev) || ev->report_id !=3D LEGION_EVENT_REPORT_ID)
-> +=09=09return 0;
-> +
-> +=09if (ev->event !=3D LEGION_EVENT_BRIGHTNESS &&
-> +=09    ev->event !=3D LEGION_EVENT_BRIGHTNESS_DOWN)
-> +=09=09return 0;
-> +
-> +=09if (ev->level > kbd->led.max_brightness) {
-> +=09=09hid_dbg(hdev, "brightness event out of range: %u\n", ev->level);
-> +=09=09return 0;
-> +=09}
-> +
-> +=09/*
-> +=09 * Only a change of the level is the hardware's own: the host's sets
-> +=09 * and Fn+Space are reported too, with the level already known.
-> +=09 */
-> +=09if (ev->level =3D=3D READ_ONCE(kbd->level))
-> +=09=09return 0;
-> +=09WRITE_ONCE(kbd->level, ev->level);
-> +
-> +=09/*
-> +=09 * hid-core calls this only after probe() has returned and not once
-> +=09 * remove() has started, so the LED is registered.
-> +=09 */
-> +=09led_classdev_notify_brightness_hw_changed(&kbd->led, ev->level);
-> +
-> +=09return 0;=09/* let hid-core handle the report as usual */
-> +}
-> +
-> +static void legion_stop(void *data)
-> +{
-> +=09struct hid_device *hdev =3D data;
-> +
-> +=09hid_hw_close(hdev);
-> +=09hid_hw_stop(hdev);
-> +}
-> +
-> +static int legion_probe(struct hid_device *hdev, const struct hid_device=
-_id *id)
-> +{
-> +=09struct legion_kbd *kbd;
-> +=09int ret;
-> +
-> +=09/*
-> +=09 * Keep the input devices hid-generic creates for this keyboard (whic=
-h
-> +=09 * sets the same quirk): without it the keyboard, its consumer keys a=
-nd
-> +=09 * its radio button would become one input device.
-> +=09 */
-> +=09hdev->quirks |=3D HID_QUIRK_INPUT_PER_APP;
-> +
-> +=09ret =3D hid_parse(hdev);
-> +=09if (ret)
-> +=09=09return ret;
-> +
-> +=09kbd =3D devm_kzalloc_obj(&hdev->dev, *kbd);
-> +=09if (!kbd)
-> +=09=09return -ENOMEM;
-> +
-> +=09ret =3D devm_mutex_init(&hdev->dev, &kbd->lock);
-> +=09if (ret)
-> +=09=09return ret;
-> +
-> +=09kbd->hdev =3D hdev;
-> +=09hid_set_drvdata(hdev, kbd);
-> +
-> +=09ret =3D hid_hw_start(hdev, HID_CONNECT_DEFAULT);
-> +=09if (ret)
-> +=09=09return ret;
-> +
-> +=09/* Keep the interrupt endpoint polled so hotkey reports always arrive=
-. */
-> +=09ret =3D hid_hw_open(hdev);
-> +=09if (ret) {
-> +=09=09hid_hw_stop(hdev);
-> +=09=09return ret;
-> +=09}
-> +
-> +=09ret =3D devm_add_action_or_reset(&hdev->dev, legion_stop, hdev);
-> +=09if (ret)
-> +=09=09return ret;
-> +
-> +=09kbd->led.name =3D "legion::kbd_backlight";
-> +=09kbd->led.max_brightness =3D LEGION_MAX_BRIGHTNESS;
-> +=09kbd->led.brightness_set_blocking =3D legion_brightness_set;
-> +=09kbd->led.brightness_get =3D legion_brightness_get;
-> +=09kbd->led.flags =3D LED_RETAIN_AT_SHUTDOWN | LED_BRIGHT_HW_CHANGED;
-> +
-> +=09return devm_led_classdev_register(&hdev->dev, &kbd->led);
-> +}
-> +
-> +static void legion_remove(struct hid_device *hdev)
-> +{
-> +=09/*
-> +=09 * Done via devm, the LED first. Without .remove, hid-core would stop
-> +=09 * the device before releasing devm resources: before the LED is gone=
-,
-> +=09 * and twice.
-> +=09 */
-> +}
-> +
-> +static const struct hid_device_id legion_devices[] =3D {
-> +=09{ HID_USB_DEVICE(USB_VENDOR_ID_ITE, USB_DEVICE_ID_ITE_LENOVO_LEGION_G=
-EN10_KBD) },
-> +=09{ }
-> +};
-> +MODULE_DEVICE_TABLE(hid, legion_devices);
-> +
-> +static struct hid_driver legion_driver =3D {
-> +=09.name =3D "hid-lenovo-legion",
-> +=09.id_table =3D legion_devices,
-> +=09.probe =3D legion_probe,
-> +=09.remove =3D legion_remove,
-> +=09.raw_event =3D legion_raw_event,
-> +};
-> +module_hid_driver(legion_driver);
-> +
-> +MODULE_AUTHOR("Ciro Pedrini <ciro.pedrini@gmail.com>");
-> +MODULE_DESCRIPTION("Keyboard backlight of Lenovo Legion laptops");
-> +MODULE_LICENSE("GPL");
