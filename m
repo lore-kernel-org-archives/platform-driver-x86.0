@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795881501;
-	b=fDiYMOu2xX2gfW4yeM1jG1oLwKHiZpNS37wXatGETj5F8cNRTuWtlSUg33oJiq82E2n1
-	 W2E5RntT4evGHqGx4QoLmI8+rlllOAIfcnV9vqAugvS/Io0tHAGvXlH9ntLsPVKV6mQe3
-	 DsKdqmqpfUR0Axuaq8U5dy14WxpWLi8fv9FfgQl09i1QmWPHTgZfhIhuAzOAkPyvzjYrY
-	 W7CTQ8bpEUVUdg2VETDKmu3IGJjpJYoEPQxIhW0NobfUdPBCiya7NnB08ikMgSasonstK
-	 8mdbmdqMs8NcoxsexlPGx1EpL5SGYH04X2knyGJzQ2jCHtjjKgfZ+mix/OzL2691CjA==
+	t=1795881952;
+	b=ejbR8uyZ+5RNpmbbLKlfvPjCLEQwhNPr+/xgFwWt2fmKr/YJrQzT+2PF+QNLkuCAtEtp
+	 M5W0Xqo8LGU1/QgJnnq5AQck4LTAqXJ5D9RNxQuU/9MZ/GNmZZxYMpg8/9wb5Az3jUxD0
+	 Utvq3y1PncCcgP3MLj4ik0PhD3aNs0EBAiOdTyk2oNc+1uMPqexgEK3OqqOQTt2aBgxwr
+	 IiSe7bBWMxLrixqiMB7eM3r9p3CaAGjI+etAsmWQRhWZyW2tAymRSmQlxSVSTbYIt1UMi
+	 aD1Y49630ZxCYaNVCMFD9e+QCK1QQS+4k71TLxKB6ebmQXCHsq7KNn0ZWH9hOLMCxwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795881501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795881952;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
 	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
 	 UI-OutboundReport;
-	bh=aBpSRTzRtZLA7rSrCM2ZtPpbQyLYgMRUQ8NlbRihjn0=;
-	b=mIlJeWcm0YOdHdxBNCxFgfg7EDX3LWO3MTMBVJeJV611CH1sVqW4zWn731h51dDAvYbu
-	 IT43ChAT+SFrSfr7FI1+tpWeltFeHdgS6+yRs51MUeS/jzFeCe4QTZ/yUVstwt9M/z2D9
-	 GTsFfDZAbzROfUfKzshze2W92NTbvbqPFJ2FKFUnE5TLp+1WdZRz2PeexLRgfFYzgYYyk
-	 wRKx7yNdmDUnKZ9NfVD+Zp6W5sEbzTDDR2PwcVmAQkhp7URU0W+cBPuSwtVKn7jougJW4
-	 fBfnpn+B+Cuu9ego0A6DqhmAwDpPOhZV589Tf8ln63LcatDOF+jbAP5mZ8HMIhUgOjw==
+	bh=lcoH3yI0uHH8hb5GdapZ+cjDHBttXTymWOGdrX48sfY=;
+	b=QFiFiGkspL4bEJo4E0zxSlsIh6+AQ6zAeN+vdPigcp84IOEwe1QnyMX1BcvRnF4Prasn
+	 QaqohxYPj2iJtYhEsmxaB0AmM54MJM95W4julzQEtTG/9+Sc8uUFVV4yOu7KJwMemgJ8z
+	 Ia+TPO2M037gaS/CiVUl5mGFLnlMMTkAISjcK3pmdiuZtn6eqaMElDEZ0xSpUcUqfi2s9
+	 KETssXuc6KrXuYt1cEy4BEDpr11gW3OBS7jzl/AYzsJYwBCN8vOLwerV6ZXj2uiE9ATf6
+	 CzQB1WvRwQg+XNrsg2d90ivKrT0VJIEN8CHtX0bRd7CILJi4Ga1ixPWFkBQtQUNPL0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmx.de;
 	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=sO928kBm;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=UcHwordB;
+	arc=none smtp.remote-ip=212.227.15.18
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9841B606A324
-	for <platform-driver-x86@vger.kernel.org>; Sat, 28 Nov 2026 15:58:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9841B606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD18606A332
+	for <platform-driver-x86@vger.kernel.org>; Sat, 28 Nov 2026 16:05:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FD18606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=sO928kBm
-DKIM2-Signature:  i=1; m=1; t=1795881498;
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=UcHwordB
+DKIM2-Signature:  i=1; m=1; t=1795881949;
  mf=PFdfQXJtaW5AZ214LmRlPg==;
  rt=PHBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnPg==;
  d=gmx.de;
- s=s31663417:rsa-sha256:ivf4QKkYPiWC9s5siuNFYX40OidX
-   GL6CtOZD6NpVcjpjifLzUOzQHNDxR5vjn2kOjuvDrky0nnVy6kdOzkxQkgH79bX0epgA1baEMoi
-   ZgNqYo5+GoP7X9ere+yTOH15QzTytNid4VwNzfU9pjq+V0RBtbYABOe8Su8Y0wMHM2cRERVRR5c
-   rimXb+ZM2z+rq0yknhjeF80GBytz/g99GWMUVtxOt2JIBlpa7O6UFELC/85fnlTqHd5guZE6lxa
-   qAd2KxiUpKh2ROI4HcJkn75OkNdUPklZa4NrqXNHaLVGNvZZc0ZIdXan3v4al/P4pygLcapWmC7
-   97jFvizj7LamcA==;
+ s=s31663417:rsa-sha256:eDhQdS34OABrgLk8ekK8HtceQgqW
+   7PqQ3javbS2YAQ8pBBg6IAKhNMziMtU34hDzeo/MFElAZG3l+b9ID542fsR7T8Z7DBCvIHDYhZU
+   Ajmkg8kqr8mtmv7HYzAJwMLtknRAhiJrU6XI4XDadxMJgJeiCIlZyrR5WVhWJd/z770nKnbelQT
+   0nUE6/hvxV0VsSsQMyECHGq8MvMDLaYHcO7RSQz6EsDZmkZOlS3B1CoXmuCwqHEK/DOQJzAuKbE
+   Pe203nbPFx+tczbkpsjnAIeAY1f6QoBU3ahmKXtey7YqYJvlXfTcnE1vALhP8MYJLviInhZBmLQ
+   ydtKORqFUD06yQ==;
 Message-Instance:  m=1;
  h=sha256:
-   /5w37pfeBiPQkDZV33A4wJGx4fGYUoFY1TWl53k3dws=:
-   p1EcqDoCA5/qa6S0Zzn6c152PKNMyZp40j2S3u7qOjk=,
+   ws0eAwTsrehXjCkN9HARAWmq1kCB568IeGpQkmLOdkg=:
+   +KNKkxEV6CjqDoo92zE3i4uGONMePSpmSJG0cUX/0M8=,
   sha512:
-   8/LIUSdsWvP6e3fSvI0xIQchZou7Mu56T6aziRqcEth+rgBsAJ04lyG7FNq+t6tcANUtDWY9KRKeVdneTvx/Hg==:
-   +XYvl46CBneucIR2YjRaeyriOliKKBAwyBgBZLIf9PSHxuvBHywT2ofUSak/FGTONsIteiT92FtLoNuBBkvfnw==;
+   J2d75NA871A18gBQ7XZoR+9xBp1vDKztWh+2DAKGq50AeSliQMvZd0CB4zpaxuNQW6Ev2vpKtJCBUjCBQxy8hw==:
+   sjLG8VVYV3Ej+8cgM33W3IRIFb2Rq/jA1Z86FOBXj2/Fm/XXW7IC6NuUBcqpIBMKhCt7hwM1LQkd7B2f6dY78Q==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1795881458; x=1796486258; i=w_armin@gmx.de;
-	bh=aBpSRTzRtZLA7rSrCM2ZtPpbQyLYgMRUQ8NlbRihjn0=;
+	s=s31663417; t=1795881936; x=1796486736; i=w_armin@gmx.de;
+	bh=lcoH3yI0uHH8hb5GdapZ+cjDHBttXTymWOGdrX48sfY=;
 	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
 	 References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:cc:content-transfer-encoding:
 	 content-type:date:from:message-id:mime-version:reply-to:subject:
 	 to;
-	b=sO928kBm+ESLwa2hIZvZ2KINO0uPdJ/5bPNKb+SlPm66oDBU/PB527B5Gp8d8519
-	 0kjThYM7Dln+0bBq2mwGsKRDGZw9Bzs4shYF3FGCGIZjXUfZmKpdaySa9jxxbAIq+
-	 cthXn3UC8DKbHroKG36cNya3BDM15ZP9jp4DG6njWBh5BcSyc1bVnzM9TeYYUpX4C
-	 zqOflGbw5lewmSSW5V8jvUhAejNsHigXDC6zKyDyWP5JFalr5VlsP6iOxiPl5keMK
-	 tR5Tw0hghZcvPcEmIgKelfNuCl5SD2XnqUEqgTFI7+N65gU/XU9o6uEoj13nBWpgj
-	 vQavtdIYJYSaHMQjLA==
+	b=UcHwordBFMszRtfdWuRp/UxevH4xOcFqPLEfo3ba4d5vYuJNVJwVY7KbMVGBMB7S
+	 oRvRPtMWbpFVpmL4xeavKJ5AypA9UhiRnp0VaDgdubtFjkjhpQuccB1ILRtV/oEA2
+	 XXGx9Ekch6psZldoZcHY6RvSlQF2N+V+H2wsxQ5LUsDdnnwbDAFGRpi7axHfkyjk/
+	 Y9ZXQuaLOTi2AUlfOxCe6NHXlBWy63fYk2Ny4IiTFsrun4RW4UpiNxnynxnJvaK+7
+	 /IGaLMSkME4g+9ul7vQI27rvISCXX5QbC6NmFUMIoC6c7pIcVqPbppNHbrJykSlGG
+	 Ts92Xnjpq5bkk/Op7A==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MNKm0-1xqUTw29U2-00R7bF; Sat, 28
- Nov 2026 16:57:38 +0100
-Message-ID: <e622b541-49fd-48ce-87dd-62cb94f8f068@gmx.de>
-Date: Sat, 28 Nov 2026 16:57:36 +0100
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1N79uI-1yZyBH3mDk-00tv9t; Sat, 28
+ Nov 2026 17:05:36 +0100
+Message-ID: <f84eb81a-7072-4280-8731-7d1639f09cb8@gmx.de>
+Date: Sat, 28 Nov 2026 17:05:33 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -82,8 +82,7 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] rust: wmi: add Driver trait, Adapter and implement
- RegistrationOps
+Subject: Re: [PATCH v2 4/4] rust: wmi: add Buffer and Device::invoke_method()
 To: nick42d@gmail.com, Miguel Ojeda <ojeda@kernel.org>,
  Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
  =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
@@ -96,337 +95,313 @@ To: nick42d@gmail.com, Miguel Ojeda <ojeda@kernel.org>,
 Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
  platform-driver-x86@vger.kernel.org
 References: <20261127-rust-wmi-v2-0-5bfafabd6a6e@gmail.com>
- <20261127-rust-wmi-v2-3-5bfafabd6a6e@gmail.com>
+ <20261127-rust-wmi-v2-4-5bfafabd6a6e@gmail.com>
 Content-Language: en-US
 From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <20261127-rust-wmi-v2-3-5bfafabd6a6e@gmail.com>
+In-Reply-To: <20261127-rust-wmi-v2-4-5bfafabd6a6e@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:5qCCUbtCUS9xi5lhQnvjRQf/cTNHWPjpZIGsBIg9KekXy/venIs
- 6DbwGHhyC9rqvPs26KPLQeQIxscE+1LuaAbKqGiDVG1JW94PDGK0i0zp5LN0yBJTBcP0Lof
- n6kQ9WhJ/3+rqMDKe5hr60OaljmmwHpPCF0B/hJfua6zDiySeRaJ1KwM0VBGa3MyZKs5Q4f
- OYCcvr8w2Uv2UYdM5VCbQ==
+X-Provags-ID: V03:K1:tGNhOVhXIVfrOHDMsDZchYOGGeJ02841//c426Qr4cr0FXGXrQr
+ xZjOEauyhKmiLScdN3GtoVdfd2h7dSxUdUTTA4Lak2gryo2sVT8aORIatqHOQE2E1vtDtUt
+ ayoffEE0jFLFawzLBaCKr4iJbpihpmfx2tuyef36mcMHlqhTqnzTfl1yYR4jE8tlizpqRmU
+ 9wEQXuTiBZHjyI6hi2Z6Q==
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:kxySkWsEmEg=;XmlmzLX4CzvjL3jbiRKK2hI+89s
- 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
+UI-OutboundReport: notjunk:1;M01:P0:aIoafxbvkgs=;2mQ8m43O2EDp2d+brNButFDujik
+ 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
+ EBs=
 
 Am 27.11.26 um 12:02 schrieb Nick Dowsett via B4 Relay:
 
 > From: Nick Dowsett <nick42d@gmail.com>
 >
-> - Implements the `wmi::Driver` trait.
-> - Adds adapter implementing `driver::DriverLayout` and
->    `driver::RegistrationOps` - `wmi::Adapter<T: Driver>`.
-> - Adds `wmi::Registration<T>` type alias for convenience.
+> - Adds safe `wmi::Buffer` RAII abstraction wrapping an owned
+>    `struct wmi_buffer`.
+> - Implement `Device::invoke_method()` - safe abstraction for
+>    `wmidev_invoke_method`.
+> - Also implement `Sync` for `Device<device::Bound>`.
 >
 > Signed-off-by: Nick Dowsett <nick42d@gmail.com>
 > ---
->   rust/kernel/wmi.rs | 127 +++++++++++++++++++++++++++++++++++++++++++++=
+>   rust/kernel/wmi.rs | 101 +++++++++++++++++++++++++++++++++++++++++++++=
 +++++++-
->   1 file changed, 125 insertions(+), 2 deletions(-)
+>   1 file changed, 100 insertions(+), 1 deletion(-)
 >
 > diff --git a/rust/kernel/wmi.rs b/rust/kernel/wmi.rs
-> index f7fbde29177b..235c4a2cef6a 100644
+> index 235c4a2cef6a..3cd5bed6066f 100644
 > --- a/rust/kernel/wmi.rs
 > +++ b/rust/kernel/wmi.rs
-> @@ -8,15 +8,138 @@
->       bindings,
->       device,
->       device_id::RawDeviceId,
-> +    driver,
-> +    error,
->       prelude::*,
->       sync::aref::AlwaysRefCounted,
-> -    types::Opaque, //
-> +    types::Opaque,
-> +    ThisModule, //
+> @@ -17,7 +17,9 @@
 >   };
 >   use core::{
 >       marker::PhantomData,
->       ptr::NonNull, //
+> -    ptr::NonNull, //
+> +    ops::Deref,
+> +    ptr::NonNull,
+> +    slice, //
 >   };
 >  =20
-> +/// Type alias for [`driver::Registration<Adapter<T>>`], the registrati=
-on of
-> +/// a WMI driver wrapping a [`struct wmi_driver`].
-> +///
-> +/// When this struct is dropped the driver will be unregistered.
-> +///
-> +/// [`struct wmi_driver`]: srctree/include/linux/wmi.h
-> +pub type Registration<T> =3D driver::Registration<Adapter<T>>;
-> +
-> +/// WMI driver trait.
-> +///
-> +/// Drivers must implement this trait in order to register a WMI driver=
-.
-> +///
-> +/// # Examples
-> +///
-> +/// ```
-> +/// # use kernel::{device::Core, prelude::*, wmi};
-> +/// struct MyDriver;
-> +///
-> +/// kernel::wmi_device_table!(
-> +///     MY_DRIVER_WMI_TABLE,
-> +///     [wmi::DeviceId::new(c"00000000-0000-0000-0000-000000000000")]
-> +/// );
-> +///
-> +/// impl wmi::Driver for MyDriver {
-> +///     type Data<'bound> =3D Self;
-> +///     const ID_TABLE: wmi::IdTable =3D &MY_DRIVER_WMI_TABLE;
-> +///
-> +///     fn probe<'bound>(
-> +///         _dev: &'bound wmi::Device<Core<'_>>,
-> +///     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-> +///         Err(ENODEV)
-> +///     }
-> +/// }
-> +/// ```
-> +pub trait Driver {
-> +    /// The type of the driver's bus device private data.
-> +    type Data<'bound>: Send + 'bound;
-> +    /// The table of WMI device IDs supported by the driver.
-> +    const ID_TABLE: IdTable;
-> +    /// The `probe` callback is called when the WMI driver is bound to =
-a matching WMI device.
-> +    /// Allocating driver-specific data structures and initializing int=
-erfaces to other kernel
-> +    /// subsystems should normally be done in this function.
-> +    fn probe<'bound>(
-> +        dev: &'bound Device<device::Core<'_>>,
-> +    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound;
-> +}
-> +
-> +/// Adapter to allow [`Driver`] to be used with [`driver::Registration`=
-].
-> +pub struct Adapter<T: Driver>(T);
-> +
+>   /// Type alias for [`driver::Registration<Adapter<T>>`], the registrat=
+ion of
+> @@ -229,6 +231,11 @@ unsafe impl Send for Device<device::Normal> {}
+>   // - All methods on `&device::Device<Normal>` are thread safe.
+>   unsafe impl Sync for Device<device::Normal> {}
+>  =20
 > +// SAFETY:
-> +// - `wmi_driver` is a C struct.
-> +// - Since `T` is a driver, `T::Data` is by definition the type of its
-> +//   device private data.
-> +// - `wmi_driver` embeds a `device_driver` at offset `DEVICE_DRIVER_OFF=
-SET`
-> +//   as per `core::mem::offset_of!()`.
-> +unsafe impl<T: Driver> driver::DriverLayout for Adapter<T> {
-> +    type DriverType =3D bindings::wmi_driver;
-> +    type DriverData<'bound> =3D T::Data<'bound>;
-> +    const DEVICE_DRIVER_OFFSET: usize =3D core::mem::offset_of!(Self::D=
-riverType, driver);
-> +}
+> +// - As per `&Device<Normal>`, but `&Device<Bound>` also has the method=
+ `invoke_method()`,
+> +//   which wraps the internally synchronised `bindings::wmidev_invoke_m=
+ethod()`.
+> +unsafe impl Sync for Device<device::Bound> {}
 > +
-> +// SAFETY: It's always valid to unregister a registered `wmi_driver`.
-> +unsafe impl<T: Driver> driver::RegistrationOps for Adapter<T> {
-> +    unsafe fn register(
-> +        reg: &Opaque<Self::DriverType>,
-> +        name: &'static CStr,
-> +        module: &'static ThisModule,
-> +    ) -> Result {
+>   // SAFETY:
+>   // - By the type invariant, all instances of `Device` are reference-co=
+unted.
+>   // - Increments to the reference count keep the object alive in memory=
+ at least
+> @@ -258,6 +265,71 @@ fn as_raw(&self) -> *mut bindings::wmi_device {
+>       }
+>   }
+>  =20
+> +impl Device<device::Bound> {
+> +    /// Calls `wmidev_invoke_method`.
+> +    ///
+> +    /// # Examples
+> +    ///
+> +    /// ```
+> +    /// # use kernel::{device::Bound, prelude::*, wmi};
+> +    /// const METHOD_ID: u32 =3D 0xB105;
+> +    /// const METHOD_ARGS: [u8; 1] =3D [0];
+> +    /// fn method_returning_u32(wdev: &wmi::Device<Bound>) -> Result<u3=
+2> {
+> +    ///     let output: wmi::Buffer =3D wdev
+> +    ///         .invoke_method(0, METHOD_ID, &METHOD_ARGS, size_of::<u3=
+2>())?;
+> +    ///     let output_as_bytes: [u8; 4] =3D output
+> +    ///         .get(..size_of::<u32>())
+> +    ///         .and_then(|buf| buf.try_into().ok())
+> +    ///         .ok_or(ENODATA)?;
+> +    ///     let output_u32 =3D u32::from_le_bytes(output_as_bytes);
+> +    ///     dev_dbg!(wdev.as_ref(), "WMI output: {}\n", output_u32);
+> +    ///     Ok(output_u32)
+> +    /// }
+> +    /// ```
+> +    #[inline]
+> +    pub fn invoke_method(
+> +        &self,
+> +        instance: u8,
+> +        method_id: u32,
+> +        input: &[u8],
+> +        min_output_size: usize,
+> +    ) -> Result<Buffer> {
+> +        let mut out_buf =3D bindings::wmi_buffer::default();
+> +        let in_buf =3D bindings::wmi_buffer {
+> +            length: input.len(),
+> +            // NOTE1: Even if the input slice is empty, this will creat=
+e a dangling pointer
+> +            // rather than a null pointer as Rust references are always=
+ non-null.
+> +            // NOTE2: The input parameter to wmidev_invoke_method is ex=
+pected to be read-only,
+> +            // however, we cast to a mutable pointer here purely to mee=
+t the type definition of
+> +            // `wmi_buffer`.
+> +            data: input.as_ptr().cast_mut().cast::<c_void>(),
+> +        };
 > +        // SAFETY:
-> +        // - It's safe to set the fields of `wmi_driver` on initializat=
-ion.
-> +        // - All set fields meet the invariants of `wmi_driver`.
-> +        unsafe {
-> +            // SAFETY: `name` is valid for the static lifetime.
-> +            (*reg.get()).driver.name =3D name.as_char_ptr();
+> +        // - By type invariants, `self.as_raw()` points to a valid, liv=
+e `wmi_device`.
+> +        // - `out_buf` and `in_buf` are pointers to valid, live `wmi_bu=
+ffer`s.
+> +        // - `in_buf` contains a pointer to an allocation behind a Rust=
+ reference (which therefore
+> +        //   lives as long as this method call) with length less than o=
+r equal to the allocation
+> +        //   size, or contains a dangling pointer with length 0.
+> +        // - The allocation in `in_buf` will not be mutated - the C imp=
+lementation declares the in
+> +        //   parameter as const.
+> +        let status =3D unsafe {
+> +            bindings::wmidev_invoke_method(
+> +                self.as_raw(),
+> +                instance,
+> +                method_id,
+> +                &raw const in_buf,
+> +                &raw mut out_buf,
+> +                min_output_size,
+> +            )
+> +        };
+> +        error::to_result(status)?;
+> +
+> +        // INVARIANT: `wmidev_invoke_method` was confirmed to succeed. =
+On success
+> +        // it returns a `wmi_buffer` satisfying `Buffer`'s invariants, =
+which we
+> +        // hand to the caller as the new owner.
+> +        Ok(Buffer(out_buf))
+> +    }
+> +}
+>   impl<Ctx: device::DeviceContext> AsRef<device::Device<Ctx>> for Device=
+<Ctx> {
+>       #[inline]
+>       fn as_ref(&self) -> &device::Device<Ctx> {
+> @@ -274,3 +346,30 @@ fn as_ref(&self) -> &device::Device<Ctx> {
+>           unsafe { device::Device::from_raw(&raw mut (*self.as_raw()).de=
+v) }
+>       }
+>   }
+> +
+> +/// An owned, 8-byte aligned output buffer.
+> +///
+> +/// # Invariants
+> +/// - `self.0.data` is a pointer to an 8-byte aligned owned buffer of l=
+ength
+> +///   at least `self.0.length` and freeable with `kfree()`.
+> +pub struct Buffer(bindings::wmi_buffer);
+> +impl Deref for Buffer {
+> +    type Target =3D [u8];
+> +    #[inline]
+> +    fn deref(&self) -> &[u8] {
+> +        if self.0.length =3D=3D 0 {
+> +            return &[];
+> +        }
 
 Hi,
 
-can drivers set driver.probe_type =3D PROBE_PREFER_ASYNCHRONOUS? If no the=
-n please
-set it here is possible.
+this might not be necessary, because an empty WMI buffer from the subsyste=
+m will
+never contain NULL for .data, instead said field will be set to ZERO_SIZE_=
+PTR.
+
+> +        // SAFETY: By the type invariant, `self.0.length !=3D 0` guaran=
+tees `self.0.data`
+> +        // points to an owned buffer of length at least `self.0.length`=
+.
+> +        unsafe { slice::from_raw_parts(self.0.data.cast::<u8>(), self.0=
+.length) }
+> +    }
+> +}
+> +impl Drop for Buffer {
+> +    #[inline]
+> +    fn drop(&mut self) {
+> +        // SAFETY: By the type invariant, `self.0.data` is exclusively =
+owned and
+> +        // freeable with `kfree()`.
+> +        unsafe { bindings::kfree(self.0.data) };
+> +    }
+
+This is wrong for WMI buffers used as input for wmidev_invoke_method(), be=
+cause the data
+might be statically allocated. I suggest that you keep struct wmi_buffer i=
+nternal and
+instead return a KBox<[u8]> from invoke_method().
+
+IMHO struct wmi_buffer only exists because C does not define a standard sl=
+ice type,
+so there is no reason for exposing struct wmi_buffer as a separate public =
+rust type.
 
 Thanks,
 Armin Wolf
 
-> +            // SAFETY: This callback will only be called with a pointer=
- to a `wmi_device`
-> +            // valid for the lifetime of the callback.
-> +            (*reg.get()).probe =3D Some(Self::probe_callback);
-> +            // SAFETY: `T::ID_TABLE` is valid for the static lifetime.
-> +            (*reg.get()).id_table =3D T::ID_TABLE.as_ptr();
-> +            // Per the documentation, new WMI drivers should be allowed=
- to be instantiated
-> +            // multiple times (see `Documentation/wmi/driver-developmen=
-t-guide.rst`).
-> +            (*reg.get()).no_singleton =3D true;
-> +        }
-> +
-> +        // SAFETY: `reg` is a valid `wmi_driver`.
-> +        error::to_result(unsafe { bindings::__wmi_driver_register(reg.g=
-et(), module.as_ptr()) })
-> +    }
-> +    unsafe fn unregister(wdrv: &Opaque<Self::DriverType>) {
-> +        // SAFETY: `wdrv` is a valid `wmi_driver` previously registered=
- with `register()`.
-> +        unsafe { bindings::wmi_driver_unregister(wdrv.get()) };
-> +    }
 > +}
-> +
-> +impl<T: Driver> Adapter<T> {
-> +    /// C wrapper for [`Driver::probe`] function to use it as a C funct=
-ion pointer.
-> +    ///
-> +    /// # Safety
-> +    /// - The caller must ensure that `wdev` is a pointer to a `wmi_dev=
-ice` valid for
-> +    ///   the lifetime of the callback.
-> +    unsafe extern "C" fn probe_callback(
-> +        wdev: *mut bindings::wmi_device,
-> +        _context: *const c_void,
-> +    ) -> c_int {
-> +        // SAFETY:
-> +        // - As per the safety requirement for the function, `wdev` is =
-a pointer to a
-> +        //   `struct wmi_device` valid for the lifetime of the callback=
-.
-> +        //   This is the definition of the Core and CoreInternal marker=
- lifetime.
-> +        // - `Device` is `#[repr(transparent)]` over `struct wmi_device=
-`.
-> +        let wdev =3D unsafe { &*wdev.cast::<Device<device::CoreInternal=
-<'_>>>() };
-> +        let data =3D T::probe(wdev);
-> +        // As per the C driver subsystem documentation, the return type=
- of a driver
-> +        // probe callback is 0 on success or a kernel error code on fai=
-lure.
-> +        error::from_result(|| {
-> +            wdev.as_ref().set_drvdata(data)?;
-> +            Ok(0)
-> +        })
-> +    }
-> +}
-> +
->   /// IdTable type for WMI drivers.
->   pub type IdTable =3D &'static dyn crate::device_id::IdTable<DeviceId, =
-()>;
->  =20
-> @@ -140,7 +263,7 @@ impl<Ctx: device::DeviceContext> AsRef<device::Devic=
-e<Ctx>> for Device<Ctx> {
->       fn as_ref(&self) -> &device::Device<Ctx> {
->           // SAFETY:
->           // - By the type invariant on `Device<Ctx>`, `self.as_raw()` i=
-s a valid pointer to
-> -        //   a `wmi_device which embeds a `device`.
-> +        //   a `wmi_device` which embeds a `device`.
->           // - If you have a reference to a `Device<Ctx>`, then the refe=
-rence count must be
->           //   non-zero.
->           // - If you have a reference to a `Device<Ctx>`, it is either:
 >
