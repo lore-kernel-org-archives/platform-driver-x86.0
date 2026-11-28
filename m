@@ -1,101 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795856818;
-	b=4/2No3Q1qpoAG969/ENaVTybny+Ld/YAzs2vm2aINFwwy113HW9XbZJu+4bGKPTEDvOA
-	 V+PbcNhDRrX/cs4ZUh3Sm8DdOjVwA1TwWNRO9n4NL1CNz3WmbXtRMnai2XlhSNBIwkalz
-	 xFisY7P8ZNjRPGILuIQCqR1Xskx0jkxqwU/fNNxDTOWIi9+vEABgpAFWNxZGe5aZAeXD8
-	 4sWt3MKa7GBo38LaLPRZ/lwtL9QBjWxon7Q6+Bwywi+oCGXZ2teIYWVA6WA/bpHmrmSjy
-	 Om/rBg3fch7K92DLjUEQ9CI1P1tvckLGwXd7ZFHp3jjv5gb+qhVJRGqo7LNxqoecsWQ==
+	t=1795867584;
+	b=I76Jp2hC5AOz3SGZA+qMyuXoIoM89ZmbVEtDPUD+XsbeD4LJ4gEVZ1BJTASlAHd9tuM8
+	 48of9toj/qssUPUmFS68jo7hBtJi/YLgHWghXIx+iPWVW8Inb7zVD8znSpha5Vlm3Xbhk
+	 yO1nMElg+aFqwVkE/WQ9oJsWpM33ZnE7Dp+TwSeci8SoSfHhlHGl51oF26npR7dtzeZJ/
+	 yt1l5Cijk3PVfKVJYF1TgqduWDkdpVY6ZfVM0c6Kffpt0OeQ/ESJ2NI6DaZUzbjWedNB9
+	 54tlljLlWUW3CcetOOwitMgJgH0ZPNHQ8bQ149k/IOeBJY/t3xycR8QFxZ4X2/6eYVA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795856818;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=3KZMhHVudSgH6FvoJlpFx5uX5FvI2hkrvPQY8rUrZ5g=;
-	b=CV097Rp1XP41a+xFfeGpbUfTZxJkD4Q4obFw9EiWH7DsuBiGnfcC8aX9314HUIiJEo9E
-	 76h31T/UkCauy7I0LDBqkUNMOcVZ7m8tCL6ZVozaj1+roEd96R9UeZV2IgGfkK5MLCZqg
-	 M5dX0KVa1nJWLFjlLWiIDtIJymKoDE7hkZC8Q8LtH4CIQ8YnZxKMKUbqQ7n8N0UYAL8sO
-	 lpi/hHfc3h8SM106RCuHKYMEEYxScrSj7IwYx3BgGLFWmSrDPw0P30Yp2QKtgBpTjGmHg
-	 A2cTJAU12hCeFm3DRd86y0dAiPLDG+0hIvUCd8SRLs8UVw8R2VHkJU9kqMvVj9VT+Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795867584;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=/MIE4vq/FN1EOjs/5ETTx4Jr3QdxYFZf+qhT2RjGEv4=;
+	b=hk8G6gVXmfK2LheNZEI9sNR7I20LP9sjAGaVPCJFKjd9rVfLNwMIYJHFM9C2Icmt6NBg
+	 MNN8S9feG3klnMshsIVlAqDH0GOyD+UR5e9ZHUPeaai3uCbmxYhclGlRQjhN03d32G6xo
+	 yUYXQLEMMFs27VP7si0l6W//5ePy7WHosWr5ZVEFZ0RQozJgxqPrP5hmQ6m5Sq0HPHMCu
+	 hMvg0bDCbl7nAiJgQYTOLDQanWKamwyFNKn6xiI2Mogr91Ewpxzyd4jzl0EMAjgV4kdCh
+	 i/uDtHCjU7lZDCRiLskj2XfRZTq1Lr8KBKG4kdCpRUFErjbw/7MmB7NvSZuplYNZbaQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kY2TjtuE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=hf8Gq6X1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D23F606A324
-	for <platform-driver-x86@vger.kernel.org>; Sat, 28 Nov 2026 09:06:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D23F606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC7A606A321;
+	Sat, 28 Nov 2026 12:06:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC7A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kY2TjtuE
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-6ddef424972so7046991eaf.3
-        for <platform-driver-x86@vger.kernel.org>; Sat, 28 Nov 2026 01:06:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795856817; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QXu1UzUDRKDUrK0kwChMjIHVxeC++AB6LcGNr1UDhbY4rsQrAm9xMpCGxyFaVPVTGO
-         d5jxWUFl68FTGfaur88FNLiGrIvKQ/WDjRlUdW77vcaf+DEw6h3cxIgdCwTmHXxfbtKj
-         EO2Mg1pRHeCNlRkeUtKCYPxEGwSk+s6GNod3psFx2TfLF2TKVT8m+FZWwTYJghsMn9Nz
-         Uc1PpF+MzOTMs0QXHgTO8cEtphKDcFJN5t3nwpKNnG7l/MN+opQdXjpo+t+wPcrEgvSl
-         hYXgpcPwECi1jim/3Q7jo6UJrPXBeYnBOe4ClW5kU0tF/sdeUVdBp0M1OyYumgLXnWKN
-         LQzw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=3KZMhHVudSgH6FvoJlpFx5uX5FvI2hkrvPQY8rUrZ5g=;
-        fh=Txbx4NA+deNrLdU+Z/97zO+oWpLyZsOU4MkmwgRU8Qw=;
-        b=q/vtVgtNFYUoy3yZ9SfdPs1PHJVhAGew03mx5bqk1YG77JhpT6z0lO6KJz8ZDcAfC/
-         WlFnyWTep+DIdrOxb5TcZtef6YCVbYA5ukKMvqeQq9P38A5578qstCc8ovJ5KNCjV7DU
-         JesQvGQssoOEpNfbZXmMxv3Dq5ws4DcyU/8pvCPvzL5TDhAOpfpfi4G6AFv1pIG22b/f
-         3vQ2sgj8dII1oH50XzehmHUHAAon2/wcWDDxufs0XbVy0TGdgmgeNRmC1l8IXt1t4WX2
-         rVJfSHqa3zCy2B07p9OzyDv8/oEKRrZQp/wNtrhhcky7mVSgg72uyu+idFes9fiLOXqr
-         cuIw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795856817; x=1796461617; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3KZMhHVudSgH6FvoJlpFx5uX5FvI2hkrvPQY8rUrZ5g=;
-        b=kY2TjtuEqvQxp7S16LVnFjkKt0amS7WrgIC3tSG8+bj57MuWbzfAo5kcj6Zpbp9dyA
-         yUBxNMPN9UYF3frksTlfpCXxH/GMUghEcRNPFrrokD3mIWu+B3E9ANu7SwvCCc/mSFqU
-         SbBSXfGJNLq+eHSZRhVCZ1/JzSY7cjr4zJmmiLD2GFWbSGBD14YJak+g7FtTjsx4e4vg
-         QO/3TvfA5T/agkVRCb02+N9F+sGWno5OwpfNB2vzA5RAtLtgRJ/mr7rZ6wodO3cV/vhA
-         n3HYkpDpPiW4FdyWKIJdHOYd1NFzd1Cjnpju7Mc6ZfPbttZSIqdK2aqeg/gEiCIUkJLy
-         aGoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795856817; x=1796461617;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3KZMhHVudSgH6FvoJlpFx5uX5FvI2hkrvPQY8rUrZ5g=;
-        b=GXuVqTakstajxNz6ekdmdxtYt7OcjPowluK5LTTwNIOiPew735ILaEN0LZrokBYkKC
-         069P1AGbQXTDBMfNZoE2LWl1s3ImH125w6RwOEMyTMWSbaQfQhHcelHFRVPBj886lG0d
-         fSpQHDz18OXs3BMGi2uxlHph9n6dZ07f18/MpWxYx8vLVoidCCU6PTLfbMZSMoOEVIO6
-         W7zeSfEvJwdDyZLtuJG67IkyleShlbn4SHHgtL6f57SO6/8GFB6BoNO2MCVNufs8ZxqA
-         Pe3dTOUEA/DszVwT/ac58DExGxYBCgo02+wYgrrLJJpHtViw3NVorwCjYGHj9jthdQdW
-         GW5w==
-X-Forwarded-Encrypted: i=1; AL+hErEqI5XzBR/JAahBU0uHlZBdKSaB3pIPAiOwlEwdZM9cDbbeR4akMV7EPIFBop3EREluwCQTcT/xaTatHg+fw5nrxt1s@vger.kernel.org
-X-Gm-Message-State: APuU4Z81bhmYlx+nCvebiJTFG2U5eX+iOqbVCjhm5WlVO5hWRohPA6VE
-	uJkSGSGbfFQh0NN67YmhoTes5sY8jYDZQXoSnS4udCAn0mQZQgCWfNuQ92iAU0GNqfC84kzgGSz
-	9tVrOxOvFibxYfHOiLKsvxQdHjiEOf9w=
-X-Gm-Gg: AZFdTZdOuo0XYh2avrhGbqh1XuC3N8ZJGtdxjYMmeO80Cy50itIoeKQ6eysT/AHdcgi
-	eXNukAqS7SBjxGjwoiTlzCbyKP5Rmc/AFK7p2vO+mp9Pujtbpn8sXAKy/QQno29SKLypbf7hknU
-	aa6Vo/xE4hqP5QyJL3OK406gRR5OALZCu8ckGSWQ1gNPcaLo7zf0WLeRTTOVPy5LVeF2ECE7K8X
-	vOz+wxY5t7dvupgfCyhTL9kwgU1gRMKbGXRyxWotvtmtxmelPSVC6UO351kbjWQq0X7THocY846
-	MyUolMukKIkhHgr4I06fTt+ZceHXvZ5TiW/ZdzVHySUncuYAVnmCACaVTdpkKFHxS94wAiyCkrL
-	MRsaaVup9zB4KTov+dYa4Roc+LLeMDdWg3vSY+3Q7OKvZ2reGXL7a9rmoounY1f+uvQ==
-X-Received: by 2002:a05:6820:5701:10b0:71a:e0e8:bbeb with SMTP id
- 006d021491bc7-71b395bbda3mr14331243eaf.88.1795856817530; Sat, 28 Nov 2026
- 01:06:57 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 28 Nov 2026 04:06:57 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=hf8Gq6X1
+ARC-Seal: i=1; a=rsa-sha256; t=1795867564; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=MwNWM+2UVaCbz9gvJaIC89VsbQgpnqYGbEX5qFkvIsSlGzu8Crrj5mVzRFbSt+aTI4pAq/t7g5cUVlmvB49iRzBSHWmwM9y9S8p+mG/0FdPKQdImcJNe0pD5vamCkDOhsDyFseP9Y/tg3OrToRV0QmbTCD5hr0+7IFiJiGUB32o=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1795867564; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=/MIE4vq/FN1EOjs/5ETTx4Jr3QdxYFZf+qhT2RjGEv4=; 
+	b=Ft1c4XM/GRuZDElYFSNZjzk16K366vc7fAWbRskLzQ4Ni57Ye+3ikI6k4ESxyqssxsOzMrwtO7s78NLvotDVUVtb1pLvPp23/KAb0kBZ6DXnNHvJRdeRD90JzBvk1BVP6NcxmQKnhQXwwNdk1fnjhaSV9gapOP7smwbW40D1f4k=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=hf8Gq6X1ggZzpDU6Y22aC5dYDdrFofngj0cMDAe6sHt6txl1jwwG2/0Bma0zCUZ23FLSHjHewn+lqF593EhxxemYQEq5NA93zowAkmFjI5BT1uaMgPSFrR8XUlhOFSU40sCRwjv48tKicyfTZOMUHlMOcweo8nHZgXEEbic1wMY2SO9IP8MXJw+cOGLpr3l/LWK8axZAU4FuYJ/DP5OZXBoBs9F731WEAt0tX201PM2oerh89Z2vIw7I3p+LtLs5FcwgaaYYC14Xx9hHZrSC9xTcioDVYQLLTqmXVtnx0cGIzDxJVKfrjSPpEP1c2S6Kv4bwFKvRNh/2l1PNxtc4Ow==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=/MIE4vq/FN1EOjs/5ETTx4Jr3QdxYFZf+qhT2RjGEv4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1795867561898695.6030045258999;
+	Sat, 28 Nov 2026 04:06:01 -0800 (PST)
+Message-ID: <3468fb09e97e129fd11dfa334da1af289a96d31d.camel@rong.moe>
+Subject: Re: [PATCH v3 0/2] Keyboard backlight for the Lenovo Legion Pro 7
+ Gen 10
+From: Rong Zhang <i@rong.moe>
+To: ciro.pedrini@gmail.com, Mark Pearson <mpearson-lenovo@squebb.ca>,
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Ike Panhc
+ <ikepanhc@gmail.com>, Hans de Goede <hansg@kernel.org>,  Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?=	 <ilpo.jarvinen@linux.intel.com>, Jiri Kosina
+ <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: David Cemin <dcemin@nvidia.com>, Werner Sembach
+ <wse@tuxedocomputers.com>,  Aaron Erhardt <aer@tuxedocomputers.com>,
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-input@vger.kernel.org
+In-Reply-To: <20261127-legion-lighting-rfc-v3-0-15c55d9f15b7@gmail.com>
+References: <20261127-legion-lighting-rfc-v3-0-15c55d9f15b7@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 28 Nov 2026 20:00:53 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -105,95 +74,113 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <CA+m4KrDv0-69kXyM-q3kK1O3dnbadWwDH=s+yH_7uEvVJsj2ow@mail.gmail.com>
-References: <CA+m4KrDv0-69kXyM-q3kK1O3dnbadWwDH=s+yH_7uEvVJsj2ow@mail.gmail.com>
-From: YoungJoon Lee <getfeus@gmail.com>
-Date: Sat, 28 Nov 2026 04:06:57 -0500
-X-Gm-Features: Aa3M54qz3n1PjEY6edKCZOuxdJo2YZfh4h2Ta0eDxxyIHMwc9NfnZ3LIjDvpUJ8
-Message-ID: <CA+m4KrC4-oEkg2_+_B=kn5ObqAd1ZB+f+hpe53Cmqx47LHnGDQ@mail.gmail.com>
-Subject: [PATCH v2 2/2] platform: arm64: huawei-gaokun-ec: Validate the PAN
- ACK bit index
-To: mitltlatltl@gmail.com, hansg@kernel.org, ilpo.jarvinen@linux.intel.com
-Cc: bryan.odonoghue@linaro.org, platform-driver-x86@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.62.1-4 
+X-ZohoMailClient: External
 
-The UCSI driver passes GAOKUN_UCSI_NO_PORT_UPDATE (-1) when the EC
-reports no port update. gaokun_ec_ucsi_pan_ack() shifts by port_id
-before checking the sentinel, so this normal path evaluates a negative
-shift even though it subsequently sends a zero mask.
+Hi Ciro, David,
 
-Initialize the one-byte mask to zero. For an actual port, accept only
-indices 0 and 1, corresponding to the two connectors on the MateBook
-E Go. This preserves the empty ACK and rejects invalid port indices
-before contacting the EC.
+On Fri, 2026-11-27 at 01:11 +0000, Ciro Pedrini via B4 Relay wrote:
+> Hi,
+>=20
+> This is v3 of the Legion keyboard backlight series. It has the changes
+> Ilpo and Rong asked for on v2, and one fix I found while testing them.
+>=20
+> Short background: on my laptop the keyboard backlight never turned on
+> under Linux. The keyboard controller (048d:c197) stores a brightness from
+> 0 to 9 behind a vendor feature report (0x07), it was 0 from the factory,
+> and nothing on Linux could change it. That brightness dims every LED of
+> the machine. Fn+Up/Down/Space are handled by the firmware, which sends
+> the new level on a vendor input report.
+>=20
+> Patch 1 stops ideapad-laptop from sending KEY_UNKNOWN for those three
+> keys. Patch 2 is the driver: the brightness as a kbd_backlight LED, plus
+> brightness_hw_changed for the hotkeys so the desktop OSD works.
+>=20
+> The fix: while testing v3 I found that the controller sends the same
+> "brightness is now B" report after every brightness set, the host's
+> own ones too, and also when the level doesn't change (Fn+Space sends
+> it as well). v2 passed all of those to brightness_hw_changed, so the
+> host's writes looked like hardware changes. v3 only reports a level
+> that differs from the last one the driver knows.
+>=20
+> David: patch 1 adds three KE_IGNORE entries to the ideapad WMI keymap,
+> which your "architecture independent home for the Lenovo WMI drivers"
+> series moves to wmi-fn-keys.c. Whichever goes first, I'm happy to
+> rebase mine on yours; it's the same three lines in the new file.
 
-Fixes: 7636f090d02e ("platform: arm64: add Huawei Matebook E Go EC driver")
-Link: https://lore.kernel.org/r/20260607214621.9586A1F00893@smtp.kernel.org
-Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
----
- drivers/platform/arm64/huawei-gaokun-ec.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+David, could you integrate PATCH 1 into your series when you resubmit it?
+I.e., append a PATCH 4.
 
-diff --git a/drivers/platform/arm64/huawei-gaokun-ec.c
-b/drivers/platform/arm64/huawei-gaokun-ec.c
-index abf05e7ec..bfcf7563e 100644
---- a/drivers/platform/arm64/huawei-gaokun-ec.c
-+++ b/drivers/platform/arm64/huawei-gaokun-ec.c
-@@ -56,6 +56,7 @@ enum gaokun_ec_ucsi_cmd {
- 	UCSI_DATA_READ,
- };
+I believe this is the easiest way to solve the collision. The hid-lenovo-
+legion driver (PATCH 2) does not depend on PATCH 1 per se, so they can be
+applied in an arbitrary order.
 
-+#define GAOKUN_UCSI_NUM_PORTS	2
- #define UCSI_REG_SIZE		7
+Thanks,
+Rong
 
- /*
-@@ -458,10 +459,13 @@ EXPORT_SYMBOL_GPL(gaokun_ec_ucsi_get_reg);
- int gaokun_ec_ucsi_pan_ack(struct gaokun_ec *ec, int port_id)
- {
- 	u8 ec_req[] = MKREQ(0x03, UCSI_REG_WRITE, 1);
--	u8 data = 1 << port_id;
-+	u8 data = 0;
-
--	if (port_id == GAOKUN_UCSI_NO_PORT_UPDATE)
--		data = 0;
-+	if (port_id != GAOKUN_UCSI_NO_PORT_UPDATE) {
-+		if (port_id < 0 || port_id >= GAOKUN_UCSI_NUM_PORTS)
-+			return -EINVAL;
-+		data = BIT(port_id);
-+	}
-
- 	refill_req_byte(ec_req, &data);
-
--- 
-2.53.0
-
-
-
-On Sat, 28 Nov 2026 04:06:44 -0500, YoungJoon Lee <getfeus@gmail.com> wrote:
-> These two fixes address short I2C transfers and PAN ACK mask
-> construction in the Huawei MateBook E Go EC driver.
->
+>=20
+> I tested it on my 16IAX10H (83F5, BIOS Q7CN77WW) with 7.3 as a module:
+> brightness from sysfs and KDE, the hotkeys and the OSD, Fn+Space,
+> suspend/resume, unbind and rebind, and the vendor report on the wire
+> while doing that. It's based on pdx86 for-next and builds with W=3D1.
+>=20
+> About how this was made: I found the protocol with usbmon captures and
+> by looking at Lenovo's Windows software. I wrote the code with help from
+> Claude Code (Claude Opus 5.5). I went through all of it and tested it
+> myself, and each patch has a short note about it below the ---.
+>=20
+> Thanks,
+> Ciro
+>=20
+> ---
+> Changes in v3:
+> - Short reports: send only the request bytes and read only the answer
+>   bytes, right after the request; no more 100 ms wait (Rong).
+> - The buffer is allocated per exchange. Not on the stack as Rong
+>   suggested: usbhid hands it to the USB core for DMA.
+> - legion_raw_command() and legion_simple_command(), and the request
+>   length checked against the 960-byte report with a static_assert
+>   (Rong).
+> - Out-of-range values and failed reads return errors instead of being
+>   clamped or replaced; dbg messages, no hex dump (Ilpo, Rong).
+> - devm for hid_hw_start()/hid_hw_open() and the LED; .remove stays,
+>   empty, so hid-core doesn't stop the device twice (Ilpo, Rong).
+> - Dropped the (int) casts and the "(2025)"; comments trimmed, the one
+>   about HID_QUIRK_INPUT_PER_APP now says why; Kconfig help about what
+>   the driver does (Ilpo, Rong).
+> - New: only report a level change to brightness_hw_changed (see above).
+> - Rebased on current pdx86 for-next; Rong's Acked-by on patch 1.
+> - Link to v2: https://lore.kernel.org/r/20261110-legion-lighting-rfc-v2-0=
+-845726afb71c@gmail.com
+>=20
 > Changes in v2:
-> - Patch 1 is unchanged.
-> - Patch 2 validates against the two physical connectors, as suggested
->   by Pengyu Luo. The no-port-update sentinel still sends a zero mask.
->
-> An I2C stub and UBSan verified the empty ACK, both valid masks,
-> rejection of invalid indices without an I2C transfer, and short
-> transfer handling. The series builds as an arm64 Image and EC module.
->
-> OpenAI Codex assisted with source inspection, regression testing and
-> drafting.
->
-> Lee Youngjoon (2):
->   platform: arm64: huawei-gaokun-ec: Reject short I2C transfers
->   platform: arm64: huawei-gaokun-ec: Validate the PAN ACK bit index
->
->  drivers/platform/arm64/huawei-gaokun-ec.c | 12 +++++++++---
->  1 file changed, 9 insertions(+), 3 deletions(-)
->
->
-> base-commit: d4000e7b99e06e92f21a3c92098a0476d316e9d6
-> --
-> 2.53.0
+> - Only the keyboard controller (c197) now, as Rong suggested. No
+>   LampArray, no colours, no lighting_mode, just a kbd_backlight LED.
+> - Ilpo's comments: struct with __le16 for the request, guard(),
+>   devm_mutex_init(), no magic numbers, includes.
+> - Removed the "ready" flag, its spinlock and the work item. raw_event
+>   can't run during probe/remove, so it notifies the LED directly.
+> - Keep led_cdev.brightness in sync with the hotkeys (from the Sashiko
+>   review).
+> - Moved the note about the AI tool out of the changelogs, below the ---.
+> - Link to v1: https://lore.kernel.org/r/20261109-legion-lighting-rfc-v1-0=
+-a87e1db8c5e3@gmail.com
+>=20
+> ---
+> Ciro Pedrini (2):
+>       platform/x86: ideapad-laptop: Ignore keyboard backlight hotkeys
+>       HID: lenovo-legion: Add keyboard backlight driver for Legion Gen 10
+>=20
+>  MAINTAINERS                                  |   1 +
+>  drivers/hid/Kconfig                          |  12 ++
+>  drivers/hid/Makefile                         |   1 +
+>  drivers/hid/hid-ids.h                        |   1 +
+>  drivers/hid/hid-lenovo-legion.c              | 293 +++++++++++++++++++++=
+++++++
+>  drivers/platform/x86/lenovo/ideapad-laptop.c |   4 +
+>  6 files changed, 312 insertions(+)
+> ---
+> base-commit: 61c0dac952b9308884936d05cce97565a5c89af4
+> change-id: 20261109-legion-lighting-rfc-dc32165df52d
+>=20
+> Best regards,
