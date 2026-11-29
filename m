@@ -1,49 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.76.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795927757;
-	b=hBBMELSrQBcgvzPq+g+Eu051UQoUnoMmLZ3mLloIwrI+8BFTksFx5L9yZo6BzPkC517W
-	 jLEWynHgokku/+DuTJWZo7AAzTnMvBIhdWIF5tWOp8DkIWL9aoberS+Ov4OvvrXQTbJEK
-	 2ohOd34jeB5GvN2cLgo95vQV30bDfgyTmLA+8s0n2sRhPOr26Ss2FjxDzT7yRk0NV8tdJ
-	 Xp30HXaGmlLWISReU9r1llYLTYO6yN5o3j1M0XbiZGDzjMsdIUhwZvsmhPUJgUXQbeMUI
-	 0HLsi/Ze0Vb0eLk384W5h4c7Jj/GuPQ0FDPEk9cRBWi3YE+yTaXr5WGLBYvsHd4odWA==
+	t=1795932032;
+	b=TrzE0IAgY8n0g/36qEN+dlNmvwSEWvTu1+xchnhY5R31952BK3GBe5dTiIWmImXio70q
+	 8EXbel+kNMbmeYK/8DtQ1/eUZbhe7fVJ7t65Dqe/Fl0Jc8X1BsU1J1xvUk6htbilg5tVy
+	 BTsQnSvMCC+WwdGaZx3q2MhBjWSlivw+PCLvIuK1nA9z0XuWFCVw6NanBFng5d/z4qpZ9
+	 IojLqcUkmYdLmwliVrSVz5CfShqDFGTScz8IQKJfwh41+IXQo9t3zDFNelTNAl9liVBno
+	 okhz9PYMmHMJWeAFdi/UdvLcHeCmtp5s+DQHAabnhMy0UT0cDbyc8C9UZ4um/r7g0CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795927757;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:From:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-JNJ;
-	bh=I9hPc+IVqLokzKXSrXHUsyX0w099iZZK/e0HY+bm0+Y=;
-	b=q2MOECh5nnsLUCrBTtj9w7tXOHpXjePsK5QCDS0sUK84WG2+gTUNBqTOOlBIZ6Zk1urM
-	 Eh8Jpw8qye+NlRE/LJqelhxGnOZtRwnJDVzjS8CH7a5y6cOLkwjikP2oyug2tFpTO0pKJ
-	 XMxHG6tH3eiyF598ZdGKs7OV6QUAE7MalM/K7zqYfUX40w60dW/jWXtLH3UpysAXkXCPL
-	 frRFRhh/FAi7uAXxV6lS7zz5aBglVoMGaJ/GKWhXXBptjJchRTlwK9mD+B3onsLEaQPgu
-	 n5YATIdF8wlV4nu/DOJuaquw0o2F+uhEkyFL+Y0tN9C2g4wleQrqE2kneWpUqdvZeZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795932032;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=6YxXOZv1m/HDwR935Uhch+EjWQB5yH3k8ZjMaxcSjlY=;
+	b=XBbN5vOjwZiDMlH+vNQ/BjmL4QRVIGbKM+3uy4Eqo69yYholwU29F1zJg0kl8dkpfXLX
+	 A8e6PFyXyfmVMabLDfzijF/9d7nNqBQsx6ZUCLqyrr3dBKupJBsFxXtp8zPTru80MxwdT
+	 ysgTDKzlQYtb1lR0fcQMqzlatfVSrv3ngjQREyZSrc/El2tTQcXn2jkm62NnfzSguR1v9
+	 eMrC0wYi+18g40dSBr7G3/cdIsEGH5sOgVEQD+MeLs3dVMF2zwElrQik2vvxm712i8Bmj
+	 Gsy3jX0WlXT6KeTA+NM5wE/BIInFmFf8t4vATFQ5v5Fo8k4M05/T8ZKPwcxe+wwGaqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asifazam.com;
-	spf=pass smtp.mailfrom=asifazam.com;
-	arc=none smtp.remote-ip=57.103.76.191
-Received: from outbound.st.icloud.com (st-2006b-snip4-11.eps.apple.com [57.103.76.191])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HoJ8HNns;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD234606A323
-	for <platform-driver-x86@vger.kernel.org>; Sun, 29 Nov 2026 04:49:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD234606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asifazam.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asifazam.com
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-10-percent-1 (Postfix) with ESMTPS id E09B718000BD;
-	Sun, 29 Nov 2026 04:49:09 +0000 (UTC)
-X-ICL-RepId: 01a225a2-b4ea-7f34-a5d5-03912075b9e7
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=asifazam.com; s=sig1; t=1795927750; x=1827463750; bh=I9hPc+IVqLokzKXSrXHUsyX0w099iZZK/e0HY+bm0+Y=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=cTkudg64ICYdPJ3COIVEhwFlW/NPjWw2qO2/PXOAPZS9tNt1GpeXyZmSg/B+RmqBbkzHzuWCBDbWdbHTP5b9z0eFbKhu8aIBZ4PIWMBgP1wENGSEF4otQyjCarTidTdQ8Y2+TP4StFS9yV6rcjid7yUeIBuQkWZT9TM8VT5F6v2hr/Gvo5kmwc9jiM2UqNFSxe5NkZ9uylWORYiOSVa3x1K8JJZ2dgxhQL3xqLXS3OhXDM0e3TM5eyg7Wqmc1+if5WUL9sdtlFud4wCipbK5Md0fe41+YLyoeqGQ5FJBdZXV9IFEC/c4wSK05QKtSAz1/1Wxy978SVW5q5UfFw27Xg==
-mail-alias-created-date: 1654866487945
-Received: from [192.168.1.227] (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-10-percent-1 (Postfix) with ESMTPSA id 2A9CF18000AD;
-	Sun, 29 Nov 2026 04:49:09 +0000 (UTC)
-Message-ID: <06319350-6412-4e79-8145-d4cf9c38ec4d@asifazam.com>
-Date: Sun, 29 Nov 2026 04:49:07 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD1E5606A323
+	for <platform-driver-x86@vger.kernel.org>; Sun, 29 Nov 2026 06:00:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD1E5606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HoJ8HNns
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33fb4680717so8029519eec.1
+        for <platform-driver-x86@vger.kernel.org>; Sat, 28 Nov 2026 22:00:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795932031; x=1796536831; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6YxXOZv1m/HDwR935Uhch+EjWQB5yH3k8ZjMaxcSjlY=;
+        b=HoJ8HNnsysw12tHNxljR/26XDydZvaxFyAY/OOut8VE/EMMXv0vmuKUtFiRu57x4ZM
+         wKzmqYo/LzCXVjo1Yo1YN0WFKFUWwwKk54ACrlNhRqseeddF3apgw2kRiP9KjMBl5iqj
+         0eYCDLSRdFNR+AZMNq8LFR8LgBLe/yMAcDSA7Zx3xI5H6xVJmrSkNpY2SkBmLqHrQkg4
+         asaLVsB20MvicZR0HzfUhKFOAbeAeanN5LKWSxVwSWEzwCbhK2Sf2PXdXP7nAX21hjUH
+         y8pKJxtJXXvhpu+/35QTtfH6OTkW6wCQW9Tn/9NPLIqy6No2B4LR2qSZmsnS1M7Ol0GX
+         0vig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795932031; x=1796536831;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6YxXOZv1m/HDwR935Uhch+EjWQB5yH3k8ZjMaxcSjlY=;
+        b=aK4oA4H7wWZl9u2FNvvWAo4qUqura6ISKBE1hXRN10GhATZ9oNwlxlEelvzx+Vahlz
+         paAFDu4qEWerm7eNVX5PcfkEdo/5w4RINv2IaxLWk+Ca0OtryB+p4R8I1AKGwSXAlxjp
+         gDDT+mqSjexIP3t5W6tPHzIbrbMyk2Y2Imd4tF675QjhE/T2NdIjUVb9oh6tNnO3iVEn
+         EZGZb3Gx0uXHyDwbP+MZaYYZfUtcNEi3uIbhU4SvIfmpjvDghMRK6o5v4w7Fkvkxruvc
+         m+T4B1v+by6FHChbT5FAGTJyw/fEoI0NC140WnEXmyoCMw5aft9ta6W9yVPocwpjNO54
+         amiQ==
+X-Forwarded-Encrypted: i=1; AL+hErHg8skimtC33oj5P99Nd/J/ZgerCJu3BJPSMMVTQIJVSa8vnsai28LFZwviLD1tjHw5uSk05ob6HBmNQeNu1+474+pm@vger.kernel.org
+X-Gm-Message-State: APuU4Z8uGErhMwD34jR4gs6DXzexh+qA9kx7LJo7W/Oe/n+7GBASSWTp
+	p8M8KUYU5RYjmF8eOS+W8L+cHdiGMdk1pKXmbxc4ECpz67F4t/FH6FU1
+X-Gm-Gg: AZFdTZcSrvhEnv/HLEgPEvHT6Qt8FBgkwzVtrGw+MZ4tbLgjWyTsSatIMJNF162erXT
+	K52y+fCn7mX1zpFQwY7GrZZ5xFjOfyYZ/NAMl8819QC+kynzrutZco5y4Hzmgm+/zGIZsdl/9PJ
+	Y1xGAUs5Jgqs77UyrgTK7RAvIJm8wKQK34sEKhdBlcKIs+mwrrvH+h5Jq3yDHGOSfU2BG/hh7Ly
+	ahfC3iDxtVAwMgBJjdVv9TmMjA4pJPTITT8TXk2yxLfQ+iPXl/XexdNLF8Wq+oh8boLA3T7GS51
+	Lqe7s1S/UednZJqWIzaSB/Ud6J5cKlsI6W9Pv3hrXxKRPz0CWfcWYjwMASWMBAy8ByM/muaeIfd
+	3qiFaw0i2Buxj45ZOyk1WXvSt7DB6js43FP2rihhQkBn6/UTUpzBmEUJMgyeep1Zu3C7nseHRdR
+	pmCtIvTEbC5QWB0rck7UXf0r3n4QleDIK5DgxcSB6stOozXpkNO6OjbSNHM6Z5eDkDfq902Hvis
+	otb6UMQU+mxM7m+95JGbluZo42kUKpMisbLXjy18k6QocKIcsRLhVSN0d4zMdDvOdTMnbgkAHrQ
+	7aGfxYQK38sLTcnzc0rKwvfEFVQlIR6YGlrUa40bnlETPa81Zh9veOsTWhFcON895YTu7c+p1Na
+	FF4/AdX3Bp3PJpTSk
+X-Received: by 2002:a05:7300:7f21:b0:386:9a67:3be with SMTP id 5a478bee46e88-3869a670d85mr26265103eec.23.1795932030634;
+        Sat, 28 Nov 2026 22:00:30 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:bb1c:13e6:7cc0:289a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm103164766eec.5.2026.11.28.22.00.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 22:00:29 -0800 (PST)
+Date: Sat, 28 Nov 2026 22:00:27 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Mark Pearson <mpearson-lenovo@squebb.ca>
+Cc: Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
+	"Derek J . Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, Hans de Goede <hansg@kernel.org>, 
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>, ibm-acpi-devel@lists.sourceforge.net, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/8] platform/x86: thinkpad_acpi: simplify hotkey
+ open/close and poll setup
+Message-ID: <awu_AuRmAtEaoDlY@google.com>
+References: <20261125-thinkpad-acpi-hotkey-poll-v1-0-6dee57519c2e@gmail.com>
+ <20261125-thinkpad-acpi-hotkey-poll-v1-3-6dee57519c2e@gmail.com>
+ <c1fccfb9-edfd-4287-a8dd-6cd9f51170ff@app.fastmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -53,93 +103,40 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [BUG] int3472-tps68470: no board-data for MSI Prestige 13 AI+ Evo
- A2VMG (MS-13Q3), OV5675 camera never powered
-Content-Language: en-GB
-To: platform-driver-x86@vger.kernel.org, linux-media@vger.kernel.org
-Cc: antti.laakso@linux.intel.com
-From: Asif Azam <email@asifazam.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDAxOSBTYWx0ZWRfX8VsRzECHOdAD
- 2vQEAaV/huwWJ/QhEOnOqxb/e5kbAjsXT0O98M4W0TscuhHtCBVFBJh58vXdyW4Xeq7pm0XO3eS
- ZisFsAzyUHMLcsvNJL1IUCydc6L7ow6H1piUn5+5hG6t0Nknrj0ZGKmKcB0NGRs93/Qn2/79/8J
- YkkBHmGZNjplmV7UKXCJWl2j7HUr+JEdFhbq/JqovhOU/fbMrnU12Y4iaz1hTddNylAyf74TmOX
- Jroihm/zEprqinG0NHJA5CTQ0RI8y8mZMv82s4KWLFoCENrKklUmE/pmKMdT7v3HCOnLB02KRpI
- 4jTzK7stwLtBlSXeSMsj1HoztTsCkk5WZicnTmAC4G+Fw8ydR3JTN6VUO2qWRU=
-X-Authority-Info-Out: v=2.4 cv=HJNWhYtv c=1 sm=1 tr=0 ts=6b0baec6
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22 a=6evCNmm64C19iywaAURd:22
- a=bYZPdibWDfx2OvBp6qwA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: L_d-BN4RG_ejuniUAQmR3hyHsYw5vbvh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDAxOSBTYWx0ZWRfX2nQKOoQ9fDCr
- Zi92e5uK+hwhs3+w5tB2PiGxc/ysQMoG/YHzIXT0tlgYDQCojQU+dpC+voLQ6uB4Qju9o0HK8Hr
- HN1UqW3pH4w05HKa+KfliO45vo2fjiw=
-X-Proofpoint-GUID: L_d-BN4RG_ejuniUAQmR3hyHsYw5vbvh
-X-JNJ: AAAAAAABk+DDzl7sPGwOHKB1bmdpMAlnON1VeYz+Zp8+ITDrlU1hrNvPlkPgBcnerBLPYc
- 8mUi5Qbu7BNjDuGuI0XNIYND3S0r+GH08AtLUnF8A24d843yIZ669y7t/+S3wEqMe5d3Yg
- 9+zwmdonCqzs9DMmy7t8YfPTZW+q8kvifJkv9zk6vZ71MShlYUV24f4Kct53KOGHehWFqw
- Q1Hgpeg6KkkBopLCRjl7B8RvqKT9UDeyUYYQFYhrI1Ow33jlR4y6TB/KeywqKd4SJ8ybKn
- Ww3waDS34t8lYusbKMOjW99TtucwoupfVxXbEdY+TL6EurVAPKjyfsvV1S4itGo6TML7Vw
- vZk8tDu+db6HINr9xBTkbi0fKVIAkXuPPdlJnLk0J4+1oq6MYhLBurqbozA/YDZYedlKz0
- CiPsy8MRGih9eOkGFZGn3mXRuaDJdnR17vH3kY35xNx0Jbv7X3r2Q/hwyzDiYLtIiVeig8
- LP2wvjmbHWIUXX/cA177yUvCfyHSiDtcPI4aPKf+jzpHNDkq7Ps1H9O6oNe5hoWTp1kFbj
- jf/TXT6Rj7VKce7QXUZ6KrcdxMDZew3Y0iTzjaBAk8mmoI1znH8Mkso4E/vZ0HiIDhuo9T
- 7MxaC3oYjJqZEnfgnI3We1izShgVQCw8C9wRYhK99oDFfFp9Nvor67fB0gpbDxEzq4pbeu
- 0Q0ImAXmdg1r7VqGQCVPeveT8sAaQZLU8FopDdgT9x8MEoizMyLRhOqvIozJUiXm2AV0AM
- H5KKh/d7Duwv+EhKelLg71a+y9rqQvxiH9ujER92AVAMxUzUXCbR3jWAYXQ7Lbq0FhT53o
- UPWUmMV5VaowMcPeQjFTE6VJ52N08EOE/Y4Ofdhyvth8OetTn1ZP8fyKzMr4VKrwsHMjBF
- UNHHduT6vMwtM9gdEBtpnidoS+78H/LrmznaTaHReDi5ADY6LsI50JQVLxP2Pbsj3wafUG
- A78p0Cmjye0KbR5iGp0YbIadPHlOQx/pWapddd9KLDQGwMp0zydo7MfDO5DqdkEvfoo6/O
- tcp48N8THBbwIcVYbTnagJptOOjyfloriC1SCuzyD8zmxKqJSHPpNX9BQx8aaDzpqsu6Kx
- 1AY24lTXfK/5WOKCcg674hc1ISvIndoCutZPx+QWH9i/6qXdYRJrugGxSj696cW8Cxa1Y3
- PkvLjNJ5JrApuNym3o+85r1EaLovoo/GsUumB0dCK84HYWHHmN4aa49MpHXYVZSWlPYUSd
- 3A2OOM0msg+Z3aHIVWG1nEbSzLrOMV3KUegOJ/w=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c1fccfb9-edfd-4287-a8dd-6cd9f51170ff@app.fastmail.com>
 
-Hello,
+Hi Mark,
 
-The built-in camera on my MSI Prestige 13 AI+ Evo A2VMG does not work on 
-Linux. The TPS68470 PMIC glue driver has no board data for this model, 
-so the OV5675 sensor is never powered and the IPU7 reports no sensor.
+On Thu, Nov 26, 2026 at 10:28:27PM -0500, Mark Pearson wrote:
+> > @@ -4024,6 +4002,7 @@ static void hotkey_resume(void)
+> >  		if (hotkey_status_set(true) < 0 ||
+> >  		    hotkey_mask_set(hotkey_acpi_mask) < 0)
+> >  			pr_err("error while attempting to reset the event firmware interface\n");
+> > +		hotkey_poll_setup(false);
+> >  	}
+> > 
+> >  	tpacpi_send_radiosw_update();
+> > @@ -4033,7 +4012,6 @@ static void hotkey_resume(void)
+> >  	keyboard_attached_on_screen_notify_change();
+> >  	hotkey_wakeup_reason_notify_change();
+> >  	hotkey_wakeup_hotunplug_complete_notify_change();
+> > -	hotkey_poll_setup_safe(false);
+> > 
+> >  	/* restore previous mode of adaptive keyboard of X1 Carbon */
+> >  	if (tp_features.has_adaptive_kbd) {
+> >
+> > -- 
+> > 2.56.1.839.g22a8290db9-goog
+> 
+> I think this is all good.
+> Just to check - how much testing have you done? I'll see if I can put the series through a few platforms just in case (but I can't see any issues with the code)
 
-Hardware:
-- System product name: Prestige 13 AI+ Evo A2VMG
-- Board name: MS-13Q3
-- BIOS: E13Q3IMS.112
-- CPU: Intel Core Ultra 9 288V (Lunar Lake)
-- Camera controller: Intel Lunar Lake IPU [8086:645d]
-- Camera sensor (ACPI): OVTI5675:00 (OV5675)
-- PMIC: INT3472:06 (TPS68470)
-- Other camera-related ACPI devices present: HIMX1092:00, 
-OVTI01AF:00-02, OVTI13B1:00, INT3472:00-0b
+This just gone through manual + LLM reviews, I do not have hardware so
+any testing on real hardware would be great.
 
-Software:
-- Ubuntu 26.04 (resolute), kernel 7.0.0-44-generic
-- [UPDATE IF TESTED: also tested on kernel X.Y.Z, same/different result]
-- libcamera 0.7.0
+Thanks.
 
-Relevant kernel log:
-int3472-tps68470 i2c-INT3472:06: TPS68470 REVID: 0x21
-int3472-tps68470 i2c-INT3472:06: error -ENODEV: No board-data found for 
-this model
-intel-ipu7 0000:00:05.0: no subdev found in graph
-
-The ov5675 module is loaded and the IPU7 firmware authenticates fine, 
-but "cam -l" lists no cameras ("No sensor found for /dev/media0").
-
-I noticed the commit "platform: int3472: Add MSI prestige board data" 
-(Antti Laakso) adds board data for the ov5675 on the MSI Prestige 14 AI 
-EVO+, using dev_name i2c-INT3472:06, which looks like the same design as 
-mine. There are also later commits matching MSI board names and adding 
-more MSI AI Evo laptops. Could MS-13Q3 be added to the DMI match table, 
-if it is not already there?
-
-I am happy to test patches and can provide acpidump, full dmesg or 
-media-ctl output if useful.
-
-Thanks,
-
-Asif Azam
-
+-- 
+Dmitry
