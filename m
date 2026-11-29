@@ -1,71 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795908683;
-	b=X75dSXwm243ZmJp3ZuCx2HxGD6guyVA8HCGJGxqxaiyTpcIGQ1Do56XdnaA7Jly1bmdj
-	 bdeoOzso2o8YCjswhyYJOIcfuUl40LmX1D4NmSUasUu5el7E0pTg6uOKIcSCQSj4U2gBk
-	 qA2b8qBWSZC3MBk6zLZbCq9aOXKSJ04dNVHQD/1/bQ63/WD6Dnto1mk646NifnBtbnP2B
-	 ooMRLfT0OphuwxMdvsqNo7O60NpAfQwg61qADThKJXX/Qhe6zIZVrva1hRP7+z+1EaYc/
-	 Agmv5NZknYuHADQCVaCvLks/MZf0R0HPtC2kNhUtjmy337+m7yxZZU0Lf7me1F8/t4g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795908683;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=vbwGvIU2i3YR3b72eOYn+RXcoNfUsdulnjfiWoehdxQ=;
-	b=TOwBdisgj/aRViw5sbQM18FLnvtBJU5SJ0dA+xM0YdyGgLyYkLVihpJOoPh+M2M3YqrD
-	 qqUZeO6AN7VfW+6afpuVXiCCz7Pi6S6H1RHzurUrlsfsGPo6SgREg1/sFMZsyo7OPVJmT
-	 x+pyy2CJS3uFI6WyLJMYWiIOvrkP7ywaRw/QOtd3ux6xtnnUe8jToNMuJERn5IVEMOrJy
-	 UsEjyaSGPCFSrWu31VNn0aY7FFUdSDk2j1aSSQu5XwNzW4aRcwiYUrN2QlQbMb5EpPhTJ
-	 eQPzeLF630iMYasmFT0u6lEU7zKiuixYr6Ztue0qjuGurQxJd5uT1JGx+FFS/rx22Aw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=JuI53BIL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795915967;
+	b=naTgm+1HPPNcDgg+V3HMDYura2fevjEf4azV9V4aMSzxjqGvA8oGzVtzf9UqWg4T5ci4
+	 v+kDDsgCAr90OFG2u0cjnw7+Y6I3IV9C0UmNEn/Wpjpc2NYg3J3RI5Iv3gCplP8fc+s+S
+	 y2UjZHcSB85EXp+zs1TqZohOb+6/rVahitDmFZ64VkreKwIdMJWBCnXnNGnvuWQamHTu0
+	 ImlJmyDl/LOYhrYWRNw/BhYAzPPptCBaVnTrzD1ILVWNhByNHCuPw6mq+ezjGpJNANPxY
+	 zPaVMyqdgeV74AJmW3bdSAk5xB+l2IebcYYLOAE+BNwdOst8bP96oDEAHPDRroL8WgQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795915967;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
+	bh=IY46P71qRGvTH8Ud7YMYa6FM6oIXX7bDQT0YWHgiAWE=;
+	b=UXQWwFxixyXVCTiv973hlO0akZ6XgnF+5GT4WWBBoetVPXmXOOKzneMjsvjANXjaLd1H
+	 P+eXgw40e5VE45aRXQ+VtWyobhH/vBlYj0mh/l2FnGuawTYiBkH5yBPSEy3HbOsD11Lc4
+	 b48erJL/26DuEaClcP6nFnM6z9/ZPhVU0S3nDIlj2Zr6LoU56GknzEc1axdroqJqYb287
+	 1ROq12xev3aUkd08YXE8ZLhG1O9q/F4kDqusBx70rS+P6bUwIyHcISzEjUnRJ5f3yjQLk
+	 U2Zr1Vk1zgt/0UtPOKw4efm5eRBWIUO6z8sol5xwOtSoQOGkrFObOrtUKWhBbjjXOmw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+kv8I8h;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF651606A31C;
-	Sat, 28 Nov 2026 23:31:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF651606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDD5606A323
+	for <platform-driver-x86@vger.kernel.org>; Sun, 29 Nov 2026 01:32:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBDD5606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=JuI53BIL
-ARC-Seal: i=1; a=rsa-sha256; t=1795908668; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=GEkAWCeWA2VprcSYKOpnSRyJOWMPmUeCUGQnbdmb9EFqHOmicyRXpM46TYiNMDUo/636eDdKQZexxMcJbAlPLWGfAoZI+JPjdOze8wh9hAtPVjuwUvMTB7ZO4pAEhN+N+kb2OejFWPkwI1m5lRjJkw36rd2oclcMg2cM/ZZYwLI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1795908668; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=vbwGvIU2i3YR3b72eOYn+RXcoNfUsdulnjfiWoehdxQ=; 
-	b=LKGCrnRSlrmWmq2dzkiucPW9YKn6xMPgLQ4u44UChV7yG7wVXTO9kymlkP4+8gU5XgaFd4A3+CPK6gF2ikI5zEmuDkYy4b+RFGcL9pqgrvsP0CQxm9aS+CtDm9V6TaNmbFK+tqlQddg6sDXSsPSCS3vrOXi6PbRL7jfQGnVjND4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=JuI53BILk5tb6mfNSk8yIvzo8nTWQidhR31J4Lq81+HsWxhGgvllgM2xK80tc7xDpK7uUmAPXXHBi8lXDmRIRJRgK9Xkf9mnGivofQj4fGp9r8nOl1ovRCqwCokJtC/YCOXKvE8lZ68b5RzMMr6A1x2Hk5i9+d8CcdYy1brjNNE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=vbwGvIU2i3YR3b72eOYn+RXcoNfUsdulnjfiWoehdxQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1795908665592160.54898082398608;
-	Sat, 28 Nov 2026 15:31:05 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 8D3351806D6; Sun, 29 Nov 2026 00:31:01 +0100 (CET)
-Date: Sun, 29 Nov 2026 00:31:01 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Mika Westerberg <westeri@kernel.org>, 
-	Andi Shyti <andi.shyti@kernel.org>, Corey Minyard <corey@minyard.net>, 
-	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-input@vger.kernel.org, openipmi-developer@lists.sourceforge.net, 
-	platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org
-Subject: Re: [PATCH 8/8] power: supply: sbs-battery: use 4-argument
- i2c_smbus_read_block_data()
-Message-ID: <awtkE0sUnnYAgCWL@venus>
-References: <20261024-i2c-smbus-read-block-data-v1-0-19bb97467982@gmail.com>
- <20261024-i2c-smbus-read-block-data-v1-8-19bb97467982@gmail.com>
- <avELD9tlEfl9Uth7@venus>
- <8ee0713aa3e3cb1e54c0a60f1b32cb86@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+kv8I8h
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cdb9f760337so4948230a12.0
+        for <platform-driver-x86@vger.kernel.org>; Sat, 28 Nov 2026 17:32:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795915966; x=1796520766; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=IY46P71qRGvTH8Ud7YMYa6FM6oIXX7bDQT0YWHgiAWE=;
+        b=C+kv8I8he3NevUPqtwS0bG2/yq1afKOAVfKuuUt5+JkM95iUhXpqE1K/YwFxhCUAYk
+         4u/5X+z4JCzsXNI7kmza+9DA2XRloupzCp/fLf+MvBQIbtS02ObfQxsIWH+BeGS9L50S
+         4zlP1pVrk//ga/91/29od7jI91XCV4xI5BF6Byxuyt2sZnqhswt9dv/j08BRSMIVQnCW
+         SqlWIags/xjEgDnVfl5jn6n5FeGUCQh+kmPXkpkskIWUyzh/90+VdsH+WWI1R2pjNRha
+         WBNVhVaVVUA+xJHia8fp0I9nRnOjuAh3zQtW51ln9rrXaspZmIVakyXQMUg5PLRu2JZO
+         kIjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795915966; x=1796520766;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IY46P71qRGvTH8Ud7YMYa6FM6oIXX7bDQT0YWHgiAWE=;
+        b=cUbxk+G9ZOsWKp9kEBAYs7/P6pJO9zwZz7UPP4k0D9nXFgm/Hn/4YIcbeOvtmF19uk
+         mXTUVJ5BIDi01S4HxxiflUFppZl8haBU12/qB6ILOe+TRlM4IJkDyqjiK6Eapb9B2BXv
+         uyHu8MDwq6OzzRuMtC8XEwiR6eDlY3QTvxdqTfkWmgf3jvasvRxOqEVJ1tZhuKIsXRsg
+         Pxj7HUaIj6XK8imgVVK43NFLFUpAYn/Tc9fKJffKd/YMnJc4ud1Olklw2spF51fd9hrR
+         uTbsYUnMghLz+aT7mC55rUsw1rqGEcj9x292oBQ+NH6DfRc0N1sw/7O4epIb9q3Zcdn/
+         Rg5w==
+X-Forwarded-Encrypted: i=1; AL+hErGM88nXoELBFUbNkcOE3zxRF2sq79o8uVPjSmgonLAtj+pvaL/opxQ+aUBGJZoi3YFGD2mGSvbAktoEm0muUzE+UAlX@vger.kernel.org
+X-Gm-Message-State: APuU4Z8N4dyqrC0PzRHwBl4+uvI9gEHgHAA7yM2s6GaZqwv/qELJPSnd
+	k41rTTtviEcaXIavLqRUTvWzlZn0Xkz0VkSLrJ7jnRUVenJQ74lPY2IU
+X-Gm-Gg: AZFdTZc5KXel98B/334PCufY+p665KmA0SUCug7NzGYupJ+2wulHMiIS3j3VqfqrCZ+
+	p0vLHXsiNfmTuSuvGQZngMy3Jnzy+6xRvHEQPUCEAONmwb+zmdV1tZvt28Aj80Rjfcguc425x1t
+	TCj8f23wj/46aM8TDv1j38KWywhwvZT9V0oXpjlI6MEbLVSm2UJoHQk3wCo3B0NMzXNav29/kwC
+	JS6zchqR69UvNxq/9woYX1Bo6slLlN8GsGycwmNPezLcvkWAlBn6nvoFE4exlHF3b7Hd2X/ihlz
+	gyP879rwKR4EDzTAxa67bTYwYRGli0JVzS8FpZBB9t0u6udWMMzW8hv4ucZOQZnJARa4iCGZ6r8
+	JlX8ScetqW06xZOniSKQ3vK4uWCnsUSf8zO/zkKkQW2GtEnsLxJBDAZEiyG6nkMxR+r5kH0HYOq
+	3YrruNF0jJMrSkKcCMb7gRo8Taf4GOK31aGe+HnLO/3GSQ9alhj+SXEaxneJeC53S1pSl1lM5Ag
+	/8En0vUccuMemorAFzCRHr7j0I57jfcZpAVyrd8ZXYvpAFjr8NJlA6RBKbuY1O4wCYG3yvXAnPG
+	RFXFGXN96cd8Pv2j5y1hEg/BW0NITVWzJJ/OScSL0dnYqXeDK993zzx7jSekwVu6/73ViXM=
+X-Received: by 2002:a17:90a:e70c:b0:3a0:d7f2:5a58 with SMTP id 98e67ed59e1d1-3b41c7bc5a5mr20924138a91.3.1795915966234;
+        Sat, 28 Nov 2026 17:32:46 -0800 (PST)
+Received: from localhost (61-245-143-184.3df58f.per.nbn.aussiebb.net. [61.245.143.184])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b48b41928esm35953555a91.9.2026.11.28.17.32.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 28 Nov 2026 17:32:45 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -74,64 +87,65 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5a3dncb2cnukrufe"
-Content-Disposition: inline
-In-Reply-To: <8ee0713aa3e3cb1e54c0a60f1b32cb86@gmail.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/295.886.39
-X-ZohoMailClient: External
-
-
---5a3dncb2cnukrufe
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 8/8] power: supply: sbs-battery: use 4-argument
- i2c_smbus_read_block_data()
-MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 29 Nov 2026 09:32:38 +0800
+Message-Id: <DN7B2PKZDT3G.1I3G9XA75R5O0@gmail.com>
+From: "Nick Dowsett" <nick42d@gmail.com>
+To: "Armin Wolf" <W_Armin@gmx.de>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
+ Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>
+Cc: <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <platform-driver-x86@vger.kernel.org>
+Subject: Re: [PATCH v2 3/4] rust: wmi: add Driver trait, Adapter and
+ implement RegistrationOps
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261127-rust-wmi-v2-0-5bfafabd6a6e@gmail.com>
+ <20261127-rust-wmi-v2-3-5bfafabd6a6e@gmail.com>
+ <e622b541-49fd-48ce-87dd-62cb94f8f068@gmx.de>
+In-Reply-To: <e622b541-49fd-48ce-87dd-62cb94f8f068@gmx.de>
 
-Hi,
+Hi Armin,
 
-On Sun, Nov 22, 2026 at 10:47:58PM -0800, Dmitry Torokhov wrote:
-> Hi Sebastian,
->=20
-> On Mon, Nov 09, 2026 at 12:52:18AM +0100, Sebastian Reichel wrote:
-> > On Sat, Oct 24, 2026 at 07:48:48PM -0700, Dmitry Torokhov wrote:
-> > > Pass the destination buffer size to sbs_read_string_data(), and pass
-> > > the buffer capacity reserving space for a trailing NUL terminator to
-> > > i2c_smbus_read_block_data().
-> > >=20
-> > > Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> >
-> > Acked-by: Sebastian Reichel <sebastian.reichel@collabora.com>
->=20
-> Thank you for the ack. Will you be applying this patch to your tree, or
-> do you expect me to queue it through mine?
+Thanks for taking a look.=20
 
-I missed, that I could just apply it. Done now.
+>> +// SAFETY: It's always valid to unregister a registered `wmi_driver`.
+>> +unsafe impl<T: Driver> driver::RegistrationOps for Adapter<T> {
+>> +    unsafe fn register(
+>> +        reg: &Opaque<Self::DriverType>,
+>> +        name: &'static CStr,
+>> +        module: &'static ThisModule,
+>> +    ) -> Result {
+>> +        // SAFETY:
+>> +        // - It's safe to set the fields of `wmi_driver` on initializat=
+ion.
+>> +        // - All set fields meet the invariants of `wmi_driver`.
+>> +        unsafe {
+>> +            // SAFETY: `name` is valid for the static lifetime.
+>> +            (*reg.get()).driver.name =3D name.as_char_ptr();
+>
+> Hi,
+>
+> can drivers set driver.probe_type =3D PROBE_PREFER_ASYNCHRONOUS? If no th=
+en please
+> set it here is possible.
+>
+> Thanks,
+> Armin Wolf
 
--- Sebastian
+At the moment I didn't wrap `probe_type` from `driver.h` so drivers are
+not able to set this themselves. If I can confirm it's OK to use
+`PROBE_PREFER_ASYNCHRONOUS` for the reference Clevo driver are you OK if
+this is hardcoded here for now? If a future consumer of the binding has
+this requirement they could add a new associated const to `wmi::Driver`
+defaulting to 'prefer asynchronous' in line with the recommendation from
+the wmi subsystem docs.=20
 
---5a3dncb2cnukrufe
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsLZDUACgkQ2O7X88g7
-+ppXjhAAi+sUcgYSVEZT8b2ALz/YuCMxIr/gpXjmaYFl5I+JBJQ01nnPH5rKqqOz
-aKs9kxmPcnkrzKjt05Ve5xhb+2F3fIRr53EeFstVd5Aj5gRYXUokxxnExt7Fyuuw
-k0lezdfqwAJn24iMyQHqumXRRtJfG5bRoOn9vnhB/zlowUN3WWPrHpp1IQVqAxn1
-lMVMy8PPnswbhaOAjFgVnAryLfBm5z9YZdhWQyELed6UF1e9/BLbJz3oxgQ7zbZy
-5zFCIv2oQ6xW5098NVVpUYpgI+iDufsKm7MH4fA/yuXxHyBw1gxIPPtpCvh0ymuS
-r2vgezE7L+9FeeWIA5WN5gB2pB91nkZQ6TIRmuUR0wiMvuC/dYQuEIrHMmJVoAOd
-IiLC7nWw26RLINO0Uc5Cgm4ETegWHVQJHWAdxg8Somk1sHFR0/59KQJux9fsdMn8
-LaGh8f3TF76GDIk16Lr7n0uCCBodOYJjyztchqrPRJh6GOgumXljcoI21+O9RpL7
-bkC86oqNYy+/cJDqwtD8KbD7aog678JlPFGnwMPbEGSV0vZpFBJSHP+etdgFjIx8
-5bHU7b2NLJORpYFV4t2b6bEcHSO7ba1fc4b4KUTFqEzs4OscYKfnYe+chtOV+Jvg
-h95ihoPpnaNd5mA67oshrXq1R+NrhWMTsH1XkIdczw1WeGwAR3Q=
-=7He0
------END PGP SIGNATURE-----
-
---5a3dncb2cnukrufe--
+Cheers Nick
