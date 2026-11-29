@@ -1,84 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.76.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795921721;
-	b=0O28kolKv50idTmVeMo3b0FbScXkcIboO7ctBpixedlZrQnNfcxF3FYsRj67JXHddGHM
-	 WTczIq51V7D8Ai6JK6baDHsqxztN4WoFtgLFQh9x37oT/c//gUDmlHB51MIcf9gXcztuU
-	 NEmvqrYqpLCWROZJ7VGtsCtKzFAjVLl4IO7wc41HqKzPFvEpyBXH4Ue+1LzMz3lovINHk
-	 ZAC/Po2bf7SxyrU01+DTtE81mNIVHp+f/uEei47ZUJcsRT9EpzT/6UT+ukvHGdTmpWWvU
-	 5hwHZY80cUEyTL6sztvxHOFXfQS8mfrVps5PpU8NOGZo0v9kVXO80eBKOLUL9G7u0zA==
+	t=1795927757;
+	b=hBBMELSrQBcgvzPq+g+Eu051UQoUnoMmLZ3mLloIwrI+8BFTksFx5L9yZo6BzPkC517W
+	 jLEWynHgokku/+DuTJWZo7AAzTnMvBIhdWIF5tWOp8DkIWL9aoberS+Ov4OvvrXQTbJEK
+	 2ohOd34jeB5GvN2cLgo95vQV30bDfgyTmLA+8s0n2sRhPOr26Ss2FjxDzT7yRk0NV8tdJ
+	 Xp30HXaGmlLWISReU9r1llYLTYO6yN5o3j1M0XbiZGDzjMsdIUhwZvsmhPUJgUXQbeMUI
+	 0HLsi/Ze0Vb0eLk384W5h4c7Jj/GuPQ0FDPEk9cRBWi3YE+yTaXr5WGLBYvsHd4odWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795921721;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
-	bh=nts57ja+akcxl/LRN10e02WA6w6YV6uHmI48hzpJJPY=;
-	b=5QAoJ3csYdz0I76Ej8IMXR5U95Bm5qt3cUVB+IVEohvDRflK/zOnscOt2oi1GjDFHwgh
-	 DrHkNSgrlsOAdMjF7zxoICAVSVeVC5QqN084ZjlK+HrZ9C0weJD31+8bT1HcK/F92hLCN
-	 aaIajIlyDJMaHwIW0oMGuGSca/XLnBmdnytsx7v4A34XoNbIUR3g6fRMBEwVN5oQ2X8Zk
-	 iy5pFiMQJprDkgJoc00DVJHCw70c9dDbivOF8ddmybOZXPgrNtcls6S+XK1Dlm0uakxV9
-	 MYX/w9SGx/dcFXxhvLoZwT0Be+mG0f4Hvtj+PAO6pbRRUN5bO3g++r4vUqZ0caMBIxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795927757;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:From:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-JNJ;
+	bh=I9hPc+IVqLokzKXSrXHUsyX0w099iZZK/e0HY+bm0+Y=;
+	b=q2MOECh5nnsLUCrBTtj9w7tXOHpXjePsK5QCDS0sUK84WG2+gTUNBqTOOlBIZ6Zk1urM
+	 Eh8Jpw8qye+NlRE/LJqelhxGnOZtRwnJDVzjS8CH7a5y6cOLkwjikP2oyug2tFpTO0pKJ
+	 XMxHG6tH3eiyF598ZdGKs7OV6QUAE7MalM/K7zqYfUX40w60dW/jWXtLH3UpysAXkXCPL
+	 frRFRhh/FAi7uAXxV6lS7zz5aBglVoMGaJ/GKWhXXBptjJchRTlwK9mD+B3onsLEaQPgu
+	 n5YATIdF8wlV4nu/DOJuaquw0o2F+uhEkyFL+Y0tN9C2g4wleQrqE2kneWpUqdvZeZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvii7wkm;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=asifazam.com;
+	spf=pass smtp.mailfrom=asifazam.com;
+	arc=none smtp.remote-ip=57.103.76.191
+Received: from outbound.st.icloud.com (st-2006b-snip4-11.eps.apple.com [57.103.76.191])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1243606A326
-	for <platform-driver-x86@vger.kernel.org>; Sun, 29 Nov 2026 03:08:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1243606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvii7wkm
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b563e32936so4967940c88.1
-        for <platform-driver-x86@vger.kernel.org>; Sat, 28 Nov 2026 19:08:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795921720; x=1796526520; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=nts57ja+akcxl/LRN10e02WA6w6YV6uHmI48hzpJJPY=;
-        b=vvii7wkm1JKrFLKQk9up9bnGtemoEDOU5+/bzKhbS1OIH58Pz0i9i6oZVWuHB4dtGD
-         TsyXOpZ9jzNt7NpQf2v8TQPb9bYlSDBTmpk0O7GwYioERqdpF55oz4r8CVvYYIA77tmW
-         18cDReugujXu7mV3pVdekYtS/tzMnu1MevEBiB7Sw3GvvbzLDV5JNp09UGCKYN7jbvwe
-         Hs2MlWuV4c/WRTvcevEixKyPA6vtTlZ9ob4ZmyY0+m9JvltK6Nkb2tkZyGEH0ZyFmIgX
-         TbUDBAjSI7aW5YQCcG7ZytjRPZQfq8x+CiyDxeoTJIlpkFN/41EGte3EK4qISlhF8y5m
-         bw+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795921720; x=1796526520;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nts57ja+akcxl/LRN10e02WA6w6YV6uHmI48hzpJJPY=;
-        b=xQmvHw8rkh7nqjC/K7mSMoC7Y3Mbhk8gC9fpIel2aTuc/cXnpSpmiZ2i/5I+HFQxcR
-         0iA6rQyx365e1i9gGAMjc+ETHVaZ404OmtHL/m7OdskAMEkDEmZlyFI9nS9xV/s4qDWe
-         hLWpeC1zfuxnqtysDiXkoPE5RQKdtq6nfWCvj7Uh/+GLBoXG4HKqHK5ErmVmQtuPh2AK
-         fsowLDd7TDq/6SzVxzvcM5UL4Rl/zl70IhjPsKAyeJM+6E/zoj3Y4o/kXMtkT/Ik1sAC
-         y7K0bSo11StTDuMuUgNle+AaHoVlZ01V0iaKC8UGEo24wsRdz+WYvvz1p/7sLNUrwBKi
-         USrg==
-X-Forwarded-Encrypted: i=1; AL+hErFwDfuBVvpyYkk6tMjaz5Yxf2Mh7oJFlqkNQpDaw4ZGUmEHxWGMXkki6IcxBKyIoMZOHtppCK3O/Ft/uNxyU4FFv9gl@vger.kernel.org
-X-Gm-Message-State: APuU4Z8fj/lgf82ueO6Tln/NT9xIVB90Mcwe5NcSMbOB612kcRS9cx/W
-	H9r0/9DcNt6J2+6zTpyRlchHcOZiUtw/cet8dyC6jqUKHA54cWvnqkdg
-X-Gm-Gg: AZFdTZfTkKCx2DSt3W+your+EwD3aWhop8yFiBGdLb7/nqe0wbrbeRtgln4tsBXGh+K
-	0m8mB15MiLsAtNBWH5NbWTPznNYEhdgijVmr8RPUBaf93+gTdud5jof3UNfaVAQAR7gRijHE33f
-	aOzl0Qd5GyuxEMHdSdzSVNCfX6LTtCwaJ2qEqo/1jH8cHxc4/lNUuSaaZ1foPMBWWF31ls+U1rm
-	6Xg6Sjbs4WxvCB4DrESzqhShTEfL2KLx6lfEVjJNKlwoJZs2WlRyEeqTQaw8Ifjs+tNQeJEQ5ky
-	XNvjPDxCffgDxYy7o/vhkgNTQCRdMtUL3IuCBbA+qS+A2Vw00K6mdoDaHpFdRY36QtMQzr8PjMO
-	mtJsnUwKLSdcrVo+XwzNPE2b4otE5/0OsG4gLHzK/40MRmOtcVXQhTDvSldynUJRCr9mKKho/+b
-	LURNLFj+Eisnrx8vQt9rgxlsmjrVWk+j2fW5AAsYkphi5PQCP6gH1SOzLt2ohZOobgWwYZ518KF
-	Mu6yz2EYrG1tx+fJsp6EsXEhFvtjTi8zDVfE38yYIIWncvxMw5q9gH0cCEV7NJA2sAtjyWe9cze
-	+djfhhvf+uWKGLP84CZu7+03+aD7CSUCn4hdMAp3sSY//2sYjzukPlrX4RJWpvllHs6ob6U=
-X-Received: by 2002:a05:701b:4541:20b0:1b5:6e71:3f0b with SMTP id a92af1059eb24-1b56e713f86mr20065403c88.18.1795921719760;
-        Sat, 28 Nov 2026 19:08:39 -0800 (PST)
-Received: from localhost (61-245-143-184.3df58f.per.nbn.aussiebb.net. [61.245.143.184])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm67749052c88.8.2026.11.28.19.08.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 28 Nov 2026 19:08:39 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD234606A323
+	for <platform-driver-x86@vger.kernel.org>; Sun, 29 Nov 2026 04:49:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD234606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asifazam.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asifazam.com
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-1 (Postfix) with ESMTPS id E09B718000BD;
+	Sun, 29 Nov 2026 04:49:09 +0000 (UTC)
+X-ICL-RepId: 01a225a2-b4ea-7f34-a5d5-03912075b9e7
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=asifazam.com; s=sig1; t=1795927750; x=1827463750; bh=I9hPc+IVqLokzKXSrXHUsyX0w099iZZK/e0HY+bm0+Y=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=cTkudg64ICYdPJ3COIVEhwFlW/NPjWw2qO2/PXOAPZS9tNt1GpeXyZmSg/B+RmqBbkzHzuWCBDbWdbHTP5b9z0eFbKhu8aIBZ4PIWMBgP1wENGSEF4otQyjCarTidTdQ8Y2+TP4StFS9yV6rcjid7yUeIBuQkWZT9TM8VT5F6v2hr/Gvo5kmwc9jiM2UqNFSxe5NkZ9uylWORYiOSVa3x1K8JJZ2dgxhQL3xqLXS3OhXDM0e3TM5eyg7Wqmc1+if5WUL9sdtlFud4wCipbK5Md0fe41+YLyoeqGQ5FJBdZXV9IFEC/c4wSK05QKtSAz1/1Wxy978SVW5q5UfFw27Xg==
+mail-alias-created-date: 1654866487945
+Received: from [192.168.1.227] (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-1 (Postfix) with ESMTPSA id 2A9CF18000AD;
+	Sun, 29 Nov 2026 04:49:09 +0000 (UTC)
+Message-ID: <06319350-6412-4e79-8145-d4cf9c38ec4d@asifazam.com>
+Date: Sun, 29 Nov 2026 04:49:07 +0000
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -87,95 +52,94 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 29 Nov 2026 11:08:31 +0800
-Message-Id: <DN7D44I6DC6B.2NFTVC7KACBSD@gmail.com>
-To: "Armin Wolf" <W_Armin@gmx.de>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
- Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
- Krummrich" <dakr@kernel.org>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>
-Cc: <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <platform-driver-x86@vger.kernel.org>
-Subject: Re: [PATCH v2 4/4] rust: wmi: add Buffer and
- Device::invoke_method()
-From: "Nick Dowsett" <nick42d@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261127-rust-wmi-v2-0-5bfafabd6a6e@gmail.com>
- <20261127-rust-wmi-v2-4-5bfafabd6a6e@gmail.com>
- <f84eb81a-7072-4280-8731-7d1639f09cb8@gmx.de>
-In-Reply-To: <f84eb81a-7072-4280-8731-7d1639f09cb8@gmx.de>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: [BUG] int3472-tps68470: no board-data for MSI Prestige 13 AI+ Evo
+ A2VMG (MS-13Q3), OV5675 camera never powered
+Content-Language: en-GB
+To: platform-driver-x86@vger.kernel.org, linux-media@vger.kernel.org
+Cc: antti.laakso@linux.intel.com
+From: Asif Azam <email@asifazam.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDAxOSBTYWx0ZWRfX8VsRzECHOdAD
+ 2vQEAaV/huwWJ/QhEOnOqxb/e5kbAjsXT0O98M4W0TscuhHtCBVFBJh58vXdyW4Xeq7pm0XO3eS
+ ZisFsAzyUHMLcsvNJL1IUCydc6L7ow6H1piUn5+5hG6t0Nknrj0ZGKmKcB0NGRs93/Qn2/79/8J
+ YkkBHmGZNjplmV7UKXCJWl2j7HUr+JEdFhbq/JqovhOU/fbMrnU12Y4iaz1hTddNylAyf74TmOX
+ Jroihm/zEprqinG0NHJA5CTQ0RI8y8mZMv82s4KWLFoCENrKklUmE/pmKMdT7v3HCOnLB02KRpI
+ 4jTzK7stwLtBlSXeSMsj1HoztTsCkk5WZicnTmAC4G+Fw8ydR3JTN6VUO2qWRU=
+X-Authority-Info-Out: v=2.4 cv=HJNWhYtv c=1 sm=1 tr=0 ts=6b0baec6
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22 a=6evCNmm64C19iywaAURd:22
+ a=bYZPdibWDfx2OvBp6qwA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: L_d-BN4RG_ejuniUAQmR3hyHsYw5vbvh
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDAxOSBTYWx0ZWRfX2nQKOoQ9fDCr
+ Zi92e5uK+hwhs3+w5tB2PiGxc/ysQMoG/YHzIXT0tlgYDQCojQU+dpC+voLQ6uB4Qju9o0HK8Hr
+ HN1UqW3pH4w05HKa+KfliO45vo2fjiw=
+X-Proofpoint-GUID: L_d-BN4RG_ejuniUAQmR3hyHsYw5vbvh
+X-JNJ: AAAAAAABk+DDzl7sPGwOHKB1bmdpMAlnON1VeYz+Zp8+ITDrlU1hrNvPlkPgBcnerBLPYc
+ 8mUi5Qbu7BNjDuGuI0XNIYND3S0r+GH08AtLUnF8A24d843yIZ669y7t/+S3wEqMe5d3Yg
+ 9+zwmdonCqzs9DMmy7t8YfPTZW+q8kvifJkv9zk6vZ71MShlYUV24f4Kct53KOGHehWFqw
+ Q1Hgpeg6KkkBopLCRjl7B8RvqKT9UDeyUYYQFYhrI1Ow33jlR4y6TB/KeywqKd4SJ8ybKn
+ Ww3waDS34t8lYusbKMOjW99TtucwoupfVxXbEdY+TL6EurVAPKjyfsvV1S4itGo6TML7Vw
+ vZk8tDu+db6HINr9xBTkbi0fKVIAkXuPPdlJnLk0J4+1oq6MYhLBurqbozA/YDZYedlKz0
+ CiPsy8MRGih9eOkGFZGn3mXRuaDJdnR17vH3kY35xNx0Jbv7X3r2Q/hwyzDiYLtIiVeig8
+ LP2wvjmbHWIUXX/cA177yUvCfyHSiDtcPI4aPKf+jzpHNDkq7Ps1H9O6oNe5hoWTp1kFbj
+ jf/TXT6Rj7VKce7QXUZ6KrcdxMDZew3Y0iTzjaBAk8mmoI1znH8Mkso4E/vZ0HiIDhuo9T
+ 7MxaC3oYjJqZEnfgnI3We1izShgVQCw8C9wRYhK99oDFfFp9Nvor67fB0gpbDxEzq4pbeu
+ 0Q0ImAXmdg1r7VqGQCVPeveT8sAaQZLU8FopDdgT9x8MEoizMyLRhOqvIozJUiXm2AV0AM
+ H5KKh/d7Duwv+EhKelLg71a+y9rqQvxiH9ujER92AVAMxUzUXCbR3jWAYXQ7Lbq0FhT53o
+ UPWUmMV5VaowMcPeQjFTE6VJ52N08EOE/Y4Ofdhyvth8OetTn1ZP8fyKzMr4VKrwsHMjBF
+ UNHHduT6vMwtM9gdEBtpnidoS+78H/LrmznaTaHReDi5ADY6LsI50JQVLxP2Pbsj3wafUG
+ A78p0Cmjye0KbR5iGp0YbIadPHlOQx/pWapddd9KLDQGwMp0zydo7MfDO5DqdkEvfoo6/O
+ tcp48N8THBbwIcVYbTnagJptOOjyfloriC1SCuzyD8zmxKqJSHPpNX9BQx8aaDzpqsu6Kx
+ 1AY24lTXfK/5WOKCcg674hc1ISvIndoCutZPx+QWH9i/6qXdYRJrugGxSj696cW8Cxa1Y3
+ PkvLjNJ5JrApuNym3o+85r1EaLovoo/GsUumB0dCK84HYWHHmN4aa49MpHXYVZSWlPYUSd
+ 3A2OOM0msg+Z3aHIVWG1nEbSzLrOMV3KUegOJ/w=
 
-Hi Armin,
+Hello,
 
->> +impl Deref for Buffer {
->> +    type Target =3D [u8];
->> +    #[inline]
->> +    fn deref(&self) -> &[u8] {
->> +        if self.0.length =3D=3D 0 {
->> +            return &[];
->> +        }
->
-> Hi,
->
-> this might not be necessary, because an empty WMI buffer from the subsyst=
-em will
-> never contain NULL for .data, instead said field will be set to ZERO_SIZE=
-_PTR.
+The built-in camera on my MSI Prestige 13 AI+ Evo A2VMG does not work on 
+Linux. The TPS68470 PMIC glue driver has no board data for this model, 
+so the OV5675 sensor is never powered and the IPU7 reports no sensor.
 
-Good to know - thanks! Would you be open to me adding a doc comment in C
-as part of this series to reflect this - or is it kind of implied already?
-I'm not super experienced in C.
+Hardware:
+- System product name: Prestige 13 AI+ Evo A2VMG
+- Board name: MS-13Q3
+- BIOS: E13Q3IMS.112
+- CPU: Intel Core Ultra 9 288V (Lunar Lake)
+- Camera controller: Intel Lunar Lake IPU [8086:645d]
+- Camera sensor (ACPI): OVTI5675:00 (OV5675)
+- PMIC: INT3472:06 (TPS68470)
+- Other camera-related ACPI devices present: HIMX1092:00, 
+OVTI01AF:00-02, OVTI13B1:00, INT3472:00-0b
 
->> +impl Drop for Buffer {
->> +    #[inline]
->> +    fn drop(&mut self) {
->> +        // SAFETY: By the type invariant, `self.0.data` is exclusively =
-owned and
->> +        // freeable with `kfree()`.
->> +        unsafe { bindings::kfree(self.0.data) };
->> +    }
->
-> This is wrong for WMI buffers used as input for wmidev_invoke_method(), b=
-ecause the data
-> might be statically allocated. I suggest that you keep struct wmi_buffer =
-internal and
-> instead return a KBox<[u8]> from invoke_method().
->
-> IMHO struct wmi_buffer only exists because C does not define a standard s=
-lice type,
-> so there is no reason for exposing struct wmi_buffer as a separate public=
- rust type.
->
-> Thanks,
-> Armin Wolf
+Software:
+- Ubuntu 26.04 (resolute), kernel 7.0.0-44-generic
+- [UPDATE IF TESTED: also tested on kernel X.Y.Z, same/different result]
+- libcamera 0.7.0
 
-Note that the Rust implementation of `invoke_method()` actually takes a Rus=
-t
-byte slice as input and converts it to a `struct wmi_buffer` internally,
-so the `wmi::Buffer` type here was just to be used for the allocated return
-type case.
+Relevant kernel log:
+int3472-tps68470 i2c-INT3472:06: TPS68470 REVID: 0x21
+int3472-tps68470 i2c-INT3472:06: error -ENODEV: No board-data found for 
+this model
+intel-ipu7 0000:00:05.0: no subdev found in graph
 
-It was my initial thinking to use KBox here, but some warnings from an LLM
-steered me away from this. From my own research, for regular Rust Box types
-it can be a bit of a safety minefield to convert from C types (see
-https://doc.rust-lang.org/std/boxed/index.html#memory-layout) and I am
-unsure if KBox is in the same boat. I also couldn't see anywhere else in th=
-e
-kernel where we construct a KBox from a C type either. So my preference
-for now is to keep this unless someone from R4L is able to advise otherwise=
-.
-If the naming is confusing because wmi_buffer is also used as input on C
-side - would you prefer this to be named BufferOwned?
+The ov5675 module is loaded and the IPU7 firmware authenticates fine, 
+but "cam -l" lists no cameras ("No sensor found for /dev/media0").
 
-I agree that looked to be your intent so it would be very nice to return
-KBox in future if possible! I was a bit surpised there isn't a generic C
-slice type in the kernel btw and wmi has needed to define it itself.
+I noticed the commit "platform: int3472: Add MSI prestige board data" 
+(Antti Laakso) adds board data for the ov5675 on the MSI Prestige 14 AI 
+EVO+, using dev_name i2c-INT3472:06, which looks like the same design as 
+mine. There are also later commits matching MSI board names and adding 
+more MSI AI Evo laptops. Could MS-13Q3 be added to the DMI match table, 
+if it is not already there?
 
-Cheers Nick
+I am happy to test patches and can provide acpidump, full dmesg or 
+media-ctl output if useful.
+
+Thanks,
+
+Asif Azam
+
