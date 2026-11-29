@@ -1,89 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795980248;
-	b=kqqCIXBqMpvDPhxtEQiYDGOfvcYt5mNwzrLByqKei9/zhePtGHKHJrKiXW8dm0nFaEtb
-	 XxrgaB41i5Wa833Dd4Xk/FX4RrII2wPJOtCqtrlo3sVakMPpyTZrQZDsOOrzL7nD1CEKd
-	 ShHNZ6jdcASfy4DTxMFhP3r1TLHNPgwLHqdSgxqz5AG+1zvCUibwA3CQOY/nSgY4ROMFu
-	 MeDQa7dIznS8TefVs6M05ouuxZuW3IFd0jpM/FUe8Ever/d4K/6gc842KhFrZwkGNvZ8X
-	 kL7H9h7GEePziXiHJhGHR5QDAWaSZFp84gfF46i0p2tlB5zonKGy9h7bs2gPQWnx+jg==
+	t=1795981496;
+	b=dBhJwgfIrV3DDDyzTZHG8kbnqZfXEam6zm0Lur6D5pGiSRVWJSUPAIEO6PkzgVKkHCAw
+	 mwlU4ZVAuwd4vA4ceLc1EitCOA0euaK2TDLJdLYRjp/wVKi55PPGmzT/EAmHFOOOrUVcQ
+	 o4P2bph8jJn8XAoDurSLPdpGwic+Ty1wXSsaLDU65jH6N84fEFKqJwoPPLGhaSJL4ELSg
+	 GKH5qV0P8Q8TqEQKRTqlsZCxeMK+19QcBo2LNs6H6TS2wti6U109qsF3jVIfyoaGfrQAx
+	 nzJTWuGAkJLqsevirbm4Qhr4PEs0fqZ6giTObnpOfHRaa2nM4aM3YrAE0DRFJLG7A4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795980248;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795981496;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2DCuO+1qerjSeWIF08fO95k7chrTh32dlJA9d9fnq7Y=;
-	b=pPbp04K3ARITmM/YbXqxLUt418keWhB2oKOx5XPT0ONb7h5iyRoYWZl0wSq60LgoSf8n
-	 GXqi9Ikk934chGwgmxM1Sn7g2vQCO++Lk7FXTHCcyCFA6UmlC9ENrGW5nNAVuarf3FpXX
-	 AM+Cbyd4ngGlSgU2M+GtL/at4oO43TMqJmVXeIX/7kxg7QJ15DaBWAcsSiaZ9Zftz5Y6W
-	 1DrNTl6kKXf+hEjrn/qDB8xrE3r2ayWU6XTLsXqBhvZEJioJiOjT2TIMeia+B5xnl92gn
-	 zaDeZp1VvpjlgrUzZ9VmNQxvLND9SzrxfQlYIePUoGaCfMVuZ7XrZYz/NLFttj3qQxQ==
+	bh=7vy7zpVWJ1ZV4ZEQkkA0XCfNnL9c4y7jz/s28U2q4Mc=;
+	b=SgTwaLRXtyQxMdpE7vH/SOo9iLYWSULLGjYJOc2iBrLDS7l5JjoBWifjlxMXIiQrdoaC
+	 0nSzpAj/EPPhRrfMKwEGuK7B0Ya77Mh0g8s58hPpqD2SVGNFH87/3MG1uoY//BVTXZy2S
+	 cpUJbri2NRUDAY3SE0NszuK9UT8qMcadktQcol+QMTyEcbsz/mdeQVqxgKrb2c+fgpqtz
+	 DWWDXIje1J8d7tgAG+7jFT9VwfOQneKiLD/YThXNP+MJqlgcn31V4gGyOU7J5oY5kbbAe
+	 AQVifMDl1pdHqSGKhyiHoYDarSP775c+hJ4eMy7dchLkYFuR/hQb2F6HgTT1f6844fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rizvi.nu;
-	spf=pass smtp.mailfrom=rizvi.nu;
-	dkim=pass header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="oUGRl/TW";
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b5E3c3ab;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDEE606A323
-	for <platform-driver-x86@vger.kernel.org>; Sun, 29 Nov 2026 19:24:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDEE606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rizvi.nu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rizvi.nu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E62606A32F;
+	Sun, 29 Nov 2026 19:44:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13E62606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=oUGRl/TW
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55d360ca878so86581691cf.2
-        for <platform-driver-x86@vger.kernel.org>; Sun, 29 Nov 2026 11:24:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rizvi-nu.20260707.gappssmtp.com; s=20260707; t=1795980246; x=1796585046; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2DCuO+1qerjSeWIF08fO95k7chrTh32dlJA9d9fnq7Y=;
-        b=oUGRl/TW7NwRVoQA1vUKASsNBfedIJxRv1GqJ+A7uItvGe2CDYUtkM0vdW++xaK0su
-         GVr4k0o+1Ctlbq1SZc9VgHzuUjkL0M276lOd83HW8fBw8exvrHYjO4EbQApehpRVAavL
-         F2YsjAqXOxLA/pCIzSE6E3E4XqxNDBlk4577YPWUoiP+Jo1jt2TT2WlFe9lkHjak76SD
-         YxBvWEvAKLYLAFUx8r5TzthGaCfvqhkjxez2BFCfmusnV3onWrZapCSSJcmIn8fMbs/d
-         MER8S4XGvJJqgh9+Ku4t5FbehFl+4FmhQStPhOcP+Njg3U8EI826CKzxUtDqCUYy0CVO
-         3GlA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795980246; x=1796585046;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2DCuO+1qerjSeWIF08fO95k7chrTh32dlJA9d9fnq7Y=;
-        b=V6YhsSgpIE3zy/jvjkCPBjBF8tdldpPDmLma2kOJDLXV3Pakjorv9I9JU0pSC8Kkd1
-         r5aQeL/uo50xCF5C8425d7OKwlTzfAuSIsFHEh41Nrbj73whpztKyyhITqRjCy3KyPzk
-         jKWdhP+K3+heGAzkwazmHEiZjPzG7cL65U/Adgoz8gqrU0cAW9ZhHMyOUwI3oOzBDDKq
-         G1P5U9iL1B1HslbokvO7M6fLoM3zDVVgTjAVrSBYUWAOiiSR0ARrE0QQc0uBBjApNsXY
-         YTq7HR0x9FQEclFvDjVjwzT/iMIZwyfoEs1XIHto1MPvuXA0U9pPRjJR67iMWzvBaENN
-         zUjQ==
-X-Gm-Message-State: APuU4Z8hRrAJQsHvvT1+6Fe8I1YL2Q/GmMRoLpFAozs9+RI0szGVx3AP
-	5VHdALzeR+SOCHUvQ+KbwVlNFekmSLu/vnaMdG8ltGFd7n1pM3hz9NZV+d8Y2QSYtFk=
-X-Gm-Gg: AZFdTZfM+NQw0oXbMGdfC106eIsLXQya0pmizXJx+6ZMx7OFA2wyn5R3EioFq+Kq3ar
-	0nGskTVmLWcAzd9qFYsjHoNrVTQwjTTs4r1zPaXGjbnJxOFO9iaJBKzlRa25RUooay7NFYAg8GX
-	Yik036PniQzPiWkj66sCsA3ZnlrvGmzgrKz0+o7XtS8pWZvUJq6axXqmnDNIxSV1ydQH1cnEvOi
-	o/AFAZ2IAL8p6ZObmnCEuonftQKoTu9HU7oqcx3oqegFrBp1hgZO31uNQRQQZ+rIP3eMnA7vnN7
-	Ok17KBL26JpeuOZtc0q85FKmKVVhI7jk273S+Ltsy6r6CIC4n2Xo/uW4z5HEdbaXE84FpWc7RQT
-	k7vz9+OYwTpjKEXRiA3ApqoJnVf0zzGzKnIrSbOW60loMe8vGXxwv2QziSwgG+1SkTxqnbnqa/R
-	gD1D2RUx/X0ieajol6xL7mfoV4WKzvQYJo1WQt/7nggSk8VSqM5yyRsIrsjqT3g6vgQcmORHmqy
-	tR4l4Cxvb0zv0QY4ioNAchMvyAVEpAruyuUuGjRjEg3jlTHIfT9R2XnwqGs8N1WqlSnWqt0MMn3
-	hoHCDS+Epe7z0YU0QtXKz/R6+gL3JKvjXX7HriMVYOmGC/2mJb/HxwMoU8hdvw==
-X-Received: by 2002:ac8:5a0a:0:b0:55c:7541:8db1 with SMTP id d75a77b69052e-55d76aa5cf0mr549195351cf.32.1795980246635;
-        Sun, 29 Nov 2026 11:24:06 -0800 (PST)
-Received: from localhost (pool-100-38-3-176.nycmny.fios.verizon.net. [100.38.3.176])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7c654585sm256556721cf.5.2026.11.29.11.24.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:24:06 -0800 (PST)
-From: Shan Rizvi <shan@rizvi.nu>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b5E3c3ab
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795981496; x=1827517496;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=sXMeCwQV823QXM2PhiBMoAurOGKeNMeJQEN+bAl0W+o=;
+  b=b5E3c3ab0psZ1kpsENnZNirzv2W0h7sXL/cIFfjWtgmtk8cWtoGRQpoZ
+   ev4AlkGwdgtpsGVgGNSspFry99unPGYgzhLDiOUJ/kTx6Vb9hTbL5LGV1
+   tba+7n6tDJ5AeFMioroPtZ1JYCwWL+DWiZFJ9gsGgthA7CnUFAy95NIhC
+   SiqgfKJhrhWmkF++o9MKn98u2WYjeJB2B9Lt1+dVKv7d6G/NgJvynWtuE
+   DezCheXlaWLKolbjEI+iK3mYEQSEN0ZrdxjkSZTAu81TTkqgHggjKesgM
+   KS43Bd1F5peDvp/CYnFbypldsuOcpFnFI4X2f8sXGihCQE550a3Whz0Q+
+   Q==;
+X-CSE-ConnectionGUID: KKLVZmmGQEqAfOt0LJNbNQ==
+X-CSE-MsgGUID: Po2Uq0rYRYCGHSsGErFmAA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4720127"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4720127"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 11:44:56 -0800
+X-CSE-ConnectionGUID: pJLIuNTmTTO/luh2QqV0gQ==
+X-CSE-MsgGUID: RpqukCuxT+KknGguJ2mVSQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="12896566"
+Received: from spandruv-desk.jf.intel.com ([10.54.55.20])
+  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 11:44:55 -0800
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
 Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] platform/x86: hp-wmi: Ignore Dynamic SAR event (0x24)
-Date: Sun, 29 Nov 2026 14:24:05 -0500
-Message-ID: <20261129192405.1658129-1-shan@rizvi.nu>
-X-Mailer: git-send-email 2.56.0
+	linux-kernel@vger.kernel.org,
+	kapoorarnav43@gmail.com,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Subject: [PATCH v2 0/2] platform/x86/intel-uncore-freq: Fix error handling
+Date: Sun, 29 Nov 2026 11:44:43 -0800
+Message-ID: <20261129194445.2805447-1-srinivas.pandruvada@linux.intel.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -95,59 +82,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the HP OmniBook X Flip Laptop 16-cc0xxx (board HP 8EA2, BIOS Insyde
-F.07), hp-wmi floods the kernel log during normal operation with over a
-thousand messages per boot such as:
+While reviewing the driver code with AI models, identified a few corner
+cases during the device probe and removal paths where error handling and
+resource cleanup were insufficient or improperly ordered.
 
-  hp_wmi: Unknown event_id - 36 - 0x4
-  hp_wmi: Unknown event_id - 36 - 0x3
-  hp_wmi: Unknown event_id - 36 - 0x2
-  hp_wmi: Unknown event_id - 36 - 0x0
-  hp_wmi: Unknown event_id - 36 - 0x8
+v2:
+ In patch 2/2: Use scoped guard
 
-Disassembling the ACPI DSDT shows EC query _Q80 invokes WPMF() and
-DSAR(), and DSAR() notifies WMID via WMID.GWET(0x24, RDMB(0x3D))
-whenever the EC updates the device posture / Dynamic SAR state (values
-0x0..0x5 and 0x8, also consumed by WLAN.RWSI and WFTE.WMDE/MTKW for
-Wi-Fi RF power backoff).
+Didn't use Tested-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+as there is code change.
 
-Add HPWMI_DYNAMIC_SAR (0x24) to enum hp_wmi_event_ids and ignore it in
-hp_wmi_notify(), matching the other informational firmware events such
-as HPWMI_PROXIMITY_SENSOR and HPWMI_SMART_EXPERIENCE_APP.
+Srinivas Pandruvada (2):
+  platform/x86/intel-uncore-freq: Don't remove entries which are not
+    added
+  platform/x86/intel-uncore-freq: Fix deadlock when removing attributes
 
-Tested on HP OmniBook X Flip Laptop 16-cc0xxx (board HP 8EA2, BIOS
-Insyde F.07, kernel 7.2.15): live 0x24 posture/SAR events are handled
-silently and no longer flood the kernel log with "Unknown event_id - 36".
+ .../uncore-frequency-common.c                 | 21 ++++++++++++++-----
+ .../uncore-frequency/uncore-frequency-tpmi.c  |  3 ++-
+ 2 files changed, 18 insertions(+), 6 deletions(-)
 
-This patch was prepared with an AI coding assistant (Google Antigravity),
-which helped analyze the disassembled ACPI DSDT, draft the patch and
-changelog, and write the module test script. I reviewed the change and
-ran the live hardware tests on my laptop.
-
-Signed-off-by: Shan Rizvi <shan@rizvi.nu>
----
- drivers/platform/x86/hp/hp-wmi.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -410,6 +410,7 @@ enum hp_wmi_event_ids {
- 	HPWMI_FN_P_HOTKEY		= 0x1B,
- 	HPWMI_OMEN_KEY			= 0x1D,
- 	HPWMI_SMART_EXPERIENCE_APP	= 0x21,
-+	HPWMI_DYNAMIC_SAR		= 0x24,
- };
- 
- /*
-@@ -1735,6 +1736,8 @@ static void hp_wmi_notify(union acpi_obj
- 		break;
- 	case HPWMI_SMART_EXPERIENCE_APP:
- 		break;
-+	case HPWMI_DYNAMIC_SAR:
-+		break;
- 	default:
- 		pr_info("Unknown event_id - %d - 0x%x\n", event_id, event_data);
- 		break;
 -- 
-2.52.0
+2.56.0
+
