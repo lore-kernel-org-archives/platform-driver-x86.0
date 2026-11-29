@@ -1,77 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795981497;
-	b=KJVmymUk/5RFfXWcsF1E8cNLjl+leALYY9E0fAYetzc8ZbDyZaYo2cs93Nb5u4njlv1M
-	 xZhVe1voLZqV+iVN8l88APcAVDCmvrN+evSr5l2NlDx5x1lgxKrorcqqdAilKupqfKSy/
-	 HiAXx/pnc4WBTkm7TTH96lVDqe6v89hjuZrJsjjuE7Up40GNsoZpNGxX0lAUSpL+K7HgB
-	 D8Ilddt/EukE8YA7MKep7Tj+LnbP4XjSClDZe62WRcyH3qACw7fV1LGQXl056QMJXufxw
-	 o+LBA6HHLRuktIg3LqxQf3I1SEPBoIe6aHJiKny6Dlrd26lnwTTXN3AEWWlzRMYa5wA==
+	t=1795984555;
+	b=2xMfM1Wt+3X16tFUVyLMfNy4ADySieI/EPa4ezP54L3xS6otUTaiAA4eMefqQoEtPmVd
+	 0pqimInW8/DmYkBsvXaNo19wbyHBbpnrtar+ibV8DMQAaFaZ6pQidRb1g2CgsQ+R+ki8I
+	 WFLgKr1fCUherB1vXCRNEcyFKAC879ySPkXVoNHVo8rdxbQoLGYExLbwVhhpvRZ6kTU1v
+	 u3sv5Y+9ozzi5UGrw/xp5Y74sr8W2UPfAjA/MzAfXdL5a98jiFusLyoKyxjRb38khDIzK
+	 JlAL8GF6ucEvPVUOflWAq8ZoG6IAeYyPp5gdfDzuCaM8CZ6ULchsE8xWzhxluSeDyQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795981497;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/QNFOwuH9JhjnFtm23kqEJYA3qzXyu+4Ijbb7MOg9PA=;
-	b=dKhxwRvS9DPfTWTbeuDhISJTTZ24aGvYp/P/80SC3ix9YpHzGqfsJsDybGlJMuYFAKUj
-	 wWiJKDNhOcUM3MlDsvIPgS6GwKaNUOADtm9iiz/gq6DcgscA1Ns93WXrH+ldwqCibWpxR
-	 rYmajcbQXEsku3w1h2VxHUCAEuEU3Xt8+zGBnYmceXKNyEOjE1zodW6usoHK3dmFjSeLT
-	 FrthlRNF4P+Cv/dKbZg04iysFlG46+mEnXUhRdYA1nc5Ow3YXTCyO6gU6hydKXRnyfiR2
-	 juDiU3at2ZMXhe+kvWamgXqgYcPdsTTync/U1WAAofbjdm1ffgg9r5RL2XG3L/nWuJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984555;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/BQgtBkPaS5du2eKYpqS5uhjzFPuHzNbfOpSUjrF5GM=;
+	b=GHnRBMuKxPm3Xm8T3ZrkguGoZ1pTsfABKCFV38/S/MmxPv3YrkLRLnhNwQsDe3RxmpnG
+	 P3y/DvxFcwpbwoqLMwj2RxGpnOWKF8uW38qGdrCmZ1EMwyE9aS166/uKlF2+Lfp7vI90K
+	 9l5st4prWFNEjIBEuyEoMihSvJsUUfTumkHix9z1uAVTFAmd24PTvFQm0aOrRrqndJyyW
+	 +/l30LehLserTHnRR1IPphh6PhThwLQASiK4+2ZM4CSPAXdFXzzhl0vNGTeyJLiaV0Bdf
+	 K+etdyVN1raFQ5T3wVzq2qlH4lEWiy67VFpLsZDU4hlCfGxYeVB+ecWJ9U2Gp/denuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IYitybGC;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="FvTA+/05";
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29753606A337;
-	Sun, 29 Nov 2026 19:44:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29753606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F07606A325
+	for <platform-driver-x86@vger.kernel.org>; Sun, 29 Nov 2026 20:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74F07606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IYitybGC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795981498; x=1827517498;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=ihB9VqnxbD5wQK7AbLj7QOyPJmJrjwF+K/r1GH0j+2I=;
-  b=IYitybGCWOp3Ili404KtJSgohnpSQD7BoLuyTox52f66cpTLCqbadNVd
-   QUsnsoXpZmaC5j29V3kMp/VzstjkAK/CxtWGVdcDE5lrVbpVOoqJSIMdw
-   d2Fm/AgvnFzIfOJI3syxuYWuD6WsoXPAn3Rlh5sReTJ/EYRs9Q9Pq46X1
-   SwGDZ/SbBsnIIjtfYvmB1MV3fAxMr8PabJyUDf0ww+RhvQ1AxYbb4zZfF
-   atYHQSxkb0wX9Xz8Xwd4vx5uO7XXaPT0PYIJkthNpc6ddB7ksGStrKbjn
-   d2fbqbcB7EGWTtxDiQk+0EoQFsGtOYsGgxTb8HgxFR4w3QGxKHXlUjgHT
-   A==;
-X-CSE-ConnectionGUID: KkfcpKukRsGuheBA2AW4mg==
-X-CSE-MsgGUID: wceKSuNgTIiMryukFP1rLA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4720134"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4720134"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 11:44:56 -0800
-X-CSE-ConnectionGUID: mUzOcJQBRhS5mccsdhKsKw==
-X-CSE-MsgGUID: /AshS5yqTmS7xWutaNULjQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12896569"
-Received: from spandruv-desk.jf.intel.com ([10.54.55.20])
-  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 11:44:56 -0800
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	kapoorarnav43@gmail.com,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Subject: [PATCH v2 2/2] platform/x86/intel-uncore-freq: Fix deadlock when removing attributes
-Date: Sun, 29 Nov 2026 11:44:45 -0800
-Message-ID: <20261129194445.2805447-3-srinivas.pandruvada@linux.intel.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FvTA+/05
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a2af4c8d00so640372c88.0
+        for <platform-driver-x86@vger.kernel.org>; Sun, 29 Nov 2026 12:35:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795984554; x=1796589354; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/BQgtBkPaS5du2eKYpqS5uhjzFPuHzNbfOpSUjrF5GM=;
+        b=FvTA+/05w6BC7sL7gm+dEZ/yDxSQsrEsRt+msqtvcEvHM7GH0bOIkRnGjv+Dh/SkCl
+         3Hpe4ctD8Olpy3qMDIoD53n/z20QkDEpZ+QPRlqq+/qiOysGhkwE3/LSe6j6VU2sDqqE
+         bN7qp6HldjaEpk2iiIWEebiGi+0M/FznF1OiCNZNXkWkvimRe+FengKAaqVnbYE6JiUm
+         FQLWF7TiUfMMv34aXtswYz+wpb0SDBBMLvW56GSdkJNVlPSm4yH0GYQ4qFSUs8Qz7uiw
+         xXEKyiOromMfiBkBANIQe3MV6b4cO/aox+ZNQ+yeIbIHgBspVsx9iWvDgctqv1sDVrVE
+         ZJCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795984554; x=1796589354;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/BQgtBkPaS5du2eKYpqS5uhjzFPuHzNbfOpSUjrF5GM=;
+        b=CdDjvYgdqmCSbPpjz/ItBUSyfCnsjKA0ZPXEdHsHHMsOccEMl0vi2Oin2pR4xDhTk0
+         uhoEaUx0AZI1wQcX3G0Vq6EcVMRo1hXvhp7Fu4fTzOh8SFzQhdM6e9Ufz+Gw2TDnxFZr
+         M7GJ37wRlhjWpZv1JxjbiqsZge7rjaYmtX9VwUE5KwWHxXR2ZS9Z2Fb7p+Ipvpmg5kZj
+         xEvyZS72SyTnUNXo50bCBTcx0NeZn8RQCNJVT3X7/n/p0qCIk1nXI9QvaZHd8L+rQUFd
+         tx/Jdv24uqS86NPZcJvP0wGVU+nz2WhFlMe6fYY53SFMD8GvwBZQk7GiiYkGkzB9rOBN
+         NoQg==
+X-Forwarded-Encrypted: i=1; AL+hErEXP8YTEufcSczemIAif01V51KFYGQfSHrurX7b0gK3s9C28g5x1zgXdgUYcDoEcXX6M8rMMylKg3kyY/0/U6+0fT79@vger.kernel.org
+X-Gm-Message-State: APuU4Z+DY95kth7IGIb1KZgnE6vFs22OJC6+v3ty50nGQXktpaojeYV6
+	B9rOFpGEajugvZjj6q9P6OEUhdApgeR31rL+ft42KFoLTPulJya2Jq+3
+X-Gm-Gg: AZFdTZfuFVyFy43XTj7obHJVkUec7bJ+3oF/L1BTS5bdhwFppwBoBryEPQq1Mo7W5OM
+	g93rQcgA/QQCz7fYGspvOuL0hZ2uuQ4/lWMEC0N7mnlI/wOIQcRxW/aaXqnuxNz1O9UoMWlvOQx
+	EJmHwVea3PYQd9KS3nHJgWJe2es/wXP8YYUAZEf4oudAoaFBODnXaqhxjfOSXrtTa+ZljloBR4y
+	940Ic9y8DgFk7vcpDIcEShyaOckx/XDCSAYY4TefeGeXGa3FJ+TNt8r4nZve37O3lTfEcHz1UXL
+	6R1iiqpMN017mnNmdmdptMNdXD82FfPWkHS8KonaWT2RmoRjrR8DSg1USZgX+W75Wb4jX13br+D
+	J7u2bysjpFVJ84Bwp1Kj3OoZmRSboSKB9B811Qv53xB5TA7kv/K1kSp5mxq0xV/OqLcWbTwh+n5
+	ZT0PTY8zXpZQoDjU9j5xbrSOKTFuF5tbJhle3LAIQV4BFfX0iZQXS98tJJokPbDwlj6hl1msFvF
+	88qxoKFqe/tJ2kiOiVXwULcVAAwDb08KLcSDCWFx5jm9iMmcqIMuEpWGn/Psj8XluvXtBrSRCZ5
+	qVIiDmeczVREAz6S+iwZS+oSoQYxawX1HDCKekVXGBxyats9IOkAvviBZvmbAfhBygaV1Qcd3fu
+	TG7RY1uZ959qQnInZqCuy4+jHzA9LBp2p7UJz4p2vj9J5h/n9QOzSzCxjgW0kgC06hlHYAr2Ez9
+	xhs+3ssaueIRX0rfJOWuPQqlRIg5Bj1KO19lxbhKR1cg==
+X-Received: by 2002:a05:7022:b051:20b0:1b4:e533:ff50 with SMTP id a92af1059eb24-1b556912ca9mr34069316c88.40.1795984554451;
+        Sun, 29 Nov 2026 12:35:54 -0800 (PST)
+Received: from kapoor.iiserb.ac.in ([203.18.51.239])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm72764402c88.12.2026.11.29.12.35.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 12:35:53 -0800 (PST)
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] platform/x86/intel-uncore-freq: Fix error handling
+Date: Mon, 30 Nov 2026 02:05:47 +0530
+Message-ID: <20261129203547.952336-1-kapoorarnav43@gmail.com>
+X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129194445.2805447-1-srinivas.pandruvada@linux.intel.com>
 References: <20261129194445.2805447-1-srinivas.pandruvada@linux.intel.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
@@ -85,86 +103,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-uncore_freq_remove_die_entry() holds uncore_lock while removing the
-attribute group of an entry. Removing attributes waits for active sysfs
-callbacks of these attributes to finish. But the show and store callbacks
-take uncore_lock, which results in an ABBA deadlock:
+On Sun, Nov 29, 2026 at 11:44:43AM -0800, Srinivas Pandruvada wrote:
+> v2:
+>  In patch 2/2: Use scoped guard
+>
+> Didn't use Tested-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+> as there is code change.
 
-  CPU0                              CPU1
-  ----                              ----
-  kernfs_fop_read_iter()
-    show_attr()                     uncore_freq_remove_die_entry()
-                                      mutex_lock(&uncore_lock)
-      mutex_lock(&uncore_lock)        delete_attr_group()
-                                        sysfs_remove_group()
-                                          waits for CPU0
+Re-tested v2 the same way as v1 on a Tiger Lake laptop (MSR driver):
+no hangs or dmesg issues. The TPMI change is build-tested only.
 
-Mark the entry as not valid with an invalid control CPU under
-uncore_lock, and remove the attribute group after releasing it. Free
-the seqnum_id after the attribute group is removed, so that the name
-can't be used by a new entry while the old attributes still exist.
+Tested-by: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-Adding and removing the same entry is serialized by the callers: CPU
-hotplug callbacks in the MSR based driver, and device probe and remove
-in the TPMI driver. Callbacks running before the attributes are removed
-are safe: the MSR based driver returns -ENXIO for an invalid control CPU,
-and the TPMI driver MMIO is unmapped only after the device is removed.
-
-Fixes: ae7b2ce57851 ("platform/x86/intel/uncore-freq: Use sysfs API to create attributes")
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
----
-v2:
-	Use scoped_guard as suggested by Ilpo
-
- .../uncore-frequency-common.c                 | 24 ++++++++++++-------
- 1 file changed, 15 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/platform/x86/intel/uncore-frequency/uncore-frequency-common.c b/drivers/platform/x86/intel/uncore-frequency/uncore-frequency-common.c
-index 6051aa040abf..57e5941ae43e 100644
---- a/drivers/platform/x86/intel/uncore-frequency/uncore-frequency-common.c
-+++ b/drivers/platform/x86/intel/uncore-frequency/uncore-frequency-common.c
-@@ -5,6 +5,7 @@
-  * All rights reserved.
-  *
-  */
-+#include <linux/cleanup.h>
- #include <linux/cpu.h>
- #include <linux/module.h>
- #include "uncore-frequency-common.h"
-@@ -311,19 +312,24 @@ EXPORT_SYMBOL_NS_GPL(uncore_freq_add_entry, "INTEL_UNCORE_FREQUENCY");
- 
- void uncore_freq_remove_die_entry(struct uncore_data *data)
- {
--	mutex_lock(&uncore_lock);
--	/* Nothing to remove, if the entry was not added or already removed */
--	if (!data->valid)
--		goto uncore_unlock;
-+	scoped_guard(mutex, &uncore_lock) {
-+		/* Nothing to remove, if the entry was not added or already removed */
-+		if (!data->valid)
-+			return;
-+
-+		data->control_cpu = -1;
-+		data->valid = false;
-+	}
- 
-+	/*
-+	 * Removing the attributes waits for active sysfs callbacks, which take
-+	 * uncore_lock. So this can't be done while holding uncore_lock.
-+	 */
- 	delete_attr_group(data, data->name);
--	data->control_cpu = -1;
--	data->valid = false;
-+
-+	/* Free the ID after the attributes with the name using it are removed */
- 	if (data->domain_id != UNCORE_DOMAIN_ID_INVALID)
- 		ida_free(&intel_uncore_ida, data->seqnum_id);
--
--uncore_unlock:
--	mutex_unlock(&uncore_lock);
- }
- EXPORT_SYMBOL_NS_GPL(uncore_freq_remove_die_entry, "INTEL_UNCORE_FREQUENCY");
- 
--- 
-2.56.0
-
+Thanks,
+Arnav
