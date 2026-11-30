@@ -1,92 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796032295;
-	b=VkMgOnxotEf/NB+JEuhnXy/rSvMovVViIRL4ZTeVY5vWQvJiiLve53n/kIt5RQA9r8fR
-	 JfyxlNcDyM4cdje057+8B8Iect9KCv9LLapV/21MeeCG59su36ygYqNMQP6UWRcbsYgz5
-	 14P7Zlv20o8iwBt0tBFFcszDMxGSW7oDgG6l195BAEP2apZDdMl0vnCEn6der9OW8W9K1
-	 NA8z1gg+dYHEs1JRR+AegugYe6bKHlNmRYdQFLl/1lP59tMDGWAZyepQ5tBIjUi6IWxwN
-	 JoQJhshKduUKlj9+VzLlC5zNBsLkqQwEuW/Oa2RL+9VjMmi4FmsVmKo7xGrxs4RlMCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032295;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Dkp4Nx32I71eXOjlPhelza9hfR1nE+hXSb96KVMEdrY=;
-	b=PzrmcgPx1DlRC0gKgK9RbC9mrHQdz/bXu+RG4hlOynLRXEet/d+6oca01M+nBrDqGtZZ
-	 Wh2GrQEGtW8+exD2jTiDb5jIYZhD78nMBIqeVs9MEgJm6nd2Jxx8WKhO0pNfiwp4JncQp
-	 yNI8pl8S7BB0Awbzs3T9jutNmvZ+hLYJvcaPi2fWwvhOzLAijbgY0aja8yirDc0P1r6AO
-	 gFUr75N2puUaFY3KKaFzI50k82ntVsmA7yUmUsDtq1O4MT3HYwAbCPJbnO38hG9AHIzFd
-	 hmrPw6jYiNfom9wYhtOFhESAGrZ4FrUFAI78iZwBIEbHkSdLFm/fi5cfUdpuebDdfuA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wis9D6+c;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.15
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011015.outbound.protection.outlook.com [40.93.194.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796032600;
+	b=318VYFaCoz0EiQ0CfvMegA+A7hH1P1BIl3Ofs1kaVqmDrO8Vth9n0OnZ0d2M3hqnltH2
+	 mCfzPOSFl4+FLxBhQ4ygrA5VRziFtAUbb6iuM+9JYjrLwo0hPlY+T2nqBnPdwhYjxmTst
+	 FzkgptfwB/qLTpYo4g/+T+/YtehR+bY7cIWbkp8X8y1asL/WxceJR9Ei2FopgQM3Kgxas
+	 16o8LVoDYSIiPRMuI5RcfC+dEn0kKN5XKZRJmb2raddiD5iBc6o4AqJ/RYFuEwm5ruLZE
+	 PQJQKSbq/8yl3H69FPAjNBuNDds9WY/+o+j97i/QYNcB3QFY9h4O9IkeYfJFhI2zW/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032600;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=FAGuZ0jEfIJlhK/pSPHjeggQfKgtdqInC7urfqwcDn8=;
+	b=ArDV4NqS4oGJ/itdnuQ8GN8fQZQPfvvcy5CuP5SHEhtao1RnYOxCWqsNlgFjkdZicgxM
+	 CmTW64pke5odspvann2wLlrQUudTfR4549dAXBOxfHDdXQdleO+R0xENOyE53vtMbIuFS
+	 LrrgsnnHqU0W9jYveWE9JDQ+MdVyiLDae0NI9B4bipSo0fx8u6wO6ukprT2bjWEI0lbrN
+	 V/QEgSk8WTacGemTpLJGI9TMwCgQYjAhg5FRZ72nv0RowNO2bXSe0P4hExR6nhA7GXm+u
+	 AXlv/byCJmvdXfg0L0hSJh4BJeBzZ6OQQ//Py6lakE0znDb45rAsfz9jvxl1rpLRgfg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kyaibpoi;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E1D60A261B
-	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 09:51:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E1D60A261B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059EC606A320;
+	Mon, 30 Nov 2026 09:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 059EC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wis9D6+c
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=H3xYHRW5jPwmBsnypefVBAT9ydGUKhnPIi4p9W98xeHfrWZm32oX+B9iptAX//X5e1YQ55BAD7xFoNxJNH2Kho20WjjjjhbApX31A5TAlsQjDyD+Ay/1GaGTJYR75EvpwqpVJL4mdXBQS2tgO85x0Lq0mkaD6nALHDc9E1Ma5JkeL2xsE6zhxWkZiCD26UGGLVgaMaogNZfsj9dL1HC3gyuB/7bW4Wd+hTsuPs2OTmjis0rTn4giP/u7xKBZEkl4bdVFlEkD7omg8RX50rNu4/GG5PfBy6IqoGTaTIGmQXyT9GqboQoH9h7ouNXgCS3oWTEFBAQjAJhAcxkO6K6j4A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Dkp4Nx32I71eXOjlPhelza9hfR1nE+hXSb96KVMEdrY=;
- b=vC8LGX5dYdp/r9795epIQEy3c8nF7OAIchB1NZHy1S0t+2aPneLYzAJvOoUpNKLrpwqLkWLTZG5bSIqZPnJH1txMLWobNa3qmFXPQoWCWscNbCryrALY1/BhH7PssqtZ2zcEC4s52+xzgz2WEEKEl0k4SqzDMgB/rkRHOXiPrwrAGZSh2zKKO4+U7A4P/kau515+W0yb11ZeegZ6qbOyr9/cCPzN/LdgrA6qQz12lmZFj94pqkSEtk2zg8hqsdQD+oU5UlB2KMgwnCb38ZTOlIZ0mvhpmq6YzseWMZbOhyL0TyhzwKJDOdFkU65nVYy/vVzC/DIyYuatHuh2dGxmpg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Dkp4Nx32I71eXOjlPhelza9hfR1nE+hXSb96KVMEdrY=;
- b=wis9D6+cDuytFfx1KcMoAO480oRTqts9O+EwW/B5pSNv6y6Akw9zOTSbg6uJG5R5xMLvv0QqYeit0ySRtfqI6KEQDSKGKeITGX+pY1eBOusHIXxUySPaTFCmsxAB/nxV2iRnNOerNGoFvc7A+rfC8IO4y1EjuLCHnS7SKpZGAKw=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DSVPR12MB999308.namprd12.prod.outlook.com (2603:10b6:8:423::5)
- by DS0PR12MB8441.namprd12.prod.outlook.com (2603:10b6:8:123::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
- 2026 09:51:31 +0000
-Received: from DSVPR12MB999308.namprd12.prod.outlook.com
- ([fe80::ccfb:c43:8c16:5864]) by DSVPR12MB999308.namprd12.prod.outlook.com
- ([fe80::ccfb:c43:8c16:5864%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 09:51:31 +0000
-Message-ID: <8a3e4c60-b319-4a7e-9b25-73a9ad163e4c@amd.com>
-Date: Mon, 30 Nov 2026 15:21:25 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] platform/x86/amd/wmi: Add AMD Overclocking (AOD)
- WMI driver
-To: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, W_Armin@gmx.de
-Cc: platform-driver-x86@vger.kernel.org, mario.limonciello@amd.com
-References: <20261118153523.3627870-1-Shyam-sundar.S-k@amd.com>
-Content-Language: en-US
-From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-In-Reply-To: <20261118153523.3627870-1-Shyam-sundar.S-k@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0063.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1b3::14) To DSVPR12MB999308.namprd12.prod.outlook.com
- (2603:10b6:8:423::5)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kyaibpoi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796032601; x=1827568601;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=FAGuZ0jEfIJlhK/pSPHjeggQfKgtdqInC7urfqwcDn8=;
+  b=kyaibpoiwdvgZ0AnSkMajPcTv8YPLlDpZaoZNabGpbvWqkBxMTQvOhZY
+   kzem4P9lv+EeLRfBB0J2UxABg9lutMf+5izjKHzxNiHhCGAkHW9AFkOqo
+   N+bOszQTMkJCpLEToyZPOXOQmTknSOBBQl/eie4El1SroO/vm0gpQ/Ujm
+   CNPeU1jiFrLw1zTqVP/DUo3Tt65BuQDgx4+3XYf/sIukTYrk4KjEGWWF9
+   hg6tyTd2TEqnm+BiXQ4iE8gl8myHqyr0994W3xBZaiZ7xNcECBJD80OS+
+   3+t8rV5tO+Gx+C/Dg696111oGgU2LygFflHMIHvDvVIg+E3LcVTwAhh3n
+   w==;
+X-CSE-ConnectionGUID: r3PVpUuUSwmRmG/bodQ3uQ==
+X-CSE-MsgGUID: oZWkq+NBQ9KzGXka6N8b3Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4819534"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4819534"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:56:39 -0800
+X-CSE-ConnectionGUID: hwpniLVsRm6+fwDmsffP6A==
+X-CSE-MsgGUID: nlEyfsN/QgG/kmL81UNasg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13201581"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.112])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:56:33 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 30 Nov 2026 11:56:30 +0200 (EET)
+To: Nick Dowsett <nick42d@gmail.com>
+cc: Hans de Goede <hansg@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+    Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+    =?ISO-8859-15?Q?Bj=F6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+    Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+    Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+    Danilo Krummrich <dakr@kernel.org>, 
+    Daniel Almeida <daniel.almeida@collabora.com>, 
+    Tamir Duberstein <tamird@kernel.org>, 
+    Alexandre Courbot <acourbot@nvidia.com>, 
+    =?ISO-8859-15?Q?Onur_=D6zkan?= <work@onurozkan.dev>, 
+    Armin Wolf <W_Armin@gmx.de>, Werner Sembach <wse@tuxedocomputers.com>, 
+    LKML <linux-kernel@vger.kernel.org>, platform-driver-x86@vger.kernel.org, 
+    rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH 1/4] platform/x86: clevo-laptop: add minimal WMI driver
+ skeleton and Kbuild plumbing
+In-Reply-To: <20261122-clevo-laptop-v1-1-881debf4d4b0@gmail.com>
+Message-ID: <96a85228-50fc-1670-63f4-4234c7bf9177@linux.intel.com>
+References: <20261122-clevo-laptop-v1-0-881debf4d4b0@gmail.com> <20261122-clevo-laptop-v1-1-881debf4d4b0@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -96,114 +90,176 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DSVPR12MB999308:EE_|DS0PR12MB8441:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5592cd4a-af68-4c69-51aa-08df4ec7830d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	IPNDDUFIkzyVwObAhmpsiymlaQXYGbX8cRH7Rq+hUUVhUs1GMV2ru7hjrKA532sfvaIUqaWscwu5/1Sg9MsXYUsqCJDCXlffzpr7pISai6DXkI3aJz55dxIaIuqFI3jei+aUr3ihm51nH6KF1rIScSBnUzYVo8FgcgsFRR5KGfHAeA77crEJ28OqkjRIhOL2fpCFncxZ778XzWu6RfrbyDLbkReUamEzrDPggZPvNeUHSymr/pGjxhY8JjHTaLGMWKhlRm1zKVKEd0h0xYwQBOW/sHcXR1Lk2jSWhaJIOKBsBM7iXwI2/D99cLSvmyVOSg/BBiZe8sQ3k6ezak9bZbvUGuCX/nPbWyJLJmByhvHRWllmJd2crB7cYtgVsWgCLhPcu7IppfzVcKzP/8tQZEskPfsoqTle+v4Tpr4b5U8y6SN7YOdMbR8KvTh8Ww7XLFL56m2mV9Xdo2R35pOHJF4MLmkpm6SZdYmxvIkMGC0JtvtLxKDCpD7tXxB+Lhj1n2u1MqFPc03PIS9CW5bT5Hkchrqo22/wGGiAxYhWq654weMAz7TD7WSaHuT4Q14ZMD4+Xmd5qyl2jXzDK958RkwadkJTSmtClLvcgjT3AOc71VmZco78dx562TC6BYsYVuIwSDbiN8gNdjHM4Ry8i8KqsWycZx0NnhWXXZ7+2LM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DSVPR12MB999308.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZW9tOUp3OGxoTERrczB4d0k0bStPM1R0WEdoT3lIQmlpQURBR2ZnUmFjM0xP?=
- =?utf-8?B?dlZjRGwyM2U2U01oc0RhNEFPNXV3TndMMklLVU1mV1lSdEVkUnQ1ejlPRTVK?=
- =?utf-8?B?K1FjT0VyZHBKSkN6QlFnUXllTm41S21xcHBtRzJUY3RHc3JkU3VQbWdnSmd1?=
- =?utf-8?B?YllNT0hDYkRncCtyMUgvWXNtcXo0SDNUTEFmQTlYYzVkMjdFeXBZd2k1SlpT?=
- =?utf-8?B?RVlqeWMveWg4Y1RsWGNGK0FSbDIxOThUOGszQlhGUklNTWlGTzltVEtpMDVz?=
- =?utf-8?B?VzFmL3doVHpsMEJJK0pSTnBWTGVZUjVCcWlXMTRKMTlNUHY4ZktUczIvT2Uv?=
- =?utf-8?B?NnNtMVBOL1JKMEFVMnJXbEMvRnBRSVlyOGlJeWZ4dHMvbVRoWTNWdzdIRjcy?=
- =?utf-8?B?ZTdLcnhvNlhpempKdkhJZ1d6ZEdnNGtvblBNYmNzU0w2Ujg3amFxNGZwZWM0?=
- =?utf-8?B?QVVkYXBZajJ2Njc5MUs5VlNlMzU3MmZWaUJwdUdER2EvQ2xUcVhmNkZsdG0w?=
- =?utf-8?B?NFJBTjg5cXo1WkNZZzRBNVJYdVR2MmJodHJUYlBFaHdtWUxiOFE0aThiQjRq?=
- =?utf-8?B?U1dzVnB3cnJqd3V6Wnp2KzNrdk5IWnZqSTBVQjhVNUppcmdCSHJ0M1loejM3?=
- =?utf-8?B?eHJ6cmk1ZC9meEpoRVJoamJ4WlU0VUs0NWpTVUNqcFlTUnVqUzRxNnd1UnY1?=
- =?utf-8?B?ZVNCdnFzWWkvODk4SGRmSzBIM2FqZE10UDRlR050bHVqOEc2aC8yNG0rdlNH?=
- =?utf-8?B?cXNRNlFzZVAvMWV4ZjIwTVZqM3F2S1NDRWd0ekN6Y0RGeUhmdnFMTXdqQUdK?=
- =?utf-8?B?QU52UjdYVDlkS0MxcS8wMVYzSUM0bm1BbTNBc3hiTU9ESmkyZkxOYkR3WEtE?=
- =?utf-8?B?VWIrdHNvSWU0SjZXZGRqMzR0MXpGalRlMlFXcDF3M1hUTHk4NjNlcTc0TFI1?=
- =?utf-8?B?dCtrekx1c21KMzhWMUx4aGl6STgxVUVzY0dYMTlORUgvRk5zOElVMHp6UW1B?=
- =?utf-8?B?QnU0a1p6YWNJTHJpWVE3MFM0ekVBSllnblEvUEc5MmZwMXdFV3gzblc5a3VW?=
- =?utf-8?B?YzNybEZnbmdvRW9iVTY4M3YvWU10TStrUUZtQmxqUC9IejNjRi82MkUxeTRW?=
- =?utf-8?B?OXFGVU1majNnRUF1K2VldHlUaEJWWFd3QW5Nb3ErbnR0QjU4U0Exd3p5TW50?=
- =?utf-8?B?T3FLOGlJb2ZCRzM0ZGJvNHZuRFRlRnk4elV0TGtuYzhIZERHTTdRVFBGWE9Z?=
- =?utf-8?B?RURtdzljNm8ycWUzNmZmSWNRMXF3TGJVVldGNGVVeUVTRHhod24xV2hsVHpW?=
- =?utf-8?B?cGdaQUZiV2dtaWNySTB1Y1UrRVV1SG5jbXNXVjcxUTdtUTVNYzJSUjFRL1N3?=
- =?utf-8?B?RUJkckwveWlIUCtCVzUxWURad2RHWVpaZ0VJNnRaTTIrMnlpd0tobllpRVNn?=
- =?utf-8?B?ci9nbEg1VmY2NzlYMU0xTk8zNGFUY1lHRG1UU1FYUGkxRjhDMEZ0ckhkdlY4?=
- =?utf-8?B?WjVVWWhLTnMxWFZQcWNZRkhSNUVDQllSYWpob2I0MzBBNTlCNzg1eXpFcldH?=
- =?utf-8?B?YmgyQmVibWJCVThMUDdQYzNQUWVyNFdKOWxqSy9hemFBaW5Vd3RGbVpqNWlw?=
- =?utf-8?B?Tk5ReXlLR3YyUFh4Y1gwN282MFBhVzV1TUw5Nmo1MTJ2bndYeEhOVG1yaFBN?=
- =?utf-8?B?MTJ2dlBYelBFRGpJOU1PRU1rRE4xbDExUERVb1pYQ1hxS3d4WkVqejJLM0JG?=
- =?utf-8?B?U1pHd29wU3lwMTRCZW1jN0tDbWJiSk1ZTXNnbTArSFhwNmtKNUpKRUU3WE1k?=
- =?utf-8?B?cUJjTjdmV1gyNi9BS3VZam5lQ1g0SGNwdlI5RTRGdVBZaFJWUlV0MmRxSmZZ?=
- =?utf-8?B?RUtIbldZSk1yQXJiU3I4Vi9GUDRrRTk0VXBoRzl0dnZleURaMkJyVjU5S2Ny?=
- =?utf-8?B?ekt5czFzaUdUZVlSejA5ZTAxMy9sUlVmV2pHeWZaRFRCZHB3YVd2TmN2MDRp?=
- =?utf-8?B?SEZITkVBNGdzbHozcWhaOEFnVmZVdVlXa2pOdEJEU3N6Ni9zVGZPRFZ2NW1K?=
- =?utf-8?B?SGd6dHB6Z0tOWjBJbFV1ODFmSFNKSm9SNUVMTHpwTmwrN2E5V2JxZWlPZG5L?=
- =?utf-8?B?NXZWdHlsVTdtck5WdmpRL1psZlV1SUhHNUVjckNPT1A5cG4xTnJOOFpjZktB?=
- =?utf-8?B?NXJTR0l5V01sK0Q0c3U2SUNaR3JtUEVKclZzMEswWXJpVy80S3FseHJvRTcx?=
- =?utf-8?B?NEpwc2pKby9yZzJML2NmZlJrdHVjZDBMYzhUM095UWF2RHZMM0ViVVo4eHA5?=
- =?utf-8?Q?4Xwm7gQmjcflGA7NFD?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5592cd4a-af68-4c69-51aa-08df4ec7830d
-X-MS-Exchange-CrossTenant-AuthSource: DSVPR12MB999308.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:51:31.5089
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: e7f438gzElOLEXE4WIRqHH1Dg6TGH/FRnkWFyuT90Kx1qpD5Ww4xwwhSmGWwth2YMfRcUM2I/Y5H3ThX9B68bw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8441
+Content-Type: text/plain; charset=US-ASCII
 
+On Sun, 22 Nov 2026, Nick Dowsett via B4 Relay wrote:
 
+> From: Nick Dowsett <nick42d@gmail.com>
+> 
+> - Add `drivers/platform/x86/clevo-laptop.rs` with module implementation,
+>   DMI board check, and Driver registration.
 
-On 18-11-2026 21:05, Shyam Sundar S K wrote:
-> AMD Ryzen platforms implement the AMD Overclocking (AOD) interface in the
-> platform firmware and expose it through a WMI device. On Windows, this
-> interface is used by AMD Ryzen Master to change settings like the CPU
-> power and current limits.
-> 
-> This series adds a driver for this WMI device. This is an initial version
-> of the driver that exposes a small set of settings through sysfs:
-> 
->  - PPT, TDC and EDC limits along with their supported range and step size
->  - SMT enable
->  - current memory clock (read-only)
-> 
-> The firmware applies new values on the next reboot and does not report
-> the active PPT, TDC and EDC limits, so these attributes are write-only.
-> 
-> AOD and HSMP both touch the socket power limit, but at different levels.
-> AOD changes the firmware setup option (the PBO PPT limit), which is stored
-> and applies on the next boot. HSMP changes the runtime limit in the SMU,
-> which takes effect immediately and is lost on reboot. This driver only
-> deals with the former.
-> 
-> The firmware supports many more commands, and the sysfs interface can
-> grow as needed. The raw WMI methods are made available through debugfs
-> for debugging and platform bring-up, this is not a stable ABI.
-> 
-> Patch 1 adds the driver with the sysfs interface, patch 2 adds the
-> debugfs interface and patch 3 documents the WMI interface.
-> 
-> The new drivers/platform/x86/amd/wmi/ directory is meant to collect the
-> AMD WMI drivers over time, along the lines of drivers/platform/x86/lenovo/:
-> 
->  - one driver per WMI GUID, with its own Kconfig symbol
->  - aod.c (this series) is the first driver in this directory
->  - amd_halo_led.c would move here later as a separate series
->  - shared code goes into a common helper file once there is a real user
->    for it
+Mostly, don't use bullet lists to describe kernel changes. Only if there's 
+a small part of the change that clearly is a list bullets may be 
+warranted. LLMs in particular tend to overuse bullet lists for things 
+that clearly aren't lists so don't fall into that trap.
 
-Hi Ilpo, Armin,
+And definitely do not to describe algoritms using bullets like you do 
+in the subsequent patches.
 
-Any feedback on this series, please.
+> - Add Kconfig and MAINTAINERS entries and Makefile wiring.
 
-Thanks,
-Shyam
+You're expected to add Kconfig and MAINTAINERS so mentioning those seems 
+useless detail for experienced kernel developers. We can see that you do 
+from the diff so stating the same adds zero value.
 
+--
+ i.
+
+> Signed-off-by: Nick Dowsett <nick42d@gmail.com>
+> ---
+>  MAINTAINERS                          |  6 +++
+>  drivers/platform/x86/Kconfig         | 17 +++++++++
+>  drivers/platform/x86/Makefile        |  3 ++
+>  drivers/platform/x86/clevo-laptop.rs | 72 ++++++++++++++++++++++++++++++++++++
+>  4 files changed, 98 insertions(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 44540a1eb2b8..1130c293e84d 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -6566,6 +6566,12 @@ F:	scripts/Makefile.clang
+>  F:	scripts/clang-tools/
+>  K:	\b(?i:clang|llvm)\b
+>  
+> +CLEVO LAPTOP DRIVER
+> +M:	Nick Dowsett <nick42d@gmail.com>
+> +L:	platform-driver-x86@vger.kernel.org
+> +S:	Maintained
+> +F:	drivers/platform/x86/clevo-laptop.rs
+> +
+>  CLK API
+>  M:	Russell King <linux@armlinux.org.uk>
+>  L:	linux-clk@vger.kernel.org
+> diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
+> index 9ce384e0475e..18aa4550c9f4 100644
+> --- a/drivers/platform/x86/Kconfig
+> +++ b/drivers/platform/x86/Kconfig
+> @@ -1059,6 +1059,23 @@ config OXP_EC
+>  
+>  source "drivers/platform/x86/tuxedo/Kconfig"
+>  
+> +config CLEVO_LAPTOP
+> +	tristate "Clevo Laptop Platform Driver"
+> +	depends on RUST
+> +	depends on ACPI_WMI=y
+> +	depends on DMI
+> +	depends on LEDS_CLASS
+> +	help
+> +	  This driver provides platform support for Clevo barebones and
+> +	  rebranded laptops (Tuxedo, Metabox, Sager, XMG, etc.).
+> +	  Currently only Clevo NLx0AU boards (e.g. Metabox Edge NL57AU)
+> +	  with a 5-step white keyboard backlight are supported over WMI.
+> +	  It is intended to be extended with additional Clevo models and
+> +	  EC features over time.
+> +
+> +	  To compile this driver as a module, choose M here: the module
+> +	  will be called clevo-laptop.
+> +
+>  endif # X86_PLATFORM_DEVICES
+>  
+>  config P2SB
+> diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
+> index 229057234d00..070af05a2064 100644
+> --- a/drivers/platform/x86/Makefile
+> +++ b/drivers/platform/x86/Makefile
+> @@ -158,6 +158,9 @@ obj-$(CONFIG_SILICOM_PLATFORM)		+= silicom-platform.o
+>  # TUXEDO
+>  obj-y					+= tuxedo/
+>  
+> +# Clevo
+> +obj-$(CONFIG_CLEVO_LAPTOP)		+= clevo-laptop.o
+> +
+>  # Winmate
+>  obj-$(CONFIG_WINMATE_FM07_KEYS)		+= winmate-fm07-keys.o
+>  
+> diff --git a/drivers/platform/x86/clevo-laptop.rs b/drivers/platform/x86/clevo-laptop.rs
+> new file mode 100644
+> index 000000000000..1d862c57b3fe
+> --- /dev/null
+> +++ b/drivers/platform/x86/clevo-laptop.rs
+> @@ -0,0 +1,72 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +
+> +//! Clevo Laptop Driver.
+> +//!
+> +//! Currently supports only the 5-step white keyboard backlight on Clevo
+> +//! NLx0AU boards (e.g., Metabox Edge NL57AU).
+> +//!
+> +//! Copyright (C) 2026 Nick Dowsett <nick42d@gmail.com>.
+> +//!
+> +//! Inspired by Tuxedo Computers' drivers.
+> +
+> +use kernel::{
+> +    device,
+> +    dmi,
+> +    prelude::*,
+> +    wmi, //
+> +};
+> +
+> +/// # Note
+> +///
+> +/// This GUID is non-unique (shared by Uniwill for example) and cannot be trusted
+> +/// to uniquely identify a Clevo device.
+> +const CLEVO_WMI_METHOD_GUID: &CStr = c"ABBC0F6D-8EA1-11D1-00A0-C90629100000";
+> +/// DMI board name allowlist, restricted to tested boards since the WMI GUID is not
+> +/// unique.
+> +const SUPPORTED_BOARDS: &[&CStr] = &[c"NLx0AU"];
+> +
+> +module! {
+> +    type: ClevoLaptopModule,
+> +    name: "clevo-laptop",
+> +    authors: ["Nick Dowsett <nick42d@gmail.com>"],
+> +    description: "Clevo Laptop Driver (Keyboard Backlight)",
+> +    license: "GPL",
+> +}
+> +
+> +/// RAII guard for Clevo Laptop Module holding all subsystem drivers e.g WMI.
+> +#[pin_data]
+> +struct ClevoLaptopModule {
+> +    #[pin]
+> +    _wmi_driver: wmi::Registration<WmiDriver>,
+> +}
+> +
+> +impl kernel::InPlaceModule for ClevoLaptopModule {
+> +    fn init(module: &'static ThisModule) -> impl PinInit<Self, Error> {
+> +        pin_init::pin_init_scope(move || {
+> +            if dmi::get_system_info(dmi::Field::BoardName)
+> +                .is_none_or(|board| !SUPPORTED_BOARDS.contains(&board))
+> +            {
+> +                return Err(ENODEV);
+> +            }
+> +            Ok(try_pin_init!(Self {
+> +                _wmi_driver <- wmi::Registration::new(c"clevo-laptop", module),
+> +            }))
+> +        })
+> +    }
+> +}
+> +
+> +/// RAII guard for Clevo WMI driver holding all subsystem devices e.g LED device.
+> +#[pin_data]
+> +struct WmiDriver {}
+> +
+> +kernel::wmi_device_table!(WMI_TABLE, [wmi::DeviceId::new(CLEVO_WMI_METHOD_GUID)]);
+> +
+> +impl wmi::Driver for WmiDriver {
+> +    type Data<'bound> = WmiDriver;
+> +    const ID_TABLE: wmi::IdTable = &WMI_TABLE;
+> +    fn probe<'bound>(
+> +        _dev: &'bound wmi::Device<device::Core<'_>>,
+> +    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
+> +        try_pin_init!(WmiDriver {})
+> +    }
+> +}
+> 
+> 
