@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.58
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796025193;
-	b=1UW4hB70Is0q/Tq+KKlqZ5eFCnBArU/xZyB7zXrro0+pMELVcbxPDcoivt7EhOMqyPZB
-	 EFUXtJoIH2+xS56t8En3ox4fj8mrMOposEYTUDMn6D7iCWqDJfWL1ScEfBsbZkLcCiSfr
-	 dxyvTrRC9s4r/EFIXnvobasBFFsTgD3K2FlJHAaaXRtLwzZX8ZXOBYa4QH9ZfZekelaev
-	 AYc6D0hzV4VXPMkR4hppmOwPbDkanrSi6JBAObacZWez4nc5ebquSYeWpzu5o+6eiiC5F
-	 6oYKtUjB536IooPVjWiv+Dezh/ROFl+vlb481ZxQnbpA9BKaYQRp7GWq8yehVJcWOig==
+	t=1796025199;
+	b=mWkZMvNSXfYf0MBetJwuRxKjH71C/WNp4hu523nJh5WaNGPxEUyQYNMewaU6y9EGyuKh
+	 wpRs5iWgIG7alazDMEckeFujy8n7fq3+nxva45tVUaQ4VRXJ94Kw6iphRr+ay0rVqBdst
+	 YacKpkYUiyDUSHz4d3Qfzyjwd1NxvACPjjda/v8LedbxxF6MgstKhetCRz7K0nE9fQXc1
+	 jKW0E/KU8Co4UQCMKurk7fvjxkQPMntZQSAVgocmBMEqSUnDpR4nFMuXCOWgx8NuTiyU4
+	 nYvzLdw8tUpUQr0CmQie6L2haDBRBMh3CqgkwLEFp6J8O7mENSfjLd9Ua5eI6zckG2w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025193;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025199;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=C6FLthaj/nZMJKh8UDmhCsePG5WZtnYpsLx+LoP491o=;
-	b=Vagwv90SINIB/hV4+CsEgl0OnrxN7S101yxNLFlfERxkwTAlT71yviM5LDDTZtt2M841
-	 ezp9Wz3OJ4PLKgxMv0aCraWCiFx4Z05OeM9HGse3Ns/9wYq6IJQTU42P2qXS9kx1oc79b
-	 OxmZ+bt4UAd1d0GAsshzVCuBdxDkjwWlvAGOHdqec8CAv2Jom39Ov5xOatGhP4OvrncQ3
-	 iv8MxMfiWIHCtIn+LauujAuK5NOtFSekLzOV/2vFzDmTL9vCiaG346SplDraMDAUli0D6
-	 6oul4/hdXw4uhvznUnrInY9Wzyh9xStUJYdpLQQSHJiewV1hsYoqqalL/6ZOaYc7Kqw==
+	bh=jCJDEbw7N2vFFeH4TgQ/BdBenIOsN7Ey1ZfYjLdIYUI=;
+	b=MkIeZirv5tiu7qE38bkeItsevTvWacReehSy/j/XNHc6KSdxtnbSmN5B5VTwzoTYiZwT
+	 ohBhnCxcL7RQzHKjsye2rZPiFwHLJI0igffV3Q6eYG7uWkUldeJTTm4GU01wzZLFO+AwR
+	 xnvuDzkOjaPRfQXLwCaY9t/99Jl7BAHX9wJByUAEyXoD+y2RRVO6raUbMD57Gw29su+aG
+	 mmSK3JO8W09I+BCdWFiYe783K20y2+OTtZrAUWA42K2/xI9HJbXsJ+cX8/svGTAaYJ2K4
+	 wnvhxMUAkHdDB1gsNo4hQoalleOISb4X2C4pYfz1g38L+FNEfPJqZeMooh31E2USIGg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2PvdTHXJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.58
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010058.outbound.protection.outlook.com [52.101.56.58])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ZWFHvnp1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.43
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010043.outbound.protection.outlook.com [52.101.193.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A31606A329
-	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 07:53:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4A31606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D042606A32C
+	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 07:53:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D042606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2PvdTHXJ
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ZWFHvnp1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=G6XomHC6eT+qMGNFrveXVVJaOjVOEO6YVvzStND5/lce6cJAgejmL5gfkwzdZrXsAElTmJA7m0vXztxb7Qp68SE9mhmcX3hLPGlchodFhDRDVam1l7PbUR6wllZclr0PJ9FTAcFDFVfWdd6ecF51WlI8SWrHFGJx/+HQ0cYkbDctPETkN5T4pBOQIdToReEg7vwRxNAdSPU+0i2mVazB2/M593too68Hu7w2al4WJMRQbg+ZtQyev3Asrvr5MSca1AocB1ww8YPTrrSz1QuOg/Tj69V/k164Nf5AdQT66z8/WIlUryqYqgBcvz9rlHOQNDea1MHe7p5IqmjWppcL6g==
+ b=jYFa8mxuuJ9+J9pDORZyOw6qQQc4sNtHNGrSg8gFbNmIz6ozMsp157j7QK0F71JNngMEtTFZv/NIU9TTm8E8j8svxzkZAUL3gc8WueIRx/WyksHQN3AlOe5dsNkISDXO7oG/Vq8CoatTbTdTOM0E8EOCj2/8nE7tBmLej7yWJWTy26vgLDMUUgfUNAAzIps3ZuSTUGhHC1jVJpJ28lsZvndoNWrYxpd/NR2Z72jnW+MTA/FsOmh7nguPxQN2PztFwG5p31IRNX41FTS5DypTNSz8sbZz2lC2/kdkXyNfAxRdRXYF4o+KnM86mec0ZZ/RjqwaS68hv1YNJkS5ZJd8Jg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=C6FLthaj/nZMJKh8UDmhCsePG5WZtnYpsLx+LoP491o=;
- b=WqMz9C5mS+nAzF0Sw40Am/uZJEEYVVwvutJFsA2TSa/NDz4qStxoy3+aiF1Zlww1S7u6G55AI6Er1g4KcEuRjq0FmZc48NSD+MPwxCMDXXYJIHBjYVjF5R3BpPGY8VCDJVodxr4Htg8c/cIOnzbYIMtEvRkSoHZucsyR2HGS336Zk6YTygfOJ3fQoxUa87T7n+ps2TYEVV8rJ7ktSpgf8LUXqbiRna38pNk9tY7aMfKJmj/8xbZjheaC4pyAO3QSoMdmxbI4nVIInZpYGFkANf4w8Qtk4FHvvdbpq/K6eOb+QuEY2FYofmagv65udSj5RQWBRFpu7dxHKnZIVZkJVQ==
+ bh=jCJDEbw7N2vFFeH4TgQ/BdBenIOsN7Ey1ZfYjLdIYUI=;
+ b=T5WqeoHuo3ukhB7kiTlmRH9VVPVZ0AUvxzJZzQpHXScMRNYj20r/wWMILW6GlFdDHR13peoKe1uLUa6qju6llJ9UdgcPtcha6lps0NN8ZUlXKFgnNXczpGkNAzkZLrl6yCLzMYWan1VZQNieIaMGVa0ORXiXsSmUXwLb9r2CwOWf1a9sGy7BE6HSinfU3gugmQGLEk5efrs9PCy/3syFY2snsAxSDIuuTRQ7jha+HGah0Ws9rgjrk+eQMjN2euHZiAHFWYWonIeDQlM/cjensz9AB6jlft8P5276uyxoPJNRGItqtrDIKKpbi01Zdoc07aN6Q9QqaCAuJLUEj7c6uA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=C6FLthaj/nZMJKh8UDmhCsePG5WZtnYpsLx+LoP491o=;
- b=2PvdTHXJdEedyzJhnmNRCzKo02asyLyhfoT6RLmg3hiJXzDfrlizOuTHxLwmhB9vUxmZQDoHi8yjOGOIZy4RF1eTWPPCXAmeL59NkMZj0E5ulR0PvT3SEymvkzST01OzvjmMeL4ykbBkEXTuQJaoYczVuI5p6Sr37tsnzZeE7b8=
-Received: from PH8PR05CA0004.namprd05.prod.outlook.com (2603:10b6:510:2cc::23)
- by SA1PR12MB8597.namprd12.prod.outlook.com (2603:10b6:806:251::16) with
+ bh=jCJDEbw7N2vFFeH4TgQ/BdBenIOsN7Ey1ZfYjLdIYUI=;
+ b=ZWFHvnp14LELYuIwDXGjUdbeHTwvP5aZiZInayoa9QAcNmZWGoVZLltozhejXigp1NJZJzZsMeVCc2jnob1MmGmMoFU29UFWFwJEiiE6nFs8xSKIv4k+je6VtG52D+v3qW81mCfD49GGZQDj5Run8qU/V90tYkYmhUImoFX8zZ4=
+Received: from PH8P220CA0030.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:348::15)
+ by PH8PR12MB7158.namprd12.prod.outlook.com (2603:10b6:510:22a::8) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 07:53:09 +0000
-Received: from PH4PEPF0000B60D.namprd21.prod.outlook.com
- (2603:10b6:510:2cc:cafe::a8) by PH8PR05CA0004.outlook.office365.com
- (2603:10b6:510:2cc::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Mon,
- 30 Nov 2026 07:53:09 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Mon, 30 Nov
+ 2026 07:53:15 +0000
+Received: from PH4PEPF0000B611.namprd21.prod.outlook.com
+ (2603:10b6:510:348:cafe::73) by PH8P220CA0030.outlook.office365.com
+ (2603:10b6:510:348::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 07:53:15 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,20 +80,20 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- PH4PEPF0000B60D.mail.protection.outlook.com (10.167.243.88) with Microsoft
+ PH4PEPF0000B611.mail.protection.outlook.com (10.167.243.85) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.2 via Frontend Transport; Mon, 30 Nov 2026 07:53:09 +0000
+ 15.21.662.0 via Frontend Transport; Mon, 30 Nov 2026 07:53:15 +0000
 Received: from airavat.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 01:53:01 -0600
+ 2026 01:53:06 -0600
 From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 To: <hansg@kernel.org>, <ilpo.jarvinen@linux.intel.com>
 CC: <platform-driver-x86@vger.kernel.org>, <Patil.Reddy@amd.com>,
 	<mario.limonciello@amd.com>, Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Subject: [PATCH v5 01/12] platform/x86/amd/pmf: Fix clamping of Q10 accumulator values
-Date: Mon, 30 Nov 2026 13:22:14 +0530
-Message-ID: <20261130075225.3173698-2-Shyam-sundar.S-k@amd.com>
+Subject: [PATCH v5 03/12] platform/x86/amd/pmf: Abstract static slider handling through sps_ops
+Date: Mon, 30 Nov 2026 13:22:16 +0530
+Message-ID: <20261130075225.3173698-4-Shyam-sundar.S-k@amd.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130075225.3173698-1-Shyam-sundar.S-k@amd.com>
 References: <20261130075225.3173698-1-Shyam-sundar.S-k@amd.com>
@@ -112,65 +112,180 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH4PEPF0000B60D:EE_|SA1PR12MB8597:EE_
-X-MS-Office365-Filtering-Correlation-Id: 28a5514a-0696-4cec-1543-08df4eb6f9e8
+X-MS-TrafficTypeDiagnostic: PH4PEPF0000B611:EE_|PH8PR12MB7158:EE_
+X-MS-Office365-Filtering-Correlation-Id: 018dbf19-35bc-4cf0-a2cb-08df4eb6fda9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|11063799006|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003;
+	BCL:0;ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|11063799006|261021121427099003|261021123027099003|261009223027099003|261102123227099003|18002099003|22082099003;
 X-Microsoft-Antispam-Message-Info:
-	muWl0VY8j+QdEWk3W4+Dt6gYTIroyK6+6EY60tiFqgnY80l2bdjXweSWuo47eouyu80hbJW50u3+spz1sQaPIn8zRIi4FNNAcuOs8dB4SJfVGZccxRuP0UPXAU2buc6dsPYuC5tSAi1tA09UbZ85lf+DbPqRx0CHuBvn+ryiIrWHlX20xOqUP4RY4n1HaOuRHi9uh8TjxmeU9nTdRsgpxBraAAZ9D9ERWV8LXxbtjN7o03mOCMiJmILQAWf+deagvOlZuFM1KG4OI648vUwBngKkylsjUO7LjHc6Nhrx2qtXKfwruMoHf/lciHSakrWZuLRU2Rl+Dylr3VM56zLTTZPTFxxTUXwdcR1XNPDTxkzjNrY+DxKTCd8eIweqt6Yym0y26zXPoSjRRgNLaDzrr84QwehV4K9PrHL6o1cZ9T0y1Ap5q4k+hTjfdp27eVElJ5thgaWDHFknGB8fLnpJ070wO2YNywj+IAbRpwD7KfZEZozk1rak1V+tyTdf6mMlJ8RgPR8gXNuPNpebZY3l8nfq7AjR+I6fWI4zMFf43WOacPa+GikpXAmkk3OtJEOfLf2LU8m2HHJWUGi7cJ566GtvhOGLxWUbPKMrH+9QFb3a5cZuo/W+GoXg8eFeiaYLnQ/BQamzI5rjpfp6vkiCX5tNy2G063PVXAQ7Fsvcy1PpfOVqn91gv2jrDZQ8ewjDI8QAgN7Ge461ecpAjEgTTA==
+	rxVkYukfzHiHPGu2QDL+rUfwz7tjH/P+txrYnFAfYD2xsS/o3xwyuf//2Rj+LP3G//zZK2AueyUQlr2TsbjrsKA3rqpZzhtb2q1Nf/blzoqD3aprwVzMdiuEF7Jg/E0hY8mq23b+JISJFHCIjzeYhY/HrjEK4zEeYs47SEvWVPFfwpEY25gPnF6Le9LES59r6dA4WThwzLof/RPRMbJlWNUG1vK23jzUwwDvBYiPnmVLQOI3XDbavrPZVWlyQZm2T8ut6GrWwZWadoD5X3ibFY92aCgGRPPbDsFzEApdIXHq95qOdmCOG1tSqouDpycx9W4Hy4ojlDWjW2j07o98GGE9flzSS6pRg8JJfJUezry5Y1I+3HOjB5YS4519ynzYpvTTdcGDanxk1bWv96T9bk+BYOumgAF8dfAKnjf2b5d1RsvxxuXuIrBi81Rlidnxuf7+ht7/KC8BWwKzGF60DZR0ZWy7pjpwcphOlmF9Szgdv4nrS1F0cNSfr47bPO5Z8zXDdxIEHnJY4G+ZdAAcAAqiVVGEyKwiPXWUoGukOjnycPc69eI+K1luVH6VWqkY8oEospHqzCAJQqaNNE3z3cXgWh3MXF5rY8pTYZUAuCGYPXZuTuwJJib5w9Jkuo1XLzvVoWI/GOo2SzTYgCuyQJaebxF9mEAxzZ8baHnUeOS7aHXTB6r8EZuB7JkrItO3z9/M8Q2D/HC7E3ReG3Oh0Q==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(11063799006)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(11063799006)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(18002099003)(22082099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	jUEBdzb1zdq+bQaGCXB7k4r2ZacH3qfLFegr1CIqRo5vsj6ubPCSeyI0IWSYSdxfr/lAb1FJxQtpi8KdPRh3N4caHj/SXnniSFK3IDloCVCf/lF3YvoIRZ3csTj3wAQEwuie6n9LyEUU97F9uiriHkPEUNv57vgKM35I9b1eoCKpmdDH9fpR6G1nSeq1F/aYpu4EUQDv5882zwWZpWziX8Zsr0BiAr2Bp8aM4iHTqu9kZb+YofhC29cm9Go/+gPOu40Rr3LSCKO6nhO54jJM3bqfakbwCq45oGR6O8riHVZThGSfmg7SSQRV2RwC0GmXkf5SZBIaeZtRYWHxtK0sNhNLRP/p1kAT2kSYMOj/TyWzxP72Hqqjvam05JA1494K6/oSQASyRhqCQ7EQ7pjFmkSib7KHsMa8ueO4Yi6Ol//YgTzspVRlQP8mIdMITXPU
+	rQgeul8WpO6eVMUp/Esi9JoexmD5PGyzBuzdH01WZ0OIz4IkqToVXv+aOeM9pOVTeh/VfXphX0SDD8uzzX6RUUjoaUWzXrj9pWGl17MU29SZk/anOpzdJ4EHXGzEvUmAQjdV7GMEhQE4q5hjP/YcTuU22RZM4ALlnuRVR3NclF8iYfklzIkRackqCoN3MzexXnmtV7Ew7m9o8jSPrV2ly9ZuJemJNGY6xgDCsZ+ucIxXfBbp041OCMTyVjYZmcNmCtndEcjk5wyQagnACnuUcDUfVMxWhQYrzTAEbk5gk8CLHqJUDoBJLM1jpKp5Dxpbw6hchNtH8f6iuX9m07scjXi4F80tlFiP7FMxO0eLhqC6+r5J63By8wEEvYyfb4aTYqqlIbI4ijGPIOgB5gJVk0v2fClcKx+bdoYgSAOplUQXjTcLyG2gXUHPW49v+AL3
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 07:53:09.2909
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 07:53:15.5918
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 28a5514a-0696-4cec-1543-08df4eb6f9e8
+X-MS-Exchange-CrossTenant-Network-Message-Id: 018dbf19-35bc-4cf0-a2cb-08df4eb6fda9
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	PH4PEPF0000B60D.namprd21.prod.outlook.com
+	PH4PEPF0000B611.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8597
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7158
 
-min_t(u16, val, U16_MAX) casts val to u16 before the comparison, so a
-value above U16_MAX wraps around instead of being clamped. For example,
-an NPU power of 66 W is reported as 464 mW.
+From: Patil Rajesh Reddy <Patil.Reddy@amd.com>
 
-Use min() so that the value is compared as u64 and clamped to U16_MAX.
+amd_pmf_init_sps() and amd_pmf_set_sps_power_limits() check the PMF
+interface version to decide how to load the BIOS defaults and how to
+program the static slider power limits.
 
-Fixes: 641b41a7a125 ("platform/x86/amd/pmf: Add 1AH_M80H metrics table and NPU metrics support")
+Move these two operations into a per version struct amd_pmf_sps_ops and
+select it once in amd_pmf_init_sps(). This makes it simple to add
+platforms that have their own APTS table layout and SMU messages.
+
+No functional changes.
+
 Suggested-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Patil Rajesh Reddy <Patil.Reddy@amd.com>
 Signed-off-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 ---
- drivers/platform/x86/amd/pmf/metrics.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/platform/x86/amd/pmf/pmf.h | 17 +++++++++
+ drivers/platform/x86/amd/pmf/sps.c | 59 ++++++++++++++++++++++++------
+ 2 files changed, 64 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/platform/x86/amd/pmf/metrics.c b/drivers/platform/x86/amd/pmf/metrics.c
-index 6bad7a409ddd..43064d8e1eef 100644
---- a/drivers/platform/x86/amd/pmf/metrics.c
-+++ b/drivers/platform/x86/amd/pmf/metrics.c
-@@ -32,14 +32,14 @@ static u16 amd_pmf_q10_acc_to_mW(u64 avg_acc)
- {
- 	u64 val = DIV_U64_ROUND_CLOSEST(avg_acc, 1024) * MILLIWATT_PER_WATT;
+diff --git a/drivers/platform/x86/amd/pmf/pmf.h b/drivers/platform/x86/amd/pmf/pmf.h
+index b29c5192d878..215dedba5779 100644
+--- a/drivers/platform/x86/amd/pmf/pmf.h
++++ b/drivers/platform/x86/amd/pmf/pmf.h
+@@ -620,6 +620,22 @@ struct amd_pmf_arg_data {
+ 	u32 size;
+ };
  
--	return min_t(u16, val, U16_MAX);
-+	return min(val, U16_MAX);
++struct amd_pmf_dev;
++
++/**
++ * struct amd_pmf_sps_ops - Static slider operations
++ * @load_defaults: Read the static slider defaults advertised by the BIOS
++ * @set_power_limits: Program the power limits of the given power mode
++ *
++ * The layout of the static slider tables and the SMU messages used to
++ * program them differ between the PMF interface versions, so the static
++ * slider handling is selected per version.
++ */
++struct amd_pmf_sps_ops {
++	int (*load_defaults)(struct amd_pmf_dev *dev);
++	int (*set_power_limits)(struct amd_pmf_dev *dev, int pwr_mode);
++};
++
+ struct amd_pmf_dev {
+ 	void __iomem *regbase;
+ 	void __iomem *smu_virt_addr;
+@@ -630,6 +646,7 @@ struct amd_pmf_dev {
+ 	struct mutex lock; /* protects the PMF interface */
+ 	u32 supported_func;
+ 	enum platform_profile_option current_profile;
++	const struct amd_pmf_sps_ops *sps_ops;
+ 	struct device *ppdev; /* platform profile class device */
+ 	struct dentry *dbgfs_dir;
+ 	int hb_interval; /* SBIOS heartbeat interval */
+diff --git a/drivers/platform/x86/amd/pmf/sps.c b/drivers/platform/x86/amd/pmf/sps.c
+index b0031afae33b..2006aca200c9 100644
+--- a/drivers/platform/x86/amd/pmf/sps.c
++++ b/drivers/platform/x86/amd/pmf/sps.c
+@@ -239,6 +239,13 @@ void amd_pmf_update_slider(struct amd_pmf_dev *dev, bool op, int idx,
+ 	}
  }
  
- static u16 amd_pmf_q10_acc_to_int(u64 avg_acc)
++static int amd_pmf_update_sps_power_limits_v1(struct amd_pmf_dev *pdev, int pwr_mode)
++{
++	amd_pmf_update_slider(pdev, SLIDER_OP_SET, pwr_mode, NULL);
++
++	return 0;
++}
++
+ static int amd_pmf_update_sps_power_limits_v2(struct amd_pmf_dev *pdev, int pwr_mode)
  {
- 	u64 val = DIV_U64_ROUND_CLOSEST(avg_acc, 1024);
- 
--	return min_t(u16, val, U16_MAX);
-+	return min(val, U16_MAX);
+ 	int src, index;
+@@ -269,6 +276,39 @@ static int amd_pmf_update_sps_power_limits_v2(struct amd_pmf_dev *pdev, int pwr_
+ 	return 0;
  }
  
- static u64 amd_pmf_avg_acc_metric(u32 curr_counter, u32 prev_counter,
++static int amd_pmf_sps_load_defaults_v1(struct amd_pmf_dev *dev)
++{
++	amd_pmf_load_defaults_sps(dev);
++
++	return 0;
++}
++
++static int amd_pmf_sps_load_defaults_v2(struct amd_pmf_dev *dev)
++{
++	amd_pmf_load_defaults_sps_v2(dev);
++	amd_pmf_load_apts_defaults_sps_v2(dev);
++
++	return 0;
++}
++
++static const struct amd_pmf_sps_ops amd_pmf_sps_ops_v1 = {
++	.load_defaults = amd_pmf_sps_load_defaults_v1,
++	.set_power_limits = amd_pmf_update_sps_power_limits_v1,
++};
++
++static const struct amd_pmf_sps_ops amd_pmf_sps_ops_v2 = {
++	.load_defaults = amd_pmf_sps_load_defaults_v2,
++	.set_power_limits = amd_pmf_update_sps_power_limits_v2,
++};
++
++static void amd_pmf_select_sps_ops(struct amd_pmf_dev *dev)
++{
++	if (dev->pmf_if_version == PMF_IF_V2)
++		dev->sps_ops = &amd_pmf_sps_ops_v2;
++	else
++		dev->sps_ops = &amd_pmf_sps_ops_v1;
++}
++
+ int amd_pmf_set_sps_power_limits(struct amd_pmf_dev *pmf)
+ {
+ 	int mode;
+@@ -277,12 +317,7 @@ int amd_pmf_set_sps_power_limits(struct amd_pmf_dev *pmf)
+ 	if (mode < 0)
+ 		return mode;
+ 
+-	if (pmf->pmf_if_version == PMF_IF_V2)
+-		return amd_pmf_update_sps_power_limits_v2(pmf, mode);
+-
+-	amd_pmf_update_slider(pmf, SLIDER_OP_SET, mode, NULL);
+-
+-	return 0;
++	return pmf->sps_ops->set_power_limits(pmf, mode);
+ }
+ 
+ static int amd_pmf_profile_get(struct device *dev,
+@@ -418,15 +453,15 @@ static const struct platform_profile_ops amd_pmf_profile_ops = {
+ 
+ int amd_pmf_init_sps(struct amd_pmf_dev *dev)
+ {
++	int ret;
++
+ 	dev->current_profile = PLATFORM_PROFILE_BALANCED;
++	amd_pmf_select_sps_ops(dev);
+ 
+ 	if (is_apmf_func_supported(dev, APMF_FUNC_STATIC_SLIDER_GRANULAR)) {
+-		if (dev->pmf_if_version == PMF_IF_V2) {
+-			amd_pmf_load_defaults_sps_v2(dev);
+-			amd_pmf_load_apts_defaults_sps_v2(dev);
+-		} else {
+-			amd_pmf_load_defaults_sps(dev);
+-		}
++		ret = dev->sps_ops->load_defaults(dev);
++		if (ret)
++			return ret;
+ 
+ 		/* update SPS balanced power mode thermals */
+ 		amd_pmf_set_sps_power_limits(dev);
 -- 
 2.34.1
 
