@@ -1,102 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796034043;
-	b=vf6QfPhN0EhGs19PZLuT2xz0slWE7dDJHaR0GxGzzs6SiWJo70v1x0bgku7J+xDpig0q
-	 bm8KojnFdzu46tVx3v8/75hxSY2Sm+tDIoEQUdYZihiLCJEUdh8rFyDjJudtzSmkrCp7x
-	 sCq3HznKO0hAT4QjaSJH2lPrMD3V8ppaQP6TDgBulOO6TzMmVQj8t0IUxwsD30ZPgc28e
-	 L3urPm1mBrB6ZF01fNOBrGFVbd3uM7XpkYWsYUeFZQIB4Rsj6WDBu1b9NrBQAb6r01XUw
-	 /eTDJXgdblq/ZDRCNd05pHdeG2AN1P28m5iSXd8xuj7GQj3TNah31f5e3q8wxQKEbfA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034043;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xTWtOis+BvZ4g0BAUbYOZ4VJ601NBB34hTiyXxX6N+M=;
-	b=POCPWLYxjNWNV+LFPDr+r9QTYHvPQrOkbcUv3LQFXjdkWZHHXD3TuKWZF02jdYmZzU5K
-	 aUBR2tc5DK7Zt2yfLYDN0o1kwB9qVH8AMcuTM9Y4XltV70YKDPHbXPMvIM5hdDay9zmJF
-	 1122PLdkLNL0Ko1wB2R/5+YXoxdRkYL34gGbz0rcoJn9GbfGVzb4H68//5gV8Qnbq9CD1
-	 ZRH7qIjiXYoD0rxOz60Lp9A48j9YXcwXCP5i17EKA+V/ruuUQTM5fnDZytpoZ/Pi4xO6X
-	 FNzPv3wbbkcEqClcrBnBuT/IjCZ6n71ct8sAhIWw7iBaiisCdKYGhzXOV8PO5ZEqD5w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=B4XT90da;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.18
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013018.outbound.protection.outlook.com [40.93.196.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796036755;
+	b=GDlUzrXPTXM9ol7fmm2apoco6+es5zxGudA6lDfm1TKDRQFBITlOJTwfJuqp8wjRU/SK
+	 /RcuQtpnS4CtZgcd2n+myLU05nx2+S9k8UyOHxFk2o7uPMPqjezlcRw/bJEdwIxw+RMWr
+	 zwf3WbvbmBt2K1c3a1bsLjj+6genXFGWPDYV5gXfSM6o/yHboSu4AnX7Lu+ZOlANw6bRB
+	 zzgNU278T8y/B7be9ccsIaw72wB/+KPvJzXEvxsT2huv5pIeD4dUPiAW34WOHy6I/3ydy
+	 bT7y1D5UskeooHuDi4FZv9bSrILQqlfeeT1AM6X7CIwCS/OVSeA3ORcphJZjmvQ5OMg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036755;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KZ2ZZaUpT0yNubovoxde9t6IXGQfD1yAKdNM63OIhGo=;
+	b=MOsunic8EPtrkWcpTzTwrGjjRChXxiTG58w9z69BXzGw6HLlRDWR7/ZrW4PYcHy5yDQn
+	 DNF49YwnT0qtFpJAibWUI/XC0cuxfKRHjvs8pPobIBrsswg7zZjMy9xOGy73wHREAM07e
+	 QbLXQaksnOMz5ypzQw5AlTPUKCeBFIFBLwS5nS7uKl0gyQ8/DBpDveJp5C6xN2VUk7x1m
+	 Izeqrj2rTP8+cualx6D2OLU3IXbpttXPx0yafFF4ashLDRG+Y0p9Rpv868T5Lz7KPYxR7
+	 Zm+vGR4FxnSCP7SMQSpcrfJDRPfm09phMaoA7pwZhjx4leXRntMz7j2GQT7oZI1Tn4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gNrdgUzr;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F55E606A327
-	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 10:20:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F55E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E08606A31C
+	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 11:05:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35E08606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=B4XT90da
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=C/OBwFLSAsrFPQTaHtlbgAn+DKMvvOkA7HEMHK/XbH492WaJRVTOBSszOU/Cq68JJrP6s67r9Qdg73lQjzNqlCPc6YfmeSJw71A99607PPqxHh84oOLklBqHk78P5cHsFGMkeuRGKS/6DWGejMgC/NqYydwrD5p76PN2IrzaKLia2dcyRrKWU6W2G3RJY41ZKayd8x0dR6/JVwUOJWkCSiEZ5wGFk2eRCCKucJ7FiKLdZhIWwVs1xutRMgX5g11HvHwEm213PRnTv1utkXEdfZPTcUC0+H1+wNCxbZSeZ7NGAOAzN+PRoujMe9zOaivKcU3BrM84NbyJ7G05gzAgDg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xTWtOis+BvZ4g0BAUbYOZ4VJ601NBB34hTiyXxX6N+M=;
- b=uMr2AnCM9yxMk31kSBSEgw63HWz7kBCP3aGrb4WRhdj7Kni5UzbsFL1R/YvdW4tbHNXzxtnD64hecyzndFd3hOHfHNy5DgTg8JiciUuTBU+VizHRiY5CWl58iZ9Nl52qm0Y95nHiD7o1Jj1cegKHJolPcUwS7MA4jZzrXPig76zSHQ5Fbv2EuHmzp42vofHoouPRlokV55SxVVqyduXeTCDgSHT1bx+1vAS+PSNFvXerow5PZ+ToYkQXSFbC0aXHTyKCD5ZJDelNBrd2cK+paWMxf/RUf6/mdyiy4K6jdYSf+3IAP84d+ADqtDunzdGFmx14TYHxj6LbbBHukb9jOQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xTWtOis+BvZ4g0BAUbYOZ4VJ601NBB34hTiyXxX6N+M=;
- b=B4XT90daP+5+3gVfIHOKC2FrgTArTWHsYt/afp8W3iuwlg8kcdtaFSdEQYVfCuUXMLqdvlN9+RrbEij42+TvKar56mO1lHJdkqdnLJiXCCv6W7DZgw5vJIuNJj+U8sKQ8g+iyzBCqleGodQfijIS/PCcmnrxy9oQuthkCh+35jM=
-Received: from SJ0PR05CA0106.namprd05.prod.outlook.com (2603:10b6:a03:334::21)
- by SJ0PR12MB6853.namprd12.prod.outlook.com (2603:10b6:a03:47b::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 10:20:39 +0000
-Received: from SJ1PEPF00002320.namprd03.prod.outlook.com
- (2603:10b6:a03:334:cafe::82) by SJ0PR05CA0106.outlook.office365.com
- (2603:10b6:a03:334::21) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Mon, 30
- Nov 2026 10:20:39 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ1PEPF00002320.mail.protection.outlook.com (10.167.242.86) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 10:20:39 +0000
-Received: from airavat.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 04:20:36 -0600
-From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-To: <hansg@kernel.org>, <ilpo.jarvinen@linux.intel.com>
-CC: <platform-driver-x86@vger.kernel.org>, <Patil.Reddy@amd.com>,
-	<mario.limonciello@amd.com>, Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Subject: [PATCH 2/2] platform/x86/amd/pmf: Fix use-after-free in amd_pmf_set_ioctl()
-Date: Mon, 30 Nov 2026 15:49:58 +0530
-Message-ID: <20261130101958.3655850-3-Shyam-sundar.S-k@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130101958.3655850-1-Shyam-sundar.S-k@amd.com>
-References: <20261130101958.3655850-1-Shyam-sundar.S-k@amd.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gNrdgUzr
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso73540015e9.1
+        for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 03:05:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796036753; x=1796641553; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KZ2ZZaUpT0yNubovoxde9t6IXGQfD1yAKdNM63OIhGo=;
+        b=gNrdgUzrTPyrVnP4O4Ey6AhPiBbbCdqQ2Uv8GbfP0s45cXgK+yFDmZMzRnZa9LBijX
+         fZ7bv8CTWTRqXjki+ug1bflbPiL+Qx4NLhykteSpFP94GYztEaJ8qw/8Zbpu74DlzIpo
+         pNjhMoKtGsqTD+eRE1i1zuanUxGnKINZWkmCnAfHwvxiYQlyAf6YYWqyizU5nZ+p8GPg
+         dLZGBL2TYxhyAbZITlSOJoBcoQUkH5GYkCvSphgYPGHxHucV90j+52ln6QQJMC0mSarV
+         O0i0P3O3Rf+bDCgbEc7TR9n8nIQd1hj0YNvgvaoEt+deJtJk2sXlqM3mCSy3x2JeeOHE
+         BUhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796036753; x=1796641553;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KZ2ZZaUpT0yNubovoxde9t6IXGQfD1yAKdNM63OIhGo=;
+        b=NINFDHGUJ/OAIg7+bxzD4JprX3sQL5cjhHZ7CUutOEagMw/gqZSGZNcS4fPIX0JTfP
+         DLeGflC4lHPpTLmsP53cZ+jkMjSuzRfqWe1YE0IdN1/r6AYTvRU07rtRpyLrz993D9hQ
+         UL4VF3lFxgoC/nRATyLvv90VYFJIFk05ZLgyLMrIuxvJLfBKX8eNAzWcLp2Ngo8JbLXJ
+         93IdNsf6fPKc5LdqugUoHHJcjEoisN64Cp6sg8hmh0EDOcQ6IZjccsNNRDU39PVfhOoV
+         dd1cwnUdjefRQ1oVFLGgI7BlFvAxB1btR731rG+fNVmoHNeBbWSwWX1aDCzjMCmiBoAf
+         o11A==
+X-Gm-Message-State: APuU4Z+b9bA0Z1r/R9+2Pzi7qj59/mnyaIv5s+gehbTk5iSaHLbna4zd
+	ny/5gBwUbFwUgGcWpSYjz53qOQTFgcAxlArOKpcHN+OX8NUzQ/Dqc4WacneDV0QaKg==
+X-Gm-Gg: AZFdTZdcgatGeDiIwROOHvaY6wFEHyqzOa5oSk3RikUjXfGkdkPVIIwJfcRtKhIInNJ
+	6O45XPkpXpmX2hDcPwIJhYLfA5lfSdH6cv2H7hp7Uiwpa+I3iph40vtULQa5vAkF86v51xwJ0NW
+	6R1WK2lMo4oMx4DUZjv/11qQvTr7pfe5VdydDsk2pxzyqRXgONhddlLvcYmDJsFcFJioBCgMx5s
+	mRKQKiVAx9rFhrrVS+wqVblpNkfAANKnao4IpxOL1HkaMk1d/70Cy6O6Vw4AWcgYUI3DkJM22RY
+	LEbd0ce0Jj4mEbkZDDNOYOvExqL1/aaqWfsR0DF0IsImsFmhzA/c5MsSqA1GrnocS7LEWrQVwws
+	CMIuw/Kbv9uzXdGNR/mGizdgnYGlfjeZ394fXASxIhWrE85xL5vIjuXQgwi9yrJxJcv6Vl0ikKP
+	hD3ZmBYHgy+6mozXP4vp/8bNdP7ww5cyStHVJTwSjmJeO5OdD0Z/1hI1qx0nD6Oa93hdLtdHGfk
+	yUv5Hd53A0ghCE/6EAl3ubckU6jFisF6mJ7uH/lIX+yX+fVPZ9i3ReYbdFsFZwGu2tu7InHsPri
+	4YXc9SZAyLfqrZU5h56bu9dOAZgGfSWj8U+4V4D625/TYZC4l186wbFqPQH/ZvApHcuhNg==
+X-Received: by 2002:a05:600c:a0d:b0:4a1:825a:56fd with SMTP id 5b1f17b1804b1-4bb88826c1fmr637577935e9.32.1796036753433;
+        Mon, 30 Nov 2026 03:05:53 -0800 (PST)
+Received: from otos.tail123bf0.ts.net ([2a00:11b1:10e0:eaa9:1d8b:b513:4246:d7c8])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9066f6e6sm468535695e9.3.2026.11.30.03.05.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 03:05:53 -0800 (PST)
+From: =?UTF-8?q?Oto=20Sk=C3=BDpala?= <otoskypala0@gmail.com>
+To: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] platform/x86: wireless-hotkey: Re-enable HP 14s radios on resume
+Date: Mon, 30 Nov 2026 12:05:41 +0100
+Message-ID: <20261130110542.808136-1-otoskypala0@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -106,86 +95,84 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF00002320:EE_|SJ0PR12MB6853:EE_
-X-MS-Office365-Filtering-Correlation-Id: ecefb080-5bd0-434e-b632-08df4ecb94d0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261026121527099003|261102123227099003|261021121427099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info:
-	Jks5MPEJFqYpux03vOTAEU8zJ6NQLvHfFIJcO7aFCGZ+Mk8zJGinRm0U87BdudlKqRpp9x4SV7f3KTr+hA+Prv6NYYmgcz1EFuEuH0QDz5gsVHSN0dAxZOD1JkCyRdzamTyS/CfSFPpyco2O97KgKsuqlEo6MDGBSgaPYNypWlxEWc/64mXuFQe/sLSw+MpV9ACLOt+tk2w9yH7/egFnevvAxkClnbnxhh9vgj9ladUlNdvQV3H6Ri9NExdVxCZf6W0MZQED44dzKj8P0iXhIfYJAiyYJ68UlT0aziBRIgTiXeLIdCZi59kGNywtRYq+H8eArghXiJLhqWqNE08nhuc2uTSZsmM96Z8qkes4pEyx65PoMzQh8GKtKlDN6bpd3NseJiBrrKlGfXUxEV2WkY2WL60ws/1F5pS05wk4kGm3WyKQro5BxesTHWYqXIw6RtCJTypvcKH76jHSLxNNpYOIMLV+4prQVDYm4AZSF8vVRoosKg783Qmk0euJS6uUDIc1341sggIPOK0kIZzvQbSrwO7Jvr5O77z5E2XcwBLpMXSUQdw7vwgHitAel3YgeWbYoAxxNIThZwULT9W8et3T196dlryLudPOH7OMLJgL3h4EZjiZAj6fUlOiR9sb15kxVWsVx2ghXnWs+SeiYdRQwekgaEWKnAE7ialyrR1pXDl1d8XvqHKJeg3suioGN6wwCRiJ9s704RgT7Cbgcg==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	y0ksnohmWcHdxIkbWGgaAk+/hwwosdWjr/uAj4W9/GwYb8Yh9gqTJQB1cxwMQOgWnb5JoavlgPcDenFpEBqeEITxZStXmfOCYSGfzNWC3P556p+dLwwG5rjSQvPxYhBdIVcihDX+pRqkYzKUkMgxiIJ05wSj9/mrZiIPfmKaDHbGJC6rfaQhZFiTR1WZ1/FGH5zSWzyWapyMeKbpfXY4LM6K62YFP2dUWl3dUD//XdZDzXJ9CBIKpvKQukDtUT5IKDkRPFjRzKXkVLdn/ogLPVAgc5N8Wipd9KvG/S2/6de0O2L7zBgOGDjMiP4Up3+OcMpTTS2ogW+UtQ6Oz0xkmm7OrILM+CPAdpVXlkGS7bZjOX8b9TYQecmnrQVdLDQPVnTnf4z7HLD2mXv4crnqFm/k7sI6psjIzjhMiqjY8s1LkcPN0stII4ZPNJNdtKbK
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:20:39.0917
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ecefb080-5bd0-434e-b632-08df4ecb94d0
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF00002320.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6853
 
-amd_pmf_set_ioctl() takes the device from filp->private_data before it
-takes pmf_util_lock. Unbind clears pmf_dev_handle under the lock, but a
-file that is already open keeps the old pointer, so an ioctl issued
-after unbind uses the freed struct amd_pmf_dev.
+On the HP Laptop 14s-dq1xxx (board 86C8, BIOS F.42, Intel AX201), Wi-Fi is
+hard-blocked and Bluetooth drops off USB after every resume from S3:
 
-Take pmf_util_lock first and use pmf_dev_handle under it, and return
--ENODEV once the device is gone. filp->private_data is not needed any
-more, so do not set it in amd_pmf_open().
+  iwlwifi 0000:00:14.3: RF_KILL bit toggled to disable radio.
+  iwlwifi 0000:00:14.3: reporting RF_KILL (radio disabled)
+  usb 1-10: USB disconnect, device number 124
 
-Fixes: 5bda82c797c9 ("platform/x86/amd/pmf: Implement util layer ioctl handler")
-Signed-off-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+The radios are enabled by two GPIOs, which the DSDT sets in the _STA method
+of the HPQ6001 device. Linux does not evaluate _STA again on resume, and
+both GPIOs read 0 after S3. The firmware saves the GPIOs before S3 and
+restores them in _WAK only if OSYS < 0x07DC, i.e. for OSes older than
+Windows 8.
+
+Evaluate _STA again in the resume callback on this board. Other machines
+are not changed, as the other HPQ6001 devices' _STA may behave differently.
+
+Tested on the HP Laptop 14s-dq1xxx with this driver built as a module for
+Ubuntu's 7.0.0-43 kernel, with Secure Boot. With the stock driver, both
+GPIOs are 0 and Wi-Fi is hard-blocked after resume. With this patch, both
+are 1, Wi-Fi is not blocked and Bluetooth stays on the bus (2 of 2
+resumes). Not tested on a mainline kernel.
+
+An AI assistant (Claude Code, Claude Opus 5.5) analysed the ACPI tables and
+logs, and wrote the patch, the test script and this changelog.
+
+Signed-off-by: Oto Skýpala <otoskypala0@gmail.com>
 ---
- drivers/platform/x86/amd/pmf/util.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/platform/x86/wireless-hotkey.c | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/amd/pmf/util.c b/drivers/platform/x86/amd/pmf/util.c
-index 2befc1b14842..1d604fe7d778 100644
---- a/drivers/platform/x86/amd/pmf/util.c
-+++ b/drivers/platform/x86/amd/pmf/util.c
-@@ -79,9 +79,9 @@ static int amd_pmf_populate_data(struct amd_pmf_dev *pdev, struct amd_pmf_info *
- 
- static long amd_pmf_set_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
- {
--	struct amd_pmf_dev *pdev = filp->private_data;
- 	void __user *argp = (void __user *)arg;
- 	struct amd_pmf_info info = {};
-+	struct amd_pmf_dev *pdev;
- 	size_t copy_size;
- 	__u64 user_size;
- 	int ret;
-@@ -94,6 +94,10 @@ static long amd_pmf_set_ioctl(struct file *filp, unsigned int cmd, unsigned long
- 		return -EFAULT;
- 
- 	guard(mutex)(&pmf_util_lock);
-+	pdev = pmf_dev_handle;
-+	if (!pdev)
-+		return -ENODEV;
-+
- 	ret = amd_pmf_populate_data(pdev, &info);
- 	if (ret)
- 		return ret;
-@@ -115,7 +119,6 @@ static int amd_pmf_open(struct inode *inode, struct file *filp)
- 	if (!pmf_dev_handle)
- 		return -ENODEV;
- 
--	filp->private_data = pmf_dev_handle;
- 	return 0;
+diff --git a/drivers/platform/x86/wireless-hotkey.c b/drivers/platform/x86/wireless-hotkey.c
+index cbe92c967..d64bd9d36 100644
+--- a/drivers/platform/x86/wireless-hotkey.c
++++ b/drivers/platform/x86/wireless-hotkey.c
+@@ -9,6 +9,7 @@
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/init.h>
++#include <linux/dmi.h>
+ #include <linux/input.h>
+ #include <linux/leds.h>
+ #include <linux/platform_device.h>
+@@ -176,10 +177,31 @@ static void wl_remove(struct platform_device *pdev)
+ 	wireless_input_destroy(&pdev->dev);
  }
  
+-/* The firmware does not keep the LED state across suspend. */
++/*
++ * On these models _STA also sets the GPIOs that enable the Wi-Fi and Bluetooth
++ * radios. They are off after S3 and the firmware's _WAK only restores them for
++ * OSes older than Windows 8, so _STA has to be evaluated again on resume.
++ */
++static const struct dmi_system_id wl_sta_on_resume[] = {
++	{
++		/* HP Laptop 14s-dq1xxx */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "86C8"),
++		},
++	},
++	{ }
++};
++
++/* The firmware does not keep the LED and radio state across suspend. */
+ static int wl_resume(struct device *dev)
+ {
+ 	struct wl_button *button = dev_get_drvdata(dev);
++	unsigned long long sta;
++
++	if (dmi_check_system(wl_sta_on_resume) &&
++	    ACPI_FAILURE(acpi_evaluate_integer(button->handle, "_STA", NULL, &sta)))
++		dev_warn(dev, "Failed to re-enable the radios\n");
+ 
+ 	if (button->has_led)
+ 		wireless_led_set(&button->led, button->led.brightness);
 -- 
-2.34.1
+2.53.0
 
