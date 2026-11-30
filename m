@@ -1,47 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046448;
-	b=Rl1Mt2JW0ip9U7HVZBSS/6ErKcgWOY3iWrQw4ebKmBCPwv69d16xASuW2PLThuICt5gO
-	 XnuSnA6KKLkWVpSD8uTNAiLoiA4yKYaw25inWBkYm5ZJxh5bfgUegZsMD1+mlVm63xkye
-	 QAObmEOu/Gg9bQmH/GsyTQfWVkPwxp16x0s7Zl3Ly8dMqbI2zyh8lM/DPJCQD80fpQ6ht
-	 j7IbYhhehaWE4nNx5y4Cmd9DP6MidR5V9RrfGuQu/hEkrUZXD8P86XF7xS1EimYBovgJL
-	 ZIEXGZ9ObzKk6SnR/OzDH1Y0tLNpoio4WCYd6eRVJa0G9mxabN+4sh4ehAVW9XeyBWA==
+	t=1796048150;
+	b=z3Rl+GxYdpj69NsRsqP8wOA8qIbVkZZsvtpy2K2iMUb/O/1YfFc9d/FPhl9jZxYau1W0
+	 ANOzbOch0ok1J1T9NGX1a/6Qvf/+GDNyU/DUslIDbsd6/YWZqZoHvW5+P0kMY3XzIlSDb
+	 BaCiMXFz6qPLEMptVte/FgJBw9SEN9ppIwxXcn7Kas7/eEZih6wgin8a51ArdU6VXE4Rk
+	 qKy2VHgig6kdS7U7IwjhPo2pVhb0BdxYnfOVy2leW6urScUfjJtAx1MEzwxNpOA5nALGC
+	 56ogb9wukYDviDWqyfpDGUKqDH4+VvYqdyHnOy137mtic9rAjPkgxT8hIcPr2f3p5OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046448;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048150;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=csyd4/gbe6Uz4ZbsvB9Jc6DWRPxyLmBSJ6W8+ci8nOw=;
-	b=Wi+Ur55pCySJgGjT7R7G2EiqiqjCj5bcM8JhLx65vBW3dt8ymY+c7atXeO2CakcEZF+K
-	 mda0o/+X6fyZN1mt1APAwzfuZkLx1tfHL0fNL1ss9NwH8m1reFnr2JHKXJ/eIyfLfsGaV
-	 Z6EKka8QAMO5+gIDvwEfuRx5ZCAQ1FhT0H/g6xeLT+lcVL+tzQ4j7O3vRNrdrO5475Ctp
-	 h/zzGiAOCxJPz3vaIKarWvNNDB3Xul6HqfkwU0gjQDt32K4TOdEul95zPrQDV9x1suVRn
-	 5sI7ONVd3ymnQJRxCD+d4H4EgOW9dQPEgByOSMbEW6wafis/fhQLHhhaphBJzZb1mSA==
+	bh=VSdTgZOV7utbEoxIMYyL/Tw0Pd78jLFw+6VW8lheBKo=;
+	b=4WX4kMMBNcbaAo+YB74oUU9hHL06soft0rCO6IMXMmFf0kNYA7fwk//lrnyqQnZuF3eu
+	 sZQRDNVlx2e7EnPDch4D4s6FGmyzu6H7BxU36tsp2QKrlMTs3kJwVoM2lXQCe1yxzFye7
+	 HRTdZrjRttslToLS98NwM6tBdb3oZKgo13XLPH4VHnMdKyqMCDn4Ky36u5KO8ZrnSYX7l
+	 ODVmUGzdfJMQFH9Janu5LJ5A9kNlnMb/cjEo0l9klRHRL0sjk504P5+O2Du8XcMfSZSjs
+	 Q3SYw2Vq+g45o3sr1iVANUyTv96DNmjfF4TJwE98eAhxCJMg5hxuD3i1HjR/hUjfjow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cM+mD9eS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Z0ixZ8Nz;
+	arc=none smtp.remote-ip=185.70.43.103
+Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6019606A325;
-	Mon, 30 Nov 2026 13:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81680606A329
+	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 14:15:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81680606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cM+mD9eS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8621F02EFF;
-	Mon, 30 Nov 2026 13:47:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796046448;
-	bh=csyd4/gbe6Uz4ZbsvB9Jc6DWRPxyLmBSJ6W8+ci8nOw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cM+mD9eSsTNkLwCRpWHFPNMj8+ueWfgRCCnVY0ZV7UJ2B43YaNmNwhDMSh0Ww6uhS
-	 qtszONKYteHFHbJi/vCh0cQOHOME1kmeignYEPdYaPvyUSxk4yVfKGfSBHO99QMH2f
-	 D45rP3XupAVEGqNXRXiSzn+PDnInCm7QZ8VncUuyHJCl0CHJUSsOaFn/b7DhJ2PkeN
-	 GyJWNBaPrDFpTsuneHTpFVjrv1DSWg0e6ZJ/UbuFn3czMA5jt73CDEv1P0BPWiA1IG
-	 Fmfv1s5fopnzu8aPji051++J5tiq/L/YcyXFw/9iNJaDcqnNwo6RQEPYROBAoRG2lG
-	 SJg2JjC1eT+nA==
-Message-ID: <a9ced4ae-1693-48db-b00b-b4569048ea7a@kernel.org>
-Date: Mon, 30 Nov 2026 14:47:25 +0100
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Z0ixZ8Nz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796048145; x=1796307345;
+	bh=VSdTgZOV7utbEoxIMYyL/Tw0Pd78jLFw+6VW8lheBKo=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Z0ixZ8NzUPbZ1tvFeunftv4c+Q7UH+7RQS7jjXd031doHVysgm8jXPs/NxVTHhPXW
+	 tpLreGIB3n7ScmEGGyQYFHDTHCdqXf522EYHQZsP//otik6l5rCK9H+03rWQyx0xfl
+	 bPT3Luxh3KueEUVU0pPWJ9/gOMr3Gm4O2y8UGVaxYu9SM28Ojxfv6zMlBwHCA6zyE2
+	 r0l3sQm/TjovhAKrOs79NIYn6kiUYYe+KbBSCI99tB3QajtLAd7nA5xF+UbOAAFaw1
+	 Q0kHxipPk75EGLv9fMHVOwCLnreBnZ9/0bFP3kMZYARWqMHRJ0+xEo9BDMEA3vDln7
+	 LeVOhSlkwD9GQ==
+Date: Mon, 30 Nov 2026 14:15:36 +0000
+To: Fuwei Xie <12313607@mail.sustech.edu.cn>
+From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Cc: =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, Zheng Shuyang <yhshzh0@gmail.com>
+Subject: Re: [PATCH v4 0/5] platform/x86: huawei-wmi: expose native firmware power profiles
+Message-ID: <Lctt9fo-NsAMla3nd_ry-cvQMz3Wpihli4EPJZgRd3mbK7TZIOmd7Nx6H-dC9C0kT5NU0QaNOdNi8LfG7ZGDQUDT4bnteKs5ooIT_piOFYU=@protonmail.com>
+In-Reply-To: <5556899A230C78D1+20261130101218.243426-1-12313607@mail.sustech.edu.cn>
+References: <5556899A230C78D1+20261130101218.243426-1-12313607@mail.sustech.edu.cn>
+Feedback-ID: 19860221:user:proton
+X-Pm-Message-ID: 29e975d1c3d29bcfb20c96efb5f024ed99e46eff
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -51,148 +64,75 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/arm64: lenovo-yoga-slim7x-gen11-ec: add the mic
- mute LED
-To: Oleg Keri <okerixx@gmail.com>, ilpo.jarvinen@linux.intel.com
-Cc: bryan.odonoghue@linaro.org, platform-driver-x86@vger.kernel.org,
- linux-arm-msm@vger.kernel.org
-References: <20261130133327.3015-1-okerixx@gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261130133327.3015-1-okerixx@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hi Fuwei,
 
-On 30-Nov-26 14:33, Oleg Keri wrote:
-> The mic mute key of the Yoga Slim 7x Gen 11 has an indicator LED which
-> the EC does not drive on its own. The key press is only reported as an
-> event and the LED stays dark.
-> 
-> The vendor ACPI tables implement the SetFeature method of the Lenovo
-> hotkey utility WMI interface (CE6C0974-0407-4F50-88BA-4FC3B6559AD8) for
-> this LED by setting or clearing bit 6 of the KBLT byte in the EC RAM,
-> the same byte that holds the keyboard backlight level in bits 1:0.
-> 
-> Expose that bit as the platform::micmute LED with the audio-micmute
-> default trigger, and select SND_CTL_LED so that the trigger is available,
-> as the ThinkPad T14s EC driver does. The LED is turned off across system
-> suspend by the LED core and restored on resume.
-> 
-> Signed-off-by: Oleg Keri <okerixx@gmail.com>
+On Mon, 30 Nov 2026 18:12:09 +0800, Fuwei Xie wrote:
+> I tested Eren's charge-mode patch on NbF-XX: writing 75/80 moved the
+> EC from smart-charge mode 4 to mode 1, the thresholds read back as
+> 75/80, and charging stopped as expected. Eren, could you test the
+> combined v4 + charge-mode tree on CREM-WXX9?
 
-Thanks, patch looks good to me:
+Yes. I built huawei-wmi.c from c339f4010dea + v4 + the charge-mode
+diff from my v3 reply (rebased onto v4; only its context changed)
+out of  tree against Fedora's 7.3.4-300.fc45 kernel and loaded it in
+place of the stock module on a MateBook 16 CREM-WXX9, BIOS 2.32,
+with tuned-ppd 2.28.0.
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Power profiles:
 
-Regards,
+- Switching through sysfs, the GNOME Power Mode menu and Fn+P turns
+  Turbo on and off, and platform_profile matches the firmware mode
+  (GTUB) after each switch. With tuned-ppd started after the module
+  was loaded, GNOME also follows Fn+P in both directions.
+- Six rounds of 50 fast balanced/performance write pairs (tuned
+  masked): no round ended with a stale profile (v3's event handling:
+  4 of 6).
+- Each write still produces two WMI events here. v4 re-reads GTUB for
+  both and sends no extra notification.
+- s2idle in performance, plugged in: the firmware cleared Turbo, the
+  resume callback re-read GTUB and notified, and platform_profile
+  read balanced. With tuned-ppd running, GNOME also showed balanced
+  after resume.
+- Unplugging in performance: the firmware sends 0x2a0 and the
+  profile follows to balanced. Writing performance on battery
+  returns 0, the firmware answers with 0x2a6, and platform_profile
+  reads balanced again within 10 ms.
+- Unload and reload are clean, with no unknown-key messages or
+  warnings.
 
-Hans
+Charge thresholds:
 
+- With the module loaded, the thresholds and fn_lock_state read the
+  same as with the stock driver (40/70).
+- With the EC in smart-charge mode 4, writing 75 80 moved it to
+  mode 1 and the thresholds read back as 75/80 (sysfs, GBTT and
+  GBCM). Writing 0 100 leaves the EC in mode 1 with no limit (not
+  mode 4), and 75 80 after that works again, as do the battery
+  start/end attributes.
+- The driver reports the thresholds in modes 1 and 2 and 0 100 in
+  modes 0 and 4, also when the module is loaded in mode 1 or mode 4.
 
-> ---
->  drivers/platform/arm64/Kconfig                |  5 +-
->  .../arm64/lenovo-yoga-slim7x-gen11-ec.c       | 46 +++++++++++++++++++
->  2 files changed, 49 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/platform/arm64/Kconfig b/drivers/platform/arm64/Kconfig
-> index 3f879410b311..0a7054c66705 100644
-> --- a/drivers/platform/arm64/Kconfig
-> +++ b/drivers/platform/arm64/Kconfig
-> @@ -113,12 +113,13 @@ config EC_LENOVO_YOGA_SLIM7X_GEN11
->  	depends on HWMON
->  	select NEW_LEDS
->  	select LEDS_CLASS
-> +	select SND_CTL_LED if SND
->  	help
->  	  Say Y here to enable the EC driver for the (Snapdragon X2 Elite,
->  	  glymur-based) Lenovo Yoga Slim 7x Gen 11 laptop. The EC provides
->  	  thermistors and CPU fan speed as hwmon channels, the keyboard
-> -	  backlight as an LED, Fn-lock as a sysfs attribute, and the mic-mute
-> -	  and airplane-mode keys.
-> +	  backlight and the mic-mute indicator as LEDs, Fn-lock as a sysfs
-> +	  attribute, and the mic-mute and airplane-mode keys.
->  
->  	  This is the Gen 11 (glymur) machine specifically. Its EC is a Compal
->  	  design at i2c address 0x70 and speaks a different protocol from the
-> diff --git a/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c b/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
-> index 36dcbff58755..2db46fbf1f75 100644
-> --- a/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
-> +++ b/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
-> @@ -49,6 +49,7 @@
->  #define SLIM7X11_EC_KBLT_LEVEL	GENMASK(1, 0)
->  #define SLIM7X11_EC_KBLT_AUTO	3
->  #define SLIM7X11_EC_KBLT_MAX	2
-> +#define SLIM7X11_EC_KBLT_MIC_MUTE	BIT(6)
->  
->  #define SLIM7X11_EC_TEMP_FIRST	0x12
->  #define SLIM7X11_EC_NUM_TEMP	6
-> @@ -60,6 +61,7 @@ struct slim7x11_ec {
->  	struct mutex lock;
->  	unsigned long temp_present;
->  	struct led_classdev kbd_led;
-> +	struct led_classdev mic_led;
->  	u8 kblt_level;
->  	bool kblt_restore;
->  	struct input_dev *keys;
-> @@ -234,6 +236,39 @@ static int slim7x11_ec_kbd_led_set(struct led_classdev *led, enum led_brightness
->  	return slim7x11_ec_kbd_led_level(ec, brightness, NULL);
->  }
->  
-> +static enum led_brightness slim7x11_ec_mic_led_get(struct led_classdev *led)
-> +{
-> +	struct slim7x11_ec *ec = container_of(led, struct slim7x11_ec, mic_led);
-> +	u8 raw;
-> +
-> +	guard(mutex)(&ec->lock);
-> +
-> +	if (slim7x11_ec_ram_read(ec, SLIM7X11_EC_KBLT, &raw))
-> +		return 0;
-> +
-> +	return !!(raw & SLIM7X11_EC_KBLT_MIC_MUTE);
-> +}
-> +
-> +static int slim7x11_ec_mic_led_set(struct led_classdev *led, enum led_brightness brightness)
-> +{
-> +	struct slim7x11_ec *ec = container_of(led, struct slim7x11_ec, mic_led);
-> +	u8 raw;
-> +	int ret;
-> +
-> +	guard(mutex)(&ec->lock);
-> +
-> +	ret = slim7x11_ec_ram_read(ec, SLIM7X11_EC_KBLT, &raw);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (brightness)
-> +		raw |= SLIM7X11_EC_KBLT_MIC_MUTE;
-> +	else
-> +		raw &= ~SLIM7X11_EC_KBLT_MIC_MUTE;
-> +
-> +	return slim7x11_ec_ram_write(ec, SLIM7X11_EC_KBLT, raw);
-> +}
-> +
->  static const struct hwmon_ops slim7x11_ec_hwmon_ops = {
->  	.is_visible = slim7x11_ec_is_visible,
->  	.read = slim7x11_ec_read,
-> @@ -453,6 +488,17 @@ static int slim7x11_ec_probe(struct i2c_client *client)
->  	if (ret)
->  		return dev_err_probe(dev, ret, "failed to register keyboard backlight\n");
->  
-> +	ec->mic_led.name = "platform::micmute";
-> +	ec->mic_led.max_brightness = 1;
-> +	ec->mic_led.default_trigger = "audio-micmute";
-> +	ec->mic_led.flags = LED_CORE_SUSPENDRESUME;
-> +	ec->mic_led.brightness_get = slim7x11_ec_mic_led_get;
-> +	ec->mic_led.brightness_set_blocking = slim7x11_ec_mic_led_set;
-> +
-> +	ret = devm_led_classdev_register(dev, &ec->mic_led);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to register the mic mute LED\n");
-> +
->  	if (client->irq) {
->  		slim7x11_ec_register_keys(ec);
->  
+The combined tree also builds in-tree with W=3D1 and sparse whitout
+warnings.
+
+Not tested: hibernation (disabled here), charge mode 3, and the
+charging current itself (I checked GBCM/GBTT after each step).
+
+The only problem I saw is in tuned-ppd, as described for v3:
+choosing Performance in GNOME on battery leaves GNOME showing
+Performance while the firmware stays balanced.
+
+I'm a co-developer of 4/5, so feel free to leave my Tested-by off
+that patch when you carry it forward.
+
+Tested-by: Eren =C3=96zen <erenozen@protonmail.com> # MateBook 16 CREM-WXX9
+
+I used an AI to write the test scripts and
+I ran the tests on my machine and checked the results.
+
+Thanks,
+Eren
 
