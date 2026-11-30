@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041612;
-	b=trFjjFnDYSaMsRFCrRZITxS4YR/dhUbGHs4grhI1sIT+vKArYreF3kXCpY8pwqKRcjSN
-	 fva1/+lEBDOA0WwUcqGXe7FLm4cOadQDCIvGh+QQYK9Z1VW7ApOSNLK0bJXxnH+iJrpV7
-	 ochQJvFaWdhz9B3H9HK2hZYimTXel/gw++mJVSfv07PdAuAUec+W8ZRz1Wzd5rG0o/t7E
-	 +sPhUjNQh8fk5t1BUBy0HLQGN99bmB9c9Cc/0zBpxlWUhsf7vmJXgA0t4TBCRhNZRKbcv
-	 GgB5zliiiuEhQ8rH4QvjfzOjxfVBZeKJ5REGcL7av56y0JQRUxbmNQoNjq4XnVqooTw==
+	t=1796041715;
+	b=5KiZa+ygAlYJbtg1L1T8YOJ+xXU+HA8Gz4HkpLJHqqsQC9FXj/QEWYK2DJHBsQ5jBc9g
+	 ZLWNZaslRd0nXFzJnpsLY6DKUaFMyqp5IlHHzF6EEHxYgqU+eiPx70L9KtwKPOzP3137R
+	 XrXvTksEU63MJUg/3P/S95n7zaStxCByTBoswEHwd223BDLL/3f2A2NRQw4p8IGq07AhJ
+	 H5TgQ6iG84MfGBpB9qjocSkJZK9LZz3R/5tOl4jq22dbHhRfTh7XKD0YBWKKSAaUkppr8
+	 Pc3vmKOgqTdaBlNNQEl6RDiMPQ6ib2JYbS4qHBkp2IqsNF+sJBlrUK6B5sIlCL7xHyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041612;
-	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
-	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
-	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
-	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
-	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
-	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:X-Bugzilla-URL:
-	 Auto-Submitted:MIME-Version;
-	bh=WzGcDvQX1WoYZsfBwzIEmwyL8hBBKJ6Ln9RHnetsH6o=;
-	b=CjRBO6OCUgVP+qs/Fd++vCR4YFMyI7SP9B8PQ2+e4o9gnOq/mDwnCkrJnaHJwkYmg3Qw
-	 AmcbhGQ0IV9PMh8a9Zw/qITlrlgdIuyHv6RJdLrIvrZcDjKBJJz+TSkeE8ieZDkhwbSCC
-	 Sn3Rx724lebEMJcxX+Xs/WTRRDVS0JYCpw5qdNpKT9cIPrPWRyewVo2GOnFa7MvG/ymKe
-	 i0ka4EZSECZrWcOzxESiIIYSPVfhci9qxK9jY3JgTHGlI8Rj+F5523QnBvC103ISoT6rW
-	 fkpDRU5z6MSVFicrAjcfEFEHy4UulhBIg86VLxy27WFhSI5mMS2Z795t+nQt1vDn8+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041715;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=rIfa16zjy9A2CSD8KE7oyO8ecpl4i6SUgFtan3wf/ic=;
+	b=YXS5LA++ahy1pKBsUJaATCBPk3ljfyYkp9iVn89lBJ3y3Y9Gga8aTKFV7sjgOPfUJUBT
+	 oPrasEyfi/EGUTY3+mBocFzy8e+bP0rM9aJVQ9heWqdW0vDLwOyVJwbFePWmy6ft0sRd6
+	 QKEEToi0zvKSfZji7Y4BEO9lf4NCRumQGkpggRSi0EyNx56wx7QSzcnLpGJba46lA3bfc
+	 eV0bTs9K+l4J7HGG/g2vfPoTjCVW8T20Q/g3Y2rmcndA+C+XurKvGDty3ebj0+mvJbNoV
+	 UVQI/NPv0SvmXEKYLNCdBos7esIGC1sFlwf+KecsKF1hGH8Dulf/6bKkXn+kZNNEoJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhKbYUXA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gKxHN1Xr;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3962C606A333
-	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 12:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA96606A31C;
+	Mon, 30 Nov 2026 12:28:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AA96606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhKbYUXA
-Received: by smtp.kernel.org (Postfix) with ESMTPS id 808B51F0089B
-	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 12:26:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041611;
-	bh=WzGcDvQX1WoYZsfBwzIEmwyL8hBBKJ6Ln9RHnetsH6o=;
-	h=From:To:Subject:Date;
-	b=nhKbYUXAs+9eGFmihQ4WQPD0dTb3uZDjUNSI5XzqWHRlxcjjeks3e1UYrp33RpohN
-	 YFFWxzi56sga5wzdQkLCr8N+Ua5sA5tQt1nW2NyGKTnD8JAkXqXxPnKfBSEq8x4IbT
-	 Ns8B1vKim3R1GS6/6MH7iLj+zeZsverTnsC8IikF1iVuYTUZDOjQ5MG1OCU6puu7BC
-	 grVNgbO/lJ5zsgZTqPqmF20kF7xE1dUDgaaoBI7ur4DXV5RiHMVkqWfc9FvUAAt0Qy
-	 NG9IuuaOWYyAml2PbZWs3JvqpAxR2pvmq9X3tsYJkr1pdgoUBlWnde3tXeCuI/cYKl
-	 NOQQ3JDXnBEsQ==
-Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id 709FE240041C; Mon, 30 Nov 2026 12:26:51 +0000 (UTC)
-From: bugzilla-daemon@kernel.org
-To: platform-driver-x86@vger.kernel.org
-Subject: [Bug 222351] New: hp-wmi: no platform profile on HyperX OMEN
- 15-ga0xxx (board 8EDD)
-Date: Mon, 30 Nov 2026 12:26:50 +0000
-X-Bugzilla-Reason: None
-X-Bugzilla-Type: new
-X-Bugzilla-Watch-Reason: AssignedTo drivers_platform_x86@kernel-bugs.osdl.org
-X-Bugzilla-Product: Drivers
-X-Bugzilla-Component: Platform_x86
-X-Bugzilla-Version: 2.5
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: shashwatdeep@protonmail.com
-X-Bugzilla-Status: NEW
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: P3
-X-Bugzilla-Assigned-To: drivers_platform_x86@kernel-bugs.osdl.org
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: bug_id short_desc product version rep_platform
- op_sys bug_status bug_severity priority component assigned_to reporter
- cf_regression attachments.created
-Message-ID: <bug-222351-215701@https.bugzilla.kernel.org/>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Bugzilla-URL: https://bugzilla.kernel.org/
-Auto-Submitted: auto-generated
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gKxHN1Xr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=rI
+	fa16zjy9A2CSD8KE7oyO8ecpl4i6SUgFtan3wf/ic=; b=gKxHN1XrC1wgP7i5iN
+	ZC1rDO3ktXhuPhLssW7NKg3YPkRCiPaGaHN6eInCL7SO68qHGbNfSMTJzfNSC7v4
+	7pqOFd3Doj7HPsx5gu5cz+E91IXZ9XY+QMOYZ5VRaNACnsV9yRbuhD+OiYl5r+Oy
+	nq1Gz4iLE5lHvkoXAcoWUMM4c=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wBXHc3Saw1rov9fLA--.47855S2;
+	Mon, 30 Nov 2026 20:28:03 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Shyam-sundar.S-k@amd.com
+Cc: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] platform/x86/amd/pmf: constrain ACPI button linkage
+Date: Mon, 30 Nov 2026 20:28:00 +0800
+Message-ID: <20261130122800.70908-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,50 +62,44 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wBXHc3Saw1rov9fLA--.47855S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AFyrXr4DJF1fXFWrJFy5Arb_yoW8Jw1xpF
+	Z3Wa4xCry7Grs8t3W7t3W8uayFywn3trW8JF4DZw17Za4avFyF9a45t3yfKrn8Ars8Cw13
+	trZYgFZ8Aan8urUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRHlkcUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RMt9WsNa9P6MQAA3z
 
-https://bugzilla.kernel.org/show_bug.cgi?id=3D222351
+The PMF input collection calls acpi_lid_open(). With AMD_PMF=y and
+ACPI_BUTTON=m, button.h exposes the external declaration, but the
+button implementation is not linked into vmlinux.
 
-            Bug ID: 222351
-           Summary: hp-wmi: no platform profile on HyperX OMEN 15-ga0xxx
-                    (board 8EDD)
-           Product: Drivers
-           Version: 2.5
-          Hardware: All
-                OS: Linux
-            Status: NEW
-          Severity: normal
-          Priority: P3
-         Component: Platform_x86
-          Assignee: drivers_platform_x86@kernel-bugs.osdl.org
-          Reporter: shashwatdeep@protonmail.com
-        Regression: No
+Constrain the optional dependency to exclude that combination. Keep
+ACPI_BUTTON=n supported through the existing stub rather than
+forcing the button driver on.
 
-Created attachment 311634
-  --> https://bugzilla.kernel.org/attachment.cgi?id=3D311634&action=3Dedit
-ACPI Dump
+The issue was found by our static-analysis tool and manually reviewed.
 
-Hardware: HyperX OMEN Gaming Laptop 15-ga0xxx (product D36DFPA)
-DMI board name: 8EDD, BIOS F.09
-CPU: Intel Core i7-14650HX
-GPU: NVIDIA GeForce RTX 5060 Laptop GPU, driver 620.73.04 (open)
-Kernel: 7.3.6-3-cachyos
+Fixes: f4627dfd0e19 ("platform/x86/amd/pmf: Add support to get inputs from other subsystems")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
 
-Problem: hp-wmi does not register a platform profile on this board.
-/sys/firmware/acpi/platform_profile and platform_profile_choices
-are missing, so the laptop cannot be switched to HP's performance
-thermal mode under Linux.
+ drivers/platform/x86/amd/pmf/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-Observed: under sustained gaming load (GPU at 100%), the GPU's
-enforced power limit stays at 82.66 W. nvidia-smi reports a default
-limit of 70 W and a maximum of 115 W. nvidia-powerd is running and
-the driver reports "Notebook Dynamic Boost: Supported". CPU RAPL
-limits read PL1 90 W, PL2 130 W, and no thermal throttling occurs.
-I suspect the GPU stays at the default mode's limit because no
-performance profile can be selected.
+diff --git a/drivers/platform/x86/amd/pmf/Kconfig b/drivers/platform/x86/amd/pmf/Kconfig
+index ad4faf1..b7e5f35 100644
+--- a/drivers/platform/x86/amd/pmf/Kconfig
++++ b/drivers/platform/x86/amd/pmf/Kconfig
+@@ -12,6 +12,7 @@ config AMD_PMF
+ 	depends on TEE && AMDTEE
+ 	depends on AMD_SFH_HID
+ 	depends on HAS_IOMEM
++	depends on ACPI_BUTTON || !ACPI_BUTTON
+ 	help
+ 	  This driver provides support for the AMD Platform Management Framework.
+ 	  The goal is to enhance end user experience by making AMD PCs smarter,
 
-Request: please add board 8EDD to hp-wmi's thermal profile tables.
-I can test patches. acpidump attached.
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
---=20
-You are receiving this mail because:
-You are watching the assignee of the bug.=
