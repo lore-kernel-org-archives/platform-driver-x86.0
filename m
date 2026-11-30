@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044566;
-	b=DFj6TmMgmtwsioBh+1ggcmKqoBacuDfi1nrFqy/ev2Bnwto8blsUQkoh73tu9GJIYYfH
-	 gFYh+KsbmUFC5Jm9eDpvLseGvnpahObeq0XSNeX5XjPJmy95n3ip7knD0MvEMespZQq43
-	 Ygloo+tuHEGgz+o2qh6tUp8we14yByKD372QnpbsnlaukSD2CV9obBzfDtdvS3vErulaE
-	 FxKviCqtTHMqYNKJWLsmj856yhA5oC1e6UzwHJLkTC0j0dhzt0iM7xJ30L4sgYkiSO+Gw
-	 He2JFqZXMi0TH8pEc+GIV0YOM1YkWyLcTJvi21mfCwBgpg3NLBqKK+YTfTZfkXFcLFA==
+	t=1796044585;
+	b=qfCW7JSRbV5yQeJdlstpwEciLyVXspt83sWplKjdG0mRVkTUb+LiSMeE4KNJyzbq5Vjm
+	 GnDYGB0N9F6L/H4Y0aWh7e8T8nnZ8voA+VSKUx1cLNvkYNg7kzRcMpEQIB3eOZE7aYQ5R
+	 0snVzDJvnvJoYzOc3TEoJIe40Cb/5iNUKhQkarwYs8n/TMhEWBLIO5Rvax2UQIipbDkfI
+	 ZGL8KjGKPY49cyuqT3vz+MjauXxLVNCW2D05e2/gZIhx1OtytbTUZV+8sZuLTTsVAzkbn
+	 fB/i7EbvCqMu48E9cYO7yqm9OhpKivfxbpLylME/r1BCySJ/uOmIOP4GbdUEgaGc8Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044585;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XS9SB+t3pm7GH6TgKy6ewWaWTrIdahOUvUWXmsQpS3g=;
-	b=XJ75DtgXBU2Dkp5/zXK698hwS8DamV/RP6RSVlbND4MbNJLD7C+gQ9eOWsrMaW0ton0G
-	 8eGiz4RaD6PkEuy+xsqQs3VAKPRBMBpUVAin13htesgXSY3rrf9G4sNnANibRsL/B5bgq
-	 FSwSQpwc5MxZ2T5lhvQhbtxWtnDN/P5ACWjp4oAhX3ZQv9XAKkNpsICOprHytofVS8UR0
-	 klRSkCrAN42iLQ+wT/IbdXvRzLHvUpaNxuRKewRFpog9431aJuzCiJMO8sepn0sWeLeSr
-	 zboeX+hDIcTXYbdJxgFkQYmfpevbSuGxRdTkfASDDTxalNKlFE7Y0G/HmfvyzdWLhKg==
+	bh=bQWIPYvcxwxXU/7bTQM0ugKYNaOAlQ8S4L1nqjB9hrM=;
+	b=NcOAkJlh/EpicTzAKWxVPCeSZTe0JsHYgu9cH+PxVvhblXqKluBkgPZIe3I+D8gmi7GC
+	 AoOr8iaKU4bzx53RxJAZw89mdg7sM3Lf6PnIE4V99SpybgsQEctDebE50r03fsN7bU3H4
+	 JcjlB0titzMRNVxZKchU0RZHFxulTf25a1rZuX88n5P8V2S8FwSa740/QSQWIbkv+yTrJ
+	 PnHPTJZ6tn3c/UE4myZHX9BOtAqdjvGDnmIFDBtXhMK2YKwQL1JsezAt7mufrS/SJZdpL
+	 7zgYCKn0PWuaGbR4cG2AdALGOvEaIdgrSWoH5WCAvS4M+fq1+qCe0S16P3J+eR0GwnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wXnY06fy;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uJNuatIo;
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4FB606A31C
-	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 13:16:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF4FB606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECCF6606A31C
+	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 13:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECCF6606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wXnY06fy
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-36a6ce64b95so3783568eec.1
-        for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 05:16:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uJNuatIo
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-33e5ae86ff2so2387937eec.0
+        for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 05:16:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796044565; x=1796649365; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796044584; x=1796649384; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XS9SB+t3pm7GH6TgKy6ewWaWTrIdahOUvUWXmsQpS3g=;
-        b=wXnY06fya6hVsVx0vzT1zIS2ps8VPavebktJ59jrA3h2qJvqvzw/sQMPFFnhZPU+bW
-         iC0CuXGF7N/LEI4DyosqlaPqUXbbnVnE+R2CIf2e7Cg0t51jisg/rR64p/nsBh1ov9US
-         SrsnSGGSIF6eMnOduMUaDQbbOG30a1lYK6ezobivOJ5awOebZk9V+EV489ZSareS2AxV
-         w49lpI77sa1okE41TpTjBMxJS6Ya/Lf3OCgF/orHbZ9p9+27v+sBSadYTLQ3ow8Loo6W
-         g60Wrdb4woe7X1R58utBLisCEB05/7CAyOfLBqQh6eGTLvb6nGK589dEOQQsALxTNoAF
-         o1uA==
+        bh=bQWIPYvcxwxXU/7bTQM0ugKYNaOAlQ8S4L1nqjB9hrM=;
+        b=uJNuatIoD8OrbbSjtpl6CBVONOYUWTBuFK4XEo/9lclq7dlKzyAv2byXTqKOaMWI5v
+         J+nKTS3R6+q8xA6L2nCcJkCuI+cNWkOvQ0CE8KNp5DIdwOy2OyHvWrEqA4KGQbfC1YAT
+         Se7cy7R4vPrV2aaCo+SVj0syOG9x40Qmdy49w6BJcJeUQ0eIGnm7k9QwB8/XRjoETtzy
+         swKh9YyyMj21r8d5+SNB9yYPnP3UUkwqO0YzEHRKxPa/b4NDEMPaadiT5HX+nXfCJTJN
+         FXL4ZO+85NQVx5uTA3lHue3Dw3+lVIZtgvNpxNgoJpb07ciARzifY3b8/JX7zlU41ZM4
+         1nuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796044565; x=1796649365;
+        d=1e100.net; s=20260707; t=1796044584; x=1796649384;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XS9SB+t3pm7GH6TgKy6ewWaWTrIdahOUvUWXmsQpS3g=;
-        b=RTmlgyd1utyT5SRsI+LgCM34BCL0Cfe+VR1C78gTusOJNSSOV77zmdbsnNDjAauigq
-         jVw+MuNyaON5jSFdBz85XuOwibi26UXGDxQKuHmTtrf8Hu7i6oZ+m63AsM+M4+DJySZR
-         4G2u1SlcRsxXKvvz3wzZb76VzInQ2FrPw4jXZp++R12Iwp/LLHbxfmJfs//FgQ2vQ2QA
-         gM1/lGLzlYIpvF4RtGrIchSvR49VWyPLde2sMZJrvYweXeJqighHBDjGddMuJ14frbJq
-         9vZ47Dm2eP45deGoSJd60rxmnSC9RF8/BjbzmA/AUFoJ0T9M5RvvEhNn12l4epREOOCb
-         4dGw==
-X-Gm-Message-State: APuU4Z+lfUukWYU95FSbuHIhj1FIRGzxn0RIUbe0t782sb+orctPDCYK
-	SB+IWOZl2nsas/aD7RvqkfihjDj/bfaoME0apw0Gi8sxBArj9fdgSO4V
-X-Gm-Gg: AZFdTZc6tihfiFZhy8vfGp0XWTXL8qjgRrb/0sbwT3le+K+oVwxseHYrfadErqQU3E8
-	DsdaUz1mfF0u7yD2bby+z+MPZuQzx7gtsD+4bDE5/P45vlt4bn/EQ4DjJlra1/+Ja3E7vVdzUBR
-	nGPSx46vgsmemL5AUeBl7SZYihuPdVvfGJmBSsmBhF40risLY3ZvibWYCFuJsFkwcHHHEs9eGcX
-	GixGIAADMHklJJd1PNj8sTG1X+n7AMgZ2rPd0GJsRffXEDF0kTFPixXRLmzLyFwmnJhWjU3l7rl
-	GTMUp7smsyVJiHWCCKhpR/Yh/upJsGTkkAFMOopLSqwqWYDVn4v3LT54qVgLsmiC5h9ltCEDCuW
-	ANoIjAS0FRNjIdX3nccfg2B+pV+b2+/Nj9JVIp+iWV0aEKq2hpdd+e2XZCGEp4fPlfBixhIOl2g
-	u5Ae0l4ZhixUMPqTll/oz9OalMOgK7cV4tvSXoIAtvfsnhITnRTlCZ1/gv0BOY1F6kX8juu5fE2
-	xdH/7/bJl2LH21/IyDHYHWHKJrm9CBtj+63MgN6seQkkHWpCs30hquUKKU9LICci6iP2nhLLc/P
-	/wHImSX7QemdUygwfKtBcdwv2cJO
-X-Received: by 2002:a05:693c:88ce:10b0:387:13e7:d0bf with SMTP id 5a478bee46e88-38713e7d611mr1361809eec.12.1796044564841;
-        Mon, 30 Nov 2026 05:16:04 -0800 (PST)
+        bh=bQWIPYvcxwxXU/7bTQM0ugKYNaOAlQ8S4L1nqjB9hrM=;
+        b=V+r7CuB7VdgnK46rtH4u78yz53G6XM29j271mhYnzg+tP9ct644Y33XVGi1YAUe2BU
+         pkigPys7W3Ipqpd2tLv0lhU841U3i5z8N7G9QY7sECU9CRsDRlffI3bL8MEn1wV2aHf2
+         8lBgZpxRlrH0nIYiG+75Uz/1ybH9QA5MJabVNKfGed1OtsQLF9yPuSFdwXdErY0N3WGz
+         Us187EYkIDoldGe9BP42oInBCq+NsLQEeGYK0oZaWdr1uxy7MQ6BDgY0FjCNtv80ZwIv
+         Su9JJaVz89wXkTtt9lkkBTIWbvqIQnBPsD683Y9yPWD7YueEYIDbQfQ+C2pfUcsXEz5Y
+         JZ6Q==
+X-Gm-Message-State: APuU4Z/oRl5F1H48g4um/ucXJljl/icQqjjToTTCRPBtVkY5DQsykD1X
+	lM/JkDaYfix2BKb1v6R13sLGINYR2VIVwSyja9aSyLRG7KJTRW4/XQct
+X-Gm-Gg: AZFdTZcP4+dY/YUGkmqbE0M6yb64ecedZDG2eB0+kYFlwG8NPU40w3xP4PYXwxUsS18
+	e6rSm+KW+OnWAMhNve3fcgFKaXus+CNPuToMc52weaAhZayRHqCC3ixcbUYhLdwU43u8+0W6rtt
+	kijuirk7Y3QmWaplHte9PHosLCupd2LopzOvXFp61rzINB88O8HFDOgQucILNvcBMyszx1E4/Uh
+	2AE2WS7L4HCCGhEp9RrgfA8WdO5sASHlLz/6fR7Pu4xcpgkxbYYCNorUaGPu7oi9j1yH1mhl9d3
+	qi3yd+bs6tFBxVQA3vCuYMMcx+sXJDqu9my13r+LGlLDxJdceqNS2JsnB5NVjUtbeYS+4vkKo1N
+	nPT0UJdJqn5COiecCKrnad2kzMtCglHGOlIbfVQ9UrVEL1ELNSr6YK0p8jKrjF/AVI8uuTg3SOf
+	vmfiWgNYE4FSz051vIIIXZX5V3iOqRUvWEMvu1mfkTts19vPZlFsOJUjYqdKLCntogA30hQgzom
+	ncrZLRMwQN3xdsh/cyfF7fA5w4K0NNlLCKnwgXbJizDzoFTYWBXhjsuc9aj2dzr4kvAbulPiM0Z
+	+j+Jg3iqK9UunJ9y/+2mqBx16k19
+X-Received: by 2002:a05:7300:1c17:b0:386:a105:fa66 with SMTP id 5a478bee46e88-386a105fd17mr27173391eec.7.1796044584177;
+        Mon, 30 Nov 2026 05:16:24 -0800 (PST)
 Received: from ThinkPad ([192.220.23.71])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm84150401eec.1.2026.11.30.05.15.56
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm84150401eec.1.2026.11.30.05.16.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:16:04 -0800 (PST)
+        Mon, 30 Nov 2026 05:16:23 -0800 (PST)
 From: Qiling Zhu <kmatzkaczor244@gmail.com>
 To: Mark Pearson <mpearson-lenovo@squebb.ca>,
 	"Derek J. Clark" <derekjohn.clark@gmail.com>,
@@ -94,9 +94,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	vishnuocv@gmail.com,
 	vsankar@lenovo.com,
 	Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: [PATCH v5 3/6] platform/x86: thinkpad_acpi: Don't poke keyboard backlight's LED core brightness
-Date: Mon, 30 Nov 2026 21:12:49 +0800
-Message-ID: <20261130131252.80436-4-kmatzkaczor244@gmail.com>
+Subject: [PATCH v5 4/6] platform/x86: thinkpad_acpi: Restore keyboard backlight level ourselves
+Date: Mon, 30 Nov 2026 21:12:50 +0800
+Message-ID: <20261130131252.80436-5-kmatzkaczor244@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130131252.80436-1-kmatzkaczor244@gmail.com>
 References: <20261130131252.80436-1-kmatzkaczor244@gmail.com>
@@ -111,128 +111,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A write to /proc/acpi/ibm/kbdlight writes the EC level and updates the
-cached level under kbdlight_mutex, but then assigns led_cdev->brightness
-directly after releasing the lock, without telling the LED core.
-Commit 06da5325d02e ("platform/x86: thinkpad_acpi: Stop setting
-led_classdev brightness directly") already removed this pattern from the
-sysfs path but had to keep it for the proc interface, which has no LED
-core path of its own.
+kbdlight_suspend() and kbdlight_resume() leave the keyboard backlight to
+the LED core across sleep: the LED core caches the current brightness
+and turns the backlight off on suspend, and writes that brightness back
+on resume.
 
-Stop writing to that cache.  kbdlight_set_level_and_update() now only
-writes the EC level and updates the cached level, under kbdlight_mutex;
-the sysfs path uses it, as a write that already goes through the LED core
-does not need to be reported back to it.  The proc write path instead
-calls kbdlight_notify_level(), which updates the cached level and reports
-the new one through brightness_hw_changed, like commit 07f48f668fac
-("platform/x86: ideapad-laptop: add FnLock LED class device") did for
-the ideapad FnLock LED.
+On a ThinkPad X1 Carbon Gen 14 with thinkpad_acpi unloaded, the firmware
+turned the backlight off when entering both s2idle and hibernation.
+After waking from s2idle the EC was back at its previous level, for each
+of the four levels tested; after waking from hibernation it was at 0.
+
+Drop kbdlight_suspend() and leave turning the backlight off to the
+firmware.  On resume, write the cached level back to the EC on all
+models, instead of relying on the LED core: this brings the backlight
+back where the firmware came up with it off, and changes nothing
+where the EC already has that level.  For this to hold for every
+mode, have kbdlight_brightness track the EC level itself, 0 to 3,
+rather than the brightness reported to the LED core, in which the auto
+mode (level 3) shows up as 0.  kbdlight_init() accordingly reads the
+level from the EC instead of the brightness; the notify helpers already
+work in terms of EC levels.
+
+Only s2idle and S4 were available on the test machine; S3-capable
+models were not tested.
 
 Signed-off-by: Qiling Zhu <kmatzkaczor244@gmail.com>
 Reviewed-by: Rong Zhang <i@rong.moe>
-
 ---
-After a procfs write, led_cdev->brightness can retain its previous
-value.  This is acceptable:
-
-- Reading the brightness attribute calls brightness_get(), which reads
-  the level back from the EC and refreshes the cache.
-- At this point in the series, kbdlight_suspend() also refreshes the
-  cache before suspend, so led_classdev_resume() does not write a stale
-  value back.
-- Software blinking may pick up the old value as its "on" level, as it
-  can after a Fn+Space change.
----
- drivers/platform/x86/lenovo/thinkpad_acpi.c | 44 ++++++++++++---------
- 1 file changed, 26 insertions(+), 18 deletions(-)
+ drivers/platform/x86/lenovo/thinkpad_acpi.c | 28 +++++++++------------
+ 1 file changed, 12 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-index 3ef857542..80601ed2c 100644
+index 80601ed2c..764b1efa6 100644
 --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
 +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-@@ -5113,12 +5113,11 @@ static int kbdlight_set_level(int level)
- 	if (!hkey_handle)
- 		return -ENXIO;
+@@ -5105,7 +5105,12 @@ static struct ibm_struct video_driver_data = {
+ /* EC level that selects the auto mode for the keyboard backlight */
+ #define TPACPI_KBD_LIGHT_AUTO_LEVEL 3
  
--	guard(mutex)(&kbdlight_mutex);
-+	lockdep_assert_held(&kbdlight_mutex);
+-static enum led_brightness kbdlight_brightness;
++/*
++ * Cached EC level, including TPACPI_KBD_LIGHT_AUTO_LEVEL.  All state
++ * tracking compares EC levels; the auto mode is translated to a
++ * brightness value only when reporting to the LED core.
++ */
++static int kbdlight_brightness;
+ static DEFINE_MUTEX(kbdlight_mutex);
  
- 	if (!acpi_evalf(hkey_handle, NULL, "MLCS", "dd", level))
- 		return -EIO;
+ static int kbdlight_set_level(int level)
+@@ -5247,7 +5252,10 @@ static int __init kbdlight_init(struct ibm_init_struct *iibm)
+ 		return -ENODEV;
+ 	}
  
--	kbdlight_brightness = level;
+-	kbdlight_brightness = kbdlight_sysfs_get(NULL);
++	kbdlight_brightness = kbdlight_get_level();
++	if (kbdlight_brightness < 0)
++		kbdlight_brightness = 0;
++
+ 	tp_features.kbdlight = 1;
+ 
+ 	rc = led_classdev_register(&tpacpi_pdev->dev,
+@@ -5343,31 +5351,19 @@ static int kbdlight_write(char *buf)
  	return 0;
  }
  
-@@ -5147,6 +5146,21 @@ static int kbdlight_level_to_brightness(int level)
- 	return level;
- }
- 
-+static int kbdlight_set_level_and_update(int level)
-+{
-+	int ret;
-+
-+	guard(mutex)(&kbdlight_mutex);
-+
-+	ret = kbdlight_set_level(level);
-+	if (ret)
-+		return ret;
-+
-+	kbdlight_brightness = level;
-+
-+	return 0;
-+}
-+
- static bool kbdlight_is_supported(void)
- {
- 	int status = 0;
-@@ -5195,7 +5209,7 @@ static bool kbdlight_is_supported(void)
- static int kbdlight_sysfs_set(struct led_classdev *led_cdev,
- 			enum led_brightness brightness)
- {
--	return kbdlight_set_level(brightness);
-+	return kbdlight_set_level_and_update(brightness);
- }
- 
- static enum led_brightness kbdlight_sysfs_get(struct led_classdev *led_cdev)
-@@ -5253,20 +5267,6 @@ static void kbdlight_exit(void)
- 	led_classdev_unregister(&tpacpi_led_kbdlight.led_classdev);
- }
- 
--static int kbdlight_set_level_and_update(int level)
+-static void kbdlight_suspend(void)
 -{
--	int ret;
 -	struct led_classdev *led_cdev;
 -
--	ret = kbdlight_set_level(level);
+-	if (!tp_features.kbdlight)
+-		return;
+-
 -	led_cdev = &tpacpi_led_kbdlight.led_classdev;
--
--	if (ret == 0 && !(led_cdev->flags & LED_SUSPENDED))
--		led_cdev->brightness = level;
--
--	return ret;
+-	led_update_brightness(led_cdev);
+-	led_classdev_suspend(led_cdev);
 -}
 -
- static void kbdlight_notify_level(int level)
+ static void kbdlight_resume(void)
  {
- 	struct led_classdev *led_cdev = &tpacpi_led_kbdlight.led_classdev;
-@@ -5332,7 +5332,15 @@ static int kbdlight_write(char *buf)
- 	if (level >= 3 || level < 0)
- 		return -EINVAL;
+ 	if (!tp_features.kbdlight)
+ 		return;
  
--	return kbdlight_set_level_and_update(level);
+-	led_classdev_resume(&tpacpi_led_kbdlight.led_classdev);
 +	guard(mutex)(&kbdlight_mutex);
-+
-+	res = kbdlight_set_level(level);
-+	if (res)
-+		return res;
-+
-+	kbdlight_notify_level(level);
-+
-+	return 0;
++	kbdlight_set_level(kbdlight_brightness);
  }
  
- static void kbdlight_suspend(void)
+ static struct ibm_struct kbdlight_driver_data = {
+ 	.name = "kbdlight",
+ 	.read = kbdlight_read,
+ 	.write = kbdlight_write,
+-	.suspend = kbdlight_suspend,
+ 	.resume = kbdlight_resume,
+ 	.exit = kbdlight_exit,
+ };
 -- 
 2.56.1
 
