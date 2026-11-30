@@ -1,99 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053617;
-	b=jvAXPvQkdPdhAmyzmUp0CVFtI6ZyZcVEsdy03mT2fafk3Q5lshwTR9hIR49l19MLr3Cu
-	 8fSETchLgE5hU2rfQZAsLL9N1VfZSrA9mVWjzHdKYxMsOhlYhmXpW96bWmnK33pwemmHu
-	 IOscHKFmmCr8MmKCYN0+MXPezzENslAeBcdl8TF/uHp4CXgeHsO/DhL2g6JBj8WFzf1Cr
-	 Y7X9eb4HeSPeimWTe64/6OcOZWYdnF656WeIBqAb7xGHCB2yRtelZ+fwXlfWc5w5CdH4O
-	 AESzWd80BR/5r8gjv8pq9LdenpY2zv4NmFwz/+EtJ/Gfy2EUQfUBR31c8DiDNaFRq2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053617;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=xxwxPDK74uvBFbYPu+MwOp1dzj7heG/8bVYJhzliQQo=;
-	b=GZ+A/2OU7odmO9wUsFctXpPj8YGmOWqV6i21E4qyJXbr5E7QP6w/Y+9+pPOrWjUFmBls
-	 fAd0raj1Ekzfvg+F3Qs9aRlLiPn02x+rVVhP4pfK8HI+/zxyyc6DtUPyRW6SG2nyYLLzL
-	 Mt5tlnw03jNekmMauHQRCHuJJPBzEeqGlHI+d7jIjimVv16in8mpawBGg6XrfbxVfbpLR
-	 hx8r8YhFFv07G7JNTVg+M9ThnCDIs3hWvMZ4L3zW3bbfOwen01eAquTyJV9MS/pHU9Q1H
-	 wwAr1YVntlpiTv4JLIwhQkt2iSFh6Oj4KmM6wWuG20TTFjB1cXdHHrgDbVOZfRO8iUg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5y2y1MZ;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796062271;
+	b=lyDNL6+a8LRCmv6sjuohdmaIjhXd4OWIBDgk0CsPIUa1RBgy0kZ8+mOlzIYD3x4gzwxZ
+	 xFDdQu7A+7wteDsH5kBnik79yLhlQ0ZVlsmztBWkRJJSA48taz6k0fsV9g4KdQpT11wg9
+	 OjP/F0drQ/TtMotN1V7MOd9ncLT/0diJRmx7oD07k0JU1qOa9qDoUQso3Z0HpFPmGCc7E
+	 TL9orGsN/Gh2Z291jCjs3dTMwCryMohRWkmE74LkhvWOmepvUroIDZBgzpm5F1dPNR7jL
+	 LY0QgrFfLsnHiRc7DM36vzdzEgkh7mBDMdh3y5XZqMvvDfYqoPXItPQATI8sFU14FdQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062271;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=b+QPSvYCIbKFbZhpbR3hiR8ThrmIl6zNngOi92XxVQ0=;
+	b=s5asihOzGw4KVCrVM0yAi3i2kvS1XTkCNeUdSrmxffoNDbInuHf9wiQjx0q2oAjFWwft
+	 wzbd6AdbQDXTgWaHG0LCUlBECDLvFYU84qE+ItH62dWzUbBsjk7Vnf/uGkptfuHSoonOg
+	 pirlS54cG1Drjyoj+COmyIgUrE+XbwtGBZyvmFb3ezyFVzXBofF2S2XlGembrfxFqGauF
+	 adA1hpQmm6YcxBT6l0JSW+b64im5vHleYbC2O9fQaUi1gPmN8Da8oj/SpdjBH1iYUwsmM
+	 rl6LlivIbcAoTFCNg0YzdIkBaQaJ1Wr2AtEcl/je09wWTavVZd//PbtwtisLVqih17w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=EEnI0E2N;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1945D606A320
-	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 15:46:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1945D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 616BE606A31C;
+	Mon, 30 Nov 2026 18:11:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 616BE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5y2y1MZ
-Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3ae93a86008so5361987a91.0
-        for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 07:46:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796053616; x=1796658416; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xxwxPDK74uvBFbYPu+MwOp1dzj7heG/8bVYJhzliQQo=;
-        b=S5y2y1MZC+98ccNPgYo51o4GK2NSEOrN/tOFTe3ZTo97fgfaA10m4hqTec6OzlgMeW
-         hCEI9R7wqXQ6qmDuyXlTms8PHC6ExCmvwbngljaUwsD7TtUQfXYxTcKkG952eNR7671K
-         zwSi8oYIiRPinNRXoXUj3+7GduWgoI5fBHI54NnmpH4XFJgJgSH75Ah0002VDAsrHROk
-         NXPVKNLnDOg678VP6QVHFNBn32YrQ6aYsGb820Tn5NP9thZZNDQTPyz+kj8J9tT/D69x
-         s3uC9727pLAWvezLsFgiNvgnNHTKkQQOJKych2ibCA0joaMsfdPTGwYWJTWigSbPTKXQ
-         D5vg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796053616; x=1796658416;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xxwxPDK74uvBFbYPu+MwOp1dzj7heG/8bVYJhzliQQo=;
-        b=b0+wXWJLJhH6hf9zjg7GtlfxSwK7Ll6gQGJaVInrTvARORBt2AHkgKKga9PwdTqsq/
-         nJkP4bmzA6wJ0nNPsXw2QjLfUczu67PGeNAF+Ir642vfQTIamb00bPiA2hURUtlxNGfL
-         ssaIeFPlgAYDnMwvqmHmxDC3HKT3xWuN7TDrjm2knD5FPidSV9IiTT3MzgUwYpHc2Xju
-         XDOCymMUeVOLuvTQBo46lGu0e1oM0w4Cg51X+5NoR8vq3nfrE7gMJJa7pyDrYmZADzUj
-         kO7GI+EeJ9sKvgRLVY5W1oRTo6xm0VH8wh1w6RxHtJM0M4drItNjqyvBjFAItRPZCupt
-         BFiA==
-X-Forwarded-Encrypted: i=1; AL+hErGgP3HsAKUjdA1spBgLyR3upPcpuFXBKiK7olKhBQHdeB5cbNC7n1c55o75lf3MYOv+us0xJx2LBXzpfg3uUiFntgpx@vger.kernel.org
-X-Gm-Message-State: APuU4Z//0Wg1aEI5MFfIlX4o/Xwmanvzoc4ht3eAtoe8AbNneqMMyAwM
-	Gmp45HNKJDbegF34C1eg1rCn1uZPd8eh3yHh1VFChkyfgG10ZKZ6+BMW
-X-Gm-Gg: AZFdTZfsJF6W2M/k6o0yPdrIlqndUH/AW6vwPM7QR0BSgLFkwT0nVdHhzQp68eVAOG4
-	xe2j6zwbqameCYIJux2Ph4/Il1p91vekBljQ7C0zCQDMSpQtViQ8ngwcH3yWh9qf/35v/R1G+D/
-	Oy5a7csrLWXtbhIQ9jgbtMUYf7Axc5QdSQIMHgpZS7giwVgHCv1/Tt8RcVi8alX1sQNkVFJgFZy
-	6WYcV6KtVAL1mnPORA1LAKA3EDG3QyYuR7FVgOo4m9xsdwXl8Xc4WToREEMVJRn1n60pc7nqQha
-	rr2bB15DRHn25gUBiqpLd3ULTDY5wn0LS0+qwAmriI7SgSuYAA5Ld5i2LM4UzyFc+Ou4jFicOkJ
-	HLc78J6+1PR7sKFbENgfE9/Vyh1vhIEaIGSrMsQsvBgm5Kg3gPW8+M276VnEciDX8aOUQioN4A3
-	EMwZLnhtE49qXQcCiAud2rXwkWOlW21ta2eCDaAGnUCWtecpmvL4O8bNSdCStrt30I+ovgDqxCA
-	HK88RySIHjQUxbKjvKu31ScSOPym2Cnz4y5Qk857tzPtYaiMu8CzfAIYnlTCaKPwDSHd1V68nud
-	jUi3iK5AI5q2vKgKc7jHtUumjaSaYT/yfUrEyzhKFFdsguom16HNFfM=
-X-Received: by 2002:a17:90b:2c86:b0:3ac:9c37:9430 with SMTP id 98e67ed59e1d1-3b41c9b2bbfmr34661368a91.21.1796053616186;
-        Mon, 30 Nov 2026 07:46:56 -0800 (PST)
-Received: from ThinkPad ([240e:46e:8500:fc13:f9c0:2bbd:1dc2:e1f])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41abb2076sm53892309a91.2.2026.11.30.07.46.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:46:55 -0800 (PST)
-Date: Mon, 30 Nov 2026 23:46:27 +0800
-From: Qiling Zhu <kmatzkaczor244@gmail.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
-	"Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, Hans de Goede <hansg@kernel.org>, 
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	ibm-acpi-devel@lists.sourceforge.net, Pavel Machek <pavel@kernel.org>, 
-	Griffin Kroah-Hartman <griffin@kroah.com>, linux-leds@vger.kernel.org, vishnuocv@gmail.com, 
-	vsankar@lenovo.com, Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: Re: [PATCH v5 0/6] platform/x86: thinkpad_acpi: Add a keyboard
- backlight auto-mode trigger
-Message-ID: <aw2XQemQqNQBPjFw@ThinkPad>
-References: <20261130131252.80436-1-kmatzkaczor244@gmail.com>
- <20261130150444.GD90630@joneslee-mac.roam.internal>
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=EEnI0E2N
+ARC-Seal: i=1; a=rsa-sha256; t=1796062234; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=H9Lr6YaNF8y94lnLKAIDrJpc9stxQrpio3aHIV3MExLKTTyY1j0DWcF5fhAsE/AMPvmGBs0Rad83GPdEoHzkeLlrx+yh1WgGemhW/zS/xmP+Qv+owYJggs/0xgkQPisLIEassit679Oq3jvBRuA4BX5O53lOIyFj33xu1QfCrsw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796062234; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=b+QPSvYCIbKFbZhpbR3hiR8ThrmIl6zNngOi92XxVQ0=; 
+	b=gxY7lGnV064PQOklOQ578zz8hoHjn/IJCxk2tqTcpKFgbEsT/vhlPexfAAkXmQexEEEEP90Iihk1JH8y7012jwZqw0JTM6buxcN3C79Im/lCCSiQEEuYZhWQEc7/i0E8xS690f+ByfUn2tjRAHxzfnEAPNOWxnk/n1zIx5049U0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=EEnI0E2NFYzWiwUCKn7cXjiVRgWy6ECJzBC8GOJmZUuaFtsY1cJZrpLqYRmExyYPD7qpGJwKKPPfCoqDx2G1bC3+7fDMynS8em6BuRYhrpST5ZBhnCKofifLGcl2dh4drDjup70CT2gvBcX2ECsOWV76iSrqjEgbO6EVz3Z/8IY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=b+QPSvYCIbKFbZhpbR3hiR8ThrmIl6zNngOi92XxVQ0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179606223281673.03778216551359;
+	Mon, 30 Nov 2026 10:10:32 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id CFB91180BA6; Mon, 30 Nov 2026 19:10:28 +0100 (CET)
+Date: Mon, 30 Nov 2026 19:10:28 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, bifangknt@qq.com, 
+	nicokessler@icloud.com, linux-pm@vger.kernel.org, wse@tuxedocomputers.com
+Subject: Re: [PATCH v2 1/9] power: supply: core: Add
+ power_supply_has_property_direct()
+Message-ID: <aw279RWhAA-Qbh8l@venus>
+References: <20261110165318.631010-1-W_Armin@gmx.de>
+ <20261110165318.631010-2-W_Armin@gmx.de>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -103,45 +70,134 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="qx7w34nbzubzqsao"
 Content-Disposition: inline
-In-Reply-To: <20261130150444.GD90630@joneslee-mac.roam.internal>
+In-Reply-To: <20261110165318.631010-2-W_Armin@gmx.de>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.42.99
+X-ZohoMailClient: External
 
-Hi Lee,
 
-On Mon, Nov 30, 2026 at 03:04:44PM +0000, Lee Jones wrote: 
-> How did you create this cover-letter?
-> 
-> Where is the diff-stat?
+--qx7w34nbzubzqsao
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 1/9] power: supply: core: Add
+ power_supply_has_property_direct()
+MIME-Version: 1.0
 
-Sorry about that, and thank you for pointing it out.  I wrote the cover
-letter by hand and sent it together with the patches from git
-format-patch, instead of starting from the cover letter that
-git format-patch --cover-letter generates, so the shortlog and the
-diffstat were left out.
+Hi,
 
-For the record:
+On Tue, Nov 10, 2026 at 05:50:02PM +0100, Armin Wolf wrote:
+> Providers of power supply extensions might want to check if a given
+> power supply supports a given property in order to select a suitable
+> extension to load.
+>=20
+> Add power_supply_has_property_direct() to enable such use cases.
+>=20
+> Signed-off-by: Armin Wolf <W_Armin@gmx.de>
+> ---
 
-Qiling Zhu (6):
-  platform/x86: thinkpad_acpi: Report auto keyboard backlight mode as
-    off
-  platform/x86: thinkpad_acpi: Extract kbdlight notify helpers
-  platform/x86: thinkpad_acpi: Don't poke keyboard backlight's LED core
-    brightness
-  platform/x86: thinkpad_acpi: Restore keyboard backlight level
-    ourselves
-  platform/x86: thinkpad_acpi: Detect auto-mode capability via MLCG
-  platform/x86: thinkpad_acpi: Add a keyboard backlight auto-mode
-    trigger
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 
- drivers/platform/x86/lenovo/Kconfig         |   1 +
- drivers/platform/x86/lenovo/thinkpad_acpi.c | 183 +++++++++++++++-----
- 2 files changed, 142 insertions(+), 42 deletions(-)
+Greetings,
 
-I will start from the generated cover letter from now on.  If you would
-prefer a resend or anything else, I am glad to do that.  I am still
-learning the upstream conventions, so thank you again for the
-correction.
+-- Sebastian
 
-Regards,
-Qiling Zhu
+>  drivers/power/supply/power_supply_core.c | 26 ++++++++++++++++++++----
+>  include/linux/power_supply.h             |  1 +
+>  2 files changed, 23 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/sup=
+ply/power_supply_core.c
+> index 1cc203f2780b..75b53aec5db4 100644
+> --- a/drivers/power/supply/power_supply_core.c
+> +++ b/drivers/power/supply/power_supply_core.c
+> @@ -1367,17 +1367,35 @@ bool power_supply_ext_has_property(const struct p=
+ower_supply_ext *psy_ext,
+>  	return false;
+>  }
+> =20
+> -bool power_supply_has_property(struct power_supply *psy,
+> -			       enum power_supply_property psp)
+> +/**
+> + * power_supply_has_property_direct - Check if a power supply property e=
+xists without checking
+> + *				      for extensions
+> + * @psy: The power supply
+> + * @psp: The power supply property to check
+> + *
+> + * Check if a given power supply support a given power supply property w=
+ithout taking into account
+> + * any power supply extesions registered on said power supply. This is m=
+ostly useful for determining
+> + * if a power supply extension should be registered for the power supply=
+ or not.
+> + */
+> +bool power_supply_has_property_direct(struct power_supply *psy, enum pow=
+er_supply_property psp)
+>  {
+> -	struct power_supply_ext_registration *reg;
+> -
+>  	if (psy_desc_has_property(psy->desc, psp))
+>  		return true;
+> =20
+>  	if (power_supply_battery_info_has_prop(psy->battery_info, psp))
+>  		return true;
+> =20
+> +	return false;
+> +}
+> +EXPORT_SYMBOL_GPL(power_supply_has_property_direct);
+> +
+> +bool power_supply_has_property(struct power_supply *psy, enum power_supp=
+ly_property psp)
+> +{
+> +	struct power_supply_ext_registration *reg;
+> +
+> +	if (power_supply_has_property_direct(psy, psp))
+> +		return true;
+> +
+>  	power_supply_for_each_extension(reg, psy) {
+>  		if (power_supply_ext_has_property(reg->ext, psp))
+>  			return true;
+> diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
+> index cce61137aef4..73bcb127d0fc 100644
+> --- a/include/linux/power_supply.h
+> +++ b/include/linux/power_supply.h
+> @@ -934,6 +934,7 @@ extern int power_supply_is_system_supplied(void);
+>  static inline int power_supply_is_system_supplied(void) { return -ENOSYS=
+; }
+>  #endif
+> =20
+> +bool power_supply_has_property_direct(struct power_supply *psy, enum pow=
+er_supply_property psp);
+>  extern int power_supply_get_property(struct power_supply *psy,
+>  			    enum power_supply_property psp,
+>  			    union power_supply_propval *val);
+> --=20
+> 2.56.0
+>=20
+>=20
+
+--qx7w34nbzubzqsao
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsNvAwACgkQ2O7X88g7
++pqK5Q/8DCvRd3eIXp71z0ja4Y8281ICDLpJkSCP+/O+5Raxk1PsvgXwkoYwN47r
+WC+PwPNrgIwyy2lnQuh4sTSSwASxnwXkuLCmzk51+4qYVCEYKoteSX/U6gr+VTVR
+6QZQl+NrVNCK/09vL1+c2kN5J1VA/eg2y/qQv5LPLRPvGr4l4nC2oVSqXW1tjpX0
+zijQ0jRhwxQUzuBhfcJy4ymjJpvWK+Iivk9BqvauY7/++vVSHXQEM3Y4jjtotxpz
+kOTDvMBhYGlIvXMClq2w8uSihqk+HnEtmb5bsVQAefG4IA7nSh6eEp/ef08FMNfh
+6+9zfPIX7LGVIcvs3B701Yc1o9qHW6cTK8UFt1D/NY/HDQTD2cPNWVHwlX3L72Ln
+VRScioW6v7RB8dTqc5BeO+7GTtyXO7rfjlaqMRaxuycP1V2KyL1j07GP1Qf4/zWM
+EOebP282fMTB139EoqlbvLc3bQM8EXbCJsSCKZKL8xtIxFkq5Bzo6TLulR1WfEpY
+TzgtBCirQsc7tojBDFFu/hMQztULIpd2odVDiv0lqZkVpxgmp21/mVV9CVQ6CHMO
+Oy5tMkkMd7qkhU3OgMPAV+5MtMcpwFbpWIC7ZKYLW1NmdOygYnHxdcXJiqvt+0HF
+gRviecTguIBH8UE0vnXgy0LVvzhSmerp4Gf1kgN6/CU8H9DzVI0=
+=oPYS
+-----END PGP SIGNATURE-----
+
+--qx7w34nbzubzqsao--
