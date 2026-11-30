@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036839;
-	b=Mw1c6JwGvr8eJo+JiBK/mQNGtQjnFEpNy7WhQwd5hWKCYw9oRHwRCfe7KZKNCvB0QILV
-	 WpxPQ/+3RNe4KwFmqJLhQckOdTwaG2TINXLR9sdcxHIbi/scruPe/y9c3UQ5+g6Ep6Ns+
-	 wBdeT6jKg/B+9hJQrgBI44ZBsox7H8SkrIz0ylNudkPMCHoVtqxXl8jk66Y+bpASbdK+T
-	 4D6fI30/S1zWVPOruLkvmO9EYelqH+Gvje90RKDnOLAS7SVKth/HDizIGcTF67W23Egi3
-	 887E7+w+NCarNiXsiyj30XmP7YmMG9OY4SvkOY/u+ePQNCirJAiiebi/QeEZJ9aPSAA==
+	t=1796040298;
+	b=2tvSSseOHm4M8L12JnDcZ5BLR8/VThWBmpATzoDCK9lG8c/3ml05s8tJrmuJ4Wg2enSq
+	 hTX+Y5BCtGnxDim5C3vJdKerOqqJ250ywzO0KI+JXgNGvn7kQUG3RT7BC5sWORwhhxLCZ
+	 dTVP7apcN/w2WiVm3UJE3+BdcQKfpLYzKBDCx+uP0hHFrJx9qa6j02ywyzOUHg+ZXjf42
+	 aFfg5bVXqihogSWV456HsturdTx+frZIi6eoCMBM1BIy7riL1lF4NfRoVS9yXy2FdbVbK
+	 ov4Hu1XbHUXGBkxJ6Ymz68zrNLyL2RtBAM4C6SzLf/sOMj4W6u2SGtYQwHfc9yNtY1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036839;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Reply-To:Subject:
-	 To:Cc:Date:Message-ID:MIME-Version:Content-Type;
-	bh=c6p9YCJF2P4nVJx6HnGFONlofsr+y7LtlyfhaE88zmc=;
-	b=2NWtLnjZUFUAf8YzL0Yw6DPfeJmjj50baiAaBu8dfPr4Y5No0Uf2GDASCQ3oOg96joIv
-	 CDIogpMC4ftkm1w+udWSi/bJ0p8j+VPQQdrox3ssUi7RaLys+o6mXCITUOJFbV2peqDPP
-	 +8pplBDw6/M75wiCIxRCCN3nvPD4JnlvQC5PSYAG3sqDIgrcNfjXIU4Yh+m96TQfmt5x1
-	 KsDvV5Xyew2Cwvt5st9Gz10m6OQm8RNMltjt1V8mmdzbQfEu+uI1RBJxBbRtpdmhChdL4
-	 F9QDMNo2C/KJ1vkrwqwkKocZCi9NJ4UyuhcQwZn62CN9UW9D+7Gm2kL4X1z4IwbvdsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040298;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=BiTiM0m4ZdsJNoV0Sc0pVfI/QHqBHPjT+J21mk38reU=;
+	b=A0AOtIkPVZ1seZnVh2x5Hnry/BjhNsLx7Xibts4091dzrnRZVj6SNsJkDiY5FDaVnvyI
+	 aJCW1m8k92Ldgl5zW62CVyZyVkDQdaKqOg+FhgN9leFz+5M3AGiHwYDb2cfOBFEf+PrB/
+	 EAZIw27oxU4SpZCCnlhEFK/EjJJKZtLeAZL9R4jX/XioabrYf5gJ1/Lj0kVcBpH4wK11O
+	 Fz6BADHMIymHs07pey83m8SgZD5wWZPsGrHXZyUgaeQLMHoVCZzAbaBjpalYXUBHBYuM3
+	 R9+KVLqpZq0ueMWGAbCqDaEMqnJuhNDvQ2Lss9ScedRJnDC0p55wLULZFbU7DGv02cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mahirsn.net;
-	spf=pass smtp.mailfrom=mahirsn.net;
-	dkim=pass header.d=mahirsn.net header.i=@mahirsn.net header.a=rsa-sha256 header.s=protonmail header.b=bJbA9cuN;
-	arc=none smtp.remote-ip=109.224.244.108
-Received: from mail-244108.protonmail.ch (mail-244108.protonmail.ch [109.224.244.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GbS8i53x;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A18D606A320;
-	Mon, 30 Nov 2026 11:07:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A18D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mahirsn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mahirsn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D594B606A31C;
+	Mon, 30 Nov 2026 12:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D594B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mahirsn.net header.i=@mahirsn.net header.a=rsa-sha256 header.s=protonmail header.b=bJbA9cuN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mahirsn.net;
-	s=protonmail; t=1796036834; x=1796296034;
-	bh=c6p9YCJF2P4nVJx6HnGFONlofsr+y7LtlyfhaE88zmc=;
-	h=From:Reply-To:Subject:To:Cc:Date:Message-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=bJbA9cuNLO3bL8Prk+nBn8XyXK/jQUUjnHGEL3rfGePJV7/Xx53falUBM9L5S86V1
-	 nrt6s4Nd6/kUiDy75M/TJ/ea3VA5ndILczh/8VLKRbnLQYW7SlbhpGU+HUUhJkZPbF
-	 LGazHZ39fdG6bO1ojYnLABg7JwzX2cetB33DgtZePiS3IoDrMW7T5sHuICf7HylOPP
-	 c4o6Qvr6i4zCCVUH6pi12tSsjG39qu4Dy9YzREHi5S8daKA3Hr4EWBm6E/qhBk0qCs
-	 l6a9/nK/166Dt+Rlbf5x7Ne1bwmCGne8ZGYOHGo5ilXK7yqrxBQDPEheXnU3K4U2oS
-	 nIseucPrgqVTA==
-X-Pm-Submission-Id: 4jdLnr0qWzz1DFF2
-From: Mahir <mail@mahirsn.net>
-Reply-To: mail@mahirsn.net
-Subject: ACPI/PCI: GPU and HDMI audio inaccessible on FA608PP s2idle resume
-To: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
-    platform-driver-x86@vger.kernel.org
-Cc: Rafael J. Wysocki <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-    Bjorn Helgaas <bhelgaas@google.com>, linux-acpi@vger.kernel.org,
-    linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
-    linux-kernel@vger.kernel.org
-Date: Mon, 30 Nov 2026 11:06:22 +0000
-Message-ID: <fa608pp-s2idle-e6-45cd908b6f5d453eba38ed7bec0abcf4@mahirsn.net>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GbS8i53x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796040298; x=1827576298;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=BiTiM0m4ZdsJNoV0Sc0pVfI/QHqBHPjT+J21mk38reU=;
+  b=GbS8i53xMOsQAStO7rY0skj0x4b5FXBlWy4h13RtC8EHSU8qgIVFDsyX
+   l/7skfstAxxVWmeKT7XiXs/x58V0mZ3dIYmFeKaE+A/k5Dfb23tSJv4Fq
+   DBdrIpA1rrfPNqUGV8l1vAhqLxg+UVJ2BJdMBlISlQU/Dxp+pass0Bzbc
+   naJFJwZPAXPXcVkrhXkHMj++9tIyCrRX+Taty1CLqnADbzhsHVoybQfeV
+   PahY1vYUF2pJ9yMzrbuYbhGkAVddre0n3535K0ElrFgIlW1C8a4xwiVHm
+   xtmoXroH2DVdim0GgMw+rOLHsyBAjNAfl3W10+yHw/J3/i3g4X8cxxIMC
+   g==;
+X-CSE-ConnectionGUID: MkzVgwq2TMKt9QZC9VAdvg==
+X-CSE-MsgGUID: mJn/H5hNSvS4Lz8fFPE67g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4830574"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4830574"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:04:57 -0800
+X-CSE-ConnectionGUID: BqhDncttQIiRUROYf2yOEQ==
+X-CSE-MsgGUID: LJwMYNClRYelVef3lqzMrg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12812081"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.112])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:04:55 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 30 Nov 2026 14:04:52 +0200 (EET)
+To: Bozhen Peng <bozhenpeng93@gmail.com>
+cc: Mingyou Chen <qby140326@gmail.com>, 
+    Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
+    Hans de Goede <hansg@kernel.org>, Armin Wolf <W_Armin@gmx.de>, 
+    Randy Dunlap <rdunlap@infradead.org>, Jonathan Corbet <corbet@lwn.net>, 
+    platform-driver-x86@vger.kernel.org, linux-doc@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3] platform/x86: bitland-mifs-wmi: Support WUJIE15 PRO
+ HPT
+In-Reply-To: <eb0668d7-7332-4280-92e7-eceb3ed89a01@gmail.com>
+Message-ID: <95d745e7-4156-a8c0-718b-dde79837b5ad@linux.intel.com>
+References: <eb0668d7-7332-4280-92e7-eceb3ed89a01@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -64,312 +83,293 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="===============4451575554078428839=="
+Content-Type: text/plain; charset=US-ASCII
 
---===============4451575554078428839==
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+On Sun, 29 Nov 2026, Bozhen Peng wrote:
 
-Hi,
+> My WUJIE15 PRO HPT uses performance (0), balanced (1) and low-power (2),
+> which differ from the default mapping.
+> 
+> USB-C is its only external power input. I use the ACPI adapter's _PSR to
+> check power because the USB-C supply's cached ONLINE value can be stale
+> after unplugging during suspend. Failed or invalid queries return an error.
+> 
+> HPT reports two fans, in Fan 2/Fan 1 order, and no CPU temperature. I hide
+> the unsupported GPU mode, keyboard RGB mode and fan-boost controls, while
+> keeping keyboard backlight brightness available.
+> 
+> Link: https://lkml.iu.edu/hypermail/linux/kernel/2611.2/17183.html
+> Signed-off-by: Bozhen Peng <bozhenpeng93@gmail.com>
+> ---
+> Thanks everyone for your work, and Mingyou for the reminder! I've ported
+> the WUJIE15 PRO HPT support to the new quirks framework.
+> 
+> Changes in v3:
+> - Use the existing quirks table on the post-merge pdx86/for-next base,
+>   as Mingyou suggested.
+> - Drop the redmi-wmi change now that the drivers have been merged.
+> - Drop the model-specific documentation section.
+> 
+> I built the x86-64 kernel and modules and booted the matching 7.4.0-rc2
+> kernel on my WUJIE15 PRO HPT. I checked that the Bitland profile choices
+> are low-power, balanced and performance.
+> 
+> I tested s2idle resume. It kept performance with the charger connected
+> and restored balanced after I unplugged the charger during sleep.
+> 
+>  drivers/platform/x86/bitland-mifs-wmi.c | 134 +++++++++++++++++++++++++++++---
+>  1 file changed, 124 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+> index 7bad8942249d43bd378d7adf8da26261fd684df7..88b35afe02a3ce65d53433387e23b848e4e64d29 100644
+> --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> @@ -94,10 +94,24 @@ struct bitland_profile_entry {
+>  	bool battery;	/* Set in place of the AC entry while on battery */
+>  };
+>  
+> +struct bitland_hwmon_config {
+> +	const struct hwmon_chip_info *chip_info;
+> +	const char * const *fan_labels;
+> +	size_t num_fans;
+> +};
+> +
+> +static const struct bitland_hwmon_config default_hwmon_config;
+> +static const struct bitland_hwmon_config hpt_hwmon_config;
 
-On an ASUS TUF Gaming A16 FA608PP, the RTX 5070 and its HDMI audio
-function become inaccessible during real s2idle resume. Both functions
-are below Root Port 0000:00:01.1. The display stays black. An Ethernet
-collector saved the E6 trace after resume.
+It's bit annoying we need to do forward declarations so it would be nice 
+to reorganize things so it wouldn't be necessary but given we've influx of 
+new devices I'd not do major code rearrangement at this point.
 
-The failure occurred on Arch Linux 7.3.6-arch1-1 and an instrumented
-build, 7.3.6-arch1-1-pwtrace1. The Arch source base was commit
-bba1a17262fbcd7bbc9c40220391c0765ff09c08. Reproduction on current
-vanilla mainline has not been verified. No known-good kernel or
-regression range is known. I am asking which evidence would best
-separate the hypotheses.
+> +
+> +static int bitland_hpt_check_performance_capability(void);
+> +
+>  struct bitland_mifs_quirks {
+>  	const struct bitland_profile_entry *profile_entries;
+>  	size_t num_profile_entries;
+> +	int (*check_performance_capability)(void);
+> +	const struct bitland_hwmon_config *hwmon;
 
-Hardware and configuration
+The hwmon refactoring should be in a separate change so please make this a 
+series. Also see if you can move some other parts into own patches 
+preceeding the add support to X device change.
 
-- BIOS FA608PP.311, Ryzen 9 8940HX, AMD PMC AMDI0008:00.
-- Root Port 1022:14db at 0000:00:01.1, GPU 10de:2d58 at
-  0000:01:00.0, HDMI audio 10de:22eb at 0000:01:00.1.
-- Discrete-GPU MUX mode, Hyprland, NVIDIA open kernel modules 620.73.04.
-- VRAM preservation and kernel suspend notifiers enabled. NVIDIA S0ix
-  and runtime D3 disabled. AMD IOMMU enabled.
-- Boot options include nvme_core.default_ps_max_latency_us=0 and
-  pcie_port_pm=off. The Kioxia BG6 has previously disappeared with
-  power management.
+It will be easier to review when you split things logically into smaller 
+chunks.
 
-Steps used to reproduce
+-- 
+ i.
 
-1. Boot the above configuration on AC power with amd_pmc bound.
-2. Confirm /sys/power/mem_sleep selects s2idle and
-   /sys/power/pm_test selects none.
-3. Set an RTC wake alarm for 120 seconds. Start suspend.target
-   once with systemctl and allow the system to wake.
-4. Check the kernel log for D3hot-to-D0 access errors at 01:00.0
-   and 01:00.1. Both functions should resume and the display should
-   return.
-
-E5 used the stock Arch kernel. It woke near the RTC alarm and
-reproduced the failure. In E6, IRQ 7 woke the system before the alarm.
-Kernel timekeeping reported 1.312 s asleep. The PMC reported 163,543 us
-in S0i3. Both PCI functions became inaccessible again.
-
-The only PMC-unbound run, E4, resumed successfully. This single
-observation supports an association with the bound platform path.
-Unbinding changes several callbacks. The sample cannot identify the
-driver as the cause or establish a failure rate. The PMC-bound
-pm_test=platform run passed late/noirq without a real s2idle loop.
-
-E6 trace
-
-Times are relative to the end of machine_suspend. Alignment between
-kernel messages and ftrace is approximate.
-
- -1.854084 s  AMD PMC entry hint (0x03, argument 1) returned 0.
- +0.000088 s  AMD PMC exit hint (0x03, argument 0) returned 0.
- +0.000809 s  ACPI LPS0 exit completed.
- +0.001560 s  ACPI Modern Standby exit completed.
- +0.003396 s  Root Port 00:01.1 noirq callback returned 0.
- +0.004197 s  GPU: D3hot, platform_ret=0, config_ret=0, PMCSR=0xffff.
- +0.007271 s  Audio: D3hot, platform_ret=-22, config_ret=0, PMCSR=0xffff.
- +5.073452 s  First NVMe AMD-Vi I/O page fault trace event.
-+35.555333 s  NVIDIA Xid 79.
-+65.558380 s  NVIDIA Xid 154.
-+65.558415 s  NVIDIA Xid 143.
-+65.568055 s  Oops in nvEvoDisableVblankSemControl [nvidia_modeset].
-
-The Root Port callback took 9 us. Its end preceded the first GPU
-PMCSR event by 801 us. The system-wide noirq phase took 5.070411 s.
-The trace filtered callbacks to three PCI functions, so it cannot
-attribute the remaining time. The first NVMe IOMMU event appeared
-43 us after the noirq end marker. That marker precedes
-resume_device_irqs(). The originating DMA request time is unknown.
-
-The x86 Type 1 config-access return code is 0, but the data is all
-ones. The PCI core rejects that value before the D0 write and the
-D3hot readiness wait. The audio platform return of -EINVAL also
-occurred before suspend, with readable PMCSR 0x000b. Its ACPI
-companion NHDA has no _PS0 or _PR0.
-
-PCIe access loss predates the NVIDIA Oops. Shutdown later stalled and
-required the power button. Further suspend tests are paused.
-
-Questions for maintainers
-
-Does the SMU exit acknowledgment guarantee downstream PCIe readiness
-on this platform? The trace captured the mailbox response. It did not
-measure physical power, reset or link state. Successful ACPI LPS0 exits
-do not show whether PG00._ON or PEGP._PS0 ran. Which existing traces
-or firmware evidence could clarify the Root Port resume path and the
-power-resource sequence without extra config reads?
-
-Attachments and tool disclosure
-
-e6-linux-excerpt.txt contains selected events with host identifiers
-removed. amd-pmc-pci-trace.patch is the diagnostic diff used in E6.
-It records existing AMD PMC and PCI operations. It adds no hardware
-reads, waits, retries or power changes. It is attached for diagnostic
-context only. I am not proposing it as an upstream fix.
-
-OpenAI Codex (GPT-6 family) helped inspect the source and trace,
-calculate event intervals and draft this report. It also helped
-design and write the two diagnostic tracepoints. The requests were
-to trace the existing SMU hint and first PMCSR read without changing
-their behavior, then document the captured failure. The instrumented
-Arch build booted and captured E6. An independent review checked
-the submission files and timing. No fix was developed or tested.
-
-Thanks.
-
---===============4451575554078428839==
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="e6-linux-excerpt.txt"
-MIME-Version: 1.0
-
-E6 excerpt. Origin: machine_suspend[1] end. Trace/journal alignment is approximate.
-Ftrace records retained: 89/89; overruns and dropped events: 0.
-
--4.278184s [trace] pci_power_up_pmcsr: 0000:01:00.1 state=3 platform_ret=-22 config_ret=0 pmcsr=0x000b
--1.854144s [trace] amd_pmc_s2idle_hint: message=0x03 argument=0x00000001 begin ret=0
--1.854084s [trace] amd_pmc_s2idle_hint: message=0x03 argument=0x00000001 end ret=0
--1.853799s [trace] suspend_resume: machine_suspend[1] begin
--0.000130s [kmsg] PM: Triggering wakeup from IRQ 7
-+0.000000s [trace] suspend_resume: machine_suspend[1] end
-+0.000023s [trace] amd_pmc_s2idle_hint: message=0x03 argument=0x00000000 begin ret=0
-+0.000088s [trace] amd_pmc_s2idle_hint: message=0x03 argument=0x00000000 end ret=0
-+0.000809s [kmsg] ACPI: \_SB_.PEP_: Successfully transitioned to state lps0 exit
-+0.001560s [kmsg] ACPI: \_SB_.PEP_: Successfully transitioned to state lps0 ms exit
-+0.002998s [trace] suspend_resume: dpm_resume_noirq[16] begin
-+0.003387s [trace] device_pm_callback_start: pcieport 0000:00:01.1, parent: pci0000:00, noirq bus [resume]
-+0.003396s [trace] device_pm_callback_end: pcieport 0000:00:01.1, err=0
-+0.003577s [trace] device_pm_callback_start: nvidia 0000:01:00.0, parent: 0000:00:01.1, noirq bus [resume]
-+0.004163s [kmsg] nvidia 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible
-+0.004197s [trace] pci_power_up_pmcsr: 0000:01:00.0 state=3 platform_ret=0 config_ret=0 pmcsr=0xffff
-+0.007220s [trace] device_pm_callback_end: nvidia 0000:01:00.0, err=0
-+0.007224s [trace] device_pm_callback_start: snd_hda_intel 0000:01:00.1, parent: 0000:00:01.1, noirq bus [resume]
-+0.007236s [kmsg] snd_hda_intel 0000:01:00.1: Unable to change power state from D3hot to D0, device inaccessible
-+0.007271s [trace] pci_power_up_pmcsr: 0000:01:00.1 state=3 platform_ret=-22 config_ret=0 pmcsr=0xffff
-+0.009395s [trace] device_pm_callback_end: snd_hda_intel 0000:01:00.1, err=0
-+5.062578s [kmsg] PM: Triggering wakeup from IRQ 9
-+5.073409s [trace] suspend_resume: dpm_resume_noirq[16] end
-+5.073452s [trace] io_page_fault: IOMMU:nvme 0000:02:00.0 iova=0x000000800004b000 flags=0x0000
-+5.073464s [trace] io_page_fault: IOMMU:nvme 0000:02:00.0 iova=0x000000800004c000 flags=0x0001
-
-Deltas calculated within the same ftrace clock:
-- Root Port noirq callback: 9 us.
-- Root Port callback end to first GPU PMCSR event: 801 us.
-- System-wide dpm_resume_noirq span: 5.070411 s.
-- Noirq end marker to first NVMe IOMMU event: 43 us (DMA request time unknown).
-
---===============4451575554078428839==
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="amd-pmc-pci-trace.patch"
-MIME-Version: 1.0
-
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -35,6 +35,7 @@
- #include <linux/aer.h>
- #include <linux/bitfield.h>
- #include <linux/suspend.h>
-+#include <trace/events/power.h>
- #include "pci.h"
- 
- DEFINE_MUTEX(pci_slot_mutex);
-@@ -1331,7 +1332,7 @@
- 	bool need_restore;
- 	pci_power_t state;
- 	u16 pmcsr;
--	int ret;
-+	int ret, platform_ret, config_ret;
- 
- 	/*
- 	 * When setting power state to D0, platform_pci_set_power_state()
-@@ -1343,7 +1344,7 @@
- 	 * In all cases, the device is either Configuration-Ready or
- 	 * inaccessible upon return.
- 	 */
--	platform_pci_set_power_state(dev, PCI_D0);
-+	platform_ret = platform_pci_set_power_state(dev, PCI_D0);
- 
- 	if (!dev->pm_cap) {
- 		state = platform_pci_get_power_state(dev);
-@@ -1360,7 +1361,9 @@
- 		return -EIO;
- 	}
- 
--	pci_read_config_word(dev, dev->pm_cap + PCI_PM_CTRL, &pmcsr);
-+	config_ret = pci_read_config_word(dev, dev->pm_cap + PCI_PM_CTRL, &pmcsr);
-+	trace_pci_power_up_pmcsr(pci_name(dev), dev->current_state, platform_ret,
-+				 config_ret, pmcsr);
- 	if (PCI_POSSIBLE_ERROR(pmcsr)) {
- 		pci_err(dev, "Unable to change power state from %s to D0, device inaccessible\n",
- 			pci_power_name(dev->current_state));
-diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
---- a/drivers/platform/x86/amd/pmc/pmc.c
-+++ b/drivers/platform/x86/amd/pmc/pmc.c
-@@ -31,6 +31,7 @@
- #include <linux/uaccess.h>
- 
- #include <asm/amd/node.h>
-+#include <trace/events/power.h>
- 
- #include "pmc.h"
- 
-@@ -775,7 +776,9 @@
- 		}
- 	}
- 
-+	trace_amd_pmc_s2idle_hint(pdev->cpu_info->os_hint, arg, true, 0);
- 	rc = amd_pmc_send_cmd(pdev, arg, NULL, pdev->cpu_info->os_hint, false);
-+	trace_amd_pmc_s2idle_hint(pdev->cpu_info->os_hint, arg, false, rc);
- 	if (rc) {
- 		dev_err(pdev->dev, "suspend failed: %d\n", rc);
- 		return;
-@@ -819,7 +822,9 @@
- 	struct amd_pmc_dev *pdev = &pmc;
- 	int rc;
- 
-+	trace_amd_pmc_s2idle_hint(pdev->cpu_info->os_hint, 0, true, 0);
- 	rc = amd_pmc_send_cmd(pdev, 0, NULL, pdev->cpu_info->os_hint, false);
-+	trace_amd_pmc_s2idle_hint(pdev->cpu_info->os_hint, 0, false, rc);
- 	if (rc)
- 		dev_err(pdev->dev, "resume failed: %d\n", rc);
- 
-diff --git a/include/trace/events/power.h b/include/trace/events/power.h
---- a/include/trace/events/power.h
-+++ b/include/trace/events/power.h
-@@ -286,6 +286,59 @@
- 		(__entry->start)?"begin":"end")
- );
- 
-+TRACE_EVENT(amd_pmc_s2idle_hint,
-+
-+	TP_PROTO(u8 message, u32 argument, bool start, int ret),
-+
-+	TP_ARGS(message, argument, start, ret),
-+
-+	TP_STRUCT__entry(
-+		__field(u8, message)
-+		__field(u32, argument)
-+		__field(bool, start)
-+		__field(int, ret)
-+	),
-+
-+	TP_fast_assign(
-+		__entry->message = message;
-+		__entry->argument = argument;
-+		__entry->start = start;
-+		__entry->ret = ret;
-+	),
-+
-+	TP_printk("message=0x%02x argument=0x%08x %s ret=%d",
-+		  __entry->message, __entry->argument,
-+		  __entry->start ? "begin" : "end", __entry->ret)
-+);
-+
-+TRACE_EVENT(pci_power_up_pmcsr,
-+
-+	TP_PROTO(const char *device, int state, int platform_ret,
-+		 int config_ret, u16 pmcsr),
-+
-+	TP_ARGS(device, state, platform_ret, config_ret, pmcsr),
-+
-+	TP_STRUCT__entry(
-+		__string(device, device)
-+		__field(int, state)
-+		__field(int, platform_ret)
-+		__field(int, config_ret)
-+		__field(u16, pmcsr)
-+	),
-+
-+	TP_fast_assign(
-+		__assign_str(device);
-+		__entry->state = state;
-+		__entry->platform_ret = platform_ret;
-+		__entry->config_ret = config_ret;
-+		__entry->pmcsr = pmcsr;
-+	),
-+
-+	TP_printk("%s state=%d platform_ret=%d config_ret=%d pmcsr=0x%04x",
-+		  __get_str(device), __entry->state, __entry->platform_ret,
-+		  __entry->config_ret, __entry->pmcsr)
-+);
-+
- DECLARE_EVENT_CLASS(wakeup_source,
- 
- 	TP_PROTO(const char *name, unsigned int state),
-diff --git a/kernel/trace/power-traces.c b/kernel/trace/power-traces.c
---- a/kernel/trace/power-traces.c
-+++ b/kernel/trace/power-traces.c
-@@ -15,6 +15,7 @@
- #include <trace/events/power.h>
- 
- EXPORT_TRACEPOINT_SYMBOL_GPL(suspend_resume);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(amd_pmc_s2idle_hint);
- EXPORT_TRACEPOINT_SYMBOL_GPL(cpu_idle);
- EXPORT_TRACEPOINT_SYMBOL_GPL(cpu_frequency);
- 
-
---===============4451575554078428839==--
+>  
+> +	bool disable_extra_controls;
+>  	bool return_code_at_end;
+>  	bool skip_ac_type_check;
+>  };
+> @@ -140,6 +154,20 @@ static const struct bitland_mifs_quirks tm2424_quirks = {
+>  	.skip_ac_type_check = true,
+>  };
+>  
+> +static const struct bitland_profile_entry hpt_profile_entries[] = {
+> +	{ PLATFORM_PROFILE_LOW_POWER,   0x02 },
+> +	{ PLATFORM_PROFILE_BALANCED,    0x01 },
+> +	{ PLATFORM_PROFILE_PERFORMANCE, 0x00 },
+> +};
+> +
+> +static const struct bitland_mifs_quirks hpt_quirks = {
+> +	.profile_entries = hpt_profile_entries,
+> +	.num_profile_entries = ARRAY_SIZE(hpt_profile_entries),
+> +	.check_performance_capability = bitland_hpt_check_performance_capability,
+> +	.hwmon = &hpt_hwmon_config,
+> +	.disable_extra_controls = true,
+> +};
+> +
+>  static const struct dmi_system_id bitland_mifs_dmi_table[] = {
+>  	{
+>  		.matches = {
+> @@ -155,6 +183,14 @@ static const struct dmi_system_id bitland_mifs_dmi_table[] = {
+>  		},
+>  		.driver_data = (void *)&tm2424_quirks,
+>  	},
+> +	{
+> +		.matches = {
+> +			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "MECHREVO"),
+> +			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "WUJIE15 PRO"),
+> +			DMI_EXACT_MATCH(DMI_BOARD_NAME, "WUJIE15 Series-HPT"),
+> +		},
+> +		.driver_data = (void *)&hpt_quirks,
+> +	},
+>  	{}
+>  };
+>  
+> @@ -344,6 +380,25 @@ static int laptop_profile_get(struct device *dev,
+>  	return -EINVAL;
+>  }
+>  
+> +static int bitland_hpt_check_performance_capability(void)
+> +{
+> +	struct acpi_device *adapter;
+> +	unsigned long long online;
+> +	acpi_status status;
+> +
+> +	adapter = acpi_dev_get_first_match_dev("ACPI0003", NULL, -1);
+> +	if (!adapter)
+> +		return -ENODEV;
+> +
+> +	/* USB-C ONLINE may be stale on resume; _PSR reads current EC state. */
+> +	status = acpi_evaluate_integer(adapter->handle, "_PSR", NULL, &online);
+> +	acpi_dev_put(adapter);
+> +	if (ACPI_FAILURE(status) || online > 1)
+> +		return -EIO;
+> +
+> +	return online ? 0 : -EOPNOTSUPP;
+> +}
+> +
+>  static int bitland_pp_check_capability(struct bitland_mifs_wmi_data *data)
+>  {
+>  	struct bitland_mifs_input input = {
+> @@ -353,6 +408,9 @@ static int bitland_pp_check_capability(struct bitland_mifs_wmi_data *data)
+>  	struct bitland_mifs_output_head_rc output;
+>  	int ret;
+>  
+> +	if (data->quirks->check_performance_capability)
+> +		return data->quirks->check_performance_capability();
+> +
+>  	if (data->quirks->skip_ac_type_check)
+>  		return power_supply_is_system_supplied() > 0 ? 0 : -EOPNOTSUPP;
+>  
+> @@ -552,12 +610,21 @@ static const struct platform_profile_ops laptop_profile_ops = {
+>  	.profile_set = laptop_profile_set,
+>  };
+>  
+> -static const char *const fan_labels[] = {
+> +static const char * const default_fan_labels[] = {
+>  	"CPU", /* 0 */
+>  	"GPU", /* 1 */
+>  	"SYS", /* 2 */
+>  };
+>  
+> +/* The HPT firmware returns Fan 2 before Fan 1. */
+> +static const char * const hpt_fan_labels[] = { "Fan 2", "Fan 1" };
+> +
+> +static const struct bitland_hwmon_config *
+> +bitland_hwmon_config(const struct bitland_mifs_wmi_data *data)
+> +{
+> +	return data->quirks->hwmon ?: &default_hwmon_config;
+> +}
+> +
+>  static int laptop_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+>  			     u32 attr, int channel, long *val)
+>  {
+> @@ -603,13 +670,15 @@ static int laptop_hwmon_read_string(struct device *dev,
+>  				    enum hwmon_sensor_types type, u32 attr,
+>  				    int channel, const char **str)
+>  {
+> -	if (type == hwmon_fan && attr == hwmon_fan_label) {
+> -		if (channel >= 0 && channel < ARRAY_SIZE(fan_labels)) {
+> -			*str = fan_labels[channel];
+> -			return 0;
+> -		}
+> -	}
+> -	return -EINVAL;
+> +	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
+> +	const struct bitland_hwmon_config *config = bitland_hwmon_config(data);
+> +
+> +	if (type != hwmon_fan || attr != hwmon_fan_label ||
+> +	    channel < 0 || channel >= config->num_fans)
+> +		return -EINVAL;
+> +
+> +	*str = config->fan_labels[channel];
+> +	return 0;
+>  }
+>  
+>  static const struct hwmon_channel_info *laptop_hwmon_info[] = {
+> @@ -620,6 +689,12 @@ static const struct hwmon_channel_info *laptop_hwmon_info[] = {
+>  	NULL
+>  };
+>  
+> +static const struct hwmon_channel_info *hpt_hwmon_info[] = {
+> +	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_LABEL,
+> +			   HWMON_F_INPUT | HWMON_F_LABEL),
+> +	NULL
+> +};
+> +
+>  static const struct hwmon_ops laptop_hwmon_ops = {
+>  	.visible = 0444,
+>  	.read = laptop_hwmon_read,
+> @@ -631,6 +706,23 @@ static const struct hwmon_chip_info laptop_chip_info = {
+>  	.info = laptop_hwmon_info,
+>  };
+>  
+> +static const struct hwmon_chip_info hpt_chip_info = {
+> +	.ops = &laptop_hwmon_ops,
+> +	.info = hpt_hwmon_info,
+> +};
+> +
+> +static const struct bitland_hwmon_config default_hwmon_config = {
+> +	.chip_info = &laptop_chip_info,
+> +	.fan_labels = default_fan_labels,
+> +	.num_fans = ARRAY_SIZE(default_fan_labels),
+> +};
+> +
+> +static const struct bitland_hwmon_config hpt_hwmon_config = {
+> +	.chip_info = &hpt_chip_info,
+> +	.fan_labels = hpt_fan_labels,
+> +	.num_fans = ARRAY_SIZE(hpt_fan_labels),
+> +};
+> +
+>  static int laptop_kbd_led_set(struct led_classdev *led_cdev,
+>  			      enum led_brightness value)
+>  {
+> @@ -809,7 +901,27 @@ static const struct attribute *const laptop_attrs[] = {
+>  	&dev_attr_fan_boost.attr,
+>  	NULL,
+>  };
+> -ATTRIBUTE_GROUPS(laptop);
+> +
+> +static umode_t laptop_attr_is_visible(struct kobject *kobj,
+> +				      const struct attribute *attr, int n)
+> +{
+> +	struct bitland_mifs_wmi_data *data = dev_get_drvdata(kobj_to_dev(kobj));
+> +
+> +	if (data->quirks->disable_extra_controls)
+> +		return 0;
+> +
+> +	return attr->mode;
+> +}
+> +
+> +static const struct attribute_group laptop_group = {
+> +	.attrs_const = laptop_attrs,
+> +	.is_visible_const = laptop_attr_is_visible,
+> +};
+> +
+> +static const struct attribute_group *laptop_groups[] = {
+> +	&laptop_group,
+> +	NULL
+> +};
+>  
+>  static const struct key_entry bitland_mifs_wmi_keymap[] = {
+>  	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_OPEN_APP, 1, 0), { KEY_PROG1 } },
+> @@ -900,6 +1012,7 @@ static int bitland_notifier_callback(struct notifier_block *nb,
+>  
+>  static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  {
+> +	const struct bitland_hwmon_config *hwmon;
+>  	struct bitland_mifs_wmi_data *drv_data;
+>  	enum bitland_wmi_device_type dev_type =
+>  		(enum bitland_wmi_device_type)(unsigned long)context;
+> @@ -971,10 +1084,11 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  	}
+>  
+>  	/* Register hwmon */
+> +	hwmon = bitland_hwmon_config(drv_data);
+>  	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
+>  								   "bitland_mifs",
+>  								   drv_data,
+> -								   &laptop_chip_info,
+> +								   hwmon->chip_info,
+>  								   NULL);
+>  	if (IS_ERR(drv_data->hwmon_dev))
+>  		return PTR_ERR(drv_data->hwmon_dev);
+> 
+> base-commit: 9c82959c37bf69c2ace8a0f975cf2129ec1fd982
+> 
