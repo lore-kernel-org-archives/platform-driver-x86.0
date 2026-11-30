@@ -1,164 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.38
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796075659;
-	b=MBcVaGFPfKDxRpO6KvWUSCSTLojqRYZiMnzN7DY92JNYlPsrtFHgYwqwHFocfk37J/5k
-	 QmmCjszTUZibDlwTPEu3H5WcmS8mYJEX/r75g4HAHOoo9dgVx5oMv4Es9w3c52TMB57hw
-	 EP05MMNrN7SqHwEVfMfQwOHL1iHZlG6g4K8fl7sdOcIm4FNE+2GDzPA7UOVQnc3qlKkwC
-	 at2Evm7ydRL+4z3dpGuiFadiYl7J2uJ454Ys1hwggvOuqpYkHMLs8QBxSUN8Sx8B7SUik
-	 7gZWqM2EfbUt9yjpuzyFZaodzPEeppLTdUPRXtvUuja6w6UUvZvXwZn/MWGyryiAOnQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075659;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ga6m/KqrbkAoiN7VuGpgvRzRg2LccY8lXiphc53l11E=;
-	b=EPVXl3/KH1bJkHb1VSPvNiQO7D5mftLqYlkZWhe+FzkqGaU3BpHMvlsG2Kgel1njIUHv
-	 /TlU0BTzvr9KnrOdbH2vFK0IQ4v7q4jywwxVRbZhf5X5pVtp4c0gxNgYhwfe3zlXIkAbL
-	 5E1IVar3jGPqI1iYnmZBATzew0zETYb/Mn2HodrMDUE5+QSvg/ZhvYjDbZnuAAsQWn009
-	 DaXoyLiRnVqOAiOcZTag1dfuX4kBsks0sdJnDwMhArjAbmfvrkWAlyFx9R5C91BpfTwGg
-	 pTmBBMlXry4VTQ7clEjyyXqCU2jk99vgTGlhNTiIWyx2+WdNXFE86ZypczAf7KByFpQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FIRkNPw6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.38
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010038.outbound.protection.outlook.com [52.101.85.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796076756;
+	b=lsnqL7fNjq+w8uEyXsB3fGhNHHk3/oinrnEaXMgMX1q3aOuehf7wja+LJUuXfqBYSKb5
+	 WCAeGUWmfBu262BPvsYqbWK55LHQU7dsvg3ECjnoBbegs/hXTuQsqZIZboVSCplvZL3JN
+	 /geV/WTJNkt/lMuqDERcsRCNqnqUHGdtTALKYNBjMnQYJds5olJRPETkiAfTbBfc8+jNx
+	 W3Nd7BUeYiwugbeA5PWIWiatyJe4CCwYgy9S+co7oaDzy0shdIOAIGEgDjLLmqne0kfWE
+	 7mw7gwkUbcMRwRRyQ206NeKujxKenkqzZiM5ZjQNEi3//tDEyXpDQiOHnaOiimTWxSQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076756;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oCCayH/60egOXuw/vCj4anGh81WG7Nf8RoxTlQFmlsg=;
+	b=Rxbvm4FpauMTVdRPDw5JyMrrKy9lB3PmxZ8hRg+yveRditrDZ6VEnQw67xU9JIEfKEkh
+	 EC4pHw/yqxlNCAsXn3XysemUmRiv5q514J9YeVKVaolj3VW5f8gqPik+A0sFJpV9f5Cyv
+	 HLTGqA4wHAhxbj2vkMNY4hoMsCmGqFxyGoStpoHRzRk72Gm8nZ7SNBqWz7EcGyYxEiid3
+	 hTMRDxY7TXRIAvWPk5tlKLBqc5iPJnp57ccu7/0x22hIuN/7CvrvzTVwPbPog7xEmKZZu
+	 xrogCpehCXollj0sALtxruGJJeF6RPz5XJMt2gYmmBJgzpdaOfPSg6YwihYQsSFksPw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bWOLs8xl;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EBEF606A31A;
-	Mon, 30 Nov 2026 21:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EBEF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D7A606A325
+	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 22:12:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88D7A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FIRkNPw6
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Yd292P5gdJw2dYpOuqQ8xFrjyzwDq2WQDm7TWC9BlgzEhMTZuzRnDF60ky4t0bo3ea7sypSga3egy00iBXMw2p8v2zx5zc5EnkV683wvN/yV9jR2ykb7ri0Z52FosBVId1YFnUOo2rmdLbB5vBa6slNOrnWlYjHH0yZaInPGVI6pObjbXAG4KYxZ5xPMJG7fo5XGmYGH/lvSVu0K/8ttiYpa9UdxpAnn0YPpPBebHzQuY0dIrJtPtXulsEJVcHKumY3bGcIBdh4JJObFGZXBkR9Ux91AFLxjBgN/fNbUMuQBML+BZdhudPmYs9Us69qJuIQpgEDAGCSNpq6yAo7i2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ga6m/KqrbkAoiN7VuGpgvRzRg2LccY8lXiphc53l11E=;
- b=ZRasXrnxmfGEVyCfN2iielTDERNDO5CL3lbYCcMSiAryqbmSniplNukjo+DwEMBEZtQlp4TaLo+M8ASSQTXEprA2HK53B76ASLErXeFg7j0vofNbuj0WI1HftgnEihK6cw/N9yIUD8O21rSpUX7MG+VlRwYshfau/YeHfM8uVTXWwHxksntQ9Gq98pw93CMwnaT73l0wHCCVynJM6TUyqvij6yf18mTTK3TT5XQ1lKAwjXa0MGSgdYKGPQIxVoU8TMGQ79/rVB9dVOvDDpyUNJXXtRy/2+K+fX443+wDhMafc8PV1gLcZcDzDatKh9qCJpSo02+oYSFHm3JEbwNcrA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ga6m/KqrbkAoiN7VuGpgvRzRg2LccY8lXiphc53l11E=;
- b=FIRkNPw61BO4nVyHgSEzWlLfSJqvFALytqsbnlY+L5FAKWLtyxfZ16rsaPv7rnNLUcLPKtRj2STpx3K9KZpa39WXxdwZSzDDn9MSfOJmU/eu6ziEfS79yOEiXy6ZncF80i3MRBaT51AAoCf9Qb94eZFM+Jgivn6NcvHUx2AUp7x1Ks8SHY6z/g0LqJoe1jOcpZSIjnuGJ6IXoTL4m2iDcY1ho0TAx6rmZKI+AABfDgKd4aUojmk1/8nl8OyrS/nhdj76AA7ctRssF1ujl0UdSwHmE51yvYfcFKfgKtDNuwKz0PlntIWbyW4E242Dd9zfEjgHA901x5Hfz39YFu37ZQ==
-Received: from MN0PR12MB5786.namprd12.prod.outlook.com (2603:10b6:208:375::13)
- by DM6PR12MB4043.namprd12.prod.outlook.com (2603:10b6:5:216::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 21:53:04 +0000
-Received: from MN0PR12MB5786.namprd12.prod.outlook.com
- ([fe80::ae61:c9b4:847b:4854]) by MN0PR12MB5786.namprd12.prod.outlook.com
- ([fe80::ae61:c9b4:847b:4854%5]) with mapi id 15.21.0662.004; Mon, 30 Nov 2026
- 21:53:04 +0000
-From: Brian Mak <bmak@nvidia.com>
-To: Mario Limonciello <mario.limonciello@amd.com>, Hans de Goede
-	<hansg@kernel.org>, =?utf-8?B?SWxwbyBKw6RydmluZW4=?=
-	<ilpo.jarvinen@linux.intel.com>
-CC: David Cemin <dcemin@nvidia.com>, Lucas De Marchi <ldemarchi@nvidia.com>,
-	Kurt Borja <kuurtb@gmail.com>, Stuart Hayes <stuart.w.hayes@gmail.com>,
-	Matthew Garrett <mjg59@srcf.ucam.org>, =?utf-8?B?UGFsaSBSb2jDoXI=?=
-	<pali@kernel.org>, Lyndon Sanche <lsanche@lyndeno.ca>, Armin Wolf
-	<W_Armin@gmx.de>, Prasanth Ksr <prasanth.ksr@dell.com>, Jonathan Corbet
-	<corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
-	<rdunlap@infradead.org>, "platform-driver-x86@vger.kernel.org"
-	<platform-driver-x86@vger.kernel.org>, "Dell.Client.Kernel@dell.com"
-	<Dell.Client.Kernel@dell.com>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 00/10] platform: dell: Move out of x86 and support Dell
- XPS 16 Creator Edition
-Thread-Topic: [PATCH v2 00/10] platform: dell: Move out of x86 and support
- Dell XPS 16 Creator Edition
-Thread-Index: AQHde5/BufZnwY1GvEavRAJPiDdBr7dHKFCAgAAI9wCAAADogIAAAOkA
-Date: Mon, 30 Nov 2026 21:53:03 +0000
-Message-ID: <692be2f7-634f-46cf-845f-40beea1fa07e@nvidia.com>
-References: <20261123230905.13899-1-bmak@nvidia.com>
- <efd2b44c-9503-4b48-835c-75364069fa48@amd.com>
- <7a2e98b4-cee3-48eb-a885-d70f2eae2a41@nvidia.com>
- <1d9bca11-0f0a-42a0-bcd7-fc912c6e0444@amd.com>
-In-Reply-To: <1d9bca11-0f0a-42a0-bcd7-fc912c6e0444@amd.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MN0PR12MB5786:EE_|DM6PR12MB4043:EE_
-x-ms-office365-filtering-correlation-id: 4333c318-a41b-46b5-cb55-08df4f2c4f77
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|4143699003|11063799006|6133799003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261021123027099003|261102123227099003|38070700021;
-x-microsoft-antispam-message-info:
- gIqy5jjUlfVSScNbYymO670SGEl5iv+xlulMClH4/m2UZog+y02bZ+YPVJFo2nWpt8Y5XDDRPn1QTTwrIB1EcQV+FTFrqc8hp98bDfMGMt+z/0vdoGA3r3lKUApHJmVVG9FSmiccM8fiJzMxwpIbxBNAKCbFFIFucYSdZmv0rdjE2SvMUUAfZPNlv23km+I3iFpPGspbMxrn+7WzF02Gz6QpczSJ7aqH/UbqWErETjOFmV1ZzTsoBDG+RSBO/GUMPrZom4gKWCIpRAHiq2UC7zTaKTRpnsehrxwKRMhopf9/X9YnNGFfKbAb97YD5bAFApTYth3dmtj0O08mm/IhwoEFs1gsmcr3YFomSDvkQDRXDonp7r6xX5G6C1I8DrQa4txE5jPce1f5wMFvmm/KWW8RE4tD/MNZ892TuGjJAYmkjnPI2zEn9VqmCk2Vg8cyxg+2noNZVwyV62+eFkT3VJrkYDtugouS/b+7U4LIvZHHuD6s66g4FVxYRJlF9BcNeJvY8XN8zlN15RJkdCvZ8cd5jgRwfHeDJMlQTpYun6CFzaGpUaTJXWdHbYrtCb4ELm717EsHV+rcOgm77q7nJNVyUDUseS26Yo2x8ScPQUxYNiGJCa277vqbWAC1DDQ88iIbZY+pkTJ7cItuW0GlypILGrMknpANKas6MZfyPc7JA1cw0a6bQQx6xKFCFVBQzcZZfUw1OEjd0t9kIIZRU0kbWyBxks0W7R7yHr/uB8s=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN0PR12MB5786.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261021123027099003)(261102123227099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?ZmdzVW83UWdYMHVtL1pLb1NNN0JFVjczVWJqTGdCSmxOcllLRlRIaUd2OTV2?=
- =?utf-8?B?UWx2bC9MV05XOG1HaEViWU1pNDEyT2xmR1VrQ1U3SkVrMENuWGRJbVdqajZD?=
- =?utf-8?B?N2IwVEo4aUorRThMKzI2RUl0Sjhia2hJeDlpeFJ0cEord3NNdThFNG8zNmZo?=
- =?utf-8?B?VUxIc0tqQlY4TTVMRHROdHZLUnBVYm5KNEp6SDN0ZEp0NEw0MmVUdEw3bjdE?=
- =?utf-8?B?UjdScWR1WE9KYXpKdkxNSytVN0V4WE1vVXRYbmxvM25vTHliYVNRajhEcHly?=
- =?utf-8?B?cnZEem96MDExMUlLSjBTUHY0OW1pUExUV3Ezb1BIb1A3TEZLaENuNDVuQTBP?=
- =?utf-8?B?M0xVaXRzSmVCWUViRFhXZWdyS3FDSGtUOG0xckZpenY5d2F3bmplNVRIZkph?=
- =?utf-8?B?WXpweFJvNHdZTFAxbWk2Rkk0Uk1uclpXWExLKytrelVGRFlGV0tLbTFFYTFz?=
- =?utf-8?B?alBaZjdmZVFYd2JPWUpXL1gzR3FMeW83U1hBcGdtZGhjeDRCQ3o0Sy9la0ZH?=
- =?utf-8?B?ck5xOER2b21hbEpFa3AxUjhHeHczTTZLVXJxTzZCS3paUjBEU0dFOXVpNjZW?=
- =?utf-8?B?L1plU3Y1ZHR1Qkx2eHZhYnlIdmZSN2dqOC9OOUpqTlkrM2lRSlkvNUxXUkNM?=
- =?utf-8?B?aHhPOTBsOC9Tb3pJWDlKUG9JRHBOSmFVZmZRalBOaHJWR3JsdkRmSFBzaG5T?=
- =?utf-8?B?OUh5SWF6ZktONTN2REhCSnJiRitKNk1RQXowajNreUJIY2QzN2FjTlFQUzE4?=
- =?utf-8?B?RVhSbkhpSDdGQmpGMm9qRm9DbysyaUNwOVNuYTV2YXg0dlk1R0txS0VpQW9W?=
- =?utf-8?B?d01YWEEwKzJweS9BZys0bjE4MmIxMGRCYXRVWWxDMldOLzFwQXYwdCtRY1ly?=
- =?utf-8?B?SW4zNUxXSkZPSWpEYjB6Y3hoV085TUt1VzhDZCtOZDZEVmtMdUtDY1FZeDVj?=
- =?utf-8?B?MW5lUms4K3V5MDVhaHBTOG9HbEFkNzIzcmlBMFRZdlVBQ09JZmtrS1dYbURN?=
- =?utf-8?B?WUcydDZucFpDQlFVWjZXblBTWW9tMmJBWCtuKytESkd0ZHEvMGI1T0tWSy9z?=
- =?utf-8?B?MWQzalBxL21MUWlYTWZBTEFUcjFlRjlnMXVUTkExK1pycUZIaXBNTDcrVkIw?=
- =?utf-8?B?V3M2R1lYZzV0N1BPWlpiUDBYUWw1TWk0aDFZT1NMeklhQ0hhV1BRNEY2SmlL?=
- =?utf-8?B?cU5tNkNtM1BobFNuekhKWXB6YUkwcmN6ZFo3engyVm5Cb3BrWHdoZXZCRDBN?=
- =?utf-8?B?cjVNQXVBVEN2TzdUVCtncE44QUFkN2w5QmVVOXg1NC9UdkpkYU9zQTkrRS9T?=
- =?utf-8?B?YmU5K2Jvak5ESW0rLy9YZ3l3cUxaalp3aG03N1pyNTdQVHd5L1NQR0dGZlpD?=
- =?utf-8?B?bDN0ZWxXSXo2S1pVV0dybUdja29VcjMrbUQvOElpZExocVNJTmx3Z0NmdURO?=
- =?utf-8?B?cFU3cG5qbTdCSzgvS0FFRE9aWSt6M3JYSlFjN01sQUFkNnNybnlFZlMwUnpP?=
- =?utf-8?B?dTFyeThxWit1T0RScEZEOGpqNnN2eTZLZDNIdzhrbWxFc2JEbXRPcnAxdEpt?=
- =?utf-8?B?Mi8xZkxYcVNYOWdxbExKeGVHVGN1azRnUEZBSkU4UGlaVDBxd0VRc3dTM3hP?=
- =?utf-8?B?VVZ5VDJyKzBiRi9GdmhOL2N0Nnc4VmtLYnk0a2wxeVFpQ1U0bUhjdERQN0tm?=
- =?utf-8?B?U2JyVjRPbmdmSkE2LzhvamhVaHBmdEx0U0tKckt3cVVLMkdEalFYUkRTWE1G?=
- =?utf-8?B?S0lLeVEvZFR1NnN3VDE4RVhKN2FUWlVQYzdaY1BrNm9NL0N2UHhwWlM0VzI1?=
- =?utf-8?B?cjZQMGtEd3gveUo5c2llc01iZlFjYjNMS2hqWG9xUk5ZYVFNdkU5VjlCblM5?=
- =?utf-8?B?STNoSkwxYXhmZElEbmg0ZjhrbkszL1A3YlJPMFhQam5vNlJ0TzFLTElHM0N4?=
- =?utf-8?B?QXRYbm5TWDFCbC9OaGlMRXZVdnQ3MVBBZ3paTzBteFdlbk1oQ3ZPdmhNZU1Z?=
- =?utf-8?B?d3lON0VVVmdpdlk2MXM5TkFoY00vMVM3Q1lJZnFXTXpYSzZBTkM1MXd5VUow?=
- =?utf-8?B?Q3ZXQlkvSGluRVFpYzM5S2dKdGlXbHhjVWNnN0dacG8xMEowN2s1ZTFKeWtI?=
- =?utf-8?B?bzFFN2xHZ3o2UlBvbE5GQUNWUkh5SXpUZklva0pVamZQckpnbGJBeVo0YWZv?=
- =?utf-8?B?K3hBSkJ6MmFQYTVTczRvUENzRnpYWDJiZHhTb0l6aUNtU0l6OXpCUUpwWGhq?=
- =?utf-8?B?dkhGVWRsN3Ivam1JMkN2T3lUUGJGazBHcTNMaVhLMUJMemlXdUQwUGhNUExJ?=
- =?utf-8?Q?ZeE6j/64arm0rreNWV?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <1DC85C3F9354254BA1D3BAE3B1A0D585@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bWOLs8xl
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so90437015e9.3
+        for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 14:12:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796076755; x=1796681555; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oCCayH/60egOXuw/vCj4anGh81WG7Nf8RoxTlQFmlsg=;
+        b=bWOLs8xldH0ZsQkNlwgGCocDZaxdavwwZ8RJeqm1sWaI5bEHG5pbaY2HIEExEnyKAn
+         mDkbpch0TUrbIMBrwKpxEgppYrEfDb6rgVH7pinDNt6byLDGNIpFeh22THYTgxIYO6v7
+         JjU4QTk3jRgcSPJMnmAyw01BA/6OzJoNntJ0E6hKY6mI4U4wnkkbUmCcOgiIyqMbw42p
+         xhBDil+71DfLnPlRFTOJDjfS0X57hfwXpuOjg0ehfJHTgLZxoQxbFNTeU9d8kuoQeV2r
+         EBNfcNhWNK7v1fBNKq05BPs1TcKgIOcQLV3dr4/EfdrNF1RpGWsp2YDn1TXjarsfQ0QF
+         e20g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796076755; x=1796681555;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oCCayH/60egOXuw/vCj4anGh81WG7Nf8RoxTlQFmlsg=;
+        b=Jy8wj/tnJKFDQC7GI9JnUtzEPwB1SdYpCuOxcCDjN3QgRtOm6Tv4PXFSPANygaAymu
+         ElTnxDrlMZ05kTGsxbJh0nhGNQSlGgpi095ZMkPV8kxB8lwwZQ4NNCbhPVMTx+Gj6Oa2
+         a0b0VijarCZArrix9FLiq1Bg43qv/4dpxolxL8gY7xzGheQsxiw2hWmKKdCejtOR5vmD
+         f+GbdDt2ZP761SGGyBsL9N58kTSjc+Cc5M2gk+GisbDlhlIWjLguzoXhGMc13Ozz9yOf
+         bvIx1Kaa3CT2ow8BPkVv3GqaWVn0oepofp9VloCWXrcLs8/I8Mk/abrwrGFS+O7pOSk4
+         0s1A==
+X-Forwarded-Encrypted: i=1; AL+hErF7az9fa6DUEVEAy2A2IcVmNfTculMIVVCQBBzVA+uFOc94FeHeD7NSJxZdv8H7s+M121I1EGOsPfD4GlwtixWvAH6j@vger.kernel.org
+X-Gm-Message-State: APuU4Z/NaS5YmYWGygksXFOwmlFTrcGWVgx2kzPobVIah9LzmTRNZ/px
+	bJJdPrnRVtRmOdaNfmUIgBkM8oRQOc0Zd9Opr51y8yWDmePJlvo2qLJS
+X-Gm-Gg: AZFdTZd30DXp2iVUCOv+uDdmMQzTiO9SvPrIsyOa1Jvux1EN6JbC6MiBpXNaWD2xaUd
+	sRYyPBD5R7wUQ9qO6w9XqyMhj385AR/huWhnViXbPUPcBebK6cQkm6Ixnw8W2/bFrxXj7Q5cpQF
+	Ujdr7szK9FCPlAehr3DUaMztOlYbW2ft70gYwkH1+/nhcxnomIthtM9/OP2n4GOv1dt0z4lvz46
+	YyKV0JQeF59jqqHvx5nCamJdrOgRH/pHEC1ZDSIfw8DP2DYZWybZg5bV5A/1rkLSmqpzm2dTiMu
+	nY0NP1BOQ/XL7Alo72IHBgpYfv6p1A5uZrcUPIB4iVOatMNeamj6R2oj5wn88yosvCM6FRTS6rL
+	9t6Z+AM1SaMvThBXDGIZePzgp81X8tzpDTBC67ACwXL+EjFnsnv8fN1Aq/ZfqG+HuRmfjRvxjCQ
+	Zklpj3SkRtZZVfBiIolYs+mUN5usKxprX7beaMvTItj2+La7QBi9jOwg5YrygvLrGxU0t5wkAuB
+	fsI2QzGivnLUND4MvvMAn/ehGTbOh4kgh62VNmXfRvDn4ljlJDIiqrjFjdp+0WTVhyo3fOeSUln
+	NP4cc5hUP9wk08Nb7OuX3y3p00usnazyTyePTbG91Fona26coX95B8xW+sh9nU2Vjpz1KRwK0iy
+	iv+6F2XGUNN/OfCRCHh+c6ZKqkQOScly95uEfNSDLk8yYOhNF+x60793drBBJet6+jK99FXSgoZ
+	aCxk0bMqJU/rDv4VMglbfLrjMy
+X-Received: by 2002:a05:600c:4e02:b0:4bb:5d39:95fa with SMTP id 5b1f17b1804b1-4bb88811c82mr664787325e9.12.1796076754913;
+        Mon, 30 Nov 2026 14:12:34 -0800 (PST)
+Received: from fw13.fritz.box (62-178-148-172.cable.dynamic.surfer.at. [62.178.148.172])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b33a596f9csm37186352f8f.12.2026.11.30.14.12.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 14:12:34 -0800 (PST)
+From: =?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
+To: Armin Wolf <W_Armin@gmx.de>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Werner Sembach <wse@tuxedocomputers.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
+Subject: [PATCH] platform/x86: uniwill-laptop: Add SLIMBOOK Executive (13th Gen Intel)
+Date: Mon, 30 Nov 2026 23:12:29 +0100
+Message-ID: <20261130221229.4146100-1-christophm30@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -168,41 +101,79 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MN0PR12MB5786.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4333c318-a41b-46b5-cb55-08df4f2c4f77
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 21:53:04.0033
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: r3rULI00UerERDdEo1GTN+TVzE5d2s28UA8N842r5RqV2R83nGTyt2f37+TTDiU6
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4043
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-T24gMTEvMzAvMjYgMTM6NDksIE1hcmlvIExpbW9uY2llbGxvIHdyb3RlOg0KPiBPbiAxMS8zMC8y
-NiAxNTo0NiwgQnJpYW4gTWFrIHdyb3RlOg0KPj4gT24gMTEvMzAvMjYgMTM6MTQsIE1hcmlvIExp
-bW9uY2llbGxvIHdyb3RlOg0KPj4+IE9uIDExLzIzLzI2IDE3OjA4LCBCcmlhbiBNYWsgd3JvdGU6
-DQo+Pj4+IFRoZSBEZWxsIFhQUyAxNiBDcmVhdG9yIEVkaXRpb24gKERYMTYyNjMpIGlzIGFuIEFS
-TTY0IGxhcHRvcCBiYXNlZCBvbg0KPj4+PiBOVklESUEgUlRYIFNwYXJrLiBJdHMgZmlybXdhcmUg
-ZXhwb3NlcyB0aGUgc2FtZSBBQ1BJLVdNSSBhbmQgU01CSU9TDQo+Pj4+IGludGVyZmFjZXMgYXMg
-RGVsbCdzIHg4NiBsYXB0b3BzLCBzbyBleGlzdGluZyBEZWxsIHBsYXRmb3JtIGRyaXZlcnMNCj4+
-Pj4gYXBwbHkgdG8gaXQgYXMtaXMuIFRvZGF5LCB0aGV5IGxpdmUgdW5kZXIgZHJpdmVycy9wbGF0
-Zm9ybS94ODYvIGFuZCBhcmUNCj4+Pj4gZ2F0ZWQgb24gWDg2X1BMQVRGT1JNX0RFVklDRVMsIHNv
-IHRoZXkgY2FuJ3QgYmUgZW5hYmxlZCBvbiBBUk02NC4NCj4+Pg0KPj4+IFRoZXkgd29yayBhcyBp
-cz/CoCBIb3cgaXMgdGhhdCBwb3NzaWJsZT/CoCBJcyBzb21ldGhpbmcgZW11bGF0aW5nIHRoZSBT
-TUkNCj4+PiBhbmQgU01NIG1vZGU/DQo+PiBUaGVyZSBhcmUgdHdvIGJhY2tlbmRzOiBTTU0gYW5k
-IFdNSS4gVGhlIFNNTSBiYWNrZW5kIGlzIHg4Ni1vbmx5IGFuZCBub3QNCj4+IHVzZWQgaGVyZS4g
-VGhlIGZpcm13YXJlIG9uIHRoZSBEZWxsIFhQUyAxNiBDcmVhdG9yIEVkaXRpb24gaGFuZGxlcyB0
-aGUNCj4+IFdNSSBjYWxscyB3aXRoIEZGLUEgbWVzc2FnZXMuIFRoaXMgbWFrZXMgdGhlIG5lY2Vz
-c2FyeSBkcml2ZXJzLCBsaWtlDQo+PiBkZWxsLXdtaSwgd29yayBtb3N0bHkgYXMtaXMgKG1pbm9y
-IHR3ZWFrcyBpbiBzdWJzZXF1ZW50IHBhdGNoZXMpLg0KPj4NCj4+IFRoYW5rcywNCj4+IEJyaWFu
-DQo+IA0KPiBPSywgYnV0IHRoZSBkY2RiYXMgYW5kIHJidSBjb2RlIGlzIGJlaW5nIG1vdmVkIHRv
-by7CoCBUaGF0IHNob3VsZG4ndCBzdGF5IA0KPiBpbiBkcml2ZXJzL3BsYXRmb3JtL3g4Nj8NCg0K
-QWxsIG9mIHRoZSB4ODYtc3BlY2lmaWMgbWVjaGFuaXNtcyBzaG91bGQgYmUgZ2F0ZWQgYmVoaW5k
-IENPTkZJR19YODYgKG9yIA0Kc2ltaWxhcikuIEkgbW92ZWQgZXZlcnl0aGluZyB0b2dldGhlciwg
-c28gdGhlIERlbGwgcGxhdGZvcm0gZHJpdmVycyBzdGF5IA0KdG9nZXRoZXIuIElmIHRoZXJlJ3Mg
-YSBwcmVmZXJlbmNlIHRvIG1haW50YWluIHR3byBzZXBhcmF0ZSBkaXJlY3RvcmllcyANCihvbmUg
-Zm9yIGFyY2gtaW5kZXBlbmRlbnQgYW5kIG9uZSBmb3IgeDg2LXNwZWNpZmljKSwgSSBjYW4gZG8g
-dGhhdCB0b28uIA0KSSdkIGxpa2UgdG8gaGVhciBvdGhlcidzIHRob3VnaHRzIG9uIHRoaXMgdG9v
-Lg0KDQpUaGFua3MsDQpCcmlhbg0K
+The SLIMBOOK Executive with 13th Gen Intel CPUs (DMI product SKU
+"Executive-RPL") is based on a Uniwill barebone: it provides the INOU0000
+ACPI device with the ECRR/ECRW methods, the ABBC0F6x WMI GUIDs and reports
+EC project ID 0x18 (PHXPXXX).
+
+The BIOS setup option "Battery Maximum Limit" (Mobility 100%, Balanced
+80%, Desktop 60%) is stored in bits 6:0 of EC register 0x07B9, which is
+the register used by the charge limit feature of this driver. The DSDT
+names this field CGLM and _BST reports the "charge limiting" state when it
+holds a value between 1 and 99. The charging profile register (0x07A6)
+is not touched by the BIOS option.
+
+The existing descriptor for PHxPxxx based devices uses the charging
+profile interface (0x07A6). This machine uses the charge limit register
+instead, because that is where its BIOS stores the user's setting, so a
+separate descriptor is used. Enable only the battery charge limit for
+now, as the other features have not been verified on this machine.
+
+Match on the product SKU, since the product name "Executive" is also used
+by other generations of this model. The product name is matched as well,
+so that the module alias (which cannot encode the SKU) does not cover all
+SLIMBOOK machines.
+
+Tested on BIOS N.1.10GRU10 (04/29/2025), EC firmware 1.26:
+- charge_control_end_threshold reads back the value set in the BIOS
+  (100/80/60) and the EC stops charging at the threshold written at
+  runtime (71% -> 75%, no overshoot); writing 100 resumes charging
+- the limit is enforced during s2idle and S3 and still set after resume
+- the value is retained across warm reboot and power off; the BIOS only
+  overwrites it when its setup option is changed
+- UPower's charge threshold support works with the end-only threshold
+
+Signed-off-by: Christoph Müllner <christophm30@gmail.com>
+---
+ drivers/platform/x86/uniwill/uniwill-acpi.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/drivers/platform/x86/uniwill/uniwill-acpi.c b/drivers/platform/x86/uniwill/uniwill-acpi.c
+index 7fb52b574190..6229b4da0097 100644
+--- a/drivers/platform/x86/uniwill/uniwill-acpi.c
++++ b/drivers/platform/x86/uniwill/uniwill-acpi.c
+@@ -3072,6 +3072,10 @@ static struct uniwill_device_descriptor x4sp4nal_descriptor __initdata = {
+ 	.kbd_led_max_brightness = 2,
+ };
+ 
++static struct uniwill_device_descriptor slimbook_executive_rpl_descriptor __initdata = {
++	.features = UNIWILL_FEATURE_BATTERY_CHARGE_LIMIT,
++};
++
+ static const struct dmi_system_id uniwill_dmi_table[] __initconst = {
+ 	{
+ 		.ident = "AiStone X4SP4NAL",
+@@ -3576,6 +3580,15 @@ static const struct dmi_system_id uniwill_dmi_table[] __initconst = {
+ 		},
+ 		.driver_data = &pfxnuxx_pfxluxx_phxprxx_descriptor,
+ 	},
++	{
++		.ident = "SLIMBOOK Executive (13th Gen Intel)",
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "SLIMBOOK"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Executive"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "Executive-RPL"),
++		},
++		.driver_data = &slimbook_executive_rpl_descriptor,
++	},
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(dmi, uniwill_dmi_table);
+
+base-commit: 61c0dac952b9308884936d05cce97565a5c89af4
+-- 
+2.56.1
+
