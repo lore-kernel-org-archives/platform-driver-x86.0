@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796079860;
-	b=1JEUMuDhZcfMDlrVSiNRByoreRj2nPzEhfiAYYoeWqhbg7i3xALZdyQCNsEnCI1JaMSW
-	 HKcD2bWSKDJaz9dKhsKAis6LnHhnnbnlfD1LwzL9NHR97nqh8IUWi9qAS6dcYJMsgnKJC
-	 VeAVDGFLl7cs2iqVkmgzyZxoPY55bUutTVStOj+3ZH8fbxS8WsImKBbotUZZ8Ksl71YZU
-	 /5ujqKdB2bj6ywg5y0XsEtKGpiZDCgDerfrTVMoHMBpq2wTleK8WVxbGYoz+qJ6MsM8rb
-	 L6rcPCz+OO30fWgS0DLIiW/6f4Kobs5C0nfh38BlL8U/HSK2eWoR87ME4naxZ5goDoA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079860;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TNRMavXsIvNVjleO3eo25Oa1xeODyoK5T72k8jriuIw=;
-	b=and1yRZZoRJ57dPpQgS9/x264+lGqAZFeOfBT07pdmzmLFeAsQktE7L0cLk9dUZbGTTb
-	 9IYx9dOW7sMWlJfG8TNQbWzBeEJIQDHyxX4AWoe8JSCHbsH28ko8RUuOxYGOh5R3jUx3O
-	 qJ3u/FwJtZMpqacESieu7EZaSJcGTvBZOLdhCmHLIbRv9Kq5l+Ttd2X42bQ13mmfMowpe
-	 8WaDHnhupO3+TKcYmd7t/xd/IcWZp3yNzMkfPTkwbl5LI4i1NKSPmgvQ3nxWAblxw9HX4
-	 ud2Q9Cv1pybNzQfubYzWA35+s1vUOnp8dSF2cZY4skmZVeBsYybLGVpU+McAmoE1Kyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="L3/6+iGi";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796080138;
+	b=hbmPdHg1bXfUaePYYQEJjFVr4O3SljuEKKVIO422lEf/7N9x1M4vppVTE1aBZtY4mywb
+	 aWiIdT3OG2q/EoCdZKsPoABp6XMelmW5AueDGOQz45rkSSa4PWVkAFYqmknkUMhIm0x90
+	 Du8gNclVdU/Bn5PJd6CIuADoQLJpHteEePfLyYAaGnnjOvsHVNs/PXDNy5WdOmxDRr6R/
+	 FW7Q0YPrLEj1zkBddoU7v1DGT1agtHyqonkFKT4l3g/oiZ6FojUtpdyp3Vbw+2GJFiL68
+	 7roasArRfgxQXNcTmWUuYL2yf6p93Rq4E7ClYnfUfIceAmUGTO+Gezg/UeYaOworX3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080138;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=MA/N3IZacpWWstdfQCvTycEnb1DFfzLj+i3BkbeJg10=;
+	b=SSoyrg1a9WZ+zYy7L8Sn/oZdpyxipUkdlgs7zw9bIHPUHAfIW603YtMgw0rcYEc8l9Bu
+	 +E2JQ4/KOpGfKnXr9RFIXGZENYB+cnqG4Icasu41auBazEOZZnVZ+Pon+naOa+2hArggT
+	 2AUb3kVOnhqju8pfIiHRXDA3geBKkS7UB3KhMXHHqmDtG5nTVfnZoIC/RhNkB5QXQZTKm
+	 EFXXzN1cFQd81PCrhNVV3TNZ5kXUDTO4oh2NNyf71nkn7Foi1m6ihGlo9rUz656UXZc+r
+	 fTOK4Qji6gtDrUe05xx9M3MSJ/PdD55SgcBWp2bH7/68LqnNg6aiQ7d6tu2FiLt1shg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dDhxZPG0;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28CE7606A31A
-	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 23:04:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28CE7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E8C4606A31A;
+	Mon, 30 Nov 2026 23:08:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E8C4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L3/6+iGi
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3ae85add4ceso81290421fa.0
-        for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 15:04:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796079858; cv=none;
-        d=google.com; s=arc-20260327;
-        b=F4WKs7M5VQiqgueryH56eaeccBWoKBYHi+b3FZw1LYEBS+rgU08w6AKYHneqbxVLRv
-         mwBRBERTtqcUhKfX2Zo3ccZ0mS4anexocM5SHOAR83hQwwWX/WfMhGLbF2LD9NUBQW73
-         /odAhz6CgIVvItYByUA1wrGk584qBuDmazx9nRMOlopol2k7VfeIxoYn6S4prsUu/RL2
-         1d1F/NcFxh493yEy7qEF90D+IinQpr2067aMeR8bJy6DifMKQS2moks1GjoVhybhoTTk
-         9QU98J0KYKZJjechN8Zfhj03hj0jYYOa5wMWUaqaRmNRqdwlp4I6LPuQUSbnGG+quzYF
-         r6kQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=TNRMavXsIvNVjleO3eo25Oa1xeODyoK5T72k8jriuIw=;
-        fh=9JscWysJWRhaKfvb37A89One2C6+cVXYvuH1/EyIBQ0=;
-        b=Oi5JgiCfgDJcv5KmjisfactJb0TY8orpSFmUuFSLLQ75a3xLiHJv3FdANjezuX1I49
-         rL8NYbf+fqRw3O6yx/uIQAMLtp9bX/GiPtJxhDiZ5/zRulyPBEMbhs0B4P+3k5o8BoTg
-         ywFt/l24SaPZzrULAfD6bqOslZ1GDB3Kgg0ScLrrFylIsMJPfPHAe2tPdroKY4815SLs
-         S8WhCGA3i0a1T5BMGM/wWSSgpeehTM0wRZQyjZ/56IBXh4bxBnNNO22oSS955imID2jL
-         Djfy0uk/vCkMi+N7SVWDe/RNBlpkaI4QGVuUDpEfFvrurdgw0YXulg0qH+Tk2+sFrlu4
-         wQPQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dDhxZPG0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796079858; x=1796684658; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TNRMavXsIvNVjleO3eo25Oa1xeODyoK5T72k8jriuIw=;
-        b=L3/6+iGiF1h7UwBy0xWuNGjdil9B48kGyqbhjZwgugAUw0PtE3by3fXR+LS9Yw4S51
-         9iusA2gyOUNN4kN9p2UrgR+nUNLoXJ7uq2y9nvZqAG1jnbwm8/aPkOm8p2jD/RV1PrBR
-         kOJKkNQz97ZZ8It7eX3uv0RxbmkCR0lQ+XvniqfaG0Uui89a967PViluLdxe6c3AgOxW
-         eLEyzLwKABGuoGPJX3SPEBRTOiDuhHLA/KWYpiqeMKkFomIdw6vhpJgWYvGYUCtQ4Yw2
-         w9tc8Mf7V32OZAaehbzH88nQuhkDGLAxTExtYRLzC8fRepdgG8yE+Duqa2tui7Gb4VWO
-         7DLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079858; x=1796684658;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TNRMavXsIvNVjleO3eo25Oa1xeODyoK5T72k8jriuIw=;
-        b=lXoG7qYxiCV3/sQhYZXgxffCfhRYBhfsKuVJnLgwuC5gvk7yuCFNfBcD3GI4GUSIK5
-         kvt+jUT+miS9aRqYjTcO3PsgMzilrEb+j3peFmLFqIQ2AWBqzC1c2nnZ/nZ/+PGONuyI
-         5iXEP3DIQEDOyrGUzsfV+1V7tCTy90baalkZ+7y1sYTRL1V+4DnmPP3ubHq2PJtE8uLo
-         sPgjJJVfeUDVrN9kx0GFJFPtJ/lg+jIptdDrhrm9Pr28A+Eicpp4zxIZuldTCKGQW4ID
-         uRZVBM7GGF7qz9LtWepMbXSch6MkKYnmALVhI08wUFSka896hJWIUfdaVbH8r0bi6uE+
-         sQ0Q==
-X-Forwarded-Encrypted: i=1; AL+hErFZQ3ox8z0rlNb92pzUD/J8OO8xXSDcfZamK6cx+5Lzd8UGTexGGX4Sl0QuLXUMVP3xq3o01ZdcCnvb9eeq0/zWXaiG@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BFcnVyYvR+YBX5mcrKukmF+4iI+AsY5ubZPxJk8XbAkgZNF0u
-	yJ7RbITAvfQyaye3bx8Ovso2CwwYdi9XY4Cb+qB65JxiTlvelZxt1yJ4bT1r5JwxMFodwSPdssu
-	qQnZEoMYi3d4uGypMJryaHVMCBPfbbSU=
-X-Gm-Gg: AZFdTZe3Y8rHOazOMedZzqR+4agg6MwncnXMiD/3Pd3KUQvPi2g+sP8KUJslBrP+drn
-	E2ABSSRA9nf3n4rbrNh5HssyMHnetc4VGnvtKfCoZDKyd+caMZJIlyxHSuwSkgkQ7FLqmLA+m0I
-	Y+VW7r7votkjOvWO+L9XdByoE5DkW8bm0QrlW5YikGMqABQIoY/O4Pto3KuWeRO+i7jmMrcEHFD
-	LWT6cvxpPe6SHuPExcjtHbOmOjSwgBbW2qCZSz1r02AgLMccRYwxg8t/WzC75cEI5OR/mDBwGFW
-	cdwpc25L+p5HLD1VXFhiIAMEuoOueXEVLw2l7sXR4YhGMADF3j0Im/gAWj9ttUdu3yT0UbsgBtd
-	rvRE9eyZyeOmLvdy/gtnzZJYtYvGdI09zHCcCDt20Ajs6T+misGjvh+cNiKAa2lNDs74h91PU0m
-	jDT0v5NoNtT24dPt4qrSwsPhy1mE7V0x2zCNE/U0n9ps9NLJGPVEnLNYKfhYAM
-X-Received: by 2002:a05:651c:144c:b0:3ae:5c75:89e0 with SMTP id
- 38308e7fff4ca-3ae7fa0812cmr95704291fa.15.1796079858131; Mon, 30 Nov 2026
- 15:04:18 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796080137; x=1827616137;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=MA/N3IZacpWWstdfQCvTycEnb1DFfzLj+i3BkbeJg10=;
+  b=dDhxZPG0n9P4CGQZiayG4HRMBRyPxXy3mTWOWlwWpJCTmS7+x09VbS7s
+   lCQUg3yHxCAHR1SRInmICOuIJZnBTpJuSXPqggDCiQwZeqQQ84L9Bl2rJ
+   yPzrqItqldl6a1sXWK8HELOr7xoLrsA8QMF2JlIJQXxs8MnVxiTZauIKR
+   gPxnR/m01iXkO1u7oUVWrDQc4tuIjP1oROKVkQcjxZ4HVpnXYZvUMYWuQ
+   AB8fW3a+YIceVmi/Kn4PBsGguJdu+ebNjbechGW6xLRLtNw9q5G3jLnr/
+   Qr9maFbH8ylLx+tJTnkinyThAPHlxpLFd6uhBmGz27FLjO4k8532Mhfov
+   Q==;
+X-CSE-ConnectionGUID: FTbdAwymRoyHMTu7p9R+3A==
+X-CSE-MsgGUID: xe2fSMjYTYq81bT7DQxcrg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4935169"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4935169"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:08:56 -0800
+X-CSE-ConnectionGUID: tsrKBvB5R4q/R43KTotIDg==
+X-CSE-MsgGUID: QXvEeJyTQK6Rx/DiL0fWhA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13042145"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.112])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:08:52 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 1 Dec 2026 01:08:49 +0200 (EET)
+To: Vishnu Sankar <vishnuocv@gmail.com>
+cc: Huang Wei <huangwei@kylinos.cn>, Hans de Goede <hansg@kernel.org>, 
+    Mark Pearson <mpearson-lenovo@squebb.ca>, 
+    "Derek J . Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+    Henrique de Moraes Holschuch <hmh@hmh.eng.br>, 
+    platform-driver-x86@vger.kernel.org, ibm-acpi-devel@lists.sourceforge.net, 
+    LKML <linux-kernel@vger.kernel.org>, klorico2@lenovo.com, 
+    vsankar@lenovo.com
+Subject: Re: [PATCH] platform/x86: thinkpad acpi: Fix fan speed reporting on
+ X9 Gen 1
+In-Reply-To: <CABxCQKtECpcti+Hos+o5GUNQv2AqAZE1Pyf_DrR7aMzX=3WF=g@mail.gmail.com>
+Message-ID: <4ae33045-26bf-3cab-e914-51e46ba3cb10@linux.intel.com>
+References: <20261126085937.53711-1-vishnuocv@gmail.com> <20261127070150.3655628-1-huangwei@kylinos.cn> <CABxCQKtECpcti+Hos+o5GUNQv2AqAZE1Pyf_DrR7aMzX=3WF=g@mail.gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -105,78 +84,72 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126085937.53711-1-vishnuocv@gmail.com> <20261127070150.3655628-1-huangwei@kylinos.cn>
-In-Reply-To: <20261127070150.3655628-1-huangwei@kylinos.cn>
-From: Vishnu Sankar <vishnuocv@gmail.com>
-Date: Tue, 1 Dec 2026 08:03:41 +0900
-X-Gm-Features: Aa3M54oT0-m4HlyhLlI6D6o15d-DApp9S-pNoTmhLcPcYhFrlJhCP9mhJdzNad0
-Message-ID: <CABxCQKtECpcti+Hos+o5GUNQv2AqAZE1Pyf_DrR7aMzX=3WF=g@mail.gmail.com>
-Subject: Re: [PATCH] platform/x86: thinkpad acpi: Fix fan speed reporting on
- X9 Gen 1
-To: Huang Wei <huangwei@kylinos.cn>
-Cc: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J . Clark" <derekjohn.clark@gmail.com>, 
-	Rong Zhang <i@rong.moe>, Henrique de Moraes Holschuch <hmh@hmh.eng.br>, platform-driver-x86@vger.kernel.org, 
-	ibm-acpi-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
-	klorico2@lenovo.com, vsankar@lenovo.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; boundary="8323328-1494600083-1796080129=:21476"
 
-Hi Huang Wei,
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Thanks for the review.
+--8323328-1494600083-1796080129=:21476
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-On Fri, Nov 27, 2026 at 4:02=E2=80=AFPM Huang Wei <huangwei@kylinos.cn> wro=
-te:
->
-> On Thu, Nov 26, 2026 at 08:59:37AM +0000, Vishnu Sankar wrote:
-> > On the ThinkPad X9-14 Gen 1 and X9-15 Gen 1, the EC reports fan1 RPM
-> > in registers 0x84/0x85 and fan2 RPM in 0x82/0x83, and does not use
-> > bit 0 of 0x31 as a fan select. As a result fan2 reports fan1's speed,
-> > and every fan read overwrites an EC-owned bit.
->
-> For context from the other side of this history: we ran into the X9-14
-> Gen 1 EC layout back in August from the thermal side (bug 221228),
-> tried to reuse the non-standard quirk-table offsets at the time, and
-> reverted after the EC data showed the X9 has its own register layout -
-> so it's good to see the fan side done right this time, based on what
-> the EC actually implements.
->
-> Verified against the current source:
->
-> - The new quirk bits (TPACPI_FAN_2REG 0x0100, TPACPI_FAN_UNLATCH 0x0200)
->   don't collide with the existing fan quirk flags (0x0002/0x0004).
-> - With 2REG, fan_select_fan1()/fan_select_fan2() become no-ops, which
->   removes both problems in one go: fan2 no longer aliases fan1's
->   registers, and the 0x31 writes that clobbered an EC-owned bit are
->   gone.
-> - The UNLATCH re-read (MSB, LSB, MSB again until stable) is the right
->   guard for a non-latching register pair.
->
-> One thing worth a line in the commit message, maybe: the unlatched
-> path reads the MSB first, while the latched path keeps the "read 0x84
-> before 0x85" ordering that older EC firmware requires. Your testing
-> shows the X9 EC doesn't have that old quirk, but a note that the read
-> order is intentionally different would save the next person some
-> archaeology.
->
-Thanks for the review, and for the background from the thermal side.
+On Tue, 1 Dec 2026, Vishnu Sankar wrote:
 
-Yes. The X9 EC does not latch, so the LSB-first rule doesn't
-apply there, but that isn't obvious from the code.
+> Hi Huang Wei,
+>=20
+> Thanks for the review.
+>=20
+> On Fri, Nov 27, 2026 at 4:02=E2=80=AFPM Huang Wei <huangwei@kylinos.cn> w=
+rote:
+> >
+> > On Thu, Nov 26, 2026 at 08:59:37AM +0000, Vishnu Sankar wrote:
+> > > On the ThinkPad X9-14 Gen 1 and X9-15 Gen 1, the EC reports fan1 RPM
+> > > in registers 0x84/0x85 and fan2 RPM in 0x82/0x83, and does not use
+> > > bit 0 of 0x31 as a fan select. As a result fan2 reports fan1's speed,
+> > > and every fan read overwrites an EC-owned bit.
+> >
+> > For context from the other side of this history: we ran into the X9-14
+> > Gen 1 EC layout back in August from the thermal side (bug 221228),
+> > tried to reuse the non-standard quirk-table offsets at the time, and
+> > reverted after the EC data showed the X9 has its own register layout -
+> > so it's good to see the fan side done right this time, based on what
+> > the EC actually implements.
+> >
+> > Verified against the current source:
+> >
+> > - The new quirk bits (TPACPI_FAN_2REG 0x0100, TPACPI_FAN_UNLATCH 0x0200=
+)
+> >   don't collide with the existing fan quirk flags (0x0002/0x0004).
+> > - With 2REG, fan_select_fan1()/fan_select_fan2() become no-ops, which
+> >   removes both problems in one go: fan2 no longer aliases fan1's
+> >   registers, and the 0x31 writes that clobbered an EC-owned bit are
+> >   gone.
+> > - The UNLATCH re-read (MSB, LSB, MSB again until stable) is the right
+> >   guard for a non-latching register pair.
+> >
+> > One thing worth a line in the commit message, maybe: the unlatched
+> > path reads the MSB first, while the latched path keeps the "read 0x84
+> > before 0x85" ordering that older EC firmware requires. Your testing
+> > shows the X9 EC doesn't have that old quirk, but a note that the read
+> > order is intentionally different would save the next person some
+> > archaeology.
+> >
+> Thanks for the review, and for the background from the thermal side.
+>=20
+> Yes. The X9 EC does not latch, so the LSB-first rule doesn't
+> apply there, but that isn't obvious from the code.
+>=20
+> Hans, Ilpo, I can either send a v2 adding a short comment in
+> fan_read_rpm(), or a small
+> follow-up patch on top if you'd rather take this one as is. Whichever
+> is easier for you.
+> > Either way, that's a nit, not an objection:
+> >
+> > Reviewed-by: Huang Wei <huangwei@kylinos.cn>
 
-Hans, Ilpo, I can either send a v2 adding a short comment in
-fan_read_rpm(), or a small
-follow-up patch on top if you'd rather take this one as is. Whichever
-is easier for you.
-> Either way, that's a nit, not an objection:
->
-> Reviewed-by: Huang Wei <huangwei@kylinos.cn>
-
-
+v2 is easier for me. Thanks.
 
 --=20
+ i.
 
-Regards,
-
-      Vishnu Sankar
+--8323328-1494600083-1796080129=:21476--
