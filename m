@@ -1,100 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795994086;
-	b=KM0xWDDffAOruW1FL74+un4VjtsEOt7ASBeexM11PVv4oyoHJORr27NscgxebjEHpoxW
-	 HQxi1osbr758W3zCsOpMIZ7+jVqP64xA5CQcxFSnVR+ZJzFmQdQaiV4Wy6LWsFNYUMRVY
-	 fhowrJOSXeQzFcE9cPMMTpZQWvvROuWJ05Rb6gtkGXqL0CYDz7sxSHUQSgx/6ECcqvMmk
-	 1O23qNDg3m0AyUkFqnYdcMPDiM+jqu3UwmIPzQEPiaE9cjDQTJgQv7C4mBx1SwkJ0ZXjH
-	 cn3R/q5Pu4QkJA6l8I7ZEvNW5RtI/AQxBJsBUcuIZLjYvIaGphV5vmjDvRl8GwDjtuQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994086;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=w++VrqNqxFNnrXmcBYnx0pK/MKdYNGGJTrGlAwp9FIs=;
-	b=LPdgqz+8sGCxWDMMcb2W8dioqWYR/NM3WFRa4q327kuJEhlD19ssAEt3cUt4yMrHNMNL
-	 SzD55G1thxsxjtSNP5w6nCREX4nPdZgt7BExH3u3Ssbku0DC8NND0BLYmRJFjh2WxWtXP
-	 hFVFlp8oScspN7EHxz/GqO5cOKRsQdk8C1ixKTfKF+bbNS/s/6w7HRz273pgp81OrLVTN
-	 6X+DlbEvIoHp25U8yRG1Nnb6OriC3KKzp5Y9fOMy9HbWc8xjNFy4USbq65JOr6pTC+UTS
-	 kLCo6Gei+YnJfu07F3tvJcTUmE4n+Rlwatl+l0/893YX3Xq/cgGI+4HuDe8TTcu+1WA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8d1oIs9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796009865;
+	b=YKfcq898rcKDfBVXXnBsW6qnOKJGt+QzaLrQI+YAXjJpffVbakGpq3GQS3lxpSZMa9PS
+	 IalIHb5by9LdOOQC1Y2KKqPPG6gS4fxYnA7kllbjPdEKsJ7+AN9mncq0HNcB8gessGxKb
+	 /i3NYfD+Ll8R9wfQuTd8qjx0pWrj5rHRSJmxPRQfP/1xkaZJy1oaX1z+tSeJgRfpSTPey
+	 nXEB4j19YQTUq+UVVciIP/u+xZ+bATOzAFrQBjQp6YaO2zjzA0QSQsgZEa7Vi/H/32FP9
+	 NadsK7smCX86MMSfCIim5AOjCt48fITf9HpTYRjHoORIesRI3Q5qlDRjDmwS+zC7frw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796009865;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Ias4qiLcFGm506huRaFDW2fBv+LNZTG2b8x0xF0LvMY=;
+	b=ncw3fJHT36vgM5q2DvjF1yFmFAL8TCnx7BADONl0DjQF53oVfa5lXOnCcGX26G286php
+	 XwZifFRUkkLzTyLmgvafgjOKw98ECZ0lMntzDDdluuGoLp1Dbs6LIjKQ+GQ31fBq7nNpz
+	 m97la9n/Y3b4x9xnumrU0a3/53UxFCCLhDalh9IiKQqKPW3DJxnkbxxqnBDRIZq9BSV/F
+	 H/ESRnu2aLi4ej4jdg0zfrmkoDf5qNT1W22RmzI+3zidfOLZqMCKg6EScFGIbeENvX9ql
+	 lReHsd0AUBrXDJ3tVKRqnJ67MV1cNDxQo3mkswWLHN1a3u58pPdGY++kXxEZISp8UqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=gYHftdzZ;
+	arc=none smtp.remote-ip=185.125.188.122
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CAE5606A325
-	for <platform-driver-x86@vger.kernel.org>; Sun, 29 Nov 2026 23:14:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CAE5606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4865E606A325
+	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 03:37:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4865E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8d1oIs9
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b4d26094beso80548057b3.1
-        for <platform-driver-x86@vger.kernel.org>; Sun, 29 Nov 2026 15:14:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795994085; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VdJ3ltFAsK3tsXVF5+2/0l/Gfc35oXkDSFAexhkpmAc0iWNi2w5JtdbTlcByzl0gjo
-         dVPufLqjxRJ5hfdgtJ7V0HTjOwssdYPiycacUXyLaQIEMwH65Y5usbwa90IW4vCa/Dnq
-         kom/5UKQ0MTZVXrRsPfCW49I9dM076xxOGTIAH+Wgk/Eir6lHjlYM1bPpsIqQJVOD/+z
-         wmUCDZPjD6vwHF/fbJ6Fby1JIesIMEOKEYX4mgzqJJB3DSjL5M6Q1fN7AS8vlXjIrFrz
-         WNc2C7ueIelea82w6/8gARPKjTaTCj4B9AP/5LAvlcG+tE5wmgz9RyNpv6wZnrkz3bs2
-         pf/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=w++VrqNqxFNnrXmcBYnx0pK/MKdYNGGJTrGlAwp9FIs=;
-        fh=zWP4HteR4YCKJQJKwERtBB28gJZDtDTkDKEnaeW5cXQ=;
-        b=St9JL307VzoK3qRCOBjsnMToBKL4za7AiSwccIFvGQ/I+RYBo5kCMptq+n2vNJC1cY
-         FQ79fQXEtCyVYxEQQTwNRj95PPCywPdhYgQQGseGOQqwyLzGxfmzKHbT+i7ULZZeyXBo
-         wXhQjxGP8sOF5EM+PK9AgWgKR2vGmfMnJ6oUc7OU/Wkb2tCP5dURfsUxsgtKL43qwncS
-         V0gY9Vm+6J1rD5YhyIk4HShmb7CGbItIZVAztpe7Mpr9aV9Cuh6Q8rrnda4s+S8hx4wW
-         /98M8QhJZA1l33Lhfoa58Zwh9nhIJJAAvQ9lHBj/bfIUo/SJJf6yw+5P/GbeLRVtEHut
-         ITFg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795994085; x=1796598885; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=w++VrqNqxFNnrXmcBYnx0pK/MKdYNGGJTrGlAwp9FIs=;
-        b=E8d1oIs9tBT6+Xu/OBDl9GcsZuv23+669Q8sidfdn7I4VW1b4NaiUDPv3XWma/m/zz
-         JOL/v1uTXredQImSMnoQR2EV8W/r9zEY1tmuzcszv5/75GewNXM2TBT6oX5REh3OT/oI
-         jFOttvdVnKcu8i8f4/hiypZlzsC1XnpOiIDs757qYktYmysZOgABxoxInuiY84g50h5w
-         EB2+L0CncuvrRduSjXsqlgMBVZT3hD/nofcJfxaro3QyuCQHbWcol2GoSWNLtp9Wj/uD
-         QXEppG96Ac1AicJCMfM6FSbBLSoQbF4BjvckRVX/Z9bYU1x5CxiFuES5XMq3FzUtHpGf
-         BU6Q==
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=gYHftdzZ
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id EFA7D3F46E
+	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 03:37:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1796009856;
+	bh=Ias4qiLcFGm506huRaFDW2fBv+LNZTG2b8x0xF0LvMY=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:In-Reply-To;
+	b=gYHftdzZ9cr8p4lLD8dp7ugHpaObrEd1sJJbBqdhJ58K9dngyUnSnhf95RjNMPVsf
+	 uiol8ezfqwaaWmGyrhnmeniI0G0Z9OQfXAFig8bzmfZIVq1vm1RX89J2lFsb5AH6V5
+	 7DSWGoixSFn5eMysJuAlFxew+wwkQSJxhtfDg1/9tqcHzrmMeXsVvOZFKtREh/bw5X
+	 ZCVwZIpaOVQeKe1nJpNplQmWW9jZjdQzGhUfnNYGc5UU4McUDKO30/SZMTtwAlf1uv
+	 r9Fne029hzBdAATx6P3+pQo0lNmghiNC4Kfg+0eQ0jBuCotE1JolPVLsFVDunS4bC/
+	 YcZxUtD/XfLZsVKosqZO8237nJ8fyh1CvDZMKc3lW/QVOHuRf4/aG/hBjyrLqlOu2Z
+	 yZzdbr9ndP6XsGSJ7aoFVGhsxz3uWHyNWWM1cR240Oww5a8NAZow2nKx1YQCDBhnvw
+	 oDyBiThCx3LvadleKdymvc4NkzYz/6g4lGcTu0F1NIPBsUmtsr1oPEzlQ+2AQztPpT
+	 gGH7kUxgb/oIQtK8AL8agtIRamFoIJ6k2soV5xseIaWLsAaI08m79yk1LMas6YSvPL
+	 bd/RtAeqPgi/ZGYfhrftnoLArnNjESnMvfFdcJgsoRTN1ZmBc4mBomYBBvrmU9gVP7
+	 t0Vg6qbUPzvFQDOEf+fB9890=
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38711d03e80so19377eec.2
+        for <platform-driver-x86@vger.kernel.org>; Sun, 29 Nov 2026 19:37:36 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795994085; x=1796598885;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796009855; x=1796614655;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=w++VrqNqxFNnrXmcBYnx0pK/MKdYNGGJTrGlAwp9FIs=;
-        b=sjweclgPfbCfIalCT2lGTHN49uTRdVE8DlkipmfoYlVJkGqSd8exyc/YTFKEF2bqSV
-         XjUjeKFWaA+lx+gZ/ghM/450p21T4fNEGyUPsBtvKf4+F5D68KfjV4LGmfm5Ti5e+u89
-         nBF8zTlkmigrEOCxII3F5gMLEoo4l2nUCoC7zsBOl6XYp7f4+GZGdQPT9L4KYvD0Uxy7
-         Xg8pfLwo22pP176Cl3KaXr9J/wPSyNEA7wopeq3dLdxiKslU+feAeN4c+RvG/Qq3kVWA
-         ifxaWmVM3EcN4miu5bixHXOdcAhov5w3tMin1wW7m7QkIrPeC1tpctX02lHCS2lmr1Ag
-         4lSA==
-X-Gm-Message-State: APuU4Z/qf0uIy7BTgEmTyqmxNItSZxKd7FveAq1FoDELtS3Mm7SzxxyW
-	JJMJW+BjkF1zVQgicQHpLSXyXzuhaCF3V/4C7Qiq4vSseTF2hHOlWokymy29obFtacCXcf3BGSW
-	eQXTrUisqpZfcZu5FJJXJI5JnyFj2LP9ah1oRLNI=
-X-Gm-Gg: AZFdTZfilqJ3JOK2piLkc0fdIKorErykUVBOGjPj5ijQ+NnfDQm5YbANFfeufi4T5dj
-	/SP0MKOJSlBdvlKMQkmowCnf2v04nuPI4t1ArpBPA5X7XY8ttDsNcKHmA7+OeUxXHohFTFk59On
-	EOg4RhdhmE3kj69w2Fi9RKj9VGoUNze15brr3w9ONm0bBL5/LynUMDGBgL7xunwH5tqWYLa4LUm
-	OlhfBgjuRs+ljw4xy6LRZvK6bDLpowXigMkNofhGuRoX5DlUMlQ1HcTHXWltog+fntpvXNNTtos
-	BJe853cmMYsOYdFUO9j/5HE+syfCp7mQ20EA9+zdkcMj/wY+Vw71qQQl+xALc38j8I86yyJv2ba
-	OyeQlFgFZN4cTIemMn6FYTOUZ1/8CJ+AQsxGqFow9OWLOsL8aXZWyGm31E6Iug4jN0Ks1qLJCNp
-	h77W2p6YxWLutpTmF5ugplO8gCKHnjojXWjPnQ+Q==
-X-Received: by 2002:a05:690c:9690:b0:8b1:2b0b:eae2 with SMTP id
- 00721157ae682-8b5204e0a3amr140709947b3.43.1795994083881; Sun, 29 Nov 2026
- 15:14:43 -0800 (PST)
+        bh=Ias4qiLcFGm506huRaFDW2fBv+LNZTG2b8x0xF0LvMY=;
+        b=rGhiKPagwNsy3lM+4Hm0YSOj847TwXJq4brJNNIKR3N9acaABYe23DO9qtuZDRbzcI
+         9zSMVsyuRiQB22JyP1EkozKHVl7yWJKm2yGaDZPHEcbjCGBFBXSQSY/nL6DWJrow83WR
+         DW1ajnGklJrbPfGh2VlbOZ7eNlm5Mv0Ophaa6d89Wx9Rdv5A3GwRatXxy5EIQk/d8F1Y
+         hg2rI2ocxc3IuSHeyHlhBKuMKCGCw24Nti/+hbZGarlTvNEuGXYeiqlKo+ZttlMGVqXf
+         VsayR5JvAdpFneEey9ECvT159O3XqUBrj7Go1bNr2c1PxS6lIGP9kfeEjleANVKBArx+
+         mwSw==
+X-Forwarded-Encrypted: i=1; AL+hErGjSjLNjr71UTmiJPLdUjqtgtpxAxP0bu5zJzFtY+gFaoQQ41OFgPEJ4xvho06sZ9YJC6bDf/pTkJBW5cMM64h5dfFU@vger.kernel.org
+X-Gm-Message-State: APuU4Z8alDQZ4d5jojNjNkz0BhQqfVYyRRnO7vPcn62zhBJhmN1jzuXu
+	56RvnLjXn4tA6hYAn5vteXxjEZinhnZ3Kxi3mNBh/lO2TVCC+ygMpiRtdCoTzSwz391OgzLw2tV
+	B/aFeSK1/J976t2wVvxeFHS/9clw0BxZtJTbWyRteCGBIr7X93A0/UxHBvB7ixjqYNMv7BKHz/k
+	0yjwVqOkbnzxmmLWU=
+X-Gm-Gg: AZFdTZekKjwHkxbDZsiBHwMUHdxGcIl5SkQdz395h/mWQ6kM3HGAXaIgFJq+b90PDkZ
+	Ghcvxg4AOenl5YDj96TNjUfGjr0NvV8DDkctLcTmZwoGmhbSQiacOmoH8/D6xF5oUZcCOK/qEHj
+	yN2PNHdkgpXDqqm9sEHBRAPviWOWhDhE6Nqz+U0GfCnXdYgis+UUoAkxcsHbcCnXr6S8ZEg22TX
+	h0TWzdlKEliyVji3znguiojEMIq34jiudVbXM2EZEgxhQ0t8H1qJFlrVhTruycj0Y4sVAI4zwhx
+	cPJqbRK9iUeQHvrSKeCOs+gFadf1xx+kDzKLugEdpHmx53dCp3Zrpw4IftiTniD2DWSzrc6zCvT
+	rZ++IW6JwSafEOJBfVBa+j49d1IKGITDFDJbc5oJpJqHeFKC2HYXkDlj3nsqRJJMYstq5p1m+4j
+	8pVPQtGEkrhArEwmYTCWzFL956xCJOVOGq2fk2rgw8LabOs1YSjOiBDXDFOF5iIfWY2DIN8jnCh
+	ZmT3DZgo0skpyre9/lX+3BTrQuGoxgbi4yx4zr5vdM3coW2ORVrpkr2IPolzbJLAXU+LH4vT3c8
+X-Received: by 2002:a05:7023:a5b:10b0:147:d430:7322 with SMTP id a92af1059eb24-1b556850746mr44671831c88.1.1796009855203;
+        Sun, 29 Nov 2026 19:37:35 -0800 (PST)
+X-Received: by 2002:a05:7023:a5b:10b0:147:d430:7322 with SMTP id a92af1059eb24-1b556850746mr44671801c88.1.1796009854657;
+        Sun, 29 Nov 2026 19:37:34 -0800 (PST)
+Received: from localhost (2001-b011-2008-63d2-c51c-5f26-7cff-775c.dynamic-ip6.hinet.net. [2001:b011:2008:63d2:c51c:5f26:7cff:775c])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b56ef9fd16sm68133562c88.4.2026.11.29.19.37.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 19:37:34 -0800 (PST)
+Date: Mon, 30 Nov 2026 11:37:33 +0800
+From: ChunAn Wu <an.wu@canonical.com>
+To: Markus Probst <markus.probst@posteo.de>, gregkh@linuxfoundation.org,
+	jirislaby@kernel.org, hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com, mpearson-lenovo@squebb.ca,
+	derekjohn.clark@gmail.com, Julia Lawall <Julia.Lawall@inria.fr>,
+	Nicolas Palix <nicolas.palix@imag.fr>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>, cocci@inria.fr
+Cc: linux-serial@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH v6 0/3] serdev: handle devices without an ACPI or device
+ tree node
+Message-ID: <awzvHQA6JltwVYQ4@an-XPS-15-9520>
+References: <cover.1792856688.git.an.wu@canonical.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -104,72 +117,125 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJOGg3x1KWjXrMpXoCDEMAV10i4Utk8E+hoJx7UW6Lr3uDkbEA@mail.gmail.com>
- <e46ea453-5a56-4009-8b33-900166345905@gmx.de> <CAJOGg3zRpJeaoZh=bSqcH7w4exu1Dvcwi73WRBEO0sfbFrpqKA@mail.gmail.com>
- <377e5035-04cc-4424-ac4a-890921b209ec@gmx.de>
-In-Reply-To: <377e5035-04cc-4424-ac4a-890921b209ec@gmx.de>
-From: Julien <julien82453@gmail.com>
-Date: Mon, 30 Nov 2026 00:14:33 +0100
-X-Gm-Features: Aa3M54pyGV9jlssWlQe-ZaXL854UxTU6p_NZRNbwsGZH_d6dnRztb2ibcc76SlE
-Message-ID: <CAJOGg3yE6mPStHVa+z1sTOnRpUZU3g8rJjjN3tyGCcLOkZG9qA@mail.gmail.com>
-Subject: Re: [REGRESSION] hp_bioscfg causes boot failure on model HP Laptop 15-bs1xx
-To: Armin Wolf <W_Armin@gmx.de>
-Cc: platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev, 
-	jorge.lopez2@hp.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1792856688.git.an.wu@canonical.com>
 
-On Fri, Oct 30, 2026 at 8:33=E2=80=AFAM Armin Wolf <W_Armin@gmx.de> wrote:
->
-> Am 25.10.26 um 12:34 schrieb Julien:
-> > The same thing. The system hangs as soon as I load the module. I think
-> > it is a firmware quirk. I'll try to dig more in the next days.
-> >
->
-> I see, can you share the output of "acpidump"?
->
-> Thanks,
-> Armin Wolf
->
-> > On Sat, Oct 24, 2026 at 6:01=E2=80=AFAM Armin Wolf <W_Armin@gmx.de> wro=
-te:
-> >>
-> >> Am 22.10.26 um 16:29 schrieb Julien:
-> >>> Since commit 467d4afc6caa ("platform/x86: hp-bioscfg: Fix automatic
-> >>> module loading"), the hp_bioscfg module is automatically loaded on HP
-> >>> Laptop 15-bs1xx.
-> >>>
-> >>> This module causes the system to hang during boot. Blacklisting
-> >>> hp_bioscfg allows the laptop to boot successfully.
-> >>>
-> >>> Sometimes the screen will go black but there is no kernel panic
-> >>> screen. When I get to see logs, there are no messages related to
-> >>> hp-bioscfg. I suspect the system crashes before it can display them
-> >>> because on a normal boot the next message I would see is "Module
-> >>> hp_bioscfg is blacklisted".
-> >>>
-> >>> I think the hp_bioscfg module should be disable on this hp model unti=
-l
-> >>> a fix can be found.
-> >>>
-> >>> #regzbot introduced: 467d4afc6caa
-> >>>
-> >>
-> >> What happens when you load the module manually after booting the syste=
-m?
-> >> Does dmesg contains any interesting messages in this case?
-> >>
-> >> Thanks,
-> >> Armin Wolf
-> >
->
+On Sun, Oct 25, 2026 at 10:03:14AM +0800, ChunAn Wu wrote:
+> Driver-created serdev clients without an ACPI companion or device tree
+> node currently have no modalias and cannot be matched to a driver:
+> their modalias sysfs read returns -ENODEV and their creators force a
+> bind with device_driver_attach().
+> 
+> Backlight function on dell-uart-backlight is not affected: that class
+> device is registered independently and gets its own add uevent. The
+> user-visible breakage is the failing modalias read on an existing
+> serdev child -- Checkbox dkms_info_attachment aborts with
+> "OSError: [Errno 19] No such device".
+> 
+> Resolve the two long-standing serdev-core TODOs by letting the creator
+> pass a modalias to serdev_device_add() and giving the serdev driver an
+> id_table, modelled on the SPI bus. ACPI and OF match first and are
+> unchanged. Convert dell-uart-backlight and the Lenovo Yoga Tab 2 Pro
+> fastcharger to this path and drop their force-attach workarounds.
+> 
+> Changes in v6:
+> - Patch 1: switch dell-uart-backlight and yoga-tab2-pro-1380
+>   fastcharger over to the new serdev_device_add() signature with
+>   modalias=NULL so the tree keeps building through patch 1; patches
+>   2/3 then switch them to a real modalias. Fixes the bisect break
+>   that sashiko-bot flagged (true positive, Markus Probst confirmed).
+> - Patch 1: wire up struct serdev_device_id in modpost, modelled on
+>   the SPI bus: new DEVID() + DEVID_FIELD() entries in
+>   scripts/mod/devicetable-offsets.c, do_serdev_entry() and devtable[]
+>   entry in scripts/mod/file2alias.c, and the device-id/serdev.h
+>   include in include/linux/mod_devicetable.h. Also add
+>   serdev_device_id to scripts/coccinelle/misc/of_table.cocci.
+>   Reported by sashiko-bot; the two in-tree firmware-less clients do
+>   not need MODULE_DEVICE_TABLE(serdev, ...) because the same module
+>   creates and drives their serdev child, but the plumbing matches
+>   the other buses in case out-of-tree users want it. Markus Probst
+>   confirmed as true positive.
+> - Patch 1: drop the unused `#include <linux/string.h>` from
+>   include/linux/serdev.h. strscpy() is used only in core.c, which
+>   already pulls string.h transitively. Reported by Markus Probst.
+> - Patch 1: drop Markus's v5 Reviewed-by. The modpost wiring and the
+>   dell/yoga NULL-stub bisect fix are new code he has not seen; the
+>   tag belongs on code that was actually reviewed.
+> - Patch 3: drop the "serdev driver MUST be registered first" comment
+>   in yt2_1380_fc_module_init(). With id_table matching the order of
+>   driver_register vs device_add no longer matters. Reported by
+>   Markus Probst.
+> 
+> Changes in v5:
+> - Patch 1: restore is_serdev_device() guard at the top of
+>   serdev_device_match(). Dropping it was correct when match only
+>   called acpi/of helpers, but Patch 1 also adds
+>   serdev_match_id(sdrv->id_table, serdev->modalias), which
+>   dereferences serdev_device-only memory. Since serdev_controller
+>   shares serdev_bus_type, the driver core calls .match on controllers
+>   too; without the guard, serdev->modalias on a controller reads bytes
+>   from inside host/nr/serdev/ops, and strcmp() can walk past the end of
+>   the controller struct. Reported by sashiko-bot on 2/3 and 3/3.
+> 
+> Changes in v4:
+> - Patch 1: drop the dead is_serdev_device() guard from the match
+>   callback, and dereference serdev once at the top
+> - Patch 1: drop the "large enough" comment on SERDEV_NAME_SIZE
+> - Patch 1: in struct serdev_device_driver, place id_table right under
+>   driver, next to driver->of_match_table and driver->acpi_match_table
+> - Patch 1: merge serdev_device_set_modalias() into serdev_device_add()
+>   so the modalias is set at the only point where forgetting it would
+>   matter; internal firmware callers pass NULL
+> - All three patches: tightened commit messages and moved the v2/v3
+>   changelog narrative out of Patch 1 into this cover letter
+> 
+> Changes in v3:
+> - Rename struct serdev_device::name to ::modalias; dev_name() is
+>   unchanged
+> - Model matching on the SPI bus: add struct serdev_device_id and
+>   id_table; drop driver->name matching
+> - Add serdev_device_set_modalias() helper and SERDEV_MODULE_PREFIX
+> - No MODULE_DEVICE_TABLE(serdev, ...) support: both in-tree
+>   firmware-less clients are created by the same module that provides
+>   their driver, so udev has nothing to autoload
+> 
+> Changes in v2:
+> - Instead of silently returning success with no modalias, use a
+>   creator-supplied name as a "serial:<name>" modalias fallback and as
+>   the matching key, so clients can bind through normal serdev matching
+> 
+> v5: https://lore.kernel.org/lkml/cover.1792831564.git.an.wu@canonical.com/
+> v4: https://lore.kernel.org/lkml/20261024022930.2704030-1-an.wu@canonical.com/
+> v3: https://lore.kernel.org/lkml/20261023052717.2577234-1-an.wu@canonical.com/
+> v2: https://lore.kernel.org/lkml/20261022032842.2492572-1-an.wu@canonical.com/
+> v1: https://lore.kernel.org/lkml/20261021092124.2306053-1-an.wu@canonical.com/
+> 
+> ChunAn Wu (3):
+>   serdev: handle devices without an ACPI or device tree node
+>   platform/x86: dell-uart-backlight: Bind through normal serdev matching
+>   platform/x86: lenovo-yoga-tab2-pro-1380-fastcharger: Bind through
+>     normal serdev matching
+> 
+>  MAINTAINERS                                   |  1 +
+>  .../platform/x86/dell/dell-uart-backlight.c   | 18 +++---
+>  .../lenovo/yoga-tab2-pro-1380-fastcharger.c   | 25 +++-----
+>  .../platform/x86/x86-android-tablets/core.c   |  2 +-
+>  drivers/power/sequencing/pwrseq-pcie-m2.c     |  2 +-
+>  drivers/tty/serdev/core.c                     | 62 ++++++++++++++++---
+>  include/linux/device-id/serdev.h              | 19 ++++++
+>  include/linux/mod_devicetable.h               |  1 +
+>  include/linux/serdev.h                        | 11 +++-
+>  scripts/coccinelle/misc/of_table.cocci        | 16 ++---
+>  scripts/mod/devicetable-offsets.c             |  3 +
+>  scripts/mod/file2alias.c                      |  9 +++
+>  12 files changed, 120 insertions(+), 49 deletions(-)
+>  create mode 100644 include/linux/device-id/serdev.h
+> 
+> 
+> base-commit: 9e947d96915af63e28896caae85a81b74855621b
+> -- 
+> 2.34.1
+> 
 
-Sorry for the delay (and the double mail for Armin). The issue comes
-from the ACPI method WQBD called by the hp-bioscfg module when it
-initializes string attributes.
-
-When I call the method WQBD with the command "'\_SB.WMID.WQBD 0' >
-/proc/acpi/call", the system freezes immediately.
-
-Here is the link to the disassembled ACPI table containing the method
-WQBD: https://pastebin.com/aY7TL7df.
+gentle ping
