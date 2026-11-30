@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022575;
-	b=nYl/mE/Cq3Wzhgr3bTcQHBTiXwZz5RqBjOSRkUk7mHDnMgG1t80maaWT0Iu4P5CZIcXo
-	 OJpQF1aNmJNVKc1YW/GCmSTsg6MC3Vn6H8pdjcPPknkWpVPnZhMTHdGSDNeNG9Sw8RFFT
-	 10wz05lvwYukTKcEFsUf7g2kXRbjzp3XiKkovnX8jCWCWD+JzBiBYlVdWW9Opn4wAWC1g
-	 O8oqYSsg/4CWorZmMHZ4AvBrfek0nSsU7VYT/lgxRJ2YozB+GPB7wESg7c3ShVLB9hnpf
-	 aq7ICerDajQ/goc5OnJza4VFXUv5hSqdDMRSPIzTOHYs40ZY2uT4UTASM6MoW+x2AFw==
+	t=1796023378;
+	b=YWygukoGO8VkqY7XnsyYb+Ai1CqDj0nzy2RVKwCG86HBWteeuaoSTizBX5dIBjaBRxoM
+	 ntae3GJTFAQoCP+oJoAnsM1nEFN318npXqfCO6YaD8zLkAsSpu9JmifffgDGy7R2ZuwoX
+	 TzWQcggJhWIqzQs/GidSZn3OvfJW/2fY0Q1YEN0X0z7cmUPIzCRS5zmj2eZyYHWY9BTgZ
+	 z1+DcMXL0wnTLR0UFV+ZUub5JPzeeLcVeoFjGNvdYjVkNaznAQ5DD8+JIFETOUNYM11Ek
+	 bsXgonwhrOzTEymLmi3xQEuhR+mmDqmjJOCZ2+cVCHsAlR4WLtIo4Zx+n71CMN8KeIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022575;
-	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
-	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
-	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
-	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
-	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
-	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
-	bh=xJx5ltRylzMmU1pl4SJ98LWpeiZnrdNOP/9ZaEyjjOU=;
-	b=EjYC/AhA+1FaCoIfcPmjJtDrpWpYQ92D5JxWGpGislSG3G6p2IDXaD1FcmisrPdnPTMm
-	 xrTIBcPg7XiLp/TwnPpZYgKJLwlseMyGG+lYDMzN2ZcNJGaT/+i4ZBV5y567gW9fy4w1F
-	 IsShr8+JtCGjHnhGz3RiiQu5JPatit7R6/x9E2fUH+moHfN62eEZYiIDDS6VKs1CUT1+d
-	 q5CpSqjNs861cxdRPVex6hjpTlejFhLck4rqFCaKzyUd+GUgAm4w+brt43kGVujcMWCzf
-	 x7mOeJMOip9ukwNA+T5yxhK465mx5YphhfNik1AHl3ttTwuD0ckwmsVgu2llzOjQbRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023378;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=oWC4OojZrCRrVJdNR6dGKYOoE133opgRVVcwSWQqwx0=;
+	b=4lS+vO17cA+iT9fDeQ7gnNCWkzc8D98EStB0iJPDg60vHoWvftJwLRMuTWzc2BLmHm2a
+	 n3u0oF34A8OBr1zMMZsUyYWreg4gKcMROKfJPR75LdnJdwlphC5hmsqHDk1U55ZWau4Nb
+	 o39wG3dpBblDNqBxr21CqKuU9PMQiwa1oLfe+Iibo7mnZyyhqhU2LMN0DP62yZtWAR8jQ
+	 rifRI25PmPFAY0deGiEsYlRTXu4SHd+qWUPKXh6CDh7NZU3t5aBjfREOHC+kjKmzGqfNQ
+	 cvIf9lVT/50xoF7KdDugwOgPEzf4dWdGZI8l1q7LAeVenJmXJ4nFG5LyCRUlQm24j8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLiRKtP4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wp7fqulE;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5511606A31C
-	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 07:09:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 421CC606A31C
+	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 07:22:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 421CC606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLiRKtP4
-Received: by smtp.kernel.org (Postfix) with ESMTPS id 124741F0092F
-	for <platform-driver-x86@vger.kernel.org>; Mon, 30 Nov 2026 07:09:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796022575;
-	bh=xJx5ltRylzMmU1pl4SJ98LWpeiZnrdNOP/9ZaEyjjOU=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=JLiRKtP4w0QkjiP8ni+/dwnlmZxb4yseEOX2ekQHWDy8NosB0YGi8eSNiz7hPcyoN
-	 yHeJXExMH8Z1oKBDzJ193G9Uw0X93CAX/OACDwaDZ6iFhkRHB4Gtxj7Za2iLg8yAry
-	 PBA45V3Isrm+69l6FPo74cR+4n1D/rteL+mT2/fiJZ308y2HsKBndPnq/UWE+70XHd
-	 MC5yL00LlPE0valoOxblY+gbl9m0LFWS52mnBTKgB4pBNu656nhm3Z1RQ1YZjgVPFU
-	 zZfrtx+Ef44uVhr5KJWVK5nUjKWJU7J5P18YZCP0IgHKLTBBkkwvewyRcz9sIQh248
-	 bfh3T4s/F0VmQ==
-Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id 0FAAF240040D; Mon, 30 Nov 2026 07:09:35 +0000 (UTC)
-From: bugzilla-daemon@kernel.org
-To: platform-driver-x86@vger.kernel.org
-Subject: [Bug 222044] hp-wmi: Mute and mic-mute LEDs not supported on HP
- Laptop 15-fc0xxx (board 8DC9)
-Date: Mon, 30 Nov 2026 07:09:34 +0000
-X-Bugzilla-Reason: None
-X-Bugzilla-Type: changed
-X-Bugzilla-Watch-Reason: AssignedTo drivers_platform_x86@kernel-bugs.osdl.org
-X-Bugzilla-Product: Drivers
-X-Bugzilla-Component: Platform_x86
-X-Bugzilla-Version: 2.5
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: zhangheng@kylinos.cn
-X-Bugzilla-Status: NEW
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: P3
-X-Bugzilla-Assigned-To: drivers_platform_x86@kernel-bugs.osdl.org
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: 
-Message-ID: <bug-222044-215701-zLk9Xtp0fL@https.bugzilla.kernel.org/>
-In-Reply-To: <bug-222044-215701@https.bugzilla.kernel.org/>
-References: <bug-222044-215701@https.bugzilla.kernel.org/>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Bugzilla-URL: https://bugzilla.kernel.org/
-Auto-Submitted: auto-generated
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wp7fqulE
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-14394530ec6so4837698c88.1
+        for <platform-driver-x86@vger.kernel.org>; Sun, 29 Nov 2026 23:22:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796023377; x=1796628177; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oWC4OojZrCRrVJdNR6dGKYOoE133opgRVVcwSWQqwx0=;
+        b=Wp7fqulETgnJvtJjW2bH6c5Tx1+QrQhKbYHAOJ7QTzyGRNV1S1f3NM3q3RT0XsrVSf
+         R9ra6+Drj/AE6qa2siZWBfT+BZk4HdxTrcbDqRBtFeO1D3SkFP5h94khO5QKoKavBnId
+         zKHslPHECsQUI+8gUN1/V2hFfMJiq8kAAQwfO52P/HPnf/mhNA+BqKcsDKS7yIojfPU9
+         WkE1eHtUoTjyRzm3lTBySxorn/pslcJuv1nwdohY91w/o4zfuR4sLn/w74/4ly7t9Klr
+         9/PFneI1C7t13rfINTgOt0BPb8bknEL7PVm2G22QjWpgCtwITvnKEU+ZrQgBr060W1dU
+         Txkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796023377; x=1796628177;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oWC4OojZrCRrVJdNR6dGKYOoE133opgRVVcwSWQqwx0=;
+        b=YYQ/ulSV0UcLdRauGv2eIQRo7YlEg3mWJmyC6BswSShOUsFntJvwhK7TcQnOk7eMRc
+         JOs6WXVM50BeOIT/YNpva8h3fQK4Ntxyt8+E/Ool1Dbt9czs32dxkznFZZGX4TePGy1r
+         92LbdiHSpP/WN+cJ0bT1nAWlD79+tywiuhwSG1rLwjmb0+BXv6j7ocXxeoGLzZa0BE9W
+         JSN3KTTJ1cg2zKw0GSjXqFVt5uZ8MPl9g5YMOvOwQt0HubuRnV8R/mxnYtIt5KlmZRsG
+         EjosaLGp534Go4pSfRMefuaQhyoHMmUcXU+WeMQPE5lPVGR/rSLOeFd2N4ZhcgcfTtR7
+         8N3g==
+X-Forwarded-Encrypted: i=1; AL+hErH376HHPT3REC4oO3sb43yPG0oRyZwaaUzWi0YfwS/5XzydSw5l1D5D0SCT2UTJnxUGbrPXaZpdWRHIWEqjq/QNwGKE@vger.kernel.org
+X-Gm-Message-State: APuU4Z9S7J1osDFlnTejRe1suLyaYV9Dd8a+sW2UcAQePcA2CZf5EAVO
+	SJzFdAagb13lCqy/yaZ61VR7ec1IQxJ5TB7kqs85hb0nHypAdobfpDqB
+X-Gm-Gg: AZFdTZeH7CSoywrkuRgEe3HR0g5tRQbU8OePbRnXLjhuR/WprvWOMlSV6vpANntQpR8
+	HBuLdMQNfr701NhSoy8vrEUOl1cX9QFiLcrcesfzWIvMEUFYCcbCqTiUhZMitkcDe4uKnT2R5ru
+	kg0tcBZGTGm3/a5YOcy8SoOPdQJQ58kbXqBNXgxfJ/+1qTAQmhW4tuhDUyLKMsHqHp734K5jv6U
+	uFxDmZAjGof47Z0Msqo25ajbHvX3fbEdmvtmvyinJo50F69yAWXxaZXQAmmcF52wSHZ/jfBspOp
+	qQxktSLTYuoQMwNiIbCBi47t1jtp5fmkCsZFxetr7XoaZ6ELynsmwVZXxZtBIQuXIgGFJcJE/nH
+	IYa4Hx0IGTYnsYVWcJIN1JTKNkM1hymTxPiSq++QHLvEeremDLHXlCavifauByzf4ElNh4xRfNa
+	68/+Y71mIM/VIQso4SK+6DizcBhJgzuV7LYmkBNDUfC5JXKY6FuvLKpLPGIfxnRPIcmMX4Hbh1M
+	nx3sRiv6NLxBo4ndJjQ0GOcJUiEziURuQGODgvo/Ycyz4K5kzz8oaULVAHi4ifrq7ipXnQXFOc2
+	eODFSkBgAQpLbZ6GdsyqVdnXGljNQrz0c1YYS4vrg3xkTyNIVDSoaKilDzifdig34MoImUhdqQZ
+	Ip0ZgJOWHQw==
+X-Received: by 2002:a05:7022:ea8a:b0:1b5:3819:f8a with SMTP id a92af1059eb24-1b5569050demr31002026c88.38.1796023377334;
+        Sun, 29 Nov 2026 23:22:57 -0800 (PST)
+Received: from ?IPV6:2607:f598:b3da:290:d166:e547:104c:84c3? ([2607:f598:b3da:290:d166:e547:104c:84c3])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm67694270c88.11.2026.11.29.23.22.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 23:22:57 -0800 (PST)
+Message-ID: <8993f1fe-df8a-4ea1-a49d-80bbb4e1bca8@gmail.com>
+Date: Sun, 29 Nov 2026 23:22:54 -0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,52 +91,30 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Bozhen Peng <bozhenpeng93@gmail.com>
+Subject: Re: [PATCH v2] platform/x86: bitland-mifs-wmi: Support WUJIE15 PRO
+ HPT
+To: Mingyou Chen <qby140326@gmail.com>
+Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, W_Armin@gmx.de,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ platform-driver-x86@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <0da43a8c-1755-49fe-b8e2-403489297f06@gmail.com>
+ <fb4e0678-3028-463e-8a8c-1b680e40c4ee@gmail.com>
+ <8b31251f-cb67-4aef-bd93-d2bd43885be1@gmail.com>
+Content-Language: en-US
+In-Reply-To: <8b31251f-cb67-4aef-bd93-d2bd43885be1@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-https://bugzilla.kernel.org/show_bug.cgi?id=3D222044
+Hi Mingyou,
 
---- Comment #15 from Zhang Heng (zhangheng@kylinos.cn) ---
-Hi Piyush,
+> You could refine the patch within the quirks system by adding new quirk
+> items.
 
-Your analysis of the mic-mute LED is correct. The internal mic is the AMD
-ACP6x DMIC on a separate card, so PipeWire's software mute never touches the
-codec's analog Capture Switch. The audio-micmute trigger follows that codec
-switch, which boots muted, so the LED stays on regardless of the real mic
-state. This is not specific to 103c:8dc9.
+Thanks for the pointer! I've moved the HPT support to the quirks table
+and prepared v3. I'll send it separately and keep you copied.
 
-You don't need a kernel fixup for this though - the LED sysfs interface
-already does exactly what you're asking for:
-
-  echo none > /sys/class/leds/hda::micmute/trigger
-  echo 0   > /sys/class/leds/hda::micmute/brightness
-
-After unbinding the trigger, the LED no longer follows any capture switch;
-only writes to brightness change it. The GPIO callback still runs, so
-hardware control is unaffected. Putting these in an early udev rule gives
-you the "off at boot" default.
-
-Alternatively, to force the mic LED off through the control-LED layer:
-
-  echo off > /sys/class/sound/ctl-led/mic/mode
-
-I would not change the ALSA quirk. ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO is
-shared by several HP models, so changing its default trigger behaviour would
-affect all of them, not just 103c:8dc9. A per-SSID quirk would also be the
-wrong layer, since the symptom depends on the userspace sound server, not on
-the board ID.
-
-Your plan to do the sync in userspace is the right one: PipeWire (or the
-desktop layer) should write /sys/class/leds/hda::micmute/brightness when it
-mutes/unmutes the DMIC stream. No kernel change is needed for this SSID.
-
-One caveat: the audio-micmute trigger aggregates all capture switches
-carrying SNDRV_CTL_ELEM_ACCESS_MIC_LED, with "any unmuted turns the LED off=
-".
-The ASoC DMIC control doesn't carry that flag, so the HDA codec switch is t=
-he
-only one it sees. Fixing that properly would mean teaching the ASoC side to
-expose the flag too - a much bigger cross-subsystem change, not worth it for
-one board.
-
---=20
-You are receiving this mail because:
-You are watching the assignee of the bug.=
+Thanks,
+Bozhen
