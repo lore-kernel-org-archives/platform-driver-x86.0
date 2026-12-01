@@ -1,74 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124917;
-	b=14vOnmZ6UMqO9SmC/hsiYqC23SwlSW2Bmeh28W+HDZc84QPFak8ySBSf8OdXDhFGc12O
-	 kL/JWV1BqEk4XtHuxoPhhs2HADJBhIzZ0NTQEnVuUfdddPfgaU5F+P1fhN4TTKk+4nMKe
-	 MpalAJpSKsjrPUS4nT26w1F4c2Ejya1UdmgUagC9xXjctNAXam1OIMgwjoGzQyim7SjL3
-	 gqTNbfsoJFVcWKwIMDLy00a3ZzO5vXZw8Otqrx349NINMb5HLk8s/X19Qw2lhufZTRWgL
-	 HfpCoe3cf1475BBzyejvrfv8xrQTIF44CN7DtV9B0V7Iesg3M4PrwWcRKLRgpHZj6qg==
+	t=1796125159;
+	b=aiL/rCMcFepBeYoTdHnVGVM7ANZOc3Ksxk3ecZuXATg6++RaE1f3IFrodKBBZbRllqNo
+	 +2sDt4LYxPni6mMQ3nRSgDPzHqmNO8SEQo3JrNBETqDi+flptNZLKeAhoYwm8HIY1pOiH
+	 1CFDR0z4Jf6ESdCql++6gilXRuF6N6wGJx9B+Q2v18ql5UEcAHhRR/KV5zkWPFQZJN/UL
+	 tp6NVsWIxgQxTo4NX61Rjev74c/KJnglZsXA+X6RbApSbv+xN3eK2f9SYEZW2Z/C5g8p6
+	 tsgh4sEbGIoJHKn1WV9xfzCoxEwEjuy96NTS5vuDyB/zA3MuduDdrwQKIzuleDiKTdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124917;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=+BB03uDr1hq4OalhciSjP1NwDxaGKBf8zm1i2xZRX3k=;
-	b=yhTY7szpaioHRmD1OYHCvYyDYWDoL89f4StxtlTP1Sm1PR13uJSI6rx8XxwYF1yMdUoz
-	 QD/s4SF1SVXauVXl4N3ct1gl5XDepBlE4SPR2XQ3FJi8qjTodu0vQQi0/qxVtvGPpivQ5
-	 /HZTUOxs3wkeymR8HaxIG5VapzS6ceFumRsel997uQxTq3GFS6kJUBV17Asg9MgWvSaVL
-	 20qbGXYVRMJ6B9gKZYxaGH539yFjVVabEVZ421KsUHqR74C7Kf1UNc98n88ZFT64P5T+X
-	 tuShAPJRedsNEzCBaCUb0n+Ku7pxdzqejy9KD466inLjnIjtZQNow+O9gjDbAXfYONw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125159;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
+	bh=SkrUZF2/nFZAm/l/7d9l40c7stTGuSi3/jngkJWu2PE=;
+	b=TSUWy9TUP361FkrL2tas8BZk6ruVNhUbvIHeMG1AsFrZY6/hRfpj5EuuyJcXT19k/lZo
+	 MJipOTMnsMsZR3OpwvThffIUMzji9YGziiP1E7kEoGNdHUArnprbNLSaGzkSa/Yw0Vw+A
+	 9nlx/gAmg2CnCWpIdvIfYpu+54H2KbGY5DLOoqbi10D7YAvF8jHDqVSLt1H7HG2NFgAO1
+	 oy5Yy+QNLyl4NTPa5mrPv7eB8ImUnOlDwpZFb3WvQJUQAMHO1pG9HT/wqPYTy7UpyFp4+
+	 q3NT1A7ogyuz853vIPHeC5kkBqrsbR5O/vi24nB2ODsrCyOcKtQIECvfRnHnpeKDgmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GHtQRIOh;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dAr/JX7u";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B674606A31A
-	for <platform-driver-x86@vger.kernel.org>; Tue,  1 Dec 2026 11:35:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B674606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD9B606A31A
+	for <platform-driver-x86@vger.kernel.org>; Tue,  1 Dec 2026 11:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GHtQRIOh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796124916; x=1827660916;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=+BB03uDr1hq4OalhciSjP1NwDxaGKBf8zm1i2xZRX3k=;
-  b=GHtQRIOhG2OdJAaHxoW4w4OO3Q5FHpDw8L3MdOTOzJJG1SzhHMNAQbnz
-   JGrnQXAxDNjxQ+VwJ5KYc+8WyRZH0EO1p9bM2cUL0J9ftiXpFUpZ4+ZoN
-   AGeSvkwgc3M3555NakKEnKv59dnhXyZuqG7GYIFCQNfudbw2PuZbK0A+G
-   I/0itX3lSC7rKuK2hdwsjSTQzlm9a3uL5tXu5h20yLf+Lv+39Yq1gwVEZ
-   zN8klerZ/DQTjgD9f71w0+5iJQAyfd7XzTgATXc+BLg4oGpchwjwfvslT
-   Mn1TsVxE8caH0oV3tb0/5RrKUDkPIuttIu/2RJ1UJTqrDCsidAeuQzeqd
-   g==;
-X-CSE-ConnectionGUID: 6mnMjacXTk6AhwHJ95wR7w==
-X-CSE-MsgGUID: JbYoyZF8RS2VnpJTM+80BA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4996634"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4996634"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 03:35:16 -0800
-X-CSE-ConnectionGUID: YW+upISVQnG8aNjqXiNtYA==
-X-CSE-MsgGUID: LMF31KdnTqCUkon8hOAuNg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13029235"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 03:35:14 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 1 Dec 2026 13:35:12 +0200 (EET)
-To: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
-    Patil.Reddy@amd.com, mario.limonciello@amd.com
-Subject: Re: [PATCH v5 00/12] platform/x86/amd/pmf: Add 1AH_M80H support
-In-Reply-To: <20261130075225.3173698-1-Shyam-sundar.S-k@amd.com>
-Message-ID: <ec87a2da-e783-bf9d-dd17-15208850fd6a@linux.intel.com>
-References: <20261130075225.3173698-1-Shyam-sundar.S-k@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAr/JX7u
+Received: by smtp.kernel.org (Postfix) with ESMTPS id DD8241F0089A
+	for <platform-driver-x86@vger.kernel.org>; Tue,  1 Dec 2026 11:39:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796125158;
+	bh=SkrUZF2/nFZAm/l/7d9l40c7stTGuSi3/jngkJWu2PE=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=dAr/JX7uiAV3W09jJlNRwu4SZkUG1kdgfjSRAiTRmRTkOVx+V2IJXRg50xxu7lndw
+	 xdZjzbSLpuE53GbHqYq15URhwPITtpZw3MaSs7IlHg9M+ipBHj3djABKeONOmq7gzg
+	 ELmem2lcRpPau3FYk41Q6+8I9kxQOiAptor3BcZcc8Rwhrn4uA6XXeXsJ+WeNvJS33
+	 TGRtYXpLOF/2ALze6i3iX2si7PucH1AWljtukAU7mno2k4WA7kKyJQo1hQssO89YuB
+	 CvMghEbm0WFortVDH5XFkWriK4gmi9xf7JxI1W1n6RdxcH5z/+SfRglpGrJOYbwQug
+	 EIFlr2FN/pxmQ==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id DA482240040E; Tue,  1 Dec 2026 11:39:18 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: platform-driver-x86@vger.kernel.org
+Subject: [Bug 222044] hp-wmi: Mute and mic-mute LEDs not supported on HP
+ Laptop 15-fc0xxx (board 8DC9)
+Date: Tue, 01 Dec 2026 11:39:18 +0000
+X-Bugzilla-Reason: None
+X-Bugzilla-Type: changed
+X-Bugzilla-Watch-Reason: AssignedTo drivers_platform_x86@kernel-bugs.osdl.org
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: Platform_x86
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: neonblade018@proton.me
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: drivers_platform_x86@kernel-bugs.osdl.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: 
+Message-ID: <bug-222044-215701-it0IZzoIrB@https.bugzilla.kernel.org/>
+In-Reply-To: <bug-222044-215701@https.bugzilla.kernel.org/>
+References: <bug-222044-215701@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -78,105 +83,30 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 
-On Mon, 30 Nov 2026, Shyam Sundar S K wrote:
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222044
 
-> This series enables the PMF driver features on the 1AH_M80H platform.
-> 
-> Patch 1 fixes the clamping of the Q10 accumulator values.
-> Patch 2 stops sending the legacy DRAM address commands on 1AH_M80H.
-> Patches 3-4 move the static slider handling to per version ops and add
-> the 1AH_M80H static slider support as per APMF 2.03.
-> Patches 5-6 add per-platform TA ops and the signature size handling for
-> RSA4K and alternatively signed policy binaries.
-> Patch 7 uses the system state enum in the TA policy action code.
-> Patch 8 adds the Smart PC builder support for the new TA.
-> Patch 9 remaps the metrics table on resume.
-> Patch 10 passes the custom BIOS inputs to the TA on 1AH_M80H.
-> Patch 11 shares the TA policy apply code between the TA versions.
-> Patch 12 extends the custom BIOS inputs to 20 on 1AH_M80H (APMF 2.03).
-> 
-> ---
-> v5:
->  - Rebase on the latest review-ilpo-next
->  - New patch 1: use min() instead of min_t(u16, ...) in the Q10
->    accumulator helpers, which truncated the value before clamping (Ilpo)
->  - Patch 4: drop the fan index handling from the 1AH_M80H static slider,
->    the existing v2 static slider does not set it either
->  - Patch 8: report a TA init/enact failure as an error when the TEE call
->    itself succeeded, and pass the skin temperature in centidegrees
+--- Comment #18 from Piyush (neonblade018@proton.me) ---
+Hi Zhang,
 
-This looks better wrt. ops.
+I need to correct my comment 17. My test there was not clean: I still
+had an override (options snd-hda-intel
+model=3Dalc236-hp-mute-led-micmute-gpio) in /etc/modprobe.d, and I hadn't
+regenerated the initramfs, so I wasn't really testing your patch. I also
+posted the result before checking it properly. Sorry about that.
 
-Checking out sashiko's findings, there seems to be a bit more work to do.
+I've now redone it properly. I removed the override, regenerated the
+initramfs and booted 7.3.6-arch1-1 (the patch is in linux-7.3.y since
+Nov 10). With model unset, hda::mute and hda::micmute both exist and
+both follow the mute state (brightness 0 unmuted, 1 muted, for the
+speaker and the mic).
 
--- 
- i.
+So the patch works on a stock kernel with no override, and no further
+kernel change is needed. I also can't reproduce the mic LED staying on
+at boot on a clean setup, so please disregard my earlier analysis of that.
 
-> v4: https://lore.kernel.org/all/20261124075213.2317127-1-Shyam-sundar.S-k@amd.com/
->  - Rebase on the latest review-ilpo-next
->  - New patch 2: move the static slider handling to per version sps_ops (Ilpo)
->  - Patch 3: add the 1AH_M80H static slider support as a new set of sps_ops
->  - Patch 11: add apmf_get_custom_policy_ext() and read the SBIOS requests
->    through one helper so that the event handler has a single path (Ilpo)
->  - Pick Mario's Reviewed-by for patch 5
-> 
-> v3: https://lore.kernel.org/all/20261118143034.3566684-1-Shyam-sundar.S-k@amd.com/
->  - Rebase on the latest review-ilpo-next
->  - Patch 4: also handle policy binaries signed with the alternative
->    signing mechanism
->  - Pick Mario's Reviewed-by for patches 5 and 10
-> 
-> v2: https://lore.kernel.org/all/20261106164429.30738-1-Shyam-sundar.S-k@amd.com/
->  - Rebase on the latest review-ilpo-next
->  - Pick Mario's Reviewed-by
->  - Use ARRAY_SIZE() and rename the APTS state array to states[] (Ilpo)
->  - Use SZ_256/SZ_512 for the PSP header and signature sizes (Ilpo)
->  - Use max(), sizeof() of the destination, and a single update of the
->    previous sample in amd_pmf_get_smu_info_v2() (Ilpo)
->  - New patch 5: use enum system_state instead of literals (Ilpo)
->  - Keep allocating the metrics buffer on 1AH_M80H and only skip the
->    SET_DRAM_ADDR commands, the existing metrics paths still use it
->  - Keep the power source notifier registration unchanged, skip the
->    1AH_M80H slider update instead when the APTS defaults were not read
->  - Read the v2 TA layout in the util interface on 1AH_M80H
->  - Do not fail resume/restore when the metrics table remap fails
->  - New patch 10: add the custom BIOS inputs 11-20 of APMF 2.03
-> 
-> v1: https://lore.kernel.org/all/20261011100554.1841309-1-Shyam-sundar.S-k@amd.com/
-> 
-> Patil Rajesh Reddy (1):
->   platform/x86/amd/pmf: Abstract static slider handling through sps_ops
-> 
-> Shyam Sundar S K (11):
->   platform/x86/amd/pmf: Fix clamping of Q10 accumulator values
->   platform/x86/amd/pmf: Skip legacy DRAM address commands on 1AH_M80H
->   platform/x86/amd/pmf: Add 1AH_M80H static slider support
->   platform/x86/amd/pmf: Abstract TA dispatch through ta_ops table
->   platform/x86/amd/pmf: Get policy binary signature size from PSP header
->   platform/x86/amd/pmf: Use enum system_state for the TA system state
->     action
->   platform/x86/amd/pmf: Add Smart PC builder support for 1AH_M80H
->   platform/x86/amd/pmf: Remap metrics table on resume for 1AH_M80H
->   platform/x86/amd/pmf: Add custom BIOS input support for 1AH_M80H
->   platform/x86/amd/pmf: Share TA policy apply code between TA versions
->   platform/x86/amd/pmf: Add extended custom BIOS inputs for 1AH_M80H
-> 
->  drivers/platform/x86/amd/pmf/acpi.c    |  32 ++-
->  drivers/platform/x86/amd/pmf/core.c    |  38 ++-
->  drivers/platform/x86/amd/pmf/metrics.c |  20 +-
->  drivers/platform/x86/amd/pmf/pmf.h     | 328 ++++++++++++++++++++++++-
->  drivers/platform/x86/amd/pmf/spc.c     | 211 ++++++++++++++++
->  drivers/platform/x86/amd/pmf/sps.c     | 177 ++++++++++++-
->  drivers/platform/x86/amd/pmf/tee-if.c  | 261 +++++++++++++++++---
->  drivers/platform/x86/amd/pmf/util.c    |  83 +++++--
->  8 files changed, 1056 insertions(+), 94 deletions(-)
-> 
-> 
-> base-commit: 6fc627bda235ac5b6f43b5f784b81d6c2450ae5a
-> 
+Thanks again, and sorry for the noise.
 
--- 
- i.
-
+--=20
+You are receiving this mail because:
+You are watching the assignee of the bug.=
