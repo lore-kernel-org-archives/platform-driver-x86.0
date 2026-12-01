@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122664;
-	b=Scf/IX7jOAOKlEQOWrQ+wuysrDc6prNoto2ksX5iuGcG0muTo2krU8vgJ4UzAnzWsVVM
-	 69fnMnRx78V6DRc62OLJSZs2fH2iwW4T4gZPAxYt0kYzo+s5YE1aBlTuv+jN2Lalc9qrV
-	 VaxgUajB+K/lMjKvS/q9Qsxw9o4XkmY0OX1ilUABDeZyQc3AtgetuZnS9kOP2MuXReXU5
-	 vzGyT0QDuhTEl2JnOnuv6DEgf+xn6kM2xQiFsD9c/5OeA1aDaixyRh8hf2UExcgTtdKDA
-	 2bjZNaVLhg4o5/qsfKypzQ9baF5IUuWNQqTekuO4efIPi1rX69ONzNYpXghauaybEnQ==
+	t=1796123372;
+	b=z4diYjCQQfTcjrvxHkQk/e1U0Q0vX/aXnRH+E+VQxYtJUZrqLZkBL40RYXgJOJyC8dDo
+	 iGtiG2Oi8DSjq8GZceutS+lc76U70RfOwm0mY5YKKsAnwuCxFuPC2sRD+/S/H3is4zvdJ
+	 0AnHSGPB0H4sNFn2bb7dMxCkGr3mYgdAd89z6Tgqf8HTtGGf2yqkG77NqWqd2u2J2Hkzd
+	 GThrzHCRiN2Xzlg/L3nx9KR3Xjhmc4NccHJfRE1T72elehKDYymuMYRczlZzD6HjnuvkT
+	 vEvLacCie2JbixNQ7yrUOHdX7tHGVDkGQjGwqA61V70FzQRqS9fTWdRtA5t3Mk/nSMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123372;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
 	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=Csxem1Vw0Augd6v1vDbSBRu5WVLroD064yRHv+vjC9g=;
-	b=1bLdkrOBTYG4yvhPuzHArfs0paYscXu3ec0szR6PKHTUyt/YJlzPGNufmWsHcj/A7xvq
-	 cPgsghetB4HyaCSYlQkV04FGanxKuLzlp4ky2L+Fil7MDDrcs0KGj2eAKJayihV3cJOqV
-	 XHdz4qUbrbMw5MRb+xQMdUd21mS8dIU/vZivYESFDDaHMZjsmvy1/m+EwGrtkOyDlv89Y
-	 rsUrLoyZkoQK25bQYIrcn8Lahtp5CqTOp+aFNOvXbR4abzvOuliSf61mysVpxblFPRkWm
-	 Fpa3YowE4WAJ4Uime5x5ydewJcqO0Ew7Qulrr5JXHvJRRj9ciQ0YKZ2WcO93rTj5DkQ==
+	bh=Yk2Z8+UXzga9y8J8fNrKPahGBSrd35HqHsNWB0FgDbk=;
+	b=lmSK7I/z+tCVnqeHnI7+sI598lccpNiGkFC1qHTPop4Cs9DXID/lFXU6csVJbNIvpWkc
+	 FZIZJI558pzTu/Pw8oxA1dFCd2IbXGcTkQT49/54Q439EllZ9J5Mte+fGTWhyOTqJ2rEH
+	 kSjtJCtknmafn1Howc6QuKCMZyADB9rgDf1bPodeAKERRXL8KESDlg1TISMY8bi1Tall+
+	 W0RH/uQgD1suePlZ9plg8NESaBEa7uFve7GHtHo8SExOKTXLBqn5mOJtCC2cJbriWIL99
+	 7mOuCJi+YIABJvVVw7FnHVdisw4cXAXdeKlMZw1DZHJpFWfziJbmRKaeQKfi6uNpefg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ayzngc5F;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a5+G49Ux;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C4AD606A32D;
-	Tue,  1 Dec 2026 10:57:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C4AD606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 617FC606A31A;
+	Tue,  1 Dec 2026 11:09:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 617FC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ayzngc5F
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a5+G49Ux
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796122664; x=1827658664;
+  t=1796123371; x=1827659371;
   h=from:date:to:cc:subject:in-reply-to:message-id:
    references:mime-version;
-  bh=Csxem1Vw0Augd6v1vDbSBRu5WVLroD064yRHv+vjC9g=;
-  b=Ayzngc5FaOaNmyRwfdLQBjxAb/kJJs2dARQGgcwWKasazJtf1MT17Xqg
-   WBX3rRGp/VL8iXrEKkfgelTElXI/AsvalPp6NhcEgce3jNfTUVfdPRef6
-   jeunZY34AL5DxsXVbQSGjgNkezZlRgz1JDeysHWxziAB4LjZQZbpVUPFM
-   auhguCLiozoNTmSQkR7vNWnBoAj3BGz/asz86DgrHMI20BWctvzAGyTg9
-   pcZVl0zud55OWFeitNsFBAZNwoo3W9T/c1hscvIJOnPNtZS97dJYnhvjG
-   QIfkFc3AqzbuNT+E9+EwSOSYxd0XF74xbrgTI19uxrDBF2lzpCSUPruRh
-   g==;
-X-CSE-ConnectionGUID: ngz+cExMT9COX9gCBw/U1Q==
-X-CSE-MsgGUID: IA+fa1OeToO6Ag1IIpiuZw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="5060374"
+  bh=Yk2Z8+UXzga9y8J8fNrKPahGBSrd35HqHsNWB0FgDbk=;
+  b=a5+G49UxW0gWZeUkw9vevvodsOtW9Mq3a3naRx6MGCGvlLlvZahuClqX
+   YU694DmhhQwkeorjeVBFgZ4c3rxb24s8UsGBraMz7i0BuvW4hdKYoE3qQ
+   80tsNZ9mtXYDWE7QM5E5V7vwwbs42swXnqv5lhrOZ0ZLr8/FO/yse3z/N
+   8JMi9bCJiSAfLaoCiGjtRFX0GIamDN2eKdr/6VLfXIMCfIQ3c8/+cAHiU
+   JCxGdko1zgJHQhr3PSNqDgCxuas6mKD67TbJ0WxlFIgxUccCjZwzj/ETY
+   X4PRSar0ewnCKKthojLL52H6jItsr2feIG6Cp/OV5I1BVYL5cYVztj5LA
+   Q==;
+X-CSE-ConnectionGUID: lgVXM/OcRBWEzKVwJnAT2g==
+X-CSE-MsgGUID: O5A4Z6ijQYOE6J1jgeKcHw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4847391"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="5060374"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:57:43 -0800
-X-CSE-ConnectionGUID: rgNiQ9fXTU+NmOgKHgVAZQ==
-X-CSE-MsgGUID: s4hZhDLXTKST8IhL5KdE0w==
+   d="scan'208";a="4847391"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 03:09:31 -0800
+X-CSE-ConnectionGUID: p3BAjkGcSuWv24up0Mxxuw==
+X-CSE-MsgGUID: zSlXboiaSiCfrRjDZZi4nQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13184678"
+   d="scan'208";a="13615301"
 Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:57:41 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 03:09:29 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 1 Dec 2026 12:57:37 +0200 (EET)
+Date: Tue, 1 Dec 2026 13:09:25 +0200 (EET)
 To: Fuwei Xie <12313607@mail.sustech.edu.cn>
 cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
     LKML <linux-kernel@vger.kernel.org>, 
     =?ISO-8859-15?Q?Eren_=D6zen?= <erenozen@protonmail.com>, 
     Zheng Shuyang <yhshzh0@gmail.com>
-Subject: Re: [PATCH v4 2/5] platform/x86: huawei-wmi: bind the Huawei method
- device
-In-Reply-To: <F4EE7D34C4C37A5E+20261130101218.243426-3-12313607@mail.sustech.edu.cn>
-Message-ID: <1a1e7f60-2bdd-3423-787c-6c6fa601b157@linux.intel.com>
-References: <20261130101218.243426-1-12313607@mail.sustech.edu.cn> <F4EE7D34C4C37A5E+20261130101218.243426-3-12313607@mail.sustech.edu.cn>
+Subject: Re: [PATCH v4 3/5] platform/x86: huawei-wmi: use the sized WMI method
+ interface
+In-Reply-To: <067B78B9700CD975+20261130101218.243426-4-12313607@mail.sustech.edu.cn>
+Message-ID: <7973c2e9-19c3-9a70-c337-b9136e356175@linux.intel.com>
+References: <20261130101218.243426-1-12313607@mail.sustech.edu.cn> <067B78B9700CD975+20261130101218.243426-4-12313607@mail.sustech.edu.cn>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -85,204 +85,265 @@ Content-Type: text/plain; charset=US-ASCII
 
 On Mon, 30 Nov 2026, Fuwei Xie wrote:
 
-> Bind the method GUID on the WMI bus and give its platform device the
-> bound wdev for method calls. Unregister the platform device before the
-> method driver releases the binding. Keep the platform sysfs location
-> and the input-only path on machines without the method GUID.
+> Let the WMI core unpack method replies and require enough bytes for
+> the common header. Hold the mutex across both attempts. A retry status
+> may arrive without any command data, so validate each successful query
+> against the fields its caller needs. Scan only bytes actually returned.
 > 
-> Allocate platform state on probe and unwind previously registered
-> input handlers if a later input device fails to register.
+> Keep the raw debugfs dump on the device-based ACPI interface so it can
+> display the original object types.
 > 
 > Signed-off-by: Fuwei Xie <12313607@mail.sustech.edu.cn>
 > ---
->  drivers/platform/x86/huawei-wmi.c | 109 ++++++++++++++++++++----------
->  1 file changed, 75 insertions(+), 34 deletions(-)
+>  drivers/platform/x86/huawei-wmi.c | 170 +++++++++++-------------------
+>  1 file changed, 59 insertions(+), 111 deletions(-)
 > 
 > diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-> index 559731d15..690bd0abc 100644
+> index 690bd0abc..209066260 100644
 > --- a/drivers/platform/x86/huawei-wmi.c
 > +++ b/drivers/platform/x86/huawei-wmi.c
-> @@ -60,6 +60,7 @@ struct huawei_wmi_debug {
->  };
+> @@ -151,101 +151,42 @@ static const struct dmi_system_id huawei_quirks[] = {
 >  
->  struct huawei_wmi {
-> +	struct wmi_device *wdev;
->  	bool battery_available;
->  	bool fn_lock_available;
+>  /* Utils */
 >  
-> @@ -156,7 +157,7 @@ static int huawei_wmi_call(struct huawei_wmi *huawei,
->  	acpi_status status;
+> -static int huawei_wmi_call(struct huawei_wmi *huawei,
+> -			   struct acpi_buffer *in, struct acpi_buffer *out)
+> -{
+> -	acpi_status status;
+> -
+> -	mutex_lock(&huawei->wmi_lock);
+> -	status = wmidev_evaluate_method(huawei->wdev, 0, 1, in, out);
+> -	mutex_unlock(&huawei->wmi_lock);
+> -	if (ACPI_FAILURE(status)) {
+> -		dev_err(huawei->dev, "Failed to evaluate wmi method\n");
+> -		return -ENODEV;
+> -	}
+> -
+> -	return 0;
+> -}
+> +/* Both HWMI reply formats start with four reserved bytes and a status. */
+> +struct hwmi_reply {
+> +	u8 reserved[4];
+> +	u8 status;
+> +	u8 data[];
+> +};
 >  
->  	mutex_lock(&huawei->wmi_lock);
-> -	status = wmi_evaluate_method(HWMI_METHOD_GUID, 0, 1, in, out);
-> +	status = wmidev_evaluate_method(huawei->wdev, 0, 1, in, out);
->  	mutex_unlock(&huawei->wmi_lock);
->  	if (ACPI_FAILURE(status)) {
->  		dev_err(huawei->dev, "Failed to evaluate wmi method\n");
-> @@ -880,25 +881,36 @@ static const struct wmi_device_id huawei_wmi_events_id_table[] = {
->  
->  static int huawei_wmi_probe(struct platform_device *pdev)
+> -/* HWMI takes a 64 bit input and returns either a package with 2 buffers, one of
+> - * 4 bytes and the other of 256 bytes, or one buffer of size 0x104 (260) bytes.
+> - * The first 4 bytes are ignored, we ignore the first 4 bytes buffer if we got a
+> - * package, or skip the first 4 if a buffer of 0x104 is used. The first byte of
+> - * the remaining 0x100 sized buffer has the return status of every call. In case
+> - * the return status is non-zero, we return -ENODEV but still copy the returned
+> - * buffer to the given buffer parameter (buf).
+> - */
+> +/* Return the number of command data bytes copied, or a negative errno. */
+>  static int huawei_wmi_cmd(u64 arg, u8 *buf, size_t buflen)
 >  {
-> -	const struct wmi_device_id *guid = huawei_wmi_events_id_table;
-> +	const struct wmi_device_id *guid;
-> +	struct wmi_device **method = dev_get_platdata(&pdev->dev);
->  	int err;
+>  	struct huawei_wmi *huawei = huawei_wmi;
+> -	struct acpi_buffer in;
+> -	size_t len;
+> -	int err, i;
+> -
+> -	in.length = sizeof(arg);
+> -	in.pointer = &arg;
+> +	struct wmi_buffer in = { .length = sizeof(arg), .data = &arg };
+> +	int i;
 >  
-> +	huawei_wmi = devm_kzalloc(&pdev->dev, sizeof(*huawei_wmi), GFP_KERNEL);
-> +	if (!huawei_wmi)
-> +		return -ENOMEM;
-> +
-> +	huawei_wmi->wdev = method ? *method : NULL;
->  	platform_set_drvdata(pdev, huawei_wmi);
->  	huawei_wmi->dev = &pdev->dev;
+> -	/* Some models require calling HWMI twice to execute a command. We evaluate
+> -	 * HWMI and if we get a non-zero return status we evaluate it again.
+> -	 */
+> +	guard(mutex)(&huawei->wmi_lock);
+>  	for (i = 0; i < 2; i++) {
+> -		struct acpi_buffer out = { ACPI_ALLOCATE_BUFFER, NULL };
+> +		struct wmi_buffer out;
+> +		size_t len;
+> +		int err;
 >  
-> -	while (*guid->guid_string) {
-> -		if (wmi_has_guid(guid->guid_string)) {
-> -			err = huawei_wmi_input_setup(&pdev->dev, guid->guid_string);
-> -			if (err) {
-> -				dev_err(&pdev->dev, "Failed to setup input on %s\n", guid->guid_string);
-> -				return err;
+> -		err = huawei_wmi_call(huawei, &in, &out);
+> +		err = wmidev_invoke_method(huawei->wdev, 0, 1, &in, &out,
+> +					   sizeof(struct hwmi_reply));
+>  		if (err)
+>  			return err;
+>  
+> -		union acpi_object *allocation __free(kfree) = out.pointer;
+> -		union acpi_object *obj = allocation;
+> -
+> -		if (!obj)
+> -			return -EIO;
+> -
+> -		switch (obj->type) {
+> -		/* Models that implement both "legacy" and HWMI tend to return a 0x104
+> -		 * sized buffer instead of a package of 0x4 and 0x100 buffers.
+> -		 */
+> -		case ACPI_TYPE_BUFFER:
+> -			if (obj->buffer.length == 0x104) {
+> -				// Skip the first 4 bytes.
+> -				obj->buffer.pointer += 4;
+> -				len = 0x100;
+> -			} else {
+> -				dev_err(huawei->dev, "Bad buffer length, got %d\n", obj->buffer.length);
+> -				return -EIO;
 > -			}
+> -
+> -			break;
+> -		/* HWMI returns a package with 2 buffer elements, one of 4 bytes and the
+> -		 * other is 256 bytes.
+> -		 */
+> -		case ACPI_TYPE_PACKAGE:
+> -			if (obj->package.count != 2) {
+> -				dev_err(huawei->dev, "Bad package count, got %d\n", obj->package.count);
+> -				return -EIO;
+> -			}
+> -
+> -			obj = &obj->package.elements[1];
+> -			if (obj->type != ACPI_TYPE_BUFFER) {
+> -				dev_err(huawei->dev, "Bad package element type, got %d\n", obj->type);
+> -				return -EIO;
+> -			}
+> -			len = obj->buffer.length;
+> -
+> -			break;
+> -		/* Shouldn't get here! */
+> -		default:
+> -			dev_err(huawei->dev, "Unexpected obj type, got: %d\n", obj->type);
+> -			return -EIO;
 > -		}
-> +	for (guid = huawei_wmi_events_id_table; *guid->guid_string; guid++) {
-> +		if (!wmi_has_guid(guid->guid_string))
-> +			continue;
+> +		struct hwmi_reply *reply __free(kfree) = out.data;
 >  
-> -		guid++;
-> +		err = huawei_wmi_input_setup(&pdev->dev, guid->guid_string);
-> +		if (!err)
-> +			continue;
-> +
-> +		dev_err(&pdev->dev, "Failed to setup input on %s\n", guid->guid_string);
-> +		while (guid != huawei_wmi_events_id_table) {
-> +			guid--;
-> +			if (wmi_has_guid(guid->guid_string))
-> +				huawei_wmi_input_exit(&pdev->dev, guid->guid_string);
-> +		}
-> +		return err;
+> -		if (*obj->buffer.pointer && !i)
+> +		/* Some machines require a second call after a nonzero status. */
+> +		if (reply->status)
+>  			continue;
+>  
+> -		if (buf)
+> -			memcpy(buf, obj->buffer.pointer, min(buflen, len));
+> +		len = min(buflen, out.length - sizeof(*reply));
+> +		if (len)
+> +			memcpy(buf, reply->data, len);
+>  
+> -		return *obj->buffer.pointer ? -ENODEV : 0;
+> +		return len;
 >  	}
 >  
-> -	if (wmi_has_guid(HWMI_METHOD_GUID)) {
-> +	if (huawei_wmi->wdev) {
->  		mutex_init(&huawei_wmi->wmi_lock);
+>  	return -ENODEV;
+> @@ -319,21 +260,22 @@ static void huawei_wmi_leds_setup(struct device *dev)
 >  
->  		huawei_wmi_leds_setup(&pdev->dev);
-> @@ -921,7 +933,7 @@ static void huawei_wmi_remove(struct platform_device *pdev)
->  		guid++;
->  	}
->  
-> -	if (wmi_has_guid(HWMI_METHOD_GUID)) {
-> +	if (huawei_wmi->wdev) {
->  		huawei_wmi_debugfs_exit(&pdev->dev);
->  		huawei_wmi_battery_exit(&pdev->dev);
->  		huawei_wmi_fn_lock_exit(&pdev->dev);
-> @@ -936,14 +948,46 @@ static struct platform_driver huawei_wmi_driver = {
->  	.remove = huawei_wmi_remove,
->  };
->  
-> -static __init int huawei_wmi_init(void)
-> +/*
-> + * Keep the platform device and its existing userspace paths on both
-> + * method-capable and older event-only machines.
-> + */
-> +static struct platform_device *legacy_pdev;
-> +
-> +static int huawei_wmi_method_probe(struct wmi_device *wdev, const void *context)
+>  static int huawei_wmi_battery_get(int *start, int *end)
 >  {
->  	struct platform_device *pdev;
+> -	u8 ret[0x100];
+> -	int err, i;
+> +	u8 data[0xff];
+
+Now this was interesting change, I've no idea what's going on.
+
+...Piling up unexplained changes does not get you anywhere.
+
+...Also, it would be nice to name magic numbers with defines.
+
+> +	int len;
+>  
+> -	err = huawei_wmi_cmd(BATTERY_THRESH_GET, ret, sizeof(ret));
+> -	if (err)
+> -		return err;
+> +	len = huawei_wmi_cmd(BATTERY_THRESH_GET, data, sizeof(data));
+> +	if (len < 0)
+> +		return len;
+> +	if (len < 2)
+> +		return -ENODATA;
+>  
+> -	/* Find the last two non-zero values. Return status is ignored. */
+> -	i = ARRAY_SIZE(ret) - 1;
+> -	do {
+> -		if (start)
+> -			*start = ret[i-1];
+> -		if (end)
+> -			*end = ret[i];
+> -	} while (i > 2 && !ret[i--]);
+> +	/* The threshold pair can be followed by zero padding. */
+> +	while (len > 2 && !data[len - 1])
+> +		len--;
+> +	if (start)
+> +		*start = data[len - 2];
+> +	if (end)
+> +		*end = data[len - 1];
+>  
+>  	return 0;
+>  }
+> @@ -612,24 +554,24 @@ static int huawei_acpi_fn_lock_set(int on)
+>  
+>  static int huawei_wmi_fn_lock_get(int *on)
+>  {
+> -	u8 ret[0x100] = { 0 };
+> -	int err, i;
+> +	u8 data[0xff];
+> +	int len;
+>  
+> -	/* Newer models: use direct ACPI \GFRS method */
+>  	if (acpi_has_method(NULL, "\\GFRS"))
+>  		return huawei_acpi_fn_lock_get(on);
+>  
+> -	/* WMI fallback */
+> -	err = huawei_wmi_cmd(FN_LOCK_GET, ret, 0x100);
+> -	if (err)
+> -		return err;
+> +	len = huawei_wmi_cmd(FN_LOCK_GET, data, sizeof(data));
+> +	if (len < 0)
+> +		return len;
+> +	if (!len)
+> +		return -ENODATA;
+>  
+> -	/* Find the first non-zero value. Return status is ignored. */
+> -	i = 1;
+> -	do {
+> -		if (on)
+> -			*on = ret[i] - 1; // -1 undefined, 0 off, 1 on.
+> -	} while (i < 0xff && !ret[i++]);
+> +	if (on) {
+> +		const u8 *state = memchr_inv(data, 0, len);
+> +
+> +		/* -1 undefined, 0 off, 1 on. */
+> +		*on = state ? *state - 1 : -1;
+
+It apparently was like this earlier, but this should be cleaned up with 
+named defines and switch/case.
+
+Is this even equivalent to the old code? Is *on written at all if there's 
+0 (= off as per the comment)?
+
+> +	}
+>  
+>  	return 0;
+>  }
+> @@ -741,19 +683,25 @@ static void huawei_wmi_debugfs_call_dump(struct seq_file *m, void *data,
+>  	}
+>  }
+>  
+> +/* The raw debugfs dump also prints the original ACPI object types. */
+> +static acpi_status huawei_wmi_debugfs_call(struct huawei_wmi *huawei,
+> +					   struct acpi_buffer *in, struct acpi_buffer *out)
+> +{
+> +	guard(mutex)(&huawei->wmi_lock);
+> +	return wmidev_evaluate_method(huawei->wdev, 0, 1, in, out);
+> +}
+> +
+>  static int huawei_wmi_debugfs_call_show(struct seq_file *m, void *data)
+>  {
+>  	struct huawei_wmi *huawei = m->private;
+>  	struct acpi_buffer out = { ACPI_ALLOCATE_BUFFER, NULL };
+>  	struct acpi_buffer in;
 > -	int err;
 >  
-> -	huawei_wmi = kzalloc_obj(struct huawei_wmi);
-> -	if (!huawei_wmi)
-> -		return -ENOMEM;
-> +	pdev = platform_device_register_data(NULL, "huawei-wmi", PLATFORM_DEVID_NONE,
-> +					     &wdev, sizeof(wdev));
-> +	if (IS_ERR(pdev))
-> +		return PTR_ERR(pdev);
-> +
-> +	dev_set_drvdata(&wdev->dev, pdev);
-> +	return 0;
-> +}
-> +
-> +static void huawei_wmi_method_remove(struct wmi_device *wdev)
-> +{
-> +	platform_device_unregister(dev_get_drvdata(&wdev->dev));
-> +}
-> +
-> +static const struct wmi_device_id huawei_wmi_method_ids[] = {
-> +	{ HWMI_METHOD_GUID },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(wmi, huawei_wmi_method_ids);
-> +
-> +static struct wmi_driver huawei_wmi_method_driver = {
-> +	.driver.name = "huawei-wmi-method",
-> +	.id_table = huawei_wmi_method_ids,
-> +	.probe = huawei_wmi_method_probe,
-> +	.remove = huawei_wmi_method_remove,
-> +};
-> +
-> +static __init int huawei_wmi_init(void)
-> +{
-> +	int err;
+>  	in.length = sizeof(u64);
+>  	in.pointer = &huawei->debug.arg;
 >  
->  	quirks = &quirk_unknown;
->  	dmi_check_system(huawei_quirks);
-> @@ -954,37 +998,34 @@ static __init int huawei_wmi_init(void)
+> -	err = huawei_wmi_call(huawei, &in, &out);
+> -	if (err)
+> -		return err;
+> +	if (ACPI_FAILURE(huawei_wmi_debugfs_call(huawei, &in, &out)))
+> +		return -ENODEV;
 >  
->  	err = platform_driver_register(&huawei_wmi_driver);
->  	if (err)
-> -		goto pdrv_err;
-> +		return err;
+>  	union acpi_object *obj __free(kfree) = out.pointer;
 >  
-> -	pdev = platform_device_register_simple("huawei-wmi", PLATFORM_DEVID_NONE, NULL, 0);
-> -	if (IS_ERR(pdev)) {
-> -		err = PTR_ERR(pdev);
-> -		goto pdev_err;
-> +	if (wmi_has_guid(HWMI_METHOD_GUID)) {
-> +		err = wmi_driver_register(&huawei_wmi_method_driver);
-> +	} else {
-> +		legacy_pdev = platform_device_register_simple("huawei-wmi", PLATFORM_DEVID_NONE,
-> +							      NULL, 0);
-> +		err = PTR_ERR_OR_ZERO(legacy_pdev);
->  	}
-> +	if (err)
-> +		platform_driver_unregister(&huawei_wmi_driver);
-
-The old rollback path was better than this.
-
-Armin, is this legacy_pdev approach what is supposed to be used?
-
-> -	return 0;
-> -
-> -pdev_err:
-> -	platform_driver_unregister(&huawei_wmi_driver);
-> -pdrv_err:
-> -	kfree(huawei_wmi);
->  	return err;
->  }
->  
->  static __exit void huawei_wmi_exit(void)
->  {
-> -	struct platform_device *pdev = to_platform_device(huawei_wmi->dev);
-> +	if (legacy_pdev)
-> +		platform_device_unregister(legacy_pdev);
-> +	else
-> +		wmi_driver_unregister(&huawei_wmi_method_driver);
->  
-> -	platform_device_unregister(pdev);
->  	platform_driver_unregister(&huawei_wmi_driver);
-> -
-> -	kfree(huawei_wmi);
->  }
->  
->  module_init(huawei_wmi_init);
->  module_exit(huawei_wmi_exit);
->  
-> -MODULE_ALIAS("wmi:"HWMI_METHOD_GUID);
->  MODULE_DEVICE_TABLE(wmi, huawei_wmi_events_id_table);
->  MODULE_AUTHOR("Ayman Bagabas <ayman.bagabas@gmail.com>");
->  MODULE_DESCRIPTION("Huawei WMI laptop extras driver");
 > 
 
 -- 
