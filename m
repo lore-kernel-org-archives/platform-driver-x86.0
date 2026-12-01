@@ -1,79 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130233;
-	b=C1EimzP/hTC5fhvQ52EMSR1IxQ2gTn8yIPF8cis+xE9sGpoXDBeU2PG8AKfOrgapKYOa
-	 khuo6OPQDG7ZtBzf0WqOZIAJCZSdXhVzll2j+QnTOxBSK/SnP1nW8A9xH7e+6zedqEnFW
-	 dATkGrrbko1RjM+0Ic+HrUtu6DAHhrATAPcF4puRchebilIgR6hbf/wzO97Vcyhby1RFh
-	 /2IeSDuHmPkxxlJZYmhc7446oWxumyEwdJDDPSQjmHdMM73nnOI4634ChC21tbkz1jfr+
-	 XcBruw6dNygVuMRVMu6dtLhLYX/9sowavOZhlsXIOUi0pAm1KbEcQCsyPR3/e5aSieg==
+	t=1796130281;
+	b=QvrgCrsRv9TmA6XvSJLljtjB5Wly+QFYwFBZhZx2W5lzgQ/lj+1UVFMy5gKNpnn/iBxp
+	 BxT1fo5YSb0mL0doy/G7BI+EmG8LmbVCUN8746zbKro7Bk2QgOV9cKZFSYY3vgBYg8En/
+	 0UkihMlZp1oZ6QYqLhXxPglvD8/2mDjJ24bpfh2IJzZzKJEoHAnVx/5bnZ5kbK9DmPc0A
+	 xmwAmbsDdF7nRsQwzUMifMwRZweM8tU0linW095XrK1xryj3KYOYCjgVj6n7pHr+op7/7
+	 aWH8zvJnN3QKuQhNJAmHx2JZllsGkVfW1Q4WN1OnYyLgsyv3f8qlMdnguSMUylN960A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130281;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
 	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=fT5AOmGaIj0A55xt5JaXyFoX6aqAINtrFMEh4rqXiEA=;
-	b=sIUTT1AdphVLjBRDcTzeIlM4yNBoczbdFLYtDtUpVKEVHouzetTwAP4S73fQzACMp91a
-	 uvK4olddz/f7MVLJk5nGRbb9je8TEehuOJ/O42V7+OtGPxMeLK1O/wk6QvvSsNU3HknEJ
-	 Zgdxl+ad0WgDOB62LZtz3pCYlAMFzxCcZiDPStiEfidubPXB1xltue8wc+UwrgFFHReD6
-	 D8E3k1XVDi+WV6xMG4fJxcc30uEujnEp37lx5Dn+qBj00MvuJNVnhYjxTLxBiHKemne9a
-	 Tt/sMI8tiZPkQFAL6l3zlRRdlJct9SamAPVT+PBWJiQH2Orl7uNcpw+5KLj27Chb5PA==
+	bh=Eq0x0L/KWjl/1I1bXVjz0jZWsZlSI6K2qUL2odUMvtw=;
+	b=fbmRBTIfrQg3VdM2qI3iafEEUcD7MOjoo9CAWdrOy1Ioo0nsuughnziZugzaEWx/uzwq
+	 HZZ8xvmS9K3mO3XAZ7QBXyS61X/EuSCw60EWMp7iljJfcFnw3wckIGwyodb8fDzphxSF2
+	 GiWLsw8S/77W8v3Ojw8ExHJ0UtPYwQhNQWoP5tHel7D9GYN7Ho0gu915O3dQAslg5Stup
+	 2gm1WzSQKbeEvkpEw2PlkiRHnJA8BbDy1X+QWgQNo9dV7AFvaBQW23OahDzM4T4G9Nv3k
+	 g6Mi2sR0cTdC6SUgWuIA5Z3WsyY7galJRV7vD+8HKC7PcDyQkAkkEYYXCeiIz0zBO1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Wx6uQ/H/";
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+fzLvsK;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0EA5606A325;
-	Tue,  1 Dec 2026 13:03:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0EA5606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B20C606A31A;
+	Tue,  1 Dec 2026 13:04:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B20C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wx6uQ/H/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+fzLvsK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796130232; x=1827666232;
+  t=1796130281; x=1827666281;
   h=from:date:to:cc:subject:in-reply-to:message-id:
    references:mime-version;
-  bh=fT5AOmGaIj0A55xt5JaXyFoX6aqAINtrFMEh4rqXiEA=;
-  b=Wx6uQ/H/8RqxBYNAbh40Nde1+Zolx+TmgcnYStJfhBk4CS+DyIif47t/
-   ZHmxFEuVeVJ29BhoEHZwmtdkHmPuAMFRPSplPEsLFOO68pmHwGnUX+f7x
-   3poynKy23fpW5MfE0mqtUCGQZvvKp1rClRrSSJFyW5wwA+lOmOFUSb1t7
-   FwL3Fx2IdfYYPk80Syrs9epmHuyEQUCp427Mbnbn3xtqL4/+EAo8ZGiUf
-   T2wJPNwYH6qYIynugHX9p11dgl/5VtD9EnGr8eYxzcOmFDGksqTHcnYUI
-   rMFzZ3c1dN6GpP+eqq5+gC5gGZWfWvEHPop62B2hNx+nrBYSvEybaJ5Zz
-   g==;
-X-CSE-ConnectionGUID: a6sejrY9TUeVijIPip6Ycw==
-X-CSE-MsgGUID: wx3KFe3yRIqT+455yvwixQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4857748"
+  bh=Eq0x0L/KWjl/1I1bXVjz0jZWsZlSI6K2qUL2odUMvtw=;
+  b=A+fzLvsK+vUZMQGe9tS70f7ZovN7C3+X9r0zKZ8shepQwbSx13PggKUe
+   WTytJ6GiwFcEoDGeabwmFJkgce/DEJCr4vvjQsjdvxbmOnvX3hfXVCYo4
+   au9MfCznD4gT19vxki9A33DmT62wasYikaP/1kaiHjqQwT0p/3NceoJ25
+   1a5H/QmcffopAkxN6VyIhVWhuHtXIwW7cCQt0OGApK8HHAOKRGDNzvAm/
+   n/OuIsP49Y3hRMCizc4pS06vtEwFmQb9bNqYRpwRd0sjMV5eni7zSrdxP
+   9xXyGtjmmzPeHGYAlmw1KrOXA2VfCCZXJ7v8ln2nZforgDgqvpH9KaugE
+   Q==;
+X-CSE-ConnectionGUID: P42amMToRT+HEftG59FnLg==
+X-CSE-MsgGUID: EONLW9iPRruRMLVSnk3Tqg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5009983"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4857748"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:03:52 -0800
-X-CSE-ConnectionGUID: D7fuseHFQPGJexvZNyjd8A==
-X-CSE-MsgGUID: eZWFqrE6SCGTI3dhCDwRmA==
+   d="scan'208";a="5009983"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:04:40 -0800
+X-CSE-ConnectionGUID: gEDjoRVTRtaxuQQdsbIERQ==
+X-CSE-MsgGUID: iAUiVyZ4Q9Gl6mkkmyia8Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13466173"
+   d="scan'208";a="4694071"
 Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:03:48 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:04:35 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 1 Dec 2026 15:03:44 +0200 (EET)
-To: Punnay Sharma <punnaysharma805@gmail.com>, 
-    Arnav Kapoor <kapoorarnav43@gmail.com>, Rong Zhang <i@rong.moe>, 
-    Mark Pearson <mpearson-lenovo@squebb.ca>
-cc: Hans de Goede <hansg@kernel.org>, Ike Panhc <ikepanhc@gmail.com>, 
-    "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-    Stuart Hayhurst <stuart.a.hayhurst@gmail.com>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] platform/x86: ideapad-laptop: Do not warn if KBLC reports
- no backlight
-In-Reply-To: <20261107140700.16036-1-punnaysharma805@gmail.com>
-Message-ID: <43b41d16-499f-b3bb-82f3-ea82f7ea99db@linux.intel.com>
-References: <20261107140700.16036-1-punnaysharma805@gmail.com>
+Date: Tue, 1 Dec 2026 15:04:31 +0200 (EET)
+To: Qiling Zhu <kmatzkaczor244@gmail.com>
+cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+    "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+    Hans de Goede <hansg@kernel.org>, 
+    Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
+    ibm-acpi-devel@lists.sourceforge.net, Lee Jones <lee@kernel.org>, 
+    Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+    linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com, 
+    Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
+Subject: Re: [PATCH v5 5/6] platform/x86: thinkpad_acpi: Detect auto-mode
+ capability via MLCG
+In-Reply-To: <20261130131252.80436-6-kmatzkaczor244@gmail.com>
+Message-ID: <1992233b-7204-65c2-191b-ae3c47eda227@linux.intel.com>
+References: <20261130131252.80436-1-kmatzkaczor244@gmail.com> <20261130131252.80436-6-kmatzkaczor244@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -85,72 +88,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Sat, 7 Nov 2026, Punnay Sharma wrote:
+On Mon, 30 Nov 2026, Qiling Zhu wrote:
 
-> On probe, the driver asks KBLC for the keyboard backlight type and
-> warns about any result other than 0x5 or 0x7.
+> MLCG bit 20 indicates whether the EC supports the auto mode of the
+> keyboard backlight (0 = manual levels only, 1 = auto mode available), as
+> defined by the firmware.
 > 
-> The LOQ 15IRX10 with an RGB keyboard returns 0x1. Its KBLC sets bit 0
-> in every result, and sets bit 2 for the type query only if the EC field
-> GZ35 is 0. On this model GZ35 is not 0, and a separate USB controller
-> (048d:c693) drives the keyboard lights. So 0x1 means that KBLC controls
-> no keyboard backlight, but the driver logs on every boot:
+> Record it in tp_features.kbdlight_auto, for use when registering the
+> auto-mode trigger in a subsequent change.
 > 
->   ideapad_acpi VPC2004:00: Unknown keyboard type: 1
-> 
-> Add KBD_BL_NONE_TYPE for 0x1 and do not warn about it.
-
-Hi all,
-
-Given what Punnay says above about BIT(0) and what Arnav's device reports 
-[1], does the BIT(0) have anything to do with the backlight type? If not, 
-why are we using that bit while reporting an error about unknown backlight 
-type?
-
-[1] https://lore.kernel.org/all/20261126073107.765676-1-kapoorarnav43@gmail.com/
-
---
- i.
-
-> Tested on a Lenovo LOQ 15IRX10 (BIOS R3CN44WW).
-> 
-> Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
+> Link: https://lore.kernel.org/r/CABxCQKuEP5wMSstO0MK1MhaqXTKrPhUSN3V2mrE_42j4cXsXZQ@mail.gmail.com
+> Signed-off-by: Qiling Zhu <kmatzkaczor244@gmail.com>
+> Reviewed-by: Rong Zhang <i@rong.moe>
+> Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
 > ---
-> KBD_BL_NONE_TYPE is placed last to avoid a conflict with Rong Zhang's
-> pending keyboard backlight series.
+>  drivers/platform/x86/lenovo/thinkpad_acpi.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
 > 
-> The same warning appears on other models, e.g. LOQ 15AHP10 [1] and
-> Legion 5 Pro 16ACH6H [2].
-> 
-> [1] https://lore.kernel.org/all/3f03931e7eafcb1781ca3cf922e588ab57caadcf@lavx.hu/
-> [2] https://github.com/johnfanv2/LenovoLegionLinux/issues/336
-> 
->  drivers/platform/x86/lenovo/ideapad-laptop.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-> index fcb5ed7035f5..eb4158bed264 100644
-> --- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-> +++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-> @@ -148,6 +148,7 @@ enum {
->  #define KBD_BL_QUERY_TYPE		0x1
->  #define KBD_BL_TRISTATE_TYPE		0x5
->  #define KBD_BL_TRISTATE_AUTO_TYPE	0x7
-> +#define KBD_BL_NONE_TYPE		0x1	/* No backlight through KBLC */
+> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> index 764b1efa6..c81f36775 100644
+> --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> @@ -363,6 +363,7 @@ static struct {
+>  		TP_HOTKEY_TABLET_USES_GMMS,
+>  	} hotkey_tablet;
+>  	u32 kbdlight:1;
+> +	u32 kbdlight_auto:1;
+>  	u32 light:1;
+>  	u32 light_status:1;
+>  	u32 bright_acpimode:1;
+> @@ -5105,6 +5106,9 @@ static struct ibm_struct video_driver_data = {
+>  /* EC level that selects the auto mode for the keyboard backlight */
+>  #define TPACPI_KBD_LIGHT_AUTO_LEVEL 3
 >  
->  #define KBD_BL_COMMAND_GET		0x2
->  #define KBD_BL_COMMAND_SET		0x3
-> @@ -2246,7 +2247,7 @@ static int ideapad_check_features(struct ideapad_private *priv)
->  			} else if (val == KBD_BL_TRISTATE_AUTO_TYPE) {
->  				priv->features.kbd_bl = true;
->  				priv->kbd_bl.type = KBD_BL_TRISTATE_AUTO;
-> -			} else {
-> +			} else if (val != KBD_BL_NONE_TYPE) {
->  				dev_warn(&priv->platform_device->dev,
->  					 "Unknown keyboard type: %lu",
->  					 val);
-> 
-> base-commit: c339f4010dea8b0d754f84ace70cd1b089878ef8
+> +/* MLCG bit that indicates whether the EC supports the auto mode */
+> +#define TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT 20
+> +
+>  /*
+>   * Cached EC level, including TPACPI_KBD_LIGHT_AUTO_LEVEL.  All state
+>   * tracking compares EC levels; the auto mode is translated to a
+> @@ -5189,6 +5193,9 @@ static bool kbdlight_is_supported(void)
+>  	}
+>  
+>  	vdbg_printk(TPACPI_DBG_INIT, "kbdlight MLCG returned 0x%x\n", status);
+> +
+> +	tp_features.kbdlight_auto = !!(status & BIT(TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT));
+
+Why the BIT() isn't in the define?
+
+> +
+>  	/*
+>  	 * Guessed test for keyboard backlight:
+>  	 *
 > 
 
 -- 
