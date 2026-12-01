@@ -1,75 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136606;
-	b=3WOVmxV/bdbc2KyLH65Q4nawquOqQsjnZ3CcKZLs5qoJlP1BsIEUjelwd35loAzAuP5X
-	 uya5w6K5Lo3XOwcajySXr0V+V1O79j7lcITqfPZsOM3EDprb5imc/fTkc2GElWOnMC1ok
-	 8znar2sKB2TwX3SchKTr1ROPLfTSIZ9d4J0NUPWKeuhzxc3ocYlTQzuYBBqQ+KIIuKCvz
-	 n7Go5A04XK4FGkAYw5KqMMVkADdhvZwHUrF1kmSZkoFIQwetLpw/NzE4+G0bR3AyXVsGr
-	 f7AEukZy/eJb/8Dtx2yAMnKbAWGiTrO3AiF7w/h/A+hkdtCRh5RfhfdyWn63yDrQE3Q==
+	t=1796136615;
+	b=h44zE7QbKKSxcz1629wgJ6SXu1U4o0lgqh41S4LAa0LhQeyEl7CWqOWNWlOn0hqMtslJ
+	 OMXMSVxXSDar5AX0HRz2ZgCyRClxq9g5ThWg1KRyXgmZpXalcmoibX6g0ZjDOh2kRDNKQ
+	 g8T7YoMTqsNdth/vyUVgXn+9IslswTy/TMebe2pqBQagodIfmWcdd6fBlyKfQ3WN5jd5V
+	 DyNSaUavZyouYJ3e9uJpClMzNI1aEyZFavU+PKrc6S25poFcWF7F5oaYCa/x1HLiH5mkp
+	 sYXM2rfXHqrlEv2dYAB0URyASJTDP0f1n5LJzKGdV+O6Qz82urPeeYrH7+0w1br6tYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136615;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=Dj0L94iVnCgocjCdD4U4oVJXTqe/m5vgJe7/O6Z+VzE=;
-	b=Z8UbcEYQbaPJQIObD3iSzdEFstz0teI0VNyiXmS68P5ED5FzKrblFkoEAQI1EmHbL3X1
-	 IZ73sENAcT7Tv0Tf94sADulvlIKoWbDM03N1z4N7B4iYcq/JQvZYNaqxzRNd9nLeQrfmj
-	 I0xJEnLuJwA9m5GVRcTXCI/roiGZqH/59wOkDcx0Tdj/xXFIg7WtOlk6mSsaSl+MMqbZX
-	 lzVkS/fuxHgq7c/PpIfUQ0I0h/4FCRXUp504Bi3EvMH7pOnLscb0pEF0DJ2nNQL8pk+P4
-	 x6TfXsU4FH0XS2ZKq/yMVT5zT/xQeteRn2w/7FRtqRfLtByeZ5BTPUxQnYkt8z0IYjA==
+	bh=6LhXIBSNNU0yBgrLZYcHFqA0sEiUEKDuyapvZ6p9Wc8=;
+	b=n6G89h+2CCkPJIoRbsSYfi4UvtEc6LrndwKqgdPLVXipdhuzXLwvTZHuuekRkBLse4oL
+	 yvS2UzdSs29jouFALvo11UxK/2XUyJmkMp6sff+hUa8CYuQsIVh2o1XhhQ6vyEf5NJnIa
+	 YBueJh3RAWII1sEHhco/ZTxb58q5H7Ji9WjND/0wNUe0fHnCs3DZEXDMrKbfvL2xDqIBe
+	 AoXWI/DD76HCRNZNZJ5UgnxIJq5Okz1OrhmXqeZJP2yLh0/hDAbA8/MUiIgON3F2dEEMV
+	 EUhLR3XmR4DQoo5VDbAACR7pXjGjaiOksngms0W40qbgnsQCto1ypG8PL1rfjVAgSbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vp+smIVe;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C2Wzl5BK;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678F0606A33A;
-	Tue,  1 Dec 2026 14:50:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 678F0606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E06606A320;
+	Tue,  1 Dec 2026 14:50:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0E06606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vp+smIVe
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C2Wzl5BK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796136606; x=1827672606;
+  t=1796136615; x=1827672615;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=Dj0L94iVnCgocjCdD4U4oVJXTqe/m5vgJe7/O6Z+VzE=;
-  b=Vp+smIVeGcEInF/elRrVz1b/xrf9J1ZNAfc3zE0Zq/b69EnBlHys2Q2/
-   1NmAHpFwfE77RfDNtom8ps/OZRqvV8K6dvqLNmEkBfo0xKqOhnCPgL9xw
-   EeIl3Cnp/uSG6CkAQjszE39T0fQClRI6c3Z6JyMAP22Oe1ECdMgylR9BU
-   wCUb+vpWinHIJCdlLL4aEravCvpfljsKDFF6hlV6Grmcl5rh6dkkHWN+y
-   NiipTp/b43IrdIup1b2mtrCmX47xo60uCDRhY3lxxCWVb7N6i4W0uaZQS
-   6/rn/ZsLVfV3vatILKZY4NlTUKRw6KF0habBTMjH+8cSG5IfJH63ri2cT
-   Q==;
-X-CSE-ConnectionGUID: 9/gyRfjEQiePvPmdXCiH3A==
-X-CSE-MsgGUID: w7iQDb14S6GoOwQSdZKNGA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5058831"
+  bh=6LhXIBSNNU0yBgrLZYcHFqA0sEiUEKDuyapvZ6p9Wc8=;
+  b=C2Wzl5BK6JpE8NeGNR0kYfBARRhosCj7ibFlwLJKKAkwCvpYY4KOdJam
+   tb95L/KalREPb5dI64MwY4B22DB6i9CGebXP8uwBEdBadqTWGVAEAg4ft
+   H8ATWz0JSsJdHbeyKSGS/0/RSqMDN9x85a2AJKrwcOGSLTkg3pEhGuFw8
+   nj7cc1wHV0HH3uFOZ7a/KlM8sabX/WdI1aKpKsJsSXa4jD1cJMxGVAd/N
+   726EgbibvVxcskwA+7FAxIjGUpJWzdAm9f+VLAZ6UOZNei+AxYm7Edy6C
+   tx9k6mqZZFOvwl4wrejYicXqY4RLsv9gb1pJ6XvW/sAHhtGsiScKEw9tb
+   w==;
+X-CSE-ConnectionGUID: 1+zDO0veTBSFQiaXDm3OyQ==
+X-CSE-MsgGUID: tOrPWjDUT7mYD0X9rkmCnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4922499"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="5058831"
+   d="scan'208";a="4922499"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:50:06 -0800
-X-CSE-ConnectionGUID: EBUgBSFLTOGKkrTZU063ew==
-X-CSE-MsgGUID: qd/2KlGaQimaAI6VoAb5WQ==
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:50:15 -0800
+X-CSE-ConnectionGUID: u1kpSWXeTSSgNIlpawSOrg==
+X-CSE-MsgGUID: ua68JeZRT5StpyeebkGPmg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13201642"
+   d="scan'208";a="13201681"
 Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:50:04 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:50:11 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: hansg@kernel.org, Artem Novak <artem122novak@gmail.com>
+To: Matthew Garrett <mjg59@srcf.ucam.org>, 
+ =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+ Hans de Goede <hansg@kernel.org>, Darren Hart <dvhart@linux.intel.com>, 
+ Gabriele Mazzotta <gabriele.mzt@gmail.com>, Rosen Penev <rosenp@gmail.com>
 Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261127043245.132189-1-artem122novak@gmail.com>
-References: <20261127043245.132189-1-artem122novak@gmail.com>
-Subject: Re: [PATCH 1/2] platform/x86: intel_ips: remove trailing
- whitespace
-Message-Id: <179613659891.15932.125122553270821584.b4-ty@b4>
-Date: Tue, 01 Dec 2026 16:49:58 +0200
+In-Reply-To: <cover.1795747885.git.rosenp@gmail.com>
+References: <cover.1795747885.git.rosenp@gmail.com>
+Subject: Re: [PATCH v4 0/3] platform/x86: dell-laptop: Fix keyboard
+ backlight and charge threshold handling
+Message-Id: <179613660537.15932.2378308775762490720.b4-ty@b4>
+Date: Tue, 01 Dec 2026 16:50:05 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,10 +86,19 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Thu, 26 Nov 2026 22:32:44 -0600, Artem Novak wrote:
+On Thu, 26 Nov 2026 18:53:35 -0800, Rosen Penev wrote:
 
-> Remove the trailing whitespace from the comment in
-> update_turbo_limits().
+> Three fixes for dell-laptop: keyboard backlight timeouts that overflow
+> during unit conversion were silently accepted, an unread keyboard state
+> was used at init when the SMBIOS call failed, and the charge end
+> threshold was parsed with kstrtouint() into an int.
+> 
+> These patches were developed with the help of an AI coding assistant
+> (Claude Opus 5.5): it reviewed the drivers, found the issues and drafted
+> the fixes and changelogs. I reviewed every change and I am responsible
+> for them.
+> 
+> [...]
 
 Thank you for your contribution, it has been applied to my local
 review-ilpo-next branch. Note it will show up in the public
@@ -99,10 +111,12 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/2] platform/x86: intel_ips: remove trailing whitespace
-      commit: b72c359abd1e8fc14bc85ee1f12628006cd60ba0
-[2/2] platform/x86: mxm-wmi: remove trailing whitespace
-      (no commit info)
+[1/3] platform/x86: dell-laptop: Fix keyboard backlight timeout overflow
+      commit: 61d5a22f76c28a2fd26df9dee2ec726ed79e9946
+[2/3] platform/x86: dell-laptop: Don't use an unread keyboard state at init
+      commit: aa730072d1bedd6766136a9b1f2600e2d0441ca5
+[3/3] platform/x86: dell-laptop: Make the charge end threshold unsigned
+      commit: 268f771ee350a4e758b2eaaa558e51282b7c07ee
 
 --
  i.
