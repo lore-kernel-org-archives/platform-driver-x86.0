@@ -1,75 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136576;
-	b=npwb1lfRhbzWE7dT38nFElM+J4F3YjgPzoRJJ0nUfeeQ/KFHkXcmlrmmomyBqG6+nA8a
-	 iclmcT7f0GgADCMkZmm/83XAzehVpCfc0cYibEVr34GiQETnloR3spW5TquoSy1BL5Lra
-	 9hRCGTswGpOxYaQVsOHqcknpZRQ7euSGdgI78WOGMSStcRZicOlrWGUSTM0xMiTO32jB9
-	 UaZLzzvCGfVmbNxEYXTSuF9D8JieyX09dvPll/Df+O9khrAHn3970zrjAuymKhX1ZZce3
-	 7ZgMhtpfsYr4iU+M/wh1wTejsHqiWYm5DxaTVK3T9+VDCwzaZLAwtriHcfvSc7q++lw==
+	t=1796136583;
+	b=ZGMRX36WdwoLjIjpI16uZJLlB+VkI0Jr64FA9RmKW7HbHkGrF4momhyT6Jbu+M1FA0Y5
+	 iGYjR5ZfCsR09VVcn4MZB6+r4SmCHs9tl3OrWLOFUEgvFPa9MS2fPVtUykbORebOdGma+
+	 SAYtA9LXgyRJo7UVyk4XPAOR8SKafvOQ/f3s2Ac9iipMy5DNzsdg7U4RpX+dwWept8bk1
+	 SNWCiR/8MfuMopXiVlRSxV3736cyuqE/IhgdwjqqlJK99Jhre/0muFFfrdMdhvRGrvxr4
+	 RcpdU2l3fyiB+kpx6m4jlOteztRB0czdiTQJPoFzZCsy1BzlQP2k2GCvjr9v5eCyXWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136576;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136583;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=TTsaF+SGlhjmT2mo7qYCIIj5InmSsAu2VqJ7J8QhIWE=;
-	b=107JdNSSVGUbwdl8Fv1yGe73+EOU9e5DKgQKE0BmQ6+gpT7gcotVEWev9OLILcMBZeeF
-	 Ign7WIm5R0yAx8gAfMNkgFrPzQrxsJtgsIE4ehcWbKOWslrNtVlN+P1uNPb5RR1Kf0WUh
-	 +48IPWvfgNCTv7FcLhInt8xK/++GitDhr+qjXWMFPoJj+TbZQ0Eqwexk1mwVI98L58gV5
-	 /bB0OvLSSFM7eEI50UGDlpuJqfZzUNv6hpjmCU+yDzvZebybd4qKBxz9cFqt5S9TdpQvF
-	 MpRSkrv80gkUq9kkS7XYbHbSCEypZMm0FTdO5fXDgVv2a/1pSuTe8C9edITO/xk4Gdg==
+	bh=FnhIvGIJMM5a6NiNas0+KuEeHCOQCEGZFWYukrscR4Q=;
+	b=v1Dbeqs4/1up5+JGWTdxPy5DaqsmsGZfikIajmDZ/n2SxYEpCZNCqS+osanlplOZgNOD
+	 QcThXkvWiY5gXzExmgPX8Zsi/JhkQE79hxkxb7itWdMAGPhFimXKOuuSm7c4EkyHzvhlx
+	 wfpurXOqLAfy2Xs/JjyN2LWnxWkU4WILvjUdzsEbj+gds2+duhUx0iSDqY8SbL5u1q8gz
+	 q4gPUrO9yBzHPyfV41ZsTDC/w/ZUbEs9FvmqUaFGhKCPdapX1NgdCHdOGKFWB1i7aZCuz
+	 3s007/GVdqGci1AiPUWxhtrx0I6wUjX9o1GlJncycrHPrZaHEeQYsZbyWrssd2Jt9iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="XNiiJ/V8";
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k8gc97Vw;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89F6606A31A
-	for <platform-driver-x86@vger.kernel.org>; Tue,  1 Dec 2026 14:49:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A89F6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5CD606A32F;
+	Tue,  1 Dec 2026 14:49:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A5CD606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XNiiJ/V8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k8gc97Vw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796136575; x=1827672575;
+  t=1796136584; x=1827672584;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=TTsaF+SGlhjmT2mo7qYCIIj5InmSsAu2VqJ7J8QhIWE=;
-  b=XNiiJ/V8MkevZ4ILKIED5Kbk2/lQ/gpuRwmERL1Tpee4e1jGEg3l44Vz
-   voCkmAmrg4ujkAFhh9D8oQmGSbnMN7xnZ06TMLTTRBfGRTWiNiqKMtjsY
-   WC4ShygI2/L54SWWaHR3sFeggzD3Z+evMZ2aJRhoD6MtVSFr/kheSF61x
-   JpCJvTsHvCK9B1zo2LzaW4CKsOXdl5fyrtxp3vKtjhgEnBCtoJbl7JMEi
-   61yhdrwa4E91LzTWYvZv8LY7dDdYXyvcZZQBvajRuoRmjQ/PQIugc2y2+
-   d78kufVCJ7PCmiaRn6edvlMk+NA2JWx/7V6YJUHkdGN/R3QxfM02cMxry
-   Q==;
-X-CSE-ConnectionGUID: WE9PlfAKTGSwGoTF61DLrg==
-X-CSE-MsgGUID: sUQLs2kXSvOTij90sTwn5g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5019085"
+  bh=FnhIvGIJMM5a6NiNas0+KuEeHCOQCEGZFWYukrscR4Q=;
+  b=k8gc97Vwihduj+ulFcv7vLaTY0iQVc7g3Xr1DQlB0ZnYjF8BpOnrp+XJ
+   MrtS56/vKltPmZsoUSdrAG4JozI89tMIIY8YULOKThU7YR2Jf5omi0nzv
+   GMr8CtygUZeVtsjK43q7BbdIli75BMo0Qkgj3hZUzu/cgI3CuBxJVPGUa
+   MYZ2sxxbaHB4i/CLjdAGlOT/aGcIqVZ4YVSz0qYfYmRPuJKgy02klLQGX
+   OC0cxT1kgmkuaYVyrAIwMEV/WjD5wWtLNkvB1mxF1inhjwAtJ6VfUCJDo
+   WMLiVw/IsN+jVtnlfg80XHsz1Cfz3POyAbutFSkReL8P6vYvBhADatE2P
+   g==;
+X-CSE-ConnectionGUID: RT1uEwNZQnCzJV1hbXhZTQ==
+X-CSE-MsgGUID: 2E46O1Y4QqOO956nTfpHZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5022455"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="5019085"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:49:35 -0800
-X-CSE-ConnectionGUID: k5k7ttEuQcmLsgUV09Z1gQ==
-X-CSE-MsgGUID: xI8LqMa8QN6LEj4EJlrRbg==
+   d="scan'208";a="5022455"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:49:43 -0800
+X-CSE-ConnectionGUID: hCQfx/JqT7qXhkx1Tfqi4w==
+X-CSE-MsgGUID: nF16gy1vQwq4jdQlCRwVOg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="14985040"
+   d="scan'208";a="4710178"
 Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:49:32 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:49:40 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: hansg@kernel.org, Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Cc: platform-driver-x86@vger.kernel.org, Patil.Reddy@amd.com, 
- mario.limonciello@amd.com
-In-Reply-To: <20261130101958.3655850-1-Shyam-sundar.S-k@amd.com>
-References: <20261130101958.3655850-1-Shyam-sundar.S-k@amd.com>
-Subject: Re: [PATCH 0/2] platform/x86/amd/pmf: Fix use-after-free on unbind
-Message-Id: <179613656716.15932.4241087828038335690.b4-ty@b4>
-Date: Tue, 01 Dec 2026 16:49:27 +0200
+To: hansg@kernel.org, 
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ kapoorarnav43@gmail.com
+In-Reply-To: <20261129194445.2805447-1-srinivas.pandruvada@linux.intel.com>
+References: <20261129194445.2805447-1-srinivas.pandruvada@linux.intel.com>
+Subject: Re: [PATCH v2 0/2] platform/x86/intel-uncore-freq: Fix error
+ handling
+Message-Id: <179613657443.15932.9685369279798547777.b4-ty@b4>
+Date: Tue, 01 Dec 2026 16:49:34 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,15 +85,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Mon, 30 Nov 2026 15:49:56 +0530, Shyam Sundar S K wrote:
+On Sun, 29 Nov 2026 11:44:43 -0800, Srinivas Pandruvada wrote:
 
-> This series fixes two use-after-free issues in the PMF driver that can be
-> hit when the driver is unbound while a user is still active.
+> While reviewing the driver code with AI models, identified a few corner
+> cases during the device probe and removal paths where error handling and
+> resource cleanup were insufficient or improperly ordered.
 > 
-> Patch 1 fixes amd_pmf_get_npu_data(), which is exported to the amdxdna
-> driver and keeps using the PMF device after unbind.
-> Patch 2 fixes the util layer ioctl, which uses the device pointer of an
-> already open file after unbind.
+> v2:
+>  In patch 2/2: Use scoped guard
 > 
 > [...]
 
@@ -106,10 +107,10 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/2] platform/x86/amd/pmf: Fix use-after-free in amd_pmf_get_npu_data()
-      commit: 5ae4773f18323b0eb6107c61a40611e3c5f2edc5
-[2/2] platform/x86/amd/pmf: Fix use-after-free in amd_pmf_set_ioctl()
-      commit: 852e2e5d6e94bfacd7f4522b51a84d0dae2e77d7
+[1/2] platform/x86/intel-uncore-freq: Don't remove entries which are not added
+      commit: c956f3d0163740b72f829136a377f0922d5908ae
+[2/2] platform/x86/intel-uncore-freq: Fix deadlock when removing attributes
+      commit: b2d3d971f9e6b8c109dc62cb956dcc05fbb408ba
 
 --
  i.
