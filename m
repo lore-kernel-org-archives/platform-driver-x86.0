@@ -1,78 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119367;
-	b=TH4KxR0UjX6/iccMBYfIGC41pub/Uxv4yUiQpGwODj1O4CFhgjcIELNCGodB49l2+hh2
-	 rc7eObtkxNT4WiDkdYSsszG7ril0GjuiChRB+hAFWtPGAB0qNFc3Y8hOryOZXFRpysHIW
-	 Nc2e0534fSo7f2vV8bu7htRQauayA48Z/7/ysQ9HONknBWjJZA805EEigDSHc1x7qQvaI
-	 c+dQ9Sf7qLQbusIdBPmquVlnbsyFtdWL+fDOhk9T4lq4UfDvdqYsPrb0QfInYr/4zZTLP
-	 rHLnm+xp69gSdXFTU7GlLMjsugE4HjnuKl+yTt4NX286ew9YxscCJQffqZ8qWMpNavw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119367;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=AmFt/ay/4V1+fDxJYJ7dKgxau4NXw/uQAEtMOjZvy2Y=;
-	b=Q3WFQ3C2IE7vNjwo/j6x8f5gvG+hJnvpGoRDfVXUXuVhHlbt0yWlNDEViSWDpDrEkxWE
-	 1HrbuOVYFKtELWjvEHDMmksyjHutSuOBKNQhYpu07oOOaEkN8g2tLRa5e7EOMgnR9hFVP
-	 La8/jvxjDZ8HnFY60WuXWLimd2FxWG/jOc0It0Gu6O59hYTnO1cxusDdgeKkqHkBLShoV
-	 1/D8xCkM6gOg7xZyAYY5d9CG4WXkS2rRylCbkAxFx8G5MXlBwGgxafPcWJF/+y/e2sQdw
-	 2wJTEHo+pTmYxQp7OTUYWI2xKEc7NIFsfgbXgCsLpgXFwFlnzfmclAnmH4/aZ+vJ/wg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SrUHz+6n;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796121088;
+	b=n7RbXze44X2FIJ8m7//pz6zxg3Cplh6n7aWB32XbzUpXqEjnL1qaOqh8ShJxMZ4nkrMV
+	 9RO+0exe4uP38IuH2BovW3vIMkzJXopZ5XwWE7F5DG92otqxF/LthSAIUjtQ9dWy8FKRB
+	 1GCdclIqBcsIpvmbxWoJDJQ/2V5S8PhSPkaQIXUNPydwbQJw3IbNV/k7dZsZRS1AhYxhU
+	 8vAqtu0lI34wHuE+cHkKk9L192r/aJQMbtWzY+n7XL5PjqasOypLxQJVPS2acPQRLgY9Q
+	 9VGe6KxCXlEbmCeEekCQG1wiGKskAL49odRubceU+a5JDFP7e4qIKry3n1ITH9JB6TA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121088;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=8VAc0DwSXgxHs8JpDcnPtPL4p6iPRbi8S87sk3g4ZMI=;
+	b=vt3Lo+5KJXJRB9hszsxf30Ce8O5cZUijTOnmcqAzC+CUmSz2i5cv7bvPun15xHS614Ml
+	 C/2Le+fSI+BmnOHLG3Ky+4klLBjTzx4CgdPw6RVxde39CZwSur9KJgsfVAf6ZfmXqJN34
+	 g6YRh0HGn5M5IskarbjUdQ6jdN/DR1DipZppFGNj6wDYRGxPVlkLwsN5dr8BeihFJzqiG
+	 7dB2V0AUa0IAMB+NwX3zyzCuQfaaZUpysFU/oovahye4oE+LzvtD8pYGvvqJGBpkRYEf+
+	 C1bBPCtP51IdxHPqPir+sxb8DldGAPeKhDFEq72FcpXDJ27UMEmENxZ2ZzMbqxz8gNQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=E8ZFau+R;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.50
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013050.outbound.protection.outlook.com [40.107.201.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0545D606A320;
-	Tue,  1 Dec 2026 10:02:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0545D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D2D1606A31A;
+	Tue,  1 Dec 2026 10:31:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D2D1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SrUHz+6n
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796119367; x=1827655367;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=AmFt/ay/4V1+fDxJYJ7dKgxau4NXw/uQAEtMOjZvy2Y=;
-  b=SrUHz+6nbqdOtrulwd3/WQTEeiTkfFX3agGHOgS7cvYCdFfQkbVPi0BT
-   uVPrvt8BzqvE8Pk2e427/Sm4gdxIlrlIHq2od7UPFtAkPVsYpnCndhrvR
-   Fwb0rfrbu+IP20Pm0FepBRitLccwSGMhSREg5y9YXqIUaSVrBnimdzsMp
-   hfThjuIZkE4p5PYis7kQ3bR0p3fafIqVmWOIq/l0LbsQEI+irKIZ3fb5I
-   Ku+mTJe5xAYjqLHH8E7x1Xnj58b2FmyViS3ZBsuTLsFi98XmIwHT994yN
-   60Ypt3hvnitMi2NBS4l5LLEuJhgcgXDbiN4tIMjTd1sC0+n5btfYdV98+
-   Q==;
-X-CSE-ConnectionGUID: H8qch8TxRreUht6V6i+Z3w==
-X-CSE-MsgGUID: ea93B2wWRraoUtQM8v3ZBw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4841845"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4841845"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:02:46 -0800
-X-CSE-ConnectionGUID: m7Uevx1tRG6MBAa4Sco/JQ==
-X-CSE-MsgGUID: IXTBokS7S8mjcvzHG8CSeQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13363048"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:02:42 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 1 Dec 2026 12:02:38 +0200 (EET)
-To: Vishnu Sankar <vishnuocv@gmail.com>
-cc: Hans de Goede <hansg@kernel.org>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    "Derek J . Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
-    Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
-    Huang Wei <huangwei@kylinos.cn>, platform-driver-x86@vger.kernel.org, 
-    ibm-acpi-devel@lists.sourceforge.net, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] platform/x86: thinkpad_acpi: Fix fan speed reporting
- on X9 Gen 1
-In-Reply-To: <20261201002430.75063-1-vishnuocv@gmail.com>
-Message-ID: <cfdefe1a-011e-2528-e00e-5aaf89a7d9a9@linux.intel.com>
-References: <20261201002430.75063-1-vishnuocv@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=E8ZFau+R
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lAP6+D63ZFzV6lznHaw8Tz7OFnYV1/wKX75c5JH6okX9pt6A4TNqVr7oL831ononPuHveqO5IleeAiKtbQiV5UArtDpcezccA2EaC8v5YEZkYqb6+xtcYjdRJcjd/++Dbl4oT75onQ9sAoSnjOtoWr5ru6vncD5j848dExe395CHhhaiPZEV1wLmikNk++YD+ZKOyvosS60qKQPNVBIY3YFjdfpgUNHaO63weoivc2TCw0RpSiOGccXH2YNsyIP3yXwjRX4CXfdKsAccvovNfNqmhdZVwO1mIGzZXwv/RRyeYUU1aNhR6COd4T4/zQgC4Ha4fxlImnBYb6lBetnRpw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8VAc0DwSXgxHs8JpDcnPtPL4p6iPRbi8S87sk3g4ZMI=;
+ b=h0pdz8q5Id94qxNW+3m+gmD9XiQh4CHrT8zSMOuD0YXs1J9PlwGyZ7mDQ1UBuvkZxbIpzGVwP9CFHCr2gK+OQQaHI2LOq2SMShkw2ABv7bdds/fyuJS/Kt82KYpZJtVMfKZ71meatIeeNkt1M8L3EbouMAC8jq5Kd5jaT0MFXOuuVAIKzn+j7/61Iz7mT8iQvAjrktTko3rzUmMM3ro42RaYNS6Wsy8T92i32opCwA14atChnM2sic9PxcBq2tvVLBslPnOucej2BcgJuOHTjkk9vUR133+Zt6jE9xjIKGRxNMGBhUoo5Ym9xMjW37DUUZlAfN4rbsIWB/qoGyepww==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=linux.intel.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8VAc0DwSXgxHs8JpDcnPtPL4p6iPRbi8S87sk3g4ZMI=;
+ b=E8ZFau+RrwVSVdPNxveLsxF+FK7iW6DkWfgETVbQOasqmEm3yamqjXtougl3JzAU+TKyDbBN461PEaz1WnuZBzKW7TcGtRzMd+dV7jQQq1ppuuxf0StecxbTEgCW0RNEuEpwRCiW+T+zj/ET8DHn2SlYQQr2DJD7/sn9qn3Fw54=
+Received: from BL1P223CA0013.NAMP223.PROD.OUTLOOK.COM (2603:10b6:208:2c4::18)
+ by LVUPR12MB999138.namprd12.prod.outlook.com (2603:10b6:408:39e::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 10:31:24 +0000
+Received: from IA0PEPF00000044.namprd04.prod.outlook.com
+ (2603:10b6:208:2c4:cafe::68) by BL1P223CA0013.outlook.office365.com
+ (2603:10b6:208:2c4::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
+ Dec 2026 10:31:24 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ IA0PEPF00000044.mail.protection.outlook.com (10.167.249.167) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 10:31:23 +0000
+Received: from dcsm-trdripper1.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 04:31:22 -0600
+From: Muralidhara M K <muralidhara.mk@amd.com>
+To: <ilpo.jarvinen@linux.intel.com>
+CC: <mario.limonciello@amd.com>, <platform-driver-x86@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Muralidhara M K <muralidhara.mk@amd.com>
+Subject: [PATCH v3 1/2] platform/x86/amd/hsmp: Validate num_args before the fd-mode gate in hsmp_ioctl_msg()
+Date: Tue, 1 Dec 2026 16:01:01 +0530
+Message-ID: <20261201103102.601993-2-muralidhara.mk@amd.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201103102.601993-1-muralidhara.mk@amd.com>
+References: <20261201103102.601993-1-muralidhara.mk@amd.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -82,230 +106,74 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PEPF00000044:EE_|LVUPR12MB999138:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0be73713-a2ed-4453-6319-08df4f963f93
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|36860700016|1800799024|23010399003|22082099003|18002099003|11063799006|10067099003|56012099006|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261021121427099003|261009223027099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	/rIeAJGQtZPU0EYGTyg9oVYh0oDJsjMHpTB6MsiCWbNBENIWfM/bMPFNQ/9LgbUwmuDuoMi/NL61usQvuI0EyVJ/q86d9OwTN9nKJCJNnz4oFHjDQnqVtUDvT/+NEBal16JEqtTPYtxCWatVH1wnyoXZTLWR/SIrErAJzTC1sBbme+tBygWN6cN2nC+aLoHwz6FqeSZf/vgZiNIJT0nhaCiP5mQOlVDv/JClofnuNgsKZWTWnEBmMDsJ20Yls6XklGD5AOq1R3SGGHBRnPsvtCFChuxSV37Ocdr/DLzbwZG7o7Y2yuHKOFMdwPhp7gysxwbPRcxGLmt/MtdR52PRu0ted+1GH27TeO1X+sZqx3wpDpj/Tp+JqWkc1AahyobEqU22BZW3IECKt1WybMFsGjWLpHKjUQ3hcNhrz567W2BHzm2cSIMTitxonERVyBckbF8rfv3wukAZ70YZyuzjzlBTYEeMOM3arJAAGYRFLO1ghHSiAQEzgz3Lzv8rQgjWqMj0OvviUfH562hQjPYAw7q5Z8ul4vGfFwFDUX8eHRRLMq1qwYF8pHKLgW+Sxv6vOAhL2QSeImgbHk9HtdDaUEuiXpIODcW/9wxYTse33tQVCz1zb65IsZnbeO+t4jN6gtfUq0ep9d+hUvOi1z6Tn58WUtofb192+Jz/ZoJdonJ/gDxjYi+KCJIHQI2LUgTJ3fQMLlppnuZHt5MUcB43PQ==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(1800799024)(23010399003)(22082099003)(18002099003)(11063799006)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021121427099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	sGOthZqTbD+KNPyJC0UZ3M/dWMUJGCvyn0Ajyv6upUzprqd0yL7FNR586RX4aprvOwY9O9J2PwclKpCMeU37GMbcnY8CsFk0y9DVYdsJ8GR+FAvjnK2sOS+JzwiC9+PGud/sUjI/7qOR1XohNvCrfXcPQpI7PdTWMx5rzXanmGJ94YKTF5T+ubevRSeNJMpVOMO7kGQQL3J6Oj/nFvu9vFz35KrNIuQPfOYieCXcigLrUmC9lENa7r0nSDmFFBuonzHvkEQLZ22arQaaU4QM1LELeP9lmg+/Be6ADAj9t6kcrxpgU1SG4rud6/ErF14YHLaBrZLGOPHPpyMMjJHLKAtGqre6hf3wjHFuer0QkKY6Qnha+LL69ZNWmq/tfodVC73M4g294RLjhoodvobY/jSQD8hbF9GQuT+Qvj2FKW/XV6wAgUsEMzNOMldL2X3/
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 10:31:23.9853
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0be73713-a2ed-4453-6319-08df4f963f93
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	IA0PEPF00000044.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LVUPR12MB999138
 
-On Tue, 1 Dec 2026, Vishnu Sankar wrote:
+is_get_msg() reads msg.args[0]'s CHECK_GET_BIT to tell GET and SET apart
+for HSMP_SET_GET messages, but hsmp_ioctl_msg() calls it before
+validate_message() (reached later through hsmp_send_message()) checks
+that msg.num_args matches desc->num_args. A request with num_args = 0
+for such a message reaches is_get_msg() anyway, so args[0] is read even
+though the request does not carry it.
 
-> On the ThinkPad X9-14 Gen 1 and X9-15 Gen 1, the EC reports fan1 RPM
-> in registers 0x84/0x85 and fan2 RPM in 0x82/0x83, and does not use
-> bit 0 of 0x31 as a fan select. As a result fan2 reports fan1's speed,
-> and every fan read overwrites an EC-owned bit.
-> 
-> The EC also does not latch either register pair, so a read can combine
-> the LSB of a new value with the MSB of an old one.
-> 
-> Add two quirks: TPACPI_FAN_2REG reads fan2 from 0x82/0x83 and never
-> touches 0x31, and TPACPI_FAN_UNLATCH re-reads an RPM register pair
-> until the MSB is stable. Enable both for the X9 Gen 1 models. The
-> unlatched read intentionally reads the MSB first; the LSB-first order
-> is only needed on ECs that latch the MSB when the LSB is read.
-> 
-> A single fan level write controls both fans on these models, so second
-> fan control is disabled when TPACPI_FAN_2REG is set.
-> 
-> Tested on X9-14 Gen 1 (BIOS N4DET42W, EC N4DHT39W).
-> 
-> Reviewed-by: Huang Wei <huangwei@kylinos.cn>
-> Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-> Reviewed-by: Rong Zhang <i@rong.moe>
-> Signed-off-by: Vishnu Sankar <vishnuocv@gmail.com>
-> ---
-> 
-> Notes:
->     v2:
->     - Add a comment explaining the unlatched read order (Huang Wei)
->     - Collect Reviewed-by tags
-> 
->  drivers/platform/x86/lenovo/thinkpad_acpi.c | 82 ++++++++++++++++++---
->  1 file changed, 71 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> index 4f81855ad721..e2869f68d81e 100644
-> --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> @@ -7964,6 +7964,8 @@ enum {					/* Fan control constants */
->  	fan_select_offset = 0x31,	/* EC register 0x31 (Firmware 7M)
->  					   bit 0 selects which fan is active */
->  
-> +	fan2_rpm_offset = 0x82,		/* EC register 0x82: LSB, 0x83 MSB (fan2 RPM) */
-> +
->  	fan_status_offset_ns = 0x93,	/* Special status/control offset for non-standard EC Fan1 */
->  	fan2_status_offset_ns = 0x96,	/* Special status/control offset for non-standard EC Fan2 */
->  	fan_rpm_status_ns = 0x95,	/* Special offset for Fan1 RPM status for non-standard EC */
-> @@ -8012,6 +8014,8 @@ static int fan_watchdog_maxinterval;
->  static bool fan_with_ns_addr;
->  static bool ecfw_with_fan_dec_rpm;
->  static bool fan_speed_in_tpr;
-> +static bool fan2_with_own_rpm_reg;
-> +static bool fan_rpm_unlatched;
->  
->  static struct mutex fan_mutex;
->  
-> @@ -8073,6 +8077,9 @@ static void fan_quirk1_handle(u8 *fan_status)
->  /* Select main fan on X60/X61, NOOP on others */
->  static bool fan_select_fan1(void)
->  {
-> +	if (fan2_with_own_rpm_reg)
-> +		return true;
-> +
->  	if (tp_features.second_fan) {
->  		u8 val;
->  
-> @@ -8093,6 +8100,9 @@ static bool fan_select_fan2(void)
->  	if (!tp_features.second_fan)
->  		return false;
->  
-> +	if (fan2_with_own_rpm_reg)
-> +		return true;
-> +
->  	if (ec_read(fan_select_offset, &val) < 0)
->  		return false;
->  	val |= 0x01U;
-> @@ -8202,21 +8212,51 @@ static int fan_get_status_safe(u8 *status)
->  	return 0;
->  }
->  
-> +/* Read a 16-bit RPM register pair (LSB at offset, MSB at offset + 1) */
-> +static bool fan_read_rpm(u8 offset, unsigned int *rpm)
-> +{
-> +	u8 hi, lo, hi2;
-> +	int retries = 3;
-> +
-> +	if (fan_rpm_unlatched) {
-> +		/*
-> +		 * Not latched, so the LSB-first order is not needed:
-> +		 * read MSB, LSB, MSB and retry until the MSB is stable
-> +		 */
-> +		do {
-> +			if (!acpi_ec_read(offset + 1, &hi) ||
-> +			    !acpi_ec_read(offset, &lo) ||
-> +			    !acpi_ec_read(offset + 1, &hi2))
-> +				return false;
-> +		} while (hi != hi2 && --retries);
-> +
-> +		if (hi != hi2)
-> +			return false;
-> +	} else {
-> +		if (!acpi_ec_read(offset, &lo) || !acpi_ec_read(offset + 1, &hi))
-> +			return false;
-> +	}
-> +
-> +	*rpm = (hi << 8) | lo;
-> +	return true;
-> +}
-> +
->  static int fan_get_speed(unsigned int *speed)
->  {
-> -	u8 hi, lo;
-> +	unsigned int rpm;
-> +	u8 lo;
->  
->  	switch (fan_status_access_mode) {
->  	case TPACPI_FAN_RD_TPEC:
->  		/* all except 570, 600e/x, 770e, 770x */
->  		if (unlikely(!fan_select_fan1()))
->  			return -EIO;
-> -		if (unlikely(!acpi_ec_read(fan_rpm_offset, &lo) ||
-> -			     !acpi_ec_read(fan_rpm_offset + 1, &hi)))
-> +
-> +		if (unlikely(!fan_read_rpm(fan_rpm_offset, &rpm)))
->  			return -EIO;
->  
->  		if (likely(speed)) {
-> -			*speed = (hi << 8) | lo;
-> +			*speed = rpm;
+Check msg.num_args against desc->num_args before the fd-mode switch, so
+a num_args mismatch is rejected with -EINVAL before is_get_msg() reads
+args[0], rather than surfacing as -EPERM from the fd-mode gate.
 
-Hi,
+Signed-off-by: Muralidhara M K <muralidhara.mk@amd.com>
+---
+ drivers/platform/x86/amd/hsmp/hsmp.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-What I'd like to see is a two patch series. First change refactors the 
-existing code and then only in the second one add the new stuff to better 
-differentiate these two from each other.
-
+diff --git a/drivers/platform/x86/amd/hsmp/hsmp.c b/drivers/platform/x86/amd/hsmp/hsmp.c
+index 45d20beda946..635e6d5723ac 100644
+--- a/drivers/platform/x86/amd/hsmp/hsmp.c
++++ b/drivers/platform/x86/amd/hsmp/hsmp.c
+@@ -485,6 +485,16 @@ static long hsmp_ioctl_msg(struct file *fp, unsigned long arg)
+ 		if (!desc)
+ 			return -ENOMSG;
+ 
++		/*
++		 * is_get_msg() below reads msg.args[0] for HSMP_SET_GET
++		 * messages. Reject a num_args mismatch here first, so a
++		 * malformed request fails with -EINVAL instead of letting
++		 * the fd-mode gate read an argument slot the request does
++		 * not actually carry.
++		 */
++		if (msg.num_args != desc->num_args)
++			return -EINVAL;
++
+ 		switch (fp->f_mode & (FMODE_WRITE | FMODE_READ)) {
+ 		case FMODE_WRITE:
+ 			/*
 -- 
- i.
+2.34.1
 
->  			if (fan_speed_in_tpr && *speed != 0)
->  				*speed = FAN_CLOCK_TPM / *speed;
->  		}
-> @@ -8238,7 +8278,8 @@ static int fan_get_speed(unsigned int *speed)
->  
->  static int fan2_get_speed(unsigned int *speed)
->  {
-> -	u8 hi, lo, status;
-> +	unsigned int rpm;
-> +	u8 lo, status;
->  	bool rc;
->  
->  	switch (fan_status_access_mode) {
-> @@ -8246,14 +8287,16 @@ static int fan2_get_speed(unsigned int *speed)
->  		/* all except 570, 600e/x, 770e, 770x */
->  		if (unlikely(!fan_select_fan2()))
->  			return -EIO;
-> -		rc = !acpi_ec_read(fan_rpm_offset, &lo) ||
-> -			     !acpi_ec_read(fan_rpm_offset + 1, &hi);
-> +
-> +		rc = !fan_read_rpm(fan2_with_own_rpm_reg ? fan2_rpm_offset : fan_rpm_offset,
-> +				   &rpm);
-> +
->  		fan_select_fan1(); /* play it safe */
->  		if (rc)
->  			return -EIO;
->  
->  		if (likely(speed)) {
-> -			*speed = (hi << 8) | lo;
-> +			*speed = rpm;
->  			if (fan_speed_in_tpr && *speed != 0)
->  				*speed = FAN_CLOCK_TPM / *speed;
->  		}
-> @@ -8873,6 +8916,8 @@ static const struct attribute_group fan_driver_attr_group = {
->  #define TPACPI_FAN_DECRPM	0x0020		/* For ECFW's with RPM in register as decimal */
->  #define TPACPI_FAN_TPR		0x0040		/* Fan speed is in Ticks Per Revolution */
->  #define TPACPI_FAN_NOACPI	0x0080		/* Don't use ACPI methods even if detected */
-> +#define TPACPI_FAN_2REG		0x0100		/* Fan2 RPM in EC regs 0x82/0x83, no fan select */
-> +#define TPACPI_FAN_UNLATCH	0x0200		/* RPM registers are not latched */
->  
->  static const struct tpacpi_quirk fan_quirk_table[] __initconst = {
->  	TPACPI_QEC_IBM('1', 'Y', TPACPI_FAN_Q1),
-> @@ -8908,6 +8953,8 @@ static const struct tpacpi_quirk fan_quirk_table[] __initconst = {
->  	TPACPI_Q_LNV3('R', '0', '0', TPACPI_FAN_NOACPI),/* E560 */
->  	TPACPI_Q_LNV3('R', '1', '2', TPACPI_FAN_NOACPI),/* T495 */
->  	TPACPI_Q_LNV3('R', '1', '3', TPACPI_FAN_NOACPI),/* T495s */
-> +	TPACPI_Q_LNV3('N', '4', 'D', TPACPI_FAN_2REG | TPACPI_FAN_UNLATCH),	/* X9-14 Gen 1 */
-> +	TPACPI_Q_LNV3('N', '4', 'C', TPACPI_FAN_2REG | TPACPI_FAN_UNLATCH),	/* X9-15 Gen 1 */
->  };
->  
->  static int __init fan_init(struct ibm_init_struct *iibm)
-> @@ -8959,6 +9006,12 @@ static int __init fan_init(struct ibm_init_struct *iibm)
->  		tp_features.fan_ctrl_status_undef = 1;
->  	}
->  
-> +	if (quirks & TPACPI_FAN_2REG)
-> +		fan2_with_own_rpm_reg = true;
-> +
-> +	if (quirks & TPACPI_FAN_UNLATCH)
-> +		fan_rpm_unlatched = true;
-> +
->  	if (quirks & TPACPI_FAN_NOACPI) {
->  		/* E560, T495, T495s */
->  		pr_info("Ignoring buggy ACPI fan access method\n");
-> @@ -8993,9 +9046,16 @@ static int __init fan_init(struct ibm_init_struct *iibm)
->  			if (res >= 0 && speed != FAN_NOT_PRESENT) {
->  				/* It responded - so let's assume it's there */
->  				tp_features.second_fan = 1;
-> -				/* fan control not currently available for ns ECFW */
-> -				tp_features.second_fan_ctl = !fan_with_ns_addr;
-> -				pr_info("secondary fan control detected & enabled\n");
-> +				/*
-> +				 * fan control not currently available for ns ECFW,
-> +				 * and not needed with 2REG: one write drives both fans
-> +				 */
-> +				tp_features.second_fan_ctl = !fan_with_ns_addr &&
-> +							     !fan2_with_own_rpm_reg;
-> +				if (tp_features.second_fan_ctl)
-> +					pr_info("secondary fan control detected & enabled\n");
-> +				else
-> +					pr_info("secondary fan detected\n");
->  			} else {
->  				/* Fan not auto-detected */
->  				tp_features.second_fan = 0;
-> 
