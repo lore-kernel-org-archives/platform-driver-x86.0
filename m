@@ -1,81 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136682;
-	b=UwIRhzo41yF5Nd1fXHRE/GSAtkjIccVw8c5xwKNYw0RwNyqNywb+6OP5opqa2SUR6Qvu
-	 FuOYDIeL9i43/ExOIfvjzVOjBL7yBoZumCUPBzpGtQcHlJwQAxiVPxHmTwQrliNa7opo8
-	 IgrUCNUwv4SN5OShQHzdEjVtRPiPPYxUoph3xcYCnvgkLtAcjkdiYiQzJh+T4G5uugVpl
-	 381kdJvDFeJa/tdH9HVNNUbwyNw+fr/MwR8RGT0ejrBQOcp2n+1hrWXzKMCZBSr3XyH0x
-	 Y54jxjoCH8wJxY+LViZnPb4Qx5bqC+vtIWa9/dvrd6HEZ7gA8hmgCrELj3vGXfWHqkA==
+	t=1796136690;
+	b=vNKTffAOWg5jDtHpXfGM2J/hbANqDJpb9jXMqx3tzVBPCKrmtuLNjuTyZoTdbf3wwsWL
+	 iNGSvg0F4oPpXbdkUWRLbGa6ZObw6+qwYMtoVOqC/wRnHUutsO3DSFlizV8FvtCUv6QUN
+	 IqiIRhfZIPSCU8t7GYFzZpDfkraek6bweSdqyLxa1Ly46LKM6sw5PQX30WPltUE/+qrbo
+	 r7cTbmfggRUZpbjOQJ69GrXath1XX8p5Gd1KVVH7MZNq2sWuO1bamrIhu3t7tjEmZnNFI
+	 0FSR5dwLVVncSlZazmvxYF1DvDPUEraQF5wQ3nN5ONkr5PfWvyBO+F7hD7nzwj7+M9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136690;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=cYZ1DMaySO9i+IO7kViHBjMVTfBoiDwLO5D+29NYOHc=;
-	b=3glIeGWfthU8PYrSWMngpuMC8Ec6AZSgI4wJgiwLMQgRQuc/IwDs/Leq6QV2tUfKK/qy
-	 /0tjbXHXw2wWsERnWcMYud/HklYRuEuPHGM7eAUr0yaM43r6paQ2yRf0q0HWAFgNu9IUp
-	 5sEP+pLid5rtMyvx4f3RWcAXJ8l5xqgEwgifw60TujZuwIU9AJMXM1D16pRLuKzl0N5fI
-	 MXWinSEAoXM2e5663WWoK8/fdKZN3n3cxXMvg1PCr/rM3TA8I+mUQzUBk60S2TfIEi64s
-	 I7LOnYPYoI9SVCIh7bP4Y/yFiZ0GQT/E7vo6/PIo3/cgcqOQ+x5+x4oIMd/cKGj1foA==
+	bh=zxwqpFVivJmbHqSme7+D1l62IvuGrCLqNLDEcxKIO9E=;
+	b=uB6hYJSRfNHUgXGFGIRP9w8pX2m/l0tyf7kWlcWiLF7VQ7NPXDiKcOXhkjis6Ty8Bwpt
+	 GZuFPeByY649h1kC51y9JECyWSPOhrqhSqZXZzxVwGNWQ/VEfEirN2YMv4VumdELIxDWA
+	 XoC3I9ppObq0TCEWsZ0a3Tzp2zjR7GW54tDRr8+LWIIHQMS+IJGAK1DQZsV9c9UWnm4q3
+	 OMI67z3yLYQ9ekPiBh/+JCg0eG1qF0oAVEizq3E9FupM9YNR9V6PpqJT4uBXMNoSgF7Zf
+	 tS1XtRv8rDRyj97XBBKYsHznsUAx613P9hP+0Lngv1XnTixeQpYPENTE7FdjR+WXqOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ocbd4Ab7;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UxOSzZg+;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A2C606A322;
-	Tue,  1 Dec 2026 14:51:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48A2C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A048606A31A;
+	Tue,  1 Dec 2026 14:51:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A048606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ocbd4Ab7
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UxOSzZg+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796136682; x=1827672682;
+  t=1796136690; x=1827672690;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=cYZ1DMaySO9i+IO7kViHBjMVTfBoiDwLO5D+29NYOHc=;
-  b=Ocbd4Ab7qMtqsZGzRY5KPRp8+r/UQ0pD/w/ILDat752i6paculy3CRRF
-   Ggj7VeZZOgqAh98F9J8AAp01tsEWzeuLsx7quo8XdsVy++jIeuCoTVPiA
-   9FaPE55ZsE7BgOBGx5MwnuFtlN7iEUMvM5T58QYnc7L7o72FMQORUMp6y
-   AvIPyPiQGL+0ULTOmMp6KyU09TmlAQ58p16eTc2npMmCbj1oholLLeL3q
-   lN5ky6HMD0pxLAMlmNFV846EDKOZqiIbZmjaC4+hPeJ7Wc0seKkVv4q3Y
-   lzyBsGB+cWko9BuWrhnK1D4cmzwG5PfrVmKMNBRJ0m0wnzpKjCPlfStzY
-   Q==;
-X-CSE-ConnectionGUID: auiX+uuqT/uXFSi0SPLZLA==
-X-CSE-MsgGUID: 2zG+OfIiS/SljTNK68Dycg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4932033"
+  bh=zxwqpFVivJmbHqSme7+D1l62IvuGrCLqNLDEcxKIO9E=;
+  b=UxOSzZg+5K87tTTgOTNfrmLs4JXR3v7yO4Rhqb9E8mSmhLXEFWid7hpy
+   7AQvtF0dSP+gKnfE413GT8QQz67419dmrmb1zLxnG4WAb/KkggULV6boW
+   fy3xwBMdulzw+NEB4ia0bbCx6Rd4387ah9dCCRP2ES69qyexFTfqq3fa5
+   SmVBSmbnAzhdApVJJUtSB6h/Dj9z0KGVwBtVXOXBVzQmXhBYLJmpnaz+z
+   c4yQGi2EH1/guqcMTryfUflWz6dx75XqFyFYjYodQYDCKB0cYd6pYme20
+   PGMEq8Dt1FH+TXEAQbWdIHPRqkdV/PCe3DNN+aHF2LFezgJoR6s2ATF/F
+   g==;
+X-CSE-ConnectionGUID: csQRkB+GRWW791fFTP3ZNw==
+X-CSE-MsgGUID: kNMjsV2uQyCMIkr0HV8aSA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5022698"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4932033"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:51:22 -0800
-X-CSE-ConnectionGUID: LK4eJ4NxSSiq6+qDZ95Ntg==
-X-CSE-MsgGUID: HReYrZpyRvuIkrZi3trhAw==
+   d="scan'208";a="5022698"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:51:29 -0800
+X-CSE-ConnectionGUID: XRqvUOinR/iqsKyfttd9YQ==
+X-CSE-MsgGUID: q0SOf+7nSjWqWyxdqfbTIg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13652042"
+   d="scan'208";a="4710707"
 Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:51:17 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:51:26 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Hans de Goede <hansg@kernel.org>, Gergo Koteles <soyer@irl.hu>, 
- Ike Panhc <ikepanhc@gmail.com>, Andrew Kallmeyer <kallmeyeras@gmail.com>, 
- Rong Zhang <i@rong.moe>
-Cc: Eduard Aliman <edialiman20@gmail.com>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Mahir Faisal <mahirfaisalantiq33@gmail.com>, stable@vger.kernel.org
-In-Reply-To: <20261126-ymc-82yl-v3-0-e30842671ec3@rong.moe>
-References: <20261126-ymc-82yl-v3-0-e30842671ec3@rong.moe>
-Subject: Re: [PATCH v3 0/8] platform/x86: ideapad-laptop: Trigger the EC on
- YMC events following Windows behavior
-Message-Id: <179613667111.15932.13185881523363199742.b4-ty@b4>
-Date: Tue, 01 Dec 2026 16:51:11 +0200
+To: hansg@kernel.org, Armin Wolf <W_Armin@gmx.de>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ bifangknt@qq.com, nicokessler@icloud.com, sre@kernel.org, 
+ linux-pm@vger.kernel.org, wse@tuxedocomputers.com
+In-Reply-To: <20261201143645.312632-1-W_Armin@gmx.de>
+References: <20261201143645.312632-1-W_Armin@gmx.de>
+Subject: Re: [PATCH v3 0/9] platform/x86: uniwill-laptop: Complete battery
+ support
+Message-Id: <179613668114.15932.1622977449455458005.b4-ty@b4>
+Date: Tue, 01 Dec 2026 16:51:21 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -89,15 +85,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Thu, 26 Nov 2026 02:08:18 +0800, Rong Zhang wrote:
+On Tue, 01 Dec 2026 15:34:36 +0100, Armin Wolf wrote:
 
-> Currently, the ideapad-laptop driver triggers the EC with YMC command
-> 0x01, which is necessary for existing devices in the DMI quirk table to
-> clear the pending event to allow further events to be emitted.
+> According to the work item for upstreaming the out-of-tree
+> tuxedo-drivers package, the mainline uniwill-laptop driver still does
+> not allow userspace to read the cycle count and raw capacity of the
+> battery, preventing Tuxedo Computers from switching over to the
+> mainline driver (among other things).
 > 
-> Newer models do not require command 0x01 anymore (writing it is a
-> no-op), but some of them require other commands to properly synchronize
-> and set the hardware state.
+> This patch series aims to add the missing battery-related bits. The
+> first two patches extend the power supply subsystem, while the third
+> patch uses the new API to expose the battery cycle count on devices
+> where this not already being done by the ACPI firmware itself. The
+> fourth patch also exposes the raw battery capacity using a custom
+> sysfs attribute below the battery power supply device. The fifth
+> patch only does some generic sysfs-related cleanup, while the last
+> three patches add support for new devices based on user reports.
 > 
 > [...]
 
@@ -112,22 +115,24 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/8] platform/x86: lenovo-ymc: Use enumeration to represent device posture
-      commit: c1075fdb1fa1d78f7658f753cdcc168acfdd15b7
-[2/8] platform/x86: lenovo-ymc: Serialize WMI event handling
-      commit: 8a09da0490129ca685e2e6098d2c3372bae3bb8d
-[3/8] platform/x86: lenovo-wmi-events: Modernize WMI event handling
-      commit: 65ad5ca4fe497cab6768f2ae3f3b10b6820b1921
-[4/8] platform/x86: lenovo-ymc: Modernize WMI driver and factor out events
-      commit: 421a6666611a4ec778585ec16bc2b00a0ea08acc
-[5/8] platform/x86: lenovo-ymc: Refresh posture on resume
-      commit: c4ae0f20a3f050d5599a5de5ec11ff4caab1b689
-[6/8] platform/x86: ideapad-laptop: Trigger the EC on YMC events following Windows behavior
-      commit: 538a23992110791865e060ba4dcfc515fc612797
-[7/8] platform/x86: ideapad-laptop: Enable ymc_ec_trigger for Lenovo Yoga 7 14IRL8
-      commit: c221c3b17288b96bed8bf04ddff753acf7d4094a
-[8/8] platform/x86: ideapad-laptop: Enable ymc_ec_trigger for Lenovo Yoga 7 14ARP8
-      commit: 802a116f3ff7ae26b4ce79758e15b9ee7322ddc5
+[1/9] power: supply: core: Add power_supply_has_property_direct()
+      commit: 96da94ed9f797cb321b19b1426e574ad4da97c46
+[2/9] power: supply: Enable struct power_supply_ext to be construct dynamically
+      commit: 0a5c3cb2db75977d42578f9036ad644f9fd86146
+[3/9] platform/x86: uniwill-laptop: Report battery cycle count
+      commit: 1498e7b84d927a40dd591c41e119b777c682cba4
+[4/9] platform/x86: uniwill-laptop: Expose battery health and cycle count on all devices
+      commit: 6deeee91f4c90d55fb71d09d0b46015720ae311f
+[5/9] platform/x86: uniwill-laptop: Expose raw battery capacity to userspace
+      commit: 781e13fcbe23fad2306193bea667ebde4cc88fe3
+[6/9] platform/x86: uniwill-laptop: Mark sysfs attributes as const
+      commit: a38f5af3193a7eb32c4bb9f2666214921feae221
+[7/9] platform/x86: uniwill-laptop: Add support for MECHREVO Yilong15Pro
+      commit: ce1d614080afb563e98bf0d55ee0cec332e17f76
+[8/9] platform/x86: uniwill-laptop: Add MECHREVO JIAOLONG Series-X6xR55xK
+      commit: 86fe4a255edc288a9023022879dec029b5b9df36
+[9/9] platform/x86: uniwill-laptop: Add support for XMG EVO 14 (E25)
+      commit: f09fec5a32d43dd3f9e32d531d05422a9f6191d0
 
 --
  i.
