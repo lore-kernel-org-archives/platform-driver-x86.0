@@ -1,77 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133617;
-	b=N/6qdvXKOZOTRuzE2tb0ldACgG8Qrtx0jlY6j+U3RftW5N2no42GACXQ3kRpsbJblehp
-	 oG1ueZ13XSSWXM3n2axOik61kEMh++7Cm0vdr4AAjdrDTA1R2OzUoah6RkXLUCWBbXool
-	 GLbu+5pF47GUAjMNH74G43xTzMjXrauU5nQwKo8UHKSQEARsUwE4gB6JMV3ksaeU5CINh
-	 T8AnhS78YiHUyGR+6BYORwXKjQ/RAILetK1hUpszmgAtL7bO69a9/y5PTzAnJ86LPpg+s
-	 VvbbQVYcNHFz8W9MMSdOjqw7noz7JV3atsHaL9xOG6hZh2zpTh8LxFqSwht0p9cCNGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133617;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=/wPfF0nglfjKIXNfSbhX+dywoae+tT4Lr2MqIgKadGk=;
-	b=rv7OwahaURO0lWdTiPADznOACX6m9k2LN6Bsrq/8Nzwo8232ZzlcFq+uH3CzoeOFLQi8
-	 kKUyhWzTu5DcHqGiKoQpvOM/prYaO1eCKNGzN3OXniwTD2uYdX0P0hZKqq0vgGps5yjwW
-	 oLn1/ObzMGLFK6D5+PbxQB0Z/vG7X6NbdahJtWIF5/76UzBAXLtL2NBd/n2WdoXuFYP8F
-	 OQ29ImlDvbeV9fRJfAJ/sz+if4ef69NURIITjPGHB9UEtdzUAqq4gstJmL5mdzqwgTV2K
-	 wXrciuZWNGj4XJM32M08k/7PRQoWEm3abTAZyti/UDQsiyzQiFzw5pFx/x+08asuzWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=ZKbz66tW;
-	arc=none smtp.remote-ip=212.227.15.18
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796133629;
+	b=MjGE6+Qyc4WBLH/vBqe9b7oUmIexgffhRm0s71dTlsCM5AS1viyVrt4lWJCSAOArJYx1
+	 ynyXUW5RUsDrS+tb/fnldJ1XVa7xH/24LTgNwD7niBukNX7uiHBWxJjUDUqsApwTNdc+0
+	 7tU0rIWxCbcPrXFiEA+I9iY7BXorHbe7brOB9Bb+KNsN4xuN+ctvwd9TPkU2YdRTxawrQ
+	 Q983aZhv15I8NQAoI+/G+vRjGHI/g8RCb8tmK1VKd65tbSJWhpq2KIUpABxj7dueUZUie
+	 t3VMP0O3XdC801SwOjpQek1ZJ1IZ2IeQYnxPeIQ3Ez0toDDQG3Lp1nyFKiRRn5np1mA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133629;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Vuvdk2QorR9NJkB1NZ+78H2l341j1afTYFQv8ENFb6Y=;
+	b=lvtyk9HMHRRnuv8cHsMPfa0DQK+SdnUL/LK57S5Pv0nBnvEAjqDYrBefuJ8uaNCpH4Ln
+	 7cmjIfpVIPB828TUeu2Eq4XMc/Js9OKU8I6t0GlO1QeF1Jhe60XJEqvtLJrltx2g683gt
+	 m5mzrfwpu9feKTBNftxUTv8zfPzVH6MeicxZYHo8/eytP2L03CHEp/XVPVZ13j089wpBs
+	 7eVgRkrweU0S64nokcmRJ7ui6Yb3rIc0OS/ZswZQzydTffwpKiEfcQZjsskXCCNYPJSKE
+	 tx9kJHxHmi+iMEYA6R9/0h8RqNN7uOOlShg2Q1OpsbLnpmy/CI7jhapxFc1dU4PXw0A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Z3/DfbjP";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E55606A33A
-	for <platform-driver-x86@vger.kernel.org>; Tue,  1 Dec 2026 14:00:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6E55606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A861C606A322
+	for <platform-driver-x86@vger.kernel.org>; Tue,  1 Dec 2026 14:00:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A861C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=ZKbz66tW
-DKIM2-Signature:  i=1; m=1; t=1796133614;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PHBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnPg==;
- d=gmx.de;
- s=s31663417:rsa-sha256:nwB7+LTlPQDNQ2gIbcZxd1gQ6J/d
-   tTKevVaBOZmL6nPVxxhOnJ3AwXRqHIVNAi69bE/n+Qd+A3qXtTSpPN3+pjbcBVWIDwK0XAztqyH
-   aPQJYa46rP3uhJSRnXgMh+VBatubwjTimCUZN53FGTlZ46S5LT77w0GisGFznFQFw55jmoN+pS0
-   bCwg7lvsDzUYFtOReK+PbxNpFxglwe6/dAOxJp+W5zXpZrw2ryr0iR26SDBMTgTdO27rjHfFNzw
-   ndPjnNq+IUFsfPDIhU+Fd68p3jkCP52H8aUsKykHg6FU7dvmBkkGA/EXyM+eOtTd6DaHBwXm3Py
-   QFLJRiCWZ9j1wg==;
-Message-Instance:  m=1;
- h=sha256:
-   j3KjYWxFyaQ3KdTxdcTfoaJj2rvAZOXEvx+10QY0zs8=:
-   8nQI0BxhCKXjYLGqw7YBqt491MhxwgT2y27sVs1A/qQ=,
-  sha512:
-   OhRBsewxyaqO7qH7ehjjZ2whl4XgHjnY1QjToIkPfSjmzYGMZaDI5UPwNxCrSJOiFnxMqLylgfpo//buh++HJQ==:
-   K+IYBIOSaEQz83dbRTLMJBJHymf+mFL0JbX5Gz2IARjs/3EVjlLJWY0p0GTlPdRC5mAKBp+SwGUoFBiWK8EQ+w==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796133599; x=1796738399; i=w_armin@gmx.de;
-	bh=/wPfF0nglfjKIXNfSbhX+dywoae+tT4Lr2MqIgKadGk=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=ZKbz66tWUw6+WTXLLarTdjP74DveCojzniNoPgiIE6Pc8Tx9ZDIm32ayHvoTqYRs
-	 jEPuTmC+953Tr5tnoeBW1Ck8RdhVX4GjA3CHS79hOegg/K+Y61/PAsTGu9zdZaeYf
-	 rmKE0jthH1jkLYAZwNAYThTL3LcsMrOqBmS9LQbRjf0K0lVs2A/37NT8QG9jdRmYb
-	 QByDZiyPWAKf630MbXffKezwq83eSKsBjzGkcoFxXfFqVi756xHyXWfrWpuOEQHnx
-	 V/u+iMfn05CVugKrNkF3snLjxGe4cOtEotVKAjddSWJEZsAaYtdFCl0hJnawu/bJB
-	 uIGBAFoq5ysg8Mv3dg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1N33Ed-1yUnyq46f7-00waiR; Tue, 01
- Dec 2026 14:59:59 +0100
-Message-ID: <b9f85ed2-0075-4951-ab5d-69b17a220d2a@gmx.de>
-Date: Tue, 1 Dec 2026 14:59:36 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z3/DfbjP
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b0d126f631so103218897b3.2
+        for <platform-driver-x86@vger.kernel.org>; Tue, 01 Dec 2026 06:00:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796133628; cv=none;
+        d=google.com; s=arc-20260327;
+        b=US4BGgZx4O95J7nhW+9FDFi50XSOfEIFv/ma8JNhA2OxDznPlRF1dnlj5NfsM0S2Nx
+         jsunMO2PTATpjU26fWS0LQ8AQ5smF3rudgKYMKiRTiBw0UWmDctYLrN6L7o/uIem0jfo
+         hPrJleTVC9gCj5NLj6dUSTlsI9LUMkVXVcI5U+D1H0NKzfB4BJtmlyqWFoKbqBehdRbK
+         zC5abEQ747SMbAWk0sUeiGbZj2Hfmor8A8CN0X6eEnqYfE65DHXd5RjPreHci5Zo1nnM
+         HzXgF3HM/TD+5TMhxw3CmwqvBNvxC6xU38G5cWugigRwvBg8mQrKC2XiFmuTCmGVqyoe
+         1Fbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Vuvdk2QorR9NJkB1NZ+78H2l341j1afTYFQv8ENFb6Y=;
+        fh=jxeFqkcvE9cop6Z/UEWQKFZ1QIPZA6HPhfeSi6NIc3o=;
+        b=k3KDvHBKgROnCV5CagzZyOGHC1KoOD5B4uLHsjHKSOyGe4Ww53DIs3yg8VsMNKf0Bu
+         mohk1q8tsDPqNJ+MjWJkpg903wb22k0JV0/LEaZXPX2Zeo4VzfV+fFvcRWvo3nIOjfz+
+         bnVmR1LqO/KAGNjAizQvn9/suFL4VB8nPwvOb1K3pIVBqD/XQhZ3GFGj+n6WfUaYSeOa
+         8FqRxLj7tSHUxsMgVqdMrJLgmBFOqtgVSRbxjhRNsvJ7cbNRgsKAHUO0JjMuf6DTX84q
+         jA28hAFSOcMvoVxKFoq7t8xEvtqQ5glcrH8Cv7JjFiX1ViV2IChY3T6AiwhfHlJrJ1nj
+         Gh4g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796133628; x=1796738428; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Vuvdk2QorR9NJkB1NZ+78H2l341j1afTYFQv8ENFb6Y=;
+        b=Z3/DfbjPbLHARaVnZLfjrDtTOLuPme85/4Zu5C4hm/qOVA/z3VYNCHInKGM1pFjEFT
+         jj9bIOfGNdJlHMH989tIDp+aPJ5dbWo9yJdvJHtumxk1d+9p7E1sjq/VSV9oRRJxQVaM
+         p08l8bSezfIgPFzL0OLHI2PmyJ9pU3qRTM/ofUdbDhaLm9rXD2JtZabmMZvkQ2dFOVca
+         2o10mlrzCy+XwMZNPvLl8qIboihqqJnMxq7UUQVo96tVNkfiZVcxj14rjrLv7U2UYM30
+         X+nx4eeHUcXQ9my2B8zUfVlc03WnBOWBOaZRJVjgkjHOPHlRun7DW82BaiYs5bgXasjQ
+         eYHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796133628; x=1796738428;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Vuvdk2QorR9NJkB1NZ+78H2l341j1afTYFQv8ENFb6Y=;
+        b=hOfQ3mOSb8FJ55m9mTH2uiuQBBo4tdDKcogEkF1WioJR3fC5ugrd6qGQhFz0C/jn/f
+         IQ3b9d0l3PRLD6HoG0GsWf5xzxo03N9VCvDYAOVxFQk6/7gyUVH+OWtAVMPZhIhX5eiz
+         Bmi4UK+77i8sfZEB3EHa+JLo+dZSy03KTjOOkW/678j7x/WZyzLtos5Ddf7gz2OcrQjS
+         IZzKOpnpGL3hQobpLjF8yDYFY8tIcIES08C9MD0m/8Z+dsuOx4w966HCXmm22MKGfET5
+         zGaD3DPUq5rPigVblr2YyBCVNkekuymBllqmtGl+cjeiw/esTC7W6n5EG8mvXyiJ7zyt
+         F3Dw==
+X-Forwarded-Encrypted: i=1; AL+hErErlPk0bOajH4zKLjfR3JYfeuqIhnRgdKxiWL8+qovuUMPhGaK5RTfAkO018pGTtmcORaTFH3wT24cygAJirwv8xIzs@vger.kernel.org
+X-Gm-Message-State: APuU4Z9aXhtxKa8BdqoRLrYkA91mDOT0T9b7kDgIsG5p6c77cgaGhybe
+	5jeXmJ1z7x3y1s6TVgGOJmFnZxvYnYp7RiLOROrJGtljFmfgwps0k/iiqjbmM5UdouPH7WxRhIU
+	LY9VMGeFSNE3LHpbv1uy6GHtQ1n9aE2Y=
+X-Gm-Gg: AZFdTZdoj81PqHdeY0gv8h1nHZkakx0MCa5KXSYBvo3fpXzH7r8FWIWqmoPXY29JkOB
+	NMRdF5UFEoAm7p9FLBfDJDRcArWCkTdadMvsfoOevi6H+FPrW8IPbUT+pzoX1j6LsR+sqCUmA20
+	PDu6REhX9Q4isVf+7mVYviZJRQHGe4FJ39NSXwtrlUIAtTeKTN/CVUD4zSFcwCUbFlQODKDuKcI
+	W0WQnWF+IC1GDCLjmNFk8qUeVP8h64QA1tmMGPwM2E7s0JZbljP5zItpcjI1zizKtq0EwzukHWz
+	W6GP/tO4pT4MjNsz2bD+e7UD+USKOY8GTq2jJX9yJHaz35GDA/doQT1NYlAo+P2Vt5kziO6dF/0
+	pfQBELwlVDrC7HFNvh6Wku8Yq0YIlHg9+T6MjOcAUEvPTUScdxceNH+mJQglT0NxBbmidYzcSN/
+	ywLUHJgf4nXTFZc7tkBYnyA8szu2fkbpZs72Tb1j7kPWd75c29
+X-Received: by 2002:a05:690c:7348:b0:8b3:2b8:856 with SMTP id
+ 00721157ae682-8b520524419mr170838087b3.68.1796133627446; Tue, 01 Dec 2026
+ 06:00:27 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -81,190 +105,55 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/9] power: supply: core: Add
- power_supply_has_property_direct()
+References: <20261107140700.16036-1-punnaysharma805@gmail.com> <43b41d16-499f-b3bb-82f3-ea82f7ea99db@linux.intel.com>
+In-Reply-To: <43b41d16-499f-b3bb-82f3-ea82f7ea99db@linux.intel.com>
+From: Punnay Sharma <punnaysharma805@gmail.com>
+Date: Tue, 1 Dec 2026 19:30:15 +0530
+X-Gm-Features: Aa3M54p6mGG7c0982djZM0XJR6UjGa_AKoMDG-xkBJiZOe5B_UQfKj7f-w4QtBw
+Message-ID: <CANw-i3kPwm=Evpp8EZJCs4ckUu9v+hbeg6UxKnUZg9DWUnYZ9g@mail.gmail.com>
+Subject: Re: [PATCH] platform/x86: ideapad-laptop: Do not warn if KBLC reports
+ no backlight
 To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org,
- LKML <linux-kernel@vger.kernel.org>, bifangknt@qq.com,
- nicokessler@icloud.com, sre@kernel.org, linux-pm@vger.kernel.org,
- wse@tuxedocomputers.com
-References: <20261110165318.631010-1-W_Armin@gmx.de>
- <20261110165318.631010-2-W_Armin@gmx.de>
- <1bea8907-a958-0f4c-3340-f7b0bde58435@linux.intel.com>
-Content-Language: en-US
-From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <1bea8907-a958-0f4c-3340-f7b0bde58435@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Cc: Arnav Kapoor <kapoorarnav43@gmail.com>, Rong Zhang <i@rong.moe>, 
+	Mark Pearson <mpearson-lenovo@squebb.ca>, Hans de Goede <hansg@kernel.org>, 
+	Ike Panhc <ikepanhc@gmail.com>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+	Stuart Hayhurst <stuart.a.hayhurst@gmail.com>, platform-driver-x86@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:vio4h+nNMy35XadLZlAKLXhZrvoixxFESKoCPoKQDh2RP7mEA82
- AE1cwQ6rFeSyqALF7d3pOUtGLNRI6J7SQwn/B9EaYTHnaB+zwd9wnXfYonEx8TC+wGaVr/w
- /yKMtnpU9a9Wz0/Z/srjPfaBZA4ymzLgNdVineCOvpO/tkWWX5xM5kPd/gfkitapWHPWM/2
- tfnEwTHZKeo7taWcl/YLA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:BX9OclFlC3M=;Szu0AGhq8QG8yFiO9nQPQWTXvSE
- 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
- 4LnuU61Airdjs9CYmMdRY=
 
-Am 01.12.26 um 13:29 schrieb Ilpo J=C3=A4rvinen:
-> On Tue, 10 Nov 2026, Armin Wolf wrote:
->=20
->> Providers of power supply extensions might want to check if a given
->> power supply supports a given property in order to select a suitable
->> extension to load.
->>
->> Add power_supply_has_property_direct() to enable such use cases.
->>
->> Signed-off-by: Armin Wolf <W_Armin@gmx.de>
->> ---
->>   drivers/power/supply/power_supply_core.c | 26 ++++++++++++++++++++---=
--
->>   include/linux/power_supply.h             |  1 +
->>   2 files changed, 23 insertions(+), 4 deletions(-)
->>
->> diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/s=
-upply/power_supply_core.c
->> index 1cc203f2780b..75b53aec5db4 100644
->> --- a/drivers/power/supply/power_supply_core.c
->> +++ b/drivers/power/supply/power_supply_core.c
->> @@ -1367,17 +1367,35 @@ bool power_supply_ext_has_property(const struct=
- power_supply_ext *psy_ext,
->>   	return false;
->>   }
->>  =20
->> -bool power_supply_has_property(struct power_supply *psy,
->> -			       enum power_supply_property psp)
->> +/**
->> + * power_supply_has_property_direct - Check if a power supply property=
- exists without checking
->> + *				      for extensions
->> + * @psy: The power supply
->> + * @psp: The power supply property to check
->> + *
->> + * Check if a given power supply support a given power supply property=
- without taking into account
->> + * any power supply extesions registered on said power supply. This is=
- mostly useful for determining
->> + * if a power supply extension should be registered for the power supp=
-ly or not.
->=20
-> Please fix the minor errors mentioned by sashiko.
->=20
-> It would save me some time if you'd proactively look at sashiko's
-> reports for your own work and fix obvious findings without me having to
-> specifically ask for that. It's much more useful way to spend time when
-> than pinging me. ;-)
->=20
-> I'd also prefer the comment is limited to 80 chars.
->=20
-> For the entire series once this is fixed:
->=20
-> Reviewed-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
->=20
+On Tue, 1 Dec 2026 at 18:33, Ilpo J=C3=A4rvinen
+<ilpo.jarvinen@linux.intel.com> wrote:
 
-Sorry for wasting your time, i assumed that complains from Sashiko are=20
-delivered via mail. It seems that only some mailing list have this, so
-i wrongly thought that everything was fine :/
+> Hi all,
+>
+> Given what Punnay says above about BIT(0) and what Arnav's device reports
+> [1], does the BIT(0) have anything to do with the backlight type? If not,
+> why are we using that bit while reporting an error about unknown backligh=
+t
+> type?
+>
+> [1] https://lore.kernel.org/all/20261126073107.765676-1-kapoorarnav43@gma=
+il.com/
 
-I will fix any findings and send a v3 series.
+Hi all,
+
+So, to answer Ilpo's question: on my LOQ 15IRX10 the answer is No, KBLC set=
+s
+BIT(0) first (RETD |=3D One) and only then checks the command, so every
+result has BIT(0) set and the actual data sits in the bits above it,
+like 0x5 -> 2 (KBD_BL_TRISTATE), 0x7 -> 3 (KBD_BL_TRISTATE_AUTO) and
+0x1 -> 0, and the brightness read already drops BIT(0) with
+FIELD_GET(KBD_BL_GET_BRIGHTNESS, value), it's only the type check that
+uses it
+
+Arnav's V14 G2 ITL is a bit different though, as his patch says its
+type query always returns Zero, so BIT(0) is just clear there
+
+so I thought of a v2 where the type check looks at BIT(0) and gets the
+type from the bits above this, but I need your guidance on it
+
+btw the ThinkBook question from bug 221198 is still open
 
 Thanks,
-Armin Wolf
+Punnay
