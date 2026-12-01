@@ -1,76 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136561;
-	b=glSSeewJ8/MdPE8EI388aIRznfR7Wu4IJExWvMVTr19NbGCQeoT4fWdXRJMOqUyjOT9O
-	 IXavBYh8GUZhIQrTNx6t1hWDqLG16E/MuGiGGvXGE0iml8yy5iVj40dmkt++6qm8cyFQG
-	 EUWXTPODQmxp+0dtX0/1AqAVidEKZTb+sRMH0nLtCHlpYJ+ei+FcC7ILLM9zpf93ONAAK
-	 tN+6I/WD5TL4XMhKT642Sfw/HGyZfH8DexodAmj5Cgh5yOcklA4H/QtDvrprIka645wNY
-	 YS/x8ox9yKInSvYCAWXfxroFUcInNLnRIUWpTcEuNmWKTpvb4Q+8XdODgm9cmJUAaqA==
+	t=1796136568;
+	b=I4C9uiPnu4ZzFswO7AztqMeBaEkvWUVJDw/5QwhUyJjgCqhi0A3whEUligLQPFrnVe6n
+	 ySD1KgJ+0WzTqjBCdUEJauXA1pYYtVXUPQKkODO3x/lJan4bhAt/RVZ1Q5dSC91VjWSch
+	 1wo5Sj+jzCeKv711nQkGtU3iCGwgzu+Z5Lk+0VBSPLm/rOR1tVLYcIp1dumYOjrD2t8IG
+	 f0IRQUi2QKylFyyoV3vOqEUx0uZ3mSyzl8KxaE/S+5c7T5btEkBPP8kfPOkPNyvStsaXI
+	 3pIYbJUff9kvDwlUkApEAgGn3BJezAvLZsIBJ78i0ikId5Kh1CIncYkUncqo9ns3krw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136568;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=8RvXNvdLSalRsPEwCxEtDr67/SSqA/VNJYWUPWOZ7AQ=;
-	b=lVEWeDkQ7vsOqBVQ5vfjCRLWp3gqfuFyPvg8saX+HOeRAkk0IVpxs9+TrDRtS693ynZ3
-	 VBw6PSarF3m51bfFoC8Fk2PCR00A4R8fE84LMjXR0grOma43uvmQBUpwhUGk1nJDeTp7B
-	 CXgle0BMfL0X0GcAs0D5OMRNwviFWlRaNWAcduFAcnYWvwUsCV7T+Eh9DKDX7eaq98/TG
-	 d/gQBcBwm9UmUZjQQl0ZNeMDbyHmwJUWzLzI3I1eYm1nCGXTf/ER22sOXa/oh8CiIzEX5
-	 sZimkWZoKOoKwqaPGO/ug2NJEvYP19C2mHtFKPw5jA1Mh9XrI/0otmuR+5xoQQRxXgg==
+	bh=Mish7qs1HLZfogIxNFzUoMW/cY0l2iHw76aHIBQbGAo=;
+	b=kSvxHFTTRbv39FuIZHSSa2LO6mFetJkR5EU3IjL4opnyTmSoXrsMHZQe2JzYxdpnSOqm
+	 YJiuc11IIkKD/DombO3gcsrVoxHT6KHUm8Oba003w6gZL5Hc7RcmMaIb44TIeiKBX67s2
+	 nKK3xaxTlyFaqim7/P3RI576j5LgdNvDWvS0fzvklmGBpl82vIMCGCLtjjTBkseuHfah5
+	 ULVMQ7144aCBBGMTSy0vu4jN1oRG1kGDOmzaHr3NWnynZBdN7VN5lqYfG5LW3EA7VUsdY
+	 Pi9au0kmp5t14YxwJ9mJ7yqk4etCIMs+BRRf9ZI7/2qxis+H/DGJhFMIoZAZsO3XToQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LCh6hJYe;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TZL0TTVn;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 521FA606A31A;
-	Tue,  1 Dec 2026 14:49:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 521FA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFC7606A31A;
+	Tue,  1 Dec 2026 14:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FFC7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LCh6hJYe
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TZL0TTVn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796136562; x=1827672562;
+  t=1796136569; x=1827672569;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=8RvXNvdLSalRsPEwCxEtDr67/SSqA/VNJYWUPWOZ7AQ=;
-  b=LCh6hJYeAehhLCOx05GmlFwcHAdUEWNof8fP7yYkY4j2enLOpQ/2YhXH
-   nYikNghD5SvawMpiPGXMwzJqtpQqYF6JalapD8LniIJ7Cb+7Zpyn7PYlw
-   rzSNnMW7QVP6F6Ojpm7ZZkHkWljVR3HB8sGsH39+u0yZAKTOJZKY0eT9U
-   u6lCpOn0G9TQ0S69UauTvazIwTglxY9XET3/5aYfKiUIde+e3APSB74nB
-   J1+eicYDbeAJipgDRKA1cd7cBs5RC/Na5TMaY8YaebTgEcp3OFU5WuBAV
-   B3gvBWSxVNNMd7hXhH1/SYaAjq7ULvRaLxwjgZe5l0NoFKrJeklxXgBu+
-   g==;
-X-CSE-ConnectionGUID: hrvp1djYRS6m2ueUchLFFg==
-X-CSE-MsgGUID: k8p7b1x3RUGhPI/QztT1BA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5022402"
+  bh=Mish7qs1HLZfogIxNFzUoMW/cY0l2iHw76aHIBQbGAo=;
+  b=TZL0TTVnt5cnxH/rsr2IMg+8VGw5XIHv2gMAsCgB3ophqxRBOhWt+jnU
+   V9YNDdT575t9R2JsIdH8D8AbQUtN/4P7sLdx5pIijdlN+q8EPoNTym5PQ
+   H7zo/JnixLs47w3DGeaJnt5pU58sxaHB5GCb7zt0QK4xlV8ngG3CZQ3pg
+   GqgTdCvkUzxojr6sQ9w1tRAo9oS+NLHkoZRWXF5H+/AT4aymr04QxSLub
+   IhkaUZxo3WonvjIEmEdrcVeGWl3tr1tnsgF/k9L6G7yykVcpnUEaiR104
+   CurDualDFKcBg5aYK+JvgMYUsR8DiKW60RxlQt8u3uZh2L06rAbIE2sAA
+   A==;
+X-CSE-ConnectionGUID: a27BgUzkR/WJTDHnpe2F4Q==
+X-CSE-MsgGUID: TCSvgPvUQX+E9Klm19eWyQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5022413"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="5022402"
+   d="scan'208";a="5022413"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:49:21 -0800
-X-CSE-ConnectionGUID: 5rrbmejBSGCYaMHnYbwHOg==
-X-CSE-MsgGUID: ZDpFpj2uRGWEjOpIWUSiaA==
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:49:28 -0800
+X-CSE-ConnectionGUID: AOmRFR/CQoqJTMZgNjZu9A==
+X-CSE-MsgGUID: yg8WkJfsTiSietCaQ/E56A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4710102"
+   d="scan'208";a="4710119"
 Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:49:18 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:49:25 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: hansg@kernel.org, Oleg Keri <okerixx@gmail.com>
-Cc: bryan.odonoghue@linaro.org, platform-driver-x86@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261130133327.3015-1-okerixx@gmail.com>
-References: <20261130133327.3015-1-okerixx@gmail.com>
-Subject: Re: [PATCH] platform/arm64: lenovo-yoga-slim7x-gen11-ec: add the
- mic mute LED
-Message-Id: <179613655201.15932.14439891564327832232.b4-ty@b4>
-Date: Tue, 01 Dec 2026 16:49:12 +0200
+To: Shyam-sundar.S-k@amd.com, Pengpeng Hou <hppiscas@163.com>
+Cc: hansg@kernel.org, platform-driver-x86@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261130122800.70908-1-hppiscas@163.com>
+References: <20261130122800.70908-1-hppiscas@163.com>
+Subject: Re: [PATCH] platform/x86/amd/pmf: constrain ACPI button linkage
+Message-Id: <179613656010.15932.14504218928527666563.b4-ty@b4>
+Date: Tue, 01 Dec 2026 16:49:20 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,16 +83,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Mon, 30 Nov 2026 14:33:27 +0100, Oleg Keri wrote:
+On Mon, 30 Nov 2026 20:28:00 +0800, Pengpeng Hou wrote:
 
-> The mic mute key of the Yoga Slim 7x Gen 11 has an indicator LED which
-> the EC does not drive on its own. The key press is only reported as an
-> event and the LED stays dark.
+> The PMF input collection calls acpi_lid_open(). With AMD_PMF=y and
+> ACPI_BUTTON=m, button.h exposes the external declaration, but the
+> button implementation is not linked into vmlinux.
 > 
-> The vendor ACPI tables implement the SetFeature method of the Lenovo
-> hotkey utility WMI interface (CE6C0974-0407-4F50-88BA-4FC3B6559AD8) for
-> this LED by setting or clearing bit 6 of the KBLT byte in the EC RAM,
-> the same byte that holds the keyboard backlight level in bits 1:0.
+> Constrain the optional dependency to exclude that combination. Keep
+> ACPI_BUTTON=n supported through the existing stub rather than
+> forcing the button driver on.
 > 
 > [...]
 
@@ -108,8 +106,8 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/1] platform/arm64: lenovo-yoga-slim7x-gen11-ec: add the mic mute LED
-      commit: 16aec0b7322b118c0877aeb93a2c9cdaf8c66d9c
+[1/1] platform/x86/amd/pmf: constrain ACPI button linkage
+      commit: 2f1f145f1d1197ce52c56f190a81d090771f5fd0
 
 --
  i.
