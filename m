@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201040;
-	b=zaCX1yoFcsBpMOuR8TpTbXTZL/0KInoBuekD7l7Z3mCU8vxI62SSZ7MIZ00knGhIHcZz
-	 OaFMa69sl6Kc3mZPYw55M4NFc3Z6rmoBomUqe3EeDd52yoldMosf0K2kninlej9C1Z2UD
-	 vQWAdqpzyQ0TupCUS9CrPDRVgoBQpnmCx/5eAxDU+r/rVlXTS/u9gZNf//rb949ZRBBpk
-	 go6ZZgkcNtZ4sjRUJt4kXgnKtJrc7e0ZmlIS1T7NqDtciZrvmCbHIgUU+bc143l3k+8u8
-	 G5uHibwo1Q88+Zgeh86HvSsBo/6wO2EqLrSqii22jxBs55wekysT9RBOV2H3xLwEGWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201040;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=gafuUfRF1YuUsTK0NgUoEk/rbd5ys+msNgHZELamNro=;
-	b=lBpbwgt0XbyxHrFiLGZjm4APF0kvpVF8MXUKzuM5jgbqSya2lq/De612jBguYhs5zUMK
-	 2IHEMtC8oIdTYToniV79vV6e7OG6f4dyKawVV+UM31F69JXjooFgsMjAvk7ehjpW0LLKT
-	 uyfnu/rt91yiD435wK4r7Ia6spGGoyNNF2rlT5ClegAPbPpyIokaQgtPkV+7wEsZmVqvb
-	 uF5nre/VpZkU/FBMNcFYIq2REzRoNspd2cb5sTeGp0ZMhSWCVykIZBl4JRALYbeRhwSAN
-	 b9z+srMam/4ad1CkHL5TDxlrIGJnur5F7ckwmsZEDdBU8O7u+0FSgDJpK9oPU95d6tA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zqj2A5Oo;
-	arc=none smtp.remote-ip=74.125.229.4
-Received: from mail-dy2-f4.google.com (mail-dy2-f4.google.com [74.125.229.4])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796210642;
+	b=ALu/YyE8lV4PkwwblIwQsRXvw4dMDeWqrG2PkBkmStiSgfh2OqKf2XwV6eMumMgYASZg
+	 xehHIVEFbZSdl/cIsWo7idKyE0SM29f60Gdl7/UxZuRK9Af2TZxFSFT8bS4yJ4dE3T9Nd
+	 fs+VN/YapCISLC+inv3kRrFdU/emCg+GVRN4BwivcRYtwVjwbskhle9xshwCc4gFG/0t4
+	 joEFKv27eoXdSRbItfTirq2nv0oLRYkKLCej/nzHK3LcnX6LlWY5zr9luepFXFIRpBepg
+	 zPpYIAePhD4DPA9A9geCDMvemWlfU3pOD15GIpvBAwtyFQfEf4a+470lfipWK/oXKVA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210642;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=V8raMYIbt/9x8Zvavdh02vHs5YMFyAXlac9gQZZZ9pk=;
+	b=xDFmwBhaN72TVN9LMW7r0Bql2ixztMhLdgt6rwutw/AKBuhpMf94Dddjd+3CnJ5myXZO
+	 ZznqUSKXkGZnJdNPmH+0JNrHChn/pYxG4XXtkpDBBJWIjiMPJ29nJ0KI7CAjMSxEkUN98
+	 XAjXlNEgt81QOH7YUGB7yLL9zMJKekEhPdjX8tbfz9FCKSWeCgm2j/tDQfIRK5zbbKjEK
+	 NDkUWMT+HTH+fEfJoruDdecv5lxItS0AZ/nQMvWq7kG/v4HAc4rPUgPRz+dAY4/4OEuO8
+	 sNs2KQCokYluTh2PDOyWwj5+E7loJHr4dWJ+rPGJgDjYYQhwFvHE3SsvCjfNRtwv7Ng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RL1oOLuN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.50
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010050.outbound.protection.outlook.com [52.101.46.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48293606A325
-	for <platform-driver-x86@vger.kernel.org>; Wed,  2 Dec 2026 08:43:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48293606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BDC606A322;
+	Wed,  2 Dec 2026 11:24:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88BDC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zqj2A5Oo
-Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-387362aa672so45761eec.0
-        for <platform-driver-x86@vger.kernel.org>; Wed, 02 Dec 2026 00:43:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796201038; x=1796805838; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gafuUfRF1YuUsTK0NgUoEk/rbd5ys+msNgHZELamNro=;
-        b=Zqj2A5OoYmCcf8P3UAspljzgTskf6HHIx3yvU7bm1brqmfNjA6bALO8eIcZcbRAdMo
-         mgcGnnRyUHf5/YKO6lBIypdGTb6iVyPW3y9Y9Q3Gwo+m9OGaROy7MTPLmwJ3u3l1IL34
-         PCGzgBfF1DTn6+KmlIvlvAJeKybPbgRLUkU7/b7apLcXRaLRzzL0N92ZVQrhCBv/ScwF
-         9ZVd026Ogtf8UdqH/vuNX/qRVU31AjwPbmIewx7N0OBz17rDjL+xiQluXs4v42Q7uwvq
-         QM8osI8TAmy2px5zIvBCrpB7CjA+FJgk5pG/RQnz+yQ1Y4Lqi3KJvzZlphcigXWx1v1B
-         njbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796201038; x=1796805838;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=gafuUfRF1YuUsTK0NgUoEk/rbd5ys+msNgHZELamNro=;
-        b=N4vQVcoqvFoB57NkFDM2nqPEkyc6qxOHgGD6sUC3Q3wEl/0uwl4GUL/EL6Q/PKhxR6
-         jh6G/cVNcs+M34IuZDgQ8f8t35JylwEBspFtdcDJnlCmZ5LBN/ST5KdBaqE3OUnz62rM
-         ZdEIL58NlHSgbCiVTsWh2gZZO21oxcz74+9/oKbiFUxa9ZZSjX2W5MdL/N3DhY5K63q1
-         dOHVZMk5OZUMRnT9C7x2Sxv2hRFeQsCO9uIRYkBQVQHvKKD86biWwihCSazNQUEM0wKD
-         NNb7KUSXT2YIS2Lu02Lgl8bPFH2fU7QTTsVETVVZIYymBp9UPup1+VOK4S25YU6+23a8
-         W6xg==
-X-Forwarded-Encrypted: i=1; AL+hErEcX8LSX0LmGQqe3KdwWLpKjt7/Y7voQoUak6KO3x1hQe1ZS2Fm0/LxCifQ68S9ycUvhxvLe9xY7/ok2jKbxMTQgCUU@vger.kernel.org
-X-Gm-Message-State: APuU4Z+qY3Uj7mH80LyISPcUy09PfW880KBV7+guqxJXHo1cDMsXnqKA
-	H1f8jTrqvrnKyBFREnZ7Vy/LD3NayKLI+cuplyNmmMBltyaoAM0/NM3Z
-X-Gm-Gg: AZFdTZfPfJXqwMfwFgAMe8Fn7Iv+zGIsnj6DSS1s1zziEvYGl+wcMODb1gLV75ylotR
-	MzNAeF2YugSEph7HN6RaaiNWuGeqIhVQgRvW6iqEhqAKYpzoLnPhpPoFEys9REl2BJmJS2jLxgS
-	hIjxIGKeQO6g1jV73TRZNcYWgyJqMUa+tPGmidLe6AaWXel0m0lFH9zUCPPglKm07pXvZykTnNT
-	rchZWfmxFJzNbjq3I5cBNfV0VjaOpNBw7jsXBZwVGr3Q9Me8QdkgeRlmt95CijkzGuH2oeO4UrV
-	PsAUdkDbBchyowf8pz6ZF6GuMZ3Y2MgwG3c0qiqB7/uql0mICA4zEbX8nzcuavh7wErFaiMMx0t
-	bONTiXyOJ+GOEUWwN5jWIgZuRlRH3JUShTaW8+JztEoftT8kdGUJi5SFN/LUaYAgLoNCjCyemJQ
-	KXLYuZbBD4NWAecWagIPXkVF7HlJ8bDto89YApXLSRK8fVcCi86W888UaaRtlDDiZxrwAqjA2zZ
-	TfvOo7+U/zvv6w13wmGFIgftH6JC/gWLdHvCInUYOicMkPrpOj7yI3O1bQPl1AboQKCuwQ1C6bl
-	g4fw7IQS4l3+iRIqAjP8jSbYWWg=
-X-Received: by 2002:a05:7300:c00d:10b0:386:fb5e:f660 with SMTP id 5a478bee46e88-386fb5ef7e8mr14125307eec.40.1796201038261;
-        Wed, 02 Dec 2026 00:43:58 -0800 (PST)
-Received: from ThinkPad ([192.220.23.71])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aaae4960sm81177935eec.18.2026.12.02.00.43.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:43:57 -0800 (PST)
-Date: Wed, 2 Dec 2026 16:43:40 +0800
-From: Qiling Zhu <kmatzkaczor244@gmail.com>
-To: Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
-	"Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, Hans de Goede <hansg@kernel.org>, 
-	Henrique de Moraes Holschuh <hmh@hmh.eng.br>, platform-driver-x86@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>, ibm-acpi-devel@lists.sourceforge.net, Lee Jones <lee@kernel.org>, 
-	Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
-	linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com, 
-	Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: Re: [PATCH v5 5/6] platform/x86: thinkpad_acpi: Detect auto-mode
- capability via MLCG
-Message-ID: <aw_XpBOR3VTN8u6m@ThinkPad>
-References: <20261130131252.80436-1-kmatzkaczor244@gmail.com>
- <20261130131252.80436-6-kmatzkaczor244@gmail.com>
- <1992233b-7204-65c2-191b-ae3c47eda227@linux.intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RL1oOLuN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MxVwe0/kuCAzrxSM9vTDGGygM9LAEDeqXh0EGpEYK/HQm9DHc6SkuFAK4qQ4frCgRJLH1/3qS7zh6KfPyY4y51seZNtVcWqQ0LjLL/BIfxbC4VLeZ3j902rTG3xGkY1fg5MAOZoGKBu0lJUiHL/TfUHqqMLIlWtcZBw38Bpi0H4WsPfE39d2VVFsTyoIyPG+yL0h0vwIeB30ESEOeB64dsDdY684n6qRMLzLevGnlolXi8Q9fcs+9P5ImS1bupspQFHEei6NQB4q+Xd9Ct43IHyOyTo6+PIXihpLesxN8mPkvMDy3bpKxSg6qJyRx1dWYD8gGzoKZyl4keV/YzZw1A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=V8raMYIbt/9x8Zvavdh02vHs5YMFyAXlac9gQZZZ9pk=;
+ b=mAfNp5y4O9TReZ6Ow6q80sohwUc2rC9rHbfkcH7tmQiz+A9X3vAaDgx49bLnEmdjkXb16FIvfoDvFTokTwBkGKTTvtKRIo0dfrLMNEQG7cgoqPwzIS2gsVMyIQEeUKWnzx8Wpt/RZyTQkdoP/5RSto3m8ih5EbddCJdnxYTPn2liCZceEkH95vCRkdvU9NG2+/Q8V69Nx31ZfbQIe0RtJx1v+5v8kkUd/7CLAgHo61q1x3VwoZdLSUCn45IXRR7ad0QgCUoFFZpiGx9ZasqwLkESI6QdhsKRHgCE2SPp23rge0ZnDVE/YvllKXjXGv/qHkECjWwDzaURGYoIaxUOwg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=V8raMYIbt/9x8Zvavdh02vHs5YMFyAXlac9gQZZZ9pk=;
+ b=RL1oOLuN+mS3APKhmU2PnbTms76kqtd1d+WN1EKJJrcd9CB7qYW1IeOMvSyCxZkEW7/t9vp+450Xf2Uqv4on2IeFPs+7SV8tdHZAbqKk6Wt7hxZd/Jmx/Qlq+Catan9Y9PAx1bf4DJbmve5a8WkK8IiKgVbfqoC8lNOP5NIZxE8=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from IA1PR12MB292992.namprd12.prod.outlook.com
+ (2603:10b6:208:5a1::21) by SN7PR12MB7323.namprd12.prod.outlook.com
+ (2603:10b6:806:29a::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 11:23:58 +0000
+Received: from IA1PR12MB292992.namprd12.prod.outlook.com
+ ([fe80::4b88:460d:65c0:def1]) by IA1PR12MB292992.namprd12.prod.outlook.com
+ ([fe80::4b88:460d:65c0:def1%6]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 11:23:58 +0000
+Message-ID: <e05e418d-d650-4d88-88a9-b974fbf6095d@amd.com>
+Date: Wed, 2 Dec 2026 16:53:51 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] cpufreq: amd-pstate: Set asymmetric CPU capacity
+ on hybrid platforms
+To: K Prateek Nayak <kprateek.nayak@amd.com>, ray.huang@amd.com,
+ mario.limonciello@amd.com, rafael@kernel.org, viresh.kumar@linaro.org,
+ perry.yuan@amd.com, hansg@kernel.org, ilpo.jarvinen@linux.intel.com,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261125172031.741740-1-Vishal.Badole@amd.com>
+ <20261125172031.741740-3-Vishal.Badole@amd.com>
+ <7fb17998-e523-4264-91af-0af3c25b0143@amd.com>
+ <955f1ea8-65da-4100-93dd-11bfebc4954c@amd.com>
+ <3aea8e22-6721-4dfe-8429-a22d59085fed@amd.com>
+Content-Language: en-US
+From: "Badole, Vishal" <vishal.badole@amd.com>
+In-Reply-To: <3aea8e22-6721-4dfe-8429-a22d59085fed@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5P287CA0069.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1b3::17) To IA1PR12MB292992.namprd12.prod.outlook.com
+ (2603:10b6:208:5a1::21)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -105,82 +103,198 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1992233b-7204-65c2-191b-ae3c47eda227@linux.intel.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA1PR12MB292992:EE_|SN7PR12MB7323:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2a1af59d-63b0-4a22-8015-08df5066c1fd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|22082099003|18002099003|921020|10067099003|56012099006|261026140227099003|261026121527099003|261102123227099003|261021121427099003|261028144727099003|261022075727099003|261022105027099003|261009223027099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	4OPqy8Mx8WAi/P3wV3ZUiKqoDELT+xeDJnDtrII5U6O7RFPXlqKh5B8ZItwBCqOLuU/vnjvJ3YJhifRg06RLSDTrkskaOqXWE/g+s4IjQg6Z//GBNVXtvHLRAx3deMqWD/eoWm/qK1P5CubSgNiGdyTaPoRYrmPvnOwsUVASlntcf2+SnWYGye4k9QPMYiwO0BKlpbhz1dnrRljYejurWv69R74nT8BIjjnv1yOvE2Y3RpfAwtLgdsnDq0RYE4vC8tFZESYD8iUfNw+6NYS5reUKVi9Q6RMOwDNAn6w60VfUI2FUbFpOTIDf5fuI1mmrRupqHYDGVU7UnJ7vG1H9+yLaGWN7qKEX2ECV9tedR3CrM2c9A0jIoYIwdGh9mIQW3k4M07dK4NJWh6U8bI235jDZBe2TTYkuRPZM4i7zgo7lMLg+AAqBTk5PkKS5arYTWduLjuXGuZsAHSiBnJ8DAL084rCv43i+ydiOG6It4UhKtHIbMqgKaY521cGr+MUSv5mWxVwybwCvkUt43XcSt+TA1JN2EaXmqhsv4y0Xa88CzmKrWoDGzhTvO3CaUPlDcGhcuIBVpMQRsc0452oC7KwyW0oI+EGbBmlY1bI3mWDydZ5OYZz71YYw9L1McuO0ybRCsPLbyG3kgYmT+IYfrIkfsqZgHnF+XpCJPBZoEGHzWjWTwU8xL1QrweVuc5Rn5bOc27bmttLEG608DFO98g==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB292992.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022075727099003)(261022105027099003)(261009223027099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?c01sVk1zTXA1UjlrQmRMNXJnbDgwblZJcW8ySkcrc2RIZDh6Um9XSFJYZ1R5?=
+ =?utf-8?B?ZDBLa09sdnpIRUE0R2t2RnQ5RDJ1Q0c4WkZkb1NvbUFJTVY5R3Q3bXgxNklK?=
+ =?utf-8?B?RzFXdHRNVG1SYTlLTGJkYW1vVHcyQUNNTUMzREZzRVhGNzV1WUczZDB3eFcw?=
+ =?utf-8?B?YTVaZ1FHT0xlV0prOEI3N0wrVjh4RmtJaTMrRGI4T0UwQ1E1aXQwTE1qeGNx?=
+ =?utf-8?B?bHZEQmhqZGQ0eGRKdjljREdzRU5HR1BaSWEyTGZTVnNsb3JkTnl5bEMvNXh6?=
+ =?utf-8?B?cytMdFcyQXlFQXhBeStnR0pXVWZLSmZybTRYMzdLbGtzaEM5Wi9HdHNlaWxC?=
+ =?utf-8?B?bVBDNHNQZWllUEhQY2llYkhKQlhvNkN1Sy91ZVdvSVo0QjRYbno3QkgrM0Rw?=
+ =?utf-8?B?dDBDTVd1bW9pVzRDMHlpRnIyMy8wQ09EdGlOSDIzZ0U1WEdrV1lOOHlZWlFF?=
+ =?utf-8?B?V1NNNHFxSEZvQ0o1T0Z2R1oxTmNzQXBDSithREdEcXYzQktuLytqdTFXTjlR?=
+ =?utf-8?B?TVdrWnEwejBIWWVhQ2lBenYycjFTTUI3bkFHY1JyTmsvYitWbVFPT1hHaXZr?=
+ =?utf-8?B?U1RuMTA0c2RKZHFkbGxsNHBHYTgwY3daWVVHQnFYQWZSTnRMbkZLbVZIWHJs?=
+ =?utf-8?B?cEtwdXBZMnZLejRid2Z2N2dUc1dhbHh5bnViUThaeVA4RTNpdkJMWld3ZnF4?=
+ =?utf-8?B?b2VLU0xlN2xVcE9DS081NVY3RDVKOW5jcHlOYUpGL3hEYU43T2dxeEFmNEVr?=
+ =?utf-8?B?b0pNZHUwVEo1NXg2RTV4bHFESms2Ui9oR0pHUFZBckRQS0lkUURjcXEvUHlN?=
+ =?utf-8?B?eE9jV0dITWJTb2VJakR6N3ozS01weFRZV0thRFRyR1VXTDJsS1hKWEZKVkF3?=
+ =?utf-8?B?MDJQd1lCenhjakZFY3BEZnpMTHRKUEwrbnpHWHFGamlCY3pEdkZodEFrL1hr?=
+ =?utf-8?B?YTFxRnE5aU5sYmxuZ2VLckJJS0l2YlNONWlkWDBwUG5FZWNicGgyMGVleE1K?=
+ =?utf-8?B?MC9FOW0zOFVJRFJFOVZ2c3RxbmU3UVBYRzhYRGl5R0d2QzdSTFZHZFJ1a1Vn?=
+ =?utf-8?B?WE1KTVlkOU44WlUwRXpUM0t1N0ZYdjR4S0FXZHVRcVRtN1FOOUQ3aGVIbjVx?=
+ =?utf-8?B?UXlVdEVua0J6L1JWcTFCcW9KUmpJZUtRMGNqaGhwTFBUVm11R1J2UGlaQlVW?=
+ =?utf-8?B?VDQ3cVBPVW5wc0ZwYk5XVEZkNXNER0JsclA0akk3Lyt5dGUxTGxieVE4M0dh?=
+ =?utf-8?B?UDB2UG5YS0VVOHV4VGxDeWdOb1hieVNFaU5QbW5STHFIZ3hkNEF5ZXM4akVL?=
+ =?utf-8?B?ZVFkelg5Tk9FcjJKcnlkcDNmRU5SeTlvbHQvRFVxa0FPbWxUWlp5eG9DZEo1?=
+ =?utf-8?B?MytiN1hxQ2JDOEt5ZmJqU1dXWi9FeWpUZ0txTHZmWUtUYkZFZ2RUWmtoUzFF?=
+ =?utf-8?B?RkNtYlhiRUorWXE2UjVNdzhEWGlCTngwTnlPY1AxSXBGb21aUTNGS0ZQbjVo?=
+ =?utf-8?B?QjdvR1QyOVFCakRGRmtvUjd0WWN0alRaTjNVUnZKMFUvL090eHllZGY5TXRD?=
+ =?utf-8?B?dUdOOTZJMlhKTldFVmVvdDAvd1QwNDVOdUZJMlE0NFBqV1Bka1czT25xR0VP?=
+ =?utf-8?B?Skg5QlBGcVVZOVBYb1dJL09odjFlU0VveEd3TGp4L1FQK0xNNGVDSWJiMVFz?=
+ =?utf-8?B?R0pXRU84WEszZ3EyNVpsaWpSMmFtcU1RcFNLREsyWm5EMUVhYzZZdjFnd3NS?=
+ =?utf-8?B?dFhhN3BNbDdCL1cxemJVNS9uMGQ0enFRb3FaUG9ySndwMTJpbnVNeTBycDQv?=
+ =?utf-8?B?RndyN1pMRjNPYVpFOEpuaWxUN25hTzRpMGdIRzRqVVVPbWJtOHRmclZzbXpQ?=
+ =?utf-8?B?ZTVkSnRzQWw4TWlDQTJReHVUVGZqS2Y2WHozRDB2U00zTW1UVklXcDNzOVc4?=
+ =?utf-8?B?QWNaWEpuR1dia1B1eURjR3dkcDBjeTVpZ2Frb2g4R1ZZNDd2c0s4RmRlcnZ5?=
+ =?utf-8?B?eHUva0ZIYk9VZloxT2ZpZDhXQVZSVEtaaUQrN3NyZkJCVW5pVEZpSHdYSUND?=
+ =?utf-8?B?VzZFN2ZpVld0N3RrUmZiT1JrR0lEUUU5Y1dvcWttK1pOMmpIdWp3OStvU1BG?=
+ =?utf-8?B?UlU1b013NkpYYkNrUVhaTXBuc3BHbHFlWjBkL3BPbDluLzBSR0VVTktCQ0Ir?=
+ =?utf-8?B?NmdQYTlLSXJHMUtFWXRqUUl1MXZVVEFiSWQ1WmFwRUNvOFZtYlJEVlBQemdz?=
+ =?utf-8?B?TDNKOFRNbFhlYjJVOUpabGdwVjZrNkVsVkRQNUk4VHhtK0t5Zm5LOWFrQ1VF?=
+ =?utf-8?B?R01qcVVYL0ZZa1JLWFF2QUVNZlRLeStHY1UwLzFYVlRLaWhpakpDQT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2a1af59d-63b0-4a22-8015-08df5066c1fd
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB292992.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 11:23:58.4584
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: pF/QI7vx966FzrvbNrZCSW0Rsp+WVHce9vFi+NDSRdtUqRuA1libzj7MpQJ/5T4mbLEV/HbR//7bKLZyXoeOPQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7323
 
-Hi Ilpo,
 
-On Tue, Dec 01, 2026 at 03:04:31PM +0200, Ilpo Järvinen wrote:
-> On Mon, 30 Nov 2026, Qiling Zhu wrote:
+
+On 12/1/2026 3:10 PM, K Prateek Nayak wrote:
+> Hello Vishal,
 > 
-> > MLCG bit 20 indicates whether the EC supports the auto mode of the
-> > keyboard backlight (0 = manual levels only, 1 = auto mode available), as
-> > defined by the firmware.
-> > 
-> > Record it in tp_features.kbdlight_auto, for use when registering the
-> > auto-mode trigger in a subsequent change.
-> > 
-> > Link: https://lore.kernel.org/r/CABxCQKuEP5wMSstO0MK1MhaqXTKrPhUSN3V2mrE_42j4cXsXZQ@mail.gmail.com
-> > Signed-off-by: Qiling Zhu <kmatzkaczor244@gmail.com>
-> > Reviewed-by: Rong Zhang <i@rong.moe>
-> > Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-> > ---
-> >  drivers/platform/x86/lenovo/thinkpad_acpi.c | 7 +++++++
-> >  1 file changed, 7 insertions(+)
-> > 
-> > diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> > index 764b1efa6..c81f36775 100644
-> > --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> > +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> > @@ -363,6 +363,7 @@ static struct {
-> >  		TP_HOTKEY_TABLET_USES_GMMS,
-> >  	} hotkey_tablet;
-> >  	u32 kbdlight:1;
-> > +	u32 kbdlight_auto:1;
-> >  	u32 light:1;
-> >  	u32 light_status:1;
-> >  	u32 bright_acpimode:1;
-> > @@ -5105,6 +5106,9 @@ static struct ibm_struct video_driver_data = {
-> >  /* EC level that selects the auto mode for the keyboard backlight */
-> >  #define TPACPI_KBD_LIGHT_AUTO_LEVEL 3
-> >  
-> > +/* MLCG bit that indicates whether the EC supports the auto mode */
-> > +#define TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT 20
-> > +
-> >  /*
-> >   * Cached EC level, including TPACPI_KBD_LIGHT_AUTO_LEVEL.  All state
-> >   * tracking compares EC levels; the auto mode is translated to a
-> > @@ -5189,6 +5193,9 @@ static bool kbdlight_is_supported(void)
-> >  	}
-> >  
-> >  	vdbg_printk(TPACPI_DBG_INIT, "kbdlight MLCG returned 0x%x\n", status);
-> > +
-> > +	tp_features.kbdlight_auto = !!(status & BIT(TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT));
+> On 12/1/2026 2:48 PM, Badole, Vishal wrote:
+>>>> +static void amd_pstate_update_cpu_capacity(struct amd_cpudata *data,
+>>>> +                       bool highest_freq_available)
+>>>> +{
+>>>> +    unsigned long capacity, max_capacity, capacity_freq, base_freq;
+>>>> +    int cpu = data->cpu;
+>>>> +
+>>>> +    lockdep_assert_held(&sched_domains_mutex);
+>>>> +
+>>>> +    if (highest_freq_available && amd_pstate_ref_freq_khz) {
+>>>> +        capacity = data->max_freq;
+>>>> +        max_capacity = amd_pstate_ref_freq_khz;
+>>>> +        capacity_freq = capacity;
+>>>> +        base_freq = max_capacity;
+>>>> +    } else {
+>>>> +        union perf_cached perf = READ_ONCE(data->perf);
+>>>> +
+>>>> +        capacity = perf.highest_perf;
+>>>> +        max_capacity = amd_pstate_ref_highest_perf;
+>>>> +        capacity_freq = perf_to_freq(perf, data->nominal_freq, perf.highest_perf);
+>>>
+>>>                   So this is literally "data->max_freq"
+>>>
+>>>> +        base_freq = perf_to_freq(perf, data->nominal_freq, max_capacity);
+>>>
+>>>                   And this would likely be equal to "amd_pstate_ref_freq_khz"
+>>>
+>>>> +    }
+>>>
+>>>           Making both those branch pretty much the same. Why isn't just the
+>>>           frequency reference enough?
+>>>
+>> Yes, when maximum-frequency data is unavailable for this CPU, this expression is equivalent to data->max_freq, which was calculated using perf_to_freq().
+>>
+>> However, that is a frequency estimate derived from CPPC performance values, not necessarily the CPU’s actual maximum attainable frequency. In the frequency-based branch, data->max_freq comes from amd_get_max_frequency() and represents the maximum attainable frequency independently of those performance values.
+>>
+>> On older hardware, the highest-performance values of 196 for performance cores and 130 for efficiency cores aligned reasonably with their relative maximum frequencies. On newer hardware, these values are 255 and 252, which no longer reflect the Fmax difference between the core types. Performance-based scaling therefore gives almost equal capacities, whereas using the maximum attainable frequencies gives capacities of 1024 and 718.
 > 
-> Why the BIT() isn't in the define?
+> So in amd_pstate_init_freq() we have:
+> 
+>    max_freq = amd_get_max_frequency(cpudata->cpu) * 1000;
+>    if (!max_freq)
+>       max_freq = perf_to_freq(perf, nominal_freq, perf.highest_perf);
+>    WRITE_ONCE(cpudata->max_freq, max_freq);
+> 
+> 
+> "cpudata->max_freq" calculation already accounts for this branching and
+> looking at the max_freq across all CPU is enough to capture the new and
+> old systems right?
+> 
+> New systems will have "max_freq" set based on amd_get_max_frequency().
+> Ols systems will use the difference in "perf.highest_perf" to calculate
+> it differently between performance and efficiency cores.
+> 
+> What am I missing?
+> 
 
-I kept it as a plain number to match TPACPI_KBD_LIGHT_AUTO_LEVEL right
-above it, so that both constants read as integers, but I see the point
-of having the define carry the mask.  Happy to change it; the result
-would be:
+On older systems, frequency is calculated from the CPU performance 
+values, which remain unchanged. On newer systems, these values have 
+changed across CPU types, so the maximum frequency is obtained using 
+amd_get_max_frequency().
 
-  /* MLCG bit that indicates whether the EC supports the auto mode */
-  #define TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT BIT(20)
+>>
+>> Also, the fallback branch can be entered when only the reference CPU lacks frequency data. In that case, the current CPU’s data->max_freq may contain an actual Fmax, so it is not always interchangeable with this perf_to_freq() calculation.
+>>
+>>>> +
+>>>> +    arch_set_cpu_capacity(cpu, capacity, max_capacity, capacity_freq, base_freq);
+>>>
+>>> ...
+>>>
+>>> And that means they'll have same capacity, but different frequency scale.
+>>> That reads a bit wrong to me. Different frequency scale will help cap the
+>>> PELT tracking but the CPUs themself will appear as same capacity which
+>>> would do the wrong thing.
+>>>
+>>> What do these highest_perf numbers look like on real hardware btw?
+>>>
+>> 255/254 for performance core and 252 efficiency core.
+>>
+>>>> +    topology_set_cpu_scale(cpu, arch_scale_cpu_capacity(cpu));
+>>>> +}
+>>>> +
+>>>> +static void amd_pstate_set_cpu_capacity(struct amd_cpudata *cpudata,
+>>>> +                    bool highest_freq_available)
+>>>> +{
+>>>> +    union perf_cached perf = READ_ONCE(cpudata->perf);
+>>>> +    int cpu;
+>>>> +
+>>>> +    lockdep_assert_cpus_held();
+>>>> +
+>>>> +    guard(mutex)(&sched_domains_mutex);
+>>>> +
+>>>> +    if (perf.highest_perf > amd_pstate_ref_highest_perf) {
+>>>
+>>> Btw there is other side to this where all CPUs of the highest
+>>> capacity are offlined and you'll need to recaliberate the
+>>> reference again if you have efficiency and low-power cores.
+>>>
+>> If performance cores are kept offline at boot using maxcpus=, the current logic already handles this by selecting the highest-performance online CPU as the reference.
+>>
+>> For runtime offlining, I don't think recalibration is necessary. Offlining performance cores does not change the maximum capabilities of the remaining efficiency and low-power cores. Keeping the existing reference preserves their relative capacities, even if no online CPU then has a capacity of 1024.
+>>
+>> Is there a scheduler requirement that the highest-capacity online CPU must always be normalized to 1024?
+> 
+> I think so: task_util() can reach 1024 as its maximum independent of
+> CPU capacity and the misfit check does:
+> 
+>      fits = fits_capacity(util, capacity);
+>                            ^        ^
+>                      Task util   CPU capacity
+> 
+> CPU capacity is derived from arch_scale_cpu_capacity(). You'll always
+> trigger a misfit but won't find any better CPU to migrate to if all
+> your reference cores are offline and you've not updated your
+> efficiency cores to 1024 capacity.
+> 
+Thanks for sharing this information.
 
-  ...
+On the AMD platforms CPU0 is a performance core and is expected to 
+remain online during normal operation, so the case where all performance 
+cores are offline is not expected.
 
-  	tp_features.kbdlight_auto = !!(status & TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT);
+However, I will address the runtime case where performance cores are 
+taken offline while all efficiency cores remain online. I will include 
+the necessary changes in the next patch revision.
 
-I left the name as it is, following DPRC_WWAN_ANTENNA_TYPE_A_BIT and
-USCS_CAP_BIT elsewhere in the file, whose values are masks too.  If you
-would rather see a different name, that is easy to do.
-
-My plan is to wait another week or two for further comments and then
-send the next version with everything together.  If that timing does
-not suit you, just say so and I will go with whatever timing works
-best for you.
-
-Regards,
-Qiling
