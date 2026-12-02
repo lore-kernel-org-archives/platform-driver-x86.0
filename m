@@ -1,99 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796210642;
-	b=ALu/YyE8lV4PkwwblIwQsRXvw4dMDeWqrG2PkBkmStiSgfh2OqKf2XwV6eMumMgYASZg
-	 xehHIVEFbZSdl/cIsWo7idKyE0SM29f60Gdl7/UxZuRK9Af2TZxFSFT8bS4yJ4dE3T9Nd
-	 fs+VN/YapCISLC+inv3kRrFdU/emCg+GVRN4BwivcRYtwVjwbskhle9xshwCc4gFG/0t4
-	 joEFKv27eoXdSRbItfTirq2nv0oLRYkKLCej/nzHK3LcnX6LlWY5zr9luepFXFIRpBepg
-	 zPpYIAePhD4DPA9A9geCDMvemWlfU3pOD15GIpvBAwtyFQfEf4a+470lfipWK/oXKVA==
+	t=1796211799;
+	b=AqAwSOMz7/KqDINipSwRkntpo24pCanxm2YfzoPNSwQxSkKz8Wj5Abj5nrnsDgeS56Wt
+	 3u+DdnZcPrGKeDJNiZhjOiaxOGFd2HbZdPhQEi1L2+cDGx4YzvUmMUDjLA51ZCa5IDHL6
+	 jLRuCbSRPZ/wpdlK0iC2B6OVVpLz9Q/HRl1Y379N2WHjp2NWCj8+B3SYG1PvvP2WsRAeE
+	 kPJY124miDaNDn378mahksfD6r0yZMcwYeaypax0jxKDK5ZCQPvhOfz13zYYwguqWhtzA
+	 14eGN+Wf18Eng65zoUKRmnUjae7LglVbt1nyj5ZZnhXsfX3myv7A+wtaX66A4eSJnww==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210642;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=V8raMYIbt/9x8Zvavdh02vHs5YMFyAXlac9gQZZZ9pk=;
-	b=xDFmwBhaN72TVN9LMW7r0Bql2ixztMhLdgt6rwutw/AKBuhpMf94Dddjd+3CnJ5myXZO
-	 ZznqUSKXkGZnJdNPmH+0JNrHChn/pYxG4XXtkpDBBJWIjiMPJ29nJ0KI7CAjMSxEkUN98
-	 XAjXlNEgt81QOH7YUGB7yLL9zMJKekEhPdjX8tbfz9FCKSWeCgm2j/tDQfIRK5zbbKjEK
-	 NDkUWMT+HTH+fEfJoruDdecv5lxItS0AZ/nQMvWq7kG/v4HAc4rPUgPRz+dAY4/4OEuO8
-	 sNs2KQCokYluTh2PDOyWwj5+E7loJHr4dWJ+rPGJgDjYYQhwFvHE3SsvCjfNRtwv7Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211799;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=4ECdFgvjGdko7NJK7CEcb7APf/MAMGudPgHIWco/y3g=;
+	b=g8SEC2tEjPDyAkYDs+i/HdTP9HPMxD7318Tb3p+ULQ/dMYKJbYRFAIbOP1hvcva0zwBv
+	 jDL38Tz7jeclpHacumJCKohYPG0QT/aXYhW82yEdpQePf+7VbfJwO5OP0mrKObCv2DY5t
+	 iTu8FqxGN9Hq20Jd202D3srXviYndRulFDolCr7zIFFCHcppNgxK633vPfNrPo0nIlMO0
+	 xvjF4Lhu/Sd322geFKsvKpw0qM1no6m0HIANu9i02fK8VXYO4God0tb6OCqFE0sY2DMkX
+	 8Ms3antBZN971V+F8nGOTm4jgPha8IywmnAZxTZ0ujXK0Xy37BnJM/i2ES3DUCN0T1A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RL1oOLuN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.50
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010050.outbound.protection.outlook.com [52.101.46.50])
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=IE5KjeBC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BDC606A322;
-	Wed,  2 Dec 2026 11:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88BDC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230A4606A322;
+	Wed,  2 Dec 2026 11:43:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 230A4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RL1oOLuN
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MxVwe0/kuCAzrxSM9vTDGGygM9LAEDeqXh0EGpEYK/HQm9DHc6SkuFAK4qQ4frCgRJLH1/3qS7zh6KfPyY4y51seZNtVcWqQ0LjLL/BIfxbC4VLeZ3j902rTG3xGkY1fg5MAOZoGKBu0lJUiHL/TfUHqqMLIlWtcZBw38Bpi0H4WsPfE39d2VVFsTyoIyPG+yL0h0vwIeB30ESEOeB64dsDdY684n6qRMLzLevGnlolXi8Q9fcs+9P5ImS1bupspQFHEei6NQB4q+Xd9Ct43IHyOyTo6+PIXihpLesxN8mPkvMDy3bpKxSg6qJyRx1dWYD8gGzoKZyl4keV/YzZw1A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=V8raMYIbt/9x8Zvavdh02vHs5YMFyAXlac9gQZZZ9pk=;
- b=mAfNp5y4O9TReZ6Ow6q80sohwUc2rC9rHbfkcH7tmQiz+A9X3vAaDgx49bLnEmdjkXb16FIvfoDvFTokTwBkGKTTvtKRIo0dfrLMNEQG7cgoqPwzIS2gsVMyIQEeUKWnzx8Wpt/RZyTQkdoP/5RSto3m8ih5EbddCJdnxYTPn2liCZceEkH95vCRkdvU9NG2+/Q8V69Nx31ZfbQIe0RtJx1v+5v8kkUd/7CLAgHo61q1x3VwoZdLSUCn45IXRR7ad0QgCUoFFZpiGx9ZasqwLkESI6QdhsKRHgCE2SPp23rge0ZnDVE/YvllKXjXGv/qHkECjWwDzaURGYoIaxUOwg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=V8raMYIbt/9x8Zvavdh02vHs5YMFyAXlac9gQZZZ9pk=;
- b=RL1oOLuN+mS3APKhmU2PnbTms76kqtd1d+WN1EKJJrcd9CB7qYW1IeOMvSyCxZkEW7/t9vp+450Xf2Uqv4on2IeFPs+7SV8tdHZAbqKk6Wt7hxZd/Jmx/Qlq+Catan9Y9PAx1bf4DJbmve5a8WkK8IiKgVbfqoC8lNOP5NIZxE8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from IA1PR12MB292992.namprd12.prod.outlook.com
- (2603:10b6:208:5a1::21) by SN7PR12MB7323.namprd12.prod.outlook.com
- (2603:10b6:806:29a::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 11:23:58 +0000
-Received: from IA1PR12MB292992.namprd12.prod.outlook.com
- ([fe80::4b88:460d:65c0:def1]) by IA1PR12MB292992.namprd12.prod.outlook.com
- ([fe80::4b88:460d:65c0:def1%6]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 11:23:58 +0000
-Message-ID: <e05e418d-d650-4d88-88a9-b974fbf6095d@amd.com>
-Date: Wed, 2 Dec 2026 16:53:51 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/3] cpufreq: amd-pstate: Set asymmetric CPU capacity
- on hybrid platforms
-To: K Prateek Nayak <kprateek.nayak@amd.com>, ray.huang@amd.com,
- mario.limonciello@amd.com, rafael@kernel.org, viresh.kumar@linaro.org,
- perry.yuan@amd.com, hansg@kernel.org, ilpo.jarvinen@linux.intel.com,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261125172031.741740-1-Vishal.Badole@amd.com>
- <20261125172031.741740-3-Vishal.Badole@amd.com>
- <7fb17998-e523-4264-91af-0af3c25b0143@amd.com>
- <955f1ea8-65da-4100-93dd-11bfebc4954c@amd.com>
- <3aea8e22-6721-4dfe-8429-a22d59085fed@amd.com>
-Content-Language: en-US
-From: "Badole, Vishal" <vishal.badole@amd.com>
-In-Reply-To: <3aea8e22-6721-4dfe-8429-a22d59085fed@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5P287CA0069.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1b3::17) To IA1PR12MB292992.namprd12.prod.outlook.com
- (2603:10b6:208:5a1::21)
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=IE5KjeBC
+ARC-Seal: i=1; a=rsa-sha256; t=1796211783; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=dgBpHcoKTzs+8Wd7xkFExWfPWse4er9JASMYOCLoGHoBjvHbh9VXiUb5kfn7NWwbuHh0LAO/kW5NiyU6oNykR+FKm53KgMBvi9NFFMuWiMfoTGp1D8JSR9nSqVpIY0vZOBLkPA/rWnkE3zwdck0S3bYxug+Y3shdY2+OuMXWYNI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796211783; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=4ECdFgvjGdko7NJK7CEcb7APf/MAMGudPgHIWco/y3g=; 
+	b=A+xRxv8F+Yr4hh7U29JzQiqP8e3eqSqzRYjtkRC+PvHh7t4ifIrScze3NKDDpyIGQrc9LOn/7gpb6gt2a9LNzuk7bbQ1CJkGWMrfGak2HsITyIDJBaeN+QWS1fSNRus4lL+Pn7bLu9/vWiC7im8bq5Z24RtSI9TpZZKnTXumwx8=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=IE5KjeBCZS4IJscfGzElbewNdpbwiafbLb5hzOZL4FD6Hf5ySHunK4ZAzuqGsRwuPIunKhdeCGxoDROyAvR5aCEyCHK4Bw2nGnC3ifWvLD8IK4DWum7v7fr3z5gvj+8vw+D9Q+qyj0VmlRfuuJgjvhTNIyyyoH9iKbP+k75PeLsku8p0Z8NKNgy0hBGrox02FKKPkYS+sLgkFeYyiSHxyvYtEAii9AQkaw4sHoJH9BmNC2euqEDy6m4+rFrIFdHRMtrl2it7r+WaLNklbDQS0bA8C7/q53TjJj8p2JEA5zlogKVIpVvfxhSUSm3s2GhuKxMOY1ZgmUE751IEr9aqMA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=4ECdFgvjGdko7NJK7CEcb7APf/MAMGudPgHIWco/y3g=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796211781078485.83942986350894;
+	Wed, 2 Dec 2026 03:43:01 -0800 (PST)
+Message-ID: <f8815e94ddc161495ca80b04d7e3388549edafeb.camel@rong.moe>
+Subject: Re: [PATCH v4 1/3] platform: lenovo: move the architecture
+ independent WMI drivers out of x86
+From: Rong Zhang <i@rong.moe>
+To: David Cemin <dcemin@nvidia.com>, hansg@kernel.org, 
+	ilpo.jarvinen@linux.intel.com, W_Armin@gmx.de
+Cc: Ciro Pedrini <ciro.pedrini@gmail.com>, mpearson-lenovo@squebb.ca, 
+	derekjohn.clark@gmail.com, xy-jackie@139.com, marco_giunta@outlook.it, 
+	ldemarchi@nvidia.com, platform-driver-x86@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+In-Reply-To: <20261130043245.758932-2-dcemin@nvidia.com>
+References: <20261121033322.974635-1-dcemin@nvidia.com>
+	 <20261130043245.758932-1-dcemin@nvidia.com>
+	 <20261130043245.758932-2-dcemin@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 19:36:57 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -103,198 +73,445 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR12MB292992:EE_|SN7PR12MB7323:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2a1af59d-63b0-4a22-8015-08df5066c1fd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|22082099003|18002099003|921020|10067099003|56012099006|261026140227099003|261026121527099003|261102123227099003|261021121427099003|261028144727099003|261022075727099003|261022105027099003|261009223027099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	4OPqy8Mx8WAi/P3wV3ZUiKqoDELT+xeDJnDtrII5U6O7RFPXlqKh5B8ZItwBCqOLuU/vnjvJ3YJhifRg06RLSDTrkskaOqXWE/g+s4IjQg6Z//GBNVXtvHLRAx3deMqWD/eoWm/qK1P5CubSgNiGdyTaPoRYrmPvnOwsUVASlntcf2+SnWYGye4k9QPMYiwO0BKlpbhz1dnrRljYejurWv69R74nT8BIjjnv1yOvE2Y3RpfAwtLgdsnDq0RYE4vC8tFZESYD8iUfNw+6NYS5reUKVi9Q6RMOwDNAn6w60VfUI2FUbFpOTIDf5fuI1mmrRupqHYDGVU7UnJ7vG1H9+yLaGWN7qKEX2ECV9tedR3CrM2c9A0jIoYIwdGh9mIQW3k4M07dK4NJWh6U8bI235jDZBe2TTYkuRPZM4i7zgo7lMLg+AAqBTk5PkKS5arYTWduLjuXGuZsAHSiBnJ8DAL084rCv43i+ydiOG6It4UhKtHIbMqgKaY521cGr+MUSv5mWxVwybwCvkUt43XcSt+TA1JN2EaXmqhsv4y0Xa88CzmKrWoDGzhTvO3CaUPlDcGhcuIBVpMQRsc0452oC7KwyW0oI+EGbBmlY1bI3mWDydZ5OYZz71YYw9L1McuO0ybRCsPLbyG3kgYmT+IYfrIkfsqZgHnF+XpCJPBZoEGHzWjWTwU8xL1QrweVuc5Rn5bOc27bmttLEG608DFO98g==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB292992.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022075727099003)(261022105027099003)(261009223027099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?c01sVk1zTXA1UjlrQmRMNXJnbDgwblZJcW8ySkcrc2RIZDh6Um9XSFJYZ1R5?=
- =?utf-8?B?ZDBLa09sdnpIRUE0R2t2RnQ5RDJ1Q0c4WkZkb1NvbUFJTVY5R3Q3bXgxNklK?=
- =?utf-8?B?RzFXdHRNVG1SYTlLTGJkYW1vVHcyQUNNTUMzREZzRVhGNzV1WUczZDB3eFcw?=
- =?utf-8?B?YTVaZ1FHT0xlV0prOEI3N0wrVjh4RmtJaTMrRGI4T0UwQ1E1aXQwTE1qeGNx?=
- =?utf-8?B?bHZEQmhqZGQ0eGRKdjljREdzRU5HR1BaSWEyTGZTVnNsb3JkTnl5bEMvNXh6?=
- =?utf-8?B?cytMdFcyQXlFQXhBeStnR0pXVWZLSmZybTRYMzdLbGtzaEM5Wi9HdHNlaWxC?=
- =?utf-8?B?bVBDNHNQZWllUEhQY2llYkhKQlhvNkN1Sy91ZVdvSVo0QjRYbno3QkgrM0Rw?=
- =?utf-8?B?dDBDTVd1bW9pVzRDMHlpRnIyMy8wQ09EdGlOSDIzZ0U1WEdrV1lOOHlZWlFF?=
- =?utf-8?B?V1NNNHFxSEZvQ0o1T0Z2R1oxTmNzQXBDSithREdEcXYzQktuLytqdTFXTjlR?=
- =?utf-8?B?TVdrWnEwejBIWWVhQ2lBenYycjFTTUI3bkFHY1JyTmsvYitWbVFPT1hHaXZr?=
- =?utf-8?B?U1RuMTA0c2RKZHFkbGxsNHBHYTgwY3daWVVHQnFYQWZSTnRMbkZLbVZIWHJs?=
- =?utf-8?B?cEtwdXBZMnZLejRid2Z2N2dUc1dhbHh5bnViUThaeVA4RTNpdkJMWld3ZnF4?=
- =?utf-8?B?b2VLU0xlN2xVcE9DS081NVY3RDVKOW5jcHlOYUpGL3hEYU43T2dxeEFmNEVr?=
- =?utf-8?B?b0pNZHUwVEo1NXg2RTV4bHFESms2Ui9oR0pHUFZBckRQS0lkUURjcXEvUHlN?=
- =?utf-8?B?eE9jV0dITWJTb2VJakR6N3ozS01weFRZV0thRFRyR1VXTDJsS1hKWEZKVkF3?=
- =?utf-8?B?MDJQd1lCenhjakZFY3BEZnpMTHRKUEwrbnpHWHFGamlCY3pEdkZodEFrL1hr?=
- =?utf-8?B?YTFxRnE5aU5sYmxuZ2VLckJJS0l2YlNONWlkWDBwUG5FZWNicGgyMGVleE1K?=
- =?utf-8?B?MC9FOW0zOFVJRFJFOVZ2c3RxbmU3UVBYRzhYRGl5R0d2QzdSTFZHZFJ1a1Vn?=
- =?utf-8?B?WE1KTVlkOU44WlUwRXpUM0t1N0ZYdjR4S0FXZHVRcVRtN1FOOUQ3aGVIbjVx?=
- =?utf-8?B?UXlVdEVua0J6L1JWcTFCcW9KUmpJZUtRMGNqaGhwTFBUVm11R1J2UGlaQlVW?=
- =?utf-8?B?VDQ3cVBPVW5wc0ZwYk5XVEZkNXNER0JsclA0akk3Lyt5dGUxTGxieVE4M0dh?=
- =?utf-8?B?UDB2UG5YS0VVOHV4VGxDeWdOb1hieVNFaU5QbW5STHFIZ3hkNEF5ZXM4akVL?=
- =?utf-8?B?ZVFkelg5Tk9FcjJKcnlkcDNmRU5SeTlvbHQvRFVxa0FPbWxUWlp5eG9DZEo1?=
- =?utf-8?B?MytiN1hxQ2JDOEt5ZmJqU1dXWi9FeWpUZ0txTHZmWUtUYkZFZ2RUWmtoUzFF?=
- =?utf-8?B?RkNtYlhiRUorWXE2UjVNdzhEWGlCTngwTnlPY1AxSXBGb21aUTNGS0ZQbjVo?=
- =?utf-8?B?QjdvR1QyOVFCakRGRmtvUjd0WWN0alRaTjNVUnZKMFUvL090eHllZGY5TXRD?=
- =?utf-8?B?dUdOOTZJMlhKTldFVmVvdDAvd1QwNDVOdUZJMlE0NFBqV1Bka1czT25xR0VP?=
- =?utf-8?B?Skg5QlBGcVVZOVBYb1dJL09odjFlU0VveEd3TGp4L1FQK0xNNGVDSWJiMVFz?=
- =?utf-8?B?R0pXRU84WEszZ3EyNVpsaWpSMmFtcU1RcFNLREsyWm5EMUVhYzZZdjFnd3NS?=
- =?utf-8?B?dFhhN3BNbDdCL1cxemJVNS9uMGQ0enFRb3FaUG9ySndwMTJpbnVNeTBycDQv?=
- =?utf-8?B?RndyN1pMRjNPYVpFOEpuaWxUN25hTzRpMGdIRzRqVVVPbWJtOHRmclZzbXpQ?=
- =?utf-8?B?ZTVkSnRzQWw4TWlDQTJReHVUVGZqS2Y2WHozRDB2U00zTW1UVklXcDNzOVc4?=
- =?utf-8?B?QWNaWEpuR1dia1B1eURjR3dkcDBjeTVpZ2Frb2g4R1ZZNDd2c0s4RmRlcnZ5?=
- =?utf-8?B?eHUva0ZIYk9VZloxT2ZpZDhXQVZSVEtaaUQrN3NyZkJCVW5pVEZpSHdYSUND?=
- =?utf-8?B?VzZFN2ZpVld0N3RrUmZiT1JrR0lEUUU5Y1dvcWttK1pOMmpIdWp3OStvU1BG?=
- =?utf-8?B?UlU1b013NkpYYkNrUVhaTXBuc3BHbHFlWjBkL3BPbDluLzBSR0VVTktCQ0Ir?=
- =?utf-8?B?NmdQYTlLSXJHMUtFWXRqUUl1MXZVVEFiSWQ1WmFwRUNvOFZtYlJEVlBQemdz?=
- =?utf-8?B?TDNKOFRNbFhlYjJVOUpabGdwVjZrNkVsVkRQNUk4VHhtK0t5Zm5LOWFrQ1VF?=
- =?utf-8?B?R01qcVVYL0ZZa1JLWFF2QUVNZlRLeStHY1UwLzFYVlRLaWhpakpDQT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2a1af59d-63b0-4a22-8015-08df5066c1fd
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB292992.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 11:23:58.4584
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pF/QI7vx966FzrvbNrZCSW0Rsp+WVHce9vFi+NDSRdtUqRuA1libzj7MpQJ/5T4mbLEV/HbR//7bKLZyXoeOPQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7323
+User-Agent: Evolution 3.62.1-4 
+X-ZohoMailClient: External
 
+Hi David,
 
+Thanks for working on this.
 
-On 12/1/2026 3:10 PM, K Prateek Nayak wrote:
-> Hello Vishal,
-> 
-> On 12/1/2026 2:48 PM, Badole, Vishal wrote:
->>>> +static void amd_pstate_update_cpu_capacity(struct amd_cpudata *data,
->>>> +                       bool highest_freq_available)
->>>> +{
->>>> +    unsigned long capacity, max_capacity, capacity_freq, base_freq;
->>>> +    int cpu = data->cpu;
->>>> +
->>>> +    lockdep_assert_held(&sched_domains_mutex);
->>>> +
->>>> +    if (highest_freq_available && amd_pstate_ref_freq_khz) {
->>>> +        capacity = data->max_freq;
->>>> +        max_capacity = amd_pstate_ref_freq_khz;
->>>> +        capacity_freq = capacity;
->>>> +        base_freq = max_capacity;
->>>> +    } else {
->>>> +        union perf_cached perf = READ_ONCE(data->perf);
->>>> +
->>>> +        capacity = perf.highest_perf;
->>>> +        max_capacity = amd_pstate_ref_highest_perf;
->>>> +        capacity_freq = perf_to_freq(perf, data->nominal_freq, perf.highest_perf);
->>>
->>>                   So this is literally "data->max_freq"
->>>
->>>> +        base_freq = perf_to_freq(perf, data->nominal_freq, max_capacity);
->>>
->>>                   And this would likely be equal to "amd_pstate_ref_freq_khz"
->>>
->>>> +    }
->>>
->>>           Making both those branch pretty much the same. Why isn't just the
->>>           frequency reference enough?
->>>
->> Yes, when maximum-frequency data is unavailable for this CPU, this expression is equivalent to data->max_freq, which was calculated using perf_to_freq().
->>
->> However, that is a frequency estimate derived from CPPC performance values, not necessarily the CPU’s actual maximum attainable frequency. In the frequency-based branch, data->max_freq comes from amd_get_max_frequency() and represents the maximum attainable frequency independently of those performance values.
->>
->> On older hardware, the highest-performance values of 196 for performance cores and 130 for efficiency cores aligned reasonably with their relative maximum frequencies. On newer hardware, these values are 255 and 252, which no longer reflect the Fmax difference between the core types. Performance-based scaling therefore gives almost equal capacities, whereas using the maximum attainable frequencies gives capacities of 1024 and 718.
-> 
-> So in amd_pstate_init_freq() we have:
-> 
->    max_freq = amd_get_max_frequency(cpudata->cpu) * 1000;
->    if (!max_freq)
->       max_freq = perf_to_freq(perf, nominal_freq, perf.highest_perf);
->    WRITE_ONCE(cpudata->max_freq, max_freq);
-> 
-> 
-> "cpudata->max_freq" calculation already accounts for this branching and
-> looking at the max_freq across all CPU is enough to capture the new and
-> old systems right?
-> 
-> New systems will have "max_freq" set based on amd_get_max_frequency().
-> Ols systems will use the difference in "perf.highest_perf" to calculate
-> it differently between performance and efficiency cores.
-> 
-> What am I missing?
-> 
+On Sun, 2026-11-29 at 20:32 -0800, David Cemin wrote:
+> The Lenovo WMI drivers (events, helpers, capability data, GameZone,
+> Other Mode, hotkey utilities and camera button) contain no x86 specific
+> code: they talk to firmware through the ACPI-WMI core only. They live
+> under drivers/platform/x86 because that is where Lenovo drivers were
+> collected, and X86_PLATFORM_DEVICES keeps them off every other
+> architecture.
+>=20
+> Lenovo now ships ACPI based arm64 laptops whose firmware exposes the
+> same WMI GUIDs (the Fn key events, the mic mute LED method, GameZone and
+> Other Mode). Give these drivers an architecture independent home,
+> drivers/platform/lenovo, following the layout of drivers/platform/surface
+> which exists for the same reason, so they can be built wherever the WMI
+> core is available. ideapad-laptop, thinkpad_acpi, think-lmi, yogabook and
+> the Yoga Tablet drivers stay under x86: they depend on i8042, port I/O or
+> x86 only ACPI devices.
+>=20
+> Pure code motion: the files, their Kconfig entries and the module naming
+> scheme are unchanged. MAINTAINERS entries are updated for the new paths.
+>=20
+> Signed-off-by: David Cemin <dcemin@nvidia.com>
+> Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+> Reviewed-by: Jackie Dong <xy-jackie@139.com>
+> Reviewed-by: Rong Zhang <i@rong.moe>
+> ---
+>  MAINTAINERS                                   |  3 +-
+>  drivers/platform/Kconfig                      |  2 +
+>  drivers/platform/Makefile                     |  1 +
+>  drivers/platform/lenovo/Kconfig               | 87 +++++++++++++++++++
+>  drivers/platform/lenovo/Makefile              | 22 +++++
+>  .../platform/{x86 =3D> }/lenovo/wmi-camera.c    |  0
+>  .../platform/{x86 =3D> }/lenovo/wmi-capdata.c   |  0
+>  .../platform/{x86 =3D> }/lenovo/wmi-capdata.h   |  0
+>  .../platform/{x86 =3D> }/lenovo/wmi-events.c    |  0
+>  .../platform/{x86 =3D> }/lenovo/wmi-events.h    |  0
+>  .../platform/{x86 =3D> }/lenovo/wmi-gamezone.c  |  0
+>  .../platform/{x86 =3D> }/lenovo/wmi-helpers.c   |  0
+>  .../platform/{x86 =3D> }/lenovo/wmi-helpers.h   |  0
+>  .../{x86 =3D> }/lenovo/wmi-hotkey-utilities.c   |  0
+>  drivers/platform/{x86 =3D> }/lenovo/wmi-other.c |  0
+>  drivers/platform/x86/lenovo/Kconfig           | 67 --------------
+>  drivers/platform/x86/lenovo/Makefile          |  7 --
+>  17 files changed, 114 insertions(+), 75 deletions(-)
+>  create mode 100644 drivers/platform/lenovo/Kconfig
+>  create mode 100644 drivers/platform/lenovo/Makefile
+>  rename drivers/platform/{x86 =3D> }/lenovo/wmi-camera.c (100%)
+>  rename drivers/platform/{x86 =3D> }/lenovo/wmi-capdata.c (100%)
+>  rename drivers/platform/{x86 =3D> }/lenovo/wmi-capdata.h (100%)
+>  rename drivers/platform/{x86 =3D> }/lenovo/wmi-events.c (100%)
+>  rename drivers/platform/{x86 =3D> }/lenovo/wmi-events.h (100%)
+>  rename drivers/platform/{x86 =3D> }/lenovo/wmi-gamezone.c (100%)
+>  rename drivers/platform/{x86 =3D> }/lenovo/wmi-helpers.c (100%)
+>  rename drivers/platform/{x86 =3D> }/lenovo/wmi-helpers.h (100%)
+>  rename drivers/platform/{x86 =3D> }/lenovo/wmi-hotkey-utilities.c (100%)
+>  rename drivers/platform/{x86 =3D> }/lenovo/wmi-other.c (100%)
+>=20
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 056408bc086e..3b0ad5a3debe 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -15170,13 +15170,14 @@ L:=09platform-driver-x86@vger.kernel.org
+>  S:=09Maintained
+>  F:=09Documentation/wmi/devices/lenovo-wmi-gamezone.rst
+>  F:=09Documentation/wmi/devices/lenovo-wmi-other.rst
+> +F:=09drivers/platform/lenovo/
+>  F:=09drivers/platform/x86/lenovo/*
+> =20
+>  LENOVO WMI HOTKEY UTILITIES DRIVER
+>  M:=09Jackie Dong <xy-jackie@139.com>
+>  L:=09platform-driver-x86@vger.kernel.org
+>  S:=09Maintained
+> -F:=09drivers/platform/x86/lenovo/wmi-hotkey-utilities.c
+> +F:=09drivers/platform/lenovo/wmi-hotkey-utilities.c
+> =20
+>  LENOVO HID drivers
+>  M:=09Derek J. Clark <derekjohn.clark@gmail.com>
+> diff --git a/drivers/platform/Kconfig b/drivers/platform/Kconfig
+> index 312788f249c9..80b2b83b69e5 100644
+> --- a/drivers/platform/Kconfig
+> +++ b/drivers/platform/Kconfig
+> @@ -15,6 +15,8 @@ source "drivers/platform/olpc/Kconfig"
+> =20
+>  source "drivers/platform/surface/Kconfig"
+> =20
+> +source "drivers/platform/lenovo/Kconfig"
+> +
+>  source "drivers/platform/x86/Kconfig"
+> =20
+>  source "drivers/platform/arm64/Kconfig"
+> diff --git a/drivers/platform/Makefile b/drivers/platform/Makefile
+> index fa322e7f8716..0144f88ff6db 100644
+> --- a/drivers/platform/Makefile
+> +++ b/drivers/platform/Makefile
+> @@ -12,6 +12,7 @@ obj-$(CONFIG_GOLDFISH)=09=09+=3D goldfish/
+>  obj-$(CONFIG_CHROME_PLATFORMS)=09+=3D chrome/
+>  obj-$(CONFIG_CZNIC_PLATFORMS)=09+=3D cznic/
+>  obj-$(CONFIG_SURFACE_PLATFORMS)=09+=3D surface/
+> +obj-$(CONFIG_LENOVO_PLATFORMS)=09+=3D lenovo/
+>  obj-$(CONFIG_ARM64_PLATFORM_DEVICES)=09+=3D arm64/
+>  obj-$(CONFIG_BCM2835_VCHIQ)=09+=3D raspberrypi/
+>  obj-$(CONFIG_ACPI_WMI)=09=09+=3D wmi/
+> diff --git a/drivers/platform/lenovo/Kconfig b/drivers/platform/lenovo/Kc=
+onfig
+> new file mode 100644
+> index 000000000000..8222322ca671
+> --- /dev/null
+> +++ b/drivers/platform/lenovo/Kconfig
+> @@ -0,0 +1,87 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +#
+> +# Lenovo Platform-Specific Drivers
+> +#
+> +
+> +menuconfig LENOVO_PLATFORMS
+> +=09bool "Lenovo Platform-Specific Device Drivers"
+> +=09depends on ARM64 || X86 || COMPILE_TEST
+> +=09default y if ARM64 || X86
+> +=09help
+> +=09  Say Y here to get to see options for platform-specific device drive=
+rs
+> +=09  for Lenovo devices that do not depend on the CPU architecture, such
+> +=09  as the ACPI-WMI based drivers used on both x86 and arm64 laptops.
+> +=09  This option alone does not add any kernel code.
+> +
+> +=09  If you say N, all options in this submenu will be skipped and disab=
+led.
+> +
+> +if LENOVO_PLATFORMS
+> +
+> +config LENOVO_WMI_HELPERS
+> +=09tristate
+> +=09depends on ACPI_WMI
+> +
+> +config LENOVO_WMI_EVENTS
+> +=09tristate
+> +=09depends on ACPI_WMI
+> +
+> +config LENOVO_WMI_CAPDATA
+> +=09tristate
+> +=09depends on ACPI_WMI
+> +=09depends on LENOVO_WMI_HELPERS
+> +
+> +config LENOVO_WMI_HOTKEY_UTILITIES
+> +=09tristate "Lenovo Hotkey Utility WMI extras driver"
+> +=09depends on ACPI_WMI
+> +=09select NEW_LEDS
+> +=09select LEDS_CLASS
+> +=09imply IDEAPAD_LAPTOP
+> +=09help
+> +=09  This driver provides WMI support for Lenovo customized hotkeys func=
+tion,
+> +=09  such as LED control for audio/mic mute event for Ideapad, YOGA, Xia=
+oXin,
+> +=09  Gaming, ThinkBook and so on.
+> +
+> +config LENOVO_WMI_CAMERA
+> +=09tristate "Lenovo WMI Camera Button driver"
+> +=09depends on ACPI_WMI
+> +=09depends on INPUT
+> +=09help
+> +=09  This driver provides support for Lenovo camera button. The Camera
+> +=09  button is a GPIO device. This driver receives ACPI notifications wh=
+en
+> +=09  the camera button is switched on/off.
+> +
+> +=09  To compile this driver as a module, choose M here: the module
+> +=09  will be called lenovo-wmi-camera.
+> +
+> +config LENOVO_WMI_GAMEZONE
+> +=09tristate "Lenovo GameZone WMI Driver"
+> +=09depends on ACPI_WMI
+> +=09depends on DMI
+> +=09select ACPI_PLATFORM_PROFILE
+> +=09select LENOVO_WMI_EVENTS
+> +=09select LENOVO_WMI_HELPERS
+> +=09help
+> +=09  Say Y here if you have a WMI aware Lenovo Legion device and would l=
+ike to use the
+> +=09  platform-profile firmware interface to manage power usage.
+> +
+> +=09  To compile this driver as a module, choose M here: the module will
+> +=09  be called lenovo-wmi-gamezone.
+> +
+> +config LENOVO_WMI_TUNING
+> +=09tristate "Lenovo Other Mode WMI Driver"
+> +=09depends on ACPI_WMI
+> +=09depends on ACPI_BATTERY
+> +=09select HWMON
+> +=09select FW_ATTR_CLASS
+> +=09select LENOVO_WMI_CAPDATA
+> +=09select LENOVO_WMI_EVENTS
+> +=09select LENOVO_WMI_HELPERS
+> +=09help
+> +=09  Say Y here if you have a WMI aware Lenovo Legion device and would l=
+ike to use the
+> +=09  firmware_attributes API to control various tunable settings typical=
+ly exposed by
+> +=09  Lenovo software in Windows.
+> +
+> +=09  To compile this driver as a module, choose M here: the module will
+> +=09  be called lenovo-wmi-other.
+> +
+> +endif # LENOVO_PLATFORMS
+> diff --git a/drivers/platform/lenovo/Makefile b/drivers/platform/lenovo/M=
+akefile
+> new file mode 100644
+> index 000000000000..1cac115dd735
+> --- /dev/null
+> +++ b/drivers/platform/lenovo/Makefile
+> @@ -0,0 +1,22 @@
+> +# SPDX-License-Identifier: GPL-2.0
+> +#
+> +# Makefile for linux/drivers/platform/lenovo
+> +# Lenovo Platform Specific Drivers (architecture independent)
+> +#
+> +
+> +lenovo-target-$(CONFIG_LENOVO_WMI_HELPERS)=09+=3D wmi-helpers.o
+> +lenovo-target-$(CONFIG_LENOVO_WMI_EVENTS)=09+=3D wmi-events.o
+> +lenovo-target-$(CONFIG_LENOVO_WMI_CAPDATA)=09+=3D wmi-capdata.o
+> +lenovo-target-$(CONFIG_LENOVO_WMI_HOTKEY_UTILITIES)=09+=3D wmi-hotkey-ut=
+ilities.o
+> +lenovo-target-$(CONFIG_LENOVO_WMI_CAMERA)=09+=3D wmi-camera.o
+> +lenovo-target-$(CONFIG_LENOVO_WMI_GAMEZONE)=09+=3D wmi-gamezone.o
+> +lenovo-target-$(CONFIG_LENOVO_WMI_TUNING)=09+=3D wmi-other.o
+> +
+> +# Add 'lenovo' prefix to each module listed in lenovo-target-*
+> +define LENOVO_OBJ_TARGET
+> +lenovo-$(1)-y :=3D $(1).o
+> +obj-$(2) +=3D lenovo-$(1).o
+> +endef
+> +
+> +$(foreach target, $(basename $(lenovo-target-y)), $(eval $(call LENOVO_O=
+BJ_TARGET,$(target),y)))
+> +$(foreach target, $(basename $(lenovo-target-m)), $(eval $(call LENOVO_O=
+BJ_TARGET,$(target),m)))
+> diff --git a/drivers/platform/x86/lenovo/wmi-camera.c b/drivers/platform/=
+lenovo/wmi-camera.c
+> similarity index 100%
+> rename from drivers/platform/x86/lenovo/wmi-camera.c
+> rename to drivers/platform/lenovo/wmi-camera.c
+> diff --git a/drivers/platform/x86/lenovo/wmi-capdata.c b/drivers/platform=
+/lenovo/wmi-capdata.c
+> similarity index 100%
+> rename from drivers/platform/x86/lenovo/wmi-capdata.c
+> rename to drivers/platform/lenovo/wmi-capdata.c
+> diff --git a/drivers/platform/x86/lenovo/wmi-capdata.h b/drivers/platform=
+/lenovo/wmi-capdata.h
+> similarity index 100%
+> rename from drivers/platform/x86/lenovo/wmi-capdata.h
+> rename to drivers/platform/lenovo/wmi-capdata.h
+> diff --git a/drivers/platform/x86/lenovo/wmi-events.c b/drivers/platform/=
+lenovo/wmi-events.c
+> similarity index 100%
+> rename from drivers/platform/x86/lenovo/wmi-events.c
+> rename to drivers/platform/lenovo/wmi-events.c
+> diff --git a/drivers/platform/x86/lenovo/wmi-events.h b/drivers/platform/=
+lenovo/wmi-events.h
+> similarity index 100%
+> rename from drivers/platform/x86/lenovo/wmi-events.h
+> rename to drivers/platform/lenovo/wmi-events.h
+> diff --git a/drivers/platform/x86/lenovo/wmi-gamezone.c b/drivers/platfor=
+m/lenovo/wmi-gamezone.c
+> similarity index 100%
+> rename from drivers/platform/x86/lenovo/wmi-gamezone.c
+> rename to drivers/platform/lenovo/wmi-gamezone.c
+> diff --git a/drivers/platform/x86/lenovo/wmi-helpers.c b/drivers/platform=
+/lenovo/wmi-helpers.c
+> similarity index 100%
+> rename from drivers/platform/x86/lenovo/wmi-helpers.c
+> rename to drivers/platform/lenovo/wmi-helpers.c
+> diff --git a/drivers/platform/x86/lenovo/wmi-helpers.h b/drivers/platform=
+/lenovo/wmi-helpers.h
+> similarity index 100%
+> rename from drivers/platform/x86/lenovo/wmi-helpers.h
+> rename to drivers/platform/lenovo/wmi-helpers.h
+> diff --git a/drivers/platform/x86/lenovo/wmi-hotkey-utilities.c b/drivers=
+/platform/lenovo/wmi-hotkey-utilities.c
+> similarity index 100%
+> rename from drivers/platform/x86/lenovo/wmi-hotkey-utilities.c
+> rename to drivers/platform/lenovo/wmi-hotkey-utilities.c
+> diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/l=
+enovo/wmi-other.c
+> similarity index 100%
+> rename from drivers/platform/x86/lenovo/wmi-other.c
+> rename to drivers/platform/lenovo/wmi-other.c
+> diff --git a/drivers/platform/x86/lenovo/Kconfig b/drivers/platform/x86/l=
+enovo/Kconfig
+> index f16b09bab082..4d9a25d0e3b5 100644
+> --- a/drivers/platform/x86/lenovo/Kconfig
+> +++ b/drivers/platform/x86/lenovo/Kconfig
+> @@ -20,29 +20,6 @@ config IDEAPAD_LAPTOP
+>  =09  This is a driver for Lenovo IdeaPad netbooks contains drivers for
+>  =09  rfkill switch, hotkey, fan control and backlight control.
+> =20
+> -config LENOVO_WMI_HOTKEY_UTILITIES
+> -=09tristate "Lenovo Hotkey Utility WMI extras driver"
+> -=09depends on ACPI_WMI
+> -=09select NEW_LEDS
+> -=09select LEDS_CLASS
+> -=09imply IDEAPAD_LAPTOP
+> -=09help
+> -=09  This driver provides WMI support for Lenovo customized hotkeys func=
+tion,
+> -=09  such as LED control for audio/mic mute event for Ideapad, YOGA, Xia=
+oXin,
+> -=09  Gaming, ThinkBook and so on.
+> -
+> -config LENOVO_WMI_CAMERA
+> -=09tristate "Lenovo WMI Camera Button driver"
+> -=09depends on ACPI_WMI
+> -=09depends on INPUT
+> -=09help
+> -=09  This driver provides support for Lenovo camera button. The Camera
+> -=09  button is a GPIO device. This driver receives ACPI notifications wh=
+en
+> -=09  the camera button is switched on/off.
+> -
+> -=09  To compile this driver as a module, choose M here: the module
+> -=09  will be called lenovo-wmi-camera.
+> -
+>  config LENOVO_YB9_KBDOCK
+>  =09tristate "Lenovo Yoga Book 9 keyboard dock detection"
+>  =09depends on ACPI_WMI
+> @@ -248,47 +225,3 @@ config YT2_1380
+> =20
+>  =09  To compile this driver as a module, choose M here: the module will
+>  =09  be called lenovo-yogabook.
+> -
+> -config LENOVO_WMI_CAPDATA
+> -=09tristate
+> -=09depends on ACPI_WMI
+> -=09depends on LENOVO_WMI_HELPERS
+> -
+> -config LENOVO_WMI_EVENTS
+> -=09tristate
+> -=09depends on ACPI_WMI
+> -
+> -config LENOVO_WMI_HELPERS
+> -=09tristate
+> -=09depends on ACPI_WMI
 
-On older systems, frequency is calculated from the CPU performance 
-values, which remain unchanged. On newer systems, these values have 
-changed across CPU types, so the maximum frequency is obtained using 
-amd_get_max_frequency().
+Just noticed that the movement of LENOVO_WMI_EVENTS and
+LENOVO_WMI_HELPERS can break Kconfig validity.
 
->>
->> Also, the fallback branch can be entered when only the reference CPU lacks frequency data. In that case, the current CPU’s data->max_freq may contain an actual Fmax, so it is not always interchangeable with this perf_to_freq() calculation.
->>
->>>> +
->>>> +    arch_set_cpu_capacity(cpu, capacity, max_capacity, capacity_freq, base_freq);
->>>
->>> ...
->>>
->>> And that means they'll have same capacity, but different frequency scale.
->>> That reads a bit wrong to me. Different frequency scale will help cap the
->>> PELT tracking but the CPUs themself will appear as same capacity which
->>> would do the wrong thing.
->>>
->>> What do these highest_perf numbers look like on real hardware btw?
->>>
->> 255/254 for performance core and 252 efficiency core.
->>
->>>> +    topology_set_cpu_scale(cpu, arch_scale_cpu_capacity(cpu));
->>>> +}
->>>> +
->>>> +static void amd_pstate_set_cpu_capacity(struct amd_cpudata *cpudata,
->>>> +                    bool highest_freq_available)
->>>> +{
->>>> +    union perf_cached perf = READ_ONCE(cpudata->perf);
->>>> +    int cpu;
->>>> +
->>>> +    lockdep_assert_cpus_held();
->>>> +
->>>> +    guard(mutex)(&sched_domains_mutex);
->>>> +
->>>> +    if (perf.highest_perf > amd_pstate_ref_highest_perf) {
->>>
->>> Btw there is other side to this where all CPUs of the highest
->>> capacity are offlined and you'll need to recaliberate the
->>> reference again if you have efficiency and low-power cores.
->>>
->> If performance cores are kept offline at boot using maxcpus=, the current logic already handles this by selecting the highest-performance online CPU as the reference.
->>
->> For runtime offlining, I don't think recalibration is necessary. Offlining performance cores does not change the maximum capabilities of the remaining efficiency and low-power cores. Keeping the existing reference preserves their relative capacities, even if no online CPU then has a capacity of 1024.
->>
->> Is there a scheduler requirement that the highest-capacity online CPU must always be normalized to 1024?
-> 
-> I think so: task_util() can reach 1024 as its maximum independent of
-> CPU capacity and the misfit check does:
-> 
->      fits = fits_capacity(util, capacity);
->                            ^        ^
->                      Task util   CPU capacity
-> 
-> CPU capacity is derived from arch_scale_cpu_capacity(). You'll always
-> trigger a misfit but won't find any better CPU to migrate to if all
-> your reference cores are offline and you've not updated your
-> efficiency cores to 1024 capacity.
-> 
-Thanks for sharing this information.
+Now that LENOVO_YMC selects both symbols, which are guarded by
+LENOVO_PLATFORMS with your series, the selections can result in invalid
+combinations, e.g..:
 
-On the AMD platforms CPU0 is a performance core and is expected to 
-remain online during normal operation, so the case where all performance 
-cores are offline is not expected.
+   LENOVO_YMC=3Dy
+   LENOVO_PLATFORMS=3Dn
+   LENOVO_WMI_EVENTS=3Dy
+   LENOVO_WMI_HELPERS=3Dy
 
-However, I will address the runtime case where performance cores are 
-taken offline while all efficiency cores remain online. I will include 
-the necessary changes in the next patch revision.
+I would suggest you either move LENOVO_YMC to platform/lenovo (as the
+driver is also an WMI one) and make the dependence on IDEAPAD_LAPTOP
+optional (by adding stubs to x86/lenovo/ideapad-laptop.h and adding
+`depends on IDEAPAD_LAPTOP if IDEAPAD_LAPTOP' to LENOVO_YMC), or add
+`depends on LENOVO_PLATFORMS' to LENOVO_YMC.
 
+Meanwhile, both my YMC series and Ciro's [1] have been applied, so a
+rebase is required.
+
+Also note that Marco wants to add more ignored keymap entries to cover
+more brightness events, see [2]. Since those additions will anyway
+conflict with your series, could you please add a PATCH 4 or expand the
+PATCH 3 to include these events and get rid of mid-air collisions? You
+can add there Co-developed-by: (if they permit) or Suggested-by:.
+
+[1]:
+https://msgid.link/20261127-legion-lighting-rfc-v3-1-15c55d9f15b7@gmail.com
+[2]:
+https://msgid.link/BYAPR19MB229323713AAFB68EC5D8443EFC402@BYAPR19MB2293.nam=
+prd19.prod.outlook.com
+
+Thanks,
+Rong
+
+> -
+> -config LENOVO_WMI_GAMEZONE
+> -=09tristate "Lenovo GameZone WMI Driver"
+> -=09depends on ACPI_WMI
+> -=09depends on DMI
+> -=09select ACPI_PLATFORM_PROFILE
+> -=09select LENOVO_WMI_EVENTS
+> -=09select LENOVO_WMI_HELPERS
+> -=09help
+> -=09  Say Y here if you have a WMI aware Lenovo Legion device and would l=
+ike to use the
+> -=09  platform-profile firmware interface to manage power usage.
+> -
+> -=09  To compile this driver as a module, choose M here: the module will
+> -=09  be called lenovo-wmi-gamezone.
+> -
+> -config LENOVO_WMI_TUNING
+> -=09tristate "Lenovo Other Mode WMI Driver"
+> -=09depends on ACPI_WMI
+> -=09depends on ACPI_BATTERY
+> -=09select HWMON
+> -=09select FW_ATTR_CLASS
+> -=09select LENOVO_WMI_CAPDATA
+> -=09select LENOVO_WMI_EVENTS
+> -=09select LENOVO_WMI_HELPERS
+> -=09help
+> -=09  Say Y here if you have a WMI aware Lenovo Legion device and would l=
+ike to use the
+> -=09  firmware_attributes API to control various tunable settings typical=
+ly exposed by
+> -=09  Lenovo software in Windows.
+> -
+> -=09  To compile this driver as a module, choose M here: the module will
+> -=09  be called lenovo-wmi-other.
+> diff --git a/drivers/platform/x86/lenovo/Makefile b/drivers/platform/x86/=
+lenovo/Makefile
+> index 12816d8d5e24..758c36cedee8 100644
+> --- a/drivers/platform/x86/lenovo/Makefile
+> +++ b/drivers/platform/x86/lenovo/Makefile
+> @@ -7,17 +7,10 @@ obj-$(CONFIG_IDEAPAD_LAPTOP)=09+=3D ideapad-laptop.o
+>  obj-$(CONFIG_THINKPAD_LMI)=09+=3D think-lmi.o
+>  obj-$(CONFIG_THINKPAD_ACPI)=09+=3D thinkpad_acpi.o
+> =20
+> -lenovo-target-$(CONFIG_LENOVO_WMI_HOTKEY_UTILITIES)=09+=3D wmi-hotkey-ut=
+ilities.o
+>  lenovo-target-$(CONFIG_LENOVO_YB9_KBDOCK)=09+=3D yb9-kbdock.o
+>  lenovo-target-$(CONFIG_LENOVO_YMC)=09+=3D ymc.o
+>  lenovo-target-$(CONFIG_YOGABOOK)=09+=3D yogabook.o
+>  lenovo-target-$(CONFIG_YT2_1380)=09+=3D yoga-tab2-pro-1380-fastcharger.o
+> -lenovo-target-$(CONFIG_LENOVO_WMI_CAMERA)=09+=3D wmi-camera.o
+> -lenovo-target-$(CONFIG_LENOVO_WMI_CAPDATA)=09+=3D wmi-capdata.o
+> -lenovo-target-$(CONFIG_LENOVO_WMI_EVENTS)=09+=3D wmi-events.o
+> -lenovo-target-$(CONFIG_LENOVO_WMI_HELPERS)=09+=3D wmi-helpers.o
+> -lenovo-target-$(CONFIG_LENOVO_WMI_GAMEZONE)=09+=3D wmi-gamezone.o
+> -lenovo-target-$(CONFIG_LENOVO_WMI_TUNING)=09+=3D wmi-other.o
+> =20
+>  # Add 'lenovo' prefix to each module listed in lenovo-target-*
+>  define LENOVO_OBJ_TARGET
