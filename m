@@ -1,60 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796186775;
-	b=hhAROw5+64jYQ/zV3ZFxADEQ32aV1NOnC+D6EbHwnewM2ybFq4i2TyFhUMeaUIdDybwW
-	 lMtzwgd21gkpRFTSVOnEn5HpWT2PEpve56leV0dmEJdQ2g++fK26e5WosM39TDRjxkW32
-	 JME5W3Py7+H7+riHhN+QGxnpRIQ5pZaHVlNIO/rkzsl0wHBSbAjIcH0Qu0qT/HRZXdav6
-	 BYHU9meS8CaGqpDBZLRYqcY3ITESBfuyC4Jiu3PB9GzLAwqQFuxjn9rpimhFZrjq23dj3
-	 Tnmc3JoSNxSAbgY8R59J/SEhiuOrQiJvHqFlJj8w/DmQKjKeWq9XXwwq+S4PRpNFKUg==
+	t=1796189615;
+	b=K+0w+DaBjSaYYLeBvD29HTySBrnKKv/dWY/IDgg5dX9D4fCsrVzufp3f9cJEgRSqiX5I
+	 kDm6xLSjQzhKkjnsj3GLUtcCC3ZcgFE4pNmGtUInZZyjSf8b3CPX0EC9Wv/omm222Bqck
+	 qKp7MUvjxWNOkNNXhr3ElY1hJPWNxPBiyZFUJCvGHp8Bi1AUxSEBA1cyLhtAR4d09lnRD
+	 TzaM8ce9jSB3abQQWY7uo4JDjIclPg9PqD3AkwIQIavWx1+8R2GVcp6uUtdCx9aXb6Jjs
+	 DiRuJ2LMYn1BJGz4mpQUfPmAx0MtdL4DtMiNRCDfnR8/HaLHVlLxvHITrh4PYcWBV2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186775;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jwGvTGU76cMFt4q0FGypKpIueuILB9GcLcrke9sGByI=;
-	b=09UQEfT3/XHk4cNMAeVTaFQsV6GTVNzlfdFwN8Q0lpRMhDd/G3/ySi/ISVmMD2BfPPET
-	 Q0htF9vUbIaJz/YO41Qs3E12Wl1xe4byE1kpzU9PCRndBHnKgiNZMA8A6dmxmGqNQzJfl
-	 f3P1nX5RZNdKN/q/NcmI90cKQya4H0xhwAUngdDeTouqR9E2Sl7NpsX5FSRDykY2hggLR
-	 xfSOvEWUVCTHQYHrB1omYeRtojpMthGdVimwh51lzQC8xJtTeFgcySdHFsAF8wK9pxXum
-	 sEInnKqujqAye8YHnSXwLHMc9zzYY5vkXJoO5O0JCvYt6mQHAlSTu0EuDuLQkp88KFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796189615;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=oNdkHq8YcsFWnADFZPLrA8NmvLWbbVhBWn6hRJmQrOk=;
+	b=TsYzt01d4S5DEM+DIDWUtG9MWqQcl/Za/kHvhzngrt9+YNj5gKGdRUoq04LttWv6hXAx
+	 tt4yjaURIgSfF5aGSRwMbagy9FzOq98c+BLx/xjqGiIXVDyeEISUC/OMyLZhSSdFKX0IF
+	 sMNyMFHpzsU8I5lKJtzWpmXxl2nf/U5x9wR2kNdAchxjJWXb9ZH9TYfT7MmxUDFut2IB8
+	 Qafz/ErUg0ivMPCUhwhBB5/8rXsizGtjUf5fabz2L8B7qvk5XbRaG1N3VxsMGqn/yuLQ4
+	 iWMOMHeYxN2Er5IxMrgxm54MEO/Sd/599irwZjPZNr3LsBxA8oWoV9tz1g6oAGJzS/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cbjj5xpZ;
-	arc=none smtp.remote-ip=185.70.43.101
-Received: from mail-43101.protonmail.ch (mail-43101.protonmail.ch [185.70.43.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yDIoYm0U;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA5DD606A322
-	for <platform-driver-x86@vger.kernel.org>; Wed,  2 Dec 2026 04:46:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA5DD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B79606A31A
+	for <platform-driver-x86@vger.kernel.org>; Wed,  2 Dec 2026 05:33:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B79606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cbjj5xpZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796186772; x=1796445972;
-	bh=jwGvTGU76cMFt4q0FGypKpIueuILB9GcLcrke9sGByI=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=cbjj5xpZIceiVi0ymXqrUaR/o7F6uYUyI1qIWwsBjTXbvpJeAe833cl8A4APIqDac
-	 kxGzlYhSpHnaOtgvAKSz35O4XBmoNyCxKEfJJI2KgvlSFokv6n856jjI292StBP9y+
-	 VHtcz9ICXS9mtWnf/VV3XtqWQ+pJLMxbnBwLsP9qVhHGk3NmVtnHzekO20gAyPUhWR
-	 tz+dYZBWFaLOTLy1EfLPnGKotV+SCzWJ1thfxcUZeEzOmiMx/ztPvhW5qtGgewsao/
-	 zavs1UDA55FFDxi3Bz7uVldW/cKCt2GxR/0stfIdGij2JqhcATGisIBreKoqNAr+xN
-	 nUOqfxHcNgyxg==
-Date: Wed, 02 Dec 2026 04:46:07 +0000
-To: Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, Fuwei Xie <12313607@mail.sustech.edu.cn>
-Subject: Re: [PATCH] platform/x86: huawei-wmi: Set battery charge thresholds through \SBCM
-Message-ID: <rHLpQpoXra-MOXt8YTeO3MnrlzC_7i3yQsP2cpqcX9We-1ncgcBUqMZPB2rzqOtuvN9GF_qIyWdxlI27FKvwvPrXPGQ4AeTLd964KQTYmKA=@protonmail.com>
-In-Reply-To: <gR5eRejUrFL8r_avvKgYV4tymr9pYj-ekkfPoBHzguyCAh2rG-LABv8fUn0FjEhllk4xzDNyBE259vwg4vEwTaM6mRM0VoBKNB2lV3c5kNU=@protonmail.com>
-References: <20261112-huawei-wmi-charge-mode-v1-1-89974ab1e859@protonmail.com> <gR5eRejUrFL8r_avvKgYV4tymr9pYj-ekkfPoBHzguyCAh2rG-LABv8fUn0FjEhllk4xzDNyBE259vwg4vEwTaM6mRM0VoBKNB2lV3c5kNU=@protonmail.com>
-Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: 3481bacfb3e32a3befd5990c1b8c0b2b48c22b9f
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yDIoYm0U
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cdba1bbde0bso4966536a12.2
+        for <platform-driver-x86@vger.kernel.org>; Tue, 01 Dec 2026 21:33:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796189614; x=1796794414; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oNdkHq8YcsFWnADFZPLrA8NmvLWbbVhBWn6hRJmQrOk=;
+        b=yDIoYm0UsusUgks6GIz/pVkhECG3ElFNfBiL1mAvk2nU3EjHuGuQjHV9PUioMbg/q9
+         KGtRRfBx06qf2LS5XZovNhXetfUJ9N/0pve8iw/ooNRBhc6+MAZjY4eQNqILtJzgCQyr
+         SVEhM3mfB4LatfTWGKyCKl4D8DZ7Bw365WufwpQ7vtVjeyIzgdIVVhXawjFO+q+Tr97z
+         3V4ldgssFQW3dGxDwT4jiM2yQzQC54iaQS/S5xexEdycXnwH5Y/5qdUiylbPIaPCQhJC
+         ryhBkfKAl0m9WUUEJNsJnOnXHEyyZTfz95CJPCwWkOj9EB8cMxoD5Y2iXMEyXf8igh77
+         j/dA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796189614; x=1796794414;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oNdkHq8YcsFWnADFZPLrA8NmvLWbbVhBWn6hRJmQrOk=;
+        b=ihIv/HviILjMRilxtxUG4n9bJCpX7QsgL1SsXecb4i194Q/s/PaXz2K1opoEtnBhK4
+         9ODhsyOLXfAIZZyzhwmXrrLGvO7MaHtOJMbmoAvBq1sQUTCnvJaRT+oi6olcsVYluQ28
+         EISeBvJ8cixr5rkeoY6Aqjb+3ITeBFiMaaY1+IuU67wVQtfjNDGetCg8eLND5Yhqb+w9
+         lc29CjQ2Lzio12E3RySj+HhwaZfQBLaAWc/BtUuvHtFh4npD0RCTZOuLWu/JFDeZngBa
+         WyodcmhoVfHN767x+DhKYYM1j++6VGsuJqCc2UUSdID2WmbjWJ04DthWrNBoRgZ1xq1Q
+         4n6Q==
+X-Forwarded-Encrypted: i=1; AL+hErG+2Qq5OzgHK8FTSKFJqmbuyy3HM5Y30fJ6Dfo21Gu4btnmsC/I14tAcX4eDnaWMB6Sd0o8dh5YmU9PcuUhGlzuyGbU@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Hfgsv3+ogdTrK1+fMlZRcvv+LSdqa8kiFpEWuYUvQHkCXA53h
+	xuxFDz3l7c9DeTdEoyHGvGyovuNDavt5N/jC3QCzmnjf9lSCly26FLLr
+X-Gm-Gg: AZFdTZdVEPT5AR2hY1bY7kmzWNdYxoAS4zUSmBg+2wGiDjyXxfR33xFaeWQX0jgmnYa
+	o5nPVuVqKSWrSPL5vsuwIAZYA0pgR3R+7DyFRpx6wXaaqeEAfjBZ1uixzDMbrFrBR9f6ctL37PZ
+	AKZnZfHnsO0mhHr1i6OBYxtYks6tVm5QoFuYhzoHY/H91W+Ylt4FDQGbcj2gmpCHuJ65BMti7J2
+	emZhbhi1zwhcg4HEcMfaAIxBDgMQKvkJIvQ1tbt+Ijb6N5QxDKQXfWnoI9OpBxhYe+HECcomeT9
+	KIgHJqHgRqz8wwhClKr4B8XgD4g2coy2Uc7lsiHPnIg4Zg2T+YWVg97BrcaGILsSOQAwpyGhhv2
+	LxkTl8xD5pAeGSbw+4mDFXPXJNxZxFQ7aGJNRpn5jONmKgPxAORgzNFi3G0wAEJOeJrwiD2reAb
+	Qs7dVcX4kbpzI9ngzyokPgXV/WzvRO6jSX8g9CFBV/yAjuH2XWnEnhHGycObL3e9Fv8P0Rvyqui
+	j4CI8YzBUugELVNcUHtiEko4579rmqr48H1woILwEbMzdc5Rh0PnXCQFKWzFitJ7vfCSJEKxevN
+	jepVTstblMZX1MmxVwY1xcqTVUDX
+X-Received: by 2002:a17:90b:5887:b0:3aa:fc22:8aad with SMTP id 98e67ed59e1d1-3b41c97c995mr40910323a91.54.1796189613703;
+        Tue, 01 Dec 2026 21:33:33 -0800 (PST)
+Received: from localhost ([2408:8210:2436:950:d967:5f76:cd5a:951d])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b3c71192sm45247631a91.5.2026.12.01.21.33.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 21:33:33 -0800 (PST)
+Date: Wed, 2 Dec 2026 13:33:26 +0800
+From: Mingyou Chen <qby140326@gmail.com>
+To: Bozhen Peng <bozhenpeng93@gmail.com>
+Cc: Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>, 
+	Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, Armin Wolf <W_Armin@gmx.de>, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 4/4] platform/x86: bitland-mifs-wmi: Support WUJIE15
+ PRO HPT
+Message-ID: <aw-qyP2P1HzsHA7U@qby-laptop>
+References: <90c6fa9e-6f3a-4618-af97-e39d8daf18ed@gmail.com>
+ <b0118628-c048-4e01-ad84-5e081977adb2@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -64,31 +99,155 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b0118628-c048-4e01-ad84-5e081977adb2@gmail.com>
 
-Hi Hans, Ilpo,
+On 26/12/01 08:04PM, Bozhen Peng wrote:
+> My WUJIE15 PRO HPT uses performance (0), balanced (1) and low-power (2),
+> which differ from the default mapping.
+> 
+> USB-C is its only external power input. I use the ACPI adapter's _PSR to
+> check power because the USB-C supply's cached ONLINE value can be stale
+> after unplugging during suspend. Failed or invalid queries return an error.
 
-Another gentle ping on this patch.  It still applies cleanly to the
-current for-next (6fc627bda235) and review-ilpo-next (f09fec5a32d4);
-huawei-wmi.c hasn't changed since I sent it.
+I don't agree with this method, here's why:
+I think this is just a temporary workaround, it doesn't solve the actual
+stale state problem in the power_supply subsystem.
 
-Fuwei's power profile  series, now at v5 [1], is meant to go on top of
-it and will be rebased on it once it lands. This patch doesn't depend
-on any of the series' changes, so taking it first would mean only one
-rebase. Fuwei has also tested the fix, adapted to the new
-huawei_wmi_cmd(), on an NbF-XX: writing 75/80 moved the EC out of
-smart-charge mode and charging stopped as expected. I ran v4 of the
-series plus the adapted fix on my CREM-WXX9  [2] and got the same
-thresholds and EC mode.
+Is there a reason this can't be fixed in the underlying USB-C driver's
+resume path instead (likely under drivers/usb/typec/ucsi/)?
 
-Is there anything you'd like changed, or would you prefer a v2?
-
-[1] https://lore.kernel.org/all/C155DF63B372E25F+20261201144116.357623-1-12=
-313607@mail.sustech.edu.cn/
-[2] https://lore.kernel.org/all/Lctt9fo-NsAMla3nd_ry-cvQMz3Wpihli4EPJZgRd3m=
-bK7TZIOmd7Nx6H-dC9C0kT5NU0QaNOdNi8LfG7ZGDQUDT4bnteKs5ooIT_piOFYU=3D@protonm=
-ail.com/=20
-
-Thanks,
-Eren
+> 
+> HPT reports two fans, in Fan 2/Fan 1 order, and no CPU temperature. I hide
+> the unsupported GPU mode, keyboard RGB mode and fan-boost controls, while
+> keeping keyboard backlight brightness available.
+> 
+> Signed-off-by: Bozhen Peng <bozhenpeng93@gmail.com>
+> ---
+>  drivers/platform/x86/bitland-mifs-wmi.c | 64 +++++++++++++++++++++++++
+>  1 file changed, 64 insertions(+)
+> 
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+> index 9fa77e667a1a8ec7e152555fd47a56711e484095..88b35afe02a3ce65d53433387e23b848e4e64d29 100644
+> --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> @@ -101,6 +101,9 @@ struct bitland_hwmon_config {
+>  };
+>  
+>  static const struct bitland_hwmon_config default_hwmon_config;
+> +static const struct bitland_hwmon_config hpt_hwmon_config;
+> +
+> +static int bitland_hpt_check_performance_capability(void);
+>  
+>  struct bitland_mifs_quirks {
+>  	const struct bitland_profile_entry *profile_entries;
+> @@ -151,6 +154,20 @@ static const struct bitland_mifs_quirks tm2424_quirks = {
+>  	.skip_ac_type_check = true,
+>  };
+>  
+> +static const struct bitland_profile_entry hpt_profile_entries[] = {
+> +	{ PLATFORM_PROFILE_LOW_POWER,   0x02 },
+> +	{ PLATFORM_PROFILE_BALANCED,    0x01 },
+> +	{ PLATFORM_PROFILE_PERFORMANCE, 0x00 },
+> +};
+> +
+> +static const struct bitland_mifs_quirks hpt_quirks = {
+> +	.profile_entries = hpt_profile_entries,
+> +	.num_profile_entries = ARRAY_SIZE(hpt_profile_entries),
+> +	.check_performance_capability = bitland_hpt_check_performance_capability,
+> +	.hwmon = &hpt_hwmon_config,
+> +	.disable_extra_controls = true,
+> +};
+> +
+>  static const struct dmi_system_id bitland_mifs_dmi_table[] = {
+>  	{
+>  		.matches = {
+> @@ -166,6 +183,14 @@ static const struct dmi_system_id bitland_mifs_dmi_table[] = {
+>  		},
+>  		.driver_data = (void *)&tm2424_quirks,
+>  	},
+> +	{
+> +		.matches = {
+> +			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "MECHREVO"),
+> +			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "WUJIE15 PRO"),
+> +			DMI_EXACT_MATCH(DMI_BOARD_NAME, "WUJIE15 Series-HPT"),
+> +		},
+> +		.driver_data = (void *)&hpt_quirks,
+> +	},
+>  	{}
+>  };
+>  
+> @@ -355,6 +380,25 @@ static int laptop_profile_get(struct device *dev,
+>  	return -EINVAL;
+>  }
+>  
+> +static int bitland_hpt_check_performance_capability(void)
+> +{
+> +	struct acpi_device *adapter;
+> +	unsigned long long online;
+> +	acpi_status status;
+> +
+> +	adapter = acpi_dev_get_first_match_dev("ACPI0003", NULL, -1);
+> +	if (!adapter)
+> +		return -ENODEV;
+> +
+> +	/* USB-C ONLINE may be stale on resume; _PSR reads current EC state. */
+> +	status = acpi_evaluate_integer(adapter->handle, "_PSR", NULL, &online);
+> +	acpi_dev_put(adapter);
+> +	if (ACPI_FAILURE(status) || online > 1)
+> +		return -EIO;
+> +
+> +	return online ? 0 : -EOPNOTSUPP;
+> +}
+> +
+>  static int bitland_pp_check_capability(struct bitland_mifs_wmi_data *data)
+>  {
+>  	struct bitland_mifs_input input = {
+> @@ -572,6 +616,9 @@ static const char * const default_fan_labels[] = {
+>  	"SYS", /* 2 */
+>  };
+>  
+> +/* The HPT firmware returns Fan 2 before Fan 1. */
+> +static const char * const hpt_fan_labels[] = { "Fan 2", "Fan 1" };
+> +
+>  static const struct bitland_hwmon_config *
+>  bitland_hwmon_config(const struct bitland_mifs_wmi_data *data)
+>  {
+> @@ -642,6 +689,12 @@ static const struct hwmon_channel_info *laptop_hwmon_info[] = {
+>  	NULL
+>  };
+>  
+> +static const struct hwmon_channel_info *hpt_hwmon_info[] = {
+> +	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_LABEL,
+> +			   HWMON_F_INPUT | HWMON_F_LABEL),
+> +	NULL
+> +};
+> +
+>  static const struct hwmon_ops laptop_hwmon_ops = {
+>  	.visible = 0444,
+>  	.read = laptop_hwmon_read,
+> @@ -653,12 +706,23 @@ static const struct hwmon_chip_info laptop_chip_info = {
+>  	.info = laptop_hwmon_info,
+>  };
+>  
+> +static const struct hwmon_chip_info hpt_chip_info = {
+> +	.ops = &laptop_hwmon_ops,
+> +	.info = hpt_hwmon_info,
+> +};
+> +
+>  static const struct bitland_hwmon_config default_hwmon_config = {
+>  	.chip_info = &laptop_chip_info,
+>  	.fan_labels = default_fan_labels,
+>  	.num_fans = ARRAY_SIZE(default_fan_labels),
+>  };
+>  
+> +static const struct bitland_hwmon_config hpt_hwmon_config = {
+> +	.chip_info = &hpt_chip_info,
+> +	.fan_labels = hpt_fan_labels,
+> +	.num_fans = ARRAY_SIZE(hpt_fan_labels),
+> +};
+> +
+>  static int laptop_kbd_led_set(struct led_classdev *led_cdev,
+>  			      enum led_brightness value)
+>  {
