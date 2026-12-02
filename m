@@ -1,86 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224598;
-	b=OBNOON8Al2C9TqoNxRjCVQ/x21yX/lUbOM9ZJvzOqpDIxUnudKzC+/liNd9xuZl5wQ/n
-	 /Jb0vTQbJYaG3WOphbMj+TQTO4rMUIdC9dyAnU4yb4UJ49/zAudNxKs6pwsayZC4rr4QS
-	 XlqPzZS8WrZZVd9nOf+TvqYRArsN0uD1J8Bq12l45XOy0vMJjOdCUg1MmuMkDsMO+n5tp
-	 S/ZlhRevQj6SZUaMxLO0yYAb+yQ7peTn22FaKDWrHmH1S776G/1cJBeri8ksj2VNQqmk0
-	 Q97zBLdnDDmmU3I9b9GjDC9bvjPRxW8rmD/yNRthnrFfS3x1s5JGSXkygrGOWpBnubg==
+	t=1796230503;
+	b=f9nl8f5ISL6qD2KI1xUhRZNJHNDoBPuW+eCVBTiOeEq0+EV96wOlQ61w19Ulsl9GG9py
+	 KDoJ4xbMJF2d1TcKEKBtQMg81EW6DQut8l0fKEmlKFh7wo5H5d2d8aqlVNc7+EqnPO4Bu
+	 zO0ovAA21P0ycrSDzVBZD+MwRQ5w/i7JOFw66fuKSSxTKtlstFAturk0zSXPOT4eU2cCS
+	 HRmYaLeaKN9ea7lqQudqQBRenqmALmwxkqFkYWc/lY2/34thJZk98yc40YFGSSi82bh2J
+	 30i32CYxgJSwgPri2SHMLS2TpIHCVwOJu+tj2R1Pw3qw5xLZN1VhV4INcRIXQOF7GEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224598;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=M0mywiz0l3fCjQHSkhSQdR2dhrnuwCP1WjrUOEQuQ44=;
-	b=QACaXuMgWfQyVCMKXcRJNlyUfP/At6iq6CdvVrAMkp0QW/Y9GTa8sgVxk8UyHVqNAhi/
-	 keRNJcrXmjKOs8P4ffpDZT2TZ320E/iw1GMAqMaytW75dHd3wDSdi7LWxTyaijIQzKoDn
-	 HfLwvhroq/+QqS+WshRRj6CZdX4HXJE6BXQa8lPmXzqX6D0P8AFoJ/XMU6hOShECwhMoA
-	 HUxBINzznU/ica9PzBs15vCz7yX0a084R025rFFlu+9/5RLT7VmT8E99JGqspAeYfdsaF
-	 b5Kk6VCKUVV01Pv1pp4HomL3YlCDJAs8pE2mL6mASasNitOmwXMmxtDoYgAU5s0slNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230503;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=J84X0aUK4moH0ZAexioShORa63kz3Hf329yNIM0z+3k=;
+	b=NdunsWLCKGuChm+1APuMyLGIHzndBEoxBtMU3T3tQFNFCNpZikostEWtHVpY/V17dJd/
+	 8fu47aWCtS7IHkEYgBDMXfpmVBofMbvDMNSospRD27oJPRW0IJIDKkW6gnkEuRvKfY165
+	 NS4+M5ET7aFUXReVQ5Lz0fGwsFgMvUrhPvTyEgCnPXkKskRFaoofJHC0as6HCNct6QWFw
+	 4Y//WVq1xp49d1WcSRbIYyJ90eQDznHpbSkA6cuQJHY+o5zCN/+ZKbDO2DGJ2h9KJijoY
+	 i62u+RodToK/aimLyoWpc7npw/AhMgCrQL7eq3QUJSiC0kaMBu38uaxSmf1Yj5hg0QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvFWwwYX;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0VEZr3W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB5FB606A31A
-	for <platform-driver-x86@vger.kernel.org>; Wed,  2 Dec 2026 15:16:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB5FB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D9C606A327
+	for <platform-driver-x86@vger.kernel.org>; Wed,  2 Dec 2026 16:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvFWwwYX
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so2104779566b.2
-        for <platform-driver-x86@vger.kernel.org>; Wed, 02 Dec 2026 07:16:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796224596; x=1796829396; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M0mywiz0l3fCjQHSkhSQdR2dhrnuwCP1WjrUOEQuQ44=;
-        b=AvFWwwYX41SA+BXSciZRnQAYPheo6cQ+OA/3CfMLvewddhNv45MpIc2MuJzdZZP4GB
-         Um0vE0PwYD1pdxxUuBdCal95yVukhLMUmTFIOHw2GS+qWIMdyP64/PB4JiRhQVvPWjbf
-         9RGDtOxsLBYPjW2FVdKBilXI7ffgCaqXkAg6sxhIQLe2eWFXMdYXSe29RVxjJT8NhoTj
-         a735/b8BPV0+FmJCDPj3JQFArgInr460wVNKXbY/d020UOcOoM0PJZS5YpkshWHsGRdU
-         LZuBVTqmS7hpd9wPXvKHxbRDAT6awamYRCRD2ASGrzonyYMUV0yEtOiIwDh8rbpAN4ql
-         U9Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796224596; x=1796829396;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M0mywiz0l3fCjQHSkhSQdR2dhrnuwCP1WjrUOEQuQ44=;
-        b=k1DZ4LjQl+4GvkwQ3xK8yDqLaaqJRvkc7CvBcH535xeJQyUTdbmgGmrFdFDVIW5MpZ
-         yNJg3lXylzoYbzYIoXVqaQjIfqpceNJ/54vTvv6CDpjzsMM/oAwyA0q6NYLhu289NYKd
-         BcoEBdI8De22wcbrFNmuFYGC7tFaTmLGQ2BfYYxO8yCZ2c/QZHcVkTqRKYs7t4bLNz9G
-         l4ZZmb6ZJe+jUSrAhBQeonI3yxtT1xdIq1KBfSw1LjRRukmcnvLtupwQVP3SruUdIW1x
-         s2BDQhUXjaI6HffoPutzEKce+pX5BmkuvlXb2yAkQpUgPBg/ChYEOxbWadYD1ND9zA5b
-         k3ng==
-X-Gm-Message-State: APuU4Z8AG1wI7ULBpHRXF8TeI+ZK1XwavqKL895YGb68G1zK8WvdF7+e
-	McaOPcEiD/LFA/XxF+wOlgHUXjt6WLNCsLHczTY6vS8VQQizbjlo/E+d
-X-Gm-Gg: AZFdTZdBVmMekYPyQm3JXIDXPW177ldREOdaERs5hYtGG9jW4KEAQHBE2llTURWpubn
-	X7L9hQbkhW3MSp9IawEYtASRk/065c7q03LFhMJQDvprLbrgXtOBcenHlZ7+C1eMtuCeLgANwfa
-	rvKj/cPOupYSRZiNU8HhvkkKI/PF47xdFZyCOLqIkP7alklDRxHEH2buijHVdmUl7qxXHESgwFN
-	hc+e2MpZpCcmBVWVTc9NfgFzHnET/5vnIkotz5YFW07RQ0s5V+WgLzHr0JzykCzslFbdQ2ZcmKw
-	0WsqgfdN1jesIxknrBbWh4a7FWjM1TrJx/BqaKGHKtgtL5qtgqZgEYnbXxFhhVoIbrpTn3ueUbP
-	5skSCIsRonA+1dbx37VQU/ZMzn8+y29REPPi+DJWT9qnTZ5sGaQkAv4tIpcFecsS2tTBykhJZA8
-	SHLHiHI9fN0HDJ5VV1yGn3tQSq68Gr8I94mR+idsXUcyCpazSDpU3MccmuhuIXzpzTCtLf/mcAS
-	rFT1hhaPsUMYqdo6KdnaKH+0qiWDoHHsk3P/ax69EJSsH/dSyYSVEtuF6nUpNZlp7DHMHGPfZxG
-	kN1Wto2OM+xnE3q+a9f5Bf7G1hI7
-X-Received: by 2002:a17:906:f5a9:b0:c51:fd79:890c with SMTP id a640c23a62f3a-c51fd798a6cmr963432166b.5.1796224596076;
-        Wed, 02 Dec 2026 07:16:36 -0800 (PST)
-Received: from [10.10.0.155] ([85.105.252.11])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae679e3sm1373074766b.22.2026.12.02.07.16.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 07:16:35 -0800 (PST)
-Message-ID: <3c484c2e-c6a3-4a62-b1ad-7bfe7aa82c87@gmail.com>
-Date: Wed, 2 Dec 2026 18:16:31 +0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0VEZr3W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E87441F0089A
+	for <platform-driver-x86@vger.kernel.org>; Wed,  2 Dec 2026 16:55:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796230502;
+	bh=J84X0aUK4moH0ZAexioShORa63kz3Hf329yNIM0z+3k=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Y0VEZr3WtK4CqllTf3Dn2Lcufgaup0j2IiGubO9VoA604XM4keSN74qA3kQNbBBzy
+	 4XdrS7lYOcGhzf7K7Y2ZVmFde52YleUBPFM9Iifl+atzYspaoD9cb13OOAwr+9FiZM
+	 xeqzhAI0dk65vwMeOtQyOxpi56zJC1zY38443AgMnXG1CwtHtMLl7D3qWN3m69iQjZ
+	 4W8K205LTvn0rbolgwVLWF1wZIrOU24bjpm2xBS86BACPLDgljonY5KQb8jfLSZRmK
+	 YyBnBzsC+Sn07hBSHga9vBOx5paTHYjmK2OhcZCq9zzncxPJKkWS5xin7Vjqp/7cvm
+	 VT/yM7hyYjyYA==
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c07c7306e1so10911468e87.1
+        for <platform-driver-x86@vger.kernel.org>; Wed, 02 Dec 2026 08:55:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH1nKqDFjbkHzmw073QMJDBXhu3J6aVSW7SqzlwUL5+CnY7HHsaK5WZyI160g67DmxXZBeY4GVSU2KcRXjtJZFnd3CH@vger.kernel.org
+X-Gm-Message-State: APuU4Z9CgObKDXb1cwdnUz8eQSHfAcHhjL+RO9jezOjMwCsPgT4sz/Ls
+	AAgvb7Ft+DHKGAS4IQUJpCN0VszOvryQ3owTespe9R6PDhCPcrlBJJ3rR2TgRJGk4lYxX4+wW/N
+	Hi2a3qqxeKZd1YZqQgC3J1m5RFpkULIA=
+X-Received: by 2002:ac2:568b:0:b0:5c1:57dd:513e with SMTP id
+ 2adb3069b0e04-5c357b250bfmr3588242e87.42.1796230501337; Wed, 02 Dec 2026
+ 08:55:01 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -90,59 +59,114 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] platform/asus: asus-wmi: Document
- asus_wmi_evaluate_method_buf()
-To: Denis Benato <denis.benato@linux.dev>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
- <luke@ljones.dev>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261202-asus-wmi-eval-buf-v1-0-640c12d437dc@gmail.com>
- <20261202-asus-wmi-eval-buf-v1-3-640c12d437dc@gmail.com>
- <177a8ebd-aabb-4178-8a7d-d8827a983e8f@linux.dev>
-Content-Language: en-US
-From: Bartu Alev <bartualev@gmail.com>
-In-Reply-To: <177a8ebd-aabb-4178-8a7d-d8827a983e8f@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261202031233.171555-1-linux@slensky.com> <20261202031233.171555-3-linux@slensky.com>
+In-Reply-To: <20261202031233.171555-3-linux@slensky.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Wed, 2 Dec 2026 17:54:48 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hUT4r6ccCDLEkeB8EUw+L3duTPynex0OZ-t4R4gqLzRg@mail.gmail.com>
+X-Gm-Features: Aa3M54ohpHH27MI-gm9PB2bBfubRfBtMjY2Ny1CQFsddvCeODwA7__hW6NNLkvM
+Message-ID: <CAJZ5v0hUT4r6ccCDLEkeB8EUw+L3duTPynex0OZ-t4R4gqLzRg@mail.gmail.com>
+Subject: Re: [PATCH 2/4] ACPI/platform: Add MAX98390 to serial-multi-instantiate
+To: Stephan Lensky <linux@slensky.com>
+Cc: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>, Mark Brown <broonie@kernel.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Hans de Goede <hansg@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Kevin Cuperus <cuperus.kevin@hotmail.com>, linux-sound@vger.kernel.org, 
+	linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Wed, Dec 2, 2026 at 4:13=E2=80=AFAM Stephan Lensky <linux@slensky.com> w=
+rote:
+>
+> From: Kevin Cuperus <cuperus.kevin@hotmail.com>
+>
+> The Samsung Galaxy Book4 Pro 360 (NP960QGK) describes its four MAX98390
+> speaker amplifiers with a single ACPI device, _HID "MAX98390"
+> (\_SB.PC00.I2C2.MX98), which has one I2cSerialBusV2 resource per
+> amplifier at addresses 0x38, 0x39, 0x3c and 0x3d. "MAX98390" is not a
+> valid ACPI or PNP ID, but it ships in the laptop's firmware, so list it
+> with the other non-conforming IDs.
+>
+> Register the "MAX98390" hardware ID with the serial-multi-instantiate
+> driver and add it to the ACPI scan ignore list so that the ACPI core
+> creates a platform device for serial-multi-instantiate, which
+> instantiates one I2C client named "max98390-hda" per amplifier, instead
+> of a single I2C client for the first resource. The amplifiers have no
+> interrupt lines, so the instances use IRQ_RESOURCE_NONE.
+>
+> The ASoC max98390 driver matches the "MX98390" ID used on Chromebooks
+> and is not affected.
+>
+> Signed-off-by: Kevin Cuperus <cuperus.kevin@hotmail.com>
+> [stephan: moved the ID to a non-conforming _HID section]
+> Signed-off-by: Stephan Lensky <linux@slensky.com>
+> ---
+> The scan.c hunk conflicts with commit 7a3eb8c45ff1 ("ACPI: Use named
+> initializers for acpi_device_id arrays") in linux-pm's linux-next
+> branch. The resolution is to add the entry as { .id =3D "MAX98390" }.
 
+The change in scan.c is generally fine with me, so with the above
+taken into account
 
-On 12/2/26 5:50 AM, Denis Benato wrote:
-> This is confusing to me, can you make it shorter?
-> 
-> "Anything other than a buffer is reported as an error"... anything what?
-> The answer?
-> 
-> The sentence "The firmware answers with an integer instead" doesn't
-> make sense to me, probably because it's too convoluted and mixing
-> implementation details, ACPI asus methods and function inner working.
-yes, that wording was overly convoluted and leaked internal details.
-would a shorter version like this work for v2?
+Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
 
-/**
- * asus_wmi_evaluate_method_buf() - Evaluate a WMI method returning a buffer
- * @method_id: WMI method ID to evaluate (e.g. %ASUS_WMI_METHODID_DSTS)
- * @arg0: First method argument, usually the device ID
- * @arg1: Second method argument
- * @ret_buffer: Caller buffer to copy the returned ACPI buffer into
- * @size: Size of @ret_buffer in bytes
- *
- * Evaluate @method_id and copy the returned ACPI buffer into @ret_buffer.
- * If the reply is shorter than @size, only the returned bytes are copied
- * and the remainder of @ret_buffer is left untouched.
- *
- * Non-buffer ACPI replies are treated as errors:
-%ASUS_WMI_UNSUPPORTED_METHOD
- * (0xfffffffe) and 0xffffffff map to -ENODEV, while any other integer
- * (such as 0 when an argument is omitted) or unexpected object type maps
- * to -ENODATA.
- *
- * Return:
- * * %0		- Success, buffer copied into @ret_buffer.
- * * %-EIO	- WMI method evaluation failed.
- * * %-ENODEV	- Firmware reported the device or method as unsupported.
- * * %-ENOSPC	- Returned buffer is larger than @size.
- * * %-ENODATA	- No object returned, empty buffer, or unexpected reply.
- */
+> ---
+>  drivers/acpi/scan.c                             |  2 ++
+>  drivers/platform/x86/serial-multi-instantiate.c | 13 +++++++++++++
+>  2 files changed, 15 insertions(+)
+>
+> diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
+> index 9218264f8da1..88fc8de61690 100644
+> --- a/drivers/acpi/scan.c
+> +++ b/drivers/acpi/scan.c
+> @@ -1835,6 +1835,8 @@ static bool acpi_device_enumeration_by_parent(struc=
+t acpi_device *device)
+>                 {"CLSA0100", },
+>                 {"CLSA0101", },
+>                 {"CLSA0102", },
+> +               /* Non-conforming _HID for MAX98390 already released by S=
+amsung */
+> +               {"MAX98390", },
+>         /*
+>          * Some ACPI devs contain SerialBus resources even though they ar=
+e not
+>          * attached to a serial bus at all.
+> diff --git a/drivers/platform/x86/serial-multi-instantiate.c b/drivers/pl=
+atform/x86/serial-multi-instantiate.c
+> index ffec4f0a4992..f958136beb16 100644
+> --- a/drivers/platform/x86/serial-multi-instantiate.c
+> +++ b/drivers/platform/x86/serial-multi-instantiate.c
+> @@ -409,6 +409,17 @@ static const struct smi_node tas2781_hda =3D {
+>         .bus_type =3D SMI_AUTO_DETECT,
+>  };
+>
+> +static const struct smi_node max98390_hda =3D {
+> +       .instances =3D {
+> +               { "max98390-hda", IRQ_RESOURCE_NONE, 0 },
+> +               { "max98390-hda", IRQ_RESOURCE_NONE, 0 },
+> +               { "max98390-hda", IRQ_RESOURCE_NONE, 0 },
+> +               { "max98390-hda", IRQ_RESOURCE_NONE, 0 },
+> +               {}
+> +       },
+> +       .bus_type =3D SMI_I2C,
+> +};
+> +
+>  /*
+>   * Note new device-ids must also be added to ignore_serial_bus_ids in
+>   * drivers/acpi/scan.c: acpi_device_enumeration_by_parent().
+> @@ -427,6 +438,8 @@ static const struct acpi_device_id smi_acpi_ids[] =3D=
+ {
+>         { "CLSA0100", (unsigned long)&cs35l41_hda },
+>         { "CLSA0101", (unsigned long)&cs35l41_hda },
+>         { "CLSA0102", (unsigned long)&cs35l41_hda },
+> +       /* Non-conforming _HID for MAX98390 already released by Samsung *=
+/
+> +       { "MAX98390", (unsigned long)&max98390_hda },
+>         { }
+>  };
+>  MODULE_DEVICE_TABLE(acpi, smi_acpi_ids);
+> --
+> 2.55.0
+>
