@@ -1,82 +1,179 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220326;
-	b=Rtu/ML+m1NqHXfBPIsnRT6RxYxa1/Ul4dtT2yd8qWfw9lbMyCPafkpEmennJHsf8oD17
-	 ibNEz4qAwJjryYGPmL4w7MUzZ/0rjtkXLjJKWi0PtD/9H60r1CpGfGoY5C+AWQ3cUrfzz
-	 mKzNYgB7lWM0FKMxQomh8RKZKAcgpdNDjraF095K1/ewOwFEGii9d3XgD09XBpyziM42T
-	 GG6zy6kWIiTh3MZNXdvQetNj9VFEIRtU1woVAY7TA929XZR/aZFFTrhBt3N2hN8SGGATE
-	 J4rP9TElVQVHZw7/7A+F5NHj4Hg5aipgorinKPGddwWmkPOkogUSqyj+ccIoktMr4mg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220326;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796222505;
+	b=tN13BKYS+iFTbZKy7SAnv/aHcQP9tBRyWBgCQdFAdak1m+82u3Ox+fx0il2gkTx83HC6
+	 lk/Qw8J9S4r9v/X735ccdCm/Ma4F3Mx1DkeC6CBJqiZvae4zf+9zMPXfTPW2ePA2shXDa
+	 Cwl8UVTveRMNM6bu3f7DbxecqFLnWOfDFqNjL5fF2HeLkYGrQ9dvR76I7L3E61lwO6Z7J
+	 ds2DvaRCMvUNIgXq2W60RFxa13nAdSpLN11i9Xy/M5cgHHq+xsN0G4749L2FqE5IUSMYz
+	 vuK1jZhkxEmY0xgWrxEX+HgR7pgyNPKOG3jGbF8HlzA9zYujebbqiU1lW0NWez36a6w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222505;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=FXQswU/CYcJoInfct/pNek+TeBRZDXIWjhZ6rVG4Mmk=;
-	b=Mq+wcUv1v3yVeKMNThy81iUaMhJUlcpEFbXQuVGyYWx83OAZ+mkP0zM63fB3TpIDSMyI
-	 UhOP04nsUEKfDSkudMHXyWNcf+H5HfrPQGqaYYSmr3tmy6CKpdQyAQ+7/g4d6fNnAptnT
-	 PkaCqN+poZcZ4bROHzCmkoAcunAnQdniPuIFjIDbZMB+KZQnYfVRr2K+FB7gtluSAQEBh
-	 2nFHhv9hlDpQjFzPWFh5OP8VSHEnWITG4PZNig6aiBVhUoYQy39QOl22SKQy9sJfk+SLD
-	 YFXqpmmGr4XBozxEiRikTXjukdAlsa8or5UyFCQC4UXriJaozi2n0Tg3z1gqqlvU28g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bi8PPtEB;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:Subject:Thread-Topic:Thread-Index:
+	 Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=crwzYcRvC7nZcL6Sq2DAMpYFJDOl3d+XhzsCe9tPrZw=;
+	b=aPWeVIcZqaKNK+eVttkTZ9zbrtc2ar3fEIfNGfGXWZgBQGLis21e9SEKU7CKOQGkjRVe
+	 AwQHWpkeh7NJJ4WYTAF1cqhn0wacWP5vcm08AfNS9Zd13or5imXK0cFiUYkYQ81pnuv50
+	 SC0FpV1nuUYS3aV+cJysboQk9EBY/u7KtK69H/WU/ac18MnOW8YFERMgWOfXNsPWOmj/x
+	 8CfbLXBmkU3MwzetW2c/fGWR0D4qVSxHX0cKh146EHk+XVeHghHRUm2Gxl0kKBl8LGX5d
+	 PqsN/M7prLyo/d4Vbz0P3mvDSLtApdOHtJ+rIUwI9iUlYYQrMY4FVu+jJs6uGtzNW8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a119eSHq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BA4606A333;
-	Wed,  2 Dec 2026 14:05:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75BA4606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A28606A31A;
+	Wed,  2 Dec 2026 14:41:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3A28606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bi8PPtEB
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a119eSHq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796220325; x=1827756325;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=FXQswU/CYcJoInfct/pNek+TeBRZDXIWjhZ6rVG4Mmk=;
-  b=bi8PPtEBHvojxydzbGAnDvBy5WCQPDTLcNbZxXvz1RiNdTat5qAdFYXk
-   R6Fg1XlxFFyaHzZEEiFjH6S1PZ256sz4mEhktW28OLGDEqA3ulyqPgnVX
-   36EFrWmbEMI0FrwM3PxYn8gB26Se3eGjln0ZYqHxkHHX+anBln/FOO+iL
-   W9fL32x1H6borarO0DSzAtjJKZIlsfuKbObUzBl2EONwS58Gq1nhGdi5u
-   NNKC+fZ+bEHKYeJ2bOL8d6oa6kOLSInXX4gga+wKFXnTWWv23eNokNvNv
-   8O2LAAkZLqdhCtpa2tq/01q8qRwIWr5ISa3cHpvBPFDBZLPPgQ7isAVtF
-   A==;
-X-CSE-ConnectionGUID: ryKzo8wdQ3OGvP50QFViRQ==
-X-CSE-MsgGUID: jHViKiVwQ560BlD2nOM2Uw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5148441"
+  t=1796222505; x=1827758505;
+  h=from:to:subject:date:message-id:references:in-reply-to:
+   content-transfer-encoding:mime-version;
+  bh=crwzYcRvC7nZcL6Sq2DAMpYFJDOl3d+XhzsCe9tPrZw=;
+  b=a119eSHqCk64RyuSpDIe+93UYZtbXPod24ctcQVyPwaY/0ElahgKzRix
+   SwmdM6/krZ22EpexNtBjSua3Yke5Dlg0bipDRzKfVJawM+RjIT0N97rLD
+   CRNC9ejFxe7TVFKqYX7oYPzDgeRwPXB0erh3f0/O9QwPfX4rYLYi/zPNR
+   rxlEWHJHFmpq5160Jk5u1+UOCCK3ZIWfyk+rdzDh87eI1yjwbgJDEDvYE
+   KieNia+uBSQpCXidH6SlrDZwUe8VQKHwwc5alFLDCWEFjDQRSMho0jne+
+   f8/x6nmEWDwAORoodlCR5FNSO3oMluTWfk9wX6qZD7ZmgZDA92zV1csBP
+   Q==;
+X-CSE-ConnectionGUID: JrMD+6AZQxO2SFYSo0zbLw==
+X-CSE-MsgGUID: xDqt4PebQN+QnHCUbtCzWA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5113738"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5148441"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 06:05:24 -0800
-X-CSE-ConnectionGUID: N7VtkgefRQKMsw80cJtcMw==
-X-CSE-MsgGUID: STTte7QIS4Snxd8D0jIolw==
+   d="scan'208";a="5113738"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 06:41:43 -0800
+X-CSE-ConnectionGUID: A8qdqZi/QImrT0ib+a7Aww==
+X-CSE-MsgGUID: 51OPjcgrRT+i1WeE+gbJ7Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13347346"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.219])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 06:05:18 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 2 Dec 2026 16:05:14 +0200 (EET)
-To: Rong Zhang <i@rong.moe>
-cc: ciro.pedrini@gmail.com, Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-    Ike Panhc <ikepanhc@gmail.com>, Hans de Goede <hansg@kernel.org>, 
-    Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
-    David Cemin <dcemin@nvidia.com>, Marco Giunta <marco_giunta@outlook.it>, 
-    Werner Sembach <wse@tuxedocomputers.com>, 
-    Aaron Erhardt <aer@tuxedocomputers.com>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    linux-input@vger.kernel.org
-Subject: Re: [PATCH v4] HID: lenovo-legion: Add keyboard backlight driver
- for Legion Gen 10
-In-Reply-To: <f5c43b15ab806a0ca9e036b2fb29ef13c62423a8.camel@rong.moe>
-Message-ID: <582b3fa9-c290-65d8-c0d0-65215f2299f5@linux.intel.com>
-References: <20261201-legion-lighting-rfc-v4-1-02acc82bc0b6@gmail.com> <f5c43b15ab806a0ca9e036b2fb29ef13c62423a8.camel@rong.moe>
+   d="scan'208";a="13332739"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 06:41:43 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 06:41:42 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 06:41:42 -0800
+Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.28) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 06:41:41 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=URQQ9ZO7aSZek/AS+JHgnwLNMazzAZvEmSGMT7JXCVAdZtbPRB8OlVO5dhRT2NJaKu05E/5vDnuf+NeaacoFN8n+NPnNMFJ5qtJUlchXBxQnLpKeJnB7QFG1wTt95TfgSprL7Ibqsi6qnZ356trq2KfghwBDY05l/D1sy4F/Kdhm2bWn5wx1to+sVEolhI6D72kmCH+EwGww/NXlZdqT1ixEdzoJUVFDHKWwjfXoj9ZSjJHx1HpnlKaMoPf3DNacq817CCibkBJ6Qrwtqkm7qFnCB1A3LA+2j4hEXgGMlz/itGjHkRwfcemyX19j1Uy8wMNaHIH+HSfqFh0iFcVXZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=crwzYcRvC7nZcL6Sq2DAMpYFJDOl3d+XhzsCe9tPrZw=;
+ b=O8My8IELN6aeRd6fb5oMAidHtNglNr+w1OQOjWBszZrURoPnlVF79CMgXos9GzHq7wcmD8Dj+R9rwluoeM/d5sGb1uVJFjKRcb8ApFxMBwSBV3wcFty5J0wWWPbZZrEmtH/s1THsiyl3VK7Etl9mOtoK9vj2y05aihK43fthpbf0uLRJX7+loGHt4d8DWa4xUwUQuePi2CvTGdVF48eO7sPaTFBFccU+HSXdnOM3Ael+EAoBZBiCOy3fcQkDCa5Pqruq6psFUGd5lnccVHxQCm9LA9q13V3XfSG1oZslz9quwvRaF81f0yh02mAguV3Bg6rZd8RkUoVoDiPkolbLwg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from CH3PR11MB046149.namprd11.prod.outlook.com
+ (2603:10b6:610:367::19) by CY8PR11MB7745.namprd11.prod.outlook.com
+ (2603:10b6:930:90::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 14:41:28 +0000
+Received: from CH3PR11MB046149.namprd11.prod.outlook.com
+ ([fe80::7c3f:5300:19c4:b823]) by CH3PR11MB046149.namprd11.prod.outlook.com
+ ([fe80::7c3f:5300:19c4:b823%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 14:41:28 +0000
+From: "Ruhl, Michael J" <michael.j.ruhl@intel.com>
+To: "David E. Box" <david.e.box@linux.intel.com>,
+	"ilpo.jarvinen@linux.intel.com" <ilpo.jarvinen@linux.intel.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+	"Vivi, Rodrigo" <rodrigo.vivi@intel.com>, "Siddiqui, Ayaz A"
+	<ayaz.siddiqui@intel.com>, "Muqthyar Ahmed, Syed Abdul"
+	<syed.abdul.muqthyar.ahmed@intel.com>, "intel-xe@lists.freedesktop.org"
+	<intel-xe@lists.freedesktop.org>, "hansg@kernel.org" <hansg@kernel.org>
+Subject: RE: [PATCH v4 1/1] platform/x86/intel/pmt: Notify userspace when
+ crashlogs complete
+Thread-Topic: [PATCH v4 1/1] platform/x86/intel/pmt: Notify userspace when
+ crashlogs complete
+Thread-Index: AQHdgfCsbk+tuA4TiEqMjgcnmukljLdJ0WMw
+Date: Wed, 2 Dec 2026 14:41:28 +0000
+Message-ID: <CH3PR11MB046149F72282720DC9AE8A248BC14C2@CH3PR11MB046149.namprd11.prod.outlook.com>
+References: <cover.1796164100.git.david.e.box@linux.intel.com>
+ <3caea6f79f46dad364f6c4c1d91298e3a0f9d97e.1796164100.git.david.e.box@linux.intel.com>
+In-Reply-To: <3caea6f79f46dad364f6c4c1d91298e3a0f9d97e.1796164100.git.david.e.box@linux.intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CH3PR11MB046149:EE_|CY8PR11MB7745:EE_
+x-ms-office365-filtering-correlation-id: 07887a40-57cf-44fe-ddc4-08df50825947
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|6133799003|4143699003|22082099003|18002099003|921020|56012099006|261022105027099003|5023799004|11063799006|10067099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261009220027099003|261102123227099003|261009221727099003|261009221227099003|261021123027099003|261009223327099003|261009223027099003|261028144727099003|38070700021;
+x-microsoft-antispam-message-info: iYGdmJGnIbLcdNq5EoufPNFpk56XOQCr/y4Ch4Dk4zYDXzwGVEJiBYCV8JWlw3Cq1aVPmBt4eZqcyJEmK2Rhmim5PL66awnMU8g9tWsHctaVdH62JdposF1FVjMJPMEfAGIcJGnwEKp1ahq3LknDdHvbnPmuFXi/8VEI06Wa6Hs8pSse1IDdutfv0ipZIwoVZI6ekeyattfxJidi9E9EP+79O4SbuklrgYgDOpPeiN2ct/jmyG1apJ5Bzt3ELKszrhmABN7TQJHPMbcq3L+rvt90n3DZoyn0z0L7UBNq0OcnINju1EJlQdHeUhD7OpRvdrcetc9h6GAbgcWv4B/Nxm3erm93mdmuZ3/tc4+SsfTlljnm2Q5D625wFlBo/9qGoAYEbzuMlNccQjejWvYY2BYY7pMPSUCwUnH8PVr4f28QW/bVVrr5MnJNUK6NnOmH++Uh69giP1urrMJ6ajjK106UdTCIanI1bsYBSHD+uXQoimL/y4ZmWyNYx3tAaXhWiDhqYqUxb6A278BtV/DaRbdaPKn7DirAGhfQrRjngiqSDDspDmLPlvbWIc1m/duPgQ3C4EiKdMnZ9vfSB0Jj/mRYmmr95jpXgf4dZScXyEc0TiLqMVIiyDqElQE4MQecXnfHoi+2YeRL3FmBQRjU3Y3l05HrBdC+NgA7Bnld3N39d/yTlbVQXIl00Uzsap/ie3IpaM9KNqIPiJ1xgXQ/psojd8y6AKQ/SqXjww/fDooK2v85hgArXRWqo+CuH6ih
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB046149.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(6133799003)(4143699003)(22082099003)(18002099003)(921020)(56012099006)(261022105027099003)(5023799004)(11063799006)(10067099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261009220027099003)(261102123227099003)(261009221727099003)(261009221227099003)(261021123027099003)(261009223327099003)(261009223027099003)(261028144727099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?5CCqK+AQSvwuO5Xq3BRCr9L0qC6peaHPE24+qRdpCLAIbx46ip+lIckH1Fwq?=
+ =?us-ascii?Q?M8pmbhxJ/oN8x6+1tr4avU3eTtKnx9M15OMSFWhFsWKYsBEDCEVnjwCzCFba?=
+ =?us-ascii?Q?QXe6s7vUVdn+EeTVkTCLa6hZmrxw7/r+v/3FVZeQrvhFi4f2eNUTEQUSJbiX?=
+ =?us-ascii?Q?RUPJw02HWo1TvVMN0wVXvnerilPpWfm0ZhVQEXoYUeciA72ROamVxbzYEtzE?=
+ =?us-ascii?Q?/zunMrkT7v+DziK7rgqVyFK8+3fwjk3Hy7ZjAIvjDN1tvF2A53PUPr7uDb0o?=
+ =?us-ascii?Q?Ji4PY4dTMZnal1LcyNncKD2WgXqrxL+oEM66vSCTVFUIOFgkX7j5pRgltoqD?=
+ =?us-ascii?Q?ZXE6gtDtPaEM//7xlO2uivZvZTY0lVX8dAUnKTxyQeeB1NJ8i9wrqd0kt+ba?=
+ =?us-ascii?Q?9OycNQAXeAFbHdI0C07JsiuoZezoHTv2+CBJ9kXn1BJj+w5rjOfL5+XJKg6R?=
+ =?us-ascii?Q?z/HFnUjaH/ivyX48WHjuknVD1DMWU+80X3wQ278nrfFUVn7MrkkIgX6vSZR5?=
+ =?us-ascii?Q?/ZD9alxBnFjav7/YjIFJkFwQCJ7aLMRRZ/eWn/RoM+ZPSmkMmQY5g7eSBx6l?=
+ =?us-ascii?Q?Rog8dhEY6OHc6GrTq/IUafCLnfz6+ZIUxyCRFsjn+9IWrBGCbP+cfR/Sr1d0?=
+ =?us-ascii?Q?hsV3xrtKkVQtOkJDQXz4p//4iHTRezYOGFOK5i4wf/O9nqH1mnEu6vOw6SrZ?=
+ =?us-ascii?Q?5QkW+3SapWxcZYMgVui/yNCr84NT+VYG/TQf9Ii7XZxUanBP+euX/gy/ah04?=
+ =?us-ascii?Q?bqyB438LLlmbswqCmQf28l7nk5jQCek13bE25rAk7Bci8Bl7UC7oEbCzNFRC?=
+ =?us-ascii?Q?fIWhhexFlymufENlRsI6HOz9WbWxrG6RFQQqqeA2WZlheD/83wfhJvPf3LUW?=
+ =?us-ascii?Q?36vWBdLwP8HXiZwUG1+f3CSxUVI9K+oOdLpAlPVmE+dD3Eu9rGEmBDGt+NAa?=
+ =?us-ascii?Q?e0/pRVFGG03goFNfIiGDBxuuvzL8g4BSL8SN3zQexv+rllz92mrbWupIXPol?=
+ =?us-ascii?Q?7rsQZcbrwb1uVaZbplLcvBB0owoQ4/6kQ9nIT2m+fxmsP5kZnYKapcSTtG1U?=
+ =?us-ascii?Q?qW6N91LGxK8b88IFWhKee8Y8IXer2lPcDvBBj6EU5nXW1E3nSHrPBdAYt61U?=
+ =?us-ascii?Q?cPYRl7ywo2sePvH+B/dzlW5R9hOI54Ibj4pwVPfo5U+sRR3FpAPUv7lKUtUs?=
+ =?us-ascii?Q?GMEjKF9gjW1nu5pvRTu+pUIkU4EbXH8tZDsJzvouER7CfuK9BfbUIp+ek+bg?=
+ =?us-ascii?Q?A4ibt7PxGaqghyZCrbzUJHsgHqOjEnB9vWO64y19fBkQp6PuDY6tqezsVaKC?=
+ =?us-ascii?Q?XGZakAj5T0MWCfYh6VF+GVBYO4vaFD8Etx+6Yfip88QDpglAs6ptEAEihP7B?=
+ =?us-ascii?Q?N6zllFuCxEw3r2zYb/eAIS2kE3H4CCnI/xpleNZPSBLchvlK0OsJuhIPmNzC?=
+ =?us-ascii?Q?MZyda7E1HzU25RjxrheHYgZxUGOi58MqFjLgzoIjNBejolTpjKHSZWoS3xpj?=
+ =?us-ascii?Q?fK1plSNNHzlSEp7T7jgyYU8LVb031m8amf3f7+5svuqvgBPoeGTpOgT3iRQV?=
+ =?us-ascii?Q?EFAS0MnB/cqLY0qDDUowY0bvgOEorWi4U9XCsJQPiqujoa3SThynBg7pTuuk?=
+ =?us-ascii?Q?PxHQE8kbT6kX7gtJnuBw501/+DaKxq99+fejB6/SgpgdR8QEl47axEOl/POE?=
+ =?us-ascii?Q?RAPRUM9ejPfzNtsCx43j3gcDmSCVFaBdB0PX2ljDRMN/j3b35AxITdkPOGAL?=
+ =?us-ascii?Q?T/GRb8jneQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -86,613 +183,464 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-
-On Wed, 2 Dec 2026, Rong Zhang wrote:
-
-> Hi Ciro,
-> 
-> Thanks for working on this.
-> 
-> On Tue, 2026-12-01 at 21:53 +0000, Ciro Pedrini via B4 Relay wrote:
-> > From: Ciro Pedrini <ciro.pedrini@gmail.com>
-> > 
-> > The keyboard backlight of the Lenovo Legion Pro 7 16IAX10H (2025) has no
-> > Linux support: on the test unit nothing ever lit, because the keyboard
-> > controller's brightness was 0 from the factory and nothing exposes it.
-> > 
-> > The ITE 8258 keyboard controller (048d:c197) is the built-in keyboard and
-> > carries a vendor protocol on feature report 0x07 (up to 960 bytes): a
-> > request, answered by reading the report back. Its hardware brightness,
-> > 0..9, is stored in the controller and applies to every LED of the machine
-> > (keys, front strip, rear vents, lid logo). The firmware handles Fn+Up and
-> > Fn+Down itself and reports the new level on vendor input report 5; it
-> > reports every other set there too, the host's and unchanged ones
-> > included.
-> > 
-> > Expose the brightness as a kbd_backlight LED, :kbd_backlight, with
-> > brightness_hw_changed for the hotkeys so that desktops show their OSD.
-> > Only a change of the level is reported there, so the host's own sets and
-> > Fn+Space, which come back with the level already known, are not.
-> > Unregistering keeps the level (LED_RETAIN_AT_SHUTDOWN): switching it off
-> > would be stored by the controller.
-> > 
-> > The same controller ID is used by models whose white backlight is driven
-> > by ideapad-laptop instead (Legion Y9000P IAX10: same DMI and BIOS). There
-> > the controller's op 0xD1 reads 1 instead of 0, and the driver registers
-> > no LED, leaving the keyboard as it is.
-> > 
-> > The colours stay the controller's own effects, which Fn+Space cycles. The
-> > machine's HID LampArray (048d:c193) is left to hid-generic, or to a
-> > generic LampArray driver.
-> > 
-> > Tested on the 16IAX10H (83F5) with 7.3 as a module: brightness from sysfs
-> > and KDE, the hotkeys with KDE's OSD, unbinding and rebinding.
-> > 
-> > Signed-off-by: Ciro Pedrini <ciro.pedrini@gmail.com>
-> > ---
-> > Hi,
-> > 
-> > This is v4 of the Legion keyboard backlight driver. Ilpo applied the
-> > ideapad-laptop patch (1/2 of v3), so this is only the HID driver now.
-> > 
-> > Short background: on my laptop the keyboard backlight never turned on
-> > under Linux. The keyboard controller (048d:c197) stores a brightness from
-> > 0 to 9 behind a vendor feature report (0x07), it was 0 from the factory,
-> > and nothing on Linux could change it. That brightness dims every LED of
-> > the machine. Fn+Up/Down/Space are handled by the firmware, which sends
-> > the new level on a vendor input report. The driver exposes the
-> > brightness as a kbd_backlight LED, with brightness_hw_changed for the
-> > hotkeys so the desktop OSD works.
-> > 
-> > Besides the locking changes from the v3 review, v4 checks op 0xD1 in
-> > probe, as Marco suggested: the Legion Y9000P IAX10 has the same
-> > controller ID, DMI and BIOS, but a white backlight driven by
-> > ideapad-laptop, and reads 1 there (0 here and on Marco's 16AFR10H). On
-> > such a machine the driver registers no LED and leaves the keyboard as
-> > it is. I could only test the 0 case.
-> > 
-> > The other WMI codes Marco found (each brightness level and effect has
-> > its own) will follow as a separate ideapad-laptop patch on top of
-> > Ilpo's branch.
-> > 
-> > I tested it on my 16IAX10H (83F5, BIOS Q7CN77WW) with 7.3 as a module:
-> > brightness from sysfs and KDE, the hotkeys and the OSD, Fn+Space,
-> > unbind and rebind. It's based on pdx86 review-ilpo-next and builds with
-> > W=1.
-> > 
-> > About how this was made: I found the protocol with usbmon captures and
-> > by looking at Lenovo's Windows software. I wrote the code with help from
-> > Claude Code (Claude Opus 5.5). I went through all of it and tested it
-> > myself, and the patch has a short note about it below the ---.
-> > 
-> > Thanks,
-> > Ciro
-> > ---
-> > Changes in v4:
-> > - Only the HID driver: the ideapad-laptop patch was applied by Ilpo.
-> > - Locking (Rong, Marco, Sashiko): brightness set/get hold the mutex for
-> >   the whole exchange and legion_raw_command() asserts it; the level is an
-> >   atomic_t shared with raw_event (xchg, and cmpxchg to undo a failed
-> >   set); get no longer updates it, probe reads it once.
-> > - Back to one buffer allocated in probe; no memset before the GET (Rong).
-> > - Op 0xD1 is read in probe; if it isn't 0, no LED is registered (Marco,
-> >   Rong).
-> > - LED name ":kbd_backlight", without the vendor devicename (Marco).
-> > - Link to v3: https://lore.kernel.org/r/20261127-legion-lighting-rfc-v3-0-15c55d9f15b7@gmail.com
-> > 
-> > Changes in v3:
-> > - Short reports: send only the request bytes and read only the answer
-> >   bytes, right after the request; no more 100 ms wait (Rong).
-> > - The buffer is allocated per exchange. Not on the stack as Rong
-> >   suggested: usbhid hands it to the USB core for DMA.
-> > - legion_raw_command() and legion_simple_command(), and the request
-> >   length checked against the 960-byte report with a static_assert
-> >   (Rong).
-> > - Out-of-range values and failed reads return errors instead of being
-> >   clamped or replaced; dbg messages, no hex dump (Ilpo, Rong).
-> > - devm for hid_hw_start()/hid_hw_open() and the LED; .remove stays,
-> >   empty, so hid-core doesn't stop the device twice (Ilpo, Rong).
-> > - Dropped the (int) casts and the "(2025)"; comments trimmed, the one
-> >   about HID_QUIRK_INPUT_PER_APP now says why; Kconfig help about what
-> >   the driver does (Ilpo, Rong).
-> > - New: only report a level change to brightness_hw_changed (see above).
-> > - Rebased on current pdx86 for-next; Rong's Acked-by on patch 1.
-> > - Link to v2: https://lore.kernel.org/r/20261110-legion-lighting-rfc-v2-0-845726afb71c@gmail.com
-> > 
-> > Changes in v2:
-> > - Only the keyboard controller (c197) now, as Rong suggested. No
-> >   LampArray, no colours, no lighting_mode, just a kbd_backlight LED.
-> > - Ilpo's comments: struct with __le16 for the request, guard(),
-> >   devm_mutex_init(), no magic numbers, includes.
-> > - Removed the "ready" flag, its spinlock and the work item. raw_event
-> >   can't run during probe/remove, so it notifies the LED directly.
-> > - Keep led_cdev.brightness in sync with the hotkeys (from the Sashiko
-> >   review).
-> > - Moved the note about the AI tool out of the changelogs, below the ---.
-> > - Link to v1: https://lore.kernel.org/r/20261109-legion-lighting-rfc-v1-0-a87e1db8c5e3@gmail.com
-> > ---
-> > Prepared with Claude Code (Claude Opus 5.5) from measurements on the
-> > laptop (usbmon captures) and analysis of the vendor's Windows software
-> > for interoperability; I reviewed and tested it.
-> > ---
-> >  MAINTAINERS                     |   1 +
-> >  drivers/hid/Kconfig             |  12 ++
-> >  drivers/hid/Makefile            |   1 +
-> >  drivers/hid/hid-ids.h           |   1 +
-> >  drivers/hid/hid-lenovo-legion.c | 331 ++++++++++++++++++++++++++++++++++++++++
-> >  5 files changed, 346 insertions(+)
-> > 
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index ba7650cb86b0..6c622b50ac9b 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -15187,6 +15187,7 @@ F:	Documentation/ABI/testing/sysfs-driver-hid-lenovo-go
-> >  F:	Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s
-> >  F:	drivers/hid/hid-lenovo-go-s.c
-> >  F:	drivers/hid/hid-lenovo-go.c
-> > +F:	drivers/hid/hid-lenovo-legion.c
-> >  F:	drivers/hid/hid-lenovo.c
-> >  
-> >  LENOVO YOGA BOOK 9 KEYBOARD DOCK DRIVER
-> > diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-> > index 2481bc01c435..336be96dcd66 100644
-> > --- a/drivers/hid/Kconfig
-> > +++ b/drivers/hid/Kconfig
-> > @@ -652,6 +652,18 @@ config HID_LENOVO_GO_S
-> >  	S. Say M here to compile this driver as a module. The module will be called
-> >  	hid-lenovo-go-s.
-> >  
-> > +config HID_LENOVO_LEGION
-> > +	tristate "Lenovo Legion laptop keyboard backlight"
-> > +	depends on USB_HID
-> > +	depends on LEDS_CLASS
-> > +	help
-> > +	Support for the LEDs of some Lenovo Legion laptops since 2025, with
-> > +	the brightness changes initiated by predefined shortcuts (e.g.,
-> > +	Fn+Up/Down) reported via brightness_hw_changed.
-> > +
-> > +	Say M here to compile this driver as a module. The module will be called
-> > +	hid-lenovo-legion.
-> > +
-> >  config HID_LETSKETCH
-> >  	tristate "Letsketch WP9620N tablets"
-> >  	depends on USB_HID
-> > diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
-> > index 43a8eb0f389b..713bb1c89861 100644
-> > --- a/drivers/hid/Makefile
-> > +++ b/drivers/hid/Makefile
-> > @@ -78,6 +78,7 @@ obj-$(CONFIG_HID_LCPOWER)	+= hid-lcpower.o
-> >  obj-$(CONFIG_HID_LENOVO)	+= hid-lenovo.o
-> >  obj-$(CONFIG_HID_LENOVO_GO)	+= hid-lenovo-go.o
-> >  obj-$(CONFIG_HID_LENOVO_GO_S)	+= hid-lenovo-go-s.o
-> > +obj-$(CONFIG_HID_LENOVO_LEGION)	+= hid-lenovo-legion.o
-> >  obj-$(CONFIG_HID_LETSKETCH)	+= hid-letsketch.o
-> >  obj-$(CONFIG_HID_LOGITECH)	+= hid-logitech.o
-> >  obj-$(CONFIG_HID_LOGITECH)	+= hid-lg-g15.o
-> > diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-> > index 91319aa6516d..992b9b147e95 100644
-> > --- a/drivers/hid/hid-ids.h
-> > +++ b/drivers/hid/hid-ids.h
-> > @@ -773,6 +773,7 @@
-> >  #define USB_DEVICE_ID_ITE_LENOVO_YOGA2  0x8350
-> >  #define I2C_DEVICE_ID_ITE_LENOVO_LEGION_Y720	0x837a
-> >  #define USB_DEVICE_ID_ITE_LENOVO_YOGA900	0x8396
-> > +#define USB_DEVICE_ID_ITE_LENOVO_LEGION_GEN10_KBD	0xc197
-> >  #define I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_KEYBOARD	0x8987
-> >  #define I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_G11_KEYBOARD	0x83db
-> >  #define USB_DEVICE_ID_ITE8595		0x8595
-> > diff --git a/drivers/hid/hid-lenovo-legion.c b/drivers/hid/hid-lenovo-legion.c
-> > new file mode 100644
-> > index 000000000000..181fe6bc0f84
-> > --- /dev/null
-> > +++ b/drivers/hid/hid-lenovo-legion.c
-> > @@ -0,0 +1,331 @@
-> > +// SPDX-License-Identifier: GPL-2.0
-> > +/*
-> > + * HID driver for the keyboard backlight of Lenovo Legion laptops.
-> > + *
-> > + * The ITE 8258 keyboard controller (048d:c197) is the built-in keyboard and
-> > + * carries Lenovo's vendor lighting protocol on feature report 0x07 (up to
-> > + * 960 bytes): a request (struct legion_msg), answered by reading the report
-> > + * back with a GET_FEATURE. Requests and answers may be shorter than the
-> > + * report; the answer is ready as soon as the request has been sent.
-> > + *
-> > + * The backlight brightness is op 0xCE (set) / 0xCD (get), 0..9, stored in the
-> > + * controller; it applies to every LED of the machine (keys, front strip, rear
-> > + * vents, lid logo). The firmware handles Fn+Up / Fn+Down itself and reports
-> > + * the new level on vendor input report 5 (struct legion_event). It reports
-> > + * every other set the same way, also the host's and unchanged levels.
-> > + *
-> > + * Op 0xD1 reads 0 where this brightness drives the backlight. The Legion
-> > + * Y9000P IAX10 has the same controller ID, but a white backlight driven by
-> > + * ideapad-laptop, and reads 1: there the driver registers no LED.
-> > + *
-> > + * The colours are the controller's own effects. The LEDs can also be handed
-> > + * to the HID LampArray of the "Lenovo Lighting" device (048d:c193), which
-> > + * this driver leaves to others.
-> > + */
-> > +
-> > +#include <linux/atomic.h>
-> > +#include <linux/build_bug.h>
-> > +#include <linux/cleanup.h>
-> > +#include <linux/container_of.h>
-> > +#include <linux/device.h>
-> > +#include <linux/hid.h>
-> > +#include <linux/leds.h>
-> > +#include <linux/lockdep.h>
-> > +#include <linux/module.h>
-> > +#include <linux/mutex.h>
-> > +#include <linux/overflow.h>
-> > +#include <linux/slab.h>
-> > +#include <linux/string.h>
-> > +#include <linux/types.h>
-> > +
-> > +#include <asm/byteorder.h>
-> > +
-> > +#include "hid-ids.h"
-> > +
-> > +#define LEGION_REPORT_ID		0x07
-> > +
-> > +#define LEGION_OP_GET_BRIGHTNESS	0xcd
-> > +#define LEGION_OP_SET_BRIGHTNESS	0xce
-> > +#define LEGION_OP_GET_COMPATIBILITY	0xd1
-> > +#define LEGION_MAX_BRIGHTNESS		9
-> > +
-> > +#define LEGION_EVENT_REPORT_ID		0x05
-> > +#define LEGION_EVENT_BRIGHTNESS		0x02	/* set by the host, Fn+Up, Fn+Space */
-> > +#define LEGION_EVENT_BRIGHTNESS_DOWN	0x03	/* Fn+Down */
-> > +
-> > +/* Request, and its answer: the value is params[0]. */
-> > +struct legion_msg {
-> > +	u8 report_id;
-> > +	u8 op;
-> > +	__le16 len;			/* of params */
-> 
-> You don't need the comment, but
-> 
-> > +	u8 params[];
-> 
-> 	u8 params[] __counted_by(len);
-> 
-> Hint: include compiler.h. This patch already depends on it because of,
-> e.g., __packed.
-
-Unfortunately that won't work because the member is __le16. Sadly 
-__counted_by() cannot take expressions like __counted_by(le16_to_cpu(len)) 
-(AFAIK) so we cannot tell it to do the byte-swapping when hardening wants 
-to check length.
-
-Another thing it cannot do is offsets like __counted_by(len + 2) which is 
-common in cases that include header size into the len.
-
-Having an ability to do simple expressions like that would allow applying 
-__counted_by() naturally to much wider set of scenarios, with all 
-hardening benefits it brings with it when hardening is compiled in.
-
-I don't know if compiler people are aware of this major limitation or not.
-
--- 
- i.
+X-Exchange-RoutingPolicyChecked: jg2PAn+WhdPk7mjM2/HjeOR4W6Ia4YAEWlcISbfQWQ6JhL7vMtR4W0xcBvqNpxs4S081fQG/Qo3EjEgFG3llCdkeDBkacxBIQbrmMqjViGfxv3uzURJw3GSakh+jHbYGrkugSq1eocxOIYehqgPr6Te2ZutoTaFtp0yfDG/1JmMVQ3neMaQ49a7/DPXTuiIKJmZ0U6mlJMoBtemK1lSlmJUpAVQaVu4ON50y0xCLnNohssg2kEySoBSmRMoRNTL19X+xjH81hVcprTlGhu7ByqktDA7A/3lbaGa4MpiM9BI/VO3C7jKMomrmlQ0Z4FMQkHG789AnqjfIt1oW3xIrXw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB046149.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07887a40-57cf-44fe-ddc4-08df50825947
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 14:41:28.3578
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: gP5KtepMeeHV4QFoMBvIOCKRWyQZTOBnUvUg0C2lk8PVBiLtQ3h46K7zvU/mcrqeI37/2y+CIwgkUQKlzg5kfZnuECNKyquAaqqD3oJMbu8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR11MB7745
+X-OriginatorOrg: intel.com
 
 
-> > +} __packed;
-> > +
-> > +#define LEGION_REPORT_PARAM_SIZE	956
-> > +#define LEGION_REPORT_SIZE		960
-> > +static_assert(struct_size_t(struct legion_msg, params, LEGION_REPORT_PARAM_SIZE) ==
-> > +	      LEGION_REPORT_SIZE);
-> > +
-> > +struct legion_event {
-> > +	u8 report_id;
-> > +	u8 event;
-> > +	u8 level;			/* brightness after the change */
-> > +} __packed;
-> > +
-> > +struct legion_kbd {
-> > +	struct hid_device *hdev;
-> > +	struct mutex lock;		/* requests and their answers, msg */
-> > +	struct legion_msg *msg;		/* LEGION_REPORT_SIZE */
-> 
-> A second allocation is tedious and wasteful. You can embed a DMA buffer
-> into the struct, for example:
-> 
-> struct legion_kbd {
-> 	__dma_from_device_group_begin();
-> 	u8 buf[LEGION_REPORT_SIZE];
-> 	__dma_from_device_group_end();
-> 	struct led_classdev led;
-> 	struct mutex lock;		/* Protects buf and leds. */
-> 	atomic_t level;			/* Last level set, reported or read during probe. */
-> 	struct hid_device *hdev;
+
+>-----Original Message-----
+>From: David E. Box <david.e.box@linux.intel.com>
+>Sent: Tuesday, December 1, 2026 7:04 PM
+>To: ilpo.jarvinen@linux.intel.com; david.e.box@linux.intel.com; linux-
+>kernel@vger.kernel.org; platform-driver-x86@vger.kernel.org; Vivi, Rodrigo
+><rodrigo.vivi@intel.com>; Ruhl, Michael J <michael.j.ruhl@intel.com>; Sidd=
+iqui,
+>Ayaz A <ayaz.siddiqui@intel.com>; Muqthyar Ahmed, Syed Abdul
+><syed.abdul.muqthyar.ahmed@intel.com>; intel-xe@lists.freedesktop.org;
+>hansg@kernel.org
+>Subject: [PATCH v4 1/1] platform/x86/intel/pmt: Notify userspace when
+>crashlogs complete
+>
+>A crashlog may already be complete when the driver binds, or it may
+>complete asynchronously after a manual trigger. Userspace currently has to
+>poll the status attributes to find out when data is ready.
+>
+>Emit a KOBJ_CHANGE uevent on the crashlog<x> device carrying
+>INTEL_PMT_CRASHLOG_COMPLETE:
+>
+>  - at probe, set to 1 if a completed crashlog is present
+>  - after a manual trigger, set to 1 when the capture completes, or 0
+>    if it has not completed within 5 seconds of polling
+>
+>Successfully writing 0 to trigger, clearing, rearming or disabling the
+>crashlog while the trigger poll is running ends it without an event.
+>
+>Trigger completion is polled every 100 ms from a delayed work item on
+>the freezable workqueue, so the device is not accessed during suspend.
+>The probe-time check runs in probe, in the same control_mutex section
+>that enables triggers for the entry, so a trigger cannot be accepted
+>before it. Its status read may go through the parent's read_reg()
+>callback, which client drivers may call from probe.
+>
+>Manual triggers are rejected with -EBUSY until probe has set up the
+>entry. The work items are disabled and drained on removal.
+>
+>Document the uevent in the sysfs-class-intel_pmt ABI file.
+
+Reviewed-by: Michael J. Ruhl <michael.j.ruhl@intel.com>
+
+>Signed-off-by: David E. Box <david.e.box@linux.intel.com>
+>---
+>V4 changes:
+>  - Run the probe-time check from probe again, in the control_mutex
+>    section that enables triggers for the entry, as in v2. The struct
+>    pmt_callbacks contract added by commit ce0567d217b1
+>    ("platform/x86/intel/pmt: Introduce a callback for discovery data")
+>    makes this safe, and it removes the control_mutex/parent lock
+>    inversion reported by sashiko on v3. This drops the pending_work
+>    item, the triggered flag and the separate loop enabling triggers
+>    after all entries are created.
+>  - Dropped Michael's Tested-by, since the probe path changed from the
+>    version he tested.
+>  - Rebased onto linux-next, which has that commit and
+>    commit 9202f1ae4590 ("platform/x86/intel/pmt: Use the pre-populated
+>    header info for crashlog"), merged through drm-xe-next.
+>  - ABI: Date December 2026 and KernelVersion 7.6, since the dependency
+>    reaches mainline in the 7.5 merge window.
+>  - ABI and commit message: only a successful write of 0 to trigger, of
+>    clear or rearm, or disabling ends the poll, and the window is 5
+>    seconds of polling (sashiko).
+>  - Commit message: drop the note that the probe-time event is the first
+>    point at which userspace can read the attributes. That follows from
+>    the attributes being created after KOBJ_ADD, which is better fixed
+>    in the class driver (sashiko).
+>  - Comments: name pmt_crashlog_end_poll() as what ends a poll cycle,
+>    and say why the uevent work does not need to be freezable.
+>
+>V3 changes:
+>  - Run the probe-time check from a work item queued at the end of
+>    probe instead of from probe, so a read_reg() callback is never
+>    called from a synchronous probe that may run under the parent's
+>    lock (reported and tested by Michael on CRI).
+>  - Queue the probe-time check on the freezable workqueue, like the
+>    poll (sashiko).
+>  - Enable triggers once probe has created every entry, rather than per
+>    entry, so abort_probe never waits on a work item blocked on its
+>    caller's lock.
+>  - If a trigger is accepted before the probe-time check runs, the
+>    check skips its notification. The trigger's poll reports the
+>    capture, so it is not also reported as found at probe.
+>  - Disabling the crashlog while the trigger poll runs ends the poll
+>    without an event, like clear and rearm (sashiko).
+>  - ABI: note that events may be merged, list writing 0 to trigger and
+>    disabling as ending the poll, and update Date and KernelVersion.
+>  - Rebased onto review-ilpo-next. The patch also applies cleanly to
+>    for-next.
+>
+>V2 changes:
+>  - Replaced the two uevent variables with a single
+>    INTEL_PMT_CRASHLOG_COMPLETE.
+>INTEL_PMT_CRASHLOG_EVENT=3DPRESENT and
+>    COMPLETE=3D1 were both fixed and carried no information beyond the
+>    event itself.
+>  - Emit COMPLETE=3D0 when a manual trigger does not complete within the
+>    poll window, so userspace is not left waiting.
+>  - Reject manual triggers until probe has finished setting up the
+>    entry. This closes a window where a trigger during
+>    intel_pmt_dev_create() could queue work against a device freed by
+>    its error path (reported by sashiko on v1).
+>  - Dropped the cancel_*_sync() calls on the intel_pmt_dev_create()
+>    failure and skip paths. They ran after the device was already
+>    freed, but with triggers now rejected until setup completes no work
+>    can be pending there.
+>  - End the trigger poll without an event when the log is cleared or
+>    rearmed while it is running.
+>  - Cancel a stale poll only after the new trigger has been written, so
+>    a failed trigger leaves the previous poll in place.
+>  - Run the probe-time check under control_mutex, in the same critical
+>    section that enables triggers.
+>  - Run the poll on the freezable workqueue so it does not read the
+>    device during suspend.
+>  - Rebased onto review-ilpo-next and adapted to the crashlog register
+>    helpers now returning errors (Michal's additions). A failed status
+>    read counts as not complete.
+>  - Rewrote the ABI
+>
+> .../ABI/testing/sysfs-class-intel_pmt         |  35 ++++
+> drivers/platform/x86/intel/pmt/crashlog.c     | 149 +++++++++++++++++-
+> 2 files changed, 178 insertions(+), 6 deletions(-)
+>
+>diff --git a/Documentation/ABI/testing/sysfs-class-intel_pmt
+>b/Documentation/ABI/testing/sysfs-class-intel_pmt
+>index ed4c886a21b1..d41194f4098a 100644
+>--- a/Documentation/ABI/testing/sysfs-class-intel_pmt
+>+++ b/Documentation/ABI/testing/sysfs-class-intel_pmt
+>@@ -66,6 +66,41 @@ Description:
+> 		can be determined from an XML file of specified GUID for the
+> 		parent device.
+>
+>+What:		/sys/class/intel_pmt/crashlog<x>
+>+Date:		December 2026
+>+KernelVersion:	7.6
+>+Contact:	David Box <david.e.box@linux.intel.com>
+>+Description:
+>+		The driver emits a KOBJ_CHANGE uevent for the crashlog<x>
+>+		device with the following environment variable:
+>+
+>+		INTEL_PMT_CRASHLOG_COMPLETE
+>+			The crashlog complete status at the end of a check:
+>+			1 if set, 0 if not. It reports the status only, not
+>+			what caused the crashlog to be captured.
+>+
+>+		The event is currently sent when a completed crashlog is
+>+		found at probe, and after a write of 1 to trigger. It
+>+		returns 1 when the crashlog completes, or 0 for trigger if
+>+		it has not completed within the poll time. A successful
+>+		write of 0 to trigger, of clear or rearm, or disabling the
+>+		crashlog while polling ends the poll without an event.
+>+
+>+		The status may have changed by the time the event is
+>+		received, the same crashlog may be reported more than
+>+		once, and events sent in quick succession may be merged
+>+		into one carrying the latest status. Consumers should read
+>+		the status attributes before acting. Consumers that start
+>+		after the device was probed should check the complete
+>+		status of existing devices, for example when handling a
+>+		coldplug add event, since an event emitted before the
+>+		uevent listener starts is not replayed.
+>+
+>+		Other KOBJ_CHANGE events may be added in the future with
+>+		different variables. Consumers should match on
+>+		INTEL_PMT_CRASHLOG_COMPLETE and ignore variables they
+>do not
+>+		recognize.
+>+
+> What:		/sys/class/intel_pmt/crashlog<x>/crashlog
+> Date:		October 2020
+> KernelVersion:	5.10
+>diff --git a/drivers/platform/x86/intel/pmt/crashlog.c
+>b/drivers/platform/x86/intel/pmt/crashlog.c
+>index e2af09732dd6..1c902bbaeaa8 100644
+>--- a/drivers/platform/x86/intel/pmt/crashlog.c
+>+++ b/drivers/platform/x86/intel/pmt/crashlog.c
+>@@ -13,13 +13,16 @@
+> #include <linux/intel_vsec.h>
+> #include <linux/io.h>
+> #include <linux/kernel.h>
+>+#include <linux/kobject.h>
+> #include <linux/module.h>
+> #include <linux/mutex.h>
+> #include <linux/pci.h>
+> #include <linux/printk.h>
+> #include <linux/slab.h>
+>+#include <linux/sysfs.h>
+> #include <linux/uaccess.h>
+> #include <linux/overflow.h>
+>+#include <linux/workqueue.h>
+>
+> #include "class.h"
+>
+>@@ -115,6 +118,12 @@ struct crashlog_entry {
+> 	struct intel_pmt_entry		entry;
+> 	struct mutex			control_mutex;
+> 	const struct crashlog_info	*info;
+>+	struct work_struct		uevent_work;
+>+	struct delayed_work		uevent_poll_work;
+>+	u8				uevent_poll_tries;
+>+	bool				uevent_polling;
+>+	bool				uevent_complete;
+>+	bool				trigger_ready;
 > };
-> 
-> Note that usually it'd be better to place the DMA buffer at the beginning
-> of the struct to reduce holes.
-> 
-> > +	struct led_classdev led;
-> > +	atomic_t level;			/* last level set, reported or read in probe */
-> > +};
-> > +
-> > +/*
-> > + * Send one request. When @answer is non-NULL, read the controller's answer
-> > + * and return its value there.
-> > + */
-> > +static int legion_raw_command(struct legion_kbd *kbd, u8 op, const u8 *params,
-> > +			      size_t len, u8 *answer)
-> > +{
-> > +	size_t get_size = struct_size_t(struct legion_msg, params, 1);
-> 
-> const?
-> 
-> > +	size_t set_size = struct_size_t(struct legion_msg, params, len);
-> > +	struct legion_msg *msg = kbd->msg;
-> > +	struct hid_device *hdev = kbd->hdev;
-> > +	int ret;
-> 
-> Reverse xmas tree.
-> 
-> > +
-> > +	lockdep_assert_held(&kbd->lock);
-> > +
-> > +	if (len > LEGION_REPORT_PARAM_SIZE)
-> > +		return -EINVAL;
-> > +
-> > +	msg->report_id = LEGION_REPORT_ID;
-> > +	msg->op = op;
-> > +	msg->len = cpu_to_le16(len);
-> > +	memcpy(msg->params, params, len);
-> > +
-> > +	ret = hid_hw_raw_request(hdev, LEGION_REPORT_ID, (u8 *)msg, set_size,
-> > +				 HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
-> > +	if (ret < 0)
-> > +		return ret;
-> > +	if (!answer)
-> > +		return 0;
-> > +
-> > +	ret = hid_hw_raw_request(hdev, LEGION_REPORT_ID, (u8 *)msg, get_size,
-> > +				 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
-> > +	if (ret < 0)
-> > +		return ret;
-> > +	if (ret < get_size || msg->report_id != LEGION_REPORT_ID ||
-> > +	    msg->op != op) {
-> > +		hid_dbg(hdev, "unexpected answer to 0x%02x\n", op);
-> > +		return -EIO;
-> 
-> The IO itself is successful. How about -EPROTO?
-> 
-> > +	}
-> > +
-> > +	*answer = msg->params[0];
-> > +	return 0;
-> > +}
-> > +
-> > +static int legion_simple_command(struct legion_kbd *kbd, u8 op, u8 param,
-> > +				 u8 *answer)
-> > +{
-> > +	return legion_raw_command(kbd, op, &param, sizeof(param), answer);
-> > +}
-> > +
-> > +/* Returns the level, or a negative error. */
-> > +static int legion_read_level(struct legion_kbd *kbd)
-> > +{
-> > +	u8 value;
-> > +	int ret;
-> > +
-> > +	lockdep_assert_held(&kbd->lock);
-> > +
-> > +	ret = legion_simple_command(kbd, LEGION_OP_GET_BRIGHTNESS, 0, &value);
-> > +	if (ret) {
-> > +		hid_dbg(kbd->hdev, "reading the brightness failed: %d\n", ret);
-> > +		return ret;
-> > +	}
-> > +
-> > +	if (value > kbd->led.max_brightness) {
-> > +		hid_dbg(kbd->hdev, "brightness out of range: %u\n", value);
-> > +		return -EIO;
-> > +	}
-> > +
-> > +	return value;
-> > +}
-> > +
-> > +static int legion_brightness_set(struct led_classdev *led,
-> > +				 enum led_brightness value)
-> > +{
-> > +	struct legion_kbd *kbd = container_of(led, struct legion_kbd, led);
-> > +	int old, ret;
-> > +
-> > +	if (value > led->max_brightness)
-> > +		return -EINVAL;
-> > +
-> > +	guard(mutex)(&kbd->lock);
-> > +
-> > +	/* Before sending: the report of this set may come before we return. */
-> > +	old = atomic_xchg(&kbd->level, value);
-> > +	ret = legion_simple_command(kbd, LEGION_OP_SET_BRIGHTNESS, value, NULL);
-> > +	if (ret)
-> > +		atomic_cmpxchg(&kbd->level, value, old);
-> > +
-> > +	return ret;
-> > +}
-> > +
-> > +static enum led_brightness legion_brightness_get(struct led_classdev *led)
-> > +{
-> > +	struct legion_kbd *kbd = container_of(led, struct legion_kbd, led);
-> > +
-> > +	guard(mutex)(&kbd->lock);
-> > +
-> > +	return legion_read_level(kbd);
-> > +}
-> > +
-> > +static int legion_raw_event(struct hid_device *hdev, struct hid_report *report,
-> > +			    u8 *data, int size)
-> > +{
-> > +	const struct legion_event *ev = (const struct legion_event *)data;
-> > +	struct legion_kbd *kbd = hid_get_drvdata(hdev);
-> > +
-> > +	if (!kbd)			/* no LED on this model */
-> > +		return 0;
-> > +
-> > +	if (size < sizeof(*ev) || ev->report_id != LEGION_EVENT_REPORT_ID)
-> > +		return 0;
-> > +
-> > +	if (ev->event != LEGION_EVENT_BRIGHTNESS &&
-> > +	    ev->event != LEGION_EVENT_BRIGHTNESS_DOWN)
-> > +		return 0;
-> > +
-> > +	if (ev->level > kbd->led.max_brightness) {
-> > +		hid_dbg(hdev, "brightness event out of range: %u\n", ev->level);
-> > +		return 0;
-> > +	}
-> > +
-> > +	/*
-> > +	 * Only a change of the level is the hardware's own: the host's sets
-> > +	 * and Fn+Space are reported too, with the level already known.
-> > +	 */
-> > +	if (atomic_xchg(&kbd->level, ev->level) == ev->level)
-> > +		return 0;
-> > +
-> > +	/*
-> > +	 * hid-core calls this only after probe() has returned and not once
-> > +	 * remove() has started, so the LED is registered.
-> > +	 */
-> > +	led_classdev_notify_brightness_hw_changed(&kbd->led, ev->level);
-> > +
-> > +	return 0;	/* let hid-core handle the report as usual */
-> > +}
-> > +
-> > +static void legion_stop(void *data)
-> > +{
-> > +	struct hid_device *hdev = data;
-> > +
-> > +	hid_hw_close(hdev);
-> > +	hid_hw_stop(hdev);
-> > +}
-> > +
-> > +static int legion_probe(struct hid_device *hdev, const struct hid_device_id *id)
-> > +{
-> > +	struct legion_kbd *kbd;
-> > +	u8 compat = 0;
-> > +	int ret;
-> > +
-> > +	/*
-> > +	 * Keep the input devices hid-generic creates for this keyboard (which
-> > +	 * sets the same quirk): without it the keyboard, its consumer keys and
-> > +	 * its radio button would become one input device.
-> > +	 */
-> > +	hdev->quirks |= HID_QUIRK_INPUT_PER_APP;
-> > +
-> > +	ret = hid_parse(hdev);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	kbd = devm_kzalloc_obj(&hdev->dev, *kbd);
-> > +	if (!kbd)
-> > +		return -ENOMEM;
-> > +
-> > +	/* Not on the stack: usbhid passes the buffer to the USB core for DMA. */
-> > +	kbd->msg = devm_kzalloc(&hdev->dev, LEGION_REPORT_SIZE, GFP_KERNEL);
-> > +	if (!kbd->msg)
-> > +		return -ENOMEM;
-> > +
-> > +	ret = devm_mutex_init(&hdev->dev, &kbd->lock);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	kbd->hdev = hdev;
-> > +	kbd->led.max_brightness = LEGION_MAX_BRIGHTNESS;
-> > +
-> > +	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	/* Keep the interrupt endpoint polled so hotkey reports always arrive. */
-> > +	ret = hid_hw_open(hdev);
-> > +	if (ret) {
-> > +		hid_hw_stop(hdev);
-> > +		return ret;
-> > +	}
-> > +
-> > +	ret = devm_add_action_or_reset(&hdev->dev, legion_stop, hdev);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	scoped_guard(mutex, &kbd->lock) {
-> > +		ret = legion_simple_command(kbd, LEGION_OP_GET_COMPATIBILITY, 0,
-> > +					    &compat);
-> > +		if (!ret && !compat)
-> > +			ret = legion_read_level(kbd);
-> > +	}
-> > +
-> > +	if (ret < 0)
-> > +		return ret;
-> > +	if (compat) {
-> > +		hid_dbg(hdev, "backlight not on this controller (0x%02x)\n", compat);
-> 
-> controller does not own keyboard backlight (compat level: 0x%02x)\n
-> 
-> > +		return 0;
-> > +	}
-> > +	atomic_set(&kbd->level, ret);
-> > +
-> > +	kbd->led.name = ":kbd_backlight";
-> 
-> Please use input*::kbd_backlight.
-> 
-> Generally you can check input devices by either adding an
-> input_configured() callback or iterating though hdev->inputs, then you
-> can consult hidinput->application to determine which input device is the
-> keyboard. The input* name can be collected using
-> dev_name(&hidinput->input_dev).
-> 
-> Other than these issues, I believe we've been on the right path.
-> 
-> Thanks,
-> Rong
-> 
-> > +	kbd->led.brightness_set_blocking = legion_brightness_set;
-> > +	kbd->led.brightness_get = legion_brightness_get;
-> > +	kbd->led.flags = LED_RETAIN_AT_SHUTDOWN | LED_BRIGHT_HW_CHANGED;
-> > +
-> > +	ret = devm_led_classdev_register(&hdev->dev, &kbd->led);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	hid_set_drvdata(hdev, kbd);
-> > +	return 0;
-> > +}
-> > +
-> > +static void legion_remove(struct hid_device *hdev)
-> > +{
-> > +	/*
-> > +	 * Done via devm, the LED first. Without .remove, hid-core would stop
-> > +	 * the device before releasing devm resources: before the LED is gone,
-> > +	 * and twice.
-> > +	 */
-> > +}
-> > +
-> > +static const struct hid_device_id legion_devices[] = {
-> > +	{ HID_USB_DEVICE(USB_VENDOR_ID_ITE, USB_DEVICE_ID_ITE_LENOVO_LEGION_GEN10_KBD) },
-> > +	{ }
-> > +};
-> > +MODULE_DEVICE_TABLE(hid, legion_devices);
-> > +
-> > +static struct hid_driver legion_driver = {
-> > +	.name = "hid-lenovo-legion",
-> > +	.id_table = legion_devices,
-> > +	.probe = legion_probe,
-> > +	.remove = legion_remove,
-> > +	.raw_event = legion_raw_event,
-> > +};
-> > +module_hid_driver(legion_driver);
-> > +
-> > +MODULE_AUTHOR("Ciro Pedrini <ciro.pedrini@gmail.com>");
-> > +MODULE_DESCRIPTION("Keyboard backlight of Lenovo Legion laptops");
-> > +MODULE_LICENSE("GPL");
-> > 
-> > ---
-> > base-commit: f09fec5a32d43dd3f9e32d531d05422a9f6191d0
-> > change-id: 20261109-legion-lighting-rfc-dc32165df52d
-> > 
-> > Best regards,
-> 
+>
+> struct pmt_crashlog_priv {
+>@@ -122,6 +131,9 @@ struct pmt_crashlog_priv {
+> 	struct crashlog_entry	entry[];
+> };
+>
+>+#define PMT_CRASHLOG_UEVENT_POLL_MS		100
+>+#define PMT_CRASHLOG_UEVENT_POLL_MAX_TRIES	50
+>+
+> /*
+>  * I/O
+>  */
+>@@ -271,6 +283,84 @@ static int pmt_crashlog_set_rearm(struct
+>crashlog_entry *crashlog)
+> 	return pmt_crashlog_rmw(crashlog, crashlog->info->control.rearm,
+>true);
+> }
+>
+>+/*
+>+ * Runs on the system workqueue: unlike the trigger poll it does not touc=
+h the
+>+ * device, so it does not need to be held off during suspend.
+>+ */
+>+static void pmt_crashlog_uevent_fn(struct work_struct *work)
+>+{
+>+	struct crashlog_entry *crashlog =3D
+>+		container_of(work, struct crashlog_entry, uevent_work);
+>+	char *envp[] =3D {
+>+		READ_ONCE(crashlog->uevent_complete) ?
+>+			"INTEL_PMT_CRASHLOG_COMPLETE=3D1" :
+>+			"INTEL_PMT_CRASHLOG_COMPLETE=3D0",
+>+		NULL,
+>+	};
+>+
+>+	kobject_uevent_env(crashlog->entry.kobj, KOBJ_CHANGE, envp);
+>+}
+>+
+>+static void pmt_crashlog_uevent_poll_fn(struct work_struct *work)
+>+{
+>+	struct crashlog_entry *crashlog =3D
+>+		container_of(to_delayed_work(work), struct crashlog_entry,
+>+			     uevent_poll_work);
+>+	bool complete;
+>+	int ret;
+>+
+>+	guard(mutex)(&crashlog->control_mutex);
+>+
+>+	/* The cycle was ended by pmt_crashlog_end_poll() */
+>+	if (!crashlog->uevent_polling)
+>+		return;
+>+
+>+	/* A newer trigger_store() re-armed us. That cycle owns the
+>notification */
+>+	if (delayed_work_pending(&crashlog->uevent_poll_work))
+>+		return;
+>+
+>+	ret =3D pmt_crashlog_complete(crashlog, &complete);
+>+	if (!ret && complete) {
+>+		crashlog->uevent_polling =3D false;
+>+		WRITE_ONCE(crashlog->uevent_complete, true);
+>+		schedule_work(&crashlog->uevent_work);
+>+		return;
+>+	}
+>+
+>+	if (++crashlog->uevent_poll_tries <
+>PMT_CRASHLOG_UEVENT_POLL_MAX_TRIES) {
+>+		queue_delayed_work(system_freezable_wq, &crashlog-
+>>uevent_poll_work,
+>+
+>msecs_to_jiffies(PMT_CRASHLOG_UEVENT_POLL_MS));
+>+		return;
+>+	}
+>+
+>+	/* Trigger did not complete within the poll window */
+>+	crashlog->uevent_polling =3D false;
+>+	WRITE_ONCE(crashlog->uevent_complete, false);
+>+	schedule_work(&crashlog->uevent_work);
+>+}
+>+
+>+static void pmt_crashlog_end_poll(struct crashlog_entry *crashlog)
+>+{
+>+	lockdep_assert_held(&crashlog->control_mutex);
+>+
+>+	crashlog->uevent_polling =3D false;
+>+	cancel_delayed_work(&crashlog->uevent_poll_work);
+>+}
+>+
+>+static void pmt_crashlog_notify_pending(struct crashlog_entry *crashlog)
+>+{
+>+	bool complete;
+>+	int ret;
+>+
+>+	lockdep_assert_held(&crashlog->control_mutex);
+>+
+>+	ret =3D pmt_crashlog_complete(crashlog, &complete);
+>+	if (!ret && complete) {
+>+		WRITE_ONCE(crashlog->uevent_complete, true);
+>+		schedule_work(&crashlog->uevent_work);
+>+	}
+>+}
+>+
+> /*
+>  * sysfs
+>  */
+>@@ -309,8 +399,12 @@ clear_store(struct device *dev, struct
+>device_attribute *attr,
+> 	guard(mutex)(&crashlog->control_mutex);
+>
+> 	ret =3D pmt_crashlog_set_clear(crashlog);
+>+	if (ret)
+>+		return ret;
+>
+>-	return ret ?: count;
+>+	pmt_crashlog_end_poll(crashlog);
+>+
+>+	return count;
+> }
+> static DEVICE_ATTR_RW(clear);
+>
+>@@ -399,8 +493,13 @@ enable_store(struct device *dev, struct
+>device_attribute *attr,
+> 	guard(mutex)(&crashlog->control_mutex);
+>
+> 	ret =3D pmt_crashlog_set_disable(crashlog, !enabled);
+>+	if (ret)
+>+		return ret;
+>
+>-	return ret ?: count;
+>+	if (!enabled)
+>+		pmt_crashlog_end_poll(crashlog);
+>+
+>+	return count;
+> }
+> static DEVICE_ATTR_RW(enable);
+>
+>@@ -454,8 +553,12 @@ rearm_store(struct device *dev, struct
+>device_attribute *attr, const char *buf,
+> 	guard(mutex)(&crashlog->control_mutex);
+>
+> 	ret =3D pmt_crashlog_set_rearm(crashlog);
+>+	if (ret)
+>+		return ret;
+>
+>-	return ret ?: count;
+>+	pmt_crashlog_end_poll(crashlog);
+>+
+>+	return count;
+> }
+> static DEVICE_ATTR_RW(rearm);
+>
+>@@ -502,9 +605,17 @@ trigger_store(struct device *dev, struct
+>device_attribute *attr,
+>
+> 	if (!trigger) {
+> 		ret =3D pmt_crashlog_set_clear(crashlog);
+>-		return ret ?: count;
+>+		if (ret)
+>+			return ret;
+>+
+>+		pmt_crashlog_end_poll(crashlog);
+>+		return count;
+> 	}
+>
+>+	/* reject triggers until probe has finished setting up this entry */
+>+	if (!crashlog->trigger_ready)
+>+		return -EBUSY;
+>+
+> 	/* we cannot trigger a new crash if one is still pending */
+> 	ret =3D pmt_crashlog_complete(crashlog, &complete);
+> 	if (ret)
+>@@ -513,8 +624,21 @@ trigger_store(struct device *dev, struct
+>device_attribute *attr,
+> 		return -EEXIST;
+>
+> 	ret =3D pmt_crashlog_set_execute(crashlog);
+>+	if (ret)
+>+		return ret;
+>
+>-	return ret ?: count;
+>+	/*
+>+	 * Use non-sync since uevent_poll_fn() takes this same mutex, so
+>+	 * cancel_delayed_work_sync() here could deadlock against it.
+>+	 */
+>+	cancel_delayed_work(&crashlog->uevent_poll_work);
+>+
+>+	crashlog->uevent_polling =3D true;
+>+	crashlog->uevent_poll_tries =3D 0;
+>+	queue_delayed_work(system_freezable_wq, &crashlog-
+>>uevent_poll_work,
+>+
+>msecs_to_jiffies(PMT_CRASHLOG_UEVENT_POLL_MS));
+>+
+>+	return count;
+> }
+> static DEVICE_ATTR_RW(trigger);
+>
+>@@ -640,6 +764,8 @@ static void pmt_crashlog_remove(struct
+>auxiliary_device *auxdev)
+> 	for (i =3D 0; i < priv->num_entries; i++) {
+> 		struct crashlog_entry *crashlog =3D &priv->entry[i];
+>
+>+		disable_delayed_work_sync(&crashlog->uevent_poll_work);
+>+		disable_work_sync(&crashlog->uevent_work);
+> 		intel_pmt_dev_destroy(&crashlog->entry, &pmt_crashlog_ns);
+> 		mutex_destroy(&crashlog->control_mutex);
+> 	}
+>@@ -661,7 +787,13 @@ static int pmt_crashlog_probe(struct auxiliary_device
+>*auxdev,
+> 	auxiliary_set_drvdata(auxdev, priv);
+>
+> 	for (i =3D 0; i < intel_vsec_dev->num_resources; i++) {
+>-		struct intel_pmt_entry *entry =3D &priv->entry[priv-
+>>num_entries].entry;
+>+		struct crashlog_entry *crashlog =3D &priv->entry[priv-
+>>num_entries];
+>+		struct intel_pmt_entry *entry =3D &crashlog->entry;
+>+
+>+		/* trigger_store() rejects triggers until trigger_ready is set below
+>*/
+>+		INIT_WORK(&crashlog->uevent_work,
+>pmt_crashlog_uevent_fn);
+>+		INIT_DELAYED_WORK(&crashlog->uevent_poll_work,
+>+				  pmt_crashlog_uevent_poll_fn);
+>
+> 		ret =3D intel_pmt_dev_create(entry, &pmt_crashlog_ns,
+>intel_vsec_dev, i);
+> 		if (ret < 0)
+>@@ -670,6 +802,11 @@ static int pmt_crashlog_probe(struct auxiliary_device
+>*auxdev,
+> 			continue;
+>
+> 		priv->num_entries++;
+>+
+>+		scoped_guard(mutex, &crashlog->control_mutex) {
+>+			crashlog->trigger_ready =3D true;
+>+			pmt_crashlog_notify_pending(crashlog);
+>+		}
+> 	}
+>
+> 	return 0;
+>--
+>2.53.0
+
