@@ -1,47 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796331017;
-	b=GQBRQ2uwqknFAPsR6SXT7mK1Yd5iUupJPzlE69QdkC6qzggTz5Sl5oMOeszvYEOfp1ro
-	 HlV4F2HwcjArQGzRLGM6X7JXVCwL3eg31xrCEDIEvnbcZ4IEdWi6Rw4dw/5kv+9TWghkZ
-	 Twgv7fDQ+aMbPHX0ayyccjw/gIWh6NJCLKNl80fSIznp35kYmwDX9hhLqOTDSWXP2iBTM
-	 kNNdBcN0ooGITWX4/KQMY/KY2Zzk31KCPny7KJ52h0zn2t7vSf1AMLAmIKOTIIr9mumaf
-	 2ACxJSgRMnD1pwyrrX80GQU2iDvdInhemsdZi3YQNnghGrjed/Pzy5SGlxQc2b9HOVg==
+	t=1796333293;
+	b=eRK4xi6uS09RVT16WhDzwbB3vnSXtmi+z2Ye3A9gfgkUrm1HBNERxyBP9ewbaQ3wIKjM
+	 TE+lBmswRyRXW6biVrhJcx9PkdnFJSdNrWltwZTxWxuAhhVBj3XlejlOnMscX/Ag2ZwIJ
+	 OCx7s/P9soHToQXXTHI7j+t8bcABzZCHxOivCZD11xyFj/+Trie8dmagWccYVLGeMw1Ik
+	 vdlDvMDSbUHE7Qp+zEUCwvHG23x3RkAnQEJznG0TiOg20sYL5yVgtnyUJ4G/gGOwCaYEm
+	 twknln4Wqy1eE96uFdUoEf7M3FtsJay+WAOCy6WM11/s0Hwb2OCnveYh1DyvQ7kpOTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331017;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8cRPKiqC0HvBQ7mz7wiZEGR47UQhwo/uVOuVdZsX0eA=;
-	b=4T15Ab+IwWIxej9eWg8YLHCtLQpzMLbNF22QPAvTaGBAUPJ12xB6A04PhCKmePupcdB+
-	 sKsy4qa+tIFXHcipGWHbyx+Y4jaHmvpbuXWD24u8vOUUSn4VAf007b8zn0Q1NJlRMXYKI
-	 /NbLAskX6XbxhHReyDVe4DVOdaDkjwnRkWTgR+zngRLZ5x511YT5KkVm7uHsnLk3k6Sy4
-	 95yFOJpanXZjL92F2zYmAkz27WqVwxV4WX1uaiXgQJGG7wHvd/rqM+FZHrKLgLPy9AjpC
-	 bWbJykZ0aMielc/wmGufUjbIw83zLOTVT0mCWMUsd61s/ToRPpeg0waxrHwEzOBQROQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796333293;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=jaXKoOgBR3TUYi5lUSTcoT3TynZtJ3hNwl8R265fse8=;
+	b=4l7BJHim718ipGdPzcyVtoIRG6NEA6L7cbpp+PThO1wMc0V6aBR1/POZVMvBAe83bwfP
+	 tfms8qa3V/LJ9G1+MewBwZYmX7gzuO1IZX27Uq0oM+k+I3uMEy0AyxQUVjAKCArYq2Hmn
+	 ky3qd25L4ssTcApGK1H/ZUoFDX9MohWmLfBAcRCKGEZT+7RSdYuHrCVzlD2h+/2D4tb5j
+	 B4OJTCFhyT629SB4A2KlDwTJxOQGKPFTP7h92/2XphX1ux+kBU+YZ5QWf/omY1YRljeOa
+	 Nao/x819Sww0X5sBj2+ZVvuKfBgmPj1kJYwlz2uR9vHPht9Xnab+htkVmNBwqpHph9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpzMDosV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="R0hMX5/p";
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C128606A322
-	for <platform-driver-x86@vger.kernel.org>; Thu,  3 Dec 2026 20:50:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AA4D606A322;
+	Thu,  3 Dec 2026 21:28:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AA4D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpzMDosV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40AD51F000C2;
-	Thu,  3 Dec 2026 20:50:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796331017;
-	bh=8cRPKiqC0HvBQ7mz7wiZEGR47UQhwo/uVOuVdZsX0eA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=kpzMDosV9UeSkMnYg9SfHwF5J5zot882/+aBtb3FChcAjZk3M63RgmSF6U1ZdSy50
-	 c6Uy2mvs2Ja5YDEQ984sYBVGj6/i5ITHy3U8PakubodJ0Y/Ga7XR/72smC616J65fr
-	 Uh8Tm4cFaRXqvAHuANx6yvP0Xow+vaFYKbUWytTTrkyNbOH8mCsjvknMwflv7Tg84M
-	 LzYnGlTsirj1ynAKnyemgw736ONtwQu5Xvq5Wy+Yyzz2B26GP34jb3VSovZptoaxec
-	 fmZs1mIdZuRetQ2+ERSVgRcOTRCxo+Ctu/AiAxTmGsJ8BWHTs7PPRC0eVFXud1DgKU
-	 XyuY/xJAhP8BA==
-Message-ID: <fa0f49ef-6bbe-4642-8a35-bb632a634892@kernel.org>
-Date: Thu, 3 Dec 2026 21:50:10 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R0hMX5/p
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796333293; x=1827869293;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=jaXKoOgBR3TUYi5lUSTcoT3TynZtJ3hNwl8R265fse8=;
+  b=R0hMX5/pJXHGkGvl2jk0pd8Z25NQYnEFFag9rocypcojkp/50i0lyXZ3
+   78jKsilVV+knB9HAEgyiOar6fpbZ+E4dIUDtjtCq3LGMGp/QIy06apmWI
+   6W/4mEWzPUWXNKhZHq8VTSYj2XfQjy6tUlD1kwOPW6UvIwiueAkI7rbl8
+   759JkeRHIiBfdtQarSGR71pBIPiIt4NlXYoUK86ooAK+/N6yeoijh6+6I
+   TQhAqUIR1zQwJOPmApNWtKfpHU2XiBwhBbMoFOcQSJqcv+XzIUWsG+jmq
+   GK9yR/2RmPtQrEbz+X9ikT0tujjfdiJbnNxkYFU0htuykKnLX41F7ijhK
+   Q==;
+X-CSE-ConnectionGUID: BYvwLP47SDCAMUqHXFvK5A==
+X-CSE-MsgGUID: hmwN1qWuQB6VfJtZ6uZx1Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5225244"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5225244"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 13:28:13 -0800
+X-CSE-ConnectionGUID: 8sz37700QxysspGwzMDXcw==
+X-CSE-MsgGUID: 0ukuphh2Sy+CGqjzLlr2Qg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="14119809"
+Received: from skuppusw-desk2.jf.intel.com ([10.165.154.101])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 13:28:13 -0800
+From: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Hans de Goede <hansg@kernel.org>
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v1] platform/x86/intel: power-domains: Add Coral Rapids support
+Date: Thu,  3 Dec 2026 13:28:11 -0800
+Message-ID: <20261203212811.1038352-1-sathyanarayanan.kuppuswamy@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -51,63 +79,29 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Fix missing input event for
- TrackPoint double-tap
-To: =?UTF-8?Q?Moritz_Fr=C3=B6hlich?= <moritz-froehlich@posteo.de>,
- ilpo.jarvinen@linux.intel.com
-Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com, i@rong.moe,
- hmh@hmh.eng.br, vishnuocv@gmail.com, platform-driver-x86@vger.kernel.org,
- ibm-acpi-devel@lists.sourceforge.net, inbox@maxbrandtner.com
-References: <20261203204725.14769-1-moritz-froehlich@posteo.de>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261203204725.14769-1-moritz-froehlich@posteo.de>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Add Coral Rapids (INTEL_CORALRAPIDS_X) to tpmi_cpu_ids[] to support
+domain ID mappings.
 
-On 3-Dec-26 21:47, Moritz Fröhlich wrote:
-> A previous commit dropped the tpacpi_input_send_key() call. Now,
-> with double-tap enabled (the default), no KEY_PROG4 is reported. The
-> event is only emitted as an ACPI netlink event, which is suppressed.
-> 
-> Call tpacpi_input_send_key() again when double-tap is enabled. This
-> also stops the netlink event. When double-tap is disabled, the event
-> is still dropped.
-> 
-> Tested on a ThinkPad E14 Gen 8
-> 
-> Fixes: 6227cc32fa01 ("platform/x86: thinkpad_acpi: Add sysfs control for TrackPoint double-tap")
-> Signed-off-by: Moritz Fröhlich <moritz-froehlich@posteo.de>
+Reviewed-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Signed-off-by: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+---
+ drivers/platform/x86/intel/tpmi_power_domains.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Thanks, patch looks good to me:
-
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-
-Regards,
-
-Hans
-
-
-> ---
->  drivers/platform/x86/lenovo/thinkpad_acpi.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> index 4f81855ad721..923031ff1cfc 100644
-> --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> @@ -3913,7 +3913,9 @@ static bool hotkey_notify_8xxx(const u32 hkey, bool *send_acpi_ev)
->  	switch (hkey) {
->  	case TP_HKEY_EV_TRACK_DOUBLETAP:
->  		/* Only send event if doubletap is enabled */
-> -		if (!tp_features.trackpoint_doubletap_enable)
-> +		if (tp_features.trackpoint_doubletap_enable)
-> +			tpacpi_input_send_key(hkey, send_acpi_ev);
-> +		else
->  			*send_acpi_ev = false;
->  		return true;
->  	default:
+diff --git a/drivers/platform/x86/intel/tpmi_power_domains.c b/drivers/platform/x86/intel/tpmi_power_domains.c
+index ebe052c3bbe4..4409007b3beb 100644
+--- a/drivers/platform/x86/intel/tpmi_power_domains.c
++++ b/drivers/platform/x86/intel/tpmi_power_domains.c
+@@ -86,6 +86,7 @@ static const struct x86_cpu_id tpmi_cpu_ids[] = {
+ 	X86_MATCH_VFM(INTEL_ATOM_DARKMONT_X,	NULL),
+ 	X86_MATCH_VFM(INTEL_GRANITERAPIDS_D,	NULL),
+ 	X86_MATCH_VFM(INTEL_DIAMONDRAPIDS_X,	NULL),
++	X86_MATCH_VFM(INTEL_CORALRAPIDS_X,	NULL),
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(x86cpu, tpmi_cpu_ids);
+-- 
+2.43.0
 
