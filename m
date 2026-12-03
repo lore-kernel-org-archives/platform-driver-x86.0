@@ -1,93 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237026;
-	b=5ABwkfZZuzoP4B635kpsMOtBooO66ARvCVPWFklJoZhn+Tz/IZpls0xmWPD8D0gSKj02
-	 TkyiNA2ifUjpSw/ovMEB+mWWglXcZp0oWqsJha9FIVmgOVgwgKtcMdoZ68gVMJeXrKyZ/
-	 5NAq8bfjWDwblqG2p0JoopkWC0zTqFULAjqiUJdLAbAn59CJlmmS31lJtZkMRz4UO2Mz9
-	 umi6XRKj1IreiQLuGJmTY5AlbZFGAk0AI35+LzBifJvncrMvZculJYhxVGsPo2Hd7gOed
-	 oj28jlgtRiyfNjrQ8FIHNFosv1/QqAIdQR0Cv1D+Oi0lcYwZnrbMkWlDOBXirKBHTJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237026;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Kw4JJh5i0qCJaF9V3M7U/DgG7dUZAVuxO+u2ENuNeRA=;
-	b=DXLHt3OtmljsEiIY6JNmzQPtzcOF97JKJzH8Q34QfBRSFlK2sedOJqJJGM9jdebz+K8e
-	 ZpqpS0ero/C9f6DJ0xfwbOqIPr3jVRlxMiGV2rc/tdEteAefg47byLhrqXEIpxXrQSCWZ
-	 +dZ+7Z1tXnfFaDO4hu00J5FZ0CjWPeRYYVkrxob8CQGEE+IVqG7FvvoVaZHsQunwJ6XK3
-	 3xCjKBxmBSSpAHZZ/dnSZ6BgjMLa/qY0suirsU5GELJWG1ncBJO3PQnEKHvdMvHqP1yiv
-	 y910qsk+u09BoMJ4+ob18yQYUt5YmnrXOzzx9oQA+iPvVixDG/zkuZtZtLs/6YGJFaw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uZLgr/o8";
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796256187;
+	b=WEGbNNvA/pcbAe0qTKNUQPfV3RFzY2QyMSiR+CVeUcjfv6iAUYBZwGhsRzdRwmTYF+FF
+	 oS1Mey2RCf8ccxClmYy0ILAshKTvNHNEuZYv/8K9cNfHC5LA+C+Wbqs2q+fBIOzn8Gkot
+	 Sb8nsWVRyfsLiAq4QQ4SPuFmFNj8uuxij6FYylWdL0H+kjHcr8oG4G0PQ3I/jiS51BzSU
+	 WUxQvqVilhYe0SxQ8tFGrLNzjzyKTR/8Ix1AFQ6NlCFmKsfjQVb6RFju9vGOZZZ92XapN
+	 UzZY6suNbtuG+04hExGYR87z8RWufMaIQ3NAxvmfmoHuc+yVu2JSmmqXwKQK6qDCQhg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796256187;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=qKg2zIerc+7Tf2XODg3NpAt0bFy1PFoOauAm4fYTBfs=;
+	b=k6E04DQtp2nicOwB0SA/dHx+w6ltFkXzvpwwVWpItwSuU3vJOym5XvmSX9kxBuu08Mm9
+	 TCOAp0nmCaXGxhkgFMNHO2GlZRNAtAS4TbYD4idTO/NN/soUuOsx0O92UouMRKJ7lFaOZ
+	 4r8EgDMHfHVu1FG/xGI4H7rCpipTZAHYlWIK4m07GrDMlf4Tg118U7SgFOwek+F8P/REI
+	 2g9uDUaU34wtbVM7PnWQWqDOQFyEte9TCU8olayAqeKSE0zwlsNIhnqag5lG15ELhXR/3
+	 qIdZ4xMo1ctCcphIHDAnYhtS/Cj1+e/14sgJIwhXH/eEiGIwg/7a5Q5plDma72nLaFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=k3W2Om+1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.2
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012002.outbound.protection.outlook.com [52.101.48.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7F53606A695
-	for <platform-driver-x86@vger.kernel.org>; Wed,  2 Dec 2026 18:43:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7F53606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA37606A322;
+	Thu,  3 Dec 2026 00:03:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA37606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uZLgr/o8
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo99755f8f.0
-        for <platform-driver-x86@vger.kernel.org>; Wed, 02 Dec 2026 10:43:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796237017; x=1796841817; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Kw4JJh5i0qCJaF9V3M7U/DgG7dUZAVuxO+u2ENuNeRA=;
-        b=uZLgr/o83B/C0/lwQFY9G+XRqLL2LsbY0xCpu/tTRFTe9fHQpTM4pSaig/D6fEY2nW
-         Lrn5pW2eSNsixrLsOnSLDsRqZN8v03y0v739F0WsMru0Ii5QmWxU3Tc2cY6y0v0TyXhs
-         3uSGNTvxCewbtpfCMSdFST5aDtnLr1eWdc0S78T5+vC32WhJd87faOuEs4fXgqLlc7VP
-         JU/a7qHeShUxZSfzvJNMFJvKFNnM74XBNfbwKJqiVEJIN+0FxQZxF8xwDGMa1mYe8Vjm
-         rUMnpSXv8S+jHMbubfXSBUT5EyMWk8jissYUntk+fi4J1+CGtawu3HRJAMLJ9GXjLLfV
-         Rsgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796237017; x=1796841817;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Kw4JJh5i0qCJaF9V3M7U/DgG7dUZAVuxO+u2ENuNeRA=;
-        b=Yf0u0U4/0A6Uz75JzKYFbFEdeDZoZvSdDvAw+ja+kkPIbhFKiGMOskKVme8wHHBCHm
-         J6glBwL5WpBm1/N5iZ0/NRIKetrlCov/9q5vbwSe3Tr0OzU4p34AMkl5BM7Os1gZpP8n
-         L2kt7sCyYKFBrlftakNeYb47WppxhI8lJK1oNSM0NyBrklemK/ixqX+LLlxPsrzusQtP
-         6XKSQkJYO4kYzw5oMLopue+aqi6JDAlFnl395z3hUW80tQwHSQXW0ZApsABpUjbpM721
-         fSVQHodkGYFdPbqF9bA0iDdDWewRtHPQXktNwJxYOBnPWl52q/YLBxN8Lm9s5Waqojin
-         mf1A==
-X-Forwarded-Encrypted: i=1; AL+hErFrKBCUjp73NcBt2BWYC/Kmb2trQ9Ran1tqvjIwERXZYAj2aFVMs5wvljyI7MDrnJbhUj3VKTMero2IU2LPt5hpnZTu@vger.kernel.org
-X-Gm-Message-State: APuU4Z9IzfJjESs85mJpO51joFbla05Xw6cEeesxzRPEjT/RSKaj+Jch
-	X/MsZLXk/MIFKHnF+O6uLvqzZYW4PJPfeoRbopgN7Zjw14rfr9Fq1N85EKhssGPK
-X-Gm-Gg: AZFdTZdKGjsB7idihqy91IgJG56b4xz6468hEfCuZXBfBAMgq3QFIoLCoWwIgZpSEwa
-	p9aFXcTLLumV8hz57cF0Hfi+QCtRf0gjADHW74oVS0u6Ve4mUOXgKmc8i5YeL3IXHy5oHms0zkO
-	S+75738P+eW2XJafmnBe24Y5y1gVhNyFNtXDe2wje6pWsk+Hit5PQGsInQm/IQ8oTLJjd6qW4z6
-	xV17TbIAds5dNgtTPdRlrGXlV7ved/mbvMaY6DOHurDfzOy70tUJzeqf9VqJx4HgTWGap7npzx9
-	UINFldxz9kF9rz+rbLNbK0Plry6TAPXMewLnnZMcPxSlvoagyMo7chQ5F96HJEjhUl3wwYnC++s
-	ITe5LVFWmfaMBXF9JqoDZBdHhLWvwYqBo1W5//Q5OzeMTC8oqSJv0zXwfS9p3RFghVoKrUwLwj/
-	rLyRHM5zGlxuEBLwq6BbigE71w9/m3APRFwqE77miSpa7bXchMvSbYMV0oOH/5CR6ZviwHSbWKZ
-	jhoBdt9aGIczAS/3cN+N8ODVjRhE712KUnrRCf9q8Vugy2OXRJ82def3Y25/UDQsJloVxqocDby
-	bjOVH/ao3rpiXYf+vmbVBQ==
-X-Received: by 2002:adf:fc8e:0:b0:4a6:4ac6:d94f with SMTP id ffacd0b85a97d-4abb3956acamr67832933f8f.19.1796237016979;
-        Wed, 02 Dec 2026 10:43:36 -0800 (PST)
-Received: from acer ([46.196.225.99])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d1bsm81264425f8f.8.2026.12.02.10.43.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:43:36 -0800 (PST)
-From: Batuhan <tuugspeedman@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=k3W2Om+1
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=SIKC7VLf2jkYYh2nCru1gc3jkNWXkgRw/LwfDE8hGbD/WBKSdOLERvE0KI0XmcFg5PCMFWB+XWw75qCmE/9QYXleu0n2gPhPfdOFN3Z0NScczY/4LvqMWjxvO/h4nTEc9nQgyoZb7d0ON5/X/Jm7x2PO8AslMouvkLr9S748cw3DQQNaBhKQH0vcru5PCciADGioxERfslLRr1penozwcw03aCMKgIZc8i+ig3BD94dhE2nSRn4FKksqrlAUl7qM+GV7j4DD4+kvCjbLInth5bsiM796kNMKSXJ71lhIUlp7ZWoXG8hR+3R5r5HYbDPIVQdyL1HldEEzm6vayGU37Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qKg2zIerc+7Tf2XODg3NpAt0bFy1PFoOauAm4fYTBfs=;
+ b=w4RynXiSv2YGKbUc4VxajPvdgpp07M90n71DOY5qt1+5wuU7YJk05K8o5Xcq90Osxx7MufW7Y87E6zZmFb6XhImdWb5JwWfFjuP3T4BqKx3i+fSeScec1diumsLk0H4uuv8AcCGLwjOPbuGlrWqAiBF2ZflmcB1NQCHY8zC3aYqMiLBdYjUUa7IsXPVgqJ5fZTS6CsFT94HTUZn/putBi4PKniOd1UA+EPPQ+gTJtpk5otu9zUYgIqAjDt95waVcq7z1FUA9/5MDDWeHPenRIYJJiAOu87jgiIZcfh0cUYEJFj4OWsW7QhjiOi9DX1KKUAbWEs/6JSKrIYe3ZQ1i1w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qKg2zIerc+7Tf2XODg3NpAt0bFy1PFoOauAm4fYTBfs=;
+ b=k3W2Om+11KE/l2b/jOOKXIdc4ilJL+G+Aw+GUV9ArNWyl0Sh8bbuFh72tJ4RPcQSOFY/sWiPAlO1JW3Suff2OD6n2PkFvgK4ZVHG4XyS2juSQtQWeMrt5oDFfxVYDz37xGDB3lLML919OCabP0931FscNupj2gmrv5N3ZY1acruZdnyrB+J4jw1KeK4Ha5WEXH+AetTzio2O3aciI5No9PsINQRDPe2x1xU6ePX8RaPIkkcNOSwBAVSLLYP98uJaJvqQJykWLald2veWx6ADO8owDXSVUn//4mJz4P98YPwishjXmVhz6vHHOGbSvS4Lst++fsgiuy2URkF9RZ2/SA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
+ by PH0PR12MB8821.namprd12.prod.outlook.com (2603:10b6:510:28d::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 00:02:59 +0000
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
+ 00:02:58 +0000
+From: David Cemin <dcemin@nvidia.com>
 To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: =?UTF-8?q?Batuhan=20G=C3=BCvener?= <tuugspeedman@gmail.com>,
-	"Lee, Chun-Yi" <jlee@suse.com>,
-	platform-driver-x86@vger.kernel.org
-Subject: [PATCH v5] platform/x86: acer-wmi: Add 4-zone RGB keyboard support for Nitro AN515-58
-Date: Wed,  2 Dec 2026 21:40:16 +0300
-Message-ID: <20261202184015.83305-3-tuugspeedman@gmail.com>
+	ilpo.jarvinen@linux.intel.com,
+	W_Armin@gmx.de
+Cc: mpearson-lenovo@squebb.ca,
+	derekjohn.clark@gmail.com,
+	xy-jackie@139.com,
+	i@rong.moe,
+	marco_giunta@outlook.it,
+	ciro.pedrini@gmail.com,
+	ldemarchi@nvidia.com,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 0/4] platform: lenovo: architecture independent home for the Lenovo WMI drivers
+Date: Wed,  2 Dec 2026 16:02:47 -0800
+Message-ID: <20261203000251.1006053-1-dcemin@nvidia.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130043245.758932-1-dcemin@nvidia.com>
+References: <20261130043245.758932-1-dcemin@nvidia.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SJ0PR13CA0095.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c5::10) To CH0PR12MB5089.namprd12.prod.outlook.com
+ (2603:10b6:610:bc::8)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -97,602 +105,225 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|PH0PR12MB8821:EE_
+X-MS-Office365-Filtering-Correlation-Id: 56669341-b5f9-44a9-6086-08df50d0ca22
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|10067099003|56012099006|261021121427099003|261021123027099003|261022105027099003|261022075727099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|18002099003|22082099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	+wzd2/BspJtaW6RVIvmSOEV1hrSx0Pf4cAnz9/+YBrRJB0kAigqrycrnCgWBL8TToHtBP3RhYdYoVQeZtj+c0cMRY+ObR4df+jPAjZ5Tkp0W4cEIz8oHk9uKTOX1pvVUjfkUFacc55wOwIhuTIcFGIUVLYl7tYu7zFLQ5nfo05ey5Wf2nxvSpovmhTWc6hhrAbbQ8eHdM4Z9elD2NEnDuVppvnxAczdsZI2aGS9GI4K1YdeDgil9m9fgDvKvdUi8PSbsPiXRZa9qDeKvEdlfyWaZhqqwa9Ge+GCUvF6dYSJ1lWqsaGQFrO2FMBxZwBuox4MaAernSLkXUsYmbH/BO40Gh6oJgqXZ2mEwKLuxAOU40X/R8y26PQIlTbs7+NMsXtjnYhsFRLArWx4IuLIpsFzxoQ4Dxmri+zLSqxVV/5nCnSYscZ/w1CpL/PLI3HLE+cP8HzgvPZcbZtYnYeH7SHMR+afnockpbGU703p7ZZ7pQ2dghG2KcsHiLx3vQHYqRd4UlKOb1f7BlJ3MiasZnw7Kf0T/AaI5oMMn41wG9tGfaV92ezWGzt+NvEztrCUJqYK/deXms1nMpUYs21DB/ah7U7SuF9njZfEuyKQ9L6FVh1nQDbV+QQYtUu2jn1FdzgrbigxxKWBQDlylr7MTyV69RJS+wedyL3dj/Txp3io=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(10067099003)(56012099006)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(18002099003)(22082099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?RrwnEATMzjCM9Wa6078d318kOQpF1z/2/204u/8mBMb1NWIjUBrWh2oj+9Zo?=
+ =?us-ascii?Q?Nbz69Nm2q44RRdrsmHGhehgwNi3eQibxCoBkLeSeCykc6fPlkPhmA0CIZdnK?=
+ =?us-ascii?Q?SqoLEd4Evm57QpHOFVmFnLEIILa7edm8HOdY/XpHsSQgvlhqRlQpSMELz5c+?=
+ =?us-ascii?Q?cNgio6N+cjtDiV62hDVA4uzTDg4+CVv5wCKlMXiWG9hEmRGuUTjZCZJliDjZ?=
+ =?us-ascii?Q?9qb0zJtW3+JguiOOcfbHFHcqvzd+VFLG3LvaRUJ3y4YsYbIiGOVb3HiL/WF+?=
+ =?us-ascii?Q?zRv3AOPrRpE08D3xrg4Q1VdXEW2q4NImjJoF6nHX8W8XCDJYXsK+J8Wavcez?=
+ =?us-ascii?Q?l+jYIxov9SqdxhxUuAD8BJEOvnaG+t7J4yinafJmQlKEm3UVwzQWeaG5IC1Q?=
+ =?us-ascii?Q?F24t56VUfSts63oF+hXSM5ronw4Ow9kdhS4fhBTCVn3z1mLZXLeXAdjJXfqr?=
+ =?us-ascii?Q?TvaiZNxAtGfrkCGmTlOyH7YSbeAJv/3nd+myLz+zg2GGhS1aq89MnjP5A5kx?=
+ =?us-ascii?Q?HUN+kb3lUlaznAkygJz8mvWAtv1sHCew16QKfszNJ1EZKwr2WUliBxwJJqJW?=
+ =?us-ascii?Q?dNsc7D9z0nuO/ZZMGDJxHiIm++j9BDbCVNr6zcu0hFAqgBmwkiHM2WcgCxOI?=
+ =?us-ascii?Q?+vAEmwoFkC4/mE+FIP70+hM2PymnkSKWKf8piW/sNtae7/TADACI0mugpfoa?=
+ =?us-ascii?Q?Rk1/FA4JBC/+Bqq0OHu9XCQv4zUualC70ojCBZQ03n5narC7QBwcaZXC/KSx?=
+ =?us-ascii?Q?Ca7pKJquPT9TbUpOHN8svfbuxpC+WsOzMbHkbqmkZCF6HCyPkZV+2LftT6MC?=
+ =?us-ascii?Q?7t5YL5Xo7j9Gejb0fG+3ie7RtUs0g8g53nCpA33/ULzTSRTrxQ2YsZQpICds?=
+ =?us-ascii?Q?hjRoapFSWlxVxbfZH3yB/V/aviW4wgKFyIOeoFceN+/j5XcrRJWgpCPmowP9?=
+ =?us-ascii?Q?biNIruIqj1eLNG5UWsJR/8Dq86RdJAXRgJVhNDzmLXKJDdeOz8R7zM/q0O6J?=
+ =?us-ascii?Q?vP8VUgot6LtBlcHhNdEAp+D+orT9djJKog9FZ+1DOz2XxP2BINvvJPCk7BOA?=
+ =?us-ascii?Q?Ehm8UosKkWNkHkbH4fTxj1FzV7oyBOixhyam3Uqj4+vEp5aDYsRi8ZAuE7XY?=
+ =?us-ascii?Q?/vPTyodneJmQEyb9RNBeX+MmD+yvr6iqIZKVVCrmb4g4lq06ZXoktSufjkYq?=
+ =?us-ascii?Q?9zR7E5EIl3YU/UzKlpQlFPI7fvV0HbUa5s7FM/k9fsKa6YmgJbGvgg0b6q7Q?=
+ =?us-ascii?Q?IUMqiNkvrzXKsXPRJt0Z+tS1nh/mmmTvg+SZuWeTyCDohZeIwEVGNojkag1a?=
+ =?us-ascii?Q?ki5x7wn/BlM5ehnhlAbrn5l69dMAv3ZWppgBP9faAc7FENKqQRcm/VAF3cFv?=
+ =?us-ascii?Q?3gC5Fd0YI0lo00LNU4yTDYjqH//dzKkd1CLKVoJSqp87XqFAfBQt0BVtVINP?=
+ =?us-ascii?Q?3Tv6I9TThq+d8NUBKaUfiALY2xzSOlk6kUsuK8/OHtw7RR570MIDuxDNc9a2?=
+ =?us-ascii?Q?xIAe43c6eB55HxEcVXf3IIV9tawihY8ZqF3Hynmpl97Cps3Uh7ebCr+7Smg9?=
+ =?us-ascii?Q?JMp+IWyQzSfqMGaoPYU2c2PMzEIsT46BPjoZp67e3fazaYN8kho6UtEEPCwP?=
+ =?us-ascii?Q?eJX3SzKeDS5KDTSx170kouO5ixarIIG6C2I9zJtxkvK9t/jwjr+YskIiFJ7Q?=
+ =?us-ascii?Q?pGIrmT4UEUJY3NuErxBI77DI0Jky0QpdZbOyuCPTaQb//Ff64zwKZsI7UGtx?=
+ =?us-ascii?Q?5EN3GyOSHg=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 56669341-b5f9-44a9-6086-08df50d0ca22
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 00:02:58.6627
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: V3vFPaZXt8Ve6Y8zOleOCuFyQbg5tsQDTptrYGferUY+rhfXOEWKBJ4LwsLBIkjdGjOT7xaTdduzv0GVM1tdTw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB8821
 
-From: Batuhan Güvener <tuugspeedman@gmail.com>
+Lenovo now ships ACPI based arm64 laptops whose firmware exposes the
+same ACPI-WMI interfaces as the x86 IdeaPad and Legion machines: the Fn
+key event GUID consumed by ideapad-laptop, the hotkey utility GUID used
+for the microphone mute LED, and the GameZone, Other Mode and capability
+data GUIDs behind the thermal operation modes. Since 884d53763d30
+("platform/wmi: Remove dependency on CONFIG_X86") the ACPI-WMI core
+builds on arm64, but the Lenovo WMI drivers still live under
+drivers/platform/x86, which is gated by X86_PLATFORM_DEVICES.
 
-Add support for the 4-zone RGB keyboard backlights found on Acer Nitro
-AN515-58 laptops.
+This series:
+  1. moves the architecture independent Lenovo WMI drivers into a new
+     drivers/platform/lenovo directory, following drivers/platform/surface;
+     ideapad-laptop, thinkpad_acpi, think-lmi and the Yoga tablet drivers
+     stay under x86 because they need i8042, port I/O or x86 only devices;
+  2. adds a WMI Fn keys driver that owns the Fn key and Fn+Esc event
+     GUIDs on every architecture, reports the keys through the keymap
+     taken over from ideapad-laptop, and offers a notifier chain to
+     drivers with platform knowledge; ideapad-laptop drops its WMI event
+     driver in the same patch and subscribes to that notifier for its
+     Fn lock LED and DYTC performance mode handling;
+  3. adds the keyboard backlight level events seen on the arm64 Yoga as
+     ignored entries;
+  4. ignores the full set of Legion keyboard backlight level and lighting
+     preset events reported by Marco, not only the three in the keymap
+     today.
 
-The hardware operates via a dual-control mechanism: global hardware
-brightness is managed by the EC via RAM offset 0x31 with a range of 0 to 4
-(where 0x04 is maximum intensity), while per-zone RGB color control is
-handled via WMI Method 6.
+The series is based on the review-ilpo-next branch of the pdx86 tree
+(f09fec5a32d4), which has Rong's lenovo-ymc series and Ciro's "Ignore
+keyboard backlight hotkeys" patch.
 
-Exposing max_brightness = 4 to match the EC hardware level causes the
-led-class-multicolor subsystem to scale color components down, restricting
-the palette to 5x5x5 (125) total color combinations. Keeping max_brightness
-at 255 allows fine-grained 8-bit per-channel control from userspace, though
-it creates a dual-control scenario where hardware EC brightness and
-userspace multicolor brightness operate concurrently (e.g. EC brightness at
-4 while userspace intensity is 0).
+Rong offered to co-maintain the new driver and is listed in the
+MAINTAINERS entry; Rong, please shout if you would rather I drop that
+until the driver is in.
 
-Additionally, when the system resumes from a shutdown or power cycle
-while brightness is set to 0, the hardware initializes with 0
-brightness but cannot derive valid multi-intensity values. To ensure
-consistent state evaluation, it defaults to max intensity
-(255, 255, 255 - white).
+Patch 2 was tested on a Lenovo Yoga 9 2-in-1 16 (arm64): microphone
+mute, airplane mode, the Smart Key, the Smart Connect key and the Fn+Q
+performance key report input events with the same scan codes as before.
+v5 was rerun on a second arm64 model, a Lenovo Yoga Pro 9 15: the same
+five keys report the same scan codes and key codes, the airplane mode
+key toggles rfkill, and the FnLock (0x02), Esc (0x03) and keyboard
+backlight (0x41) events are ignored without an unknown key message.
+The Fn+Esc GUIDs are not exposed by that firmware, and the ideapad-laptop
+side is compile tested on x86_64 only; a test on a Yoga 3 or Yoga 700
+(Fn+Esc) and on a machine where ideapad-laptop handles the Fn lock LED
+or DYTC would be appreciated.
 
-Since the Nitro AN515-58 SKU ships with both 4-zone RGB
-and single-color red backlight options, add SMBIOS Type 0xAC checks
-to ensure non-functional LED devices are not registered
-on single-color models.
+Patch 4 is not tested, I have no Legion: the codes come from Marco's
+report (BYAPR19MB229323713AAFB68EC5D8443EFC402@BYAPR19MB2293.namprd19.prod.outlook.com).
+Marco, Ciro: a check on your machines would be welcome, and I am happy
+to turn the Suggested-by into a Co-developed-by if you prefer.
 
-This implementation builds upon initial findings and reverse-engineering
-efforts by Dirga Yuza and open-source community driver implementations.
+Changes in v5:
+  - rebased on review-ilpo-next, on top of Rong's lenovo-ymc series and
+    Ciro's keyboard backlight hotkey patch (Rong)
+  - patch 1: LENOVO_YMC depends on LENOVO_PLATFORMS, so its selects of
+    LENOVO_WMI_EVENTS and LENOVO_WMI_HELPERS cannot produce an invalid
+    configuration (Rong); lenovo-ymc includes the events and helpers
+    headers from drivers/platform/lenovo, which it needs since the
+    lenovo-ymc series. I kept lenovo-ymc under x86 to keep the move
+    free of functional changes; moving it with ideapad-laptop stubs can
+    follow if you prefer that
+  - patch 2: the 0x19, 0x1a and 0x21 ignored entries added by Ciro's
+    patch are carried into the moved keymap; ideapad-laptop keeps its
+    module init and exit functions for the keyboard backlight LED
+    trigger and only drops the WMI driver registration from them
+  - patch 4 is new: the remaining Legion keyboard backlight level and
+    lighting preset events (Marco, Rong)
+  - tested on a second arm64 model (Yoga Pro 9 15)
+  - Reviewed-by tags on patches 1 and 2 kept, the changes above are
+    what the reviews asked for or follow from the rebase; please tell
+    me if you want them dropped
 
-Link: https://lore.kernel.org/r/20260503062131.158944-1-dirgayuza123@gmail.com/
-Link: https://github.com/0x7375646F/Linuwu-Sense
-Link: https://github.com/JafarAkhondali/acer-predator-turbo-and-rgb-keyboard-linux-module
-Link: https://github.com/archivesteak/opensense
+Changes in v4:
+  - keymap: "WMI ignored events" and "WMI keys" separators as in
+    ideapad-laptop, the 0x40 to 0x43 entries grouped with the other
+    ignored events (Rong)
+  - ideapad-laptop: dropped the duplicate dev_dbg() of the key code, the
+    Fn keys driver already prints it (Rong)
+  - collected Rong's Reviewed-by on patches 2 and 3
 
-Signed-off-by: Batuhan Güvener <tuugspeedman@gmail.com>
+Changes in v3:
+  - driver renamed to wmi-fn-keys (LENOVO_WMI_FN_KEYS, lenovo-wmi-fn-keys)
+    so it is not confused with wmi-hotkey-utilities (Jackie); header
+    moved to include/linux/platform_data/lenovo-wmi-fn-keys.h (Rong)
+  - patches 2 and 3 of v2 merged, so both drivers never bind the same
+    WMI devices between the two (Rong)
+  - lwmi_fn_keys_ prefix, per GUID struct lwmi_fn_keys_info with phys
+    name, event size, scan code base and keymap, dedicated keymap for the
+    Esc GUIDs, MODULE_AUTHOR (Rong)
+  - keymap taken over from ideapad-laptop with its scan codes (Fn keys
+    offset by 0x100, Fn+Esc 128) and comments unchanged, so userspace
+    and the hwdb mappings see the same events; the new 0x40 to 0x43
+    entries moved to their own patch (Rong)
+  - notifier: the event type is the action and the Fn key code the
+    data, ideapad-laptop keeps its switch statement; the notifier is
+    unregistered before the DYTC and LED teardown instead of devm (Rong)
+  - ideapad-laptop: imply LENOVO_WMI_FN_KEYS and IS_REACHABLE() instead
+    of a depends on, so existing configurations keep the Fn keys (Rong);
+    dropped the ACPI_WMI dependency (Armin); #else/#endif comments
+  - collected Rong's Reviewed-by on patch 1
 
----
-The SMBIOS Type 0xAC parsing logic (type_ac_dmi_decode()) was written
-with assistance from LLM, and was reviewed and verified against raw
-DMI dumps from target hardware to ensure accurate capability detection.
+Changes in v2:
+  - dropped the WMI core Kconfig patch, 884d53763d30 covers it (Armin)
+  - notify_new with the wmi_buffer, devm_kzalloc_obj, drvdata set before
+    input registration, KEY_PERFORMANCE for 0x3d (Armin)
+  - notifier chain called before the keymap lookup, NOTIFY_STOP
+    suppresses the key (Hans, Armin); input device named like the
+    ideapad-laptop one so the hwdb mappings keep applying (Hans)
+  - camera lens cover switch and Fn+Esc GUIDs handled by the new driver
+    so ideapad-laptop registers no WMI event driver at all (Armin)
+  - 0x48 (Smart Connect) stays KEY_LINK_PHONE as in ideapad-laptop since
+    ccc8c8481c1f (Marco Giunta)
+  - collected Mark's and Jackie's Reviewed-by on patch 1
 
-Changes since v4:
-- Rename LED devices to fit in with leds-class.rst
-- Fix whitespace before error checking
-- Replace wmidev_evaluate_method() with wmidev_invoke_method()
-- Rebase onto next-20261201
 
-Changes since v3:
-- Instead of masking wmi_evaluate_method() with a helper, migrated to newer wmidev approach
-- Added RGB capability checking on top of DMI checks based on archivesteak's findings
-- Fix spacing on newly added #define lines
-- Rename led_information struct to be more informative acer_kbd_zone_led
-- Switch kbl_four_zone quirk into a boolean and rename it into kbd_bl_four_zone
-- Separate AN16-41's quirks to set target hardware cleanly
-- Initial zone colors are now read through WMI method 7 and not directly from EC
-- Rebased onto next-20261125
+David Cemin (4):
+  platform: lenovo: move the architecture independent WMI drivers out of
+    x86
+  platform: lenovo: add WMI Fn keys driver and use it from
+    ideapad-laptop
+  platform: lenovo: wmi-fn-keys: ignore the keyboard backlight level
+    events
+  platform: lenovo: wmi-fn-keys: ignore all Legion keyboard backlight
+    events
 
-Changes since v2:
-- Remove redundant comments
-- Place new #include headers near alphabetical neighbors
-- Replace deprecated wmi_evaluate_method() with WMI_gaming_execute_buf() using __free(kfree)
-- Use __packed structs for WMI command payloads
-- Switch to guard(mutex), devm_mutex_init(), and FIELD_MAX()
-- Use dev_warn() instead of pr_warn()
-- Fix indentation and reverse xmas-tree variable ordering
+ MAINTAINERS                                   |  11 +-
+ drivers/platform/Kconfig                      |   2 +
+ drivers/platform/Makefile                     |   1 +
+ drivers/platform/lenovo/Kconfig               | 102 ++++++
+ drivers/platform/lenovo/Makefile              |  23 ++
+ .../platform/{x86 => }/lenovo/wmi-camera.c    |   0
+ .../platform/{x86 => }/lenovo/wmi-capdata.c   |   0
+ .../platform/{x86 => }/lenovo/wmi-capdata.h   |   0
+ .../platform/{x86 => }/lenovo/wmi-events.c    |   0
+ .../platform/{x86 => }/lenovo/wmi-events.h    |   0
+ drivers/platform/lenovo/wmi-fn-keys.c         | 312 ++++++++++++++++++
+ .../platform/{x86 => }/lenovo/wmi-gamezone.c  |   0
+ .../platform/{x86 => }/lenovo/wmi-helpers.c   |   0
+ .../platform/{x86 => }/lenovo/wmi-helpers.h   |   0
+ .../{x86 => }/lenovo/wmi-hotkey-utilities.c   |   0
+ drivers/platform/{x86 => }/lenovo/wmi-other.c |   0
+ drivers/platform/x86/lenovo/Kconfig           |  70 +---
+ drivers/platform/x86/lenovo/Makefile          |   7 -
+ drivers/platform/x86/lenovo/ideapad-laptop.c  | 214 +++---------
+ drivers/platform/x86/lenovo/ymc.c             |   4 +-
+ .../linux/platform_data/lenovo-wmi-fn-keys.h  |  32 ++
+ 21 files changed, 534 insertions(+), 244 deletions(-)
+ create mode 100644 drivers/platform/lenovo/Kconfig
+ create mode 100644 drivers/platform/lenovo/Makefile
+ rename drivers/platform/{x86 => }/lenovo/wmi-camera.c (100%)
+ rename drivers/platform/{x86 => }/lenovo/wmi-capdata.c (100%)
+ rename drivers/platform/{x86 => }/lenovo/wmi-capdata.h (100%)
+ rename drivers/platform/{x86 => }/lenovo/wmi-events.c (100%)
+ rename drivers/platform/{x86 => }/lenovo/wmi-events.h (100%)
+ create mode 100644 drivers/platform/lenovo/wmi-fn-keys.c
+ rename drivers/platform/{x86 => }/lenovo/wmi-gamezone.c (100%)
+ rename drivers/platform/{x86 => }/lenovo/wmi-helpers.c (100%)
+ rename drivers/platform/{x86 => }/lenovo/wmi-helpers.h (100%)
+ rename drivers/platform/{x86 => }/lenovo/wmi-hotkey-utilities.c (100%)
+ rename drivers/platform/{x86 => }/lenovo/wmi-other.c (100%)
+ create mode 100644 include/linux/platform_data/lenovo-wmi-fn-keys.h
 
-Changes since v1:
-- Clear non-English comments
-- Rebase onto linux-next
----
- drivers/platform/x86/Kconfig    |   1 +
- drivers/platform/x86/acer-wmi.c | 398 +++++++++++++++++++++++++++++++-
- 2 files changed, 398 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 7daef6ad5dbe..a200fd3d5308 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -178,6 +178,7 @@ config ACER_WMI
- 	select LEDS_CLASS
- 	select NEW_LEDS
- 	select PLATFORM_PROFILE
-+	select LEDS_CLASS_MULTICOLOR
- 	help
- 	  This is a driver for newer Acer (and Wistron) laptops. It adds
- 	  wireless radio and bluetooth control, and on some laptops,
-diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
-index f9d92395e8a5..73a5d8a0d119 100644
---- a/drivers/platform/x86/acer-wmi.c
-+++ b/drivers/platform/x86/acer-wmi.c
-@@ -14,11 +14,13 @@
- #include <linux/kernel.h>
- #include <linux/minmax.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/init.h>
- #include <linux/types.h>
- #include <linux/dmi.h>
- #include <linux/fixp-arith.h>
- #include <linux/backlight.h>
-+#include <linux/led-class-multicolor.h>
- #include <linux/leds.h>
- #include <linux/platform_device.h>
- #include <linux/platform_profile.h>
-@@ -26,6 +28,7 @@
- #include <linux/i8042.h>
- #include <linux/rfkill.h>
- #include <linux/workqueue.h>
-+#include <linux/wmi.h>
- #include <linux/debugfs.h>
- #include <linux/slab.h>
- #include <linux/input.h>
-@@ -36,6 +39,10 @@
- #include <linux/unaligned.h>
- #include <linux/bitfield.h>
- #include <linux/bitmap.h>
-+#include <linux/bits.h>
-+#include <linux/container_of.h>
-+#include <linux/compiler_attributes.h>
-+#include <linux/cleanup.h>
- 
- MODULE_AUTHOR("Carlos Corbacho");
- MODULE_DESCRIPTION("Acer Laptop WMI Extras Driver");
-@@ -77,6 +84,29 @@ MODULE_LICENSE("GPL");
- #define ACER_WMID_SET_GAMING_MISC_SETTING_METHODID 22
- #define ACER_WMID_GET_GAMING_MISC_SETTING_METHODID 23
- 
-+#define ACER_WMID_SET_GAMING_STATIC_LED_METHODID 6
-+#define ACER_WMID_SET_GAMING_KBD_BL_METHODID 20
-+
-+#define ACER_GAMING_LED_KBD_BL_ENABLE	BIT_ULL(3)
-+#define ACER_GAMING_LED_KBD_BL_INTERFACE_MASK	GENMASK_ULL(43, 40)
-+
-+#define ACER_KBD_STATIC_PREAMBLE_BRIGHTNESS	100
-+#define ACER_KBD_RGB_MAX_INTENSITY		255
-+#define ACER_KBD_NUM_ZONES			4
-+#define ACER_KBD_NUM_COLOR_CHANNELS		3
-+
-+#define ACER_KBD_MODE_STATIC			0
-+#define ACER_SMBIOS_TYPE_KBD_INFO		0xAC
-+#define ACER_SMBIOS_KBD_TYPE_FOUR_ZONE		4
-+#define ACER_SMBIOS_KBD_COLOR_RGB		2
-+#define ACER_SMBIOS_KBD_RECORD_TYPE		0x08
-+#define ACER_SMBIOS_KBD_RECORD_COLOR		0x0A
-+
-+#define ACER_WMID_GET_GAMING_STATIC_LED_METHODID 7
-+#define ACER_KBD_COLOR_R_MASK GENMASK_ULL(15, 8)
-+#define ACER_KBD_COLOR_G_MASK GENMASK_ULL(23, 16)
-+#define ACER_KBD_COLOR_B_MASK GENMASK_ULL(31, 24)
-+
- #define ACER_GAMING_FAN_BEHAVIOR_CPU BIT(0)
- #define ACER_GAMING_FAN_BEHAVIOR_GPU BIT(3)
- 
-@@ -389,6 +419,159 @@ struct wmi_interface {
- /* The static interface pointer, points to the currently detected interface */
- static struct wmi_interface *interface;
- 
-+struct acer_kbd_zone_led {
-+	struct led_classdev_mc led_general;
-+	struct mc_subled led_colors[3];
-+	struct rgb_wmi *parent;
-+	u8 zone_id;
-+	u8 current_brightness;
-+};
-+
-+struct rgb_wmi {
-+	struct wmi_device *wdev;
-+	struct mutex led_lock; /* making sure EC receives single command at a time */
-+	struct acer_kbd_zone_led zones[ACER_KBD_NUM_ZONES];
-+};
-+
-+static int acer_gaming_wmi_eval_buf(struct wmi_device *wdev, u32 method_id,
-+				    const void *in, size_t in_size, u64 *out)
-+{
-+	struct wmi_buffer input = {
-+		.length = in_size,
-+		.data = (void *)in,
-+	};
-+	struct wmi_buffer output = { };
-+	int ret;
-+
-+	if (!out)
-+		return wmidev_invoke_procedure(wdev, 0, method_id, &input);
-+
-+	ret = wmidev_invoke_method(wdev, 0, method_id, &input, &output,
-+				   sizeof(u8));
-+	if (ret)
-+		return ret;
-+
-+	void *buf __free(kfree) = output.data;
-+
-+	if (output.length >= sizeof(u64))
-+		*out = get_unaligned_le64(buf);
-+	else if (output.length >= sizeof(u32))
-+		*out = get_unaligned_le32(buf);
-+	else
-+		*out = *(u8 *)buf;
-+
-+	return 0;
-+}
-+
-+static int acer_gaming_wmi_eval_u64(struct wmi_device *wdev, u32 method_id,
-+				    u64 in, u64 *out)
-+{
-+	return acer_gaming_wmi_eval_buf(wdev, method_id, &in, sizeof(in), out);
-+}
-+
-+struct acer_gaming_kbd_bl_input {
-+	u8 mode;
-+	u8 speed;
-+	u8 brightness;
-+	u8 reserved;
-+	u8 direction;
-+	u8 r;
-+	u8 g;
-+	u8 b;
-+	u8 cmd_flags[2];
-+	u8 padding[6];
-+} __packed;
-+
-+static int acer_kbd_set_static_preamble(struct wmi_device *wdev, u8 ec_brightness)
-+{
-+	struct acer_gaming_kbd_bl_input gm_input = {
-+		.mode = ACER_KBD_MODE_STATIC,
-+		.brightness = ec_brightness,
-+		.cmd_flags = { 3, 1 },
-+	};
-+	u64 resp = 0;
-+	int ret;
-+
-+	ret = acer_gaming_wmi_eval_buf(wdev, ACER_WMID_SET_GAMING_KBD_BL_METHODID,
-+				       &gm_input, sizeof(gm_input), &resp);
-+	if (ret < 0 || resp)
-+		return -EIO;
-+
-+	return 0;
-+}
-+
-+struct acer_gaming_static_led_input {
-+	u8 zone_bit;
-+	u8 r;
-+	u8 g;
-+	u8 b;
-+	u32 padding;
-+} __packed;
-+
-+static int send_zone_color(struct wmi_device *wdev, u8 zone_bit, u8 r, u8 g, u8 b)
-+{
-+	struct acer_gaming_static_led_input input = {
-+		.zone_bit = zone_bit,
-+		.r = r,
-+		.g = g,
-+		.b = b,
-+	};
-+	u64 resp = 0;
-+	u64 payload;
-+	int ret;
-+
-+	memcpy(&payload, &input, sizeof(payload));
-+
-+	ret = acer_gaming_wmi_eval_u64(wdev, ACER_WMID_SET_GAMING_STATIC_LED_METHODID,
-+				       payload, &resp);
-+	if (ret < 0 || resp)
-+		return -EIO;
-+
-+	return 0;
-+}
-+
-+static enum led_brightness rgb_get(struct led_classdev *led_cdev)
-+{
-+	struct led_classdev_mc *general_mcolor = lcdev_to_mccdev(led_cdev);
-+	struct acer_kbd_zone_led *led_info = container_of(general_mcolor,
-+							struct acer_kbd_zone_led,
-+							led_general);
-+	return led_info->current_brightness;
-+}
-+
-+static int rgb_set(struct led_classdev *led_cdev, enum led_brightness brightness)
-+{
-+	struct led_classdev_mc *general_mcolor = lcdev_to_mccdev(led_cdev);
-+	struct acer_kbd_zone_led *led_info = container_of(general_mcolor,
-+							struct acer_kbd_zone_led,
-+							led_general);
-+	struct rgb_wmi *data = led_info->parent;
-+	u8 r, g, b;
-+	int ret;
-+
-+	guard(mutex)(&data->led_lock);
-+
-+	if (brightness == 0) {
-+		r = 0;
-+		g = 0;
-+		b = 0;
-+	} else {
-+		led_mc_calc_color_components(general_mcolor, brightness);
-+		r = led_info->led_colors[0].brightness;
-+		g = led_info->led_colors[1].brightness;
-+		b = led_info->led_colors[2].brightness;
-+	}
-+
-+	ret = send_zone_color(data->wdev, led_info->zone_id, r, g, b);
-+	if (ret)
-+		return ret;
-+
-+	led_info->current_brightness = brightness;
-+	led_cdev->brightness = brightness;
-+
-+	return 0;
-+}
-+
- /*
-  * Embedded Controller quirks
-  * Some laptops require us to directly access the EC to either enable or query
-@@ -407,10 +590,154 @@ struct quirk_entry {
- 	bool platform_profile;
- 	bool pwm;
- 	bool commun_bluetooth;
-+	bool kbd_bl_four_zone;
- };
- 
- static struct quirk_entry *quirks;
- 
-+struct acer_smbios_type_ac {
-+	struct dmi_header header;
-+	u16 version;
-+} __packed;
-+
-+struct acer_smbios_type_ac_entry {
-+	u8 id;
-+	u16 value;
-+} __packed;
-+
-+static void type_ac_dmi_decode(const struct dmi_header *header, void *data)
-+{
-+	const u8 *ptr, *end;
-+	bool has_four_zone = false;
-+	bool has_rgb = false;
-+	bool *supported = data;
-+
-+	if (header->type != ACER_SMBIOS_TYPE_KBD_INFO)
-+		return;
-+
-+	if (header->length < sizeof(struct acer_smbios_type_ac))
-+		return;
-+
-+	ptr = (const u8 *)header + sizeof(struct acer_smbios_type_ac);
-+	end = (const u8 *)header + header->length;
-+
-+	while (ptr + sizeof(struct acer_smbios_type_ac_entry) <= end) {
-+		const struct acer_smbios_type_ac_entry *entry =
-+			(const struct acer_smbios_type_ac_entry *)ptr;
-+
-+		if (entry->id == ACER_SMBIOS_KBD_RECORD_TYPE &&
-+		    le16_to_cpu(entry->value) == ACER_SMBIOS_KBD_TYPE_FOUR_ZONE)
-+			has_four_zone = true;
-+		else if (entry->id == ACER_SMBIOS_KBD_RECORD_COLOR &&
-+			 le16_to_cpu(entry->value) == ACER_SMBIOS_KBD_COLOR_RGB)
-+			has_rgb = true;
-+
-+		ptr += sizeof(*entry);
-+	}
-+
-+	if (has_four_zone && has_rgb)
-+		*supported = true;
-+}
-+
-+static bool acer_kbd_four_zone_supported(void)
-+{
-+	bool supported = false;
-+
-+	dmi_walk(type_ac_dmi_decode, &supported);
-+	return supported;
-+}
-+
-+static int acer_kbd_rgb_init(struct wmi_device *wdev, struct rgb_wmi *rgb_data)
-+{
-+	static const char * const zone_names[] = {
-+		"::kbd_zoned_backlight-left",
-+		"::kbd_zoned_backlight-center-left",
-+		"::kbd_zoned_backlight-center-right",
-+		"::kbd_zoned_backlight-right",
-+	};
-+	u64 led_mode;
-+	int ret;
-+	int i;
-+
-+	led_mode = ACER_GAMING_LED_KBD_BL_ENABLE |
-+		   FIELD_PREP(ACER_GAMING_LED_KBD_BL_INTERFACE_MASK,
-+			      FIELD_MAX(ACER_GAMING_LED_KBD_BL_INTERFACE_MASK));
-+
-+	ret = acer_gaming_wmi_eval_u64(wdev, ACER_WMID_SET_GAMING_LED_METHODID,
-+				       led_mode, NULL);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = acer_kbd_set_static_preamble(wdev, ACER_KBD_STATIC_PREAMBLE_BRIGHTNESS);
-+	if (ret)
-+		dev_warn(&wdev->dev, "Failed to set static preamble on init: %d\n", ret);
-+
-+	ret = devm_mutex_init(&wdev->dev, &rgb_data->led_lock);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < ACER_KBD_NUM_ZONES; i++) {
-+		struct acer_kbd_zone_led *zone = &rgb_data->zones[i];
-+		u64 color_out = 0;
-+		u8 r, g, b;
-+		u8 max_val;
-+
-+		zone->zone_id = BIT(i);
-+		zone->parent = rgb_data;
-+
-+		ret = acer_gaming_wmi_eval_u64(wdev,
-+					       ACER_WMID_GET_GAMING_STATIC_LED_METHODID,
-+					       zone->zone_id, &color_out);
-+		if (ret) {
-+			dev_warn(&wdev->dev,
-+				 "Failed to read initial color for zone %d, defaulting to white\n",
-+				 i);
-+			r = ACER_KBD_RGB_MAX_INTENSITY;
-+			g = ACER_KBD_RGB_MAX_INTENSITY;
-+			b = ACER_KBD_RGB_MAX_INTENSITY;
-+		} else {
-+			r = FIELD_GET(ACER_KBD_COLOR_R_MASK, color_out);
-+			g = FIELD_GET(ACER_KBD_COLOR_G_MASK, color_out);
-+			b = FIELD_GET(ACER_KBD_COLOR_B_MASK, color_out);
-+		}
-+
-+		max_val = max3(r, g, b);
-+
-+		if (max_val == 0) {
-+			zone->led_colors[0].intensity = ACER_KBD_RGB_MAX_INTENSITY;
-+			zone->led_colors[1].intensity = ACER_KBD_RGB_MAX_INTENSITY;
-+			zone->led_colors[2].intensity = ACER_KBD_RGB_MAX_INTENSITY;
-+			zone->current_brightness = 0;
-+		} else {
-+			zone->led_colors[0].intensity = (r * ACER_KBD_RGB_MAX_INTENSITY) / max_val;
-+			zone->led_colors[1].intensity = (g * ACER_KBD_RGB_MAX_INTENSITY) / max_val;
-+			zone->led_colors[2].intensity = (b * ACER_KBD_RGB_MAX_INTENSITY) / max_val;
-+			zone->current_brightness = max_val;
-+		}
-+
-+		zone->led_colors[0].color_index = LED_COLOR_ID_RED;
-+		zone->led_colors[1].color_index = LED_COLOR_ID_GREEN;
-+		zone->led_colors[2].color_index = LED_COLOR_ID_BLUE;
-+
-+		zone->led_general.subled_info = zone->led_colors;
-+		zone->led_general.num_colors = ACER_KBD_NUM_COLOR_CHANNELS;
-+
-+		zone->led_general.led_cdev.name = zone_names[i];
-+		zone->led_general.led_cdev.max_brightness = ACER_KBD_RGB_MAX_INTENSITY;
-+		zone->led_general.led_cdev.brightness = zone->current_brightness;
-+		zone->led_general.led_cdev.brightness_set_blocking = rgb_set;
-+		zone->led_general.led_cdev.brightness_get = rgb_get;
-+		zone->led_general.led_cdev.flags = LED_RETAIN_AT_SHUTDOWN;
-+
-+		ret = devm_led_classdev_multicolor_register(&wdev->dev,
-+							    &zone->led_general);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static void __init set_quirks(void)
- {
- 	if (quirks->mailled)
-@@ -473,10 +800,17 @@ static struct quirk_entry quirk_acer_travelmate_2490 = {
- 	.mailled = 1,
- };
- 
-+static struct quirk_entry quirk_acer_nitro_an16_41 = {
-+	.hwmon = true,
-+	.platform_profile = true,
-+	.pwm = true,
-+};
-+
- static struct quirk_entry quirk_acer_nitro_an515_58 = {
- 	.hwmon = true,
- 	.platform_profile = true,
- 	.pwm = true,
-+	.kbd_bl_four_zone = true,
- };
- 
- static struct quirk_entry quirk_acer_predator_ph315_53 = {
-@@ -716,7 +1050,7 @@ static const struct dmi_system_id acer_quirks[] __initconst = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN16-41"),
- 		},
--		.driver_data = &quirk_acer_nitro_an515_58,
-+		.driver_data = &quirk_acer_nitro_an16_41,
- 	},
- 	{
- 		.callback = dmi_matched,
-@@ -2950,11 +3284,64 @@ static int acer_resume(struct device *dev)
- 
- 	return 0;
- }
-+
- #else
- #define acer_suspend	NULL
- #define acer_resume	NULL
- #endif
- 
-+static int acer_gaming_wmi_probe(struct wmi_device *wdev, const void *context)
-+{
-+	struct rgb_wmi *rgb_data;
-+
-+	if (!quirks || !quirks->kbd_bl_four_zone)
-+		return -ENODEV;
-+
-+	if (!acer_kbd_four_zone_supported())
-+		return -ENODEV;
-+
-+	rgb_data = devm_kzalloc(&wdev->dev, sizeof(*rgb_data), GFP_KERNEL);
-+	if (!rgb_data)
-+		return -ENOMEM;
-+
-+	rgb_data->wdev = wdev;
-+	dev_set_drvdata(&wdev->dev, rgb_data);
-+
-+	return acer_kbd_rgb_init(wdev, rgb_data);
-+}
-+
-+static int acer_gaming_wmi_resume(struct device *dev)
-+{
-+	struct rgb_wmi *rgb_data = dev_get_drvdata(dev);
-+	int ret;
-+
-+	ret = acer_kbd_set_static_preamble(rgb_data->wdev,
-+					   ACER_KBD_STATIC_PREAMBLE_BRIGHTNESS);
-+	if (ret)
-+		dev_warn(dev, "Failed to restore keyboard static mode on resume: %d\n",
-+			 ret);
-+
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(acer_gaming_wmi_pm_ops, NULL,
-+				acer_gaming_wmi_resume);
-+
-+static const struct wmi_device_id acer_gaming_wmi_id_table[] = {
-+	{ WMID_GUID4, NULL },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(wmi, acer_gaming_wmi_id_table);
-+
-+static struct wmi_driver acer_gaming_wmi_driver = {
-+	.driver = {
-+		.name = "acer-gaming-wmi",
-+		.pm = pm_sleep_ptr(&acer_gaming_wmi_pm_ops),
-+	},
-+	.id_table = acer_gaming_wmi_id_table,
-+	.probe = acer_gaming_wmi_probe,
-+};
-+
- static SIMPLE_DEV_PM_OPS(acer_pm, acer_suspend, acer_resume);
- 
- static void acer_platform_shutdown(struct platform_device *device)
-@@ -3344,6 +3731,12 @@ static int __init acer_wmi_init(void)
- 	if (err)
- 		goto error_device_add;
- 
-+	err = wmi_driver_register(&acer_gaming_wmi_driver);
-+	if (err) {
-+		pr_err("Unable to register gaming WMI driver\n");
-+		goto error_wmi_register;
-+	}
-+
- 	if (wmi_has_guid(WMID_GUID2)) {
- 		interface->debug.wmid_devices = get_wmid_devices();
- 		create_debugfs();
-@@ -3354,6 +3747,8 @@ static int __init acer_wmi_init(void)
- 
- 	return 0;
- 
-+error_wmi_register:
-+	platform_device_del(acer_platform_device);
- error_device_add:
- 	platform_device_put(acer_platform_device);
- error_device_alloc:
-@@ -3378,6 +3773,7 @@ static void __exit acer_wmi_exit(void)
- 	remove_debugfs();
- 	platform_device_unregister(acer_platform_device);
- 	platform_driver_unregister(&acer_platform_driver);
-+	wmi_driver_unregister(&acer_gaming_wmi_driver);
- 
- 	pr_info("Acer Laptop WMI Extras unloaded\n");
- }
+base-commit: f09fec5a32d43dd3f9e32d531d05422a9f6191d0
 -- 
 2.56.1
 
