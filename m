@@ -1,69 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796300117;
-	b=2Ya+vYW8Iyu+N3iRonDaiBITFF/8ITEyLFB0A3i9Y+guXuAANzDAlp2/MoowZq/lowJw
-	 nA2xoXyCl/79874SJ6sznvX++9naDDxRmKUxEfdjE9J+ydMyAvD1eKzX38M/QuAAEnRKn
-	 78JtMv9598Vp7lGGH3WE+e2sgB+naNXnl0Ikv7TbvM93GERyoeI9G9tYu6IvpHvpzc7RM
-	 gYvgZI6toe6Sct+GmRZtcIjBK9L2jiKCy54at+KHB6hBASIAUrBxWuQGfEo2sfGNlFHz5
-	 /IkcquiQWvfWG1z5ggll5vQqSf3Bd37i9oFhYf7JjajyLlQ97whLFw8edIeRTm0xMpQ==
+	t=1796302258;
+	b=l2KUGbKfeTgMXtAmZnWx606f1jwCh9/8MpYJMbALtPwz5qO8j8aFlQBD2shJtO0s91p4
+	 B4Wg3PoynhNeErjWdek4xW6JiAHoZw2gqibjVz/9uyy7ItrJBFVWnYUGpKvNRrxxPTJPF
+	 JEnJMGUmBFmhRytOT4NhKkzGdQBCHkaEVgs7puEM8yaOctEI6XvnSpxemk4/QzdkdQp3M
+	 9vrc58NMaF3E/DslP3deRC1zVWx8GdkESiELKs2NNlKfjoakeJCMgNzFGzSP1pDvwbLIb
+	 FDSplXx4hOifZ20WvncbSrZbwmv8KhPwzHavZ88lU1n3TkrlpMjbsosk41qfwxI80OQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302258;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
 	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=WRzjpFywgl6Ge8XlcCaQiVcizMDsvGX957laN755QCY=;
-	b=n7WpKiFaRRzS6oKLBBaksS/fSEy7sYiN9XZ/QVrupQXDGgWc42AU8droewVPEliz+jdo
-	 TifipUIzbBS9GeaPQaYHOW0jlHH+Ar0FS3EP5r/DxxT6seL9qZzMuRqW539726+4DirwB
-	 mWTt9PayOYbSq0d9lCCxLTXI7bg33oGFL424btj9wLIoydqLx44LSbSIK0Hdw8xdalGX3
-	 LqnBLbbFnNUlmWsrA9ri3sh8z4usKoZrDJcl2dI7LtROrad1sSiKJMzuDucpwhHqv1Scd
-	 hIe9DLSRLxd7DkeUfJfWZBa1zyX6yVLUwCt4BZGc9J11uElummkwy7ojSYPIVnSTHXQ==
+	bh=rDTwPQZKCf47wiDOc7MTqVughnJcZ5rklhzS1i/xDX8=;
+	b=Kp3k1XJXmvqc3CP7jAtd9o8mYFhLm2SaRd4Dk11p5djqzsdbLuHNogCW2BGCZGWr2pKy
+	 BzlJwr9kAr7/ujU1xoCJLk3clsAjPomirhk1slCVqFOlAMfYKfiLjTBnyAe8HPn/tIvdv
+	 z+knMmdoOh95geboaDeZuwwT8tdxQI07fd9V4qVQTbAQYoF7C8hsQEnAsKHeDxC2ibq5g
+	 yOgH+YU24tavMM0VcT33Z2WFaXaxWvobQxDq3o5jrpt9UkpcaDQ/fvnIPToUwO/KyWxXR
+	 VyikybFWX+YVD6yL1FieJBqgkfNkrMtHcziFLn/VzkZ7NuvHj4BRGQUXnTPesr1PYQQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=c1FOLV5f;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=B7temkme;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F28606A69D;
-	Thu,  3 Dec 2026 12:15:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1F28606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA7D606A32D;
+	Thu,  3 Dec 2026 12:50:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BA7D606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=c1FOLV5f
-ARC-Seal: i=1; a=rsa-sha256; t=1796300100; cv=none; 
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=B7temkme
+ARC-Seal: i=1; a=rsa-sha256; t=1796302244; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=B1666Vm571J1zOuatFtZFMAOUdYyNGkIx9wo46A5TT2KszUOeoyTxfsD9uphoNuQZD8oJg9NyxVRiBlSk3b06VhmmQCOI4qmjX+b220ohO3mncbaELrzEKZEcrIibqkI7QhkzjN6QQ4Xf1HMaB7bAnmAlElDKePXjwPjnT2lDgI=
+	b=GrYSrB99UDQVOdgP64g6AR3/rXI72dURGOo9drjVY867OfWTn+Mj2evMphXnsojNw0AR0+R4sAG2W3XPGkVG8AmYhEg5Bw8waJ4Df+XCGg9KDzhnMmaMWdez6NsLNhSrPNZhua5uA2r+FMK/Tt4ge74SE8Qx82cg4JhES/0/JJI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796300100; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=WRzjpFywgl6Ge8XlcCaQiVcizMDsvGX957laN755QCY=; 
-	b=SP1p6Dl7jdSmoxafnrx9YJWECep9wvtg1ryDj7r83xDC6flxPLhrQUGLqFbYKh8HEadUdwQ1AY4/WY9BBm6BpvDb/oJbDgv7Dk0ElWqgykzu+ypYsrYUYDlhn/xsiKVhcx57l09oWJaAKJ9c5eEWrntJNMH3cCwn5ARgb/yMj6g=
+	t=1796302244; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=rDTwPQZKCf47wiDOc7MTqVughnJcZ5rklhzS1i/xDX8=; 
+	b=Q1MNC20LlqoY8bJr/69HKd+13i+sJxFKEvZd9PrhmyTi71+O7ji+6ah29qRvGVM8gOa6lOmlspLc+sTrMPYylQIc+D4WBVSjnFDx87xsf63GEJ7sfuqVarsvqWG46tROqOScYjvZY3klOqDazh396WMD6jGKCnv/S6dZJy07Ww0=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=c1FOLV5fioYZxFqMgEZJ+s2hABhQabO2vYGrGEJlSI8pSUfeXUHwQoMyutYdEmH1CpNX5AFolrxplJ9xZPvAjPcQKxoA9Bk4lrptV1ep9MPj24T1mS70KGGw9kOzZrrxJXEDCYWYYS7zSHPVIU4Trsfu9fpLdmvPSXT676xZsyGvLdXvUW1gC+B2EhV5aLt/kXdnNuVyXAsSe9KkfrTaHOIZ+H4RQir7fyFN/MOW5YRUgGX1WPKX5glyu5xKKOtYgD8DfBbYaKqmIc/ZivLSnfGx/sAL3zHLlLXT94O3B2BIsT3l5mK7MMvC1S+7iS4RFjYHAWuzucbG7xfwkBbWKg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=WRzjpFywgl6Ge8XlcCaQiVcizMDsvGX957laN755QCY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796300097915492.209983859089;
-	Thu, 3 Dec 2026 04:14:57 -0800 (PST)
-Message-ID: <57e94bc61605554f3dafb34bf33b6a6b3d46cca9.camel@rong.moe>
-Subject: Re: [PATCH v5 4/4] platform: lenovo: wmi-fn-keys: ignore all
- Legion keyboard backlight events
+DKIM-Signature: a=rsa-sha256; b=B7temkmeMiq74iOrhDxYk5OrIK8OertAncKceTWF6fIWGjxL53cher9dyhSgFbcEboRIT6JyxrEree7cH2QuBF6qg3blaAZf7okdrlE8DAgGFLMzgx2N7hutzskW6iYrzajlojECr+weI4yuh9OCwzhuwsLEgK2zLoqQ5FxjyTKLZ6I8VNpcfCuex4F0BW/IDwnC0g8rdFl17msy19SWUB6PAa0YfRzYnYIoSaiGzvH1VsYRVosUCGNXfuCq9sPkKefjBXLL2ntJOSzNIvFTw50ehzSvE7gjcRWCcxQddAU33JKaLkh8OO0eF+ZIutvg7CyGmxbP5RvIxP8yne6NBw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=rDTwPQZKCf47wiDOc7MTqVughnJcZ5rklhzS1i/xDX8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796302241839233.05845853113397;
+	Thu, 3 Dec 2026 04:50:41 -0800 (PST)
+Message-ID: <bf894bacb95bbae42d96892a34783302bab5cc9b.camel@rong.moe>
+Subject: Re: [PATCH] platform/x86: ideapad-laptop: Do not warn if KBLC
+ reports no backlight
 From: Rong Zhang <i@rong.moe>
-To: David Cemin <dcemin@nvidia.com>, hansg@kernel.org, 
-	ilpo.jarvinen@linux.intel.com, W_Armin@gmx.de
-Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com,
- xy-jackie@139.com, 	marco_giunta@outlook.it, ciro.pedrini@gmail.com,
- ldemarchi@nvidia.com, 	platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261203000251.1006053-5-dcemin@nvidia.com>
-References: <20261130043245.758932-1-dcemin@nvidia.com>
-	 <20261203000251.1006053-1-dcemin@nvidia.com>
-	 <20261203000251.1006053-5-dcemin@nvidia.com>
+To: Punnay Sharma <punnaysharma805@gmail.com>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, Artem
+ <temmi556@mail.ru>
+Cc: Arnav Kapoor <kapoorarnav43@gmail.com>, Mark Pearson	
+ <mpearson-lenovo@squebb.ca>, Hans de Goede <hansg@kernel.org>, Ike Panhc	
+ <ikepanhc@gmail.com>, "Derek J. Clark" <derekjohn.clark@gmail.com>, Stuart
+ Hayhurst <stuart.a.hayhurst@gmail.com>,
+ platform-driver-x86@vger.kernel.org, LKML	 <linux-kernel@vger.kernel.org>
+In-Reply-To: <CANw-i3kPwm=Evpp8EZJCs4ckUu9v+hbeg6UxKnUZg9DWUnYZ9g@mail.gmail.com>
+References: <20261107140700.16036-1-punnaysharma805@gmail.com>
+	 <43b41d16-499f-b3bb-82f3-ea82f7ea99db@linux.intel.com>
+	 <CANw-i3kPwm=Evpp8EZJCs4ckUu9v+hbeg6UxKnUZg9DWUnYZ9g@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 20:09:52 +0800
+Date: Thu, 03 Dec 2026 20:45:34 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -76,69 +78,83 @@ MIME-Version: 1.0
 User-Agent: Evolution 3.62.1-4 
 X-ZohoMailClient: External
 
-Hi David,
+Hi Punnay, Ilpo,
 
-On Wed, 2026-12-02 at 16:02 -0800, David Cemin wrote:
-> The keymap ignores 0x19, 0x1a and 0x21, which the Legion Pro 7 16IAX10H
-> was seen to emit for Fn+Down, Fn+Up and Fn+Space. Marco reports that on
-> the Legion Pro 7 16AFR10H these events do not name a key, they encode
-> the state that was reached: Fn+Up and Fn+Down report the new brightness
-> level (0x18 off, 0x19 low, 0x1a medium, 0x26 high) and Fn+Space reports
-> the new lighting preset (0x20 to 0x25). The three codes ignored today
-> are "low", "medium" and "preset 2", so the other seven still reach
-> userspace as KEY_UNKNOWN.
+On Tue, 2026-12-01 at 19:30 +0530, Punnay Sharma wrote:
+> On Tue, 1 Dec 2026 at 18:33, Ilpo J=C3=A4rvinen
+> <ilpo.jarvinen@linux.intel.com> wrote:
 >=20
-> The keyboard controller handles these keys itself and reports the
-> brightness on its own HID interface, so none of the events carries an
-> action for the OS. Ignore all ten.
->=20
-> I have no Legion to test this on: the codes are taken from the report
-> linked below.
->=20
-> Suggested-by: Marco Giunta <marco_giunta@outlook.it>
-> Link: https://lore.kernel.org/r/BYAPR19MB229323713AAFB68EC5D8443EFC402@BY=
-APR19MB2293.namprd19.prod.outlook.com
-> Signed-off-by: David Cemin <dcemin@nvidia.com>
+> > Hi all,
+> >=20
+> > Given what Punnay says above about BIT(0) and what Arnav's device repor=
+ts
+> > [1], does the BIT(0) have anything to do with the backlight type?=C2=A0
+> >=20
 
-Reviewed-by: Rong Zhang <i@rong.moe>
+We don't know. While we believe it's safe to assume that (KBLC(whatever)
+& BIT(0)) =3D=3D 0 implies a stubbed KBLC method, the opposite case seems
+more complicated.
+
+Basically BIT(0) is always 1 on devices implement the method (i.e., not
+stubbed), so by stripping it (>> 1) we got:
+
+0 - unknown (none?)
+1 - unknown (off, on?)
+2 - off, low, high
+3 - off, low, high, auto
+
+While it's quite natural to make the assumptions in the parentheses,
+firmware is usually unnatural.
+
+> > If not,
+> > why are we using that bit while reporting an error about unknown backli=
+ght
+> > type?
+> >=20
+> > [1] https://lore.kernel.org/all/20261126073107.765676-1-kapoorarnav43@g=
+mail.com/
+>=20
+> Hi all,
+>=20
+> So, to answer Ilpo's question: on my LOQ 15IRX10 the answer is No, KBLC s=
+ets
+> BIT(0) first (RETD |=3D One) and only then checks the command, so every
+> result has BIT(0) set and the actual data sits in the bits above it,
+> like 0x5 -> 2 (KBD_BL_TRISTATE), 0x7 -> 3 (KBD_BL_TRISTATE_AUTO) and
+> 0x1 -> 0, and the brightness read already drops BIT(0) with
+> FIELD_GET(KBD_BL_GET_BRIGHTNESS, value), it's only the type check that
+> uses it
+>=20
+> Arnav's V14 G2 ITL is a bit different though, as his patch says its
+> type query always returns Zero, so BIT(0) is just clear there
+>=20
+> so I thought of a v2 where the type check looks at BIT(0) and gets the
+> type from the bits above this, but I need your guidance on it
+>=20
+> btw the ThinkBook question from bug 221198 is still open
+
+Yeah, that's the exact reason why this is still pending. AFAIK the
+reported device (ThinkBook 16 G6+ IMH) comes with keyboard backlight, see
+https://www.notebookcheck-cn.com/Lenovo-ThinkBook-16-G6-IMH.859769.0.html
+
+
+According to the Chinese manual on Lenovo's website, this model also has
+an ambient light sensor, which is not even optional, see
+https://iknow.lenovo.com.cn/detail/419589
+
+Based on the information, even if we finally should treat
+KBLC(KBD_BL_QUERY_TYPE) =3D=3D 1 as no KBLC control, a quirk table entry
+would still be required to work around ThinkBook 16 G6+ IMH.
+
+So my suggestion is to take Arnav's patch (KBLC(KBD_BL_QUERY_TYPE) =3D=3D 0=
+)
+this cycle and defer the KBLC(KBD_BL_QUERY_TYPE) =3D=3D 1 case until the ne=
+xt
+cycle to see if we can get more information.
 
 Thanks,
 Rong
 
-> ---
->  drivers/platform/lenovo/wmi-fn-keys.c | 16 +++++++++++++++-
->  1 file changed, 15 insertions(+), 1 deletion(-)
 >=20
-> diff --git a/drivers/platform/lenovo/wmi-fn-keys.c b/drivers/platform/len=
-ovo/wmi-fn-keys.c
-> index dc5749be7d83..3710b2232fe3 100644
-> --- a/drivers/platform/lenovo/wmi-fn-keys.c
-> +++ b/drivers/platform/lenovo/wmi-fn-keys.c
-> @@ -71,10 +71,24 @@ static const struct key_entry lwmi_fn_keys_keymap[] =
-=3D {
->  =09{ KE_IGNORE,=090x02 | LWMI_FN_KEY },
->  =09/* Esc (handled by the firmware) */
->  =09{ KE_IGNORE,=090x03 | LWMI_FN_KEY },
-> -=09/* Keyboard backlight down, up and effect (handled by the keyboard) *=
-/
-> +=09/*
-> +=09 * Legion keyboard backlight level after Fn+Up/Down, handled by the
-> +=09 * keyboard: 0x18 off, 0x19 low, 0x1a medium, 0x26 high
-> +=09 */
-> +=09{ KE_IGNORE,=090x18 | LWMI_FN_KEY },
->  =09{ KE_IGNORE,=090x19 | LWMI_FN_KEY },
->  =09{ KE_IGNORE,=090x1a | LWMI_FN_KEY },
-> +=09{ KE_IGNORE,=090x26 | LWMI_FN_KEY },
-> +=09/*
-> +=09 * Legion keyboard lighting preset after Fn+Space, handled by the
-> +=09 * keyboard: 0x20 to 0x25 are presets 1 to 6
-> +=09 */
-> +=09{ KE_IGNORE,=090x20 | LWMI_FN_KEY },
->  =09{ KE_IGNORE,=090x21 | LWMI_FN_KEY },
-> +=09{ KE_IGNORE,=090x22 | LWMI_FN_KEY },
-> +=09{ KE_IGNORE,=090x23 | LWMI_FN_KEY },
-> +=09{ KE_IGNORE,=090x24 | LWMI_FN_KEY },
-> +=09{ KE_IGNORE,=090x25 | LWMI_FN_KEY },
->  =09/*
->  =09 * Keyboard backlight level after Fn+Space, handled by the firmware:
->  =09 * 0x40 off, 0x41 low, 0x42 high
+> Thanks,
+> Punnay
