@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280377;
-	b=rmWr6ydI5zuCWxipSo76AFIgNOT5jaYF4FT4I1PREEbqhuMOWlgusrYqOhCntBr/EvLY
-	 OpXYnyLATAV1TvFaGjvY9Rf+7zdqcvZgWKERoiXiOUJrxBw6b4jatrBR3nkhs/BgXdSHo
-	 WJPvmGyee7xCtdeNf3B2z7T8pdlqK1rmFkGiMo3SzQyS79sDu0tUFOyOkItbxdni9u5Z/
-	 huad1WN2L7Q5U0poPEB2A6oP6y6yFYk9J6ntikzQxPkCiQJX9TAaR11L+OrR2H47ShIIS
-	 Gpyzr62PUyfFju/VkBfkSchpm95lAMyuNGzQHj9AbBaCzAMob/altoOjgLCUGjqTUdA==
+	t=1796285371;
+	b=NIvHgmuZOCuP6qbMYKskPpxymRg7nGmpm4AHJ5VVMBcXqaUft0y12/lGx+6Ycol4wLQ3
+	 ZNxz44JIP493zr95q50OT19OuGgTbCx/zAwIVMsIzmUG1Rk7I0Y739MkZi/kAK3idgtEv
+	 jQymsHxmlu2Milqw8uS+P/BUpALzJug93hppwbkPlweKxGqFOC+hApwR5hrR+0s3RWjJg
+	 XaH9fDwdFhTYCXmBetqUl/lHR1WE0+aTElGcoEQ1zJDB3nlN/j7ZUHDf8ZFSJBFDbQ6yN
+	 iyVT5vHNuH3P8ZwT3fwZtXeUEyGTMwlMR/LtZD6Nt9lHN9yrJWWsq0sztPW1uM17SiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280377;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285371;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=6cIzkkltnZp13bpSH7qfiht6O2+EiFahkF1kXO/oqEE=;
-	b=AEVPcx92Ov0N6efkTBmLvn/FHwwLBMuqUxvYJB4/bT4bSTpF9/87ewu9q2h0DeYtNNsX
-	 734DlnayGuVMew57s84meDlvDci6OuLgqWtnOz1uRc/Jfg3JN35T0dJML7eHWXWHUPnXm
-	 FGXKYdsPpM1VlmyaCjKhArzGvq0PDv88/dPpGSooyN36XpLJMWyQilry4Kk6Yxyqa8OA2
-	 JTOt42FTAw2jcFFpgTsC4sGYZc6GotZXSBFMbbUtj3ovIhIjEF377i7r8pjl15/riD/Yi
-	 RVyaldNoSdCn6nZBJnOyzFJqCQtMSj4dNeiw7exV/RaW7oEXcUMDzzxz6A7rJ+w3nfg==
+	bh=4qOWiwAXSugL5/IU25UlH/SS/jM2Tnv8vU71JK6p+XU=;
+	b=HVN3/Wreqb8moKcKWe/4KdTrIVaJXI2VvV+fM4WMj6stvL+UWU6oNr7/pvlLLS63rGDy
+	 t+newTS1YJuRj+arYIkth7wrpRl+7nV39eFONeEnI/3KSGZlpCR+GK68Urgf6wVptNG7J
+	 R8FZXOM5SYT5eRu6gZxqpJ7QEJuwpozS6REPfGhYioM0jvuqb34ayBhxdgkk5ZlnaoF8E
+	 KbLj3rAhigLdcEAt5YojMO5Hy1TVeOw4nM6lBHMmN4x4x7yECYGV3MiSHqY+6ThoDs1+W
+	 zE4pCBvgVukf6yZoDpwomu38aAEgioBLRrjtM2mHX3whp/Tp2i6k40ogqbmxfT91nIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=lOAOqTk2;
-	arc=none smtp.remote-ip=109.224.244.121
-Received: from mail-244121.protonmail.ch (mail-244121.protonmail.ch [109.224.244.121])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djzb2dsy;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C325B606A322
-	for <platform-driver-x86@vger.kernel.org>; Thu,  3 Dec 2026 06:46:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C325B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 61905606A32C
+	for <platform-driver-x86@vger.kernel.org>; Thu,  3 Dec 2026 08:09:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61905606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=lOAOqTk2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1796280373; x=1796539573;
-	bh=6cIzkkltnZp13bpSH7qfiht6O2+EiFahkF1kXO/oqEE=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=lOAOqTk2QOd02Z9PcbP9Dqfr6b6szEwiW/MagZe1zEopykfNWGfbmpiukXSmh3lLR
-	 2DO5aLu/lDzcOiGqhRGk+VDLJVc5cHYbDVbGa8u+bqxKE1bpcuTJOYVmh6Csym3CTb
-	 0M6OBff3MgEXGUB/JbCdSw/pq+uNEQePWWwAByJLyZXNNT2RVj2kEUTb1trdx6MoNX
-	 Gte2XlYqwZ5A4MN07EOFyUmLkiSw8bZ52yFiSIwl90Tg5mR5tV16gDdFYj/i0Oz96A
-	 1xSPae4pKbHgibNIrRR2DEXGdarSjem/xFMKwUQbvNa1lqNpSyCTcwxyqfkFRXpBeC
-	 iAULLR0tjjBVQ==
-Date: Thu, 03 Dec 2026 06:46:10 +0000
-To: Maximilian Luz <luzmaximilian@gmail.com>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-From: Sergey Lebedev <lsa.uz@pm.me>
-Cc: Andre Gilerson <andre.gilerson@gmail.com>, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] platform/surface: gpe: Add support for Surface Pro 11 with Intel
-Message-ID: <20261203064605.32265-1-lsa.uz@pm.me>
-Feedback-ID: 113843758:user:proton
-X-Pm-Message-ID: 071a785e9e050220da1ad65482902684193779b8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djzb2dsy
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so458757b3a.1
+        for <platform-driver-x86@vger.kernel.org>; Thu, 03 Dec 2026 00:09:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796285369; x=1796890169; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4qOWiwAXSugL5/IU25UlH/SS/jM2Tnv8vU71JK6p+XU=;
+        b=djzb2dsy2HPU21/qeC6qHW0vSou5Td449N+2pplLF9hTwMC4XgmNeV7FOVeiis7XEf
+         YonO8UB+aBAtjcJiLDh9+QeenRYGGgllpxiGxyRpqepblujzCR596RCOG5/3VjKq3XVv
+         eG6LUv9MO4SJHQ+viUz8sscneBm6rB7knk8Mmi4nZDNlgohoKkEvvua3lzMA8hTfQZJJ
+         94O1yBaxFTuKkna1IwuKY69jIYl6U+ubpNnEY/P8K4jOVJr/Yvf3UYrCqX1EnbGb/JCm
+         7RdAz9B9T8VnJcg0XBly75SSxU7BgAl6AiohMpkx3D8menMxdzuc0Oc8vNOBE7hoza0u
+         9kKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796285369; x=1796890169;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4qOWiwAXSugL5/IU25UlH/SS/jM2Tnv8vU71JK6p+XU=;
+        b=vsVbJcFhEc+IDWXoWgdzD1CxzP9Qb7UHGs6Ukry5aMypNGrn6iyQO4DgHJ1z68YmC4
+         p7On3Wu0cLhp39VoG1xaK7xMdB/1AoGV+V1OG9JXp7hA0yeQSot0Et+u9K8Na8kYf3I2
+         3wXyXIqmedcqouiV+ZAqZ7+M0zm+kKQj1M7zLV8OfWQ413ISCQzjZ346/RKsEza2ycbJ
+         U6wGDrqYh3clbf7dMvqO3dZmkjLywIujB1qrqHv7s3BmIbcKcRe2zBvhX1pvf0dCE58b
+         4VB7rqUQyOGQvCazAnaDDUWpjJODfV72zwlYdoXOIEWqB6QnVJsojVicr62r7mMn+hDt
+         d3LA==
+X-Forwarded-Encrypted: i=1; AL+hErGVPnXZuZILUIHqENnB3J6RhchaExVzNltZ2K53jTARhTqmr9yBLRMRGYH15iKfrsdZu8K/Gyr+qa/h/rP3R1ce+MRz@vger.kernel.org
+X-Gm-Message-State: APuU4Z+koGQtZltf8oT2w96B6rJZa6mM7i/I0GhVVMfbr2sfl/hUdbcU
+	IOEy1OY1y1WGlOopJU64kckaTJZfjQpYNIsoZUvsRkEjMyOitAV7cS1K
+X-Gm-Gg: AZFdTZcMKk7GEzE9p01ELw3xYuqTLHdDxagAdm7v0logqsD/vA1KpZv4FI8TFvIfPmV
+	VTP04q8m5bkrOKR66IYdYQYFqdPTuoHfcpczjJzrTe+92mfT/CYHHlj+WPleiYpogF+YNud0pga
+	wq6kDxZwRDLSIuUFthuc7H4X5B3pCZPKFqG+xYZxHCaP+fcb1it0B0W5VKsmQxCHqO34bE/K5Hg
+	IAMDZUjPboLYCQiENUZp7LaoOaFKNxwMuOU9lUJZP1DPN76yb8yPNZXEaGORWUYFZz8tMdFM/mi
+	r3I7/vKfoOv2qw/bhnxRbum3hObbi2U/YyhSQyMRGRg6JVuSvJZ+9rKbkIG4Lyx2dIxv40uWRyP
+	Zqle+VkloZf1TcR1ex6dzfEGzxc0syU76p5U2okTGwWVDkmjO1OJHFaFMSsgWOhFNU5/4Fm226d
+	v6lKhbHKtsvQfSDL/Y2yYr2SVE5qu7QuFsHK0iorvqiCX8Rzf2xxznfKT3l8fxToCGzToHkAA29
+	5NLoTJr011s6Lw+X+iBXweDi1dtftw0/UiTExrg6yRCeDkxgkCABW7GhP/q5yuwEYm7xodj1b1j
+	jqGRaRu5xI/v+Bg0pZaq1uKRtfpoRhDyaDOHfIU=
+X-Received: by 2002:a05:6a00:12e4:b0:89e:9d69:c0bc with SMTP id d2e1a72fcca58-8dccc20c885mr886947b3a.27.1796285369563;
+        Thu, 03 Dec 2026 00:09:29 -0800 (PST)
+Received: from dell_v2_final.eml ([177.2.22.201])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87334890csm23430949b3a.33.2026.12.03.00.09.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 00:09:29 -0800 (PST)
+From: Haoran Wang <haoranwangsec@gmail.com>
+To: Pali Rohár <pali@kernel.org>
+Cc: Mario Limonciello <mario.limonciello@amd.com>, Dell.Client.Kernel@dell.com, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] tools/wmi: dell-smbios-example: fix 1-byte stack buffer overflow in find_token()
+Date: Thu, 03 Dec 2026 16:09:21 +0800
+Message-ID: <179628536137.12336.17075012915006817243@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -62,71 +94,79 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Add the lid GPE used by the Surface Pro 11th Edition with Intel. Its
-_L2E handler notifies LID0; without this entry the tablet does not wake
-from suspend when the Type Cover is opened.
+find_token() builds sysfs paths for Dell SMBIOS token files with sprintf()
+into stack buffers sized to the formatted string length but without the
+NUL terminator, so sprintf() writes one byte past each buffer.  The paths
+are built from the compile-time-bounded token_sysfs literal (46 chars)
+and a __u16 token formatted via %04x (always four hex digits), so the
+formatted strings are 57 and 60 chars plus the NUL, a 1-byte stack OOB
+on every invocation, regardless of whether the sysfs file exists.
 
-Andr=C3=A9 Gilerson found this GPE first and carries the same entry in his
-linux-surface kernel:
-https://github.com/AndreGilerson/linux-surface-kernel/commit/c0c80569eaa0
+Size the buffers from the inputs rather than by magic numbers, using
+sizeof(token_sysfs) + sizeof("/XXXX_value") and
+sizeof(token_sysfs) + sizeof("/XXXX_location"), so the length is provably
+derived from the data.  Replace sprintf() with snprintf() bounded by the
+destination buffer size and check for truncation.
 
-Signed-off-by: Sergey Lebedev <lsa.uz@pm.me>
+Fixes: 9d64fc08f6fe ("tools/wmi: add a sample for dell smbios communication over WMI")
+Signed-off-by: Haoran Wang <haoranwangsec@gmail.com>
 ---
-Tested on the Surface Pro for Business 11th Edition with Intel, Ubuntu
-7.0.0-44 with surface_gpe from v7.0 plus this entry. The SAM's own wake
-sources were disabled for the test, so only the GPE could wake it.
-Without the entry, opening the cover did not wake it from s2idle,
-although gpe2E counted. With it, the open woke it: "Triggering wakeup
-from IRQ 9", "ACPI non-EC GPE wakeup".
+Changes in v2:
+ - As suggested by Pali Rohár, derive the buffer sizes from the inputs
+   with sizeof() instead of hard-coded magic numbers, and use snprintf()
+   with a truncation check instead of sprintf().
 
-Tool use, per Documentation/process/generated-content.rst (Assisted-by
-tags in commits were dropped in 7.4-rc1):
+ tools/wmi/dell-smbios-example.c | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-* My contributions to this series were prepared with Claude Code
-  (claude-opus-5-5); work by others in it is their own.
-* This replaces any Assisted-by tags in earlier versions.
-
- drivers/platform/surface/surface_gpe.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/drivers/platform/surface/surface_gpe.c b/drivers/platform/surf=
-ace/surface_gpe.c
-index 60c19283c79..04de8644102 100644
---- a/drivers/platform/surface/surface_gpe.c
-+++ b/drivers/platform/surface/surface_gpe.c
-@@ -27,6 +27,11 @@ static const struct property_entry lid_device_props_l17[=
-] =3D {
- =09{},
- };
-=20
-+static const struct property_entry lid_device_props_l2E[] =3D {
-+=09PROPERTY_ENTRY_U32("gpe", 0x2E),
-+=09{},
-+};
-+
- static const struct property_entry lid_device_props_l4B[] =3D {
- =09PROPERTY_ENTRY_U32("gpe", 0x4B),
- =09{},
-@@ -192,6 +197,15 @@ static const struct dmi_system_id dmi_lid_device_table=
-[] =3D {
- =09=09},
- =09=09.driver_data =3D (void *)lid_device_props_l4B,
- =09},
-+=09{
-+=09=09.ident =3D "Surface Pro 11 (Intel)",
-+=09=09.matches =3D {
-+=09=09=09DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Microsoft Corporation"),
-+=09=09=09DMI_EXACT_MATCH(DMI_PRODUCT_NAME,
-+=09=09=09=09=09"Surface Pro for Business 11th Edition with Intel"),
-+=09=09},
-+=09=09.driver_data =3D (void *)lid_device_props_l2E,
-+=09},
- =09{ }
- };
-=20
---=20
-2.54.0
-
-
+diff --git a/tools/wmi/dell-smbios-example.c b/tools/wmi/dell-smbios-example.c
+index 1f3e7ab..ff2d400 100644
+--- a/tools/wmi/dell-smbios-example.c
++++ b/tools/wmi/dell-smbios-example.c
+@@ -26,7 +26,7 @@
+  * application they're hardcoded
+  */
+ static const char *ioctl_devfs = "/dev/wmi/dell-smbios";
+-static const char *token_sysfs =
++static const char token_sysfs[] =
+ 			"/sys/bus/platform/devices/dell-smbios.0/tokens";
+ 
+ static void show_buffer(struct dell_wmi_smbios_buffer *buffer)
+@@ -52,15 +52,16 @@ static int run_wmi_smbios_cmd(struct dell_wmi_smbios_buffer *buffer)
+ 
+ static int find_token(__u16 token, __u16 *location, __u16 *value)
+ {
+-	char location_sysfs[60];
+-	char value_sysfs[57];
++	char location_sysfs[sizeof(token_sysfs) + sizeof("/XXXX_location")];
++	char value_sysfs[sizeof(token_sysfs) + sizeof("/XXXX_value")];
+ 	char buf[4096];
+ 	FILE *f;
+ 	int ret;
+ 
+-	ret = sprintf(value_sysfs, "%s/%04x_value", token_sysfs, token);
+-	if (ret < 0) {
+-		printf("sprintf value failed\n");
++	ret = snprintf(value_sysfs, sizeof(value_sysfs),
++		      "%s/%04x_value", token_sysfs, token);
++	if (ret < 0 || ret >= sizeof(value_sysfs)) {
++		printf("snprintf value failed\n");
+ 		return 2;
+ 	}
+ 	f = fopen(value_sysfs, "rb");
+@@ -72,9 +73,10 @@ static int find_token(__u16 token, __u16 *location, __u16 *value)
+ 	fclose(f);
+ 	*value = (__u16) strtol(buf, NULL, 16);
+ 
+-	ret = sprintf(location_sysfs, "%s/%04x_location", token_sysfs, token);
+-	if (ret < 0) {
+-		printf("sprintf location failed\n");
++	ret = snprintf(location_sysfs, sizeof(location_sysfs),
++		      "%s/%04x_location", token_sysfs, token);
++	if (ret < 0 || ret >= sizeof(location_sysfs)) {
++		printf("snprintf location failed\n");
+ 		return 1;
+ 	}
+ 	f = fopen(location_sysfs, "rb");
