@@ -1,96 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288414;
-	b=gDekaNaJ7yXKyTw3ZSYWPFC7jaGs5SefG3aKYBfHrc3A8YTRTcXUmZmP4d1JsT6Edtom
-	 kfvEmO1iEr7cAG1HbSA6mRFmbNohQDS6M+P59i22LlEriqKqKRuze+WnMwISqeai8QuAV
-	 IL3HtitQVjhLAJPV9M6FGcZoIqIO4OP7wvkyBs8seexLwj/mhwSQeMN3MVzmbZQ+ZRD2E
-	 3d5kynREDYwzgdnr38nT8++nSmMmQEfYImwbGSbxakqdetNEgOgUDfvM5ZfkT7s9lOTAw
-	 RDwa8X+qobanz7hRctkaoQc72Xo5BF5suwPg6AN98exxUqNA0IPhKxsaKSKPU4/k5TQ==
+	t=1796292669;
+	b=Exgn8IMO6UJXfHkwyqD6y0zzWYgWSJFgPil0V2XmLdAEmukexE3uOoojAP9w5BcUebCr
+	 1dBRM2tKJZnHgsYg1x2k9sdlETKAT8C+uwud/maDxevz8chR0KzyOcgZqqUEcllh2npa5
+	 bijz1F8z8P4PRlJqy7j69Ou5x/n42Q8tmzFeAlWwONnhs9WxzSMODQ16PJOCWGcBHCqir
+	 EDgH0LLnq7JfXM91LzNr06IOpkFZwKZIoFCSd/8MeX7niSyBrQ7Ep1T+wud2gHwkwATWQ
+	 HbjgCoDmdVAL8a+hV9cGXzJQBfnaSr+D1g8FoVn/6Ub4RTs/8HB4dRFtcxrJh5gK33w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292669;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8p+g0JcsfL3IIWjD4oWN0YVfTIJDslebiiZFRNqZZnA=;
-	b=gjnYki9BFMHI5ZQqnvE9kmnsJtS1Pm/xSmOrRQvjqtV8WUDXKdjfQlzpRtx4hiSTLHpE
-	 lHVmHtGlgtIVYp7gvIDqmLE8H5DZp2ktDPFI0gvMHbt6CWyDIk9raurUcGDMaH+DeyzBa
-	 cMwBa4NaIcXSTpBq4xrvPQ1jH50yXH0RQs+ojy5kqkPdOediHLhdtx6Vqy8ymeMoj1jTS
-	 vSTes0nuE233p/NdGE8/AsKQvLbI7GpEonQ3Fy4aNR6XVVtQzVlPqXjWqM3VHhwPMeP0+
-	 WPdj4fveoSPeGODOpSIww4Of8LDD6GI08lk8Jw8LNfA2zJw3m/7P3azst2N13z2l8wg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=QLAQJCQTisj0BwBsiW1TG6xP1MHNZlBJwyOliWMI/6w=;
+	b=2xWdrhyXoZ2fH6AYVvAcVNbk+zSBeJKxbFnnUj3jeFStVCoTcbLpNCvItcNX2kSQmrZA
+	 BeMdvHDF4V7gaJQ4NrkiuFM3XMa/JVIhf0grKmhrFk5QP1WX0NNS/eKdyED4rj7Ip/RV/
+	 KqL73TsnNt0nJ4eZIU/2FH+BSyiiheurnq7/tAGWW9MtbMZtgAuchhvWFGzXdtHnMfPQx
+	 G5R2lGTD21Er+GbZPnlhS1Oq8vtIKeigYftSkT5yBl8V9xUlIAfiLKzVAl2tyinfK5R2m
+	 L697PqvDG7z2AFTxJKBcORBRt5ibuDUXOKnmg2t8MBCcxP9xgan6qPsgYZCvoWfIQfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=deMdYrtr;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mYvzGOse;
+	arc=none smtp.remote-ip=209.85.221.175
+Received: from mail-vk1-f175.google.com (mail-vk1-f175.google.com [209.85.221.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5762606A339
-	for <platform-driver-x86@vger.kernel.org>; Thu,  3 Dec 2026 09:00:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5762606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757B6606A32C
+	for <platform-driver-x86@vger.kernel.org>; Thu,  3 Dec 2026 10:11:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 757B6606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=deMdYrtr
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f04bea9a93so124239095ad.3
-        for <platform-driver-x86@vger.kernel.org>; Thu, 03 Dec 2026 01:00:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mYvzGOse
+Received: by mail-vk1-f175.google.com with SMTP id 71dfb90a1353d-5ed2f163a2fso4517204e0c.1
+        for <platform-driver-x86@vger.kernel.org>; Thu, 03 Dec 2026 02:11:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796288413; x=1796893213; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8p+g0JcsfL3IIWjD4oWN0YVfTIJDslebiiZFRNqZZnA=;
-        b=deMdYrtr8CsN3mm47qwb3fWP8Xb7oQxrW7R4mneqrihQuFZe/pV4zZx5I/ptM8HGIc
-         ZCMENZQ1RWpBtrs8SXgHDrD1YlNAJ8XOwvsVKe4JOkCPdxMoTo38onL7Wzdyd9tffir1
-         HSmO9hIKz8E3r+SDIdbKKNrCOaYG+x9MHYS59IVhIkIIBiWdJGmjVhFfXPQ0o9wime3a
-         LbMbb/HIZrf42sceETz+F/N0jH+FXfM8QzxzubFPOjNckCQWMfiimyOOJHCIx2LFU7KA
-         xGx8TxMOukC3TxJtRGqwOSFxMSwTdgF1OLhQ/1VV6IRtDv+hXjS88LYPVzpoouUjUtpZ
-         a4vg==
+        d=gmail.com; s=20260707; t=1796292668; x=1796897468; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QLAQJCQTisj0BwBsiW1TG6xP1MHNZlBJwyOliWMI/6w=;
+        b=mYvzGOseQDaJaylTxs1EIAOXMKuCdXUNwcRPljOQ4dQogR3KAmOn2fivvg2RlfeYoH
+         qgrQ+S8M+2/y+gN69scnX3sqRSBYVrcrYqKXdgv5/KoMzZ5iBcmpzjQAY7Ymi4tabanM
+         QnqI6Ilty3nd5RV4zA5MRb3u09ECSnWX/a99IZeqKvWmOYnAVgd4HUKXHFC3r9+O5eqk
+         Y0y89+j72evzLYWJ8EyBmjc0L+JGx/71pXvRA5GcwYeAasSAQSC5v/YuNN4zG9cmauY7
+         aujGLZsEorirGAlos1AF1H//d1pD5JPL9l6XLqWcoiLjigOQTLYzjlH2CJs+OHRh9ryt
+         6iuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796288413; x=1796893213;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8p+g0JcsfL3IIWjD4oWN0YVfTIJDslebiiZFRNqZZnA=;
-        b=Cv0tFIn8tSElJCM1Gj47pukFAZK3kTAr7IOOELvq2SnBhNmPSTYQTPsVTCt0L9iP0A
-         9LhFM6b5/Iy7PBxjDKqAh3yeoSEEg6Y3NQwru32cG7Ov01L7smxQeRgVyJlSgrLKKyBY
-         lD6vIBiV7rO7f1VuyLZI8ngewmYWqa9ioq24uh/QgBKxDHKk996EfmW4jdTUbHxeQc14
-         BB4Fy6/QUTBB6J5LE/nF7aleRYCFX2bmmMZljcxekRmpHMjVaQkJZoeczG2aFNaWWKzW
-         rsYbzn0H2q2r+iHAb5FphRG3JKqpTTrzj4DtUPCWi6gu3VuxvEd/BxU9oOkDWxT9U7d7
-         bQ2A==
-X-Gm-Message-State: APuU4Z83VtLVJzgoIy9GVYDYD60jkwqmnfAeFBbXdpC6DgnicvDxj4LI
-	VBYODXMuoC2SqnZMNdHmP/lmn8LIMQtt1HP5f9H1wba9KW7OelS919Wtw/t12jaGjhkU3Q==
-X-Gm-Gg: AZFdTZdEWcAB66Cui966iVb8PtSZ2IO4Yv92Vzknb+yrrg0p0DLIkGK/jAZFnRWcZJd
-	jJpXLSVQ6bMIVIunpmzKRWMrfJt/HWB7v2MQKPhXbonInjmozFLEajm5Z+CGAjjWj9DWKknxaXk
-	kvL3N8ceTetz+rZ4m93bSkltUctGZCkyxJrbDB9bTkYPXDYkW7fz3x3j9ZhkuejN7eJJSVgYuko
-	ue7D/GETlVsRLijmWGp5xssAgQcKR0n6+UGtqCan2nJCZ7aoSKgyAGOs+i/AHfRJ5yDmT46sOHZ
-	VVbWVCRKZn8C3yfTIgw6yc3l0hWh5LVAnKQ5UoUhrWn3HvH6cA5wO4+AXxEAXA0hCarv4Py5jBu
-	EZjgu9wiAT+wr7+hGfkLc80octsmph3A3vkwU9ZwFsUqIsHQQm3jvP3qvsuszICdn3XaHii8rT9
-	xqzjxQD2roZUCu5QlPCfLbgpVxCZ76evncjJAeFpBrzmtIl4HHJTonUzNk3RgNRVX3Oft4msu9P
-	CEBhIdDgL4Kx45cxVoroV5jJgCqZ9VbuHcgna1TpLI3G39b9W0WVFY9zyD5dtlB2oWGXyrvyLOh
-	TZ8vj9mfptdRrjkUUQfmTOTnm4pppvaSIaZmfrqJtGysQuDkTbu+Qr1ZEE1h
-X-Received: by 2002:a17:903:984:b0:2f1:7ce0:9f41 with SMTP id d9443c01a7336-2f17ce0a08bmr47797285ad.35.1796288412908;
-        Thu, 03 Dec 2026 01:00:12 -0800 (PST)
-Received: from localhost ([112.204.100.142])
-        by smtp.googlemail.com with ESMTPSA id d9443c01a7336-2f03f147a9esm213845645ad.72.2026.12.03.01.00.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 01:00:11 -0800 (PST)
-From: Alex Yeo <alexyeo362@gmail.com>
-To: platform-driver-x86@vger.kernel.org
-Cc: alexyeo362@gmail.com,
-	zepwu@foxmail.com,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Kenneth Chan <kenneth.t.chan@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 2/2] platform/x86: panasonic-laptop: add CF-SV1-2 platform_profile entry
-Date: Thu,  3 Dec 2026 16:58:55 +0800
-Message-ID: <20261203085856.1005881-3-alexyeo362@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203085856.1005881-1-alexyeo362@gmail.com>
-References: <20261203085856.1005881-1-alexyeo362@gmail.com>
+        d=1e100.net; s=20260707; t=1796292668; x=1796897468;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QLAQJCQTisj0BwBsiW1TG6xP1MHNZlBJwyOliWMI/6w=;
+        b=qjT624vdQoS57EhlwWRcB2n5oPv6+z54vp5lsaD9rguiv+541g2xsixPX5dS88Twic
+         F76ZyZAsj0lwl3WuYbXcR23B1L3t+0IUd/CJ0h5+ORPy84ot7ePkSnlGPE6s5nEBVHDT
+         EGUrazUdv9eg6jMblLewNWw1O2IZKm/Heg6jW2qixLRm+nQQIsjGZMhsbbmjnxCi6sbz
+         6w8/HIZocxz14aIFnAHX8fNVjB6+UCFyEhANlgH89vgzpguZxtGMAK/E9ZiOO43N58yw
+         k6nT8vu1QxJhCpaGy0lKkVLGMNDWTmpQfbRu/7ZvV2z4ctnP++SHcLe7OPHuiFuX3nRo
+         7p0w==
+X-Gm-Message-State: APuU4Z9EKVmFiTJ5aufrabmwH07yfW8+O06pcsEwrAEL3IV+P0d2JSGZ
+	nPQ36g4bwobLas8UmXBT7ZYqpRtPu100O24m0cMVYW3C2bWBqfPm7PcG
+X-Gm-Gg: AZFdTZdSeuiZoGpz/YeKn5AE2aZssj5TBRhElfxUMtljgyY3tzbZJ//sGjmIlB8Z5SE
+	+KTO2JtriiZfIdM6aEMPb7PDFX8gzoOhniloL4NIW6H2UgHXWAMa4+Z4NcaZHOB4Q7jiHSbES83
+	/z+Vtm3uClIuykoRmkaR65s0vo9nOz4lqTzXE58aRRyxxp9RS0h2kb753ZFhGm+d3hQVAkY1iLL
+	lGt47G8l2NgdgYdvlZMosYHwfTbsssvqT2bFdRz9mlJaaiFMASRTV48NhALpqCBERXuiCJe4Z4A
+	v0rW8WfTbf5wXbFei7x1fiSYcYS60/br/wGlSdk6gUYU7GQR4ZlqC2YQeNuYcYdE7uUTOVEigGm
+	HWLrluae0Z42aMa2sPIujTwQElKdJlf+hHHhQrrKeKJkoxDfDX3rC/E/m5KrWUb+DaB8lRxPZhi
+	p+9F3XYW+K/CVDCgA8kyIFKhN7cigYNkrxsaqXYVO7NMjDVeXowiCkVjOLO1MUkRS5hqwSixrg8
+	cBbiMJhzMJ2tbaqmyMs0v386IUUDFWs/BzXPRtTQlW5YYUrBkY0s7kRP3BpIIaz3ObdIKzTtG4K
+	J1d3Ju/dKBFFG5+gS/DH6oHHMoq/towoCjnElEmNRXDjASS5TY4fSQYS9kHFmeNs7xws4UYrKw=
+	=
+X-Received: by 2002:a05:6122:9003:b0:5ee:b4a:681f with SMTP id 71dfb90a1353d-5ee8af6c710mr27868258e0c.20.1796292668398;
+        Thu, 03 Dec 2026 02:11:08 -0800 (PST)
+Received: from [192.168.60.6] ([207.115.103.98])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b653081sm41766295e0c.16.2026.12.03.02.11.04
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 02:11:07 -0800 (PST)
+Message-ID: <16f69d1a-5954-4240-bbf3-8c3d0b2ea50a@gmail.com>
+Date: Thu, 3 Dec 2026 18:11:02 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -100,59 +91,50 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v4] platform/x86: panasonic-laptop: Add
+ platform_profile support
+To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org, Hans de Goede <hansg@kernel.org>,
+ Kenneth Chan <kenneth.t.chan@gmail.com>, LKML <linux-kernel@vger.kernel.org>
+References: <20261025191300.1259541-1-alexyeo362@gmail.com>
+ <5e490faf-8a52-cd3a-8e29-24b9f0bc0215@linux.intel.com>
+Content-Language: en-US
+From: Alex Yeo <alexyeo362@gmail.com>
+In-Reply-To: <5e490faf-8a52-cd3a-8e29-24b9f0bc0215@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Wu Zhipeng <zepwu@foxmail.com>
+Thank you for taking the time to do a review.
 
-The CF-SV1-2 exposes the same CEFM/EPLE fan/TDP policy pair as the
-CF-SR4, with the same boolean mapping (cool = active + locked, quiet =
-passive + locked, performance = active + unlocked), so reuse
-quirk_cf_sr4 and add only a DMI entry.  The remaining combination
-(passive + unlocked) is reported as CUSTOM by get().
+I have submitted v5 here:
+https://lore.kernel.org/platform-driver-x86/20261203085856.1005881-1-alexyeo362@gmail.com/
 
-Measured on the unit (BIOS V2.00L24, i5-1145G7, EPP=performance, turbo
-on, no userspace fan governor): the TDP toggle is the power lever (~10 W
-locked vs ~26 W unlocked) and the fan toggle is a temperature lever at
-essentially equal package power (active+locked 9.96 W / 50 C,
-passive+locked 9.95 W / 60 C, active+unlocked 26.32 W / 84 C).
+> Avoid "This patch/implementation/series ..." openings in changelog. Start
+> with:
+> Query the firmware ...
 
-Notes for this model, because they do not generalise: the SEFM curve
-bytes behind the boolean differ from CF-SR4 (0x00 cool / 0x05 quiet /
-0x02 in S0i3), EPLE/SEPL select an IETM table PL rather than a fixed TDP
-cap, _FST[1] is a fan setpoint and not RPM, a nonzero TFN1._FSL override
-masks a profile change until released, and the EC boots at CEFM=0 /
-EPLE=1 (active + locked / COOL).
+>>   - Used DEFINE for driver and platform_profile device name
+>>   - DMI quirks restrict support to tested models
+> Drop these 2.
 
-Alex Yeo confirmed the cool/quiet/performance mapping for this model on
-2026-10-26.
+> These two are overly verbose in the current form so try to shorten them.
 
-Link: https://lore.kernel.org/platform-driver-x86/20261025191300.1259541-1-alexyeo362@gmail.com/
-Link: https://github.com/numuly/cf-sv1-2-platform-profile-evidence
-Signed-off-by: Wu Zhipeng <zepwu@foxmail.com>
-Signed-off-by: Alex Yeo <alexyeo362@gmail.com>
----
- drivers/platform/x86/panasonic-laptop.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> Write all these on the list without bullets points into normal text.
 
-diff --git a/drivers/platform/x86/panasonic-laptop.c b/drivers/platform/x86/panasonic-laptop.c
-index 06b45043d81e..cb0b9bd49e38 100644
---- a/drivers/platform/x86/panasonic-laptop.c
-+++ b/drivers/platform/x86/panasonic-laptop.c
-@@ -332,6 +332,14 @@ static const struct dmi_system_id pcc_profile_quirks[] = {
- 		},
- 		.driver_data = &quirk_cf_sr4,
- 	},
-+	{
-+		.ident = "Panasonic Corporation CFSV1-2",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Panasonic Corporation"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "CFSV1-2"),
-+		},
-+		.driver_data = &quirk_cf_sr4,
-+	},
- 	{
- 		.ident = "Panasonic Corporation CFQV9-1",
- 		.matches = {
--- 
-2.56.1
+> We generally don't describe algorithms as bullet points, using LLMs will
+> easily get you wrong when it comes to this so you need to pay attention.
 
+This has been rewritten. I have reformatted the commit message into 
+shorter 2 paragraphs. I have taken out those 2 points regarding DEFINE 
+and DMI quirks.
+
+> Can you send v5 as a proper series. As the other patch was posted into the
+> same thread, my tool picks it and not this one.
+
+This has been done. The first patch is the platform_driver and the 
+second one adds support for the CF-SV1-2.
+
+> And why is this still RFC?
+
+This has been dropped
