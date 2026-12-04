@@ -1,77 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389910;
-	b=xlkecpyWqra7TBsBhzb+M2iBeovpmnIK8Sfy+pr8lGVJcx3i/V6/pzqtBvzC+7+/W0vJ
-	 ZBHWSRDGzwN9CSY6vzB128ufW9QxwRu3bkxYKb3lV8z8eMmqtlmQJLO9xSIMKE+Tf8EtL
-	 1Ye3Atb7NJEm05vZe7ErOoKOQVJdAUdhbm8LTyzvCPE9I10Mr2IVU23TNi/4sdbZEWMui
-	 bDPAm8YTK62hBFo/lGzLs4LKGT7+PGhPUykh/YstXHpvp3TWULJbdzKbFKmNzd9dwbLPR
-	 e0Zi+7yfXXhzGOj8u1Oey2PeQa6Onc0bau1ef9oZb1lVJk/1dyfVwBDoRvBJacwDSdw==
+	t=1796390144;
+	b=yt7DYdu50jfXg7AILmZ2ykwFUcytDvaHnjHJeWdMiuxG8qP9MrP8FsXWoFHnT2iq8peW
+	 ++cWqaFoI+jaxPqs9BIcf0kBf21NpW4CpjT5dgmRPtARRHO6m3Jqgg69khZoiUyJIGwOn
+	 SpZ6S30zu+Nj/jqd24TgJJI8W3P5gNQ7RNpZMf3hTAwXcSyviUYz8/BAdByaaO8vH7N97
+	 4bMpMLUkov617J1q2kAqW2vKA5MGbMmr7fDgVv2AelY21DNZkX1BRNrg1lGPzN2+5F8Zw
+	 xCxl2jefnqM2N3G2NKcAVH8alttZlguqamgrs+jfbW3iN54/gehLNqQO0Q2B7ZJH3DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390144;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
 	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=EeOHVXEqj2QirHNTo0IBKyjj8Tpb29DB6M/96JzsVeY=;
-	b=Aw4RYgSYwZk7ufe+D1BNXeUTxiLFHE+2SdoYstbyqrRgSV6yYROE1UDj4PElekR/aOmo
-	 Pqy+rYxcKuWyDghJaLj0/zHQv+ronZLMdMKZgW/T/+/wBlyQHfCTMoQ5MhpKXY+CNag6z
-	 N6FoHdmwRUTBt6BC1IBITshu6n/oU2+iB6OcTCcBKnoiIHsn5ju9sCCygLi6NgnjE+A85
-	 8fz2rvdragKcOprkU7buXmAxbKjD3D70xqzt1/BsUCq2LCkMrkmmtPGyMRbKMVGt8Qcf/
-	 nDMqAA7XAHUMsIpeZhpErZ+r8IzOI91jA9JDYq+D0WaF7iiEJM+q3RSTRNsoatowlTA==
+	bh=XaEaGUx7Bazpu8z7lNpXI5ehQGmxmE0toDS0iib5Ae4=;
+	b=ikd5jIdjLDyBJN3bNEkcvrfsDZl3E+rAgeNubuGjf3Tv3jb2QsAyao03I5wqUX8fWMYM
+	 Olh/2BTwXDjee86FY/fLTT+Ru/hB0QOYjcIJblNjSoThpHxr4SNosH9D14+k59fZ/4ZkQ
+	 SbcklvXwbJK1V8dm67EV0rX9lrrq5VW/alXTf7epJA7thVnsU3FePpWbP9gZ7F+bclTb5
+	 Q4zz7zfCDbC7TJpb59bnrwKhjRB2bt9sv5Nt0YAZxDG8xtvi8DIaYzDwpdhHow13FMj88
+	 YhFedkYyEnKARZzJJZOV7fBksJGPCKnZFAKY6TIF8YAD1rOC+MGlzHazaoop21lHawQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dltPEkDY;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AVPGHBV4;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0258D606A322
-	for <platform-driver-x86@vger.kernel.org>; Fri,  4 Dec 2026 13:11:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0258D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAD2606A32D;
+	Fri,  4 Dec 2026 13:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AAD2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dltPEkDY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AVPGHBV4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796389910; x=1827925910;
+  t=1796390144; x=1827926144;
   h=from:date:to:cc:subject:in-reply-to:message-id:
    references:mime-version;
-  bh=X8GZ8nlb/vcGe42G6sBuwJicG8P46lAAJ7TiF4reygo=;
-  b=dltPEkDY5JPcrkgjhJB9+t1ySe1CQvmwrytMjs3eq9/aqGVpXowh74zb
-   64Vi+QpsMnCgpRDQluzu9NPByxKj75axTT0Fa3fovoHGLUDtwE6J9pU97
-   d7il86PwqU16t9Z2swluDQrNxYHQGr/zqvbsNWj/Wbz/m5aD0fpjzakoV
-   afLJvmi6W6bYq5BEFhuNRKkOJoftWzKs0G0NTTHPHLLz7Jnt6Z9eU2QfR
-   iHPkDekucyfCCMAhAXjT/R4N9MvryMVK+8XlWt2ncgKAMelXXqtDO4k9r
-   w8HUT5tvNpkqy85T3uYQTvxolrsZT+vLHyh0/XOQINA6ZhDaiNW5d+OXs
-   Q==;
-X-CSE-ConnectionGUID: lxJzGltJQkuymvJqAQWLZA==
-X-CSE-MsgGUID: 4N1pF5IXRM2O92fs72Xz/A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="14173"
+  bh=XaEaGUx7Bazpu8z7lNpXI5ehQGmxmE0toDS0iib5Ae4=;
+  b=AVPGHBV4d9CGvHvQDk2KwjW9vykqOh0S3IEuMkZtO8t380mfEqUR7fkK
+   /g6N9e0qm0005QoyB8cVcR3qzfDyRgI3XbNcMGMfF1NKHhnaqAwEUreBa
+   gSuOGgvI45NWvSsBYWj8pL3AhhLZwlBidkLaYxdh3HTVTOox7Br56KnYn
+   urneVwWALM7RQkO87kpMHYg4GXFBYp6D4KpHYAc0v+eP0PI3PNxLRVNeH
+   vbRl+Mypkf+9c83K02F/Lu3TQVNXYXWf7sXMBZzyS0dH0LJmpwA3wJdnJ
+   Q3fYrwgad+3lfKk4U5y8bVWP5jjiMYHJ/vKe9j8f7yQiFK1Wl6s1M4Jjz
+   g==;
+X-CSE-ConnectionGUID: Oa3Vro2xQrO6Tly1Z9D6pg==
+X-CSE-MsgGUID: v+gKlMLBQ9aVulfPMxxnTg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5416676"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14173"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:11:49 -0800
-X-CSE-ConnectionGUID: i1ejdpFpQB2Un47BxhRvKQ==
-X-CSE-MsgGUID: PD8jxPENR0qR/dyf2x25Fg==
+   d="scan'208";a="5416676"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:15:43 -0800
+X-CSE-ConnectionGUID: pBwzNv0XTMC2zwzF6JGeTw==
+X-CSE-MsgGUID: nBcdoTQoSa6d7VV1VLAvRg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13981606"
+   d="scan'208";a="14468187"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:11:45 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:15:39 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 4 Dec 2026 15:11:43 +0200 (EET)
-To: Moritz <moritz-froehlich@posteo.de>
-cc: Hans de Goede <hansg@kernel.org>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    derekjohn.clark@gmail.com, i@rong.moe, hmh@hmh.eng.br, vishnuocv@gmail.com, 
-    platform-driver-x86@vger.kernel.org, ibm-acpi-devel@lists.sourceforge.net, 
-    inbox@maxbrandtner.com
-Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Fix missing input event
- for TrackPoint double-tap
-In-Reply-To: <4b34d15f-d871-4b16-98b2-ef74228293e8@posteo.de>
-Message-ID: <4393bd3d-a910-d75a-ab23-dc6e5029453d@linux.intel.com>
-References: <20261203204725.14769-1-moritz-froehlich@posteo.de> <4b34d15f-d871-4b16-98b2-ef74228293e8@posteo.de>
+Date: Fri, 4 Dec 2026 15:15:35 +0200 (EET)
+To: Lee Youngjoon <getfeus@gmail.com>
+cc: Pengyu Luo <mitltlatltl@gmail.com>, 
+    Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+    Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+    Hans de Goede <hansg@kernel.org>, 
+    Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+    platform-driver-x86@vger.kernel.org, linux-usb@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] usb: typec: ucsi: gaokun: Distinguish empty
+ updates from EC errors
+In-Reply-To: <CA+m4KrA_6eCz2PbPzSby=DoEGj8Fyw+d5JTeGwkjMqSw-H4avw@mail.gmail.com>
+Message-ID: <95d692e6-00d7-23ed-eeb3-1a7ddf83757d@linux.intel.com>
+References: <CA+m4KrD==FhrmtZtu+U9bjRX2ySxCVu3C43eRbHQ2a=5RC0vTg@mail.gmail.com> <CA+m4KrA_6eCz2PbPzSby=DoEGj8Fyw+d5JTeGwkjMqSw-H4avw@mail.gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -81,87 +84,241 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-1671082640-1796389903=:1171"
+Content-Type: text/plain; charset=US-ASCII
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+On Thu, 3 Dec 2026, Lee Youngjoon wrote:
 
---8323328-1671082640-1796389903=:1171
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+> The EC UCSI_REG_READ (0xd3) response contains a port count, an update
+> mask and per-port state. A failed read currently looks like an empty
+> update, so the USB event handler sends a zero PAN acknowledgment without
+> having read a valid response.
+> 
+> Keep read errors separate from an empty mask. Send a zero acknowledgment
+> only when a USB event's successful read reports no update. A connector
+> timeout with no matching update sends no acknowledgment. Bound the port
+> array at probe by the space available for per-port state in the response,
+> and select only a port within that array.
+> 
+> Construct the acknowledgment mask in the UCSI driver after selecting a
+> port and pass the mask to the EC writer. This also avoids shifting by
+> the negative no-update sentinel in the EC driver.
+> 
+> Fixes: 00327d7f2c8c ("usb: typec: ucsi: add Huawei Matebook E Go ucsi driver")
+> Fixes: 7636f090d02e ("platform: arm64: add Huawei Matebook E Go EC driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
+> ---
+>  drivers/platform/arm64/huawei-gaokun-ec.c     | 16 ++----
+>  drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c   | 52 ++++++++++++-------
+>  .../linux/platform_data/huawei-gaokun-ec.h    |  4 +-
+>  3 files changed, 39 insertions(+), 33 deletions(-)
+> 
+> diff --git a/drivers/platform/arm64/huawei-gaokun-ec.c
+> b/drivers/platform/arm64/huawei-gaokun-ec.c
+> index ac21f732d..ed9a1deee 100644
+> --- a/drivers/platform/arm64/huawei-gaokun-ec.c
+> +++ b/drivers/platform/arm64/huawei-gaokun-ec.c
+> @@ -445,27 +445,21 @@ int gaokun_ec_ucsi_get_reg(struct gaokun_ec *ec,
+> struct gaokun_ucsi_reg *ureg)
+>  EXPORT_SYMBOL_GPL(gaokun_ec_ucsi_get_reg);
+> 
+>  /**
+> - * gaokun_ec_ucsi_pan_ack - Ack pin assignment notifications from EC
+> + * gaokun_ec_ucsi_write_pan_ack - Ack pin assignment notifications from EC
+>   * @ec: The gaokun_ec structure
+> - * @port_id: The port id receiving and handling the notifications
+> + * @mask: Bit of the port being acknowledged, or zero for an empty update
+>   *
+>   * Ack pin assignment notifications (used by UCSI subdriver).
+>   *
+>   * Return: 0 on success or negative error code.
+>   */
+> -int gaokun_ec_ucsi_pan_ack(struct gaokun_ec *ec, int port_id)
+> +int gaokun_ec_ucsi_write_pan_ack(struct gaokun_ec *ec, u8 mask)
+>  {
+> -	u8 ec_req[] = MKREQ(0x03, UCSI_REG_WRITE, 1);
+> -	u8 data = 1 << port_id;
+> -
+> -	if (port_id == GAOKUN_UCSI_NO_PORT_UPDATE)
+> -		data = 0;
+> -
+> -	refill_req_byte(ec_req, &data);
+> +	u8 ec_req[] = MKREQ(0x03, UCSI_REG_WRITE, 1, mask);
+> 
+>  	return gaokun_ec_write(ec, ec_req);
+>  }
+> -EXPORT_SYMBOL_GPL(gaokun_ec_ucsi_pan_ack);
+> +EXPORT_SYMBOL_GPL(gaokun_ec_ucsi_write_pan_ack);
+> 
+>  /* --------------------------------------------------------------------------
+> */
+>  /* EC Sysfs */
+> diff --git a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+> b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+> index 56f8bbab9..22ffc13c4 100644
+> --- a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+> +++ b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+> @@ -33,6 +33,9 @@
+>  #define GAOKUN_HPD_STATE_MASK	BIT(4)
+>  #define GAOKUN_HPD_IRQ_MASK	BIT(5)
+> 
+> +#define GAOKUN_UCSI_PORT_DATA_SIZE	2 /* DCC and DDI bytes per port */
+> +#define GAOKUN_UCSI_ANY_PORT		(-1)
+> +
+>  #define GET_IDX(updt) (ffs(updt) - 1)
+> 
+>  #define CCX_TO_ORI(ccx) (++(ccx) % 3) /* convert ccx to enum
+> typec_orientation */
+> @@ -217,7 +220,7 @@ static void gaokun_ucsi_port_update(struct
+> gaokun_ucsi_port *port,
+>  				    const u8 *port_data)
+>  {
+>  	struct gaokun_ucsi *uec = port->ucsi;
+> -	int offset = port->idx * 2; /* every port has 2 Bytes data */
+> +	int offset = port->idx * GAOKUN_UCSI_PORT_DATA_SIZE;
+>  	unsigned long flags;
+>  	u8 dcc, ddi;
+> 
+> @@ -273,23 +276,25 @@ static void gaokun_ucsi_port_update(struct
+> gaokun_ucsi_port *port,
+>  	spin_unlock_irqrestore(&port->lock, flags);
+>  }
+> 
+> -static int gaokun_ucsi_refresh(struct gaokun_ucsi *uec)
+> +/* Return a one-based connector number, zero for an empty mask, or an errno. */
+> +static int gaokun_ucsi_refresh(struct gaokun_ucsi *uec, int expected)
+>  {
+>  	struct gaokun_ucsi_reg ureg;
+>  	int ret, idx;
+> 
+>  	ret = gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
+>  	if (ret)
+> -		return GAOKUN_UCSI_NO_PORT_UPDATE;
+> +		return ret < 0 ? ret : -EIO;
+> 
+> -	uec->num_ports = ureg.num_ports;
+> -	idx = GET_IDX(ureg.port_updt);
+> +	if (!ureg.port_updt)
+> +		return 0;
+> 
+> -	if (idx < 0 || idx >= ureg.num_ports)
+> -		return GAOKUN_UCSI_NO_PORT_UPDATE;
+> +	idx = expected >= 0 ? expected : GET_IDX(ureg.port_updt);
+> +	if (idx >= uec->num_ports || !(ureg.port_updt & BIT(idx)))
+> +		return -ENODATA;
+> 
+>  	gaokun_ucsi_port_update(&uec->ports[idx], ureg.port_data);
+> -	return idx;
+> +	return idx + 1;
+>  }
+> 
+>  static void gaokun_ucsi_handle_usb_mode(struct gaokun_ucsi_port *port)
+> @@ -321,23 +326,23 @@ static void gaokun_ucsi_handle_usb_mode(struct
+> gaokun_ucsi_port *port)
+>  					  connector_status_connected :
+>  					  connector_status_disconnected);
+> 
+> -	gaokun_ec_ucsi_pan_ack(uec->ec, port->idx);
+> +	gaokun_ec_ucsi_write_pan_ack(uec->ec, BIT(idx));
+>  }
+> 
+> -static void gaokun_ucsi_usb_notify_ind(struct gaokun_ucsi *uec)
+> +static void gaokun_ucsi_usb_notify_ind(struct gaokun_ucsi *uec, int expected)
+>  {
+> -	int idx;
+> +	int num;
+> 
+>  	if (!uec->ucsi->connector) { /* slow to register */
+>  		dev_err_ratelimited(uec->dev, "ucsi connector is not initialized yet\n");
+>  		return;
+>  	}
+> 
+> -	idx = gaokun_ucsi_refresh(uec);
+> -	if (idx == GAOKUN_UCSI_NO_PORT_UPDATE)
+> -		gaokun_ec_ucsi_pan_ack(uec->ec, idx); /* ack directly if no update */
+> -	else
+> -		gaokun_ucsi_handle_usb_mode(&uec->ports[idx]);
+> +	num = gaokun_ucsi_refresh(uec, expected);
+> +	if (!num && expected == GAOKUN_UCSI_ANY_PORT)
+> +		gaokun_ec_ucsi_write_pan_ack(uec->ec, 0);
+> +	else if (num > 0)
+> +		gaokun_ucsi_handle_usb_mode(&uec->ports[num - 1]);
+>  }
+> 
+>  /*
+> @@ -366,10 +371,13 @@ static void
+> gaokun_ucsi_handle_no_usb_event(struct gaokun_ucsi *uec, int idx)
+>  {
+>  	struct gaokun_ucsi_port *port;
+> 
+> +	if (idx < 0 || idx >= uec->num_ports)
+> +		return;
+> +
+>  	port = &uec->ports[idx];
+>  	if (!wait_for_completion_timeout(&port->usb_ack, 2 * HZ)) {
+>  		dev_warn(uec->dev, "No USB EVENT, triggered by UCSI EVENT");
+> -		gaokun_ucsi_usb_notify_ind(uec);
+> +		gaokun_ucsi_usb_notify_ind(uec, idx);
+>  	}
+>  }
+> 
+> @@ -383,7 +391,7 @@ static int gaokun_ucsi_notify(struct notifier_block *nb,
+>  	switch (action) {
+>  	case EC_EVENT_USB:
+>  		gaokun_ucsi_complete_usb_ack(uec);
+> -		gaokun_ucsi_usb_notify_ind(uec);
+> +		gaokun_ucsi_usb_notify_ind(uec, GAOKUN_UCSI_ANY_PORT);
+>  		return NOTIFY_OK;
+> 
+>  	case EC_EVENT_UCSI:
+> @@ -411,8 +419,14 @@ static int gaokun_ucsi_ports_init(struct gaokun_ucsi *uec)
+>  	int i, ret, num_ports;
+>  	u32 port;
+> 
+> -	gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
+> +	ret = gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
+> +	if (ret)
+> +		return ret < 0 ? ret : -EIO;
+>  	num_ports = ureg.num_ports;
+> +	if (!num_ports || num_ports > ARRAY_SIZE(ureg.port_data) /
+> GAOKUN_UCSI_PORT_DATA_SIZE)
+> +		return -EINVAL;
+> +	uec->num_ports = num_ports;
+> +
+>  	uec->ports = devm_kzalloc_objs(dev, *uec->ports, num_ports);
+>  	if (!uec->ports)
+>  		return -ENOMEM;
+> diff --git a/include/linux/platform_data/huawei-gaokun-ec.h
+> b/include/linux/platform_data/huawei-gaokun-ec.h
+> index faa15d315..9e7b8ab93 100644
+> --- a/include/linux/platform_data/huawei-gaokun-ec.h
+> +++ b/include/linux/platform_data/huawei-gaokun-ec.h
+> @@ -13,8 +13,6 @@
+>  #define GAOKUN_UCSI_READ_SIZE	(GAOKUN_UCSI_CCI_SIZE + GAOKUN_UCSI_MSGI_SIZE)
+>  #define GAOKUN_UCSI_WRITE_SIZE	24 /* 8B CTRL, 16B MSGO */
+> 
+> -#define GAOKUN_UCSI_NO_PORT_UPDATE	(-1)
+> -
+>  #define GAOKUN_SMART_CHARGE_DATA_SIZE	4 /* mode, delay, start, end */
+> 
+>  /* --------------------------------------------------------------------------
+> */
+> @@ -74,6 +72,6 @@ int gaokun_ec_ucsi_write(struct gaokun_ec *ec,
+>  			 const u8 req[GAOKUN_UCSI_WRITE_SIZE]);
+> 
+>  int gaokun_ec_ucsi_get_reg(struct gaokun_ec *ec, struct gaokun_ucsi_reg *ureg);
+> -int gaokun_ec_ucsi_pan_ack(struct gaokun_ec *ec, int port_id);
+> +int gaokun_ec_ucsi_write_pan_ack(struct gaokun_ec *ec, u8 mask);
+> 
+>  #endif /* __HUAWEI_GAOKUN_EC_H__ */
+> 
 
-On Fri, 4 Dec 2026, Moritz wrote:
+The patch is corrupted somewhere.
 
-> Hi,
->=20
-> I think the Sashiko.dev review is correct, that the wording "which is
-> suppressed" in the first paragraph was inaccurate, as the ACPI netlink ev=
-ent
-> is actually emitted when double-tap is enabled.
->=20
-> I can send a v2 patch with corrected commit message wording if desired.
+This look also quite messy. I wonder if the return value conversion have 
+to be part of it or if they could be put into a separate change in the 
+series?
 
-I stared it for a few seconds and though I don't know what's the best way=
-=20
-to fix the changelog so please do v2. Somehow I feel like it doesn't very=
-=20
-successfull describe causality relationships with its extremely short=20
-sentences so I'd prefer you improve the whole changelog.
-
->=20
-> Best regards,
->=20
-> Moritz
->=20
-> On 12/3/26 9:47 PM, Moritz Fr=C3=B6hlich wrote:
-> > A previous commit dropped the tpacpi_input_send_key() call. Now,
-> > with double-tap enabled (the default), no KEY_PROG4 is reported. The
-> > event is only emitted as an ACPI netlink event,
-
-Would you want to actually bind those together with "because" for better=20
-explain what symptom-cause relationship?
-
-> > which is suppressed.
-
-> >=20
-> > Call tpacpi_input_send_key() again when double-tap is enabled. This
-> > also stops the netlink event. When double-tap is disabled, the event
-
-"This also" what is "this" in this context?
-
-> > is still dropped.
-
---
+-- 
  i.
 
-> >=20
-> > Tested on a ThinkPad E14 Gen 8
-> >=20
-> > Fixes: 6227cc32fa01 ("platform/x86: thinkpad_acpi: Add sysfs control fo=
-r
-> > TrackPoint double-tap")
-> > Signed-off-by: Moritz Fr=C3=B6hlich <moritz-froehlich@posteo.de>
-> > ---
-> >   drivers/platform/x86/lenovo/thinkpad_acpi.c | 4 +++-
-> >   1 file changed, 3 insertions(+), 1 deletion(-)
-> >=20
-> > diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> > b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> > index 4f81855ad721..923031ff1cfc 100644
-> > --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> > +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> > @@ -3913,7 +3913,9 @@ static bool hotkey_notify_8xxx(const u32 hkey, bo=
-ol
-> > *send_acpi_ev)
-> >   =09switch (hkey) {
-> >   =09case TP_HKEY_EV_TRACK_DOUBLETAP:
-> >   =09=09/* Only send event if doubletap is enabled */
-> > -=09=09if (!tp_features.trackpoint_doubletap_enable)
-> > +=09=09if (tp_features.trackpoint_doubletap_enable)
-> > +=09=09=09tpacpi_input_send_key(hkey, send_acpi_ev);
-> > +=09=09else
-> >   =09=09=09*send_acpi_ev =3D false;
-> >   =09=09return true;
-> >   =09default:
->=20
---8323328-1671082640-1796389903=:1171--
