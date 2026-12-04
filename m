@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397013;
-	b=dBLkHEwhXbpLMBelzpQWkvR7YnubcR64HoZkDGy908vwCujYDFr9NsSHhGalH15KHH6p
-	 V/9tjD1HJYGTYiEkLDRn+RefU6WZKm8HSuTk53cmgs/gCugDjWWjZk2LFTiL5GkiMTK3r
-	 KOIkUn4WDjDAOTrgdNNe0EvCrDkqByGmGICJAYhu4dShoWNd9MqRAoo2TcFp79a7XFYWT
-	 Quf6BcLTZk6JZeg/iXHKcHaFfe2a+DSaLd7vcWdIFEnzooP0sV8px5lezoraHateVbIkM
-	 KO+mAuYQv1mCqgojSF/FBsX7B5edyilLOhBIK6elfU7Jqah6WJuazmXw9Efa36PHEWw==
+	t=1796397294;
+	b=v8HtRtzDWx4akJIbOpplwnlhrAd0ISXm2yaye+TyM0lLrlGYqHM6aRsFEw7JKpxBGtVw
+	 s0WJ5IKRmCahb1IUOGZHNUDM3JMggz6EnUqEDLrd8uDQMJ/GeKOrnhqxIBpPjksOt4ehw
+	 8vJHDIfQ8CIoOTbp9NGhNYMJ4JSe0jWG1qGy0JD4nmZvHlZCfDJNu0tQONVA69w7KanzE
+	 16cj/LKuuoJjihYAmfvWqDQYiJBvtJc1gpWNqWBjocBhdgWrOWcwlTn7xNNirqIYM8Piq
+	 GSmUJ6tfBg7E2wF/SaInXsLxx0Rv1Zv18dDLf2GJdy3XnI6utB4//jyJx04VDtT6RJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397294;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=ER3FeqCWEW7dbeee3+KthDAuQy1Yv7HfqQNSMrGOpko=;
-	b=BkKJJisAVbxikCDD3KN/xucJ7RjZbtAmznLwRCiJ6yq1lJNfyiwKEpAWdXslY8yFSVb+
-	 FzfLyRB44KocSpkRrpS/T6RS8z0CkSLHjVaNKUbzr9dT0sphx7TtH8WqRXj6XCezY8MKv
-	 R1Dvt+jIKG7/9PFcbhwioMK+8ZfBKAUoaJgVCV5VfXrjfk5QqD/8RDPzAyp4xFSNMLExo
-	 HbGfQj0GeFsLiekr6ro3+k6wOvt0OagebtUGns//KjfmXKLbCaHkzm+BcwR3lLeNtjF78
-	 wUZpk0m8p39HYk9ZGGKkPRMuybnOt5OIqiPVhW2AN3U0FOqnd/VGAVJhXBWCtLsy8fA==
+	bh=3l54ROGx8dplQSJ77C91dm70gwaP31G5QBauvCMrdeY=;
+	b=KGDCv179HMSuZvvGVkhOsr67fA0m0CssE9KEala8crlD3ICpEvk1dXAGnku5gzcNcHBi
+	 fD9A4YZZee+00gtsrzYDB79gJhUIhVYwPw24yetwLTSBSW3LNi50K2yHzh+z0/e9+QUiG
+	 Rj5mi8ef3voAY5JvvM/YPIC2mAtz8mccWUx78IjtIB973bPvrBx0+wjIsVnvmVNDEt/Eg
+	 ZriGH0Qvxej5H0l+r1HnSFfRhPJCXtvAzPju+PTCbzghoPZkeuEoaSHb+m+E+vMu8+Mvw
+	 siP3xJqR9d0omy/o+KV3/r0OXunqeksKTCDScKU/rAus42RZPtHJvYjFkIuIXgfqy/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=squebb.ca;
 	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=iW1y9pqp;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RckvXaib;
+	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=RvT6Bzs4;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=os+Pm0PW;
 	arc=none smtp.remote-ip=103.168.172.159
 Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 366CE606A32C
-	for <platform-driver-x86@vger.kernel.org>; Fri,  4 Dec 2026 15:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 366CE606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6669F606A332
+	for <platform-driver-x86@vger.kernel.org>; Fri,  4 Dec 2026 15:14:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6669F606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=iW1y9pqp;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RckvXaib
+	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=RvT6Bzs4;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=os+Pm0PW
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 704A3140015F
-	for <platform-driver-x86@vger.kernel.org>; Fri,  4 Dec 2026 10:10:12 -0500 (EST)
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 8D7731400156
+	for <platform-driver-x86@vger.kernel.org>; Fri,  4 Dec 2026 10:14:53 -0500 (EST)
 Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 10:10:12 -0500
+  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 10:14:53 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796397011;
-	 x=1796483411; bh=ER3FeqCWEW7dbeee3+KthDAuQy1Yv7HfqQNSMrGOpko=; b=
-	iW1y9pqpdsh4PZttHAgTwGXhNXI1eE+OWml0dPIAB6sZwUYqk0tnHxc60IJKRUqM
-	NLVVmAJIvR1PjtPDy2AZGfOu6oIr9EghK2Hhs91vN2tnw8D8gac8zikgTPF3v2Em
-	Q5U6+24d1Ysl3d0V8MgDX/j9xIOeXS2nbwWxjryCaxMOV6jPIrUtSaqot41+4yUz
-	kt1ZP46wqhI5hMMgb8O/j9pLhE02pOvh66uD33GpX7TBDyLHmkGPhoqOC3w+bcr2
-	3ee/8rIjrtRLua+TFmpObR4ljnPXA+Gbl8LfZmfh3j6FIZfFBsI4LwyIzM7Cwe2T
-	vj/P3c0La5t5Pgmh4AsEUw==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796397292;
+	 x=1796483692; bh=3l54ROGx8dplQSJ77C91dm70gwaP31G5QBauvCMrdeY=; b=
+	RvT6Bzs4Ii/Mkfdet7wd1R7XAllct7k2YOzd8vi6TpHTAy/y81CUNGvy5/OiouQm
+	baL0gEY4jPMHsr0IfVpdrZuNSaTRUOHHz0rd2iR9XB0WtvtvhNu3eJtsm7eN8cyx
+	iNdFuAgCh3V7IF7PveSOxvvA2yUnTfjTSuwE9q2kb73zmjobIUcpzOLYEgNSA6Sp
+	Pv4gDiE4DtyYXsg/s/a5HEF1gLPeTJ4rOEAybTPM1/3kYmIu9A+Q8C1ycYJhDcvd
+	mFwYBJW3U3PIsr/ujxH/jQn+gII89ernMZ4xQ5qesTxqMrOeYrScnicODgq3sq6v
+	ljcVsKa6LEzz3WeFEWVw3Q==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796397011; x=
-	1796483411; bh=ER3FeqCWEW7dbeee3+KthDAuQy1Yv7HfqQNSMrGOpko=; b=R
-	ckvXaibGBTxWKVs2ymWGfvFnMTvBrFEDXOp35b0+SIWkwOPCfjnFBKMNhZXz4T0N
-	Aa+yYwdvUe0awkB4cl/oB2EC8yT+IXdVSPVXSZ4NuO2BRW+JwV7e/RybHWbYyhK9
-	mslipMBukvzuYFfLTlrxeVp1/CqNQHLohdRGTKn5iFjzyhdxn6oDNxihdczVRVRK
-	U8LlAOFSdxAuhPVIyVTndnlolptPRSyxk5vRbNAYKKhz6cOswwHxqurMV/vL8+76
-	NRKbWnsDZTV3Aa8WFhWTZhMjZweLbco9Vw/5KVuloJ8EYv7we5ccs+uiuMF6VaDX
-	iUUw2ltc+FLuax7UEyEaw==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796397292; x=
+	1796483692; bh=3l54ROGx8dplQSJ77C91dm70gwaP31G5QBauvCMrdeY=; b=o
+	s+Pm0PWC0920VLJQo/+rrrwULtRF1AwZcU865g5alGTwEef82IpVVLpGjhJvod1u
+	yNm3uITDfdbEnBJd0n8O5EI1UTk0vYZaKpo/FqVhwpU15dPrce9wN3o7oRKC5Lmw
+	V+sEjIFWMEDP5X1wczLG4/X0sNpTSloLQO3Kb2NoKf6ynBmRtrfPU/UOZ3ZpY6GL
+	OiTu3QUk5VW0BoQPbZPulU0Op+0NKsBWfPpjjkOh8D+Rcb4VKqW6fo+WWVVmHxh1
+	tx1qrtRxJUX5flcgZBG2x1C43XMInmSJaPmnwgWpmJZO47oU2sJvyfpmE9yII5eM
+	QE3CjmrYhuqxb4s0jK/sw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796397011; d=squebb.ca;
+DKIM2-Signature: i=1; m=1; t=1796397292; d=squebb.ca;
 	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
 	rt=PHBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:Um7GVTYHXkEPSu2BF8WySaANu8oYO8VLPRbf9+ARKgZelsT
-	F2e11/wX3wqjZ4i1WoYbgeq7RNtznlVA3oRD8flhtzm+SjY67fF+i5m/pzv0oVwQ
-	A7TZozHQTEHbPYCW6VVgDLfDXSOE5LiJiI+KI95vvBz1oXck0RCUWIwEV7xOyvca
-	1Cp8dxx0EfJdci0e3AP3XXAzgGccfu0we+6IhNc/ulpLYnjRMfmaIm/oqCqC7fr0
-	soC/SKjZz4+6VcEO4f5mEl+4wolZelDjA3j3Dqw8cyuSYHJcLUNfEhfxBx8oP+7/
-	5QfFeTLLjagYQqltKbtD2iV6dcVTeDUjbRujRfQ==;
+	s=fm1:rsa-sha256:BgrNh6D7a3BVQo/W1Ka6IgnKJjF2ARdRjoMcwQlVXtU/5/l
+	FuUgf6jGzgzfiMxc7Y/M2hv8ju4uSdro2Ez7Ppmo+L1RTnIXCwrJ3RRf2X4Sg0Sh
+	0fQt+0ytLa1SO2CjxsOAO+YMYegn9hixYW9Jbl/B3QgRcrdEYz8rmEYDF1JvFdUq
+	jETVbfNwmCDosGse/tm2gI2jNeFEuRxBl9vPk7sXGgUN7P5xaMf01B+GQHlmRR8K
+	jNL7jKIsx4wqCtYvRntywrhMOpC5VqWbhekUVVmCREeVkXfg1QHZyki4bM49iL07
+	C0khRtTjzG6ulWR0oQW2gGwYaxYTM8dL+ArtL1g==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:53o6QHhG7F29+Iso0+QIMfXUJ8QOwCMByWoGUbP4JTQ=:KN1yKj46POq9QaWVo9lxz0JczZbmpQEAXyDvcmgxO6s=;
-X-ME-Sender: <xms:0tcSazRr_85IpwtbIAtuBhfbf6_acCKtTmxs69_6aa0FIVsid8lzNg>
-    <xme:0tcSa_kwkGS9F94ycyi7lLeAUheTSOsvDTFHNmcVPd-LO3DcDhQ4mdutI4t4L__dl
-    vTS1hoEv6KULodkZ7B2krp5m5Y39VlDgryCVI5dpkLeOA0Yd3euWXyF>
-X-ME-Proxy-Cause: dmFkZTEyMUQQr7rd6T7s/jsVWy2nhqCuUy0beTAj+fzWaXAWNeIzBUWxcsvYTa2LiRJSmL
-    q/7WFXjBx9bm7Qbrv8tNnEiY2DqqL5GBtZDxqQO+QtENRhkVakQBG5JVm0w6gFSy6u5b1v
-    cLUrVOZjNDaPgSS5g4qsXT222Dr4hTojJrwpb8FD3NvY4mp173iZ47VIDO3NOwsbqYQVtR
-    WOEheHLL2+x/gto5ZacvrvJXrQSbsbsOElaT4oh6ck2ypA8AWzSZzbEC8ID4Y8D5q6g3gJ
-    ADLjHf3Q8cPCRcZMlp7PYXV/TqVjLXwGlAt3efGl1SCal5M4PKCQZUXj7QfgoealXz2qYS
-    JYtH2kt1/EM0u+3KVkmRotvzgU/5diCyVQnt8U2CbOVSCxjmw12itMm3SY+70nw1u00N77
-    QsnGmotEsSfc4FJULiC0KmDb5Il1Mf3FSNxHNqkODnIw6DnyAkWc3VPNc9DKzTSiHVcFUF
-    TUSTkKtv+9qec4Y8AW/G0rx/a2/y+uUkHmI7/hajOlXfGKVKUw+tSU37eO7YboLGYTS5r4
-    jY5XVG27jfwNMULe8FYb27ly/VLOgTu3e3yZPDE7jKn7kvDvQX8ucLcQhzA2CbufvUD7qK
-    uDxMoMcOOktkwqjvlYAM8+22QtOVmaM9wkzsESF9PWXUeQwAKAitCYVUNaHQ
-X-ME-Proxy: <xmx:0tcSa4W6Y8jdAtkfhdLyoARHooBpXbA3L233mt8khlW870YCjhcVRQ>
-    <xmx:0tcSa6LE6R85PIQyKsM210m1m2ty29U-9EBitN6SPl5PWT4Shgzw7A>
-    <xmx:0tcSay2zOe0jHJjzWejnyNZrfEjW8A4iQ1eDufGakoRu4qZwRx4wfA>
-    <xmx:0tcSa46MvFOfFiu9JNpoIkDlPJgn7DI9UbzYAF7-Cep3dCtwnWeHeA>
-    <xmx:09cSa0ZePBDyXFFT0zT-uYGeTL4b_363RDKzfpmlvqXglKjX67nAa_dE>
+Message-Instance: m=1; h=sha256:rmsaEhyh4OHOy5+NgvUj/+/MKvMJz2BuXq1FDOY68K4=:V/7wSCeCZaYmnVVlf0XUpAlv3aad4YDMmQMWRg9udGU=;
+X-ME-Sender: <xms:7NgSa9nWNzahk5LiRztMutQmQP5cKodZnCrwo8HnuDzlJG6YeeHL2g>
+    <xme:7NgSazpEaFrxj82tyOS2C9Xo9B7lOAv29zfnf4eGv0ii5wlT5Ff3rNwYiamilPO75
+    j_dZkrxwPdP3VFqVf5EdYDn05UybOBxvie7ZJ1m6F6HcYKLCidG9BLD>
+X-ME-Proxy-Cause: dmFkZTEPDfI+361WdffWkjGTWPdTjGdYRpomHB9QiatQ5TMWtWzYqc4YBI8aQg5I1nAxPA
+    I0n6LncZLLE5jj048FfE0hYDLje6Y2aBc2zTSMmKEjSv8QxYVa0ATiCV4lis9Cm+UlSFx0
+    4qqVWIESBbMmdh3LkhhOlUojV0sORWZdwqmpt5gXiK06upGXpp/CpOOTNAvbYYEqpRxjk4
+    BvWq9IMLoIPUy/9+O5/khCjsLbynt+oSJx6Fajtcg2xsuPbUGsAsobpI1TYES834W8bBa0
+    OaDzVApdqgomPnukTOYq+FTNeiMlFQWdEJpLc/nuYtMpscEot6dJBFBz/vCQSkN5hp89SU
+    zzT8lf/RScT3yyc0cUaRPTvvdI4QYAzyrLbj7QDBOQtPY1tEpawDqXACA3pufn4osgp2u5
+    A/6Tu0Xu4OMlmo6O0Oltk8YBN5Lot/gBqda7ClijIMHM+I1anqFcRwrwyMguOqUx4G/6sJ
+    Ppj4UKkhq/LaBljSyj9RQ5lSqI+vnR2aOMTXco2nq9nBEE0J/tUF2VPkAGzNY4dZOY2lp2
+    AtwL5WsbjIWzMXLlgkNIXNmPhRmXXy0C+so9GfADgiPCkAhvfs0F1YFUZNde6F68olhcdN
+    35TzNrrlufd9Qn0DldALXt6tq4CkAMSJ7OCUeilfq/0vaiBsqPvPmMHmjqtg
+X-ME-Proxy: <xmx:7NgSa5K4vuTILadKbITKpJ7AYl4kMEMjEpV8vx2z5N5cGkg_ODdMag>
+    <xmx:7NgSa3bGbYC-Vj1Ty0xCE6WAKdZTeUEh4Hib4q5xqOQjOrAFczoVGQ>
+    <xmx:7NgSaz9gF4NjPJoEeNh1WkJIOQJ4WpxtDZ7wU0lmgCgGBez32h5DBg>
+    <xmx:7NgSawYDMLztu4QBOruM_00CrkmXeOpfL6_VjJ8tAJH6cwCuVi5dLw>
+    <xmx:7NgSazBXgoTOPe2Rle80uaLJwms87fj6CWhgABJV8IRwDpjE4mM6470t>
 Feedback-ID: ibe194615:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 6501B2C00085; Fri,  4 Dec 2026 10:10:10 -0500 (EST)
+	id 59ED52C00085; Fri,  4 Dec 2026 10:14:52 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
@@ -115,8 +115,8 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ALndKLTFNHzo
-Date: Fri, 04 Dec 2026 10:09:49 -0500
+X-ThreadId: AGpaznFded8J
+Date: Fri, 04 Dec 2026 10:14:32 -0500
 From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
 To: "Rong Zhang" <i@rong.moe>
 Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>,
@@ -124,212 +124,114 @@ Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>,
  =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
  "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
  linux-kernel@vger.kernel.org
-Message-Id: <a5d1feef-e42e-4cba-b3e0-f66231dbf22d@app.fastmail.com>
-In-Reply-To: <959f9607dfb935549fd4ce1a14a02ae32654abdc.camel@rong.moe>
+Message-Id: <838fb650-2eb7-4c51-be0b-6a7148766402@app.fastmail.com>
+In-Reply-To: <e72ebb9d2acdc44a63249ad2588a097d69cf69c2.camel@rong.moe>
 References: <mpearson-lenovo@squebb.ca>
  <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
- <20261204022032.3074618-3-mpearson-lenovo@squebb.ca>
- <959f9607dfb935549fd4ce1a14a02ae32654abdc.camel@rong.moe>
-Subject: Re: [PATCH 02/13] platform/x86: lenovo: think-lmi: Clean up attributes if not
- added to list
+ <20261204022032.3074618-4-mpearson-lenovo@squebb.ca>
+ <e72ebb9d2acdc44a63249ad2588a097d69cf69c2.camel@rong.moe>
+Subject: Re: [PATCH 03/13] platform/x86: lenovo: think-lmi: cache current value at init
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-
-
-On Fri, Dec 4, 2026, at 8:20 AM, Rong Zhang wrote:
+On Fri, Dec 4, 2026, at 8:28 AM, Rong Zhang wrote:
 > Hi Mark,
 >
 > On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
->> If we fail to add an attribute to the attribute_kset list then it will not
->> get freed during the subsequent kobject_put.
->> Make sure to free resources before going ahead with the rest of the
->> cleanup.
+>> When we read in current BIOS setting at init, cache it then to avoid
+>> having to process it later, as it doesn't change.
+>> 
+>> This does introduce a couple of changes in behaviour:
+>> 
+>>  - If the attribute value is changed we modify the cached value to show
+>> what was set. Previously this would have read back the value - which
+>> would have been wrong, so this should be an improvement.
+>> 
+>>  - Previously a malformed attribute (invalid name or value) would have
+>> been registered, whereas now it is skipped. It is better not to show
+>> invalid entries
+>> 
+>> During code review it picked up that if attributes are cleared the
+>> setting pointer could be leaked with a driver re-probe.
 >> 
 >> Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
 >> ---
->>  drivers/platform/x86/lenovo/think-lmi.c | 87 ++++++++++++++++++-------
->>  1 file changed, 65 insertions(+), 22 deletions(-)
+>>  drivers/platform/x86/lenovo/think-lmi.c | 67 ++++++++++++++++---------
+>>  drivers/platform/x86/lenovo/think-lmi.h |  1 +
+>>  2 files changed, 43 insertions(+), 25 deletions(-)
 >> 
 >> diff --git a/drivers/platform/x86/lenovo/think-lmi.c b/drivers/platform/x86/lenovo/think-lmi.c
->> index c060a0a360ca..63ea212b4bda 100644
+>> index 63ea212b4bda..6580b1401f01 100644
 >> --- a/drivers/platform/x86/lenovo/think-lmi.c
 >> +++ b/drivers/platform/x86/lenovo/think-lmi.c
->> @@ -1444,6 +1444,16 @@ static ssize_t debug_cmd_store(struct kobject *kobj, struct kobj_attribute *attr
->>  static struct kobj_attribute debug_cmd = __ATTR_WO(debug_cmd);
->>  
->>  /* ---- Initialisation --------------------------------------------------------- */
->> +/* Utility function to free record when not in the attribute_kset list */
->> +static void tlmi_free_attr_record(int i)
->> +{
->> +	kfree(tlmi_priv.setting[i]->name);
->> +	kfree(tlmi_priv.setting[i]->display_name);
->> +	kfree(tlmi_priv.setting[i]->possible_values);
->> +	kfree(tlmi_priv.setting[i]);
->> +	tlmi_priv.setting[i] = NULL;
->> +}
->> +
->>  static void tlmi_release_attr(void)
+>> @@ -1047,25 +1047,11 @@ static ssize_t display_name_show(struct kobject *kobj, struct kobj_attribute *at
+>>  static ssize_t current_value_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
 >>  {
->>  	struct kobject *pos, *n;
->> @@ -1461,8 +1471,10 @@ static void tlmi_release_attr(void)
->>  	kset_unregister(tlmi_priv.attribute_kset);
+>>  	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
+>> -	char *item, *value;
+>> -	int ret;
+>> -
+>> -	ret = tlmi_setting(setting->wdev, setting->index, &item);
+>> -	if (ret)
+>> -		return ret;
 >>  
->>  	/* Free up any saved signatures */
->> -	kfree(tlmi_priv.pwd_admin->signature);
->> -	kfree(tlmi_priv.pwd_admin->save_signature);
->> +	if (tlmi_priv.pwd_admin) {
->> +		kfree(tlmi_priv.pwd_admin->signature);
->> +		kfree(tlmi_priv.pwd_admin->save_signature);
->> +	}
->>  	if (tlmi_priv.pwd_system) {
->>  		kfree(tlmi_priv.pwd_system->signature);
->>  		kfree(tlmi_priv.pwd_system->save_signature);
->> @@ -1495,8 +1507,9 @@ static int tlmi_validate_setting_name(struct kset *attribute_kset, char *name)
->>  
->>  static int tlmi_sysfs_init(void)
->>  {
->> -	int i, ret;
->> +	int i, ret = 0, auth_ret = 0;
->>  
+>> -	/* validate and split from `item,value` -> `value` */
+>> -	value = strpbrk(item, ",");
+>> -	if (!value || value == item || !strlen(value + 1))
+>> -		ret = -EINVAL;
+>> -	else {
+>> -		/* On Workstations remove the Options part after the value */
+>> -		strreplace(value, ';', '\0');
+>> -		ret = sysfs_emit(buf, "%s\n", value + 1);
+>> -	}
+>> -	kfree(item);
+>> -
+>> -	return ret;
 >> +	guard(mutex)(&tlmi_mutex);
->
-> It'd better to add a comment explaining what's serialized during
-> initialization (gating attribute access?).
->
->>  	tlmi_priv.class_dev = device_create(&firmware_attributes_class, NULL, MKDEV(0, 0),
->>  			NULL, "%s", "thinklmi");
->>  	if (IS_ERR(tlmi_priv.class_dev)) {
->> @@ -1524,14 +1537,15 @@ static int tlmi_sysfs_init(void)
->>  		if (!tlmi_priv.setting[i])
->>  			continue;
+>> +	if (!setting->current_value)
+>> +		return sysfs_emit(buf, "unknown\n");
+>> +	return sysfs_emit(buf, "%s\n", setting->current_value);
+>>  }
 >>  
->> +		if (ret) { /* We had a critical failure. Just clean up */
->> +			tlmi_free_attr_record(i);
->> +			continue;
->> +		}
->> +
->>  		/* check for duplicate or reserved values */
->>  		if (tlmi_validate_setting_name(tlmi_priv.attribute_kset,
->>  					       tlmi_priv.setting[i]->display_name) < 0) {
->> -			kfree(tlmi_priv.setting[i]->name);
->> -			kfree(tlmi_priv.setting[i]->display_name);
->> -			kfree(tlmi_priv.setting[i]->possible_values);
->> -			kfree(tlmi_priv.setting[i]);
->> -			tlmi_priv.setting[i] = NULL;
->> +			tlmi_free_attr_record(i);
->>  			continue;
+>>  static ssize_t possible_values_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
+>> @@ -1204,8 +1190,16 @@ static ssize_t current_value_store(struct kobject *kobj,
+>>  				ret = tlmi_save_bios_settings("");
 >>  		}
->>  
->> @@ -1539,9 +1553,14 @@ static int tlmi_sysfs_init(void)
->>  		tlmi_priv.setting[i]->kobj.kset = tlmi_priv.attribute_kset;
->>  		ret = kobject_init_and_add(&tlmi_priv.setting[i]->kobj, &tlmi_attr_setting_ktype,
->>  					   NULL, "%s", tlmi_priv.setting[i]->display_name);
->> -		if (ret)
->> -			goto fail_create_attr;
->> +		if (ret) {
->> +			kobject_put(&tlmi_priv.setting[i]->kobj);
->> +			continue; /* use loop to clear remaining items */
->> +		}
 >>  	}
->> +	/* Check if we had an error during the attribute creations */
->> +	if (ret)
->> +		goto fail_create_attr;
->>  
->>  	ret = sysfs_create_file(&tlmi_priv.attribute_kset->kobj, &pending_reboot.attr);
->>  	if (ret)
->> @@ -1561,39 +1580,63 @@ static int tlmi_sysfs_init(void)
->>  	tlmi_priv.pwd_admin->kobj.kset = tlmi_priv.authentication_kset;
->>  	ret = kobject_init_and_add(&tlmi_priv.pwd_admin->kobj, &tlmi_pwd_setting_ktype,
->>  				   NULL, "%s", "Admin");
->> -	if (ret)
->> -		goto fail_create_attr;
->> -
->> +	if (ret) {
->> +		kobject_put(&tlmi_priv.pwd_admin->kobj);
->> +		tlmi_priv.pwd_admin = NULL;
->> +		auth_ret = ret;
->> +	}
+>> -	if (!ret && !tlmi_priv.pending_changes) {
+>> -		tlmi_priv.pending_changes = true;
+>> +	if (!ret) {
+>> +		char *s;
+>> +
+>> +		if (!tlmi_priv.pending_changes)
 >
-> Let's factor out a helper function like:
+> Is the `if' doing anything? Overriding true with true is idempotent.
 >
->    kobj.kset = ...
->    ret = kobject_init_and_add();
->    if (ret) {
->    	...
->    }
+agreed
+
+>> +			tlmi_priv.pending_changes = true;
+>> +		/* Update setting so read back shows correctly */
+>> +		s = kstrdup(new_setting, GFP_KERNEL);
+>> +		kfree(setting->current_value);
+>> +		/* if kstrdup fails, show will handle null value */
+>> +		setting->current_value = s;
 >
->>  	tlmi_priv.pwd_power->kobj.kset = tlmi_priv.authentication_kset;
->>  	ret = kobject_init_and_add(&tlmi_priv.pwd_power->kobj, &tlmi_pwd_setting_ktype,
->>  				   NULL, "%s", "Power-on");
->> -	if (ret)
->> -		goto fail_create_attr;
->> +	if (ret) {
->> +		kobject_put(&tlmi_priv.pwd_power->kobj);
->> +		tlmi_priv.pwd_power = NULL;
->> +		auth_ret = ret;
->> +	}
->>  
->>  	if (tlmi_priv.opcode_support) {
->>  		tlmi_priv.pwd_system->kobj.kset = tlmi_priv.authentication_kset;
->>  		ret = kobject_init_and_add(&tlmi_priv.pwd_system->kobj, &tlmi_pwd_setting_ktype,
->>  					   NULL, "%s", "System");
->> -		if (ret)
->> -			goto fail_create_attr;
->> +		if (ret) {
->> +			kobject_put(&tlmi_priv.pwd_system->kobj);
->> +			tlmi_priv.pwd_system = NULL;
->> +			auth_ret = ret;
->> +		}
->>  
->>  		tlmi_priv.pwd_hdd->kobj.kset = tlmi_priv.authentication_kset;
->>  		ret = kobject_init_and_add(&tlmi_priv.pwd_hdd->kobj, &tlmi_pwd_setting_ktype,
->>  					   NULL, "%s", "HDD");
->> -		if (ret)
->> -			goto fail_create_attr;
->> +		if (ret) {
->> +			kobject_put(&tlmi_priv.pwd_hdd->kobj);
->> +			tlmi_priv.pwd_hdd = NULL;
->> +			auth_ret = ret;
->> +		}
->>  
->>  		tlmi_priv.pwd_nvme->kobj.kset = tlmi_priv.authentication_kset;
->>  		ret = kobject_init_and_add(&tlmi_priv.pwd_nvme->kobj, &tlmi_pwd_setting_ktype,
->>  					   NULL, "%s", "NVMe");
->> -		if (ret)
->> -			goto fail_create_attr;
->> +		if (ret) {
->> +			kobject_put(&tlmi_priv.pwd_nvme->kobj);
->> +			tlmi_priv.pwd_nvme = NULL;
->> +			auth_ret = ret;
->> +		}
->> +	}
->> +	/* If one of the auth entries fail, we'd best go and clean up */
->> +	if (auth_ret) {
->> +		ret = auth_ret;
->> +		goto fail_create_attr;
+> Since new_setting is going to be freed later, i.e., no one else will use
+> it, why not assign it to setting->current_value directly?
 >
-> Why would you need to defer the bail-out path?
+> Hint: adopt __free() and guard(), and then no_free_ptr() is here to help
+> you.
 >
->>  	}
->> -
->>  	return ret;
->>  
->>  fail_create_attr:
->> +	/* Release any kobject items */
->>  	tlmi_release_attr();
+Ack. I'm sure I tried this and then sashiko (run privately) complained about something...but I'll have a look at it again. I suspect I've made a meal of this.
+
+>>  		/* let userland know it may need to check reboot pending again */
+>>  		kobject_uevent(&tlmi_priv.class_dev->kobj, KOBJ_CHANGE);
 >
-> tlmi_release_attr() calls kobject_put() without nullifying
-> tlmi_priv.pwd_*, so ...
+> What's the intent here? Notify on every successful write or only on
+> tlmi_priv.pending_changes flip?
 >
->> +	kfree(tlmi_priv.pwd_admin);
->> +	kfree(tlmi_priv.pwd_power);
->> +	kfree(tlmi_priv.pwd_system);
->> +	kfree(tlmi_priv.pwd_hdd);
->> +	kfree(tlmi_priv.pwd_nvme);
->
-> a bunch of double free.
->
-Thanks - agreed on all the points. Will address in v2
+
+Should be on a pending_changes flip...I need to revisit this section.
+Thanks
 
 Mark
