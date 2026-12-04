@@ -1,65 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796390736;
-	b=NWb9BT5tUOxelmNUhrkxCNSq476HQu06gCsvn4rbSxtrnSzGCT4JWVQaGUd8uWlVTjUN
-	 +niBXmHZOK/JyNXpCzEK8NqI3XPCGG4DAnxfgHSH68zz1wl1h9LdMc8i1KPe0OSKyLNIZ
-	 dGDex7oH6CIymkMlDmDLJDSXoPR+dTRGlswESYqIUITPyj3S64g8SiU0l+L8Oaz7dGC/B
-	 UKN8ACo5yb3JVW81c9WaYav93p/5hl8SZ+GzAFKKnOs73R7pHnXKH+mCe/zx3KZDRDAkf
-	 g2uJMLfuEzpd81umnstj6l9bl4poSxngJKJoiMK2iKu88v4TuR/XGsZ/tKqMlbk5o1g==
+	t=1796390800;
+	b=IPMbjbALfyc34C/oKpgyHDNlW6fATaU4MWvfGtkBSAWNutOwQmIDOURDnsXLjdRUsUMU
+	 91Yv+aiskClp1LQeNMEItwiAX0ziQmAmaei+rF/qCmNbbma4SmSfXlIq0Bm0xW2vsLmhe
+	 zB0npC6ha+Vjh0loxFh3JZIEuVJIE1439HNhdf00jEdqYKBL5nBG3nM2V1vgOXONwuHXN
+	 UefnUEW8rnqYkCeCE9KEK9DByYilo7dBTzvnlNQT5QhVunITuGjmtkUFioATGyMqkOAyH
+	 QBiBCW7Oq31g4HN+rkifXboWmNoAALt41s005ukPuqlxKmgQzr30kEclNgkNR2UVwrQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390800;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
 	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=vLghmfM0kgQf4Iz8QM9TLfDZSnI5HRrluMSC6Xjv+8E=;
-	b=n+sEl+5bqo9wtdfFrig9lzGnZ3jurFkwlzCfPhWgagCT60y8Df48XQeMGVAuT/s3wM37
-	 FVczbfjBA/GI61CJhI/zLNHsuJ9Acd/niP7Bo08bnOmflzaNg0LaEBlwt0rtcGM7eYiwI
-	 O74kzReCZG8hAuWrzj5Tkeji83duKw+Z/pcJbp84koETFCLqqcgkarytUfx0EcBFjz4PF
-	 nvlDzv383fZ139at+GBC5BXfAYRrhTzI1IwU5KPnoOug+hZxpsdNz5UIw7rJASFJsuNha
-	 uekqxl8/Sk5ZrMP/I00Ciyghcm+XgSPaGiuq6Lw97/jujnUwsr6MJySykCGRHGLYNIQ==
+	bh=LS3zyH8zIPD8mRMa2n1T41f+OylkrQiG6xMKTMGseMQ=;
+	b=HNJrrekm3k8R6u9oBeUeYsHUEMhDj/QSiMHsz9VcGYNTCQ+2ApNwBFdJkU/eU3oAHKZn
+	 vUjw7ClErLLi2+Dpgi6Tt2zGmkVlM5ZtGKQip8814AihQxyxTO/J+R8yT9JSL3/8Aeoak
+	 XtQCFa73uxCB/Ul+m8QNIT9vO6XeqWrpAPYttLG4e0/UVJZHTu8A9G7yna6FaU6ZgNy68
+	 cK1aChhtsmayzaUHHfWyDZ+XKxOcusb5eJsjEL2H8RaHGFs/P/v4UU9ARZfWQ/m9sY6YT
+	 bar7CKS9vIm0CMJY7jHFlN0WhEiXs8dIjNondbjGz2GDJ/wS75fUCRUBU0lYZZDWzug==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=c4EFgIOl;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=iJALXZbO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
 Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF323606A332;
-	Fri,  4 Dec 2026 13:25:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF323606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A08606A322;
+	Fri,  4 Dec 2026 13:26:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2A08606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=c4EFgIOl
-ARC-Seal: i=1; a=rsa-sha256; t=1796390717; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=iJALXZbO
+ARC-Seal: i=1; a=rsa-sha256; t=1796390791; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=Oam/9EM3tDqs0s9c2Zx/Qp0R/7bNaVv4Lgyl3KhipSjLNPJKLdCi4OZ19LxlvIW6mHJ2cRQTRfEKUp4TGoz4KLhNNAzNJ2My8c3FHmxZaENjKR7PA0uRLbBXczx17iO3Yj+Om7rmxwohU+Y8oQxBHRjHZ9u9EdiLN8RUqo1KOGA=
+	b=V+SQEZXe/zMa4YSzs6YLVd3VqJAJe2HMnuX/icEgc0na4p3z/tsdsndUVtwRSOUWO4HC7G7EJkdyz/aIx0uxWcpbtbq5dX/xyDWPhoTsjEtAetVD9m3t/03mUDPzwEfM+Y7ooph9gexgsrhOQcpy5x3f9a1q569bWXfYivOuGmY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796390717; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=vLghmfM0kgQf4Iz8QM9TLfDZSnI5HRrluMSC6Xjv+8E=; 
-	b=Rx6jQhK7EEYmMc+hmd4RMVH2x1T14IGqWfZPWh7/rH5fVkZJi8t37/Aj8zE6T/ePXqpg6dyGH1bRji78VauI/ufkppvG28p3jiJnLLn8zu+1Y5i6a7bBlSYOaW2ZjQLiIa1uD0PeOX/xheDFFkgDDwUD2cAax3aubk9jk8NojUo=
+	t=1796390791; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=LS3zyH8zIPD8mRMa2n1T41f+OylkrQiG6xMKTMGseMQ=; 
+	b=RUdSI9MSwVt00LbB3XAIviulI9o5cAFF4rDN5K1kl1BxU6p3PQghzrCN3DN44Ng4kWs62RLKLr2P+EoZOVgbUCtoIThEgoUNNdYaAnobXrCOqV/kjwyaD2IuzSI10rmIuferEwuixHpYB60K9rV56Ok/0en3ksNm2fe0L7wijPQ=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=c4EFgIOlV8oHFiwsN4kjZ1aasgrByktu2DhrpsGqdrJnj6v2H/iYybd7L+QyDvqhZeAIXJCB3c5401b8Azrmmqe/iwXv8LcuK1sfqLZ/rdg4Um79oLhkZkK5lSBHQiKo8vBktOWkLipK1HUdFXUqUbNYVZOs8PJLa5UB1Xt50AOQKOf8UuAKPPbb+RqtOCrmyLc4MGv+SscpvziSE8CsBC5yGjfse/iz5Oh8GStP0YyWnYzHCq89rbfEmwqFYhid1HGcl43PWdCGLlQcpBFGukTyVfffRojDa8oli51nHdZGV9zYzPWUv2eZZJOnocUGnSIwFJqqwzcxncOVL2SnzQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=vLghmfM0kgQf4Iz8QM9TLfDZSnI5HRrluMSC6Xjv+8E=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796390715300385.0604925578115;
-	Fri, 4 Dec 2026 05:25:15 -0800 (PST)
-Message-ID: <43de629a47286b8681658ed4bf0e3cf09a74e3b1.camel@rong.moe>
-Subject: Re: [PATCH 00/13] New Lenovo common WMI driver - tlmi
+DKIM-Signature: a=rsa-sha256; b=iJALXZbONmMlBM+GXEfa5Hkb+EO5G1kKa2S2tYU3C2UtuNBFNmLfcelUGzQ0aw2gKQFhc/ncSopPs4GDZ7YRxm9EEgc1J9ok1+oepcHkmGg2Cgzchja9UlMcsfodNNYYEI0SKeM3dv5JfO7MO6BoTOMd1Yl74RaPiDsC/XgQmcoeems1yFo+XKHJTu4fK0D/eKL7HzxepK2B+aM4O3Jzz7wJM9AvfnGldpLfCwgdIrJlOSrmlmqEKceTkv7CjFN3H4G3fqyXXExEMl8olH1tuCZiSSg2PX9Ux5DfdeHpiR75QVj/6otopt0uc0gwzJDFUQCUCbq9Iz042p6S7grH+g==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=LS3zyH8zIPD8mRMa2n1T41f+OylkrQiG6xMKTMGseMQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796390789543745.6096243802479;
+	Fri, 4 Dec 2026 05:26:29 -0800 (PST)
+Message-ID: <959f9607dfb935549fd4ce1a14a02ae32654abdc.camel@rong.moe>
+Subject: Re: [PATCH 02/13] platform/x86: lenovo: think-lmi: Clean up
+ attributes if not added to list
 From: Rong Zhang <i@rong.moe>
 To: Mark Pearson <mpearson-lenovo@squebb.ca>
 Cc: derekjohn.clark@gmail.com, hansg@kernel.org,
  ilpo.jarvinen@linux.intel.com, 	platform-driver-x86@vger.kernel.org,
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
+In-Reply-To: <20261204022032.3074618-3-mpearson-lenovo@squebb.ca>
 References: <mpearson-lenovo@squebb.ca>
 		 <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
+		 <20261204022032.3074618-3-mpearson-lenovo@squebb.ca>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 21:19:47 +0800
+Date: Fri, 04 Dec 2026 21:20:24 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -74,86 +76,213 @@ X-ZohoMailClient: External
 
 Hi Mark,
 
-Thanks for working on this.
-
 On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
-> This series introduces support for a new Lenovo 'common WMI'
-> implementation.
+> If we fail to add an attribute to the attribute_kset list then it will no=
+t
+> get freed during the subsequent kobject_put.
+> Make sure to free resources before going ahead with the rest of the
+> cleanup.
 >=20
-> The Thinkpad, Thinkstation and ThinkCenter FW teams have implemented new
-> WMI methods for interfacing with the BIOS settings. This implementation
-> will be available for 2027 platforms and is intended to be common across
-> the business units.
+> Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+> ---
+>  drivers/platform/x86/lenovo/think-lmi.c | 87 ++++++++++++++++++-------
+>  1 file changed, 65 insertions(+), 22 deletions(-)
 >=20
-> The new driver is called tlmi and can run alongside the existing
-> think-lmi driver. Initially the BIOS's will support both interfaces.
->=20
-> The first 5 patches in the series update the existing think-lmi driver
-> with changes that means it can share structures with the new tlmi
-> driver. They also introduce fixes for issues I found when implementing
-> tlmi.
-> The remaining patches introduce the new tlmi functionality. I've tried
-> to break them up into reviewable chunks.
->=20
-> The tlmi driver for now offers the same functionality as think-lmi -
-> with support for modifying BIOS settings and authentication options.
-> It also introduces 'platform' settings and 'function' settings.
->=20
-> During implementation I needed some functionality to be common between
-> modules. Using the wmi-helpers module seemed a good place for this, but
-> please let me know if it's not suitable.
->=20
-> Testing has been done on the X1 Carbon G14, ThinkCenter X Tower and
-> Thinkstation P5 G2.
->=20
-> Much of this implementation builds on the recommendations from Armin,
-> Derek and Ilpo from the original RFC. Many thanks for the guidance.
->=20
-> Mark Pearson (13):
->   platform/x86: lenovo: think-lmi: Convert name arrays to pointers
->   platform/x86: lenovo: think-lmi: Clean up attributes if not added to
->     list
->   platform/x86: lenovo: think-lmi: cache current value at init
->   platform/x86: lenovo: think-lmi: store attributes as linked list
->   platform/x86: lenovo: tlmi: New tlmi driver for common WMI
->     implementation
->   platform/x86: lenovo: tlmi: Add BIOS attributes sysfs entries
->   platform/x86: lenovo: tlmi: Retrieve auth information
->   platform/x86: lenovo: Move TLMI helper functions into wmi-helpers
->   platform/x86: lenovo: tlmi: Add authentication sysfs entries
->   platform/x86: lenovo: tlmi: Add platform attribute support
->   platform/x86: lenovo: tlmi: Add function attributes support
->   platform/x86: lenovo: tlmi: Add method identifier
->   docs: ABI: sysfs-class-firmware-attributes: Update Lenovo sections
+> diff --git a/drivers/platform/x86/lenovo/think-lmi.c b/drivers/platform/x=
+86/lenovo/think-lmi.c
+> index c060a0a360ca..63ea212b4bda 100644
+> --- a/drivers/platform/x86/lenovo/think-lmi.c
+> +++ b/drivers/platform/x86/lenovo/think-lmi.c
+> @@ -1444,6 +1444,16 @@ static ssize_t debug_cmd_store(struct kobject *kob=
+j, struct kobj_attribute *attr
+>  static struct kobj_attribute debug_cmd =3D __ATTR_WO(debug_cmd);
+> =20
+>  /* ---- Initialisation -------------------------------------------------=
+-------- */
+> +/* Utility function to free record when not in the attribute_kset list *=
+/
+> +static void tlmi_free_attr_record(int i)
+> +{
+> +=09kfree(tlmi_priv.setting[i]->name);
+> +=09kfree(tlmi_priv.setting[i]->display_name);
+> +=09kfree(tlmi_priv.setting[i]->possible_values);
+> +=09kfree(tlmi_priv.setting[i]);
+> +=09tlmi_priv.setting[i] =3D NULL;
+> +}
+> +
+>  static void tlmi_release_attr(void)
+>  {
+>  =09struct kobject *pos, *n;
+> @@ -1461,8 +1471,10 @@ static void tlmi_release_attr(void)
+>  =09kset_unregister(tlmi_priv.attribute_kset);
+> =20
+>  =09/* Free up any saved signatures */
+> -=09kfree(tlmi_priv.pwd_admin->signature);
+> -=09kfree(tlmi_priv.pwd_admin->save_signature);
+> +=09if (tlmi_priv.pwd_admin) {
+> +=09=09kfree(tlmi_priv.pwd_admin->signature);
+> +=09=09kfree(tlmi_priv.pwd_admin->save_signature);
+> +=09}
+>  =09if (tlmi_priv.pwd_system) {
+>  =09=09kfree(tlmi_priv.pwd_system->signature);
+>  =09=09kfree(tlmi_priv.pwd_system->save_signature);
+> @@ -1495,8 +1507,9 @@ static int tlmi_validate_setting_name(struct kset *=
+attribute_kset, char *name)
+> =20
+>  static int tlmi_sysfs_init(void)
+>  {
+> -=09int i, ret;
+> +=09int i, ret =3D 0, auth_ret =3D 0;
+> =20
+> +=09guard(mutex)(&tlmi_mutex);
 
-Sashiko found quite a lot of issues in the series, so I am not going to
-seriously review this series yet, in case you'd need to change the design
-a lot in the next revision.
+It'd better to add a comment explaining what's serialized during
+initialization (gating attribute access?).
 
-That being said, I will glance at each patch and see if I have some
-additional suggestions on the design.
+>  =09tlmi_priv.class_dev =3D device_create(&firmware_attributes_class, NUL=
+L, MKDEV(0, 0),
+>  =09=09=09NULL, "%s", "thinklmi");
+>  =09if (IS_ERR(tlmi_priv.class_dev)) {
+> @@ -1524,14 +1537,15 @@ static int tlmi_sysfs_init(void)
+>  =09=09if (!tlmi_priv.setting[i])
+>  =09=09=09continue;
+> =20
+> +=09=09if (ret) { /* We had a critical failure. Just clean up */
+> +=09=09=09tlmi_free_attr_record(i);
+> +=09=09=09continue;
+> +=09=09}
+> +
+>  =09=09/* check for duplicate or reserved values */
+>  =09=09if (tlmi_validate_setting_name(tlmi_priv.attribute_kset,
+>  =09=09=09=09=09       tlmi_priv.setting[i]->display_name) < 0) {
+> -=09=09=09kfree(tlmi_priv.setting[i]->name);
+> -=09=09=09kfree(tlmi_priv.setting[i]->display_name);
+> -=09=09=09kfree(tlmi_priv.setting[i]->possible_values);
+> -=09=09=09kfree(tlmi_priv.setting[i]);
+> -=09=09=09tlmi_priv.setting[i] =3D NULL;
+> +=09=09=09tlmi_free_attr_record(i);
+>  =09=09=09continue;
+>  =09=09}
+> =20
+> @@ -1539,9 +1553,14 @@ static int tlmi_sysfs_init(void)
+>  =09=09tlmi_priv.setting[i]->kobj.kset =3D tlmi_priv.attribute_kset;
+>  =09=09ret =3D kobject_init_and_add(&tlmi_priv.setting[i]->kobj, &tlmi_at=
+tr_setting_ktype,
+>  =09=09=09=09=09   NULL, "%s", tlmi_priv.setting[i]->display_name);
+> -=09=09if (ret)
+> -=09=09=09goto fail_create_attr;
+> +=09=09if (ret) {
+> +=09=09=09kobject_put(&tlmi_priv.setting[i]->kobj);
+> +=09=09=09continue; /* use loop to clear remaining items */
+> +=09=09}
+>  =09}
+> +=09/* Check if we had an error during the attribute creations */
+> +=09if (ret)
+> +=09=09goto fail_create_attr;
+> =20
+>  =09ret =3D sysfs_create_file(&tlmi_priv.attribute_kset->kobj, &pending_r=
+eboot.attr);
+>  =09if (ret)
+> @@ -1561,39 +1580,63 @@ static int tlmi_sysfs_init(void)
+>  =09tlmi_priv.pwd_admin->kobj.kset =3D tlmi_priv.authentication_kset;
+>  =09ret =3D kobject_init_and_add(&tlmi_priv.pwd_admin->kobj, &tlmi_pwd_se=
+tting_ktype,
+>  =09=09=09=09   NULL, "%s", "Admin");
+> -=09if (ret)
+> -=09=09goto fail_create_attr;
+> -
+> +=09if (ret) {
+> +=09=09kobject_put(&tlmi_priv.pwd_admin->kobj);
+> +=09=09tlmi_priv.pwd_admin =3D NULL;
+> +=09=09auth_ret =3D ret;
+> +=09}
+
+Let's factor out a helper function like:
+
+   kobj.kset =3D ...
+   ret =3D kobject_init_and_add();
+   if (ret) {
+   =09...
+   }
+
+>  =09tlmi_priv.pwd_power->kobj.kset =3D tlmi_priv.authentication_kset;
+>  =09ret =3D kobject_init_and_add(&tlmi_priv.pwd_power->kobj, &tlmi_pwd_se=
+tting_ktype,
+>  =09=09=09=09   NULL, "%s", "Power-on");
+> -=09if (ret)
+> -=09=09goto fail_create_attr;
+> +=09if (ret) {
+> +=09=09kobject_put(&tlmi_priv.pwd_power->kobj);
+> +=09=09tlmi_priv.pwd_power =3D NULL;
+> +=09=09auth_ret =3D ret;
+> +=09}
+> =20
+>  =09if (tlmi_priv.opcode_support) {
+>  =09=09tlmi_priv.pwd_system->kobj.kset =3D tlmi_priv.authentication_kset;
+>  =09=09ret =3D kobject_init_and_add(&tlmi_priv.pwd_system->kobj, &tlmi_pw=
+d_setting_ktype,
+>  =09=09=09=09=09   NULL, "%s", "System");
+> -=09=09if (ret)
+> -=09=09=09goto fail_create_attr;
+> +=09=09if (ret) {
+> +=09=09=09kobject_put(&tlmi_priv.pwd_system->kobj);
+> +=09=09=09tlmi_priv.pwd_system =3D NULL;
+> +=09=09=09auth_ret =3D ret;
+> +=09=09}
+> =20
+>  =09=09tlmi_priv.pwd_hdd->kobj.kset =3D tlmi_priv.authentication_kset;
+>  =09=09ret =3D kobject_init_and_add(&tlmi_priv.pwd_hdd->kobj, &tlmi_pwd_s=
+etting_ktype,
+>  =09=09=09=09=09   NULL, "%s", "HDD");
+> -=09=09if (ret)
+> -=09=09=09goto fail_create_attr;
+> +=09=09if (ret) {
+> +=09=09=09kobject_put(&tlmi_priv.pwd_hdd->kobj);
+> +=09=09=09tlmi_priv.pwd_hdd =3D NULL;
+> +=09=09=09auth_ret =3D ret;
+> +=09=09}
+> =20
+>  =09=09tlmi_priv.pwd_nvme->kobj.kset =3D tlmi_priv.authentication_kset;
+>  =09=09ret =3D kobject_init_and_add(&tlmi_priv.pwd_nvme->kobj, &tlmi_pwd_=
+setting_ktype,
+>  =09=09=09=09=09   NULL, "%s", "NVMe");
+> -=09=09if (ret)
+> -=09=09=09goto fail_create_attr;
+> +=09=09if (ret) {
+> +=09=09=09kobject_put(&tlmi_priv.pwd_nvme->kobj);
+> +=09=09=09tlmi_priv.pwd_nvme =3D NULL;
+> +=09=09=09auth_ret =3D ret;
+> +=09=09}
+> +=09}
+> +=09/* If one of the auth entries fail, we'd best go and clean up */
+> +=09if (auth_ret) {
+> +=09=09ret =3D auth_ret;
+> +=09=09goto fail_create_attr;
+
+Why would you need to defer the bail-out path?
+
+>  =09}
+> -
+>  =09return ret;
+> =20
+>  fail_create_attr:
+> +=09/* Release any kobject items */
+>  =09tlmi_release_attr();
+
+tlmi_release_attr() calls kobject_put() without nullifying
+tlmi_priv.pwd_*, so ...
+
+> +=09kfree(tlmi_priv.pwd_admin);
+> +=09kfree(tlmi_priv.pwd_power);
+> +=09kfree(tlmi_priv.pwd_system);
+> +=09kfree(tlmi_priv.pwd_hdd);
+> +=09kfree(tlmi_priv.pwd_nvme);
+
+a bunch of double free.
 
 Thanks,
 Rong
 
->=20
->  .../testing/sysfs-class-firmware-attributes   |  39 +-
->  drivers/platform/x86/lenovo/Kconfig           |   1 +
->  drivers/platform/x86/lenovo/Makefile          |   3 +
->  drivers/platform/x86/lenovo/think-lmi.c       | 193 ++--
->  drivers/platform/x86/lenovo/think-lmi.h       |  72 +-
->  drivers/platform/x86/lenovo/tlmi-attr.c       | 214 ++++
->  drivers/platform/x86/lenovo/tlmi-auth.c       | 958 ++++++++++++++++++
->  drivers/platform/x86/lenovo/tlmi-authdata.c   | 135 +++
->  drivers/platform/x86/lenovo/tlmi-config.c     | 764 ++++++++++++++
->  drivers/platform/x86/lenovo/tlmi-function.c   | 196 ++++
->  drivers/platform/x86/lenovo/tlmi-platform.c   | 212 ++++
->  drivers/platform/x86/lenovo/wmi-helpers.c     |  65 +-
->  drivers/platform/x86/lenovo/wmi-helpers.h     |   5 +
->  13 files changed, 2788 insertions(+), 69 deletions(-)
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-attr.c
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-auth.c
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-authdata.c
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-config.c
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-function.c
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-platform.c
+>  fail_device_created:
+>  =09device_unregister(tlmi_priv.class_dev);
+>  fail_class_created:
