@@ -1,158 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.32
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796360397;
-	b=L/80WyjYb1rlTplE4/qa8tXURu/N7LjrqCfbRnwJrVa81peyliQWWKX3uhbz4SW88UAw
-	 M4L9b/egnhb2KK8ym5flMsdgCntEZQ4s7R23ffxX1+8wejMKSWae73jQKFKB1K/WOXGp4
-	 TukPfKQ6dPzlbUzYywUZMw5dIQs2CPkH/X0znbvvsQGmOnC8vIuv4gKlRY7F9fwGUe+V6
-	 uitkA7ATQZQPrE1OKiLLNxOj4Ec1rHbQIfOYJzZroX9GLx9CIdJGwgFA6TtRs4HBGGrYp
-	 m1+7CxU/3DRjSPCafxh9jhBsi1xMzBZf0xEbCi07uIPXFAv00oDcHSuYcAdtjrXQT7A==
+	t=1796362978;
+	b=E8AGmTz1qP/hfwfZea0GZRfh7/wvvdR/ZkUJ/jVChIGjqF/WBhBzfug+aNaO/HwUzABY
+	 +wIsXu9A8lFDTgrkJgkY/lVmSotZsvr2jheU3jsU2KJh/zYrTskJSc2pmTt+dWA4JSIK2
+	 9fdKgChYyGck1cCiFYCelZX7Etwb5QVKuBPWB6v7/IA+cmlyDULFpjP10+1p4qeiK98mB
+	 PXEYP+kIC5UWR8XkwKMjKmjE7gT/DX+JqRz6K1rgMXvGhAjj3IiOAQmMDwsnmEOKG6aWB
+	 BBoLPpE8dO7Q0E2NwKgYfSPfd4ubue/3u/YUHiAeDn6uO+4jI44IkGGzvfZU7wKlNWA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360397;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:MIME-Version:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=C7Xj0Cpd3f1Jf3wPJ3xnKD/bUNLiJwTocvzEK0tkMys=;
-	b=asm9tLlQZdRNkezs2Vbm0KOAF6H76QJWGqkY8U29xQqG5THHXqiz3Dax2xZ782OetcRO
-	 alyA9c7oCxiKzwsfAi1Iw3xf/v4g5/EtAaTcnbW9ZPrdgYqjYyWuc2Q0PHBFGY5DzISCk
-	 HqoRw5z+f09mo207F6LhX9K5SNMl6U+NU6VRO5VZmt9FXSlvVLE/l7PhgY+3K7FSg7Bqx
-	 0QFnUgoJj5cXU2oszUCCqZwJ5hjYg/RPuphMU1YffXWquKGPHHacm3S+zIeBN+nz2HRXR
-	 N/fyqIccArbQ2ADsbd6XQxNyMbVn/4rFa1Xmmv51rvz8FiWAmn4MhOaiXkAOy1F0vcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796362978;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=j0RexE7KgK4S8wQESD7g3Op6A4VfExz3/gc/wHK1Zow=;
+	b=jfDw7ApxcauAp15M56IS0TnHkQ/MgkShRHlyRY3A7ceAiprQf6qMNmiZwEeAxYeUr/L3
+	 4Dv+5Px5b85Cvg77A2NsK9vXCZIUxVcrIPEVQClMj45Ys3g8f/j6//HpGupH4r1Hdz5/I
+	 zHnIfANRJphSnWmAZTmlyNjBts0H++nTtagCEwLo2o2D/RU9Hg6ydNn/gnez41S3Q9b4J
+	 qNA52X/lEhzqaGYImVbk8k2dzt7hCNy02N0FO9rz04bOjj+FPFJxKRhcn0lws7/vAIq78
+	 M75RXf8e4h8K+RQvLpAFM4IL+GSYJvsDamOmO2pwysuKzU4YhBegnrdXisbfrxFspng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YSiEffKe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.32
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012032.outbound.protection.outlook.com [52.101.48.32])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h7n+/64O";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D67606A32D;
-	Fri,  4 Dec 2026 04:59:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3D67606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6084B606A33A;
+	Fri,  4 Dec 2026 05:42:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YSiEffKe
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nJ2KYVx/jyNcaX3Ih7mgWon2INUPlImja8BdInG3aQvJ0UOtiFOfgMf+b5mL+1w/GJig+X2+5upPlUZVLkQSn4P5+RSQzy1H39FCSZe6IR7/hcuaBgF0QpLCEkwGGb6LLGoTqbi0VJQZqUDL6+mzIjWB7Jp1k3ipF8ZV57UKdzk45Ah0zSrPI7ZWD9mZdSVQHCu7glxTr8SszdCEYOGv6YFAuXF2y9P0tmBUfB9Tp1vs/xeipclzCE1ibzsTTOfT8C/cSPbIyDczTCaJFW1kVgm9xlqOUzWLJrvUfi/nUQhuafGazJxp+Rx+jk4bIrK+OSOxsZXkT+OEfWyGh09UCQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=C7Xj0Cpd3f1Jf3wPJ3xnKD/bUNLiJwTocvzEK0tkMys=;
- b=RGRhMMgMWN1ErjLM410zCmwo445/mEjk9WIva09g9pnLVMbj9g1m5KorMU2F1zXRqQcPHz1g+s1QJhygxW4fXYZUljwPBENWhdC5bFMhLkEa90NRCLZEevFIxZPNdc9jD/4lphkwaivsQ4eSfRorzH/cHG/lDrYcjxj2ogLqY9FN3/tLzcW0rRGpesBOk9PdRM/bz0cMKPiaqfhc3XhbdI64Iif93I731qVeMjg+oWft4v63RQMAGeK//rcaPwrXQbRlrB9HoFXSlS6JtIZz+IuW2PIudY1860lbL8aqF2sub7RM+bmoGmcJtpUHmIMZ1yC7YnwujwNiTlk9fkhjWw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=C7Xj0Cpd3f1Jf3wPJ3xnKD/bUNLiJwTocvzEK0tkMys=;
- b=YSiEffKeghYQv8pBZUFHRcPnpKGiKxUslLmwiCa34RaQsqUXnWgw84K7bcCHlsSdYZwCgsbZE4eEcebbYjs+8ikI+Y4CI0od5rd3XyQ6fWCzd0TlLdoGoZEjCZXUWu6f9501fV08dzLurOGzjMKFkveDk/ZvYT0FA5oUkAkLXsHpYV5p2e4O6jN8by7GONDF7xV7dYbQdprTYbvf5u1M9Es/eq0Ko4kMCrkdQYIU8zFrgIwY2sAa6jOozOSq7lAdFVCpbQejKhM7bqyGGkPOg1iNVU7sos3+xHViGfaFFeIMP03n/inopHZohgXNOjxtDV95hInolNE1Oa/EcmJykA==
-Received: from DSVPR12MB664020.namprd12.prod.outlook.com (2603:10b6:8:3e5::8)
- by LV0PR12MB999067.namprd12.prod.outlook.com (2603:10b6:408:32d::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 04:59:53 +0000
-Received: from DSVPR12MB664020.namprd12.prod.outlook.com
- ([fe80::76b4:63e0:3d27:bacf]) by DSVPR12MB664020.namprd12.prod.outlook.com
- ([fe80::76b4:63e0:3d27:bacf%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 04:59:53 +0000
-From: Daniel Dadap <ddadap@nvidia.com>
-To: =?iso-8859-1?Q?Riccardo_Zangh=ED?= <riccardo.z.dev@gmail.com>
-CC: Denis Benato <denis.benato@linux.dev>, Armin Wolf <W_Armin@gmx.de>,
-	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
-	"hansg@kernel.org" <hansg@kernel.org>, "ilpo.jarvinen@linux.intel.com"
-	<ilpo.jarvinen@linux.intel.com>, "luke@ljones.dev" <luke@ljones.dev>,
-	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>
-Subject: Re: [BUG] ASUS TUF Gaming A16 FA608UM: working backlight device
- differs between MUX modes
-Thread-Topic: [BUG] ASUS TUF Gaming A16 FA608UM: working backlight device
- differs between MUX modes
-Thread-Index:
- AQHde6JUor2pzzw0bk6vTAdpIU+OBbc9kZMAgAAYzQCAADA4gIAA68eygABQ2wCAAETHuoAABKiAgAA1ITeAAHizgIAMTyP/
-Date: Fri, 4 Dec 2026 04:59:53 +0000
-Message-ID:
- <DSVPR12MB664020DD633E4E2333D22C35C5BC4A2@DSVPR12MB664020.namprd12.prod.outlook.com>
-References:
- <CAMnz_-Dgg2eCgZxcCaGuKPV=3-kCfg7ajd9w=vs2fGL-Cb6hvw@mail.gmail.com>
- <f1b7d729-771a-4fba-89c0-996a8a168126@linux.dev>
- <ce46d69f-2a3e-45fe-abe2-f643f683d09f@gmx.de>
- <CAMnz_-Dztuj3CRsxcVnfe2=OCB3tTJzK6Lu7-AKfkbuqn5N-UQ@mail.gmail.com>
- <DSVPR12MB66402023AE5250384B26515942BC432@DSVPR12MB664020.namprd12.prod.outlook.com>
- <CAMnz_-C02J6CznPD68GgWCPCWEDSGsq6hoC+AJhsZjw39H+hhQ@mail.gmail.com>
- <DSVPR12MB66402044074D6A8B1EDC584825BC432@DSVPR12MB664020.namprd12.prod.outlook.com>
- <94785b4d-c807-4465-84a1-25ae317df4b8@linux.dev>
- <20A82893-B458-43A0-A3B9-0C090BAF7F00@nvidia.com>
- <CAMnz_-Bah1bg9mR-t+oTnDVMXBwwm9n3GJ3cPB=q-X2y+_=YUQ@mail.gmail.com>
-In-Reply-To:
- <CAMnz_-Bah1bg9mR-t+oTnDVMXBwwm9n3GJ3cPB=q-X2y+_=YUQ@mail.gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: yes
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DSVPR12MB664020:EE_|LV0PR12MB999067:EE_
-x-ms-office365-filtering-correlation-id: 497f982c-691c-4fcb-5d52-08df51c36f2b
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|1800799024|6049299003|366016|23010399003|4143699003|11063799006|5023799004|261009223027099003|4053099003|22082099003|18002099003|261028144727099003|261022075727099003|56012099006|261026121527099003|261102123227099003|10067099003|261022105027099003|261021123027099003|261021121427099003|261026140227099003|38070700021;
-x-microsoft-antispam-message-info:
- ExPpVV29va0cbLWUbJEw3sHhMAHSmgHZDWD9Oe08P6LTMYZEbgXb7D4Ns5JY25P1VaJnp3PLMnoSUbgAWlpepWzraT8wRctBqhMdQDDT2fnFHKy7ozbY+KRSG2JX6OyeQVYxdhTmYXDuocBxp/60noJpYfLF2zjUqXpXdzcOVZkDaNPJc8KGw9ZvEHaJEDiAjbVnHHeE2T6ABq+RFJVXCWLIkeYhKydpDMjelns19hfW0l6PkBpxeRS379ALHu793MbyK9EDrg4khhhJGBPIRd+cCMu6bpZ3ptUjIlrZ02r3g8xDxwxO4qpJDsO2nqQSInSTeYm4CMq9HFqvvEflrCHAdV8UzUjlJyaVjbY2KJ3RNEJDufX5TSNV7/M3/7HYWKdG7HkK/yzVCaX+WSHtLXesHobzuCvamOaTuHYYYW2pW7Q4SpBSkfZQKkbdhbQCvWMS3ItLwPy52WNJKPIp3Fajkvpp8rE2bd3eN/Wexw0+1bszLZ+QLkbYUGrudVGhhpFOgKtTVgMjmp4Fw53+XIZWrvhAoK/8WIY1yzx7K0YT4MDCN9KV/Tt7Dy5DhY9BMkoNglgMw57ccwwYbSEO692vAVVOUaDujBGLmwGCkWnvYEiKCMiUZw34AOfW+IouoDHj97KRtTrvRfMx78MSoQTyp3G7ri4wBLodPx3oO1caBJ1IY18JyxChmm56hL4XzymZQU/USwnBGs5EG/9W3/PaudlPgMXTl6/ays5iVbc=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DSVPR12MB664020.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(6049299003)(366016)(23010399003)(4143699003)(11063799006)(5023799004)(261009223027099003)(4053099003)(22082099003)(18002099003)(261028144727099003)(261022075727099003)(56012099006)(261026121527099003)(261102123227099003)(10067099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026140227099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?W+k9YMwOqNXoIfAIh3JzbLmnEsxmDbJBoCvd4+MwaggUhRwGmZwp2T6hkB?=
- =?iso-8859-1?Q?dptjdqL4d5lc/t7BYRPDZuDpSdBYpUNQPqlGh0mC6CAHIAo1b12nj8qKOR?=
- =?iso-8859-1?Q?Ah+4gB0Tf+bNQcIuDZxEPXDtuvTLRVU2ZbWit5QJkebvSVNQm4x8Py0DTT?=
- =?iso-8859-1?Q?1fTQh0Pw9JlrmARYVLnTt+zej0zIXEP5qpNFCtd8Y92ATruqDd1lMh1kKu?=
- =?iso-8859-1?Q?IPmUw87wC8VHaP5I8lh5aa3LHY4WwP1Ob+FSYNTnNlwjLdIELqtz42IZEx?=
- =?iso-8859-1?Q?exdWVmyW/dlQAHNlrmUaCZ2mO3P2xb0Fe9qjUX0UxBl7VkIPZs0o/Y0lnA?=
- =?iso-8859-1?Q?YR3mpbNRJmCbldFKCyHp9gob1pv7tehpi7G/5HhSM4IBBtonordmDm2ikt?=
- =?iso-8859-1?Q?9zqHFCeRkLgu6aWShcRHpIXM1+mfV2cl+Pi3MYejuIrzH1FlXy1ZG2edys?=
- =?iso-8859-1?Q?mlttYwIp/RUXX/MTG2zZ2OUb0p+7toeSZTIx+YMjWpDWbnc7JAZWma/3/n?=
- =?iso-8859-1?Q?9wKqpbQ9KjIoS4qLuNewO0wRjJH2l7ypcgttkpx8+f4da6sAl6xLduoHao?=
- =?iso-8859-1?Q?cM0JhzVf3GmxmfwcJL4WAuy79SHEZCFEcLzEiYVcaIWbcDHbakId2mMNtU?=
- =?iso-8859-1?Q?oPj2wDGmQfcwpm5Vqv9xQWPgrAM9bt6vUbkFitgSFwAKCEAyOYkvhLdJrG?=
- =?iso-8859-1?Q?lHUaBbv6pPr18HMP0zqE+RV2sh3tORfxNsQUPd6JR+NdNMyTyvV5pVBKvS?=
- =?iso-8859-1?Q?W/dR3BsW0zeuxMzXU9DpImcgA/5eXuqxShxtOiDuc0nWSpZ/EJdf3H9JBQ?=
- =?iso-8859-1?Q?NnZ+g5UoxYJAoE5i9NVldwtnBfmtfCeZYEqScS0T1qwKhz2aNES7i3iUDr?=
- =?iso-8859-1?Q?4NmRIN/A8D2ID6WUqJ/CXQLvr4P4vcr7Ga/LlgnAwU8OclwQayxmm9xHnm?=
- =?iso-8859-1?Q?frW+QJYJ6dh/wTkQy3H/E0gTbFlpKsXClZXSGyxQmus4HBTD/zbgqjmpl9?=
- =?iso-8859-1?Q?aFmvPM9Bit0jUtVpHHmMqyfjxp61JmIwFtT4IZuCsa9Z42Wcug3xJC1DWD?=
- =?iso-8859-1?Q?nKyGm1SipA1TujAMN1RkH8tmAlPRDGVkaCXgsRqyz1VIrYmZKrqbVAXAG1?=
- =?iso-8859-1?Q?1wqEXoZnAwqj18V2OwWAQGOdx/ES4nrEq18Bub0kWteUvsiSqHpg1uYaxv?=
- =?iso-8859-1?Q?IENFr38/4iD5mX8zVxJQYIBRD67Ex7L7bmfw2LrApInOQPJOBr7xXV4sV/?=
- =?iso-8859-1?Q?XL8oUdCloW5O8PFkQCSlN59rm6NI+OYsdc693w0EUWIgT4G5VS2rpmGZPC?=
- =?iso-8859-1?Q?kkkqsklqztUvtEUG5Ve/VGh0fUFMnVH/+9kp+cPuApQT2bSMkHCBpXhNTT?=
- =?iso-8859-1?Q?EgtQ5N4h2DtC2pBF46ffPOPLM+538FmMlD8Yt0ZlDT05BXHalVGxXRm1MO?=
- =?iso-8859-1?Q?VPuxns05uRMIPzC+QPKyM4emzFlZYFuSeN47p2H0i747TmM8v/a9ULLd/s?=
- =?iso-8859-1?Q?gFaAC52SPEFwI4MhwCp0Z3HazsRGozM8pTebJPgrA5yNL5lq+YRUZBwm1z?=
- =?iso-8859-1?Q?X8ybbEWbNyOObsJpQ8VuhjcK1JT8F5np6TOI+6dn3VwEjZlymqpRvFWDbo?=
- =?iso-8859-1?Q?LCjDABC+5kcdkrQbeJUkC3BSvTuhJ/+9dhMEt/bnG/Vd9eb3pwkVQ+aJnS?=
- =?iso-8859-1?Q?U8+8v0SDCwpz/hoEw/Ol2f9rr93HNBI3IcLNcaNB+igaYEVNOxVKzrIMxN?=
- =?iso-8859-1?Q?iSz2FEdkohSJuOOFAmbaC053GCJgZ1myRQbNMv3w4fhBhYDOIRNekXFOKv?=
- =?iso-8859-1?Q?xhI12xuY1Q=3D=3D?=
-Content-Type: multipart/mixed;
-	boundary="_002_DSVPR12MB664020DD633E4E2333D22C35C5BC4A2DSVPR12MB664020_"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7n+/64O
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796362977;
+	b=g/zuDOUAg8C3yZvmHwJVE86lfX8OVDDGMg9HNREp4W/mtN1xldGDNbnUj0XITpPcr8l9
+	 TMNGls7busP+tKkSBwbOe2EL4vAGTA7GSiYg4qipZ60TPhv/nS0QvCEUDhUrX2AYeYNK/
+	 1LejLNHgPLOU3hB3/wU998TM0HHlHnqX7KvOq2uX/mzotVnoJMV1Jyl8avgTkxE6RwU8r
+	 Ol0ih05w7MV7zH7MKCrfjVJhViWSDaSWkxOrPxJUOu5FZmIzjFhtTArQImjS6J7pPGoHK
+	 LWNscGr3x6RMG4SGYp4qM6lG0nHFapcJ0PauOH/+qEWqZO0OSOaBSy3UwliCpI10Yxg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796362977;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=j0RexE7KgK4S8wQESD7g3Op6A4VfExz3/gc/wHK1Zow=;
+	b=DHMXWOzy+eqkzF19/Zna7LYLr3Q9vVWyVXU2JZLwG9P1Vr3MH2TQVySCb/nX17gw1mGD
+	 N7kWF+0s2FrIg+zei9uUd3s5CHx3yDhA5x9GYlpdzV+iuYeZbdDVEwuHb2epcHdXGTntE
+	 Sw3jpBFg2TZ0sZYVEwmD5ngZAwBscgQHjLlff5HVjRx80L23UkyP8jMMoAIkU1caoh0UY
+	 TaKg71HdA1y72Hf7zSnKZI/54dUR4AgQbhuhtgDM+8Hq66uzuxaHLOqHFXlEnAoG62uvz
+	 0a5BITq3xsANCDIlG0/dtOX0YMElOGjbh87ci/l9IHM7SyQd2+AGCMsT+7PMF/KOhBQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AD7421F00931;
+	Fri,  4 Dec 2026 05:42:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796362977;
+	bh=j0RexE7KgK4S8wQESD7g3Op6A4VfExz3/gc/wHK1Zow=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=h7n+/64O2K8QqO3ZmlyFT9sDZtjbAgrIDNWrPvq/+A3z4yVv+pAGdgua/05U069RS
+	 R3HceJTf9VUUjZ499Rgb2SxkhEcnG/Goo5WDrzlqqtj8SpwYc//esKyvG13MsmA6X7
+	 O9GG2jGcnuWT6uaMvKKhvaGkZQVk5j9whjk4sKijiy5JJXvYF+aIaN/kkzY6B39P4q
+	 yoNCEJUk3WKuVlKmgKFNEDIRueNA8j7pnkDC18XQNuUxOax+HfR5ALLLrbuRezLs+U
+	 ao+I2TbzLxlSm28W8Q7PkJeHgBL7g/5lju/aDWjL/qCKFtXbL3J36LWHudKxsCSHoL
+	 i5JKZEOt57w6g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0D82E4D924;
+	Fri,  4 Dec 2026 05:42:56 +0000 (UTC)
+From: Zane Hunt via B4 Relay <devnull+git.turtledev.nz@kernel.org>
+Date: Fri, 04 Dec 2026 18:42:26 +1300
+Subject: [PATCH v6] platform/x86: asus-wmi: Add support for
+ ASUS_WMI_DEVID_CAMERA_LED_NEG
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -162,168 +83,304 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DSVPR12MB664020.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 497f982c-691c-4fcb-5d52-08df51c36f2b
-X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 04:59:53.5384
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: G2ynOX/NCx1HwAx+9xQOn/DrDepJjGFI3CShoNm7RW4Wi5Ox1zc+ziSG8zEo3GpC+334xlpL4Qa0HfDp1KlQSw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB999067
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-asus-wmi-camera-led-v6-1-ba06c19c81bc@turtledev.nz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33OTU7DMBCG4atYs+4gj3+TrLgHYuE4U2rUpshOD
+ G2Vu6O0iyJUWI706XnnAoVz4gKduEDmmko6jtAJtxEQd2F8Y0wDdAKUVI4keQxlLvh5SBjDgXP
+ APQ8oXXAs7VYSK9gI+Mi8TV9X9eX1dpe5f+c4rdS62KUyHfPpmq163f1fqBoJG2NDo7TXbeufp
+ zlPex64Po1nWCPV/GTax4xBQu+NiaRsH2P7gLF3hv76xiKhoWi8s9rbpv/FLMvyDZ1OLX9ZAQA
+ A
+X-Change-ID: 20261017-asus-wmi-camera-led-06a6e05f01e2
+To: Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ platform-driver-x86@vger.kernel.org
+Cc: =?utf-8?q?Jos=C3=A9_Guilherme_de_Castro_Rodrigues?= <jose.guilherme.cr.bh@gmail.com>, 
+ Rong Zhang <i@rong.moe>, Devin Bayer <dev@doubly.so>, 
+ Mia Herkt <mia@0x0.st>, linux-kernel@vger.kernel.org, 
+ Zane Hunt <git@turtledev.nz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796362974; l=11140;
+ i=git@turtledev.nz; s=20261016; h=from:subject:message-id;
+ bh=YoHmkGBSdKHjMghYHp3JFYBfOAo8diFs3Po+l8NTF/E=;
+ b=IFELWlgLDrHS8i+qNpUim9NdMtCiG0xGwTgCg05N/cJGhDUdfCzhqY+D29Z49nQhDUuUoN/Ki
+ j3F9oEhFReEAKr5MVHUQ6+2uuVRPZBOjbi77ly051+OllfvXNLvZ8sA
+X-Developer-Key: i=git@turtledev.nz; a=ed25519;
+ pk=7P3HBZD1ukp3nMYpf+9Dcl3ryKIU5pYgOUKe/HOox6c=
+X-Endpoint-Received: by B4 Relay for git@turtledev.nz/20261016 with
+ auth_id=1217
+X-Original-From: Zane Hunt <git@turtledev.nz>
+Reply-To: git@turtledev.nz
+Content-Transfer-Encoding: 8bit
 
---_002_DSVPR12MB664020DD633E4E2333D22C35C5BC4A2DSVPR12MB664020_
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+From: Zane Hunt <git@turtledev.nz>
 
-On Thu, Nov 26, 2026 at 09:48:17AM +0100, Riccardo Zangh=ED wrote:=0A=
-> On Wed, Nov 25, 2026 at 23:14, Daniel Dadap <ddadap@nvidia.com> wrote:=0A=
-> > You could also try patching the kernel instead, maybe with something=0A=
-> > along these lines [...]=0A=
-> =0A=
-> Hi Daniel,=0A=
-> =0A=
-> I tested your kernel patch (the later version using=0A=
-> acpi_evaluate_integer), with these DMI matches filled in:=0A=
-> =0A=
->   DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),=0A=
->   DMI_MATCH(DMI_PRODUCT_NAME, "ASUS TUF Gaming A16 FA608UM_FA608UM"),=0A=
-> =0A=
-> Kernel: 7.3.6-1-cachyos-a16test (CachyOS tree plus this patch),=0A=
-> no acpi_backlight parameter in the command line.=0A=
-> =0A=
-> dGPU (gpu_mux_mode =3D 0, G40C byte 0x07):=0A=
->   /sys/class/backlight: nvidia_0 (raw, max 100)=0A=
->   brightness control works, no "Unable to read" warning=0A=
-> =0A=
-> Integrated (gpu_mux_mode =3D 1, G40C byte 0x4a):=0A=
->   /sys/class/backlight: nvidia_wmi_ec_backlight (firmware, max 200)=0A=
->   brightness control works=0A=
-> =0A=
-> Hybrid (gpu_mux_mode =3D 1, G40C byte 0x4a):=0A=
->   /sys/class/backlight: nvidia_wmi_ec_backlight (firmware, max 200)=0A=
->   brightness control works=0A=
->   dmesg still has "ACPI reported no NVIDIA native backlight=0A=
->   available; attempting to use ACPI backlight." and two=0A=
->   "Unable to read EDID for display device DP-0" warnings=0A=
-> =0A=
-> Happy to test an updated version.=0A=
-=0A=
-Thanks for testing. The reporter of launchpad bug #2134615, which you had=
-=0A=
-linked to, confirmed that the ACPI tables of the FA608WI model appear to=0A=
-contain the same bug as the one observed in your FA608UM. So I've changed=
-=0A=
-the DMI_PRODUCT_NAME string to "ASUS TUF Gaming A16 FA608", which should=0A=
-match both of those models, as well as the other four FA608 models listed=
-=0A=
-on the ASUS website:=0A=
-=0A=
-https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2=
-024-fa608/techspec/=0A=
-https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2=
-025/techspec/=0A=
-=0A=
-I've attached an updated version of the patch. I'll wait another couple of=
-=0A=
-days to see if the reporter on the launchpad bug has a chance to test on=0A=
-FA608WI as well.=0A=
-=0A=
-> =0A=
-> If this becomes a formal patch, I'd be happy to have a Tested-by (and=0A=
-> Reported-by, if appropriate) tag with the name and address I used on=0A=
-> this thread. This is my first kernel contribution (I'm 17, if that=0A=
-> matters :) ), so I'd appreciate it!=0A=
-> =0A=
-> Thanks,=0A=
-> Riccardo=
+On some newer Zenbooks (Zenbook S 14 UX5406SA, Zenbook S 16 UM5606WA) the
+camera key turns the camera off in firmware, but the LED on the key never
+lights up under Linux. These machines don't have
+ASUS_WMI_DEVID_CAMERA_LED, so asus-wmi never registers asus::camera. The
+firmware exposes the state through ASUS_WMI_DEVID_CAMERA_LED_NEG instead.
 
---_002_DSVPR12MB664020DD633E4E2333D22C35C5BC4A2DSVPR12MB664020_
-Content-Type: application/octet-stream;
-	name="0001-ACPI-video-Add-quirk-for-improper-dynamic-backlight-.patch"
-Content-Description:
- 0001-ACPI-video-Add-quirk-for-improper-dynamic-backlight-.patch
-Content-Disposition: attachment;
-	filename="0001-ACPI-video-Add-quirk-for-improper-dynamic-backlight-.patch";
-	size=4180; creation-date="Fri, 04 Dec 2026 04:57:59 GMT";
-	modification-date="Fri, 04 Dec 2026 04:57:59 GMT"
-Content-Transfer-Encoding: base64
+Reading CAMERA_LED_NEG is what drives the LED: the DSTS handler reads the
+camera state from the EC and writes it to the LED GPIO before returning
+it. The set side can't be used, the firmware only accepts DEVS on this
+device once per boot.
 
-RnJvbSA3MzRiMDcwOGUzZDgxNjQ5OGFjZmI4YTY5MGE2YzlmMDY5NzcwNTRhIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBEYW5pZWwgRGFkYXAgPGRkYWRhcEBudmlkaWEuY29tPgpEYXRl
-OiBXZWQsIDI1IE5vdiAyMDI2IDE2OjUwOjQ3IC0wNjAwClN1YmplY3Q6IFtQQVRDSF0gQUNQSTog
-dmlkZW86IEFkZCBxdWlyayBmb3IgaW1wcm9wZXIgZHluYW1pYyBiYWNrbGlnaHQgc291cmNlCiBy
-ZXBvcnRpbmcKTUlNRS1WZXJzaW9uOiAxLjAKQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFy
-c2V0PVVURi04CkNvbnRlbnQtVHJhbnNmZXItRW5jb2Rpbmc6IDhiaXQKClNvbWUgbm90ZWJvb2tz
-LCBzdWNoIGFzIHRoZSBBU1VTIFRVRiBHYW1pbmcgQTE2LCByZXF1aXJlIGEgZGlmZmVyZW50CmJh
-Y2tsaWdodCBzb3VyY2UgZGVwZW5kaW5nIG9uIEdQVSBtb2RlIChlLmcuIGlHUFUvSHlicmlkIHZz
-IGRHUFUtb25seSksCmJ1dCBpbmNvcnJlY3RseSByZXF1ZXN0IHRoZSBzYW1lIGJhY2tsaWdodCBz
-b3VyY2UgcmVnYXJkbGVzcyBvZiB0aGUKY3VycmVudCBHUFUgbW9kZS4gQXMgYSByZXN1bHQsIHRo
-ZSBiYWNrbGlnaHQgY29udHJvbCBvbmx5IHdvcmtzIHdoZW4KdGhlIEdQVSBtb2RlIGhhcHBlbnMg
-dG8gYWxpZ24gd2l0aCB0aGUgcmVwb3J0ZWQgYmFja2xpZ2h0IGhhbmRsZXIuCgpJbnNwZWN0aW9u
-IG9mIHRoZSBBQ1BJIHRhYmxlcyBmb3IgYW4gYWZmZWN0ZWQgc3lzdGVtIHJldmVhbGVkIHRoYXQg
-dGhlCmltcGxlbWVudGF0aW9uIG9mIHRoZSBXTUktd3JhcHBlZCBBQ1BJIG1ldGhvZCBmb3IgcmVw
-b3J0aW5nIHRoZSBhY3RpdmUKYmFja2xpZ2h0IGhhbmRsZXIgaGFkIGEgY29uZGl0aW9uYWwgd2hp
-Y2ggdGVzdGVkIHRoZSB2YWx1ZSBvZiBhbiBFQwpyZWdpc3RlciBtYXBwZWQgdG8gYSBuYW1lZCBB
-Q1BJIGZpZWxkLCBidXQgcmV0dXJuZWQgdGhlIHNhbWUgYmFja2xpZ2h0CmhhbmRsZXIgSUQgcmVn
-YXJkbGVzcyBvZiB0aGUgb3V0Y29tZSBvZiB0aGF0IGNvbmRpdGlvbmFsLiBFeHBlcmltZW50cyBv
-bgp0aGUgc2FtZSBzeXN0ZW0gcmV2ZWFsZWQgdGhhdCB0aGUgdmFsdWUgc3RvcmVkIGF0IHRoYXQg
-ZmllbGQgY29ycmVsYXRlZAp3aXRoIHRoZSBHUFUgbW9kZSwgc3Ryb25nbHkgc3VwcG9ydGluZyBh
-IGh5cG90aGVzaXMgdGhhdCB0aGUgZmllbGQgd2FzCm1lYW50IHRvIHJlZmxlY3QgdGhlIGN1cnJl
-bnQgR1BVIG1vZGUsIHRvIGhlbHAgc2VsZWN0IHRoZSBjb3JyZWN0IEdQVQptb2RlIGRlcGVuZGVu
-dCBiYWNrbGlnaHQgaGFuZGxlci4KCkFkZCBhIG5ldyBxdWlyayBoYW5kbGVyIGNhbGxiYWNrIHRo
-YXQgY2FuIGV2YWx1YXRlIGEgbmFtZWQgQUNQSSBmaWVsZCwKYW5kIHRoZW4gc2VsZWN0IGEgZGlm
-ZmVyZW50IGJhY2tsaWdodCBoYW5kbGVyIGJhc2VkIG9uIHRoZSB0cnV0aGluZXNzIG9mCnRoZSBm
-aWVsZCdzIGV2YWx1YXRlZCB2YWx1ZSwgYW5kIHBsdW1iIHRoaXMgcXVpcmsgaGFuZGxlciB1cCBp
-biB0aGUgRE1JCnF1aXJrcyB0YWJsZSBmb3IgdGhlIGFmZmVjdGVkIG5vdGVib29rIG1vZGVsLiBU
-aGlzIGFsbG93cyB0aGUgY29ycmVjdApiYWNrbGlnaHQgaGFuZGxlciB0byBiZSBzZWxlY3RlZCBy
-ZWdhcmRsZXNzIG9mIEdQVSBvcGVyYXRpb24gbW9kZS4KClJlcG9ydGVkLWJ5OiBSaWNjYXJkbyBa
-YW5naMOtIDxyaWNjYXJkby56LmRldkBnbWFpbC5jb20+CkNsb3NlczogaHR0cHM6Ly9sb3JlLmtl
-cm5lbC5vcmcvbGludXgtYWNwaS9DQU1uel8tRGdnMmVDZ1p4Y0NhR3VLUFY9My1rQ2ZnN2FqZDl3
-PXZzMmZHTC1DYjZodndAbWFpbC5nbWFpbC5jb20vClRlc3RlZC1ieTogUmljY2FyZG8gWmFuZ2jD
-rSA8cmljY2FyZG8uei5kZXZAZ21haWwuY29tPgpTaWduZWQtb2ZmLWJ5OiBEYW5pZWwgRGFkYXAg
-PGRkYWRhcEBudmlkaWEuY29tPgotLS0KIGRyaXZlcnMvYWNwaS92aWRlb19kZXRlY3QuYyB8IDUy
-ICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysKIDEgZmlsZSBjaGFuZ2VkLCA1
-MiBpbnNlcnRpb25zKCspCgpkaWZmIC0tZ2l0IGEvZHJpdmVycy9hY3BpL3ZpZGVvX2RldGVjdC5j
-IGIvZHJpdmVycy9hY3BpL3ZpZGVvX2RldGVjdC5jCmluZGV4IDIwNTBiOGZmNTM4NC4uMmM0Zjk0
-YmZhZTYyIDEwMDY0NAotLS0gYS9kcml2ZXJzL2FjcGkvdmlkZW9fZGV0ZWN0LmMKKysrIGIvZHJp
-dmVycy9hY3BpL3ZpZGVvX2RldGVjdC5jCkBAIC0xMzEsNiArMTMxLDQ0IEBAIHN0YXRpYyBpbnQg
-dmlkZW9fZGV0ZWN0X3BvcnRlZ2VfcjEwMChjb25zdCBzdHJ1Y3QgZG1pX3N5c3RlbV9pZCAqZCkK
-IAlyZXR1cm4gMDsKIH0KIAorCisvKgorICogSGFuZGxlIGNhc2VzIHdoZXJlIHRoZSBjb3JyZWN0
-IGRyaXZlciBkZXBlbmRzIG9uIHJ1bnRpbWUgc3RhdGUgdGhhdCBjYW4gYmUKKyAqIGxvb2tlZCB1
-cCB2aWEgYSBuYW1lZCBBQ1BJIGZpZWxkCisgKi8KK3N0cnVjdCB2aWRlb19kZXRlY3RfcnVudGlt
-ZV9kZXBlbmRlbnRfZGF0YSB7CisJYWNwaV9zdHJpbmcgYWNwaV9wYXRoOworCWVudW0gYWNwaV9i
-YWNrbGlnaHRfdHlwZSBiYWNrbGlnaHRfdHlwZV9pZl90cnVlOworCWVudW0gYWNwaV9iYWNrbGln
-aHRfdHlwZSBiYWNrbGlnaHRfdHlwZV9pZl9mYWxzZTsKK307CisKK3N0YXRpYyBzdHJ1Y3Qgdmlk
-ZW9fZGV0ZWN0X3J1bnRpbWVfZGVwZW5kZW50X2RhdGEgYXN1c19mYTYwOF9kbWlfZHJ2ZGF0YSA9
-IHsKKwkuYWNwaV9wYXRoID0gIlxcX1NCLlBDSTAuU0JSRy5FQzAuRzQwQyIsCisJLmJhY2tsaWdo
-dF90eXBlX2lmX3RydWUgPSBhY3BpX2JhY2tsaWdodF9uYXRpdmUsCisJLmJhY2tsaWdodF90eXBl
-X2lmX2ZhbHNlID0gYWNwaV9iYWNrbGlnaHRfbnZpZGlhX3dtaV9lYywKK307CisKK3N0YXRpYyBp
-bnQgdmlkZW9fZGV0ZWN0X3J1bnRpbWVfZGVwZW5kZW50KGNvbnN0IHN0cnVjdCBkbWlfc3lzdGVt
-X2lkICpkKQoreworCWNvbnN0IHN0cnVjdCB2aWRlb19kZXRlY3RfcnVudGltZV9kZXBlbmRlbnRf
-ZGF0YSAqZGF0YSA9IGQtPmRyaXZlcl9kYXRhOworCXVuc2lnbmVkIGxvbmcgbG9uZyB2YWw7CisJ
-YWNwaV9zdGF0dXMgc3RhdHVzOworCisJc3RhdHVzID0gYWNwaV9ldmFsdWF0ZV9pbnRlZ2VyKE5V
-TEwsIGRhdGEtPmFjcGlfcGF0aCwgTlVMTCwgJnZhbCk7CisJaWYgKEFDUElfRkFJTFVSRShzdGF0
-dXMpKSB7CisJCXByX3dhcm4oIlVuYWJsZSB0byByZWFkICVzICglcyk7IHNraXBwaW5nIHZpZGVv
-IGRldGVjdCBxdWlya1xuIiwKKwkJCWRhdGEtPmFjcGlfcGF0aCwgYWNwaV9mb3JtYXRfZXhjZXB0
-aW9uKHN0YXR1cykpOworCQlyZXR1cm4gMDsKKwl9CisKKwlpZiAodmFsKQorCQlhY3BpX2JhY2ts
-aWdodF9kbWkgPSBkYXRhLT5iYWNrbGlnaHRfdHlwZV9pZl90cnVlOworCWVsc2UKKwkJYWNwaV9i
-YWNrbGlnaHRfZG1pID0gZGF0YS0+YmFja2xpZ2h0X3R5cGVfaWZfZmFsc2U7CisKKwlyZXR1cm4g
-MDsKK30KKwogc3RhdGljIGNvbnN0IHN0cnVjdCBkbWlfc3lzdGVtX2lkIHZpZGVvX2RldGVjdF9k
-bWlfdGFibGVbXSA9IHsKIAkvKgogCSAqIE1vZGVscyB3aGljaCBzaG91bGQgdXNlIHRoZSB2ZW5k
-b3IgYmFja2xpZ2h0IGludGVyZmFjZSwKQEAgLTk4Niw2ICsxMDI0LDIwIEBAIHN0YXRpYyBjb25z
-dCBzdHJ1Y3QgZG1pX3N5c3RlbV9pZCB2aWRlb19kZXRlY3RfZG1pX3RhYmxlW10gPSB7CiAJCURN
-SV9NQVRDSChETUlfUFJPRFVDVF9OQU1FLCAiTWlwYWQyIiksCiAJCX0sCiAJfSwKKworCS8qCisJ
-ICogQVNVUyBUVUYgR2FtaW5nIEExNiBGQTYwOCBtb2RlbHMgaGF2ZSBiZWVuIG9ic2VydmVkIHRv
-IHJlcXVpcmUgZGlmZmVyZW50CisJICogYmFja2xpZ2h0IGNvbnRyb2wgZGV2aWNlcyBiYXNlZCBv
-biB0aGUgR1BVIG1vZGUsIGJ1dCByZXF1ZXN0IHRoZSBXTUkgRUMKKwkgKiBkcml2ZXIgcmVnYXJk
-bGVzcyBvZiB3aGljaCBHUFUgbW9kZSBpcyBzZWxlY3RlZC4KKwkgKi8KKwl7CisJIC5jYWxsYmFj
-ayA9IHZpZGVvX2RldGVjdF9ydW50aW1lX2RlcGVuZGVudCwKKwkgLm1hdGNoZXMgPSB7CisJCURN
-SV9NQVRDSChETUlfU1lTX1ZFTkRPUiwgIkFTVVNUZUsgQ09NUFVURVIgSU5DLiIpLAorCQlETUlf
-TUFUQ0goRE1JX1BST0RVQ1RfTkFNRSwgIkFTVVMgVFVGIEdhbWluZyBBMTYgRkE2MDgiKSwKKwkJ
-fSwKKwkgLmRyaXZlcl9kYXRhID0gJmFzdXNfZmE2MDhfZG1pX2RydmRhdGEsCisJfSwKIAl7IH0s
-CiB9OwogCi0tIAoyLjU1LjAKCg==
+When CAMERA_LED is missing but CAMERA_LED_NEG is there, register
+asus::camera as a read-only LED backed by CAMERA_LED_NEG, and read it
+after every camera key event, sending a brightness_hw_changed event.
+Do the same on resume: on some models the camera key still works in
+s2idle but sends no event, which left the LED showing the old state.
+Registering the LED reads it as well, which fixes the LED being dark after
+a cold boot with the camera disabled. There is no brightness_set
+callback, so writes to the brightness attribute are ignored, as with
+other get-only LEDs.
 
---_002_DSVPR12MB664020DD633E4E2333D22C35C5BC4A2DSVPR12MB664020_--
+While at it, include <linux/container_of.h>, which this file already
+relied on.
+
+Link: https://lore.kernel.org/r/adg6GzkykThAB_4u@djouze-zen
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221752
+Assisted-by: Claude:claude-opus-5-5 iasl
+Co-developed-by: José Guilherme de Castro Rodrigues <jose.guilherme.cr.bh@gmail.com>
+Signed-off-by: José Guilherme de Castro Rodrigues <jose.guilherme.cr.bh@gmail.com>
+Signed-off-by: Zane Hunt <git@turtledev.nz>
+---
+Changes in v6:
+- Also resync the LED on resume and restore. Mia found that on the
+  Zenbook S 16 the camera key still toggles the camera in s2idle without
+  sending an event, so after disable -> s2idle -> enable -> resume the
+  LED stayed on with the camera enabled
+  (https://lore.kernel.org/r/nHv94wFvQJyCt2jjVWdO5A@0x0.st)
+- Move the read + brightness_hw_changed into camera_neg_led_update(),
+  used by the key event and both PM callbacks
+- Dropped the Reviewed-by tags from v5 since the resume path is new
+- Rebased on pdx86 for-next, fixed the conflict with the user-status LED
+- Link to v5: https://patch.msgid.link/20261117-asus-wmi-camera-led-v5-1-41c47653758b@turtledev.nz
+
+platform/x86: asus-wmi: Add support for ASUS_WMI_DEVID_CAMERA_LED_NEG
+
+Changes in v5:
+- Rebased on pdx86 for-next, asus-wmi.c has moved to
+  drivers/platform/asus/
+- Change the subject, this adds support for CAMERA_LED_NEG rather than
+  fixing a bug in the driver (Rong)
+- Drop camera_neg_led_set(), so asus::camera has no brightness_set now.
+  The key event already resyncs the LED, and skyedryv's s2idle test
+  showed nothing gets missed while suspended (José, Rong)
+- "Returns" -> "Returns:" in the camera_neg_led_sync() comment (Ilpo)
+- Kept Ilpo's Reviewed-by since the only code change is dropping the
+  set callback
+- Rong's idea of also sending brightness_hw_changed on machines that
+  have both CAMERA_LED and CAMERA_LED_NEG is left for a follow-up, I
+  only have the UX5406SA to test with
+- Link to v4: https://patch.msgid.link/20261019-asus-wmi-camera-led-v4-1-7744c125bcc9@turtledev.nz
+
+Changes in v4:
+- Keep José's Signed-off-by from v2 and add his Co-developed-by
+- Use my full name in the tags
+- Include <linux/container_of.h>
+- Reuse the existing asus::camera registration block, only the
+  handlers and flags differ
+- camera_neg_led_available is now only set when CAMERA_LED is missing,
+  so asus::camera is always the CAMERA_LED_NEG one when it's set. That
+  makes the LED_BRIGHT_HW_CHANGED check in the event handler unneeded,
+  so it's gone
+- Drop the explicit read at probe, led_classdev_register() already
+  reads the state through brightness_get
+- Link to v3: https://patch.msgid.link/20261017-asus-wmi-camera-led-v3-1-845a82373997@turtledev.nz
+
+Changes in v3 (picking up José's v2, which had stalled):
+- Rebased on pdx86 for-next
+- Also read CAMERA_LED_NEG at probe, so the LED is right after a cold boot
+- Register a read-only asus::camera LED when only CAMERA_LED_NEG exists,
+  with brightness_hw_changed on key presses (Ilpo's suggestion on v2)
+- Comment on why the read is what updates the LED (also from v2 review)
+- v2: https://lore.kernel.org/r/adg6GzkykThAB_4u@djouze-zen
+
+Tested v6 on the Zenbook S 14 UX5406SA (BIOS 309), on Fedora's 7.3.4
+kernel with the same change applied. On this model the firmware updates
+the LED by itself when the camera key is pressed in s2idle, so it
+doesn't show the problem Mia hit. After disable -> s2idle -> enable ->
+resume the LED, asus::camera, brightness_hw_changed and the camera output
+all agree, and resuming with the extra read caused no errors. Mia, could
+you check v6 on the S 16?
+
+I used Claude while working on this. It helped
+me read through the DSDT, drafted the changes on top of v2 and wrote the
+test scripts. I went through the patch myself and ran the tests on my
+laptop.
+---
+ drivers/platform/asus/asus-wmi.c           | 76 ++++++++++++++++++++++++++++--
+ include/linux/platform_data/x86/asus-wmi.h |  2 +-
+ 2 files changed, 74 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
+index d42efc6521a..317fc2b5004 100644
+--- a/drivers/platform/asus/asus-wmi.c
++++ b/drivers/platform/asus/asus-wmi.c
+@@ -17,6 +17,7 @@
+ #include <linux/backlight.h>
+ #include <linux/bits.h>
+ #include <linux/cleanup.h>
++#include <linux/container_of.h>
+ #include <linux/debugfs.h>
+ #include <linux/delay.h>
+ #include <linux/dmi.h>
+@@ -72,6 +73,8 @@ module_param(fnlock_default, bool, 0444);
+ #define NOTIFY_KBD_TTP			0xae
+ #define NOTIFY_LID_FLIP			0xfa
+ #define NOTIFY_LID_FLIP_ROG		0xbd
++#define NOTIFY_CAMERA_TOGGLE_1		0x82
++#define NOTIFY_CAMERA_TOGGLE_2		0x85
+ #define NOTIFY_KEYSTONE			0xb4
+ 
+ #define ASUS_WMI_FNLOCK_BIOS_DISABLED	BIT(0)
+@@ -313,6 +316,7 @@ struct asus_wmi {
+ 	u32 kbd_rgb_dev;
+ 	bool kbd_rgb_state_available;
+ 	bool oobe_state_available;
++	bool camera_neg_led_available;
+ 
+ 	u8 throttle_thermal_policy_mode;
+ 	u32 throttle_thermal_policy_dev;
+@@ -2124,6 +2128,56 @@ static int user_status_led_set(struct led_classdev *led_cdev,
+ 	return err < 0 ? err : 0;
+ }
+ 
++static bool is_camera_toggle(int code)
++{
++	return code == NOTIFY_CAMERA_TOGGLE_1 || code == NOTIFY_CAMERA_TOGGLE_2;
++}
++
++/*
++ * Some models (e.g. Zenbook S 14 UX5406SA, Zenbook S 16 UM5606WA) have no
++ * ASUS_WMI_DEVID_CAMERA_LED. The firmware handles the camera key itself and
++ * only exposes the state through ASUS_WMI_DEVID_CAMERA_LED_NEG, and reading
++ * that has a side effect: the firmware copies the state to the LED GPIO.
++ * Nothing else updates the LED, so read it after every camera key event,
++ * and on resume, since the key can be pressed while suspended without sending
++ * an event. Registering asus::camera reads it too (via brightness_get), which
++ * sets the LED at probe. Setting it is no use, the firmware accepts DEVS on this
++ * device only once per boot.
++ *
++ * Returns: 1 if the camera is disabled (LED lit), 0 if enabled, or -errno.
++ */
++static int camera_neg_led_sync(struct asus_wmi *asus)
++{
++	u32 result;
++	int err;
++
++	err = asus_wmi_get_devstate(asus, ASUS_WMI_DEVID_CAMERA_LED_NEG, &result);
++	if (err)
++		return err;
++
++	return !(result & ASUS_WMI_DSTS_STATUS_BIT);
++}
++
++static enum led_brightness camera_neg_led_get(struct led_classdev *led_cdev)
++{
++	struct asus_wmi *asus = container_of(led_cdev, struct asus_wmi, camera_led);
++	int state = camera_neg_led_sync(asus);
++
++	return state < 0 ? LED_OFF : state;
++}
++
++static void camera_neg_led_update(struct asus_wmi *asus)
++{
++	int state;
++
++	if (!asus->camera_neg_led_available)
++		return;
++
++	state = camera_neg_led_sync(asus);
++	if (state >= 0)
++		led_classdev_notify_brightness_hw_changed(&asus->camera_led, state);
++}
++
+ static void asus_wmi_led_exit(struct asus_wmi *asus)
+ {
+ 	scoped_guard(spinlock_irqsave, &asus_ref.lock)
+@@ -2257,11 +2311,17 @@ static int asus_wmi_led_init(struct asus_wmi *asus)
+ 			goto error;
+ 	}
+ 
+-	if (asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_CAMERA_LED)) {
++	if (asus->camera_neg_led_available ||
++	    asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_CAMERA_LED)) {
+ 		asus->camera_led.name = "asus::camera";
+ 		asus->camera_led.max_brightness = 1;
+-		asus->camera_led.brightness_get = camera_led_get;
+-		asus->camera_led.brightness_set_blocking = camera_led_set;
++		if (asus->camera_neg_led_available) {
++			asus->camera_led.flags = LED_BRIGHT_HW_CHANGED;
++			asus->camera_led.brightness_get = camera_neg_led_get;
++		} else {
++			asus->camera_led.brightness_get = camera_led_get;
++			asus->camera_led.brightness_set_blocking = camera_led_set;
++		}
+ 
+ 		rv = led_classdev_register(&asus->platform_device->dev,
+ 						&asus->camera_led);
+@@ -4780,6 +4840,9 @@ static void asus_wmi_handle_event_code(int code, struct asus_wmi *asus)
+ 	if (is_display_toggle(code) && asus->driver->quirks->no_display_toggle)
+ 		return;
+ 
++	if (is_camera_toggle(code))
++		camera_neg_led_update(asus);
++
+ 	if (!sparse_keymap_report_event(asus->inputdev, code,
+ 					key_value, autorelease))
+ 		pr_info("Unknown key code 0x%x\n", code);
+@@ -5257,6 +5320,9 @@ static int asus_wmi_add(struct platform_device *pdev)
+ #endif /* IS_ENABLED(CONFIG_ASUS_WMI_DEPRECATED_ATTRS) */
+ 
+ 	asus->oobe_state_available = asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_OOBE);
++	asus->camera_neg_led_available =
++		!asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_CAMERA_LED) &&
++		asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_CAMERA_LED_NEG);
+ 
+ 	if (asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_THROTTLE_THERMAL_POLICY))
+ 		asus->throttle_thermal_policy_dev = ASUS_WMI_DEVID_THROTTLE_THERMAL_POLICY;
+@@ -5432,6 +5498,8 @@ static int asus_hotk_resume(struct device *device)
+ 	if (asus_wmi_has_fnlock_key(asus))
+ 		asus_wmi_fnlock_update(asus);
+ 
++	camera_neg_led_update(asus);
++
+ 	asus_wmi_tablet_mode_get_state(asus);
+ 
+ 	return 0;
+@@ -5480,6 +5548,8 @@ static int asus_hotk_restore(struct device *device)
+ 	if (asus_wmi_has_fnlock_key(asus))
+ 		asus_wmi_fnlock_update(asus);
+ 
++	camera_neg_led_update(asus);
++
+ 	asus_wmi_tablet_mode_get_state(asus);
+ 	return 0;
+ }
+diff --git a/include/linux/platform_data/x86/asus-wmi.h b/include/linux/platform_data/x86/asus-wmi.h
+index c4eec69db78..71f9583a7c3 100644
+--- a/include/linux/platform_data/x86/asus-wmi.h
++++ b/include/linux/platform_data/x86/asus-wmi.h
+@@ -58,7 +58,7 @@
+ #define ASUS_WMI_DEVID_MUTE_LED	0x0004001C
+ 
+ /* Disable Camera LED */
+-#define ASUS_WMI_DEVID_CAMERA_LED_NEG	0x00060078 /* 0 = on (unused) */
++#define ASUS_WMI_DEVID_CAMERA_LED_NEG	0x00060078 /* 0 = on */
+ #define ASUS_WMI_DEVID_CAMERA_LED	0x00060079 /* 1 = on */
+ 
+ /* Backlight and Brightness */
+
+---
+base-commit: 6fc627bda235ac5b6f43b5f784b81d6c2450ae5a
+change-id: 20261017-asus-wmi-camera-led-06a6e05f01e2
+
+Best regards,
+--  
+Zane Hunt <git@turtledev.nz>
+
+
