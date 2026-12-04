@@ -1,70 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796404802;
-	b=gNTYifG4WOhdCL5L9suRbCmagCPURam+Ptx3fZ0u14Fto7TSI5YfvEe5MqGinrm5GfZG
-	 rMpwd8+mERywDmwYWddoM9fl5fDK2/+OLnUmHcMe9J5t3m5Bk0dHSC+XaAUaYsF8QILW5
-	 QoIbOObkOeRJaJDXZqqcdrd3id6t4Mc5G80DeKGBNl2ljoMELd8i3iJP1ghJeebv8Euun
-	 l6ONo9Z4mVsAV5OC1A51Qba7O/ll3VDgyrXaNPkRWcKMbMZ3uRVjsZF88/dJbvG3hr2o6
-	 fUEovtPQMGK7gx7T8waOmpJQJ3t3fpsprjeRuNa6xM9DT5L/cp9sQIdQd/SxbcHm2YA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404802;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=eFbwz1GWbjc7WyEOzEz29QgLxzpPpfXI3+hsezkIhPs=;
-	b=kTI1LCOENVc6A1wUx/ggiK7vkSXirDm0FWmZ2Ge/vQhvYmMF6DFt6Emr+P5QZdMlwk5n
-	 Pbv/5FwDpO2mZ7CpC5pL7s4+FQ7TAbchHhGZlYuI4QSQFBFpVGz2aPDCFMctcDysK4zDl
-	 IGnjUD0R3J4Hyqzfy2D7x2mpAWgk9+1dWm+/r8cq0Qzq+tnX/VYYkpFyGMTLD8644/H50
-	 JiBjpz1jMfQOz3FLJsjwLt47w4CrpfaIUIndw8ZyzQapJUTzhcRkgYhzKO8eLVlnovrmW
-	 39SxVMx/u9wUFHS9AQ+l9E0VeooRwdQrkVpe8QTdnAQUQ5NtaDv/IQxM4+Patg/+l+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VK65HABC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796405026;
+	b=aMJUqEIets13JADXAPp3k34gsW6+YvEwbeEyBYIHh9hMkE/D2z5qs+zhihbNaMwkOg0X
+	 AhP50vb3k74EFj3HhG0bb0+3IkXT4J5e6nH+LB+qCMG3CohpHhp1b6Ff8c/2EQx+JDh7c
+	 Wu89Eu2gJSyewtkAH+oofZeJbLjzYGjhnvAqhs0fvRhYuFaII+G/Nd2ogiPOumTEnBIaG
+	 jF2LS3AEK93bE78BkNYp3bDJXr0zUQ3MOcQLfIRCgUhR+EURnYLwg3QDxyQ+xm4kKdZdz
+	 fpCNSTRShLbyKUuG+gNV8jBLXuGo+sPcERYEELGIZtB5RPJGgKgRxO/j8cIsfb//msw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405026;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=5oeoNuBwOHen8vSNfMy+m3qNemh6HbRjab1BQDaW5ms=;
+	b=oaQIm/1fkkRanbRDRtfW7BTNMOnnI5jSETgFuJipInjulmpBrL60tNkkp8QmXWC0HvXw
+	 endSfTDzdmfnppuYO3iKi684Z/f1W4a4Fy+VPtVtHqA5oyaY4NKK3FQCCxbRihApoQI5y
+	 /1N8Gz468v7t+Aa6vL72RxxtOtb3ALbZThwsfimhfF3+TXEMFlANjnqIQ6K06HQUTr0uw
+	 Rl4X0UyA6X6jNqwceoCn0pwjeglnHuBrL/KliL6Ay1xfpkwYea8q6L9R5JUF8uXgHiiwd
+	 ThpH3FsHHaCtYa7vHyuAsG3QncHW4nh+kHVSbkUNz4QmKLP8uRz7Dr4e6xY4aBAGqAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DBDfdRbl;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67D65606A322;
-	Fri,  4 Dec 2026 17:20:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67D65606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6F2606A32D;
+	Fri,  4 Dec 2026 17:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6F2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VK65HABC
-ARC-Seal: i=1; a=rsa-sha256; t=1796404792; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=KmTC2o0yE58Gtj6b3b0F5b5nldD3LE5f50JVrAE+Ruk8TAyiy4P7Vs17OkCC5gr16Lmh+AQ9CLNskQtFDpscpJ32WDZFu4gh904x/yMtlqE7U8jQEDRyn3xZWPgajAT5uCXwYccvkCmIrYX58h1UyJ35xRyrgRiRzD7HQRa+B0I=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796404792; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=eFbwz1GWbjc7WyEOzEz29QgLxzpPpfXI3+hsezkIhPs=; 
-	b=KVfKufXeVDKV0R/SCc0WLpoTiDA8IW3frSW9e++dfhQO4B94ulElUGAONgRyCiCkNVeAy62J4lO3Le8HA4hDNaGJoNJS3KPdnKeuQ9fiNgS2/A49sW8L4Ruaw8eCGDUMHbZfzmvnaY6T8ojR3ruNjvtj3U6u6MBqv06cZLqeB6g=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=VK65HABCCwEtgH0DbtMR4sQa8MGGHLoY8gINZvEOK+Tg4Z3bMoXAU+asohWdepCL5H2IHw9M4hRcGBnoj9+BGXYgT05BGPmH5rYcJExxSh9+cmkC/6KC4HV/Xo9au989K42tW9QyU6kcdWRv1RVyJDACle7Mw7iXSb77Tvd3e3eHrGI4x2Jv6oeOa5JiuFzrOjeWEaRNwqZ9JQoKe8OMqPwPKpfzr6UZZx+WSvMZ6Ad4tBv4S79AG/NAmq1gzBEC7nZ4dNP0t5dpvg/ArKzZhFYdukmN+bAsVMNPoB/TiVXkWOK49/1lNUOGeY0zxhQTMqbi8x0S2k+IxPC8oKusKA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=eFbwz1GWbjc7WyEOzEz29QgLxzpPpfXI3+hsezkIhPs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796404789152469.36429587841315;
-	Fri, 4 Dec 2026 09:19:49 -0800 (PST)
-Message-ID: <12652f6165b622ae5fbc5ceb248a273a388b7e44.camel@rong.moe>
-Subject: Re: [PATCH 07/13] platform/x86: lenovo: tlmi: Retrieve auth
- information
-From: Rong Zhang <i@rong.moe>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>
-Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>, Hans de Goede
-	 <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
-	 <ilpo.jarvinen@linux.intel.com>, "platform-driver-x86@vger.kernel.org"
-	 <platform-driver-x86@vger.kernel.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <a7d9dc33-c31b-4b4a-9579-66753030c6ca@app.fastmail.com>
-References: <mpearson-lenovo@squebb.ca>
-	 <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
-	 <20261204022032.3074618-8-mpearson-lenovo@squebb.ca>
-	 <cc37ea7d89b68c796f00f3520d5101fc2604af86.camel@rong.moe>
-	 <a7d9dc33-c31b-4b4a-9579-66753030c6ca@app.fastmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 01:14:44 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DBDfdRbl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796405027; x=1827941027;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=5oeoNuBwOHen8vSNfMy+m3qNemh6HbRjab1BQDaW5ms=;
+  b=DBDfdRbl8yVuc96Z/YeLNXYKRdo5tvVdStvhbi/3P/sv+2a9qCbJIJST
+   B5eWVz55f5zJQu5EXw8V8p3iW2gIgJJea5LsCih2xCerRiL6LvFPKaYkt
+   uL6QZ+tw3tfWcisASAGaU4e4eBhHeI9Wz7+PPaEloqwtTKTh2gE7e90lq
+   dYz0P+0AtWRid7RazEsyOJyBxk2AIsSEwAyTd9sFJ2ke6FB9vvGgqWbsY
+   ZWHyYIOuryv2DpaBbOW1esQEu3392YFD2XQmWcRPU7bbEYo6XTE+imwaf
+   W5E9RYFXhlo2uSk1GD3/fkxDT3W8of6E4LRYPKFCGtNJctzSLMU8pQpCR
+   Q==;
+X-CSE-ConnectionGUID: XLlxJZXbTgqd/U7DIH2bVQ==
+X-CSE-MsgGUID: 0qfrejuQQLOMokQHBJV/tA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5393227"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5393227"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:23:46 -0800
+X-CSE-ConnectionGUID: uBkI9jfxSMSCkLB8CTLJCQ==
+X-CSE-MsgGUID: LIShH9hYT7a6V/xUh5/Z3w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="15772208"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:23:34 -0800
+Date: Fri, 4 Dec 2026 19:23:31 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Aditya Garg <aditya.garg@linux.dev>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org,
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+Message-ID: <axL3E7vRIqERv4J6@ashevche-desk.local>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
+ <axLL5X8wA-DULZgY@ashevche-desk.local>
+ <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -74,328 +119,51 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Mark,
+On Fri, Dec 04, 2026 at 08:22:52PM +0530, Aditya Garg wrote:
+> On 04-Dec-26 07:49 PM, Andy Shevchenko wrote:
+> > On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
 
-On Fri, 2026-12-04 at 10:44 -0500, Mark Pearson wrote:
->=20
-> On Fri, Dec 4, 2026, at 8:48 AM, Rong Zhang wrote:
-> > Hi Mark,
-> >=20
-> > On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
-> > > Add authdata module for reading in the authorisation account
-> > > details from the BIOS.
-> > >=20
-> > > Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-> > > ---
-> > >  drivers/platform/x86/lenovo/Makefile        |   2 +-
-> > >  drivers/platform/x86/lenovo/think-lmi.h     |  13 ++
-> > >  drivers/platform/x86/lenovo/tlmi-authdata.c | 135 ++++++++++++++++++=
-++
-> > >  drivers/platform/x86/lenovo/tlmi-config.c   |  10 +-
-> > >  4 files changed, 156 insertions(+), 4 deletions(-)
-> > >  create mode 100644 drivers/platform/x86/lenovo/tlmi-authdata.c
-> > >=20
-> > > diff --git a/drivers/platform/x86/lenovo/Makefile b/drivers/platform/=
-x86/lenovo/Makefile
-> > > index d22b56553297..f1600b562273 100644
-> > > --- a/drivers/platform/x86/lenovo/Makefile
-> > > +++ b/drivers/platform/x86/lenovo/Makefile
-> > > @@ -5,7 +5,7 @@
-> > >  #
-> > >  obj-$(CONFIG_IDEAPAD_LAPTOP)=09+=3D ideapad-laptop.o
-> > >  obj-$(CONFIG_THINKPAD_LMI)=09+=3D think-lmi.o
-> > > -obj-$(CONFIG_THINKPAD_LMI)=09+=3D tlmi-config.o tlmi-attr.o
-> > > +obj-$(CONFIG_THINKPAD_LMI)=09+=3D tlmi-config.o tlmi-attr.o tlmi-aut=
-hdata.o
-> > >  obj-$(CONFIG_THINKPAD_ACPI)=09+=3D thinkpad_acpi.o
-> > > =20
-> > >  lenovo-target-$(CONFIG_LENOVO_WMI_HOTKEY_UTILITIES)=09+=3D wmi-hotke=
-y-utilities.o
-> > > diff --git a/drivers/platform/x86/lenovo/think-lmi.h b/drivers/platfo=
-rm/x86/lenovo/think-lmi.h
-> > > index 07a235b3a886..75b21dcc2f42 100644
-> > > --- a/drivers/platform/x86/lenovo/think-lmi.h
-> > > +++ b/drivers/platform/x86/lenovo/think-lmi.h
-> > > @@ -13,6 +13,7 @@
-> > >  #define TLMI_INDEX_MAX        32
-> > > =20
-> > >  #define TLMI_ATTRIBUTE_GUID "4B79FBA6-FFD4-41B6-8EA8-E81CDA0F5FC3"
-> > > +#define TLMI_AUTHENTICATION_DATA_GUID "1178acfd-78a1-46d8-a8eb-5f7cb=
-74a3b4e"
-> > > =20
-> > >  /* Possible error values */
-> > >  struct tlmi_err_codes {
-> > > @@ -75,9 +76,20 @@ struct tlmi_pwdcfg_ext {
-> > >  =09uint32_t nvme_master_password;
-> > >  };
-> > > =20
-> > > +/* fields specific to tlmi-authdata driver */
-> > > +struct tlmi_pwdcfg_authdata {
-> > > +=09bool strong_password;
-> > > +=09bool deploy_mode;
-> > > +=09bool sys_mgr_pwd_ctrl;
-> > > +=09bool power_on_pwd_ctrl;
-> > > +=09bool storage_pwd_ctrl;
-> > > +=09bool sys_mgr_setup_ctrl;
-> > > +};
-> > > +
-> > >  struct tlmi_pwdcfg {
-> > >  =09struct tlmi_pwdcfg_core core;
-> > >  =09struct tlmi_pwdcfg_ext ext;
-> > > +=09struct tlmi_pwdcfg_authdata authdata;
-> > >  };
-> > > =20
-> > >  /* password setting details */
-> > > @@ -149,5 +161,6 @@ struct think_lmi {
-> > >  struct component_match;
-> > >  void tlmi_attr_match_add(struct device *master, struct component_mat=
-ch **matchptr);
-> > >  void tlmi_attr_release_setting(struct tlmi_attr_setting *setting);
-> > > +void tlmi_authdata_match_add(struct device *master, struct component=
-_match **matchptr);
-> > > =20
-> > >  #endif /* !_THINK_LMI_H_ */
-> > > diff --git a/drivers/platform/x86/lenovo/tlmi-authdata.c b/drivers/pl=
-atform/x86/lenovo/tlmi-authdata.c
-> > > new file mode 100644
-> > > index 000000000000..668d07029139
-> > > --- /dev/null
-> > > +++ b/drivers/platform/x86/lenovo/tlmi-authdata.c
-> > > @@ -0,0 +1,135 @@
-> > > +// SPDX-License-Identifier: GPL-2.0-or-later
-> > > +/*
-> > > + * Lenovo ThinkLMI authentication data WMI interface driver.
-> > > + *
-> > > + * Read in the WMI authentication settings and their properties.
-> > > + *
-> > > + * This driver supports the "Common WMI" approach implemented on
-> > > + * Thinkpad, ThinkStation & ThinkCenter from 2027 onwards.
-> > > + */
-> > > +
-> > > +#include <linux/cleanup.h>
-> > > +#include <linux/component.h>
-> > > +#include <linux/device.h>
-> > > +#include <linux/module.h>
-> > > +#include <linux/types.h>
-> > > +#include <linux/wmi.h>
-> > > +#include "think-lmi.h"
-> > > +
-> > > +#define AUTHDATA_ENTRIES 15 /*number of entries returned from BIOS *=
-/
-> > > +
-> > > +static int tlmi_authdata_sanitize(const union acpi_object *obj)
-> > > +{
-> > > +=09int i;
-> > > +
-> > > +=09/*Scan through query result and check it's sane*/
-> > > +=09if (obj->type !=3D ACPI_TYPE_PACKAGE)
-> > > +=09=09return -EINVAL;
-> > > +
-> > > +=09if (obj->package.count < AUTHDATA_ENTRIES)
-> > > +=09=09return -EIO;
-> > > +
-> > > +=09for (i =3D 0; i < AUTHDATA_ENTRIES; i++) {
-> > > +=09=09/* Every entry is an integer which makes this easy */
-> > > +=09=09if (obj->package.elements[i].type !=3D ACPI_TYPE_INTEGER)
-> > > +=09=09=09return -EIO;
-> > > +=09}
-> > > +=09return 0;
-> > > +}
-> > > +
-> > > +/* Get password settings from BIOS */
-> > > +static int tlmi_authdata_get(struct wmi_device *wdev, struct think_l=
-mi *td)
-> > > +{
-> > > +=09const union acpi_object *obj __free(kfree) =3D NULL;
-> > > +=09int ret;
-> > > +
-> > > +=09obj =3D wmidev_block_query(wdev, 0);
-> > > +=09if (!obj)
-> > > +=09=09return -EIO;
-> >=20
-> > Use modern WMI APIs and move __free() declaration to wherever the
-> > resource is allocated.
-> >=20
-> ack
->=20
-> > > +
-> > > +=09ret =3D tlmi_authdata_sanitize(obj);
-> > > +=09if (ret)
-> > > +=09=09return ret;
-> > > +
-> > > +=09td->pwdcfg.core.password_state =3D obj->package.elements[0].integ=
-er.value;
-> > > +=09td->pwdcfg.core.min_length =3D obj->package.elements[1].integer.v=
-alue;
-> > > +=09td->pwdcfg.core.max_length =3D obj->package.elements[2].integer.v=
-alue;
-> > > +=09td->pwdcfg.authdata.strong_password =3D obj->package.elements[3].=
-integer.value;
-> > > +=09td->pwdcfg.core.supported_encodings =3D obj->package.elements[4].=
-integer.value;
-> > > +=09td->pwdcfg.core.supported_keyboard =3D obj->package.elements[5].i=
-nteger.value;
-> > > +=09td->pwdcfg.ext.hdd_user_password =3D obj->package.elements[6].int=
-eger.value;
-> > > +=09td->pwdcfg.ext.hdd_master_password =3D obj->package.elements[7].i=
-nteger.value;
-> > > +=09td->pwdcfg.ext.nvme_user_password =3D obj->package.elements[8].in=
-teger.value;
-> > > +=09td->pwdcfg.ext.nvme_master_password =3D obj->package.elements[9].=
-integer.value;
-> > > +=09td->pwdcfg.authdata.deploy_mode =3D obj->package.elements[10].int=
-eger.value;
-> > > +=09td->pwdcfg.authdata.sys_mgr_pwd_ctrl =3D obj->package.elements[11=
-].integer.value;
-> > > +=09td->pwdcfg.authdata.power_on_pwd_ctrl =3D obj->package.elements[1=
-2].integer.value;
-> > > +=09td->pwdcfg.authdata.storage_pwd_ctrl =3D obj->package.elements[13=
-].integer.value;
-> > > +=09td->pwdcfg.authdata.sys_mgr_setup_ctrl =3D obj->package.elements[=
-14].integer.value;
-> > > +
-> > > +=09if (WARN_ON(td->pwdcfg.core.max_length >=3D TLMI_PWD_BUFSIZE))
-> > > +=09=09td->pwdcfg.core.max_length =3D TLMI_PWD_BUFSIZE - 1;
-> > > +=09if (WARN_ON(td->pwdcfg.core.min_length > td->pwdcfg.core.max_leng=
-th))
-> > > +=09=09td->pwdcfg.core.min_length =3D td->pwdcfg.core.max_length;
-> >=20
-> > Why would you need to WARN_ON() firmware stuff? Usually it's meant for
-> > kernel stuff.
-> >=20
-> I've seen warns for FW stuff lots of the time. It handy as when we do Lin=
-ux enablement we try quite hard to make sure the kernel boot log is clean o=
-f errors and warnings.=20
-> My goal here is that if a platform BIOS is giving invalid values then I g=
-et a nice warning that I can go and beat up a FW team about. I'd like to le=
-ave this in.
+...
 
-WARN_ON() is basically tagging something as "really wrong and shouldn't
-happen", so the next step is usually to bail out ASAP. OTOH, the fallback
-paths following WARN_ON() are also indicating the situations as "not that
-wrong and may happen".
+> >> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
+> >> +	{"APP0001", 0},
+> >> +	{}
+> >> +};
+> > 
+> > Where have you been last half a year?
+> 
+> He is a new kernel dev. Not your fault for assuming he is a seasoned one.
 
-It's quite inconsistent to have both.
+Oh, sorry for that. Do you have any internal mailing list to discuss patches
+before sending, or is it just this mailing list for the fully open discussion?
 
->=20
-> > > +
-> > > +=09return 0;
+> Can the maintainers be friendly and point out code errors rather than the
+> RTFM thing for LKML as well? Or atleast point out some examples rather than
+> just ranting.
 
-And the function still succeeds after WARN_ON().
+Sure. The C99 initialisers is a requirement nowadays for the ID tables.
+As well as common style. I highly recommend to check with Git history
+for each of the subsystem and check the last contributions. AI actually
+may be helpful with collecting and summarising such an info.
 
-So, for consistency, I'd suggest either demote the WARN_ON() to
-dev_warn(), or remove the fallback paths and bail out immediately.
+The above should be
 
-Thanks,
-Rong
+static const struct acpi_device_id apple_smc_acpi_ids[] = {
+	{ .id = "APP0001" },
+	{ }
+};
 
-> > > +}
-> > > +
-> > > +static int tlmi_authdata_component_bind(struct device *authdata_dev,=
- struct device *config_dev,
-> > > +=09=09=09=09=09void *d)
-> > > +{
-> > > +=09struct wmi_device *wdev =3D dev_get_drvdata(authdata_dev);
-> > > +=09struct think_lmi *td =3D d;
-> > > +
-> > > +=09return tlmi_authdata_get(wdev, td);
-> > > +}
-> > > +
-> > > +static const struct component_ops tlmi_authdata_component_ops =3D {
-> > > +=09.bind =3D tlmi_authdata_component_bind,
-> > > +};
-> > > +
-> > > +static int tlmi_authdata_probe(struct wmi_device *wdev, const void *=
-context)
-> > > +{
-> > > +=09dev_set_drvdata(&wdev->dev, wdev);
-> > > +
-> > > +=09return component_add(&wdev->dev, &tlmi_authdata_component_ops);
-> > > +}
-> > > +
-> > > +static void tlmi_authdata_remove(struct wmi_device *wdev)
-> > > +{
-> > > +=09component_del(&wdev->dev, &tlmi_authdata_component_ops);
-> > > +}
-> > > +
-> > > +static const struct wmi_device_id tlmi_authdata_id_table[] =3D {
-> > > +=09{ TLMI_AUTHENTICATION_DATA_GUID, NULL },
-> > > +=09{}
-> > > +};
-> > > +
-> > > +static struct wmi_driver tlmi_authdata_driver =3D {
-> > > +=09.driver =3D {
-> > > +=09=09.name =3D "tlmi-authdata",
-> > > +=09=09.probe_type =3D PROBE_PREFER_ASYNCHRONOUS,
-> > > +=09},
-> > > +=09.id_table =3D tlmi_authdata_id_table,
-> > > +=09.probe =3D tlmi_authdata_probe,
-> > > +=09.remove =3D tlmi_authdata_remove,
-> > > +=09.no_singleton =3D true,
-> > > +};
-> > > +
-> > > +static int tlmi_authdata_match(struct device *dev, void *type)
-> > > +{
-> > > +=09return (dev->driver =3D=3D &tlmi_authdata_driver.driver);
-> > > +}
-> > > +
-> > > +void tlmi_authdata_match_add(struct device *master, struct component=
-_match **matchptr)
-> > > +{
-> > > +=09component_match_add(master, matchptr, tlmi_authdata_match, NULL);
-> > > +}
-> > > +EXPORT_SYMBOL_NS_GPL(tlmi_authdata_match_add, "TLMI-AUTHDATA");
-> > > +
-> > > +module_wmi_driver(tlmi_authdata_driver);
-> > > +
-> > > +MODULE_DEVICE_TABLE(wmi, tlmi_authdata_id_table);
-> > > +MODULE_AUTHOR("Mark Pearson <mpearson-lenovo@squebb.ca>");
-> > > +MODULE_DESCRIPTION("ThinkLMI Authentication Data WMI Driver");
-> > > +MODULE_LICENSE("GPL");
-> > > diff --git a/drivers/platform/x86/lenovo/tlmi-config.c b/drivers/plat=
-form/x86/lenovo/tlmi-config.c
-> > > index ef5efae2e395..ddbf0307f810 100644
-> > > --- a/drivers/platform/x86/lenovo/tlmi-config.c
-> > > +++ b/drivers/platform/x86/lenovo/tlmi-config.c
-> > > @@ -415,14 +415,16 @@ static const struct component_master_ops aggreg=
-ate_ops =3D {
-> > >  static int tlmi_config_probe(struct wmi_device *wdev, const void *co=
-ntext)
-> > >  {
-> > >  =09struct component_match *match =3D NULL;
-> > > -=09guid_t tlmi_attr_guid;
-> > > +=09guid_t tlmi_attr_guid, tlmi_authdata_guid;
-> > >  =09struct think_lmi *td;
-> > >  =09int ret;
-> > > =20
-> > >  =09guid_parse(TLMI_ATTRIBUTE_GUID, &tlmi_attr_guid);
-> > > +=09guid_parse(TLMI_AUTHENTICATION_DATA_GUID, &tlmi_authdata_guid);
-> >=20
-> > ret =3D
-> > if (ret)
-> >=20
-> > > =20
-> > > -=09/* At minimum need to support BIOS settings */
-> > > -=09if (!wmidev_exists(&tlmi_attr_guid))
-> > > +=09/* At minimum need to support BIOS and authentication settings */
-> > > +=09if (!wmidev_exists(&tlmi_attr_guid) ||
-> > > +=09    !wmidev_exists(&tlmi_authdata_guid))
-> > >  =09=09return -EOPNOTSUPP;
-> > > =20
-> > >  =09td =3D devm_kzalloc(&wdev->dev, sizeof(struct think_lmi), GFP_KER=
-NEL);
-> > > @@ -440,6 +442,7 @@ static int tlmi_config_probe(struct wmi_device *w=
-dev, const void *context)
-> > > =20
-> > >  =09/* Register the other components */
-> > >  =09tlmi_attr_match_add(&wdev->dev, &match);
-> > > +=09tlmi_authdata_match_add(&wdev->dev, &match);
-> >=20
-> > Check errors.
-> >=20
-> Ack
->=20
-> Mark
+P.S. Sorry for my tone, I'm so grumpy on the later AI slop here and there,
+especially when people do not read anything.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
