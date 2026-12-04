@@ -1,141 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390307;
-	b=ZzLcD2/uACh9O+HOKDKF/voVYMThAb55huX7QAEIANjLyitbn60xOvOT+ZMDA6LGHvv3
-	 qMTFrUfFg2qZmmHBpd1QZhddfVxiaArZ0NWu1JzxfN4ETy2+D7RpOeiiGzlrDVrqzDQJx
-	 QWATeRu1Kb19BjUXQYH2JWYvpc/k/xz9MVYqpzgBJ/Vy/4UzDyZBIEihJx6RxqA+wGhKv
-	 kBGi6nkU0f5c9gdskgkgJgM3jZ6GC0MB5++j7n3w9gtTvCnd59TzkCxWn66g5TL485IwU
-	 1E+1f6/nLp4lhxeJ58yywkb6yV+gKJEtG/YuoPedgz7mmdC8dWBEvnvJOGeloi3VKIQ==
+	t=1796390324;
+	b=nEjnBY1e9paoZvODCtY93Vq+QpKs8kHV5VwCWS/xm/fbp/R85iGJJb/0E0i2iAxwDBiM
+	 Cuvh7F9YONXoV2xDb/Z3x9Yv0OPFIV88pAGWM5X/qxNUcqcA+X053y+RTLEbA+PhEdcqt
+	 jZyJ0I7i4SAQ3V70PfIM4NeczrLZzumwnLnbealXJdGYbIE2oeqmred6zF/N+4CMWQHA3
+	 ZY0s0UZQRnR7FvMnVgGaUf8YBIm+8S0Mb1TStaA5UxydrSGXQJFZZCvqaXOVeMHsJMpK3
+	 3B/rElb73QUXTZ4BjVaTwmEtB5gctKWoAKidpAefych7zCIU0YSO0cMLE3ihxgFUDcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390307;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
-	b=mcZovbtCA7auLyvx6VTZiQ4U/OFjjz0rxsWAd2McBtIHSTbSO5+09u2qJXQsEAwaCwW3
-	 lwLy+T8biT85+BEru/TkWauFZWgjCdNWyytXljhB19WtZAD4mzidxYJ+rqXR0hWv3Y3lH
-	 vZeyLCx58CmouVzlq7zADaIX1vnr+I+bAWar6v6hvARYsY/p1NNH5+3T0o63d18VSKXst
-	 qI4Htuj6XR6zTRS/IW9n6XayszapUBZ409T1HAnip6gyerAdaHK8+2BwgX7w9GC333/ae
-	 NqISXnD2bKCoVpM1skQz64vW9Yu1kkWHVRPLkEVdpLZ3f97g9lXLA2Qr9riEalhMeqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390324;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=JmwWUkMPofLG53n/4Ky9FCnWDYfgYQSOIgbdZ7AS5+k=;
+	b=CrkjDCP+1NW441sPr1zBznqfGbI3t8IJ/RWnMJYzVRxfSzFeFXHsxWlSa5OoW4bzrGOo
+	 6lU8VhGU7TxtY6r1KsaQ19TFf0zuydmeQ0S7kZXNMZgRnkIrnjytvUq7IUj+WGaYjS9K7
+	 MzDBj/qEqVcrAuJ663+pgOAIaNwQ2MAjWLW+kcNqUYwD1P2i0FrhWI1mwSgDMFv6vwAyX
+	 8KpO6a1G969eXS6x/xbgphXnNBj1CsrxpOwMyA+8XVuQafMmoBN7Qd3F9k1Ui+J76x1kd
+	 FCpggoX2djVCY8EaGzohJwClrm3YLjSdgEpAKRtA6RwGot3skzwMxvsjVNLOLgjvLzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="H8cyA/oT";
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JhsTFJtI;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C8E606A32C
-	for <platform-driver-x86@vger.kernel.org>; Fri,  4 Dec 2026 13:18:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C8E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49EE1606A334;
+	Fri,  4 Dec 2026 13:18:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49EE1606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H8cyA/oT
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3866a784546so1314182eec.0
-        for <platform-driver-x86@vger.kernel.org>; Fri, 04 Dec 2026 05:18:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JhsTFJtI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390305; x=1796995105; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
-        b=H8cyA/oTRvWnA5Dvvo3slNbHvdHCkxUS4u/bvMoQNw9GDJHAi9HcTLh3fn+v27OuC4
-         W/+HAY2qCbkmG0nMAI7gpdewOcdElLzg6fW1beyUOpxurADSP9Vz4IPvC5+1/MfJcJrS
-         bLQTdpun2FwTcO0FzAsg3Z4xQL7ikFAaDazvRAnD8BDtAwFVB7F+5/G0CfFXDLIsNqn7
-         ocSA2VYetB0c2FX/i3K6vpZC4hyLpIBbupdmCQ8zdFwp4IcaBUN5BMMcJmqjU3RjMT54
-         V8wnkiX1EB93qdjQiStihO8Ul2csIKixtNWQAFqTHQ/+599ky4250g0AJ6RTN1hPLciz
-         sxng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390305; x=1796995105;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
-        b=d1yE7+tJAee6p+iGj72gRwcty8A0kiBpMK6xBJ9XKiOQ8unYtRew2WzpYncYBPjT9y
-         zwdkPBfqQdzxWfO31LSFOnrGD/GmwaT/EaP0ZWzJraGpQXQ3R0GxXz7mMK6/YNxD8QYy
-         Qd0Pfz+pHJJ4RFFAVw+d6wJpy75VhNEI+TPk8dxZK7Of+nM/+oO7N1tPMdX1H2vw9ovn
-         7ywgjNTJopaB5e1JPbTG9QVw4qVTXiD5mC7ovcRS0OKK28Id/ThEY55GYXuYWVAp/Uak
-         4FMF1mr8tIVhHusdZpv1sdJqWovZlDyTbbUbC2y5l5+YDuCMVFsjNBxfBGiI2EFpqsOF
-         pt6g==
-X-Forwarded-Encrypted: i=1; AL+hErGXH/MywLlHU203aQq4RFJZXI9UoXFhE85LrH50KWTg2xdUoM2cV4ekfZtofIy1xR2h9DAnyCmbXlE6GfN3FVGzCOcH@vger.kernel.org
-X-Gm-Message-State: AB4q+uF7WUX1ppjHhveg0B58f5NFPdDHFfSD66PtqY5X16N8cMV7Oc6B
-	XqgPT9wcXYsYxtiHB8aqYdYbSEhXiGIJC7wXtIRDBbRoFD3bnVuyYVo=
-X-Gm-Gg: AZFdTZcbm4D5onbjFufnqQj7PE+LwHSYmhdvceSZQm8vzf4PPKY0x66jcOhH6bG3Tqp
-	mP/j/ss79UhY1JReI66+hHAsEOiGZ/QziPZuW5fmbOhm6iFhkvxYigT6odf9oDySMNAFPWpUAS3
-	50MDyV2/A01blPwpgCemLzA8K2fJj6SrwIz9mZMnbFcyTmFvlRzFXsRMxF3epYpivd+zAUMDh2B
-	cEWpCJ4g4sFPzkzvt4fPuU/NfGRtXfsL3zSWGqRTAyXweNAt0ReOCB5Hrsz3uV0hbZyYT3eRtzi
-	AthShjFqPGUDgY8z/ULD3qdkceQey4hNq7hvtRPePULk36WrCBZTJY8Yhlk5AKvCE8KGjoxtg8f
-	17IhF11hMjm9FhEb+is5sKFGiR4D2oiAEtZn4ttRBTbLhrh5Rf+VNFznNzLf25AZCPd7xF1RokH
-	uxnXCCv5ufYpPYVQswh3+HyGSApoS56z/gXGXiC03RG5ijCr0Ty4R27AmOwESMFa0VRWQH/daWw
-	vCD9cb8NezLGJSifhHLz1d4GesXVgKGYLjDvRzO0/dBH+aMVTQMUtm4LkyS0EkBj1qhuI4aKPlp
-	Aq3dEeSSbgFDgO/KHMzRpsCmcWFO/vezFXJFSrm7G9kfQmdVitDw4k7WyCGbgQ==
-X-Received: by 2002:a05:7301:d819:b0:36a:31b2:8643 with SMTP id 5a478bee46e88-38752173510mr2046130eec.38.1796390305127;
-        Fri, 04 Dec 2026 05:18:25 -0800 (PST)
-Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.18.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:18:24 -0800 (PST)
-From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-To: 
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev,
-	platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [PATCH 00/14] Add macsmc support for Intel Macs, replacing applesmc
-Date: Fri,  4 Dec 2026 08:12:40 -0500
-Message-ID: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: git-send-email 2.55.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796390324; x=1827926324;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=JmwWUkMPofLG53n/4Ky9FCnWDYfgYQSOIgbdZ7AS5+k=;
+  b=JhsTFJtINuMvvb2FVvLQrMQ9m84klfSx5qwrcsUeHA756Wm+3Pq8bS+f
+   qjbDJPalgo4GT+CqRI4s8iKE40eBZdAQQAiBSvQ3VhCgnFsrlVn8Zq9u5
+   1RLGzn+eXGMSLnKtqU2V3wgifjCf4n8Q6uYEXS9D3snYwKPjhphPgsjp0
+   fcrauFn6H7njQJJTOuSvPbsvU9M2i8EY2daVeQb1uqWkCaGFUfVJN1m/a
+   bbUhC6LVEo4Dv9tAVLSIjw2tLAuo4sA7it2oZ11vdQYbn3n8vA1FAwgiy
+   5wOYJPEDEw5zcCSekK5uslBOIIbY4CKmBuSgGpywmr9tVfWlTIQwFBAeG
+   A==;
+X-CSE-ConnectionGUID: k3BWhr5vRgalqswpnhCS9Q==
+X-CSE-MsgGUID: rU886n0nTZuo7Tlb5aCafg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5256204"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5256204"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:18:43 -0800
+X-CSE-ConnectionGUID: 9SmhU1o5RNuvFD+CUCwCgA==
+X-CSE-MsgGUID: 3Zlvf79CRdKNyoz+CDtuOw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14081114"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:18:39 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Fri, 4 Dec 2026 15:18:36 +0200 (EET)
+To: Lee Youngjoon <getfeus@gmail.com>
+cc: Pengyu Luo <mitltlatltl@gmail.com>, 
+    Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+    Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+    Hans de Goede <hansg@kernel.org>, 
+    Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+    platform-driver-x86@vger.kernel.org, linux-usb@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH v4 2/2] usb: typec: ucsi: gaokun: Defer missing USB events
+ per connector
+In-Reply-To: <CA+m4KrBPvmBFxqrER6+wBPXvfUqAjUVxOVQJ=TVgpVwVrgn21Q@mail.gmail.com>
+Message-ID: <07f58521-7264-a4e7-e151-36cc18e9623e@linux.intel.com>
+References: <CA+m4KrD==FhrmtZtu+U9bjRX2ySxCVu3C43eRbHQ2a=5RC0vTg@mail.gmail.com> <CA+m4KrBPvmBFxqrER6+wBPXvfUqAjUVxOVQJ=TVgpVwVrgn21Q@mail.gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -145,117 +84,241 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-applesmc is very old, and all of its code is lumped into one
-driver. Fan control, sensors, the light sensor, the motion
-sensor and the keyboard backlight in a single file
-with its own way of talking to the SMC. It is hard to extend
-and to support new machines.
+On Thu, 3 Dec 2026, Lee Youngjoon wrote:
 
-This series adds Intel Mac support to the macsmc drivers that
-were written for Apple Silicon (the Asahi implementation).
-The SMC works the same way on both platforms, so we share a
-lot of code with Asahi. Only the way of talking to the SMC
-differs.
+> The EC IRQ thread dispatches both connector and USB events through a
+> blocking notifier. Waiting in the connector callback holds up the IRQ
+> thread that would deliver the USB event. The first USB event also
+> completes every port's wait, and those completions are never rearmed.
+> 
+> Schedule the existing two-second fallback on a freezable workqueue and
+> return from the notifier. Track each connector independently. A USB
+> update cancels only the matching fallback. A newer connector change
+> moves its deadline even if the older worker is already running.
+> 
+> Serialize mode updates and acknowledgments from the two paths. Stop
+> notifications and drain per-port work before unregistering UCSI.
+> 
+> Fixes: 00327d7f2c8c ("usb: typec: ucsi: add Huawei Matebook E Go ucsi driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
+> ---
+>  drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c | 99 ++++++++++++---------
+>  1 file changed, 58 insertions(+), 41 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+> b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+> index 22ffc13c4..3ed39c90e 100644
+> --- a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+> +++ b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+> @@ -8,9 +8,10 @@
+>  #include <drm/bridge/aux-bridge.h>
+>  #include <linux/auxiliary_bus.h>
+>  #include <linux/bitops.h>
+> -#include <linux/completion.h>
+>  #include <linux/container_of.h>
+> +#include <linux/jiffies.h>
+>  #include <linux/module.h>
+> +#include <linux/mutex.h>
+>  #include <linux/notifier.h>
+>  #include <linux/of.h>
+>  #include <linux/platform_data/huawei-gaokun-ec.h>
+> @@ -19,13 +20,15 @@
+>  #include <linux/usb/typec_altmode.h>
+>  #include <linux/usb/typec_dp.h>
+>  #include <linux/usb/typec_mux.h>
+> -#include <linux/workqueue_types.h>
+> +#include <linux/workqueue.h>
+> 
+>  #include "ucsi.h"
+> 
+>  #define EC_EVENT_UCSI	0x21
+>  #define EC_EVENT_USB	0x22
+> 
+> +#define USB_EVENT_TIMEOUT	(2 * HZ)
+> +
+>  #define GAOKUN_CCX_MASK		GENMASK(1, 0)
+>  #define GAOKUN_MUX_MASK		GENMASK(3, 2)
+> 
+> @@ -80,7 +83,9 @@ struct gaokun_ucsi_reg {
+>  } __packed;
+> 
+>  struct gaokun_ucsi_port {
+> -	struct completion usb_ack;
+> +	struct delayed_work usb_fallback;
+> +	unsigned long usb_fallback_deadline;
+> +	bool usb_fallback_pending;
+>  	spinlock_t lock; /* serializing port resource access */
+> 
+>  	struct gaokun_ucsi *ucsi;
+> @@ -105,6 +110,7 @@ struct gaokun_ucsi {
+>  	struct gaokun_ucsi_port *ports;
+>  	struct device *dev;
+>  	struct delayed_work work;
+> +	struct mutex usb_lock; /* serialize EC mode and PAN operations */
+>  	struct notifier_block nb;
+>  	u16 version;
+>  	u8 num_ports;
+> @@ -329,56 +335,63 @@ static void gaokun_ucsi_handle_usb_mode(struct
+> gaokun_ucsi_port *port)
+>  	gaokun_ec_ucsi_write_pan_ack(uec->ec, BIT(idx));
+>  }
+> 
+> -static void gaokun_ucsi_usb_notify_ind(struct gaokun_ucsi *uec, int expected)
+> +static void gaokun_ucsi_usb_event(struct gaokun_ucsi *uec)
+>  {
+> +	struct gaokun_ucsi_port *port;
+>  	int num;
+> 
+> -	if (!uec->ucsi->connector) { /* slow to register */
+> -		dev_err_ratelimited(uec->dev, "ucsi connector is not initialized yet\n");
+> +	guard(mutex)(&uec->usb_lock);
+> +	if (!READ_ONCE(uec->ucsi->connector))
 
-To make that work, patch 1 splits the macsmc driver into a
-common core and a backend. The existing RTKit code moves into
-its own backend. Patch 2 adds an ACPI backend for Intel Macs
-with I/O port, MMIO and interrupt support. After that, each
-function gets its own small driver using the standard kernel
-interfaces (hwmon, IIO, LEDs, power supply, RTC, watchdog),
-instead of one large driver doing everything.
+Add include.
 
-On Intel Macs these drivers replace applesmc (hwmon, light
-sensor, motion sensor and keyboard backlight) and acpi-sbs
-(battery and adapter). They are mutually exclusive with the
-drivers they replace, so only one is used at a time.
-
-The series is organised as follows:
-
-  1      Split macsmc into a core and backends
-  2      ACPI backend for Intel Macs
-  3-6    New drivers: watchdog, IIO light and accelerometer,
-         keyboard backlight LED
-  7-9    RTC support for T2 Macs, a T2 detection flag, and
-         disabling the broken ACPI RTCs
-  10-11  Power supply support, replacing acpi-sbs
-  12-13  hwmon support for Intel Macs
-  14     ioctl for userspace access to SMC keys
-
-
-Tested-on: MacBookPro16,1 , iMac20,1 , MacBookAir4,2 , MacBookPro12,1 ,
-MacBookPro15,1, MacBookPro9,2, MacBookAir5,2.
-
-Atharva Tiwari (14):
-  treewide: Add backend for macsmc
-  platform/x86: add backend for macsmc in intel macs
-  watchdog: add driver for apple smc
-  iio/light: add new driver for macsmc
-  iio/accel: add driver for apple SMS
-  leds: add support for macsmc kbl
-  rtc: add support for x86 macs in macsmc-rtc
-  treewide: Add a flag to detect the Apple T2 chip
-  treewide: disable other rtc's in t2 macs
-  power/supply: add support for x86 macs in macsmc-power
-  acpi: disable battery and adapter for x86 apple machines
-  hwmon/macsmc: add more types
-  hwmon: add support for x86 macs in macsmc-hwmon
-  mfd/macsmc: add ioctl to access smc keys
-
- MAINTAINERS                                   |    2 +-
- arch/x86/kernel/quirks.c                      |   37 +
- arch/x86/kernel/rtc.c                         |    5 +
- drivers/acpi/acpi_tad.c                       |    5 +
- drivers/acpi/sbs.c                            |    5 +-
- drivers/acpi/x86/utils.c                      |    5 +
- drivers/gpio/Kconfig                          |    2 +-
- drivers/gpio/gpio-macsmc.c                    |   13 +-
- drivers/hwmon/Kconfig                         |    7 +-
- drivers/hwmon/macsmc-hwmon.c                  | 1152 ++++++++++++++++-
- drivers/iio/accel/Kconfig                     |   10 +
- drivers/iio/accel/Makefile                    |    1 +
- drivers/iio/accel/macsmc-accel.c              |  260 ++++
- drivers/iio/light/Kconfig                     |   11 +
- drivers/iio/light/Makefile                    |    1 +
- drivers/iio/light/macsmc-light.c              |  209 +++
- drivers/leds/Kconfig                          |   11 +
- drivers/leds/Makefile                         |    1 +
- drivers/leds/leds-macsmc.c                    |   91 ++
- drivers/mfd/Kconfig                           |   15 +-
- drivers/mfd/Makefile                          |    2 +-
- drivers/mfd/macsmc-core.c                     |  347 +++++
- drivers/platform/x86/Kconfig                  |   10 +
- drivers/platform/x86/Makefile                 |    1 +
- drivers/platform/x86/macsmc-acpi.c            |  695 ++++++++++
- drivers/power/reset/Kconfig                   |    2 +-
- drivers/power/supply/Kconfig                  |    2 +-
- drivers/power/supply/macsmc-power.c           |  803 +++++++++---
- drivers/rtc/Kconfig                           |    2 +-
- drivers/rtc/rtc-cmos.c                        |    5 +
- drivers/rtc/rtc-macsmc.c                      |  132 +-
- drivers/soc/apple/Kconfig                     |   14 +
- drivers/soc/apple/Makefile                    |    2 +
- .../macsmc.c => soc/apple/macsmc-rtkit.c}     |  185 ++-
- drivers/watchdog/Kconfig                      |   11 +
- drivers/watchdog/Makefile                     |    1 +
- drivers/watchdog/macsmc_wdt.c                 |  158 +++
- include/linux/mfd/macsmc.h                    |  153 +--
- include/linux/platform_data/x86/apple.h       |    5 +
- include/uapi/linux/macsmc.h                   |  119 ++
- .../platform_certs/keyring_handler.h          |    8 -
- security/integrity/platform_certs/load_uefi.c |   38 +-
- 42 files changed, 4090 insertions(+), 448 deletions(-)
- create mode 100644 drivers/iio/accel/macsmc-accel.c
- create mode 100644 drivers/iio/light/macsmc-light.c
- create mode 100644 drivers/leds/leds-macsmc.c
- create mode 100644 drivers/mfd/macsmc-core.c
- create mode 100644 drivers/platform/x86/macsmc-acpi.c
- rename drivers/{mfd/macsmc.c => soc/apple/macsmc-rtkit.c} (70%)
- create mode 100644 drivers/watchdog/macsmc_wdt.c
- create mode 100644 include/uapi/linux/macsmc.h
+This patch too looked somehow corrupted.
 
 -- 
-2.55.0
+ i.
 
+>  		return;
+> -	}
+> 
+> -	num = gaokun_ucsi_refresh(uec, expected);
+> -	if (!num && expected == GAOKUN_UCSI_ANY_PORT)
+> +	num = gaokun_ucsi_refresh(uec, GAOKUN_UCSI_ANY_PORT);
+> +	if (!num)
+>  		gaokun_ec_ucsi_write_pan_ack(uec->ec, 0);
+> -	else if (num > 0)
+> -		gaokun_ucsi_handle_usb_mode(&uec->ports[num - 1]);
+> +	if (num <= 0)
+> +		return;
+> +
+> +	port = &uec->ports[num - 1];
+> +	gaokun_ucsi_handle_usb_mode(port);
+> +	port->usb_fallback_pending = false;
+> +	cancel_delayed_work(&port->usb_fallback);
+>  }
+> 
+> -/*
+> - * When inserting, 2 UCSI events(connector change) are followed by USB events.
+> - * If we received one USB event, that means USB events are not blocked, so we
+> - * can complelte for all ports, and we should signal all events.
+> - */
+> -static void gaokun_ucsi_complete_usb_ack(struct gaokun_ucsi *uec)
+> +static void gaokun_ucsi_usb_fallback(struct work_struct *work)
+>  {
+> -	struct gaokun_ucsi_port *port;
+> -	int idx = 0;
+> +	struct gaokun_ucsi_port *port =
+> +		container_of(to_delayed_work(work), struct gaokun_ucsi_port, usb_fallback);
+> +	struct gaokun_ucsi *uec = port->ucsi;
+> +	unsigned long now;
+> 
+> -	while (idx < uec->num_ports) {
+> -		port = &uec->ports[idx++];
+> -		if (!completion_done(&port->usb_ack))
+> -			complete_all(&port->usb_ack);
+> +	guard(mutex)(&uec->usb_lock);
+> +	if (!port->usb_fallback_pending || !READ_ONCE(uec->ucsi->connector))
+> +		return;
+> +
+> +	/* A newer connector notification may have moved the deadline. */
+> +	now = jiffies;
+> +	if (time_before(now, port->usb_fallback_deadline)) {
+> +		mod_delayed_work(system_freezable_wq, &port->usb_fallback,
+> +				 port->usb_fallback_deadline - now);
+> +		return;
+>  	}
+> +
+> +	port->usb_fallback_pending = false;
+> +	if (gaokun_ucsi_refresh(uec, port->idx) > 0)
+> +		gaokun_ucsi_handle_usb_mode(port);
+>  }
+> 
+> -/*
+> - * USB event is necessary for enabling altmode, the event should follow
+> - * UCSI event, if not after timeout(this notify may be disabled somehow),
+> - * then force to enable altmode.
+> - */
+> -static void gaokun_ucsi_handle_no_usb_event(struct gaokun_ucsi *uec, int idx)
+> +static void gaokun_ucsi_queue_usb_fallback(struct gaokun_ucsi *uec,
+> unsigned int num)
+>  {
+>  	struct gaokun_ucsi_port *port;
+> 
+> -	if (idx < 0 || idx >= uec->num_ports)
+> +	if (!num || num > uec->num_ports || !READ_ONCE(uec->ucsi->connector))
+>  		return;
+> 
+> -	port = &uec->ports[idx];
+> -	if (!wait_for_completion_timeout(&port->usb_ack, 2 * HZ)) {
+> -		dev_warn(uec->dev, "No USB EVENT, triggered by UCSI EVENT");
+> -		gaokun_ucsi_usb_notify_ind(uec, idx);
+> -	}
+> +	guard(mutex)(&uec->usb_lock);
+> +	port = &uec->ports[num - 1];
+> +	port->usb_fallback_deadline = jiffies + USB_EVENT_TIMEOUT;
+> +	port->usb_fallback_pending = true;
+> +	mod_delayed_work(system_freezable_wq, &port->usb_fallback, USB_EVENT_TIMEOUT);
+>  }
+> 
+>  static int gaokun_ucsi_notify(struct notifier_block *nb,
+> @@ -390,8 +403,7 @@ static int gaokun_ucsi_notify(struct notifier_block *nb,
+> 
+>  	switch (action) {
+>  	case EC_EVENT_USB:
+> -		gaokun_ucsi_complete_usb_ack(uec);
+> -		gaokun_ucsi_usb_notify_ind(uec, GAOKUN_UCSI_ANY_PORT);
+> +		gaokun_ucsi_usb_event(uec);
+>  		return NOTIFY_OK;
+> 
+>  	case EC_EVENT_UCSI:
+> @@ -401,7 +413,7 @@ static int gaokun_ucsi_notify(struct notifier_block *nb,
+> 
+>  		ucsi_notify_common(uec->ucsi, cci);
+>  		if (UCSI_CCI_CONNECTOR(cci))
+> -			gaokun_ucsi_handle_no_usb_event(uec, UCSI_CCI_CONNECTOR(cci) - 1);
+> +			gaokun_ucsi_queue_usb_fallback(uec, UCSI_CCI_CONNECTOR(cci));
+> 
+>  		return NOTIFY_OK;
+> 
+> @@ -436,7 +448,7 @@ static int gaokun_ucsi_ports_init(struct gaokun_ucsi *uec)
+>  		ucsi_port->ccx = USBC_CCX_NONE;
+>  		ucsi_port->idx = i;
+>  		ucsi_port->ucsi = uec;
+> -		init_completion(&ucsi_port->usb_ack);
+> +		INIT_DELAYED_WORK(&ucsi_port->usb_fallback, gaokun_ucsi_usb_fallback);
+>  		spin_lock_init(&ucsi_port->lock);
+>  	}
+> 
+> @@ -522,6 +534,7 @@ static int gaokun_ucsi_probe(struct auxiliary_device *adev,
+>  	uec->version = UCSI_VERSION_1_0;
+>  	uec->nb.notifier_call = gaokun_ucsi_notify;
+> 
+> +	mutex_init(&uec->usb_lock);
+>  	INIT_DELAYED_WORK(&uec->work, gaokun_ucsi_register_worker);
+> 
+>  	ret = gaokun_ucsi_ports_init(uec);
+> @@ -547,10 +560,14 @@ static void gaokun_ucsi_remove(struct
+> auxiliary_device *adev)
+>  	int i;
+> 
+>  	disable_delayed_work_sync(&uec->work);
+> -	if (uec->registered) {
+> +	if (uec->registered)
+>  		gaokun_ec_unregister_notify(uec->ec, &uec->nb);
+> +
+> +	for (i = 0; i < uec->num_ports; i++)
+> +		disable_delayed_work_sync(&uec->ports[i].usb_fallback);
+> +
+> +	if (uec->registered)
+>  		ucsi_unregister(uec->ucsi);
+> -	}
+> 
+>  	for (i = 0; i < uec->num_ports; ++i)
+>  		typec_mux_put(uec->ports[i].typec_mux);
+> 
