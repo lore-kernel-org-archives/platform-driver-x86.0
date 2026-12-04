@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389793;
-	b=MIdfaIN1Km0L8cIz2yNlVIds25cS7mp1iH7+75UcBEt56D8lmtGecg73VgmqXmyOOA44
-	 fa0+9c5jFKyexc68DO+hyzCHg4pNX6l75QYyzR2i+O+h/Pk/GpOfBq260G1zv8tIT4DLg
-	 A/RoXzEidv4jsPph/1iy6j7lJjlM/e9ccnTRZJEalS+aB4UoKWN/GveeV/qTJoXINIQ4A
-	 fjn6yQu66rBxlN9AyWEAo3vIOjwEvEM9ZVCwzjmVp9YyGTWktarCHEdNBasAD+NFN165t
-	 9BCNHfZvQz61H779VABSZMvSBCyXVMJql0+kVCKl6o6Yv5FDU3xN/7YReoyqrD/Qf6A==
+	t=1796389910;
+	b=xlkecpyWqra7TBsBhzb+M2iBeovpmnIK8Sfy+pr8lGVJcx3i/V6/pzqtBvzC+7+/W0vJ
+	 ZBHWSRDGzwN9CSY6vzB128ufW9QxwRu3bkxYKb3lV8z8eMmqtlmQJLO9xSIMKE+Tf8EtL
+	 1Ye3Atb7NJEm05vZe7ErOoKOQVJdAUdhbm8LTyzvCPE9I10Mr2IVU23TNi/4sdbZEWMui
+	 bDPAm8YTK62hBFo/lGzLs4LKGT7+PGhPUykh/YstXHpvp3TWULJbdzKbFKmNzd9dwbLPR
+	 e0Zi+7yfXXhzGOj8u1Oey2PeQa6Onc0bau1ef9oZb1lVJk/1dyfVwBDoRvBJacwDSdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389910;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=VVb1ag0HpYS/US3+QtAIdkvNxkE0dGy/qCMVYeDrl3g=;
-	b=hs1K7xQgvHrWKu7E4+X5kPkmmpf43OLC+Mi2Rmt+JYIF8CNd+KB5iECX6OU5TFeijpUK
-	 2HucogWPPalW56nivQImRctPBzbCpJNisrCscbqVab2R1yAoxSFWdsBRPJ+Ivcjv8F0NF
-	 Ct+kSOfSqTZ2OjU7UY5s5Q5gHqTaPjAjA9SRZiJVHy9hc1Tit/WX6A/+p0wSOBQGN+F+n
-	 1mO40rU5+frD+PGneX34wuEXsB/1ZgpCf41ijmsaI4CFXxlHd+Dwonw2h7StCMdBPkwXB
-	 xMCNpAUjD/W24WLE4KTiBsjByQonYCHJlWIp0FA/v5vQ/g3Wjfy07+bOW77ClO5TxcA==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=EeOHVXEqj2QirHNTo0IBKyjj8Tpb29DB6M/96JzsVeY=;
+	b=Aw4RYgSYwZk7ufe+D1BNXeUTxiLFHE+2SdoYstbyqrRgSV6yYROE1UDj4PElekR/aOmo
+	 Pqy+rYxcKuWyDghJaLj0/zHQv+ronZLMdMKZgW/T/+/wBlyQHfCTMoQ5MhpKXY+CNag6z
+	 N6FoHdmwRUTBt6BC1IBITshu6n/oU2+iB6OcTCcBKnoiIHsn5ju9sCCygLi6NgnjE+A85
+	 8fz2rvdragKcOprkU7buXmAxbKjD3D70xqzt1/BsUCq2LCkMrkmmtPGyMRbKMVGt8Qcf/
+	 nDMqAA7XAHUMsIpeZhpErZ+r8IzOI91jA9JDYq+D0WaF7iiEJM+q3RSTRNsoatowlTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UUTk4MYX;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dltPEkDY;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90EB4606A322;
-	Fri,  4 Dec 2026 13:09:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90EB4606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0258D606A322
+	for <platform-driver-x86@vger.kernel.org>; Fri,  4 Dec 2026 13:11:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0258D606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UUTk4MYX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dltPEkDY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796389793; x=1827925793;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=VVb1ag0HpYS/US3+QtAIdkvNxkE0dGy/qCMVYeDrl3g=;
-  b=UUTk4MYXHZlPdw4702drqzIBC4bnL0IevVIedDifOyeCU5mhOBjrI3nr
-   DagVg/a9z9n0uIKv4s2SxLMmPRZsEs01EZWF+6rwlESAclLy1D33wMhlE
-   A7CkQA3BV4NJiJJcc4SjuM6sBpEo8fX6bEBzkFtib4+Q40za4t2Y2393g
-   ajlAWouH69RUuo/NYsIgPU51kDFS/2Gu+uCzRXsCnN/swu2fF9f6GeUwJ
-   fQe7sXhrWwltPWqtvC/8/F+UqtnNoD1wFdJEts/Yk9+oaFj+ZNXmB4aP8
-   f76ujODEJySHKHYEoUn1It95BjaWehiOw0fWuYyaIFI5Epkp/M/mmOI5f
-   g==;
-X-CSE-ConnectionGUID: 1E/ZBnK6QPi5NhH9ppAJDg==
-X-CSE-MsgGUID: Q5ecOeb/Qomo4eaH4WSNfw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5381189"
+  t=1796389910; x=1827925910;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=X8GZ8nlb/vcGe42G6sBuwJicG8P46lAAJ7TiF4reygo=;
+  b=dltPEkDY5JPcrkgjhJB9+t1ySe1CQvmwrytMjs3eq9/aqGVpXowh74zb
+   64Vi+QpsMnCgpRDQluzu9NPByxKj75axTT0Fa3fovoHGLUDtwE6J9pU97
+   d7il86PwqU16t9Z2swluDQrNxYHQGr/zqvbsNWj/Wbz/m5aD0fpjzakoV
+   afLJvmi6W6bYq5BEFhuNRKkOJoftWzKs0G0NTTHPHLLz7Jnt6Z9eU2QfR
+   iHPkDekucyfCCMAhAXjT/R4N9MvryMVK+8XlWt2ncgKAMelXXqtDO4k9r
+   w8HUT5tvNpkqy85T3uYQTvxolrsZT+vLHyh0/XOQINA6ZhDaiNW5d+OXs
+   Q==;
+X-CSE-ConnectionGUID: lxJzGltJQkuymvJqAQWLZA==
+X-CSE-MsgGUID: 4N1pF5IXRM2O92fs72Xz/A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="14173"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5381189"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:00:32 -0800
-X-CSE-ConnectionGUID: OHrmN3wWTxilsL5xyYS3jg==
-X-CSE-MsgGUID: E9/OCJezTBqfbCSzHCSjyA==
+   d="scan'208";a="14173"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:11:49 -0800
+X-CSE-ConnectionGUID: i1ejdpFpQB2Un47BxhRvKQ==
+X-CSE-MsgGUID: PD8jxPENR0qR/dyf2x25Fg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13944374"
+   d="scan'208";a="13981606"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:00:29 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:11:45 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Hans de Goede <hansg@kernel.org>, Ahmed Yaseen <yaseen@ghoul.dev>
-Cc: Denis Benato <denis.benato@linux.dev>, 
- "Luke D. Jones" <luke@ljones.dev>, 
- Corentin Chary <corentin.chary@gmail.com>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261126-asus-armoury-maintainer-v2-1-2091821519e7@ghoul.dev>
-References: <20261126-asus-armoury-maintainer-v2-1-2091821519e7@ghoul.dev>
-Subject: Re: [PATCH v2] MAINTAINERS: Add Ahmed Yaseen as co-maintainer for
- ASUS notebooks
-Message-Id: <179638922367.2205.13434418746337855651.b4-ty@b4>
-Date: Fri, 04 Dec 2026 15:00:23 +0200
+Date: Fri, 4 Dec 2026 15:11:43 +0200 (EET)
+To: Moritz <moritz-froehlich@posteo.de>
+cc: Hans de Goede <hansg@kernel.org>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
+    derekjohn.clark@gmail.com, i@rong.moe, hmh@hmh.eng.br, vishnuocv@gmail.com, 
+    platform-driver-x86@vger.kernel.org, ibm-acpi-devel@lists.sourceforge.net, 
+    inbox@maxbrandtner.com
+Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Fix missing input event
+ for TrackPoint double-tap
+In-Reply-To: <4b34d15f-d871-4b16-98b2-ef74228293e8@posteo.de>
+Message-ID: <4393bd3d-a910-d75a-ab23-dc6e5029453d@linux.intel.com>
+References: <20261203204725.14769-1-moritz-froehlich@posteo.de> <4b34d15f-d871-4b16-98b2-ef74228293e8@posteo.de>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -82,25 +81,87 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: multipart/mixed; boundary="8323328-1671082640-1796389903=:1171"
 
-On Wed, 25 Nov 2026 19:53:40 +0000, Ahmed Yaseen wrote:
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-> Add myself as maintainer for "ASUS NOTEBOOKS AND EEEPC ACPI/WMI EXTRAS
-> DRIVERS" as privately discussed with Denis Benato.
+--8323328-1671082640-1796389903=:1171
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
+On Fri, 4 Dec 2026, Moritz wrote:
 
-Thank you for your contribution, it has been applied to my local
-fixes branch. Note it will show up in the public
-platform-drivers-x86/fixes branch only once I've pushed my
-local branch there, which might take a while.
+> Hi,
+>=20
+> I think the Sashiko.dev review is correct, that the wording "which is
+> suppressed" in the first paragraph was inaccurate, as the ACPI netlink ev=
+ent
+> is actually emitted when double-tap is enabled.
+>=20
+> I can send a v2 patch with corrected commit message wording if desired.
 
-The list of commits applied:
-[1/1] MAINTAINERS: Add Ahmed Yaseen as co-maintainer for ASUS notebooks
-      commit: 561661eadfca683c1d32746dbca951c60708cf75
+I stared it for a few seconds and though I don't know what's the best way=
+=20
+to fix the changelog so please do v2. Somehow I feel like it doesn't very=
+=20
+successfull describe causality relationships with its extremely short=20
+sentences so I'd prefer you improve the whole changelog.
+
+>=20
+> Best regards,
+>=20
+> Moritz
+>=20
+> On 12/3/26 9:47 PM, Moritz Fr=C3=B6hlich wrote:
+> > A previous commit dropped the tpacpi_input_send_key() call. Now,
+> > with double-tap enabled (the default), no KEY_PROG4 is reported. The
+> > event is only emitted as an ACPI netlink event,
+
+Would you want to actually bind those together with "because" for better=20
+explain what symptom-cause relationship?
+
+> > which is suppressed.
+
+> >=20
+> > Call tpacpi_input_send_key() again when double-tap is enabled. This
+> > also stops the netlink event. When double-tap is disabled, the event
+
+"This also" what is "this" in this context?
+
+> > is still dropped.
 
 --
  i.
 
+> >=20
+> > Tested on a ThinkPad E14 Gen 8
+> >=20
+> > Fixes: 6227cc32fa01 ("platform/x86: thinkpad_acpi: Add sysfs control fo=
+r
+> > TrackPoint double-tap")
+> > Signed-off-by: Moritz Fr=C3=B6hlich <moritz-froehlich@posteo.de>
+> > ---
+> >   drivers/platform/x86/lenovo/thinkpad_acpi.c | 4 +++-
+> >   1 file changed, 3 insertions(+), 1 deletion(-)
+> >=20
+> > diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> > b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> > index 4f81855ad721..923031ff1cfc 100644
+> > --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> > +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> > @@ -3913,7 +3913,9 @@ static bool hotkey_notify_8xxx(const u32 hkey, bo=
+ol
+> > *send_acpi_ev)
+> >   =09switch (hkey) {
+> >   =09case TP_HKEY_EV_TRACK_DOUBLETAP:
+> >   =09=09/* Only send event if doubletap is enabled */
+> > -=09=09if (!tp_features.trackpoint_doubletap_enable)
+> > +=09=09if (tp_features.trackpoint_doubletap_enable)
+> > +=09=09=09tpacpi_input_send_key(hkey, send_acpi_ev);
+> > +=09=09else
+> >   =09=09=09*send_acpi_ev =3D false;
+> >   =09=09return true;
+> >   =09default:
+>=20
+--8323328-1671082640-1796389903=:1171--
