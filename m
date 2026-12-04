@@ -1,70 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796400952;
-	b=zd/HsSFjnkSYkZKSrmbaei1PZts3kwlUkz8sRUc8AoUS70AzqETYiOvuApruGxTY7eu2
-	 QcaRoeDv2Sk+YzgwghTy2jIy/lTb322cEs1BzxMDku4YMIDyk3o+YHGYCDQsdt1J5qQj+
-	 T1ZqNOXTTecCz78KyG+1ddXlUG30/HQimYYG3t/HSm3MpWhm57iH0ywSdvyT0KlC5SInb
-	 GsV0THqZInz51SeXgVKU3/h4B51enKAQoRclbRaoDFUH8D1uyX2dsJIxEcU0+SJARFMQU
-	 SAkLTMsdQNJb3pVsxKnN3jLeuJg5qYaQI/AOOe+xROgWB1mo9Yefetho8feV9r/ZNMw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400952;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=KERyEWOyfxd5b6ujeX4JNC8k8NidJX90fQmTUoDt/Yw=;
-	b=4RtNhtakiEdkLPh1svsKTLSS395eJY182pAOzMmSXDJv8XIpD5/3Zbt/PYa/CM+VTPDi
-	 XD/g5F1yslzc4CElrJzrYj3yuw7fnSgdfUaLeDooP3siO4M/eSLC21IUKbIcKk33WEmJH
-	 WhFUw1gMZpcqfiSDQRk7EDgjyZdjG8YfeZtl2gDejbkLZvmXBzvI6vSDHdz4KRNp6pNxU
-	 0+rEPtGBn4mWIJh6w1kMWwK1HEpP5RY3X0w2OHLl7FwgBW4IiQ4JUgWqqEXT2JbAZRMpC
-	 ClSYJg6HZL+aw08iUJ3ziwd/fNJMjMH8SgUJf5o5XZPb+etJnaf7M+7P8Ijis3zNAwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZS3dXt2O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796402158;
+	b=MAL2keDY+pRg8XwO5D66wdyNbgjBmugLvGiUdNSR8jB4BJumn8IyqoEii1QlU9HQ49lU
+	 cKVOEpNvWKUMltxR6Lys9b4hgH9WGrHOy8+jsAGlLGpHI50Fx0w3LTTh2SvanqopNj03J
+	 RmP5vQkB+26k4Xtz3QeKkxZ/bTuEuTB+/YKbt1FbGzivYD2fXNL7hM4F65DwO0+XSK8ZD
+	 LBuhzomx810t8xpv+6jGXTOCPubtt6dZKMPpC87KBYezhvacI3IPt+O4lKUNHjnxLjeuZ
+	 MAQ8bUMUP6o90hH/fbGz7kP2/qFT4Lz5OOs82YEIPvKGnmQ5AAFeRn7wZ2n8pIYgK6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402158;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=yTiM207+SiEI+4aKVHAnSWYFenoadB58+V1u2na00G8=;
+	b=r/MQ9K8KMpJ8ARUH/U3tl2NB4g06/TvhXMZnmpx77TOU5/h9CfCiTi3yIuOA+bzE6Lsq
+	 iw+ICNvgSqz3yA/wDiCId31XaXaqtd414fLvMTwI+phsIzbgvSgzpZpdi/y36Kgjg/4dG
+	 F2BTrDkXbg3Ccb44uMvakaNiqZKYZ0tDC4NNx/3vsYR22A4eQ4WWkAG75cP3ZVrmWD287
+	 uzmleaKnBhe/Mavd7mqOA9cY3pKbdMwN2Y+pG7cUXcQI2PgByD7Gc3WSfLBuA32evdnqA
+	 cKeIlyxC8Pg2vLPtgXsfOk+EcUArlEr8/fBK93gpNCnmE9oVML3Q+/0Y5RFIeWFjMLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="gcPNUo/k";
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A666606A6B9;
-	Fri,  4 Dec 2026 16:15:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A666606A6B9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BC5606A32F;
+	Fri,  4 Dec 2026 16:35:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35BC5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZS3dXt2O
-ARC-Seal: i=1; a=rsa-sha256; t=1796400937; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=XFJ573hroH55rahErMyzOUB7gYaZndZ7xE/bJe+lh2qKgTzlKBTCaIpoZ2+KbWAxOKQ24zHDWdQ0DmXvN9nY4K575Hmob7gdsrIxcnugYSbkaHR9B/17aP7Ac/Z1oP+HBidEiMbh5r2zXLN6Pp4jYerkRSmwXJlvGyLHSKpEMB0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796400937; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=KERyEWOyfxd5b6ujeX4JNC8k8NidJX90fQmTUoDt/Yw=; 
-	b=WVv4H+0sUCBpLyeJC+g7Qufc0vFhRhotnGp4To+gwRPJ2j1c7PI715L4yaX9XgLmayKMuaJkokkvwZFZo7m60Kc+GNA0G//fmORAonVkFpLzg3fglVWlPAZLZv6uMmb4mRX/8iGdA6S10bT7/PMtb/2iu9QBcoz45BWXq8KAOlQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=ZS3dXt2O6UGwc8VkO1tH/HL2McWLfaYpON+HQJTBapQCCC18Pmm/QyXo7W/DhFI+RuNYmfYRISynncZmEj41BHdMU8r30pB7dKlmdHUbJgs8H+B3+iHlkmscoHsbllSfdYhHq5xbWPLPQAeBcfyRhtYVDhwqf6UiHJPq5cQdW43HgIcWax7T7JLuWh+9PFCDvclOdsTvkCT0uGMn4QCJ39uye8IGwPiJYvreTUgdUZhx1vzbkqcikxIxzaDv5/b3XNS/NVXJVLuB17C8jVnKS+hU0Vxk7EArN+MOrfM2srp1wT9COn4wqzF4JA7WFShI158IkozEFLxSFikHgozfjw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=KERyEWOyfxd5b6ujeX4JNC8k8NidJX90fQmTUoDt/Yw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17964009358074.251924276618297;
-	Fri, 4 Dec 2026 08:15:35 -0800 (PST)
-Message-ID: <4d29fd62daeafb6f357d0d7db79bd3b3ba5634f7.camel@rong.moe>
-Subject: Re: [PATCH 04/13] platform/x86: lenovo: think-lmi: store
- attributes as linked list
-From: Rong Zhang <i@rong.moe>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>
-Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>, Hans de Goede
-	 <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
-	 <ilpo.jarvinen@linux.intel.com>, "platform-driver-x86@vger.kernel.org"
-	 <platform-driver-x86@vger.kernel.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <4a5b3ae5-bbe9-42c1-baaa-c28f037b357e@app.fastmail.com>
-References: <mpearson-lenovo@squebb.ca>
-	 <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
-	 <20261204022032.3074618-5-mpearson-lenovo@squebb.ca>
-	 <4f7aa869e791ec25a223a4aa8df028ddbb0f63aa.camel@rong.moe>
-	 <4a5b3ae5-bbe9-42c1-baaa-c28f037b357e@app.fastmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 00:10:30 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gcPNUo/k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796402158; x=1827938158;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=yTiM207+SiEI+4aKVHAnSWYFenoadB58+V1u2na00G8=;
+  b=gcPNUo/kVwAWU79WU5z0/eHFMSI12WcK5bRjfmZg0qcHorJidcWcP5y2
+   8C0P6vWJPykw3RblYcXop3EmzQCcK4dw4YFTCDFrHQSZ3ipCUpWcxpCpC
+   i35cYvLDooEwHbfVr9oA+LCfkIUd4J5/L7z3wmKgpB8t0es6LzL2tuKu1
+   Z/VzwkjSbfx4rFLPV29o2Y29FuKY7hfRllzTrP4eW/ubBU+rmOQa075XJ
+   +3xNk8yeqKj54O9683AdUbmuYp/257owM4rfonYnDbxJfzM5Bh5BWeiKC
+   cVqj5hB/nF2IqMfVVEpwhCZ81rVsY4orufhmq9cyF52meA59AoUYEX8hB
+   g==;
+X-CSE-ConnectionGUID: HQNHm2MrQfWST+zVt2AI0Q==
+X-CSE-MsgGUID: yeafj4CsTIi05VQ2J14ajw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5466086"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5466086"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:35:57 -0800
+X-CSE-ConnectionGUID: dolrMo8ZRcmuYGxVV1QX2g==
+X-CSE-MsgGUID: N+DNLAY1T82tflE2qMeYNA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="16087421"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:35:54 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Fri, 4 Dec 2026 18:35:51 +0200 (EET)
+To: Benedikt Niedermayr <benedikt.niedermayr@siemens.com>
+cc: andi.shyti@kernel.org, Hans de Goede <hansg@kernel.org>, 
+    baocheng.su@siemens.com, tobias.schaffner@siemens.com, 
+    LKML <linux-kernel@vger.kernel.org>, linux-i2c@vger.kernel.org, 
+    platform-driver-x86@vger.kernel.org
+Subject: Re: [PATCH v3 3/3] platform/x86/siemens: simatic-ipc: enable support
+ for RW-548A
+In-Reply-To: <20261116142351.1228943-4-benedikt.niedermayr@siemens.com>
+Message-ID: <8ec61b93-6f11-7587-ee4d-740f4c0620ac@linux.intel.com>
+References: <20261116142351.1228943-1-benedikt.niedermayr@siemens.com> <20261116142351.1228943-4-benedikt.niedermayr@siemens.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -74,66 +81,80 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: multipart/mixed; boundary="8323328-987686318-1796402151=:1171"
 
-Hi Mark,
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-On Fri, 2026-12-04 at 10:21 -0500, Mark Pearson wrote:
+--8323328-987686318-1796402151=:1171
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+
+On Mon, 16 Nov 2026, Benedikt Niedermayr wrote:
+
+> This patch enables the platform detection of Siemens Simatic
+> RW-548A IPCs.
 >=20
-> On Fri, Dec 4, 2026, at 8:30 AM, Rong Zhang wrote:
-> > Hi Mark,
-> >=20
-> > On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
-> > > Use a linked list for storing attributes instead of a fixed array.
-> > >=20
-> > > Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-> > > ---
-> > >  drivers/platform/x86/lenovo/think-lmi.c | 55 +++++++++++------------=
---
-> > >  drivers/platform/x86/lenovo/think-lmi.h |  3 +-
-> > >  2 files changed, 25 insertions(+), 33 deletions(-)
-> > >=20
-> > > diff --git a/drivers/platform/x86/lenovo/think-lmi.c b/drivers/platfo=
-rm/x86/lenovo/think-lmi.c
-> > > index 6580b1401f01..7a24985882ea 100644
-> > > --- a/drivers/platform/x86/lenovo/think-lmi.c
-> > > +++ b/drivers/platform/x86/lenovo/think-lmi.c
-> > > @@ -1249,6 +1249,7 @@ static void tlmi_attr_setting_release(struct ko=
-bject *kobj)
-> > >  {
-> > >  =09struct tlmi_attr_setting *setting =3D to_tlmi_attr_setting(kobj);
-> > > =20
-> > > +=09list_del(&setting->node);
-> >=20
-> > I guess you need a scoped_guard() or lockdep_assert_held() for it, but =
-is
-> > it useful to keep the list in the first place? It seems that no one
-> > touches it once probe finishes.
-> >=20
+> The nct6775 driver is used for hwmon support and needs to be loaded
+> during platform detection.
 >=20
-> Let me know if you mean something different than the below
+> Signed-off-by: Benedikt Niedermayr <benedikt.niedermayr@siemens.com>
+
+Acked-by: Ilpo J=E4rvinen <ilpo.jarvinen@linux.intel.com>
+
+--=20
+ i.
+
+> ---
+>  drivers/platform/x86/siemens/simatic-ipc.c         | 3 +++
+>  include/linux/platform_data/x86/simatic-ipc-base.h | 2 ++
+>  include/linux/platform_data/x86/simatic-ipc.h      | 1 +
+>  3 files changed, 6 insertions(+)
 >=20
-> The only reason for the list is because I use it in tlmi - and then I can=
- keep the same structure for both drivers. It's a weak reason.
+> diff --git a/drivers/platform/x86/siemens/simatic-ipc.c b/drivers/platfor=
+m/x86/siemens/simatic-ipc.c
+> index 8f99032897dd..2efaf9ac2be5 100644
+> --- a/drivers/platform/x86/siemens/simatic-ipc.c
+> +++ b/drivers/platform/x86/siemens/simatic-ipc.c
+> @@ -84,6 +84,9 @@ static struct {
+>  =09{SIMATIC_IPC_IPCBX_59A,
+>  =09=09SIMATIC_IPC_DEVICE_BX_59A, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DE=
+VICE_BX_59A,
+>  =09=09{ "i2c-nct6126", "nct6775", "adt7475", "emc1403", "w83627hf_wdt"  =
+}},
+> +=09{SIMATIC_IPC_IPCRW_548A,
+> +=09=09SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
+CE_NONE,
+> +=09=09{ "nct6775" }},
+>  };
+> =20
+>  static int register_platform_devices(u32 station_id)
+> diff --git a/include/linux/platform_data/x86/simatic-ipc-base.h b/include=
+/linux/platform_data/x86/simatic-ipc-base.h
+> index 2d7f7120ba6b..214a13d42ef2 100644
+> --- a/include/linux/platform_data/x86/simatic-ipc-base.h
+> +++ b/include/linux/platform_data/x86/simatic-ipc-base.h
+> @@ -23,6 +23,8 @@
+>  #define SIMATIC_IPC_DEVICE_BX_21A 6
+>  #define SIMATIC_IPC_DEVICE_BX_39A 7
+>  #define SIMATIC_IPC_DEVICE_BX_59A 8
+> +#define SIMATIC_IPC_DEVICE_RW_548A 9
+> +
+> =20
+>  struct simatic_ipc_platform {
+>  =09u8=09devmode;
+> diff --git a/include/linux/platform_data/x86/simatic-ipc.h b/include/linu=
+x/platform_data/x86/simatic-ipc.h
+> index 8d8b3b919674..4cdcf865a7f1 100644
+> --- a/include/linux/platform_data/x86/simatic-ipc.h
+> +++ b/include/linux/platform_data/x86/simatic-ipc.h
+> @@ -38,6 +38,7 @@ enum simatic_ipc_station_ids {
+>  =09SIMATIC_IPC_IPCBX_21A =3D 0x00001101,
+>  =09SIMATIC_IPC_IPCBX_56A =3D 0x00001201,
+>  =09SIMATIC_IPC_IPCBX_59A =3D 0x00001202,
+> +=09SIMATIC_IPC_IPCRW_548A =3D 0x00001402,
+>  };
+> =20
+>  static inline u32 simatic_ipc_get_station_id(u8 *data, int max_len)
 >=20
-> In tlmi I need it as there are settings, platform settings and functions =
-- and a list works out quite nicely there, instead of maintaining three arr=
-ays. I thought I could use it here too, but it's not a requirement and admi=
-ttedly not really beneficial. If I should just leave it unchanged I'm fine =
-with that.
-
-IMO using a list to arrange the probe sequence is OK as long as it makes
-things tidier, but touching it in the kobj's release callback could be
-too tricky like what Sashiko has raised.
-
-If you don't need the list at runtime (I assume this is the case as I
-didn't notice any runtime path relying on it), removing a node from the
-list is quite unnecessary. So I think you can simply drop the list_del()
-and add a comment to the list head stating the intentional behavior.
-
-Thanks,
-Rong
-
->=20
-> Mark
+--8323328-987686318-1796402151=:1171--
