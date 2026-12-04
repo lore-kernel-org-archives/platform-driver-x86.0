@@ -1,80 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390144;
-	b=yt7DYdu50jfXg7AILmZ2ykwFUcytDvaHnjHJeWdMiuxG8qP9MrP8FsXWoFHnT2iq8peW
-	 ++cWqaFoI+jaxPqs9BIcf0kBf21NpW4CpjT5dgmRPtARRHO6m3Jqgg69khZoiUyJIGwOn
-	 SpZ6S30zu+Nj/jqd24TgJJI8W3P5gNQ7RNpZMf3hTAwXcSyviUYz8/BAdByaaO8vH7N97
-	 4bMpMLUkov617J1q2kAqW2vKA5MGbMmr7fDgVv2AelY21DNZkX1BRNrg1lGPzN2+5F8Zw
-	 xCxl2jefnqM2N3G2NKcAVH8alttZlguqamgrs+jfbW3iN54/gehLNqQO0Q2B7ZJH3DQ==
+	t=1796390307;
+	b=ZzLcD2/uACh9O+HOKDKF/voVYMThAb55huX7QAEIANjLyitbn60xOvOT+ZMDA6LGHvv3
+	 qMTFrUfFg2qZmmHBpd1QZhddfVxiaArZ0NWu1JzxfN4ETy2+D7RpOeiiGzlrDVrqzDQJx
+	 QWATeRu1Kb19BjUXQYH2JWYvpc/k/xz9MVYqpzgBJ/Vy/4UzDyZBIEihJx6RxqA+wGhKv
+	 kBGi6nkU0f5c9gdskgkgJgM3jZ6GC0MB5++j7n3w9gtTvCnd59TzkCxWn66g5TL485IwU
+	 1E+1f6/nLp4lhxeJ58yywkb6yV+gKJEtG/YuoPedgz7mmdC8dWBEvnvJOGeloi3VKIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390144;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=XaEaGUx7Bazpu8z7lNpXI5ehQGmxmE0toDS0iib5Ae4=;
-	b=ikd5jIdjLDyBJN3bNEkcvrfsDZl3E+rAgeNubuGjf3Tv3jb2QsAyao03I5wqUX8fWMYM
-	 Olh/2BTwXDjee86FY/fLTT+Ru/hB0QOYjcIJblNjSoThpHxr4SNosH9D14+k59fZ/4ZkQ
-	 SbcklvXwbJK1V8dm67EV0rX9lrrq5VW/alXTf7epJA7thVnsU3FePpWbP9gZ7F+bclTb5
-	 Q4zz7zfCDbC7TJpb59bnrwKhjRB2bt9sv5Nt0YAZxDG8xtvi8DIaYzDwpdhHow13FMj88
-	 YhFedkYyEnKARZzJJZOV7fBksJGPCKnZFAKY6TIF8YAD1rOC+MGlzHazaoop21lHawQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390307;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+	b=mcZovbtCA7auLyvx6VTZiQ4U/OFjjz0rxsWAd2McBtIHSTbSO5+09u2qJXQsEAwaCwW3
+	 lwLy+T8biT85+BEru/TkWauFZWgjCdNWyytXljhB19WtZAD4mzidxYJ+rqXR0hWv3Y3lH
+	 vZeyLCx58CmouVzlq7zADaIX1vnr+I+bAWar6v6hvARYsY/p1NNH5+3T0o63d18VSKXst
+	 qI4Htuj6XR6zTRS/IW9n6XayszapUBZ409T1HAnip6gyerAdaHK8+2BwgX7w9GC333/ae
+	 NqISXnD2bKCoVpM1skQz64vW9Yu1kkWHVRPLkEVdpLZ3f97g9lXLA2Qr9riEalhMeqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AVPGHBV4;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="H8cyA/oT";
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAD2606A32D;
-	Fri,  4 Dec 2026 13:15:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AAD2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C8E606A32C
+	for <platform-driver-x86@vger.kernel.org>; Fri,  4 Dec 2026 13:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C8E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AVPGHBV4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H8cyA/oT
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3866a784546so1314182eec.0
+        for <platform-driver-x86@vger.kernel.org>; Fri, 04 Dec 2026 05:18:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796390144; x=1827926144;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=XaEaGUx7Bazpu8z7lNpXI5ehQGmxmE0toDS0iib5Ae4=;
-  b=AVPGHBV4d9CGvHvQDk2KwjW9vykqOh0S3IEuMkZtO8t380mfEqUR7fkK
-   /g6N9e0qm0005QoyB8cVcR3qzfDyRgI3XbNcMGMfF1NKHhnaqAwEUreBa
-   gSuOGgvI45NWvSsBYWj8pL3AhhLZwlBidkLaYxdh3HTVTOox7Br56KnYn
-   urneVwWALM7RQkO87kpMHYg4GXFBYp6D4KpHYAc0v+eP0PI3PNxLRVNeH
-   vbRl+Mypkf+9c83K02F/Lu3TQVNXYXWf7sXMBZzyS0dH0LJmpwA3wJdnJ
-   Q3fYrwgad+3lfKk4U5y8bVWP5jjiMYHJ/vKe9j8f7yQiFK1Wl6s1M4Jjz
-   g==;
-X-CSE-ConnectionGUID: Oa3Vro2xQrO6Tly1Z9D6pg==
-X-CSE-MsgGUID: v+gKlMLBQ9aVulfPMxxnTg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5416676"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5416676"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:15:43 -0800
-X-CSE-ConnectionGUID: pBwzNv0XTMC2zwzF6JGeTw==
-X-CSE-MsgGUID: nBcdoTQoSa6d7VV1VLAvRg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14468187"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:15:39 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 4 Dec 2026 15:15:35 +0200 (EET)
-To: Lee Youngjoon <getfeus@gmail.com>
-cc: Pengyu Luo <mitltlatltl@gmail.com>, 
-    Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-    Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-    Hans de Goede <hansg@kernel.org>, 
-    Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
-    platform-driver-x86@vger.kernel.org, linux-usb@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH v4 1/2] usb: typec: ucsi: gaokun: Distinguish empty
- updates from EC errors
-In-Reply-To: <CA+m4KrA_6eCz2PbPzSby=DoEGj8Fyw+d5JTeGwkjMqSw-H4avw@mail.gmail.com>
-Message-ID: <95d692e6-00d7-23ed-eeb3-1a7ddf83757d@linux.intel.com>
-References: <CA+m4KrD==FhrmtZtu+U9bjRX2ySxCVu3C43eRbHQ2a=5RC0vTg@mail.gmail.com> <CA+m4KrA_6eCz2PbPzSby=DoEGj8Fyw+d5JTeGwkjMqSw-H4avw@mail.gmail.com>
+        d=gmail.com; s=20260707; t=1796390305; x=1796995105; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=H8cyA/oTRvWnA5Dvvo3slNbHvdHCkxUS4u/bvMoQNw9GDJHAi9HcTLh3fn+v27OuC4
+         W/+HAY2qCbkmG0nMAI7gpdewOcdElLzg6fW1beyUOpxurADSP9Vz4IPvC5+1/MfJcJrS
+         bLQTdpun2FwTcO0FzAsg3Z4xQL7ikFAaDazvRAnD8BDtAwFVB7F+5/G0CfFXDLIsNqn7
+         ocSA2VYetB0c2FX/i3K6vpZC4hyLpIBbupdmCQ8zdFwp4IcaBUN5BMMcJmqjU3RjMT54
+         V8wnkiX1EB93qdjQiStihO8Ul2csIKixtNWQAFqTHQ/+599ky4250g0AJ6RTN1hPLciz
+         sxng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796390305; x=1796995105;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=d1yE7+tJAee6p+iGj72gRwcty8A0kiBpMK6xBJ9XKiOQ8unYtRew2WzpYncYBPjT9y
+         zwdkPBfqQdzxWfO31LSFOnrGD/GmwaT/EaP0ZWzJraGpQXQ3R0GxXz7mMK6/YNxD8QYy
+         Qd0Pfz+pHJJ4RFFAVw+d6wJpy75VhNEI+TPk8dxZK7Of+nM/+oO7N1tPMdX1H2vw9ovn
+         7ywgjNTJopaB5e1JPbTG9QVw4qVTXiD5mC7ovcRS0OKK28Id/ThEY55GYXuYWVAp/Uak
+         4FMF1mr8tIVhHusdZpv1sdJqWovZlDyTbbUbC2y5l5+YDuCMVFsjNBxfBGiI2EFpqsOF
+         pt6g==
+X-Forwarded-Encrypted: i=1; AL+hErGXH/MywLlHU203aQq4RFJZXI9UoXFhE85LrH50KWTg2xdUoM2cV4ekfZtofIy1xR2h9DAnyCmbXlE6GfN3FVGzCOcH@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7WUX1ppjHhveg0B58f5NFPdDHFfSD66PtqY5X16N8cMV7Oc6B
+	XqgPT9wcXYsYxtiHB8aqYdYbSEhXiGIJC7wXtIRDBbRoFD3bnVuyYVo=
+X-Gm-Gg: AZFdTZcbm4D5onbjFufnqQj7PE+LwHSYmhdvceSZQm8vzf4PPKY0x66jcOhH6bG3Tqp
+	mP/j/ss79UhY1JReI66+hHAsEOiGZ/QziPZuW5fmbOhm6iFhkvxYigT6odf9oDySMNAFPWpUAS3
+	50MDyV2/A01blPwpgCemLzA8K2fJj6SrwIz9mZMnbFcyTmFvlRzFXsRMxF3epYpivd+zAUMDh2B
+	cEWpCJ4g4sFPzkzvt4fPuU/NfGRtXfsL3zSWGqRTAyXweNAt0ReOCB5Hrsz3uV0hbZyYT3eRtzi
+	AthShjFqPGUDgY8z/ULD3qdkceQey4hNq7hvtRPePULk36WrCBZTJY8Yhlk5AKvCE8KGjoxtg8f
+	17IhF11hMjm9FhEb+is5sKFGiR4D2oiAEtZn4ttRBTbLhrh5Rf+VNFznNzLf25AZCPd7xF1RokH
+	uxnXCCv5ufYpPYVQswh3+HyGSApoS56z/gXGXiC03RG5ijCr0Ty4R27AmOwESMFa0VRWQH/daWw
+	vCD9cb8NezLGJSifhHLz1d4GesXVgKGYLjDvRzO0/dBH+aMVTQMUtm4LkyS0EkBj1qhuI4aKPlp
+	Aq3dEeSSbgFDgO/KHMzRpsCmcWFO/vezFXJFSrm7G9kfQmdVitDw4k7WyCGbgQ==
+X-Received: by 2002:a05:7301:d819:b0:36a:31b2:8643 with SMTP id 5a478bee46e88-38752173510mr2046130eec.38.1796390305127;
+        Fri, 04 Dec 2026 05:18:25 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.18.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:18:24 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 00/14] Add macsmc support for Intel Macs, replacing applesmc
+Date: Fri,  4 Dec 2026 08:12:40 -0500
+Message-ID: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,241 +145,117 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Thu, 3 Dec 2026, Lee Youngjoon wrote:
+applesmc is very old, and all of its code is lumped into one
+driver. Fan control, sensors, the light sensor, the motion
+sensor and the keyboard backlight in a single file
+with its own way of talking to the SMC. It is hard to extend
+and to support new machines.
 
-> The EC UCSI_REG_READ (0xd3) response contains a port count, an update
-> mask and per-port state. A failed read currently looks like an empty
-> update, so the USB event handler sends a zero PAN acknowledgment without
-> having read a valid response.
-> 
-> Keep read errors separate from an empty mask. Send a zero acknowledgment
-> only when a USB event's successful read reports no update. A connector
-> timeout with no matching update sends no acknowledgment. Bound the port
-> array at probe by the space available for per-port state in the response,
-> and select only a port within that array.
-> 
-> Construct the acknowledgment mask in the UCSI driver after selecting a
-> port and pass the mask to the EC writer. This also avoids shifting by
-> the negative no-update sentinel in the EC driver.
-> 
-> Fixes: 00327d7f2c8c ("usb: typec: ucsi: add Huawei Matebook E Go ucsi driver")
-> Fixes: 7636f090d02e ("platform: arm64: add Huawei Matebook E Go EC driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
-> ---
->  drivers/platform/arm64/huawei-gaokun-ec.c     | 16 ++----
->  drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c   | 52 ++++++++++++-------
->  .../linux/platform_data/huawei-gaokun-ec.h    |  4 +-
->  3 files changed, 39 insertions(+), 33 deletions(-)
-> 
-> diff --git a/drivers/platform/arm64/huawei-gaokun-ec.c
-> b/drivers/platform/arm64/huawei-gaokun-ec.c
-> index ac21f732d..ed9a1deee 100644
-> --- a/drivers/platform/arm64/huawei-gaokun-ec.c
-> +++ b/drivers/platform/arm64/huawei-gaokun-ec.c
-> @@ -445,27 +445,21 @@ int gaokun_ec_ucsi_get_reg(struct gaokun_ec *ec,
-> struct gaokun_ucsi_reg *ureg)
->  EXPORT_SYMBOL_GPL(gaokun_ec_ucsi_get_reg);
-> 
->  /**
-> - * gaokun_ec_ucsi_pan_ack - Ack pin assignment notifications from EC
-> + * gaokun_ec_ucsi_write_pan_ack - Ack pin assignment notifications from EC
->   * @ec: The gaokun_ec structure
-> - * @port_id: The port id receiving and handling the notifications
-> + * @mask: Bit of the port being acknowledged, or zero for an empty update
->   *
->   * Ack pin assignment notifications (used by UCSI subdriver).
->   *
->   * Return: 0 on success or negative error code.
->   */
-> -int gaokun_ec_ucsi_pan_ack(struct gaokun_ec *ec, int port_id)
-> +int gaokun_ec_ucsi_write_pan_ack(struct gaokun_ec *ec, u8 mask)
->  {
-> -	u8 ec_req[] = MKREQ(0x03, UCSI_REG_WRITE, 1);
-> -	u8 data = 1 << port_id;
-> -
-> -	if (port_id == GAOKUN_UCSI_NO_PORT_UPDATE)
-> -		data = 0;
-> -
-> -	refill_req_byte(ec_req, &data);
-> +	u8 ec_req[] = MKREQ(0x03, UCSI_REG_WRITE, 1, mask);
-> 
->  	return gaokun_ec_write(ec, ec_req);
->  }
-> -EXPORT_SYMBOL_GPL(gaokun_ec_ucsi_pan_ack);
-> +EXPORT_SYMBOL_GPL(gaokun_ec_ucsi_write_pan_ack);
-> 
->  /* --------------------------------------------------------------------------
-> */
->  /* EC Sysfs */
-> diff --git a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> index 56f8bbab9..22ffc13c4 100644
-> --- a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> +++ b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> @@ -33,6 +33,9 @@
->  #define GAOKUN_HPD_STATE_MASK	BIT(4)
->  #define GAOKUN_HPD_IRQ_MASK	BIT(5)
-> 
-> +#define GAOKUN_UCSI_PORT_DATA_SIZE	2 /* DCC and DDI bytes per port */
-> +#define GAOKUN_UCSI_ANY_PORT		(-1)
-> +
->  #define GET_IDX(updt) (ffs(updt) - 1)
-> 
->  #define CCX_TO_ORI(ccx) (++(ccx) % 3) /* convert ccx to enum
-> typec_orientation */
-> @@ -217,7 +220,7 @@ static void gaokun_ucsi_port_update(struct
-> gaokun_ucsi_port *port,
->  				    const u8 *port_data)
->  {
->  	struct gaokun_ucsi *uec = port->ucsi;
-> -	int offset = port->idx * 2; /* every port has 2 Bytes data */
-> +	int offset = port->idx * GAOKUN_UCSI_PORT_DATA_SIZE;
->  	unsigned long flags;
->  	u8 dcc, ddi;
-> 
-> @@ -273,23 +276,25 @@ static void gaokun_ucsi_port_update(struct
-> gaokun_ucsi_port *port,
->  	spin_unlock_irqrestore(&port->lock, flags);
->  }
-> 
-> -static int gaokun_ucsi_refresh(struct gaokun_ucsi *uec)
-> +/* Return a one-based connector number, zero for an empty mask, or an errno. */
-> +static int gaokun_ucsi_refresh(struct gaokun_ucsi *uec, int expected)
->  {
->  	struct gaokun_ucsi_reg ureg;
->  	int ret, idx;
-> 
->  	ret = gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
->  	if (ret)
-> -		return GAOKUN_UCSI_NO_PORT_UPDATE;
-> +		return ret < 0 ? ret : -EIO;
-> 
-> -	uec->num_ports = ureg.num_ports;
-> -	idx = GET_IDX(ureg.port_updt);
-> +	if (!ureg.port_updt)
-> +		return 0;
-> 
-> -	if (idx < 0 || idx >= ureg.num_ports)
-> -		return GAOKUN_UCSI_NO_PORT_UPDATE;
-> +	idx = expected >= 0 ? expected : GET_IDX(ureg.port_updt);
-> +	if (idx >= uec->num_ports || !(ureg.port_updt & BIT(idx)))
-> +		return -ENODATA;
-> 
->  	gaokun_ucsi_port_update(&uec->ports[idx], ureg.port_data);
-> -	return idx;
-> +	return idx + 1;
->  }
-> 
->  static void gaokun_ucsi_handle_usb_mode(struct gaokun_ucsi_port *port)
-> @@ -321,23 +326,23 @@ static void gaokun_ucsi_handle_usb_mode(struct
-> gaokun_ucsi_port *port)
->  					  connector_status_connected :
->  					  connector_status_disconnected);
-> 
-> -	gaokun_ec_ucsi_pan_ack(uec->ec, port->idx);
-> +	gaokun_ec_ucsi_write_pan_ack(uec->ec, BIT(idx));
->  }
-> 
-> -static void gaokun_ucsi_usb_notify_ind(struct gaokun_ucsi *uec)
-> +static void gaokun_ucsi_usb_notify_ind(struct gaokun_ucsi *uec, int expected)
->  {
-> -	int idx;
-> +	int num;
-> 
->  	if (!uec->ucsi->connector) { /* slow to register */
->  		dev_err_ratelimited(uec->dev, "ucsi connector is not initialized yet\n");
->  		return;
->  	}
-> 
-> -	idx = gaokun_ucsi_refresh(uec);
-> -	if (idx == GAOKUN_UCSI_NO_PORT_UPDATE)
-> -		gaokun_ec_ucsi_pan_ack(uec->ec, idx); /* ack directly if no update */
-> -	else
-> -		gaokun_ucsi_handle_usb_mode(&uec->ports[idx]);
-> +	num = gaokun_ucsi_refresh(uec, expected);
-> +	if (!num && expected == GAOKUN_UCSI_ANY_PORT)
-> +		gaokun_ec_ucsi_write_pan_ack(uec->ec, 0);
-> +	else if (num > 0)
-> +		gaokun_ucsi_handle_usb_mode(&uec->ports[num - 1]);
->  }
-> 
->  /*
-> @@ -366,10 +371,13 @@ static void
-> gaokun_ucsi_handle_no_usb_event(struct gaokun_ucsi *uec, int idx)
->  {
->  	struct gaokun_ucsi_port *port;
-> 
-> +	if (idx < 0 || idx >= uec->num_ports)
-> +		return;
-> +
->  	port = &uec->ports[idx];
->  	if (!wait_for_completion_timeout(&port->usb_ack, 2 * HZ)) {
->  		dev_warn(uec->dev, "No USB EVENT, triggered by UCSI EVENT");
-> -		gaokun_ucsi_usb_notify_ind(uec);
-> +		gaokun_ucsi_usb_notify_ind(uec, idx);
->  	}
->  }
-> 
-> @@ -383,7 +391,7 @@ static int gaokun_ucsi_notify(struct notifier_block *nb,
->  	switch (action) {
->  	case EC_EVENT_USB:
->  		gaokun_ucsi_complete_usb_ack(uec);
-> -		gaokun_ucsi_usb_notify_ind(uec);
-> +		gaokun_ucsi_usb_notify_ind(uec, GAOKUN_UCSI_ANY_PORT);
->  		return NOTIFY_OK;
-> 
->  	case EC_EVENT_UCSI:
-> @@ -411,8 +419,14 @@ static int gaokun_ucsi_ports_init(struct gaokun_ucsi *uec)
->  	int i, ret, num_ports;
->  	u32 port;
-> 
-> -	gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
-> +	ret = gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
-> +	if (ret)
-> +		return ret < 0 ? ret : -EIO;
->  	num_ports = ureg.num_ports;
-> +	if (!num_ports || num_ports > ARRAY_SIZE(ureg.port_data) /
-> GAOKUN_UCSI_PORT_DATA_SIZE)
-> +		return -EINVAL;
-> +	uec->num_ports = num_ports;
-> +
->  	uec->ports = devm_kzalloc_objs(dev, *uec->ports, num_ports);
->  	if (!uec->ports)
->  		return -ENOMEM;
-> diff --git a/include/linux/platform_data/huawei-gaokun-ec.h
-> b/include/linux/platform_data/huawei-gaokun-ec.h
-> index faa15d315..9e7b8ab93 100644
-> --- a/include/linux/platform_data/huawei-gaokun-ec.h
-> +++ b/include/linux/platform_data/huawei-gaokun-ec.h
-> @@ -13,8 +13,6 @@
->  #define GAOKUN_UCSI_READ_SIZE	(GAOKUN_UCSI_CCI_SIZE + GAOKUN_UCSI_MSGI_SIZE)
->  #define GAOKUN_UCSI_WRITE_SIZE	24 /* 8B CTRL, 16B MSGO */
-> 
-> -#define GAOKUN_UCSI_NO_PORT_UPDATE	(-1)
-> -
->  #define GAOKUN_SMART_CHARGE_DATA_SIZE	4 /* mode, delay, start, end */
-> 
->  /* --------------------------------------------------------------------------
-> */
-> @@ -74,6 +72,6 @@ int gaokun_ec_ucsi_write(struct gaokun_ec *ec,
->  			 const u8 req[GAOKUN_UCSI_WRITE_SIZE]);
-> 
->  int gaokun_ec_ucsi_get_reg(struct gaokun_ec *ec, struct gaokun_ucsi_reg *ureg);
-> -int gaokun_ec_ucsi_pan_ack(struct gaokun_ec *ec, int port_id);
-> +int gaokun_ec_ucsi_write_pan_ack(struct gaokun_ec *ec, u8 mask);
-> 
->  #endif /* __HUAWEI_GAOKUN_EC_H__ */
-> 
+This series adds Intel Mac support to the macsmc drivers that
+were written for Apple Silicon (the Asahi implementation).
+The SMC works the same way on both platforms, so we share a
+lot of code with Asahi. Only the way of talking to the SMC
+differs.
 
-The patch is corrupted somewhere.
+To make that work, patch 1 splits the macsmc driver into a
+common core and a backend. The existing RTKit code moves into
+its own backend. Patch 2 adds an ACPI backend for Intel Macs
+with I/O port, MMIO and interrupt support. After that, each
+function gets its own small driver using the standard kernel
+interfaces (hwmon, IIO, LEDs, power supply, RTC, watchdog),
+instead of one large driver doing everything.
 
-This look also quite messy. I wonder if the return value conversion have 
-to be part of it or if they could be put into a separate change in the 
-series?
+On Intel Macs these drivers replace applesmc (hwmon, light
+sensor, motion sensor and keyboard backlight) and acpi-sbs
+(battery and adapter). They are mutually exclusive with the
+drivers they replace, so only one is used at a time.
+
+The series is organised as follows:
+
+  1      Split macsmc into a core and backends
+  2      ACPI backend for Intel Macs
+  3-6    New drivers: watchdog, IIO light and accelerometer,
+         keyboard backlight LED
+  7-9    RTC support for T2 Macs, a T2 detection flag, and
+         disabling the broken ACPI RTCs
+  10-11  Power supply support, replacing acpi-sbs
+  12-13  hwmon support for Intel Macs
+  14     ioctl for userspace access to SMC keys
+
+
+Tested-on: MacBookPro16,1 , iMac20,1 , MacBookAir4,2 , MacBookPro12,1 ,
+MacBookPro15,1, MacBookPro9,2, MacBookAir5,2.
+
+Atharva Tiwari (14):
+  treewide: Add backend for macsmc
+  platform/x86: add backend for macsmc in intel macs
+  watchdog: add driver for apple smc
+  iio/light: add new driver for macsmc
+  iio/accel: add driver for apple SMS
+  leds: add support for macsmc kbl
+  rtc: add support for x86 macs in macsmc-rtc
+  treewide: Add a flag to detect the Apple T2 chip
+  treewide: disable other rtc's in t2 macs
+  power/supply: add support for x86 macs in macsmc-power
+  acpi: disable battery and adapter for x86 apple machines
+  hwmon/macsmc: add more types
+  hwmon: add support for x86 macs in macsmc-hwmon
+  mfd/macsmc: add ioctl to access smc keys
+
+ MAINTAINERS                                   |    2 +-
+ arch/x86/kernel/quirks.c                      |   37 +
+ arch/x86/kernel/rtc.c                         |    5 +
+ drivers/acpi/acpi_tad.c                       |    5 +
+ drivers/acpi/sbs.c                            |    5 +-
+ drivers/acpi/x86/utils.c                      |    5 +
+ drivers/gpio/Kconfig                          |    2 +-
+ drivers/gpio/gpio-macsmc.c                    |   13 +-
+ drivers/hwmon/Kconfig                         |    7 +-
+ drivers/hwmon/macsmc-hwmon.c                  | 1152 ++++++++++++++++-
+ drivers/iio/accel/Kconfig                     |   10 +
+ drivers/iio/accel/Makefile                    |    1 +
+ drivers/iio/accel/macsmc-accel.c              |  260 ++++
+ drivers/iio/light/Kconfig                     |   11 +
+ drivers/iio/light/Makefile                    |    1 +
+ drivers/iio/light/macsmc-light.c              |  209 +++
+ drivers/leds/Kconfig                          |   11 +
+ drivers/leds/Makefile                         |    1 +
+ drivers/leds/leds-macsmc.c                    |   91 ++
+ drivers/mfd/Kconfig                           |   15 +-
+ drivers/mfd/Makefile                          |    2 +-
+ drivers/mfd/macsmc-core.c                     |  347 +++++
+ drivers/platform/x86/Kconfig                  |   10 +
+ drivers/platform/x86/Makefile                 |    1 +
+ drivers/platform/x86/macsmc-acpi.c            |  695 ++++++++++
+ drivers/power/reset/Kconfig                   |    2 +-
+ drivers/power/supply/Kconfig                  |    2 +-
+ drivers/power/supply/macsmc-power.c           |  803 +++++++++---
+ drivers/rtc/Kconfig                           |    2 +-
+ drivers/rtc/rtc-cmos.c                        |    5 +
+ drivers/rtc/rtc-macsmc.c                      |  132 +-
+ drivers/soc/apple/Kconfig                     |   14 +
+ drivers/soc/apple/Makefile                    |    2 +
+ .../macsmc.c => soc/apple/macsmc-rtkit.c}     |  185 ++-
+ drivers/watchdog/Kconfig                      |   11 +
+ drivers/watchdog/Makefile                     |    1 +
+ drivers/watchdog/macsmc_wdt.c                 |  158 +++
+ include/linux/mfd/macsmc.h                    |  153 +--
+ include/linux/platform_data/x86/apple.h       |    5 +
+ include/uapi/linux/macsmc.h                   |  119 ++
+ .../platform_certs/keyring_handler.h          |    8 -
+ security/integrity/platform_certs/load_uefi.c |   38 +-
+ 42 files changed, 4090 insertions(+), 448 deletions(-)
+ create mode 100644 drivers/iio/accel/macsmc-accel.c
+ create mode 100644 drivers/iio/light/macsmc-light.c
+ create mode 100644 drivers/leds/leds-macsmc.c
+ create mode 100644 drivers/mfd/macsmc-core.c
+ create mode 100644 drivers/platform/x86/macsmc-acpi.c
+ rename drivers/{mfd/macsmc.c => soc/apple/macsmc-rtkit.c} (70%)
+ create mode 100644 drivers/watchdog/macsmc_wdt.c
+ create mode 100644 include/uapi/linux/macsmc.h
 
 -- 
- i.
+2.55.0
 
