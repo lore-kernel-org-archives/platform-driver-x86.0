@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409281;
-	b=w9t4WwFhZL9cW5bbRK2pp0Ke0tWk7ni9Lzpoxich/fCfR/yJ+WZmSdaUBNCDKYTcyRUd
-	 B1OUEysDBPJGDLjo7qUX0YS8RX8gfOySqMlw7EflGGsQ5YODCgJ0JkaN2VrIfz7n9Z4g5
-	 KjXNq5H6euQ1uE8VS9jFgrDmuG2seFsbLkshrXBGb7h5/97NR9ffWyvBFtqpashSx40k/
-	 PUkkAtGRUa8i7Ecf1rWAEeOCvK30HqIlMWohb/CmXfwUD1mZhfUY/WAJeVFKbIumoNVZr
-	 0qrUzgT0fctlxMXqTtBzY/+2G/mbagCxIYaestNO5bgwBD+e12wFWujS0xvAaheLs4A==
+	t=1796409779;
+	b=YnXOsHzgJpi9RgeAiUFLOAkG+2tJQFBt1QeDoTQr3JhtA2bE0Svdb3ZBhr4SndDyW029
+	 PYx6TuB3mSX/EgZ90Paror78EgnYlv7orlMSdTS4eamD1x6GD4ljDFajZQyMowOgd7tX0
+	 JW8atMDgnBc89KbIhusMv6fNkShgfNwlWrd8e8vlol5v+N87qzdCglzLkuqljqb6Af8cL
+	 gBRSpXnbxsvl29RL7frjtzWdOvIpCCxYjXVi2ShxLHoD7yoC2j2taj3C4Uyh9an3FpGba
+	 ercVDX0k7rUuAjcAxbL/vzhLieZLm/VcoGxK/U1Ca9xRph9pewYN3vCY9Go4MwYLODQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409281;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8rN4rAUEEKLgDSAA6FtwOV2rqGMESQNw7UbQbDn/Sp8=;
-	b=VNO3ln2vf3TrHucgAg2EWBJRIBBdFmmZf598cq4fM4JxvCcv8EUIisSGiLPuvTLWew+Q
-	 xLHHDSRHd1ISGkersFVTslp27bzX64G0joFc/9uHR9jPfplDpFudeHT1+tdr/60nZdUh4
-	 5SzAGLNNJyZD1H7f75YIAKcbMCJlgExBlVw9DmCB6hMghbOpI4b4/dp7Azuc7izkPMakT
-	 EEL3Oof0IU4sUbfX3Dz529a14zyoYzCsxfI6NnlUxasSuHlQ8vgHnmg1lK8VIntla2tkv
-	 msk4QNoqXinOjAO1mB5FkSDL/4Q9tHn2Py6UqLR04P72zNHevswwY8hpbFJIhoy+QwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409779;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=w98ibStYqCIobIuNHlQiRsdSL70apq5YdfrNzaABd2g=;
+	b=DVKVt/2V0qA2j6Ml0oMeou4NK4BhIdIWcUI2r2tQkBICMJoawjzMwxNOAx/2zUegYhxW
+	 v7epWnqtEyZRVMxtEyDgBGoqXFn4/1E+qbc/W5o3t8xExLl74YHBiM+0eMsMJjhCmKelX
+	 lkuYJxJcKVMOI2gcR7d6SGepnzZaS2MSyye8cwUWMMDzt9yw19X/khLczy1NFy7lSEcPe
+	 ImeKpvmMX6wVwq772O06CCosLwz7Al5kMvi+HT/3C9pYc+C8pNfZVen6udh3sRf/7DJsL
+	 psWipr/rfg0lmKP51u3NgiB2gbmhqVmuLsUdAkc7oIcgoQLW13Z3JObnUSnfD4C8pWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ;
-	arc=none smtp.remote-ip=95.215.58.118
-Received: from mta1.migadu.com (out-118.mta1.migadu.com [95.215.58.118])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WLdZw8A6;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6A5D606A338
-	for <platform-driver-x86@vger.kernel.org>; Fri,  4 Dec 2026 18:34:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6A5D606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EAE606A322;
+	Fri,  4 Dec 2026 18:42:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60EAE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ
-X-Envelope-To: platform-driver-x86@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4SQijGedIXf/YGtPDDt3LIp+2SVTaMUCm8YCAD4SMV4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796409279; v=1; x=1797014079;
- b=pPfTF2GQMZe4Iz2BW+xoCK8k9XFYSUkryT7llbOXjcqk5nXytF15kqs1k9jW2JuYZBK/j5WM
- qaLPQH5A9nwTvheOY81QfCJNCZiIbHPD5JMSS3u7meiwGpZRdW9bC8JNRJzEEghC6fgrALngXn+
- /dyF6F1OpHZvx0imJRSgla6Q=
-X-Envelope-To: platform-driver-x86@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c73395f64fd49c80;
-	Fri, 04 Dec 2026 18:34:38 +0000
-X-Mizu-Trace-ID: c73395f64fd49c80
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9e0ef9cd-b180-44b2-b80c-045a028e0a8a@linux.dev>
-Date: Sat, 5 Dec 2026 00:04:21 +0530
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WLdZw8A6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796409780; x=1827945780;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=w98ibStYqCIobIuNHlQiRsdSL70apq5YdfrNzaABd2g=;
+  b=WLdZw8A6MyTanrL7A2uboXrNXojuOoWxhbiN6AL9hgTZt6MIvX3cPS2b
+   b7UB/agjm+HJZcnd7YOn2y89+F2teJWAcYhE7P92ScQoZpcOoGQOAeC1S
+   culPzMojkF2oHrepi6uIX6r5mqa9oLTYNKB6NVgG8471zRWcKnU5sksxw
+   yMFKauX4+vx42GLWKFN+woFrjCV9+eBkbsHuTPLj5B5xkcWUq8l2n4mPX
+   g0RSoQsoOjuAzCwGgBB6hE1IFkZK2mASPSIfW4gKYFf9BzLzyhFobpal4
+   qKSB7R6uLWJFbIKxVouMvZ48kWWbMkTTfcboGtIWk7lP0cOi9kCjSnG4Y
+   A==;
+X-CSE-ConnectionGUID: LzjmCUpwQQKdFsAozYqM3Q==
+X-CSE-MsgGUID: efJwvihKQWGWCBo8/NuKzQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5407378"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5407378"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:42:59 -0800
+X-CSE-ConnectionGUID: Pc8HilurRR++5FtFg4vgDA==
+X-CSE-MsgGUID: t2YZmlErRemzEzZNrgTXQA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14437665"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:42:55 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Hans de Goede <hansg@kernel.org>, Vishnu Sankar <vishnuocv@gmail.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J . Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
+ Huang Wei <huangwei@kylinos.cn>, platform-driver-x86@vger.kernel.org, 
+ ibm-acpi-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
+In-Reply-To: <20261204115429.177264-1-vishnuocv@gmail.com>
+References: <20261204115429.177264-1-vishnuocv@gmail.com>
+Subject: Re: [PATCH v3 1/2] platform/x86: thinkpad_acpi: Add helper to read
+ fan RPM registers
+Message-Id: <179640976862.24655.8018587857197070381.b4-ty@b4>
+Date: Fri, 04 Dec 2026 20:42:48 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -58,95 +83,37 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
- Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org,
- Linus Torvalds <torvalds@linux-foundation.org>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
- <axLL5X8wA-DULZgY@ashevche-desk.local>
- <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
- <axL3E7vRIqERv4J6@ashevche-desk.local>
-Content-Language: en-US
-From: Aditya Garg <aditya.garg@linux.dev>
-In-Reply-To: <axL3E7vRIqERv4J6@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
+On Fri, 04 Dec 2026 20:54:28 +0900, Vishnu Sankar wrote:
 
+> fan_get_speed() and fan2_get_speed() both open-code reading the 16-bit
+> fan RPM value from an EC register pair. Move this into a fan_read_rpm()
+> helper that takes the register offset, so the following change can add
+> another register pair and a different read method in one place.
+> 
+> No functional change intended.
+> 
+> [...]
 
-On 04-Dec-26 10:53 PM, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 08:22:52PM +0530, Aditya Garg wrote:
->> On 04-Dec-26 07:49 PM, Andy Shevchenko wrote:
->>> On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
-> 
-> ...
-> 
->>>> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
->>>> +	{"APP0001", 0},
->>>> +	{}
->>>> +};
->>>
->>> Where have you been last half a year?
->>
->> He is a new kernel dev. Not your fault for assuming he is a seasoned one.
-> 
-> Oh, sorry for that. Do you have any internal mailing list to discuss patches
-> before sending, or is it just this mailing list for the fully open discussion?
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-There has been an internal discussion. Infact an RFC was also sent for this series.
-> 
->> Can the maintainers be friendly and point out code errors rather than the
->> RTFM thing for LKML as well? Or atleast point out some examples rather than
->> just ranting.
-> 
-> Sure. The C99 initialisers is a requirement nowadays for the ID tables.
-> As well as common style. I highly recommend to check with Git history
-> for each of the subsystem and check the last contributions. AI actually
-> may be helpful with collecting and summarising such an info.
-> 
-> The above should be
-> 
-> static const struct acpi_device_id apple_smc_acpi_ids[] = {
-> 	{ .id = "APP0001" },
-> 	{ }
-> };
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
 
-Thank you very much for this. I appreciate it.
-> 
-> P.S. Sorry for my tone, I'm so grumpy on the later AI slop here and there,
-> especially when people do not read anything.
+The list of commits applied:
+[1/2] platform/x86: thinkpad_acpi: Add helper to read fan RPM registers
+      commit: 9d5a71c29d7bcd302d9b39aa8fb9e157df15935c
+[2/2] platform/x86: thinkpad_acpi: Fix fan speed reporting on X9 Gen 1
+      commit: 94f56401ac6e9316708574c40d5b87ee125459b7
 
-I understand your feeling here. I myself am frustrated because of a pile load of slop PRs on my projects xD.
+--
+ i.
+
