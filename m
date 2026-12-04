@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409802;
-	b=tD/CwyEgGnysyPqGJwAVcxNVDBD72KtXBDOO0NuGKOZxAwpJ/fRxLy5wZmG31Bxr9VBu
-	 8zLwYhFa8DL8WoaDzQRrfLdwZCBXH+Etnqqhi+O+9Z7afHNDXHkOxCvC/g5OU0UtB25Tl
-	 snQ2lr4r1HzwH48w4/2Q4kdOjIkOFX47qwHAGUrmG6mrExLsAOq2BfMpeBh9UifjxNui7
-	 J7w6+T3BtTIs/X21iiHHUQNHmLQQYNjKbH+VKXoSFzdXAe6ke611JcByK8oxJT/6L1pgm
-	 d9/salcXL8YuMdMUDvsWZLWSIC2w7MjiXZZ2VTjAfO7bO53scwxhdyXnrpc8PA9A/vQ==
+	t=1796409812;
+	b=wL3bKOolynj/o0EHLhpkXI4B2XlqxsT3JmJryw8hFca4lmg5pNCrlB4xibr5rC8ZIAGk
+	 jM3tPZuv2Fu8SYwGgkleGlP5eiXRo1WQbikdNp/KuJDwPntyGVxl47LTugPoR8V4ZKIR1
+	 1dsRu3yKDnOAIAJjmHqChpcPWJ/ZWoQp1kycKm9RqyQZ/BWY293HtgqwjRli6Un6G18PI
+	 a+R4dbyZiz19m6O6uVCyIVThEaU/YWaQgKaZnOGOlwEHUTC5bmGOqDYb0ioUmunjasEhO
+	 VQBC1gHK6+X7Xp6lfLs+BYzNz7RbV2kPFE0n8Bk1KflZRM2uUpQVWOsU3AYIMj37xzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409812;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=RLfn6aZd9BHkeyNK2yl/GAI4Bo023Y/StmX2JrDEV3c=;
-	b=wRtARKkOhPbcxjsiBfUz18PwsIHd5kiHS/u0UXYZxSd2basefJAzBtI/O26P8qlC5t7i
-	 Z7pxQ+l+/g/9oYWOicNRkmd5cxYZ6BBVxBSMY8nyACRd1CKgj52kIg+GXS/bBYQ/sfKWt
-	 GwK/RV8SOx3TH+uSKVjYKAcgyjZey5lvKei+1DMMBbqnHN7DRtP7CP0Tst/CqFk/B3hml
-	 z7iGoQiQABeQkDx0YobQnrvSye60C9WBA7cg4Wiljw7n7W50JQQXfWdk9Ler4P7NJ2CJR
-	 uBbojvEGOUf+LA7Z1EPorNUF3oV8SJ92duvFhlknTr5FEf69OiZxQ3RZA9pVfMvaDlA==
+	bh=FwKeIQtk+9ahlLq9+G6ZbChOR4exK9R7floixRy604s=;
+	b=WITnYtqq1q4FUxsXSkv/oUoObHZi/O2Un5Je6thKZan6TmkAVxEyPUZj7bh/owX2DOQC
+	 eTNyOUCf0yH3UPBGKRJEohhS6wB5GdxY6Rl4qj+u21Y/dR+rEIsxyA6l/mNFH+bU15pBN
+	 N6Ji7c/UmrCaUnQgbq7fhaogW7ZCSbFsQylBDL2ICHb+SWaU1wyWKo7Q6g5xgebRf1jC8
+	 mmBdwhnie1etmRxs8NFykM16WJZRgqde4NXBmuJJeg8Y2XAPhZAhhF47Gc3x03dZe8Z2w
+	 22PHMGAEnj+yFvUS9+SS81B3eKnzm5OFfwnHrUn6/nf0dqJwJzw3ir4oVpPP593rSMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UtMfKwUo;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nsA52JQH;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A974606A32C
-	for <platform-driver-x86@vger.kernel.org>; Fri,  4 Dec 2026 18:43:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A974606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6324D606A322;
+	Fri,  4 Dec 2026 18:43:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6324D606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UtMfKwUo
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nsA52JQH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796409803; x=1827945803;
+  t=1796409813; x=1827945813;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=RLfn6aZd9BHkeyNK2yl/GAI4Bo023Y/StmX2JrDEV3c=;
-  b=UtMfKwUoDE6uRH+TqfwUZWlZn8XQasr5wAAG+FHMFW6/C23GDxatYOwf
-   2AXpOJQ/ESAC/lcsr9nXYj+D/FLfkYs45b8A1oX+hszEoChXfFoHhGaPo
-   lSWa2Q7ra+iSA6B/jD35rV6C7nmGZvdYjkKKZX9FPY+7V5oPM3qyLpJZP
-   yTFckuDVyHKyddmrcYoLF+WlkH4Fei5BwVQvX+SaFm0leVFRrycZigAXh
-   H3v/ICIuEpnVJZn6BW/ZNczvkbjqpQzRyPyeDLuqBrwlZhqn2od58+pxF
-   SDIECA0UTGi5AQIiycYMDgKfCGFtj3ccpWnib8oNoKiekYBlDVkwQ/VzX
-   A==;
-X-CSE-ConnectionGUID: w28snj7tTn2VZTzBFKF6pg==
-X-CSE-MsgGUID: r8Kyo8nLTcu1wHhq8KSHlA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5407409"
+  bh=FwKeIQtk+9ahlLq9+G6ZbChOR4exK9R7floixRy604s=;
+  b=nsA52JQHhdccBRlPh+UovVxuEDO9k6Q71TTelnjjtm8AnvJejbu5yGp+
+   rwWURaxBjB4Ad/Xz3IGcs76RuUjtRbOj4U6xcGGfjsb3EZaecX+HxL5AM
+   mljCi0tLqKjNpwrNqILMQoveVUgGuXMyfonde39MfsDOd0MOn+OrPCK9Z
+   fAW7nEt8huj/xLiW4jHXjRvByTLp98G2BCVLj3RgIiBCsUlSKZYtnSuAE
+   J/7TdcIax3YJmIm4Rzbj3StVUgJ543sqUBybfnlX7PqL/EdmIj82FJ/Nb
+   Mj8taaI6i9h3vuMVToqBMxTJnsFN+xthIF5HeXLIMTLWKt7prd8KKLlEg
+   g==;
+X-CSE-ConnectionGUID: UdXFpuyrQeq5PiYbGxwOdg==
+X-CSE-MsgGUID: F37AFFMhTQusKhy7Zzcn6w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5313160"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5407409"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:43:23 -0800
-X-CSE-ConnectionGUID: +Z+cep3LQCiZjYN3oCk55Q==
-X-CSE-MsgGUID: 8PsFBIibS0GC6/QQ8LTKmw==
+   d="scan'208";a="5313160"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:43:32 -0800
+X-CSE-ConnectionGUID: /ftZMZFjRty6XmsdhqVvmw==
+X-CSE-MsgGUID: HL6NeS0gTRmUVtTMwSQzZA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14437933"
+   d="scan'208";a="14045842"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:43:20 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:43:28 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: platform-driver-x86@vger.kernel.org, 
- Akshaj Tiwari <akshajtiwari9a@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>
-In-Reply-To: <20261201193221.387578-1-akshajtiwari9a@gmail.com>
-References: <20261201193221.387578-1-akshajtiwari9a@gmail.com>
-Subject: Re: [PATCH] platform/x86: hp-wmi: Add Victus 16-r1xxx board 8C9A
- support
-Message-Id: <179640979495.24655.6302919670679152913.b4-ty@b4>
-Date: Fri, 04 Dec 2026 20:43:14 +0200
+To: Armin Wolf <W_Armin@gmx.de>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Christoph_M=C3=BCllner?= <christophm30@gmail.com>
+Cc: Werner Sembach <wse@tuxedocomputers.com>, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261130221229.4146100-1-christophm30@gmail.com>
+References: <20261130221229.4146100-1-christophm30@gmail.com>
+Subject: Re: [PATCH] platform/x86: uniwill-laptop: Add SLIMBOOK Executive
+ (13th Gen Intel)
+Message-Id: <179640980265.24655.9618809755044462011.b4-ty@b4>
+Date: Fri, 04 Dec 2026 20:43:22 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -81,19 +82,22 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.15.2
 
-On Wed, 02 Dec 2026 01:02:21 +0530, Akshaj Tiwari wrote:
+On Mon, 30 Nov 2026 23:12:29 +0100, Christoph Müllner wrote:
 
-> The HP Victus 16-r1xxx (board 8C9A) is not in hp_wmi_feature_boards,
-> so it falls back to the generic thermal profile handling. At probe the
-> firmware rejects HPWMI_THERMAL_PROFILE_QUERY ("hp_wmi: query 0x4c
-> returned error 0x6"), no platform profile is registered, and writing 0
-> (full speed) to pwm1_enable is accepted but the fans never spin up.
+> The SLIMBOOK Executive with 13th Gen Intel CPUs (DMI product SKU
+> "Executive-RPL") is based on a Uniwill barebone: it provides the INOU0000
+> ACPI device with the ECRR/ECRW methods, the ABBC0F6x WMI GUIDs and reports
+> EC project ID 0x18 (PHXPXXX).
 > 
-> The neighbouring boards 8C99 and 8C9C are already handled as Victus S.
-> Add 8C9A with the same victus_s_board_params.
+> The BIOS setup option "Battery Maximum Limit" (Mobility 100%, Balanced
+> 80%, Desktop 60%) is stored in bits 6:0 of EC register 0x07B9, which is
+> the register used by the charge limit feature of this driver. The DSDT
+> names this field CGLM and _BST reports the "charge limiting" state when it
+> holds a value between 1 and 99. The charging profile register (0x07A6)
+> is not touched by the BIOS option.
 > 
 > [...]
 
@@ -108,8 +112,8 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/1] platform/x86: hp-wmi: Add Victus 16-r1xxx board 8C9A support
-      commit: 0e92ebf638820c3d41cd7ec0182d768b71495f55
+[1/1] platform/x86: uniwill-laptop: Add SLIMBOOK Executive (13th Gen Intel)
+      commit: 06a9e90271b58bb4f9ed5e2cb07e50ccbe065191
 
 --
  i.
