@@ -1,70 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796414969;
-	b=ZNj68h0MYRXB764DPWQG+F9zutJTKwlRzWLB0vrRM3U36d3w7v/8tf3A5bbGl7p3QfhE
-	 OaYcviPfFiTXjMaZyPlXG2Enn4QnqX5v6gF1HOvDv6OH2FyDvOuagCJ8pD4h6N/0iCNSd
-	 kE+rDXhPrE1rMqD/qAqox9Vx9a1RQbAyNCnxGXJn8gaTO7BdPiFvhDZqPH7dYKEL/qzF6
-	 TTK1miUi6by/JKvovwSlMqjcDX9Ko1s1SfmIfT9n1FJsfLsjCavfkzXIo++icz5teH79L
-	 p2XYNVatZknQz1zBy88wnjDpkzlXIBZ4s3B2rAzJqR8diftu5o3ODwFtBUMSEzoclMQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414969;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=aJ2UixFU+HQkBPcvr+Gc9/vyuTDNCpelIJf3h46eSA8=;
-	b=UyRurOEMEzJKrG+i7EdFPD8M4CbbqC+rIBCjzrdyeGyJCCpvwmFrEXhMLWN+CplXq+d3
-	 OpyJ+V1DhsPyWWPAZXlc/RLTz3rRNquN9Qb4FSp4axV7G/kipZjknnevHkJg9ysp0cyIk
-	 26SIXKCjxL5/ioU5e+M93h3vlN3o9yfS6DNPnofYJJzXbZhPQYguJTL0vyuuqy4yuePeM
-	 oB3nlYCJLmiVNhJVmUprFjyL33sFp/0PQ+SFKt8bPWA0jo93fxe0yVCkGC8rqVSPF4208
-	 O0P+2mtDldECyEjOx+kn/pHM8B4cNkzXrGZvmLlE2kcauctNHmyl23rFKkcIqXEBJcA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=O0TjvwZY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796415254;
+	b=WBbRyRm5iPBHb6Ljqxe9iAD8fVXMSiUm32nrjldx0eTlqYsOLTFnC5yOcpSJcOafijwE
+	 7IUXfTgjujcJH28DW9L2iBapM+k6HLkqwWHmwivl+mHFDnZcCNBwJtVeyeSg1eqUU0mUw
+	 TwFsc+fPhz0EEZDEWuiD+wVjOaKHIAzUXZ+U6Xugkky5rbJv95fIa0hFdtnLQWgruszrB
+	 UNnYJDHHwH2gbpBIXHhscgp30FFiBxHu9wnyTKcA7eoZNIF+zHCggbIf0oVXzn/i6XRBp
+	 F0mHEwRrFMq+YAcaQg6DH90Yx+mdilYtJlFwRI+7CALoRCt74B5tZ8tOVn4YffoaC5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415254;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=oLS+N0gVmnHXmGgpC1FLFELTNjblGmslWtiawG9bJgs=;
+	b=4KhBiKU9Moiu58ZoAYpAKQv/EpvgoXUVwjFgMpu5q5WTlN7GyQ13iE9jWgg9M8Plqjdg
+	 cu+8Tsx45XqVOhs09cHwNhWslCXVRzgz4s6FcuPZ7xmysB2xd9krJ6NLSMor/JYfJxi+u
+	 kqpUycClNaza6OC3h3GpAevFK4104PmQEUEp+4ienKdljZbSqRJrKzGeuA8g4mGHpmKQm
+	 ynyBTCzxmRjWCqoZ3HyzJrSVR3GxoW0SxUJXr7/Q6AY0SEobl1KQxGjDBlkGZPTQ8M3mD
+	 8avoJy0sJ0jokx2kTzyaGbguULVuFE/7yXbrsteLqQT3AGKatb6hiGx67KJJMsiC6SQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GScwYSMu;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE9C7606A322;
-	Fri,  4 Dec 2026 20:09:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE9C7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE52F606A322;
+	Fri,  4 Dec 2026 20:14:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE52F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=O0TjvwZY
-ARC-Seal: i=1; a=rsa-sha256; t=1796414961; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=CwKZDW4AcuXV5IB9cTOucxv3MrCn/0B/W3iCXsB89iQCVhlCd0XDoQp2/D1S+Hd61WuEWYzaMR3DutsmRe9qzws4aO0rVSDx460yoehMF/+cNKxGyDqoOawwxE035iHsYvZMS0YE9eZKqB96RA+AK5nM2LvCzAlYV9OmvBczB2A=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796414961; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=aJ2UixFU+HQkBPcvr+Gc9/vyuTDNCpelIJf3h46eSA8=; 
-	b=Mqj3uyc13GaVAIqdGoOP796Ad+cThYRJ1qCrovGw6OYtSueAkh+ggotiXFtJqe9puY0S77ezXYSpYsNaHBzFjckAgsex2BeeV+WXpytzLlmumpnIDn1DJJ+XcIVrpdOyWmwN5FbLESV8SHlPSDoYPtFyE0qfu+QZwWCGx1IB7bQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=O0TjvwZYg0f9KkF0jREHDBb30a3IysufZbb/pEd7TLhzIOkJO5M2w55OudEcE2aKnayuW2U6vsT1VvMtpLl+5IAYlqJ28qPn+nj1aNDP7Sq2BTq4tkseyttDsh1pgHigJGoqhnDsYmnls3tkst31euIIv99Mm17tmIIJiTIgKNiFRWjxM8YUmV/qWRJEvrksDvdeJbPgoBPkW8z/yXzia+y2E3uBUFQEUvK7qUxxqRzU44hc3UvfUaivqIXM5tV8z3jiIBkJtMv2KaP/pPPtkievx6qfDezTuOUyf6zpHTEQowl4RHMpUPCR+fEjw2MZURwPdyaddQuL7vz56lNUxg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=aJ2UixFU+HQkBPcvr+Gc9/vyuTDNCpelIJf3h46eSA8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796414959568368.86682075446777;
-	Fri, 4 Dec 2026 12:09:19 -0800 (PST)
-Message-ID: <6e48579afce3cb07516f6e0679fdc9478259137a.camel@rong.moe>
-Subject: Re: [PATCH 00/13] New Lenovo common WMI driver - tlmi
-From: Rong Zhang <i@rong.moe>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>
-Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>, Hans de Goede
-	 <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
-	 <ilpo.jarvinen@linux.intel.com>, "platform-driver-x86@vger.kernel.org"
-	 <platform-driver-x86@vger.kernel.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <8b92076a-7ed8-426e-9f8b-df8fe0881ae6@app.fastmail.com>
-References: <mpearson-lenovo@squebb.ca>
-		 <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
-		 <43de629a47286b8681658ed4bf0e3cf09a74e3b1.camel@rong.moe>
-		 <1ffaaa56-46b2-48a6-88b4-60a02e6d7dd8@app.fastmail.com>
-		 <3e300b22948cc5a9c010180e036d432eb8531db1.camel@rong.moe>
-		 <8b92076a-7ed8-426e-9f8b-df8fe0881ae6@app.fastmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 04:04:14 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GScwYSMu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796415253; x=1827951253;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=oLS+N0gVmnHXmGgpC1FLFELTNjblGmslWtiawG9bJgs=;
+  b=GScwYSMuerwq1UVTdmqdXqk3zZr++wO2ngqpQWdII6DaNxxrHs240fig
+   5UBXolVolSWeBWH8E6ASnlTJ85N5y6EX8RlesUlQlttjSVje1TLS8HGEv
+   GZPDxHV6nx+wUIAK/2IhyTQtXWtZqzTdYtH/sm+WrkBNsovpk0Awez4WY
+   E6gSy6saWwu7xVAPYoYcckYZQke7yhmSa+8lIAqgnpJdCNOXoLtUC3f9O
+   9yT8osIx8X1HHm+w/6OIyMrdvcz3IJDfslph5ScUsWkxx8huLqK+HZdkb
+   36J75/EY0x2KMv5lJHcozp72iOHLwfW7XQIHGGzwSGEAwfI6Zed75+PjU
+   g==;
+X-CSE-ConnectionGUID: fsPYeR8xShWy8gicUD074Q==
+X-CSE-MsgGUID: CHrc7TrtTfemPkr5AW/Qjw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5307080"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5307080"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:14:12 -0800
+X-CSE-ConnectionGUID: uNYUllRARE6VxRWmDjSADA==
+X-CSE-MsgGUID: 8DPlWNA+QrOHzmwnUMF81g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14359523"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:14:00 -0800
+Date: Fri, 4 Dec 2026 22:13:57 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Aditya Garg <aditya.garg@linux.dev>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?utf-8?B?U++/vQ==?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
+ machines
+Message-ID: <axMfBTJPg9srUTrW@ashevche-desk.local>
+References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
+ <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
+ <axMcWBgx--Hh6GZm@ashevche-desk.local>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -74,189 +119,58 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axMcWBgx--Hh6GZm@ashevche-desk.local>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Mark,
+On Fri, Dec 04, 2026 at 10:02:46PM +0200, Andy Shevchenko wrote:
+> On Sat, Dec 05, 2026 at 12:21:14AM +0530, Aditya Garg wrote:
+> > > On 4 Dec 2026, at 10:45 PM, Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> > > On Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
+> > >>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
+> > >>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
 
-On Fri, 2026-12-04 at 13:22 -0500, Mark Pearson wrote:
-> On Fri, Dec 4, 2026, at 12:49 PM, Rong Zhang wrote:
-> > Hi Mark,
-> >=20
-> > On Fri, 2026-12-04 at 09:42 -0500, Mark Pearson wrote:
-> > > On Fri, Dec 4, 2026, at 8:19 AM, Rong Zhang wrote:
-> > > > Hi Mark,
-> > > >=20
-> > > > Thanks for working on this.
-> > > >=20
-> > > > On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
-> > > > > This series introduces support for a new Lenovo 'common WMI'
-> > > > > implementation.
-> > > > >=20
-> > > > > The Thinkpad, Thinkstation and ThinkCenter FW teams have implemen=
-ted new
-> > > > > WMI methods for interfacing with the BIOS settings. This implemen=
-tation
-> > > > > will be available for 2027 platforms and is intended to be common=
- across
-> > > > > the business units.
-> > > > >=20
-> > > > > The new driver is called tlmi and can run alongside the existing
-> > > > > think-lmi driver. Initially the BIOS's will support both interfac=
-es.
-> > > > >=20
-> > > > > The first 5 patches in the series update the existing think-lmi d=
-river
-> > > > > with changes that means it can share structures with the new tlmi
-> > > > > driver. They also introduce fixes for issues I found when impleme=
-nting
-> > > > > tlmi.
-> > > > > The remaining patches introduce the new tlmi functionality. I've =
-tried
-> > > > > to break them up into reviewable chunks.
-> > > > >=20
-> > > > > The tlmi driver for now offers the same functionality as think-lm=
-i -
-> > > > > with support for modifying BIOS settings and authentication optio=
-ns.
-> > > > > It also introduces 'platform' settings and 'function' settings.
-> > > > >=20
-> > > > > During implementation I needed some functionality to be common be=
-tween
-> > > > > modules. Using the wmi-helpers module seemed a good place for thi=
-s, but
-> > > > > please let me know if it's not suitable.
-> > > > >=20
-> > > > > Testing has been done on the X1 Carbon G14, ThinkCenter X Tower a=
-nd
-> > > > > Thinkstation P5 G2.
-> > > > >=20
-> > > > > Much of this implementation builds on the recommendations from Ar=
-min,
-> > > > > Derek and Ilpo from the original RFC. Many thanks for the guidanc=
-e.
-> > > > >=20
-> > > > > Mark Pearson (13):
-> > > > >   platform/x86: lenovo: think-lmi: Convert name arrays to pointer=
-s
-> > > > >   platform/x86: lenovo: think-lmi: Clean up attributes if not add=
-ed to
-> > > > >     list
-> > > > >   platform/x86: lenovo: think-lmi: cache current value at init
-> > > > >   platform/x86: lenovo: think-lmi: store attributes as linked lis=
-t
-> > > > >   platform/x86: lenovo: tlmi: New tlmi driver for common WMI
-> > > > >     implementation
-> > > > >   platform/x86: lenovo: tlmi: Add BIOS attributes sysfs entries
-> > > > >   platform/x86: lenovo: tlmi: Retrieve auth information
-> > > > >   platform/x86: lenovo: Move TLMI helper functions into wmi-helpe=
-rs
-> > > > >   platform/x86: lenovo: tlmi: Add authentication sysfs entries
-> > > > >   platform/x86: lenovo: tlmi: Add platform attribute support
-> > > > >   platform/x86: lenovo: tlmi: Add function attributes support
-> > > > >   platform/x86: lenovo: tlmi: Add method identifier
-> > > > >   docs: ABI: sysfs-class-firmware-attributes: Update Lenovo secti=
-ons
-> > > >=20
-> > > > Sashiko found quite a lot of issues in the series, so I am not goin=
-g to
-> > > > seriously review this series yet, in case you'd need to change the =
-design
-> > > > a lot in the next revision.
-> > > >=20
-> > >=20
-> > > Yeah....that's going to keep me busy. They didn't show up in my inbox=
- so I had to go looking for them.
-> > >=20
-> > > I'd been running sashiko with a few tokens I managed to get through w=
-ork and thought I had it at the stage where it was pretty clean (and I'd ru=
-n out of tokens). Looks like some new things which is interesting.
-> >=20
-> > I've been doing so, too. I always make stupid mistakes so my Sashiko
-> > instance helps me get rid most of them before submitting.
-> >=20
-> > My suggestion is to keep Sashiko up to date and choose an appropriate
-> > model. What model did you use?
-> >=20
-> > If you are using DeepSeek V4.1 Flash 1017, do not set effort to max.
-> > Sashiko's prompts make it prone to overthink, and such overthink has a
-> > potential to cause it to focus on minor issues rather than critical one=
-s,
-> > as well as making it very expensive :-/
-> >=20
-> > If you are using a /chat/completions endpoint, please set
-> > send_reasoning_content =3D true, or else the model will lose its mind
-> > (literally, i.e., losing its chain of thought).
-> >=20
-> > Note that some providers' /chat/completions endpoints return CoT in
-> > another field called "reasoning", which is unsupported by
-> > send_reasoning_content. In this case consider switching to api =3D
-> > "responses".
-> >=20
-> I haven't spent a lot time playing with it - I have been using it via cop=
-ilot-cli (how Lenovo gives us a few tokens a month) and there I've been usi=
-ng claude-sonnet-4.5.
+...
 
-AFAIK the model is quite outdated.
+> > >>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+> > >>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+> > >>>> +        return -ENODEV;
+> > >>> 
+> > >>> This is a hack. And it's even indented wrongly.
+> > >> 
+> > >> Do you have a better idea to avoid using duplicate devices?
+> > > 
+> > > The commit message is poorly written to advice anything.
+> > > It's unclear why we have duplicate drivers for the same ACPI HID to begin with.
+> > > Can MAC case be enumerated differently? When the SMS driver is not compiled
+> > > this one is still in use, why is it not a problem? So, there are many unaswered
+> > > questions...
+> > 
+> > On Macs you can get battery and adapter stats using both ACPI and SMC. The
+> > SMC reported values are more reliable so we developed a driver for that. But
+> > if we use that driver, Linux thinks there are 2 batteries, one from ACPI and
+> > other from SMC. So we need to disable it from ACPI.
+> > 
+> > One way is to simply check is the device is a Mac and disable ACPI
+> > permanently. Other way is check if SMC is compiled or not. If not, fall back
+> > to ACPI so that we don't loose battery.
+> 
+> Should we just disable ACPI0002 enumeration via a quirk in somewhere drivers/acpi/ ?
+> Like acpi_create_platform_device() blocks the devices in the forbidden_id_list.
 
-Also, Sashiko's CLI providers generally perform poorly, as models can't
-use their special tokens for tool calls (i.e., how they were trained to
-call tools), but have to read/generate JSONs for tool call from/to the
-input/output (i.e., how they were trained to chat with humans). I believe
-that's why you Sashiko instance didn't work well.
+Since we have already acpi_quirk_skip_acpi_ac_and_battery() quirk, perhaps the
+proper place is to have it only in utils.c and apply in sbs.c via a call to
+acpi_quirk_skip_acpi_ac_and_battery(). Would that work?
 
-I'd suggest using an API provider of Sashiko for much better quality.
+> > I understand the issue with commit messages. The author's native language
+> > isn't English so he is unable to communicate properly and thus is using AI to
+> > write the messages. I'll try and help him here.
 
->=20
-> Overall it's been quite helpful for ironing out a lot of things I've miss=
-ed or done wrong. My main issue is that I don't get a lot of tokens a month=
- so I don't iterate much. I can burn thru all my allocation reviewing this =
-13 patch series (someone else can do the maths...but yeah, it's not a lot).=
- Maybe I should pay for some myself but I've not gotten to that stage yet.
->=20
-> I haven't really gone and tried any other models. On my todo list is to s=
-ee what I can do locally (I'm fortunate enough to have access to some reall=
-y quite nice HW....perks of the job) - but just haven't got to it. Maybe ov=
-er the holidays, but realistically more likely next year.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-I used to run Qwen3.8-Flash-Next locally to service my Sashiko instance=20
-and it exceeded my expectations except for the speed (my HW isn't that
-powerful after all). There should be better open-weight models available
-since then.
 
->=20
-> I'm totally OK if any reviewers ignore my patch series until I've dealt w=
-ith Sashiko too, FWIW.
->=20
-> Thanks for the tips. I did read the Sashiko guide (and a few blogs) but i=
-t's quite tricky to figure out what is effective whilst not expensive etc.=
-=C2=A0
->=20
-
-Based on my experience, Sashiko doesn't need a super powerful model. A
-less powerful but more efficient model is enough to find out outstanding
-issues.=C2=A0After all, Sashiko is not a coding agent and does not require
-superior coding skills.
-
-After fixing the outstanding issues (it turns out I always make such
-mistakes, lol) found by my local instance I will happily submit my
-patches and leave undiscovered subtle issues to sashiko.dev.
-
-> I'm not the biggest AI enthusiast (I lean slightly the other way) - but I=
- do recognise how it helps me write better code
-
-Me neither. Most patches of mine were written by myself, as hacking the
-kernel is very joyful to me, while sharing the joy with a coding agent
-makes me less happy.
-
-I tried agentic coding several times but coding agents usually couldn't
-figure out a better design than mine. My workflow is to (re)design while
-programming until I find a satisfying design (at which point the coding
-work is also almost done), but LLMs prefer to design things first (with a
-bad taste) and trap themselves into their faulty design!
-
-I had a happy chat time :-),
-Rong
-
->=20
-> Mark
