@@ -1,71 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393667;
-	b=a3Ik9iVwi9bDsnfgBi8QKCvW1xU9Rm+dMB1eidBcCCzV9Dof+j0VEUAUUj/cmNl0q4fy
-	 cGh2nxf79dlj7Aie7PB6KcLL9V64a9CbRCOhnidM8M+rSeegNX7ZCh80RqzFSJH5qrO5C
-	 QWVK6qxaRYwcvJcvxQs2ABJtzU6V0NetuSF84DMYEIhUSpcyMqmfYT9S/hGIQVrhQcxYx
-	 O8QVBgmRbYyCzUqcpXAOSkzxP12BoOoDZMNQzCKGXb9H4P2cDmX4LrNuamNvYwJgwz0L+
-	 wE8tOSEReWTuxPEbCn0bdD6UWtFszqlD/VCpC87iKUKME+81aboX5U9buy1fUb3IrqQ==
+	t=1796393984;
+	b=4aXi0zE0JOT9CoMZ06MlyRbHLPewynmM+UJnjCpiZFL67IwSR6gBLcbai46ZpYwRhZIj
+	 yJ2ENr6Lf0jH2ZHc29M1JFTSbDWBeBdAo7QkcIhd5fBAvjhz2mkWQ9va4Z1kSqr8qwB0U
+	 ghdsMPlycOCmsBMLgvXqosMXB9WrovCS2FmVjXsh+/W9DZT4p3KQ1htwdNyqI6mwKfirh
+	 qYj5NYAGm+R9+VeLm07OlBgsLGrO4ywVxoZXf5NMfxl+BWOGWz7dXS8cIdAJD6gh7rOIP
+	 7XszYU6EOA0byqYrBJdhrC19vj3OOm8fGQ8BHknbl+r9H98aLLZlrEDRO4/3Tir+piA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393667;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bQQwR5Jx3pLVti7YW/6VslPWHajq7ZaTknnBoMKWyk4=;
-	b=JwGZZ1bfAScric/2Fad3xHDjLG6ThKJKE6u28NpCORtpKFdQO5+0MG8eCTwUXDsIuDT5
-	 qLCu1XJrRSjh17QXwK5MM0Rc/EzGi7oQDRa9mYSJtIR+S1R6ed+pXdMy5REzDPPUNl6eM
-	 cem1w5/6zFQIpenUyT1Gut4KC11byvSFmMSrFgNsvhRoPVxZLmwLuCx/KYoWoynPkwtwD
-	 ClQ0zfD4W+qacm61AVoMbRAc8VIUwYfjzGugylxIhpGUfRulcglFr+jf6O98oJHfGVOJN
-	 8P7XeGANKc85Z5qK6qNyAX+YQG6o/fhXd4fNGtJohnAnf+vcb7KUeRqmvgEZUCWb6IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393984;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=w96CnA4HnBXMpLD4tyI5PVFKQVzlH3+oTN4i6J2ylvA=;
+	b=UQ0zLNnNMrbryh4ngq3N+5SG/hgSt8ky9YhxaVr2fNYFC8W5b0LCIWbx50Bs9I9YBnOW
+	 QlG/zWo9EBQ/n+WVcY+jT5mH6ubAjsrz4/A2+OBzEAcl72DWnN9oPUk+7HHwAMH9zeFnC
+	 6a5KzXI6pA0UkwSlJHiXtT+CEokM1dTph8fOKFq5hytdMugEeFCyZT0cm77f2slWmXQfc
+	 8TmlxApZBahQxU3Tcp35mEleDsFGCr+dEv3BHnYTWfaaHwfga3LhhyrJQ7B4IB5zRc2OY
+	 tZrUkI2FMSRN0U3RQjmuViR0jyydTJZ6iVbmhB1011cd5iLaS2sTPC8krrwFvZOBDZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=BgKuI4co;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BfO0W7F4;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD24606A322
-	for <platform-driver-x86@vger.kernel.org>; Fri,  4 Dec 2026 14:14:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AD24606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D994606A32C;
+	Fri,  4 Dec 2026 14:19:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D994606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=BgKuI4co
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 5DEB9240103
-	for <platform-driver-x86@vger.kernel.org>; Fri,  4 Dec 2026 15:14:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796393664;
-	bh=bQQwR5Jx3pLVti7YW/6VslPWHajq7ZaTknnBoMKWyk4=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=BgKuI4cowW/zKcmz61qH3cpR1HVXbL6OqoTU4XtaR4ZfXTIVg3gbyjgDt3E8IJbMo
-	 G2iS4P6aXQYOKlGITAMzPA5UwbfuTrRSx/PGstx4hh0iBWY/5ktWSyUydjtJauweaL
-	 zNQuAoMhnASpb44kxZ4FZFDnrtSRhbbGYhFDXDb96r/71SCjOlEOuIctr8tQkSqVN3
-	 xa1AcX0u1tC4h5Q805YU+p1IOQt7pa4f4A4K7pq6+stWLeokPR7J9HaIR7k/e+uLSh
-	 S0fwj507b+CMf9o9dXO9VaQPVfZMWj90GRqcrl09BAh9UndZqxHVi3+V5naIIagWOB
-	 8AhwsrQF7yp4g==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgtly3bjgz6tsb;
-	Fri,  4 Dec 2026 15:14:22 +0100 (CET)
-From: =?UTF-8?q?Moritz=20Fr=C3=B6hlich?= <moritz-froehlich@posteo.de>
-To: ilpo.jarvinen@linux.intel.com,
-	hansg@kernel.org
-Cc: mpearson-lenovo@squebb.ca,
-	derekjohn.clark@gmail.com,
-	i@rong.moe,
-	hmh@hmh.eng.br,
-	vishnuocv@gmail.com,
-	platform-driver-x86@vger.kernel.org,
-	ibm-acpi-devel@lists.sourceforge.net,
-	inbox@maxbrandtner.com
-Subject: [PATCH v2] platform/x86: thinkpad_acpi: Fix missing input event for TrackPoint double-tap
-Date: Fri, 04 Dec 2026 14:14:24 +0000
-Message-ID: <20261204141402.8884-1-moritz-froehlich@posteo.de>
-In-Reply-To: <20261203204725.14769-1-moritz-froehlich@posteo.de>
-References: <20261203204725.14769-1-moritz-froehlich@posteo.de>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BfO0W7F4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796393984; x=1827929984;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=w96CnA4HnBXMpLD4tyI5PVFKQVzlH3+oTN4i6J2ylvA=;
+  b=BfO0W7F4H0NcOBnuW+yMy0vrc7ApFfVexJbEL8M2lspW4LoEKwY1E8ki
+   aqquUY2YVxoM36Sdtmg2RZlB7LcljCgXyrzz1bMQdeJPdec0jXSwVFCrj
+   vb/8UNrumClE9d1BKKBM5Tl/A3o+KKWKM0bwY2MIFm6qlahHfvtV5zlc3
+   pO7J1RpnO0wtfDmmN7TR0iaILw2vkm2aRIZPLwgJhRcaXRfV3Px7xdQnP
+   mlLfxyM4sGISFm/QGlZmoUu9nK96ZdFUD1f2T1Ye3jIljstr2X4LlqCbt
+   RTEXagnyL0ATae1rZ8asA3oY7n6NsPGm9vvhV1fnMNXADWlzeVHAdvCsV
+   A==;
+X-CSE-ConnectionGUID: NnPuMwOzTty3VULBf/oKQw==
+X-CSE-MsgGUID: h5xgBb28SK24DEKIpl0n/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5261194"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5261194"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:19:31 -0800
+X-CSE-ConnectionGUID: uMp9hYK4Ss+4kYGW1utrYQ==
+X-CSE-MsgGUID: 5YgDIjtFSBaUunTamDd1JA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13895413"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:19:19 -0800
+Date: Fri, 4 Dec 2026 16:19:17 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+	Aditya Garg <aditya.garg@linux.dev>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+Message-ID: <axLL5X8wA-DULZgY@ashevche-desk.local>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -75,53 +115,173 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-TrackPoint double-tap events should be reported as KEY_PROG4 when
-double-tap is enabled. However, commit 6227cc32fa01 ("platform/x86:
-thinkpad_acpi: Add sysfs control for TrackPoint double-tap") removed
-the call to tpacpi_input_send_key() from hotkey_notify_8xxx().
-Because send_acpi_ev then remains set, hotkey_notify() emits the
-event as an ACPI netlink notification, and no KEY_PROG4 input event
-is reported.
+On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
+> Add a backend that talks to the SMC on Intel Macs over ACPI.
+> It supports the old I/O port interface, and also MMIO and
+> interrupt-driven completion, which applesmc doesn't have.
+> If an interrupt is missed it falls back to polling.
+> 
+> This is the base that lets the macsmc drivers replace
+> applesmc.
 
-Call tpacpi_input_send_key() when double-tap is enabled to report
-KEY_PROG4 and clear send_acpi_ev, preventing the ACPI netlink
-notification. When double-tap is disabled, continue clearing
-send_acpi_ev so the event is dropped.
+...
 
-Tested on a ThinkPad E14 Gen 8
+> +#include <linux/acpi.h>
+> +#include <linux/bits.h>
 
-Fixes: 6227cc32fa01 ("platform/x86: thinkpad_acpi: Add sysfs control for TrackPoint double-tap")
-Signed-off-by: Moritz Fröhlich <moritz-froehlich@posteo.de>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-Reviewed-by: Vishnu Sankar <vishnuocv@gmail.com>
-Reviewed-by: Rong Zhang <i@rong.moe>
----
-Changes in v2:
-- Rework the commit message to explain why TrackPoint double-tap
-  does not produce KEY_PROG4 and clarify the enabled/disabled paths.
----
- drivers/platform/x86/lenovo/thinkpad_acpi.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> +#include <linux/byteorder/generic.h>
 
-diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-index 4f81855ad721..923031ff1cfc 100644
---- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-+++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-@@ -3913,7 +3913,9 @@ static bool hotkey_notify_8xxx(const u32 hkey, bool *send_acpi_ev)
- 	switch (hkey) {
- 	case TP_HKEY_EV_TRACK_DOUBLETAP:
- 		/* Only send event if doubletap is enabled */
--		if (!tp_features.trackpoint_doubletap_enable)
-+		if (tp_features.trackpoint_doubletap_enable)
-+			tpacpi_input_send_key(hkey, send_acpi_ev);
-+		else
- 			*send_acpi_ev = false;
- 		return true;
- 	default:
+Wrong, the asm/byteorder.h has to be used.
+
+> +#include <linux/cleanup.h>
+> +#include <linux/compiler.h>
+> +#include <linux/completion.h>
+> +#include <linux/device.h>
+> +#include <linux/devm-helpers.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/io.h>
+
+> +#include <linux/ioport.h>
+
+> +#include <linux/iopoll.h>
+
+With this, io.h is not required.
+
+> +#include <linux/kfifo.h>
+> +#include <linux/mfd/macsmc.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pm.h>
+> +#include <linux/reboot.h>
+> +#include <linux/spinlock.h>
+> +#include <linux/time.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+> +#include <linux/workqueue.h>
+
+...
+
+> +#define SMC_TIMEOUT_MS			1000
+
+Why not (1 * MSEC_PER_SEC) here ?
+
+...
+
+> +struct apple_smc_acpi {
+> +	struct device *dev;
+> +
+> +	u8 __iomem *iomem_base;
+> +	u32 iomem_base_addr, iomem_base_size;
+> +	bool is_mmio;
+> +
+> +	u16 port_base;
+> +	bool has_port;
+> +
+> +	int irq;
+
+> +	bool has_interrupt;
+
+Why? Isn't non-positive value means no interrupt?
+
+> +	bool interrupt_enabled;
+
+Why? Isn't IRQ core provides something for this?
+
+> +	struct completion cmd_done;
+> +
+> +	struct blocking_notifier_head event_handlers;
+> +	struct work_struct shutdown_work;
+> +	struct work_struct notifier_work;
+> +
+> +	DECLARE_KFIFO(event_fifo, u8, 64);
+> +	/* Protects event_fifo, shared between the IRQ handler and notifier_work */
+> +	spinlock_t event_lock;
+> +};
+> +
+> +
+
+Why double blank line?
+
+> +static int apple_smc_acpi_port_wait(struct apple_smc_acpi *smc, u8 val, u8 mask)
+> +{
+> +	u8 status;
+> +	int ret;
+> +
+> +	if (smc->interrupt_enabled) {
+> +		reinit_completion(&smc->cmd_done);
+> +		if (wait_for_completion_timeout(&smc->cmd_done,
+> +					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
+> +			return 0;
+> +
+> +		smc->interrupt_enabled = 0;
+> +		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
+> +	}
+> +
+> +	ret = read_poll_timeout(inb, status, (status & mask) == val,
+> +				USEC_PER_MSEC, SMC_TIMEOUT_MS * USEC_PER_MSEC,
+> +				false, smc->port_base + SMC_IO_CMD_PORT);
+> +	if (ret)
+> +		dev_dbg(smc->dev, "port/wait: timeout value:%u, mask:%u\n", val, mask);
+> +
+> +	return ret;
+> +}
+
+...
+
+> +static int apple_smc_acpi_port_write_key(struct apple_smc_acpi *smc, smc_key key)
+> +{
+> +	int i;
+> +
+> +	for (i = 3; i >= 0; i--) {
+> +		if (apple_smc_acpi_port_write_byte(smc, (key >> (i * 8)) & 0xff))
+> +			return -EIO;
+> +	}
+
+Missing blank line.
+
+> +	return 0;
+
+This should use proper __be32 type instead.
+
+> +}
+> +
+> +static int apple_smc_acpi_port_valid(struct apple_smc_acpi *smc)
+> +{
+> +	int ret;
+
+> +	ret = apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
+> +	if (!ret)
+
+Huh?! This is way non-standard. Don't do that.
+This is a semantic mistake.
+
+> +		return ret;
+> +
+> +	ret = apple_smc_acpi_port_write_cmd(smc, SMC_MSG_READ_KEY);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
+> +}
+
+...
+
+> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
+> +	{"APP0001", 0},
+> +	{}
+> +};
+
+Where have you been last half a year?
+
 -- 
-2.56.1
+With Best Regards,
+Andy Shevchenko
+
 
