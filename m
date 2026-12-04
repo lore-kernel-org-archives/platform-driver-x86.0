@@ -1,67 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796391981;
-	b=vArqmopIkcWpZ90aJ900wUlyqtXWT26BPUQKvTgAfD0H43fQDYXlJn0nZMm+sb4TY0e4
-	 sspxG8vlNnN9zhIdlJ73IhHKi0TiqCLORVIw3YTMYe9pPF/cmig63+xRHURDzNFa7zTS4
-	 7jxZpuPvRp1kBVNQIxN3BnhB7R9ygDXjHbzZ51FetawJlpChn03UjKAotHFXPOdqWkLQ5
-	 H6AMuwGn+eo9+sLmv7Ir7DEg+W3r57uGjZv4qNttezawO8jKPzbH/b463iTT3wQGaj/bP
-	 gLZIEuXGmnCk5Zh9O/Z161tlLALHSaF6H6Ci5GJn6M9Q18PsFOEq1RNLE7/o0fb3MXA==
+	t=1796392194;
+	b=MiCX6hOLFv7/lorsGHGtwEt/zTAxlQ4cmtpscnaGGKif0Ed6naz5nMerhng+ZwsraJwB
+	 yqhZNWhca6VnZg7aKXYXSZAYK5KrH8QBbc8k3/YI9xMqSCtsaO72EOTtqSuO8ZRLJ6vHb
+	 ZsGtL5SJPGs9MAMXABwQ5gHy92QP5NxY2jczcTGbatRUAjAA2bjAMu8bjf1L1ZqAcHX58
+	 2qCYSJGDyfSM/BZUhb88HZNKUQJx5alsHa4VPoJOp28JMnirc2x/nTu2XyqZ0RxRZgPrf
+	 dXBdNXDwrajtqR2+OKpv+6barGyLWNWeZWMPz9BNs+HXh+oTIFdv4O0x+8hROLHtUUg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392194;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
 	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=GmESkynbLKmiD07M+H2QaMGkqTqwwLJ34nnN6Ph9Szc=;
-	b=ouZZNXMkBwaxSH3/Eg4KiFqB4VA5is4bi2a4KMeODzSCj3ADWgnauTzkS5b/JAw2CMx+
-	 g5BCT5gldoBsXkJUVyiQvJqx5kDZDCTYmNqLzbqZoPZ4PVnAtcLGzSXAj6n2mz4dWfT/W
-	 YcCDqglB8Gy+ejEbeXEwV5jO3jfxLQqQv8Nt2os8JtI6kb+uPHshtfoPJpoZ9fDk/dsnU
-	 29SsJPnjqTajUalKPFJ4L4pOqUFWprp1HEoQaNWfS/nT/Z+uj0C/ySi6dnex7CTk0OcD0
-	 dpS4yv05Jg0052tD5GxLw3ZtD9dMVr5eNJmMrSwXeHyZ4UUVbwavawm+jaOYajAR7gQ==
+	bh=hnlvZRoCq9/xnocaCAnMPtxhM5Q2KwU6EzPW+cNkMy0=;
+	b=MboCcv0lX9WRJXFnmtZLZyvKe3OQBKbUMVtJdAqlidej4zH0YXu7uyibibWmiZbNCLCG
+	 CTd2W9BtzJQeELsdrsj67Uz479Vs36vxen8CSMf2ykJCd/XMwhymI18003ZtmNYtITl3l
+	 HVfdS9orEMjWTtURv0WSq5TKCsGvezXFETdD3SYrzIWcmBpzrEDFYkak1m3tfBqOLbP6N
+	 B0gBkP30cNZOKFRIIPp4raZoK6ab0xr0bOcAcrpNl6HB1NBy7heQz5pCYa3w2g4Fxj+Pb
+	 U/8jYCoK/ToKSCJxdPpGmpv/swDoQzCHzacCaIdHHALEUR+Al0tei8o/U0ZwIhrGctg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b="eNAkf/1V";
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=CV1dVVtr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
 Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BD5606A32D;
-	Fri,  4 Dec 2026 13:46:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3BD5606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678C5606A322;
+	Fri,  4 Dec 2026 13:49:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 678C5606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=eNAkf/1V
-ARC-Seal: i=1; a=rsa-sha256; t=1796391973; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=CV1dVVtr
+ARC-Seal: i=1; a=rsa-sha256; t=1796392186; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=S8uUxtbl23/bMqF8jtkM77T2SOTsvS85ZSluznYe7U7eFhCo+b89UINJJj1PrRo75BaUQ3C/SkazgouO+TVvrEEBk3X6FxbojKHgHFXQqz/UrPhqRLu3I63i0CFHdSC6jKZzK+qSOfZKkmtduQ/KG4APMk6tPYsCnn/oI+AvJOk=
+	b=ChioL4nze7J+YQxvvkOK5Fg86JflfVnTu8JURQrNlwju2WK3CsRpKBhm0ztuQ9VH829Wt/4KmH+evD0vfzF5Zg0r7kI4zEHCO8/lHhQhBE8jn4f+7Jv2Y7XBrYcQ4JfLJ+o1OCtNJ5zdIKtawmyQMBhSWrZONF7iF4hVzuC92Q0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796391973; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=GmESkynbLKmiD07M+H2QaMGkqTqwwLJ34nnN6Ph9Szc=; 
-	b=SXdOZDh/KEdZFiazFUsoJvZKlILzVZC73fnm0beW+FYtrtA8QzHPC+8ZQTfSTiN6VHoQPavophVrJEkmxijY8UWYKa3X1oFh3mQBgH2tMuDClUDWwrUYHq0gI8IL1wckZh1Ri+mn6KpyC/d6b2A/glV5gIyfxveRklIowKZtnAQ=
+	t=1796392186; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=hnlvZRoCq9/xnocaCAnMPtxhM5Q2KwU6EzPW+cNkMy0=; 
+	b=i5ckcSKk+C2fTH9PDsWhxDWBdJcPJUeDmCyejFjrOOhnHOiQ2QRyeHPjNBt3SjQ3u+iWdcLth4YFJ/GtP5SXCwmzrvwgFgNldXPegj7lQaaOFn285L+CcT464c+J28YTJU6mg6LDUB85rgSJOlxBwKN2Avk06BK4bFvWZ6mxxSY=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=eNAkf/1VWYeTPc2a4lqHb4GcXLQDDKxcbNDJKv0oYXpBR44aO417Uwh4jeoLFSW0wOfWG7db6pI97lTEpR0BmseHwUEB/fWX4NkUD29YuvaNagzwjkQJhs1OgMmQBRQebw1UviM9ZIuFDVkLatjiZK0y4LadkxadyqLBbZWAHZbEHUD7iIqAAq3VMn3oD38zVA5ZpEnTmCiT4/Sux/UXXW288OKkYhz3xiLnMNtsLH8KKGzD+3vWcIKQF9UUy4MYLk8T2wUjHz/TjT2k1c1dgOxBXhnrhIJNR3AKJoGV5Lmx9g760e/+N1ee1YTkjvC8GDbp0FdhIrJ7of5x8+3hLg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=GmESkynbLKmiD07M+H2QaMGkqTqwwLJ34nnN6Ph9Szc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796391969624386.8814670968944;
-	Fri, 4 Dec 2026 05:46:09 -0800 (PST)
-Message-ID: <9f74b171fcf7b5e0525d06de4f42cd05542a5005.camel@rong.moe>
-Subject: Re: [PATCH 05/13] platform/x86: lenovo: tlmi: New tlmi driver for
- common WMI implementation
+DKIM-Signature: a=rsa-sha256; b=CV1dVVtriGieZ9w9KtghXfyGBEKZBX5ecEB/hVMMjvXChtSVQ34o5UQPS/undCEbdbyqiv5asiQE+oUod62IKsT3NBbihEtLLPuNziEi0K1vioP87XeLJcD5uK8Owvx4+M9lN2Dfsx4Gzo4ncNAwTkOY+fyF9+P894kdV927+CYFMCnzDqHF9LanYyYXuAYDTewmICxMJohPxzdvE/sCU2GmgaK1vdXOMSD+K0e2GTM510JxlcL2bYwqoT2TDOskuZDzdHx+DcWrGb49BEAOSsn5etHzHjXXvd/fjDgU9AlcQta03xp3D1FBvFMWPCWXSb0maPzi02mApggtg+l05g==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=hnlvZRoCq9/xnocaCAnMPtxhM5Q2KwU6EzPW+cNkMy0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796392183578464.3524411731605;
+	Fri, 4 Dec 2026 05:49:43 -0800 (PST)
+Message-ID: <cf568550a9d43376c3a004d4c55aaeabff6b4639.camel@rong.moe>
+Subject: Re: [PATCH 06/13] platform/x86: lenovo: tlmi: Add BIOS attributes
+ sysfs entries
 From: Rong Zhang <i@rong.moe>
 To: Mark Pearson <mpearson-lenovo@squebb.ca>
 Cc: derekjohn.clark@gmail.com, hansg@kernel.org,
  ilpo.jarvinen@linux.intel.com, 	platform-driver-x86@vger.kernel.org,
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261204022032.3074618-6-mpearson-lenovo@squebb.ca>
+In-Reply-To: <20261204022032.3074618-7-mpearson-lenovo@squebb.ca>
 References: <mpearson-lenovo@squebb.ca>
 		 <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
-		 <20261204022032.3074618-6-mpearson-lenovo@squebb.ca>
+		 <20261204022032.3074618-7-mpearson-lenovo@squebb.ca>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 21:41:02 +0800
+Date: Fri, 04 Dec 2026 21:44:28 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -77,475 +77,557 @@ X-ZohoMailClient: External
 Hi Mark,
 
 On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
-> Thinkpad, ThinkCenter and ThinkStation are implementing a new WMI API tha=
-t
-> is common across all platforms.
+> Implement the sysfs entries for the attribute settings, along with the
+> ability to modify and query them.
 >=20
-> This adds the initial infrastructure for reading in the BIOS settings.
->=20
-> The tlmi-config module provides the main interface, using the config GUID=
-,
-> for changing settings.
->=20
-> The tlmi-attr module reads in, and verifies, the BIOS attribute settings
-> that are available.
->=20
-> Future patches will add the sysfs infrastructure needed.
+> Implement the save_settings and pending_reboot sysfs entries.
 >=20
 > Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
 > ---
->  drivers/platform/x86/lenovo/Makefile      |   1 +
->  drivers/platform/x86/lenovo/think-lmi.h   |  10 +
->  drivers/platform/x86/lenovo/tlmi-attr.c   | 212 ++++++++++++++++++++++
->  drivers/platform/x86/lenovo/tlmi-config.c | 119 ++++++++++++
->  4 files changed, 342 insertions(+)
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-attr.c
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-config.c
+>  drivers/platform/x86/lenovo/think-lmi.h   |   1 +
+>  drivers/platform/x86/lenovo/tlmi-attr.c   |   4 +-
+>  drivers/platform/x86/lenovo/tlmi-config.c | 362 ++++++++++++++++++++++
+>  3 files changed, 366 insertions(+), 1 deletion(-)
 >=20
-> diff --git a/drivers/platform/x86/lenovo/Makefile b/drivers/platform/x86/=
-lenovo/Makefile
-> index 12816d8d5e24..d22b56553297 100644
-> --- a/drivers/platform/x86/lenovo/Makefile
-> +++ b/drivers/platform/x86/lenovo/Makefile
-> @@ -5,6 +5,7 @@
->  #
->  obj-$(CONFIG_IDEAPAD_LAPTOP)=09+=3D ideapad-laptop.o
->  obj-$(CONFIG_THINKPAD_LMI)=09+=3D think-lmi.o
-> +obj-$(CONFIG_THINKPAD_LMI)=09+=3D tlmi-config.o tlmi-attr.o
->  obj-$(CONFIG_THINKPAD_ACPI)=09+=3D thinkpad_acpi.o
-> =20
->  lenovo-target-$(CONFIG_LENOVO_WMI_HOTKEY_UTILITIES)=09+=3D wmi-hotkey-ut=
-ilities.o
 > diff --git a/drivers/platform/x86/lenovo/think-lmi.h b/drivers/platform/x=
 86/lenovo/think-lmi.h
-> index d0d8428ee440..82f3644b9089 100644
+> index 82f3644b9089..07a235b3a886 100644
 > --- a/drivers/platform/x86/lenovo/think-lmi.h
 > +++ b/drivers/platform/x86/lenovo/think-lmi.h
-> @@ -12,6 +12,8 @@
->  #define TLMI_LANG_MAXLEN       4
->  #define TLMI_INDEX_MAX        32
-> =20
-> +#define TLMI_ATTRIBUTE_GUID "4B79FBA6-FFD4-41B6-8EA8-E81CDA0F5FC3"
-> +
->  /* Possible error values */
->  struct tlmi_err_codes {
->  =09const char *err_str;
-> @@ -106,6 +108,9 @@ struct tlmi_attr_setting {
->  =09char *display_name;
->  =09char *possible_values;
->  =09char *current_value;
-> +=09char *factory_default;
-> +=09unsigned char access_level;
-> +=09bool read_only;
->  };
-> =20
->  struct think_lmi {
-> @@ -128,6 +133,7 @@ struct think_lmi {
->  =09struct device *class_dev;
->  =09struct kset *attribute_kset;
->  =09struct kset *authentication_kset;
-> +=09struct wmi_device *config_wdev;
-> =20
->  =09struct tlmi_pwdcfg pwdcfg;
->  =09struct tlmi_pwd_setting *pwd_admin;
-> @@ -139,4 +145,8 @@ struct think_lmi {
->  =09const struct tlmi_cert_guids *cert_guid;
->  };
-> =20
-> +/* Used by tlmi to sync the different sub-drivers */
-> +struct component_match;
-> +void tlmi_attr_match_add(struct device *master, struct component_match *=
+> @@ -148,5 +148,6 @@ struct think_lmi {
+>  /* Used by tlmi to sync the different sub-drivers */
+>  struct component_match;
+>  void tlmi_attr_match_add(struct device *master, struct component_match *=
 *matchptr);
-> +
+> +void tlmi_attr_release_setting(struct tlmi_attr_setting *setting);
+> =20
 >  #endif /* !_THINK_LMI_H_ */
 > diff --git a/drivers/platform/x86/lenovo/tlmi-attr.c b/drivers/platform/x=
 86/lenovo/tlmi-attr.c
-> new file mode 100644
-> index 000000000000..04c2ecf5053b
-> --- /dev/null
+> index 04c2ecf5053b..8818010a45cd 100644
+> --- a/drivers/platform/x86/lenovo/tlmi-attr.c
 > +++ b/drivers/platform/x86/lenovo/tlmi-attr.c
-> @@ -0,0 +1,212 @@
-> +// SPDX-License-Identifier: GPL-2.0-or-later
-> +/*
-> + * Lenovo TLMI attributes WMI interface driver.
-> + *
-> + * Read in the WMI configureable BIOS settings and their properties.
-> + *
-> + * This driver supports the "Common WMI" approach implemented on
-> + * Thinkpad, ThinkStation & ThinkCenter from 2027 onwards.
-> + */
-> +
-> +#include <linux/acpi.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/component.h>
-> +#include <linux/container_of.h>
-> +#include <linux/device.h>
-> +#include <linux/kdev_t.h>
-> +#include <linux/kobject.h>
-> +#include <linux/module.h>
-> +#include <linux/string_helpers.h>
-> +#include <linux/types.h>
-> +#include <linux/wmi.h>
-> +#include "think-lmi.h"
-> +
-> +static void tlmi_attr_release_setting(struct tlmi_attr_setting *setting)
-> +{
-> +=09if (setting) {
-> +=09=09list_del(&setting->node);
-> +=09=09kfree(setting->name);
-> +=09=09kfree(setting->display_name);
-> +=09=09kfree(setting->possible_values);
-> +=09=09kfree(setting->current_value);
-> +=09=09kfree(setting->factory_default);
-> +=09=09kfree(setting);
-> +=09}
-> +}
-> +
-> +#define ATTRDATA_ENTRIES 8 /*number of entries returned from BIOS */
-> +
-> +static int tlmi_attr_sanitize(const union acpi_object *obj, bool *valid)
-> +{
-> +=09int i;
-> +
-> +=09if (obj->type !=3D ACPI_TYPE_PACKAGE)
-> +=09=09return -EINVAL;
-> +
-> +=09if (obj->package.count < ATTRDATA_ENTRIES)
-> +=09=09return -EIO;
-> +
-> +=09/* First six entries should all be valid strings */
-> +=09for (i =3D 0; i < 6; i++) {
-> +=09=09if (obj->package.elements[i].type !=3D ACPI_TYPE_STRING)
-> +=09=09=09return -EIO;
-> +=09=09if (!obj->package.elements[i].string.pointer[0]) {
-> +=09=09=09/* If first entry empty, this is just an empty slot */
-> +=09=09=09return i =3D=3D 0 ? 0 : -EIO;
-> +=09=09}
-> +=09}
-> +=09/* Remaining two are integers */
-> +=09if (obj->package.elements[6].type !=3D ACPI_TYPE_INTEGER)
-> +=09=09return -EIO;
-> +=09if (obj->package.elements[7].type !=3D ACPI_TYPE_INTEGER)
-> +=09=09return -EIO;
-> +
-> +=09*valid =3D true;
-> +=09return 0;
-> +}
-> +
-> +static int tlmi_attr_create_setting(int item, struct think_lmi *td, stru=
-ct wmi_device *wdev)
-> +{
-> +=09struct tlmi_attr_setting *setting;
-> +=09union acpi_object *obj __free(kfree) =3D NULL;
-> +=09bool valid =3D false;
-> +=09int ret;
-> +
-> +=09obj =3D wmidev_block_query(wdev, item);
-> +=09if (!obj)
-> +=09=09return 0; /* No valid entry here */
+> @@ -21,7 +21,7 @@
+>  #include <linux/wmi.h>
+>  #include "think-lmi.h"
+> =20
+> -static void tlmi_attr_release_setting(struct tlmi_attr_setting *setting)
+> +void tlmi_attr_release_setting(struct tlmi_attr_setting *setting)
 
-Could you use the modern WMI API to align with the Windows behavior? See
-wmidev_query_block().
+This was introduced by the previous patch. Please avoid unnecessary back-
+and-forth changes.
 
-> +
-> +=09/* Confirm we have a valid item */
-> +=09ret =3D tlmi_attr_sanitize(obj, &valid);
-> +=09if (!valid) {
-> +=09=09if (ret)
-> +=09=09=09pr_info("tlmi-attr: Incorrectly formatted entry %d\n", item);
-> +=09=09return 0; /* Skip this entry */
-> +=09}
-> +
-> +=09char *name __free(kfree) =3D kstrdup(obj->package.elements[0].string.=
-pointer, GFP_KERNEL);
-> +=09if (!name)
-> +=09=09return -ENOMEM;
-> +
-> +=09char *current_value __free(kfree) =3D kstrdup(obj->package.elements[1=
-].string.pointer,
-> +=09=09=09=09=09=09    GFP_KERNEL);
-> +=09if (!current_value)
-> +=09=09return -ENOMEM;
-> +
-> +=09char *possible_values __free(kfree) =3D kstrdup(obj->package.elements=
-[2].string.pointer,
-> +=09=09=09=09=09=09      GFP_KERNEL);
-> +=09if (!possible_values)
-> +=09=09return -ENOMEM;
-> +
-> +=09char *factory_default __free(kfree) =3D kstrdup(obj->package.elements=
-[3].string.pointer,
-> +=09=09=09=09=09=09      GFP_KERNEL);
-> +=09if (!factory_default)
-> +=09=09return -ENOMEM;
-> +
-> +=09char *display_name __free(kfree) =3D kstrdup(obj->package.elements[5]=
-.string.pointer,
-> +=09=09=09=09=09=09   GFP_KERNEL);
-> +=09if (!display_name)
-> +=09=09return -ENOMEM;
-> +
-> +=09setting =3D kzalloc_obj(*setting);
-> +=09if (!setting)
-> +=09=09return -ENOMEM;
-> +
-> +=09setting->index =3D item;
-> +=09setting->access_level =3D obj->package.elements[6].integer.value;
-> +=09setting->read_only =3D obj->package.elements[7].integer.value ? true =
-: false;
-> +=09setting->name =3D no_free_ptr(name);
-> +=09setting->current_value =3D no_free_ptr(current_value);
-> +=09setting->possible_values =3D no_free_ptr(possible_values);
-> +=09setting->factory_default =3D no_free_ptr(factory_default);
-> +=09setting->display_name =3D no_free_ptr(display_name);
-> +=09setting->wdev =3D td->config_wdev; /* Used to set attributes */
-> +
-> +=09list_add(&setting->node, &td->settings);
-> +=09return 0;
-> +}
-> +
-> +static int tlmi_attr_component_bind(struct device *attr_dev, struct devi=
-ce *config_dev,
-> +=09=09=09=09    void *d)
-> +{
-> +=09struct wmi_device *wdev =3D dev_get_drvdata(attr_dev);
-> +=09struct tlmi_attr_setting *attr, *na;
-> +=09struct think_lmi *td =3D d;
-> +=09int i, ret =3D 0;
-> +
-> +=09INIT_LIST_HEAD(&td->settings);
-> +=09/*
-> +=09 * Try to find the number of valid settings of this machine
-> +=09 * and use it to create sysfs attributes.
-> +=09 */
-> +=09for (i =3D 0; i < TLMI_SETTINGS_COUNT - 1; ++i) {
-> +=09=09ret =3D tlmi_attr_create_setting(i, td, wdev);
-> +=09=09if (ret)
-> +=09=09=09break;
-> +=09}
-> +=09if (ret) { /* Clean up as unbind will not be called */
-> +=09=09list_for_each_entry_safe(attr, na, &td->settings, node)
-> +=09=09=09tlmi_attr_release_setting(attr);
-> +=09}
-
-If the list really useful? You can use `while (i--)' here.
-
-> +=09return ret;
-> +}
-> +
-> +static void tlmi_attr_component_unbind(struct device *attr_dev, struct d=
-evice *config_dev,
-> +=09=09=09=09       void *d)
-> +{
-> +=09struct tlmi_attr_setting *attr, *na;
-> +=09struct think_lmi *td =3D d;
-> +
-> +=09list_for_each_entry_safe(attr, na, &td->settings, node)
-> +=09=09tlmi_attr_release_setting(attr);
-
-All settings must have been created on bind() success, in which case you
-don't need the list on unbind() as well.
-
-> +}
-> +
-> +static const struct component_ops tlmi_attr_component_ops =3D {
-> +=09.bind =3D tlmi_attr_component_bind,
-> +=09.unbind =3D tlmi_attr_component_unbind,
-> +};
-> +
-> +static int tlmi_attr_probe(struct wmi_device *wdev, const void *context)
-> +{
-> +=09dev_set_drvdata(&wdev->dev, wdev);
-> +=09return component_add(&wdev->dev, &tlmi_attr_component_ops);
-> +}
-> +
-> +static void tlmi_attr_remove(struct wmi_device *wdev)
-> +{
-> +=09component_del(&wdev->dev, &tlmi_attr_component_ops);
-> +}
-> +
-> +static const struct wmi_device_id tlmi_attr_id_table[] =3D {
-> +=09{ TLMI_ATTRIBUTE_GUID, NULL },
-> +=09{}
-> +};
-> +
-> +static struct wmi_driver tlmi_attr_driver =3D {
-> +=09.driver =3D {
-> +=09=09.name =3D "tlmi-attr",
-> +=09=09.probe_type =3D PROBE_PREFER_ASYNCHRONOUS,
-> +=09},
-> +=09.id_table =3D tlmi_attr_id_table,
-> +=09.probe =3D tlmi_attr_probe,
-> +=09.remove =3D tlmi_attr_remove,
-> +=09.no_singleton =3D true,
-> +};
-> +
-> +static int tlmi_attr_match(struct device *dev, void *type)
-> +{
-> +=09return (dev->driver =3D=3D &tlmi_attr_driver.driver);
-> +}
-> +
-> +void tlmi_attr_match_add(struct device *master, struct component_match *=
-*matchptr)
-> +{
-> +=09component_match_add(master, matchptr, tlmi_attr_match, NULL);
-> +}
-> +EXPORT_SYMBOL_NS_GPL(tlmi_attr_match_add, "TLMI-ATTR");
-
-Use an underline instead of a hyphen. Meanwhile, could you name it
-"THINKPAD_LMI_*" to align with the Kconfig name and improve
-understandability?
-
-> +
-> +module_wmi_driver(tlmi_attr_driver);
-> +
-> +MODULE_DEVICE_TABLE(wmi, tlmi_attr_id_table);
-> +MODULE_AUTHOR("Mark Pearson <mpearson-lenovo@squebb.ca>");
-> +MODULE_DESCRIPTION("TLMI Attributes WMI Driver");
-> +MODULE_LICENSE("GPL");
+>  {
+>  =09if (setting) {
+>  =09=09list_del(&setting->node);
+> @@ -33,6 +33,7 @@ static void tlmi_attr_release_setting(struct tlmi_attr_=
+setting *setting)
+>  =09=09kfree(setting);
+>  =09}
+>  }
+> +EXPORT_SYMBOL_NS_GPL(tlmi_attr_release_setting, "TLMI-ATTR");
+> =20
+>  #define ATTRDATA_ENTRIES 8 /*number of entries returned from BIOS */
+> =20
+> @@ -157,6 +158,7 @@ static void tlmi_attr_component_unbind(struct device =
+*attr_dev, struct device *c
+>  =09struct tlmi_attr_setting *attr, *na;
+>  =09struct think_lmi *td =3D d;
+> =20
+> +=09/* This should not be needed - but make sure settings list is clear *=
+/
+>  =09list_for_each_entry_safe(attr, na, &td->settings, node)
+>  =09=09tlmi_attr_release_setting(attr);
+>  }
 > diff --git a/drivers/platform/x86/lenovo/tlmi-config.c b/drivers/platform=
 /x86/lenovo/tlmi-config.c
-> new file mode 100644
-> index 000000000000..9f57b0ba8dc5
-> --- /dev/null
+> index 9f57b0ba8dc5..ef5efae2e395 100644
+> --- a/drivers/platform/x86/lenovo/tlmi-config.c
 > +++ b/drivers/platform/x86/lenovo/tlmi-config.c
-> @@ -0,0 +1,119 @@
-> +// SPDX-License-Identifier: GPL-2.0-or-later
-> +/*
-> + * Lenovo TLMI configuration WMI Data Block driver.
-> + *
-> + * Main controller for the tlmi-* suite of drivers.
-> + * Provides ability to set and save BIOS settings.
-> + *
-> + * This driver supports the "Common WMI" approach implemented on
-> + * Thinkpad, ThinkStation & ThinkCenter from 2027 onwards.
-> + */
+> @@ -18,6 +18,7 @@
+>  #include <linux/mutex.h>
+>  #include <linux/mutex_types.h>
+>  #include <linux/stddef.h>
+> +#include <linux/string_helpers.h>
+>  #include <linux/types.h>
+>  #include <linux/wmi.h>
+>  #include "think-lmi.h"
+> @@ -28,6 +29,359 @@
+>  #define SET_ID          1
+>  #define SAVE_ID         2
+> =20
+> +static DEFINE_MUTEX(tlmi_config_lock);
 > +
-> +#include <linux/component.h>
-> +#include <linux/device.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/err.h>
-> +#include <linux/firmware_attributes.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/mutex_types.h>
-> +#include <linux/stddef.h>
-> +#include <linux/types.h>
-> +#include <linux/wmi.h>
-> +#include "think-lmi.h"
+> +/* ---- Helper functions---- */
 > +
-> +#define TLMI_CONFIG_GUID "816E5C9E-3E99-4385-AA5A-7353E14B781B"
-> +
-> +/* Method IDS for configuration GUID */
-> +#define SET_ID          1
-> +#define SAVE_ID         2
-> +
-> +static int tlmi_config_bind(struct device *dev)
+> +static ssize_t tlmi_populate_string_buffer(char *buffer, size_t buffer_l=
+en, const char *str)
 > +{
-> +=09struct think_lmi *td =3D dev_get_drvdata(dev);
+> +=09struct wmi_string *wmistr =3D (struct wmi_string *)buffer;
+> +=09u16 len;
 > +=09int ret;
 > +
-> +=09/* Triggers the bind callbacks for registered sub-components */
-> +=09ret =3D component_bind_all(dev, td);
+> +=09if (!str || !buffer)
+> +=09=09return -EINVAL;
+> +
+> +=09ret =3D wmi_string_from_utf8s((struct wmi_string *)buffer, buffer_len=
+, str, strlen(str));
+
+Use wmistr you introduced above.
+
+Passing buffer_len is incorrect, see also
+drivers/platform/wmi/tests/string_kunit.c for examples.
+
+> +=09if (ret < 0)
+> +=09=09return ret;
+> +
+> +=09len =3D le16_to_cpu(wmistr->length);
+> +=09wmistr->length =3D cpu_to_le16(len - 2); /* Remove the extra null add=
+ed */
+> +=09return len; /* minus extra null and + the length field */
+> +}
+> +
+> +/* Send request to BIOS and scan return buffer for error codes */
+> +static int tlmi_request(struct wmi_device *wdev, u8 instance, u32 method=
+_id,
+> +=09=09=09struct wmi_buffer *wmibuf)
+> +{
+> +=09struct wmi_buffer wmibuf_return =3D {0, NULL};
+
+=3D {};
+
+> +=09char errstr[32];
+> +=09int ret;
+> +
+> +=09ret =3D wmidev_invoke_method(wdev, instance, method_id, wmibuf, &wmib=
+uf_return,
+> +=09=09=09=09   sizeof(struct wmi_string));
+> +=09if (!ret && wmibuf_return.data) {
+> +=09=09/* extract error string */
+> +=09=09if (wmibuf_return.length < 2 || wmibuf_return.length > sizeof(errs=
+tr) * 2)
+
+The buffer's length contains the wmi_string's length field, why not
+subtract it? And you didn't check the wmi_string's validity.
+
+> +=09=09=09ret =3D -EINVAL;
+> +=09=09else
+> +=09=09=09ret =3D wmi_string_to_utf8s((struct wmi_string *)wmibuf_return.=
+data, errstr,
+> +=09=09=09=09=09=09  sizeof(errstr));
+> +=09=09kfree(wmibuf_return.data);
+
+Why not:
+
+=09if (...)
+=09=09return -EINVAL;
+
+=09struct wmi_string *wmistr __free(kfree) =3D wmibuf_return.data;
+
+=09ret =3D wmi_string_to_utf8s();
+
+> +=09=09if (ret < 0)
+> +=09=09=09return ret;
+> +
+> +=09=09if (!strcmp("Success", errstr))
+> +=09=09=09return 0;
+> +=09=09else if (!strcmp("Not Supported", errstr))
+> +=09=09=09return -EOPNOTSUPP;
+> +=09=09else if (!strcmp("Invalid Parameter", errstr))
+> +=09=09=09return -EINVAL;
+> +=09=09else if (!strcmp("Access Denied", errstr))
+> +=09=09=09return -EACCES;
+> +=09=09else if (!strcmp("System Busy", errstr))
+> +=09=09=09return -EBUSY;
+> +=09=09else if (!strcmp("System Locked", errstr))
+> +=09=09=09return -EACCES;
+> +=09=09dev_warn(&wdev->dev, "Unknown error condition %s\n", errstr);
+> +=09=09return -EIO;
+
+-EPROTO?
+
+> +=09}
 > +=09return ret;
 > +}
 > +
-> +static void tlmi_config_unbind(struct device *dev)
+> +static ssize_t common_type_show(char *possible_values, char *buf)
 > +{
-> +=09struct think_lmi *td =3D dev_get_drvdata(dev);
-> +
-> +=09component_unbind_all(dev, td);
+> +=09if (possible_values) {
+> +=09=09/* Figure out what setting type is as BIOS does not return this */
+> +=09=09if (strchr(possible_values, ';'))
+> +=09=09=09return sysfs_emit(buf, "enumeration\n");
+> +=09}
+> +=09/* Anything else is going to be a string */
+> +=09return sysfs_emit(buf, "string\n");
 > +}
 > +
-> +static const struct component_master_ops aggregate_ops =3D {
-> +=09.bind   =3D tlmi_config_bind,
-> +=09.unbind =3D tlmi_config_unbind,
-> +};
-> +
-> +static int tlmi_config_probe(struct wmi_device *wdev, const void *contex=
-t)
+> +static ssize_t common_current_value_store(char *name, const char *buf, i=
+nt wmi_id,
+
+`name' should be const char * if you are not intended to manipulate it.
+
+> +=09=09=09=09=09  struct think_lmi *td)
 > +{
-> +=09struct component_match *match =3D NULL;
-> +=09guid_t tlmi_attr_guid;
-> +=09struct think_lmi *td;
-> +=09int ret;
-> +
-> +=09guid_parse(TLMI_ATTRIBUTE_GUID, &tlmi_attr_guid);
+> +=09char *new_setting __free(kfree) =3D NULL;
+> +=09char *wmidata __free(kfree) =3D NULL;
 
-ret =3D
-if (ret)
+Move them to where the resources are allocated.
+
+> +=09size_t namelen, valuelen;
+> +=09struct wmi_buffer wmibuf;
+> +=09char *start;
+> +=09int ix =3D 0;
+> +
+> +=09/* If a save has been done then a reboot is needed */
+> +=09if (td->reboot_required)
+> +=09=09return -EPERM;
+> +
+> +=09/* Strip out CR if one is present */
+
+\n is LF.
+
+> +=09new_setting =3D kstrdup_and_replace(buf, '\n', '\0', GFP_KERNEL);
+> +=09if (!new_setting)
+> +=09=09return -ENOMEM;
+
+I am not in favor of the idea of abusing kstrdup_and_replace(), because:
+
+- Only the trailing LF should be stripped
+- You don't take the advantage of the sysfs buffer size
+
+I'd suggest:
+
+=09if (size && buf[size - 1] =3D=3D '\n')
+=09=09size -=3D 1;
+=09if (!size)
+=09=09return -EINVAL;
+
+=09char *new_setting __free(kfree) =3D kmemdup_nul(buf, size, GFP_KERNEL);
+
+If LF in between is not allowed, please return -EINVAL instead of
+silently clipping the string.
 
 > +
-> +=09/* At minimum need to support BIOS settings */
-> +=09if (!wmidev_exists(&tlmi_attr_guid))
-> +=09=09return -EOPNOTSUPP;
-> +
-> +=09td =3D devm_kzalloc(&wdev->dev, sizeof(struct think_lmi), GFP_KERNEL)=
+> +=09/* Calculate and alloc buffer for command string */
+> +=09namelen =3D struct_size_t(struct wmi_string, chars, strlen(name) + 1)=
 ;
-> +=09if (!td)
+> +=09valuelen =3D struct_size_t(struct wmi_string, chars, strlen(new_setti=
+ng) + 1);
+> +=09wmibuf.length =3D namelen + valuelen;
+> +=09wmidata =3D kzalloc(wmibuf.length, GFP_KERNEL);
+> +=09wmibuf.data =3D wmidata;
+> +=09if (!wmibuf.data)
 > +=09=09return -ENOMEM;
 > +
-> +=09td->config_wdev =3D wdev;
-> +=09dev_set_drvdata(&wdev->dev, td);
+> +=09/* build argument buffer from inputs */
+> +=09start =3D wmibuf.data;
+> +=09ix =3D tlmi_populate_string_buffer(start, namelen, name);
+> +=09if (ix < 0)
+> +=09=09return ix;
 > +
-> +=09td->class_dev =3D device_create(&firmware_attributes_class, NULL, MKD=
-EV(0, 0),
-> +=09=09=09=09      NULL, "%s", "tlmi");
-
-no_singleton?
-
-And why would you need to create it this early? Please postpone it to
-component bind.
-
-> +=09if (IS_ERR(td->class_dev))
-> +=09=09return PTR_ERR(td->class_dev);
-> +=09dev_set_drvdata(td->class_dev, td);
+> +=09start +=3D ix;
+> +=09ix =3D tlmi_populate_string_buffer(start, valuelen, new_setting);
+> +=09if (ix < 0)
+> +=09=09return ix;
 > +
-> +=09/* Register the other components */
-> +=09tlmi_attr_match_add(&wdev->dev, &match);
+> +=09return tlmi_request(td->config_wdev, 0, wmi_id, &wmibuf);
+> +}
+> +
+> +/* ---- Attribute sysfs ---- */
+> +static inline struct tlmi_attr_setting *to_tlmi_attr_setting(struct kobj=
+ect *kobj)
+> +{
+> +=09return container_of(kobj, struct tlmi_attr_setting, kobj);
+> +}
+> +
+> +static ssize_t display_name_show(struct kobject *kobj, struct kobj_attri=
+bute *attr,
+> +=09=09=09=09 char *buf)
+> +{
+> +=09struct tlmi_attr_setting *setting =3D to_tlmi_attr_setting(kobj);
+> +
+> +=09return sysfs_emit(buf, "%s\n", setting->display_name);
+> +}
+> +
+> +static ssize_t current_value_show(struct kobject *kobj, struct kobj_attr=
+ibute *attr, char *buf)
+> +{
+> +=09struct tlmi_attr_setting *setting =3D to_tlmi_attr_setting(kobj);
+> +
+> +=09guard(mutex)(&tlmi_config_lock);
+> +
+> +=09if (!setting->current_value)
+> +=09=09return sysfs_emit(buf, "unknown\n");
+> +=09return sysfs_emit(buf, "%s\n", setting->current_value);
+> +}
+> +
+> +static ssize_t possible_values_show(struct kobject *kobj, struct kobj_at=
+tribute *attr, char *buf)
+> +{
+> +=09struct tlmi_attr_setting *setting =3D to_tlmi_attr_setting(kobj);
+> +
+> +=09return sysfs_emit(buf, "%s\n", setting->possible_values);
+> +}
+> +
+> +static ssize_t type_show(struct kobject *kobj, struct kobj_attribute *at=
+tr,
+> +=09=09=09 char *buf)
+> +{
+> +=09struct tlmi_attr_setting *setting =3D to_tlmi_attr_setting(kobj);
+> +
+> +=09return common_type_show(setting->possible_values, buf);
+> +}
+> +
+> +static ssize_t current_value_store(struct kobject *kobj,
+> +=09=09=09=09   struct kobj_attribute *attr,
+> +=09=09=09=09   const char *buf, size_t count)
+> +{
+> +=09struct tlmi_attr_setting *setting =3D to_tlmi_attr_setting(kobj);
+> +=09struct think_lmi *td =3D dev_get_drvdata(&setting->wdev->dev);
+> +=09int ret;
+> +
+> +=09guard(mutex)(&tlmi_config_lock);
+> +
+> +=09ret =3D common_current_value_store(setting->name, buf, SET_ID, td);
+> +=09if (!ret) {
+> +=09=09char *s;
+> +
+> +=09=09td->save_required =3D true;
+> +=09=09/* Update setting so read back shows correctly */
+> +=09=09s =3D kstrdup_and_replace(buf, '\n', '\0', GFP_KERNEL);
 
-Check errors.
+??? Please don't repeat the same operation twice.
+
+> +=09=09kfree(setting->current_value);
+> +=09=09/* if kstrdup fails, we'll handle it in the show */
+> +=09=09setting->current_value =3D s;
+> +=09=09return count;
+> +=09}
+> +=09return ret;
+> +}
+> +
+> +static struct kobj_attribute attr_display_name =3D __ATTR_RO(display_nam=
+e);
+> +
+> +static struct kobj_attribute attr_possible_values =3D __ATTR_RO(possible=
+_values);
+> +
+> +static struct kobj_attribute attr_current_val =3D __ATTR_RW_MODE(current=
+_value, 0600);
+> +
+> +static struct kobj_attribute attr_type =3D __ATTR_RO(type);
+> +
+> +static struct attribute *tlmi_attrs[] =3D {
+> +=09&attr_display_name.attr,
+> +=09&attr_current_val.attr,
+> +=09&attr_possible_values.attr,
+> +=09&attr_type.attr,
+> +=09NULL
+> +};
+> +
+> +static const struct attribute_group tlmi_attr_group =3D {
+> +=09.attrs =3D tlmi_attrs,
+> +};
+> +__ATTRIBUTE_GROUPS(tlmi_attr);
+> +
+> +static void tlmi_attr_setting_release(struct kobject *kobj)
+> +{
+> +=09struct tlmi_attr_setting *setting =3D to_tlmi_attr_setting(kobj);
+> +
+> +=09tlmi_attr_release_setting(setting);
+> +}
+> +
+> +static const struct kobj_type tlmi_attr_setting_ktype =3D {
+> +=09.release        =3D &tlmi_attr_setting_release,
+> +=09.sysfs_ops=09=3D &kobj_sysfs_ops,
+> +=09.default_groups =3D tlmi_attr_groups,
+> +};
+> +
+> +/* ---- sysfs entries --------------------------------------------------=
+------- */
+> +static ssize_t pending_reboot_show(struct kobject *kobj, struct kobj_att=
+ribute *attr,
+> +=09=09=09=09   char *buf)
+> +{
+> +=09struct think_lmi *td =3D dev_get_drvdata(kobj_to_dev(kobj->parent));
+> +
+
+Why doesn't this need guard(mutex)(&tlmi_config_lock)?
+
+> +=09return sysfs_emit(buf, "%d\n", td->pending_changes);
+> +}
+> +
+> +static struct kobj_attribute pending_reboot =3D __ATTR_RO(pending_reboot=
+);
+> +
+> +static ssize_t save_settings_show(struct kobject *kobj, struct kobj_attr=
+ibute *attr,
+> +=09=09=09=09  char *buf)
+> +{
+> +=09struct think_lmi *td =3D dev_get_drvdata(kobj_to_dev(kobj->parent));
+> +
+
+Ditto?
+
+> +=09return sysfs_emit(buf, "%d\n", td->save_required);
+> +}
+> +
+> +static ssize_t save_settings_store(struct kobject *kobj, struct kobj_att=
+ribute *attr,
+> +=09=09=09=09   const char *buf, size_t count)
+> +{
+> +=09struct think_lmi *td =3D dev_get_drvdata(kobj_to_dev(kobj->parent));
+> +=09char *wmidata __free(kfree) =3D NULL;
+> +=09struct wmi_buffer wmibuf;
+> +=09int ret =3D 0;
+> +
+> +=09/* save command triggered by writing 'save' */
+> +=09if (!sysfs_streq(buf, "save"))
+> +=09=09return -EINVAL;
+> +
+> +=09/* Use lock in case multiple WMI operations needed */
+> +=09guard(mutex)(&tlmi_config_lock);
+> +
+> +=09/* Check there is actually something to save */
+> +=09if (!td->save_required)
+> +=09=09return -ENOENT;
+
+Returning -ENOENT on a file could be confusing IMO.
+
+Though thinklmi is already doing so, sigh...
 
 Thanks,
 Rong
 
 > +
-> +=09ret =3D component_master_add_with_match(&wdev->dev, &aggregate_ops, m=
-atch);
-> +=09if (ret)
-> +=09=09device_unregister(td->class_dev);
+> +=09wmibuf.length =3D struct_size_t(struct wmi_string, chars, 1 + 1);
+> +=09wmidata =3D kzalloc(wmibuf.length, GFP_KERNEL);
+> +=09wmibuf.data =3D wmidata;
+> +=09if (!wmibuf.data)
+> +=09=09return -ENOMEM;
 > +
+> +=09ret =3D tlmi_populate_string_buffer(wmibuf.data, 1, "\0");
+> +=09if (ret < 0)
+> +=09=09return ret;
+> +
+> +=09ret =3D tlmi_request(td->config_wdev, 0, SAVE_ID, &wmibuf);
+> +=09if (ret < 0)
+> +=09=09return ret;
+> +
+> +=09td->save_required =3D false;
+> +=09td->reboot_required =3D true;
+> +
+> +=09if (!td->pending_changes) {
+> +=09=09td->pending_changes =3D true;
+> +=09=09/* let userland know it may need to check reboot pending again */
+> +=09=09kobject_uevent(&td->class_dev->kobj, KOBJ_CHANGE);
+> +=09}
+> +=09return count;
+> +}
+> +
+> +static struct kobj_attribute save_settings =3D __ATTR_RW(save_settings);
+> +
+> +static void tlmi_config_sysfs_release(struct think_lmi *td)
+> +{
+> +=09struct kobject *pos, *n;
+> +
+> +=09if (!td->attribute_kset)
+> +=09=09return;
+> +
+> +=09sysfs_remove_file(&td->attribute_kset->kobj, &pending_reboot.attr);
+> +=09sysfs_remove_file(&td->attribute_kset->kobj, &save_settings.attr);
+> +
+> +=09list_for_each_entry_safe(pos, n, &td->attribute_kset->list, entry)
+> +=09=09kobject_put(pos);
+> +
+> +=09kset_unregister(td->attribute_kset);
+> +=09td->attribute_kset =3D NULL;
+> +}
+> +
+> +static int tlmi_validate_setting_name(struct kset *attribute_kset, char =
+*name)
+> +{
+> +=09struct kobject *duplicate;
+> +
+> +=09if (!strcmp(name, ""))
+> +=09=09return -EINVAL;
+> +=09if (!strcmp(name, "Reserved"))
+> +=09=09return -EINVAL;
+> +
+> +=09duplicate =3D kset_find_obj(attribute_kset, name);
+> +=09if (duplicate) {
+> +=09=09/* kset_find_obj() returns a reference */
+> +=09=09kobject_put(duplicate);
+> +=09=09return -EBUSY;
+> +=09}
+> +
+> +=09return 0;
+> +}
+> +
+> +static int tlmi_config_sysfs_init(struct think_lmi *td)
+> +{
+> +=09struct tlmi_attr_setting *attr, *na;
+> +=09int ret;
+> +
+> +=09/* Create sysfs entries */
+> +=09td->attribute_kset =3D kset_create_and_add("attributes", NULL,
+> +=09=09=09=09=09=09 &td->class_dev->kobj);
+> +=09if (!td->attribute_kset)
+> +=09=09return -ENOMEM;
+> +
+> +=09list_for_each_entry_safe(attr, na, &td->settings, node) {
+> +=09=09/* check for duplicate or reserved values */
+> +=09=09if (tlmi_validate_setting_name(td->attribute_kset,
+> +=09=09=09=09=09       attr->name) < 0)
+> +=09=09=09continue;
+> +
+> +=09=09/* Build attribute */
+> +=09=09attr->kobj.kset =3D td->attribute_kset;
+> +=09=09ret =3D kobject_init_and_add(&attr->kobj, &tlmi_attr_setting_ktype=
+,
+> +=09=09=09=09=09   NULL, "%s", attr->name);
+> +=09=09if (ret) {
+> +=09=09=09kobject_put(&attr->kobj);
+> +=09=09=09goto out;
+> +=09=09}
+> +=09}
+> +
+> +=09ret =3D sysfs_create_file(&td->attribute_kset->kobj, &pending_reboot.=
+attr);
+> +=09if (ret)
+> +=09=09goto out;
+> +
+> +=09ret =3D sysfs_create_file(&td->attribute_kset->kobj, &save_settings.a=
+ttr);
+> +
+> +out:
+> +=09if (ret) /* Clean up if any failures */
+> +=09=09tlmi_config_sysfs_release(td);
 > +=09return ret;
 > +}
 > +
-> +static void tlmi_config_remove(struct wmi_device *wdev)
-> +{
-> +=09struct think_lmi *td =3D dev_get_drvdata(&wdev->dev);
+>  static int tlmi_config_bind(struct device *dev)
+>  {
+>  =09struct think_lmi *td =3D dev_get_drvdata(dev);
+> @@ -35,6 +389,13 @@ static int tlmi_config_bind(struct device *dev)
+> =20
+>  =09/* Triggers the bind callbacks for registered sub-components */
+>  =09ret =3D component_bind_all(dev, td);
+> +=09if (ret)
+> +=09=09return ret;
+> +=09/* Create sysfs entries */
+> +=09ret =3D tlmi_config_sysfs_init(td);
+> +=09if (ret)
+> +=09=09component_unbind_all(dev, td);
 > +
-> +=09component_master_del(&wdev->dev, &aggregate_ops);
-> +=09device_unregister(td->class_dev);
-> +}
-> +
-> +static const struct wmi_device_id tlmi_config_id_table[] =3D {
-> +=09{ TLMI_CONFIG_GUID, NULL },
-> +=09{}
-> +};
-> +
-> +static struct wmi_driver tlmi_config_driver =3D {
-> +=09.driver =3D {
-> +=09=09.name =3D "tlmi-config",
-> +=09=09.probe_type =3D PROBE_PREFER_ASYNCHRONOUS,
-> +=09},
-> +=09.id_table =3D tlmi_config_id_table,
-> +=09.probe =3D tlmi_config_probe,
-> +=09.remove =3D tlmi_config_remove,
-> +=09.no_singleton =3D true,
-> +};
-> +
-> +module_wmi_driver(tlmi_config_driver);
-> +
-> +MODULE_IMPORT_NS("TLMI-ATTR");
-> +MODULE_DEVICE_TABLE(wmi, tlmi_config_id_table);
-> +MODULE_AUTHOR("Mark Pearson <mpearson-lenovo@squebb.ca>");
-> +MODULE_DESCRIPTION("TLMI Config WMI Driver");
-> +MODULE_LICENSE("GPL");
+>  =09return ret;
+>  }
+> =20
+> @@ -42,6 +403,7 @@ static void tlmi_config_unbind(struct device *dev)
+>  {
+>  =09struct think_lmi *td =3D dev_get_drvdata(dev);
+> =20
+> +=09tlmi_config_sysfs_release(td);
+>  =09component_unbind_all(dev, td);
+>  }
+> =20
