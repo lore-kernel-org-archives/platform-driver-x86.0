@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.12.121.168
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796434619;
-	b=wWvJP1GEJ7jHs0hO2BbWpP61MGY8H6dAM1cQfpRuIDxnbg6Jxa9WqKO2VTAMMerQVQuL
-	 WFtJ9I+Ja4pORnPzaPvOJH+NWZ/4g6R+LW7ewPQYOTc6mocrev8z92co9ffE8ecOmo3tr
-	 8GvwZfb8h4k1NNQWHZPSEDEVffvtli9gzRLXgu3bD7+Y1T293AaUR0NVY1rLQ0OhIppRH
-	 Cop5wHqpnC5R8JdqmZfajZqaQUIhBR3lnD9IO0y5EGHXKrOU2lXMjDD1jO4OO6uk5T8ca
-	 oFw05p/A/zk5sIfs1bMHAVsY4tOIteBl1qehi7UYNOxpc8J4G+PbwuhyOR7idaH1Clg==
+	t=1796441660;
+	b=M+kLnloSqfvcHpB3/3LDqx4JuIUgeAHjpD7pcaTklMduoxEvLY2iCOlNO24XrSQnald4
+	 U/Zw7SouSGYpS9HGb5p41sZ3i3OTkokacayPa5l2UXbPTZ5IoVukhPnO+BSBLCrfw6ip7
+	 LskNaPdWKyJiOqXlNjCbBvlxps93HrlfgLWRdEcwCaTq8jXKHCwMm+r9Jadl0D66x8ceP
+	 U7Ohg44ZauN2QT04iQ/1D1iiorOHBaiUISiuxxzHHmXt/d0F0rAn/+/IuewV2W7Fb0+P3
+	 JFOPOq7EVYG5LbK70lpO16Onvv8g1uyUaHdzyFGZvZts7ToMxmGnWqHlYQhaYJGFp4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796434619;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xKqnHm4wETaFLL9TmUWt5corKLvq/ajj+zQDe+/bj6I=;
-	b=03A4Mse50No+NzNjWf2Qw5dzj6k7o+2OI8ToZwxq0FkEFcydTVZGNdkR0v2i35PYvjjg
-	 fvLqmIcMlmBfbjLguLgQIlzLjV5MkChKO2ri5t+5NO2AiCtYRxo39WjORDzxZWIZQCig7
-	 YFpvM6V0WdsDmfmdNcI5bRVITdxv8QRhBEoGPFOtOBTTLNMi8PN9BbX3xH9lZ4A56r08O
-	 EXuELHHxmeTgbC0QCGZa6QWAV93ycKETCksZ729Ma7qC0LXHqSyrBiGMugj+AKH0HurvQ
-	 MrIqvxDDOnyZNzI6WSjngKpBhPgIagax3u6r3eayi5fEPY/lo1rdE5DuyAinnEYladw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441660;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LK9G9mzfZTFSSjo9R6tnq7s0Q9ZF4isnjA8Iz2yvppU=;
+	b=y4HSglpDYXnhdrHomW0qmeL51mSdfehWSJh9IRcDGUsnbSrPAKoeNnaQmAiph1riVCdi
+	 lpkunUA0T25KMIBsEI5DHkfuFyHr2X1ovrbLfI2yDMbxOTBbavpFrzZKsZYqfGGIivVIe
+	 m4V/ziFOnsCkxO32PHbVJoY4TA8U8O7qX4Yu6DwaPsMMMx2vYUwMarIB/+4UvLUA9OjV5
+	 d4yeJW980YzUGK9a0ubvDrb0GNGunlWBEpky+Xd/CvC1BN35yH2jjXNPn/1h56jnJFPK+
+	 owfX4y/MXCdOgKVFROvjsecX9hce9jP/EA8b4CM1vXeVOF/GniO/ZMaQEDeNBeug8/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o8eK7zBv;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=barrensea.org;
+	spf=pass smtp.mailfrom=barrensea.org;
+	dkim=pass header.d=barrensea.org header.i=@barrensea.org header.a=rsa-sha256 header.s=mail header.b=gqhrRxag;
+	arc=none smtp.remote-ip=198.12.121.168
+Received: from mail.barrensea.org (mail.barrensea.org [198.12.121.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF90606A68E
-	for <platform-driver-x86@vger.kernel.org>; Sat,  5 Dec 2026 01:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FF90606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00C9606A322;
+	Sat,  5 Dec 2026 03:34:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C00C9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=barrensea.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=barrensea.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o8eK7zBv
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso11240805ad.0
-        for <platform-driver-x86@vger.kernel.org>; Fri, 04 Dec 2026 17:36:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796434618; x=1797039418; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xKqnHm4wETaFLL9TmUWt5corKLvq/ajj+zQDe+/bj6I=;
-        b=o8eK7zBvn9OGqRAlWAvJ5CipLImV1lF5Z4K3cjjdYH9OTgE57y19NYh5pc7WpPNL4l
-         IJBQsc08+RsyfnI0qTuxXP94EZL7aL8K52+he7Nc2bSjVW0ycEbOEpyeWhEoZYkq86dM
-         cRBysXkJnswNVxLJRf4jeG/PS2QH9hppnhG9t+euCab0j+ZqnYR2OoNu8w5NONTt0zH6
-         jhdGXQ6nEMf5Zv89FwTpWPIzlj2L4s/bfiGYAfGdAdDDOdlW7JVr7iKf/uXjGsypum2C
-         oOsVLg+21W/QwiTsOQLZXnUpETiJDJgRh4yw4voWGhC+xXajWaOadtF8XE/JAj2bjgJu
-         TLWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796434618; x=1797039418;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xKqnHm4wETaFLL9TmUWt5corKLvq/ajj+zQDe+/bj6I=;
-        b=DruYTcs0Db/8rgEMCQTBHp7hCysA3vxXss2wLBrspRnF8q8HRlzTCu/vOh8cdyAY2c
-         yXxZfL+KgYoicRot0/tVDmB5s2UoL4I2cofLhYKsVbGf+JDhepHABUjoRwsQ6LP5seXD
-         m1yCr1t2GLSniv68WI2SKbDw9CB9qhPnJK3MFYos7ULckooJr/AATtbevcM3I7+nxI6S
-         K/RIMaxIHq4Mdk5gYe2RWtlvkDFcLaycd7weZPc6IhisTkjgvBt7QwqRPZmDcML11E7R
-         +Q/ouLIJpWRXSu6k7yVn/ss2hXumgDFBkqgH9KVkVkageLu6waLqRXcAodnExxZFJpYH
-         aDyA==
-X-Forwarded-Encrypted: i=1; AL+hErGcIHuZRwaIXPkHgX1J1wkrKsiO9lDUtqnxl5QYUGucTOXMzS5h9T3hHkOB8X+lNVXxGLxnlbVQLpusIAqDGakRJ2Rv@vger.kernel.org
-X-Gm-Message-State: AB4q+uGf1x+yyOxhq34tlGZJnze4GRCyfNXgXt/KqYsIBCRRzKld+oNu
-	vm9JdGwXao4AbgPA9DuzHJrpUnsCyA9Hb4sNn0p/ElAw9qBDUwiJa93h
-X-Gm-Gg: AZFdTZf2DhcI1VYfqZAFtPjO8vuaooO+P3lKjJMw2CYnOw3G92iT6ylmYyH/ylVSht4
-	wjPnKLW4BzJvqY+6hYIaOgKatz2IVK0NLOv8W1XwpGhCh8PK7I5+o14ey+nITrEmDF4vaXQnzHp
-	MijdBC4ERHtIdMynGc5fbacIvhR7XQ9Xm8WgWKFkjm43kPhm4Gxtj+DQmAoMMid1jxJRGM2Gf9y
-	B5WsVckIyOmlB7W8F7LgQ62TLRWcRonIQoxsRav1hUjfopg0rQB5D+mJSFyUFppwWlL5G6LIlP8
-	Fa1NThEsUWup1FjlucuWd8CV8Pt859f9F0D2M+e4NSTKYdd6EKKaeb2IwPmaPVrayP4+8KEF5bJ
-	6z9FVhlhJ+KeqJLa5XBZQ0HPloNmioDJ2WSH7OYPNve14lsbdFbyjoq7vz2GMUyVwMtko+ZV+h0
-	9HwwublN1JTBIevr/X7f0UXEPEgF3O1ydKrrgoWM09dl5mOwmQZNs1BxzFCffbjIicSb2iDgxRF
-	eNe7qNGzxpa+m86Fr/gHnKBRRkmEe66qaZMmu7+6GYfTID/08BGxayN9D+16vMOWUcsNvf1Mr/U
-	nJ1PEmKDUWEAVE+ca+oOiUhQiqFvzZVNffBsDKAqhq3dX/HA9hN59PY4sZ9h0cVC7kig4LymNSJ
-	xLbV25CizeK22zWIvY2Lwu+lYlnkWzV8JCpg=
-X-Received: by 2002:a17:902:ef45:b0:2dd:c100:2521 with SMTP id d9443c01a7336-2f1ba32aa61mr21741885ad.42.1796434617142;
-        Fri, 04 Dec 2026 17:36:57 -0800 (PST)
-Received: from [192.168.0.254] (KD059138194111.ppp-bb.dion.ne.jp. [59.138.194.111])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791ccd3sm20347595ad.36.2026.12.04.17.36.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 17:36:56 -0800 (PST)
-From: Lee Youngjoon <getfeus@gmail.com>
-To: Pengyu Luo <mitltlatltl@gmail.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	platform-driver-x86@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v5 3/3] usb: typec: ucsi: gaokun: Defer missing USB events per connector
-Date: Sat,  5 Dec 2026 09:29:23 +0900
-Message-ID: <20261205002923.1370-4-getfeus@gmail.com>
-X-Mailer: git-send-email 2.49.1.windows.1
-In-Reply-To: <20261205002923.1370-1-getfeus@gmail.com>
-References: <20261205002923.1370-1-getfeus@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=barrensea.org header.i=@barrensea.org header.a=rsa-sha256 header.s=mail header.b=gqhrRxag
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=barrensea.org;
+	s=mail; t=1796441649;
+	bh=TK40oV4CM8UiGZ/ldXonJuNb4N0brAz7baw5fGv412M=;
+	h=From:To:Cc:Subject:In-Reply-To:References;
+	b=gqhrRxag6PX8scBGAnaPZS/mGntI21q2Zh4gaPD5du/uihFebZDcyJJN3xhwjxOd0
+	 AXiSc9faCvf8VMTkRwd0k5LTRHzGfl8OWxVfv8m2F7A1W7oA2LVwlPdyNixXb2SyIW
+	 8QWb3v4Ri4uNxTmeUm+ECbKefovq89HuEEyXytEcAXvgK/oKSBRxIomorGBs4yYA1X
+	 OzneOgPp2+/9cPch5nD4rEORNznFI0jfQrPArS4GI8nhgazeoz6u91K4fl7gMWqZmu
+	 dbT3JFkJtTlQGB+o0c0uLyGlsAo0b4HO/88AUH2Os29Fm6lZJ5gL+sV6RxbRSw30Ti
+	 HHlngjQweSzEA==
+From: Yifei Yao <donplat@barrensea.org>
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: hansg@kernel.org,  ilpo.jarvinen@linux.intel.com,
+  platform-driver-x86@vger.kernel.org,
+  linux-kernel@vger.kernel.org,donplat@barrensea.org
+Subject: [PATCH v6] uniwill: Add support for MECHREVO WUJIE Series 15 X Pro
+In-Reply-To: <75dd6d6b-41b6-4da0-bb50-c82f397901a7@gmx.de>
+References: <87mrr1iejp.fsf@barrensea.org>
+	<75dd6d6b-41b6-4da0-bb50-c82f397901a7@gmx.de>
+Date: Sat, 05 Dec 2026 11:34:07 +0800
+Message-ID: <8733scv1sg.fsf_-_@barrensea.org>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -105,138 +63,94 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-VGhlIEVDIElSUSB0aHJlYWQgZGlzcGF0Y2hlcyBib3RoIGNvbm5lY3RvciBhbmQgVVNCIGV2ZW50
-cyB0aHJvdWdoIGEKYmxvY2tpbmcgbm90aWZpZXIuIFdhaXRpbmcgaW4gdGhlIGNvbm5lY3RvciBj
-YWxsYmFjayBob2xkcyB1cCB0aGUgSVJRCnRocmVhZCB0aGF0IHdvdWxkIGRlbGl2ZXIgdGhlIFVT
-QiBldmVudC4gVGhlIGZpcnN0IFVTQiBldmVudCBhbHNvCmNvbXBsZXRlcyBldmVyeSBwb3J0J3Mg
-d2FpdCwgYW5kIHRob3NlIGNvbXBsZXRpb25zIGFyZSBuZXZlciByZWFybWVkLgoKU2NoZWR1bGUg
-dGhlIGV4aXN0aW5nIHR3by1zZWNvbmQgZmFsbGJhY2sgb24gYSBmcmVlemFibGUgd29ya3F1ZXVl
-IGFuZApyZXR1cm4gZnJvbSB0aGUgbm90aWZpZXIuIFRyYWNrIGVhY2ggY29ubmVjdG9yIGluZGVw
-ZW5kZW50bHkuIEEgVVNCCnVwZGF0ZSBjYW5jZWxzIG9ubHkgdGhlIG1hdGNoaW5nIGZhbGxiYWNr
-LiBBIG5ld2VyIGNvbm5lY3RvciBjaGFuZ2UKbW92ZXMgaXRzIGRlYWRsaW5lIGV2ZW4gaWYgdGhl
-IG9sZGVyIHdvcmtlciBpcyBhbHJlYWR5IHJ1bm5pbmcuCgpTZXJpYWxpemUgbW9kZSB1cGRhdGVz
-IGFuZCBhY2tub3dsZWRnbWVudHMgZnJvbSB0aGUgdHdvIHBhdGhzLiBTdG9wCm5vdGlmaWNhdGlv
-bnMgYW5kIGRyYWluIHBlci1wb3J0IHdvcmsgYmVmb3JlIHVucmVnaXN0ZXJpbmcgVUNTSS4KCkZp
-eGVzOiAwMDMyN2Q3ZjJjOGMgKCJ1c2I6IHR5cGVjOiB1Y3NpOiBhZGQgSHVhd2VpIE1hdGVib29r
-IEUgR28gdWNzaSBkcml2ZXIiKQpDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZwpTaWduZWQtb2Zm
-LWJ5OiBMZWUgWW91bmdqb29uIDxnZXRmZXVzQGdtYWlsLmNvbT4KLS0tCiBkcml2ZXJzL3VzYi90
-eXBlYy91Y3NpL3Vjc2lfaHVhd2VpX2dhb2t1bi5jIHwgMTAwICsrKysrKysrKysrKy0tLS0tLS0t
-CiAxIGZpbGUgY2hhbmdlZCwgNTkgaW5zZXJ0aW9ucygrKSwgNDEgZGVsZXRpb25zKC0pCgpkaWZm
-IC0tZ2l0IGEvZHJpdmVycy91c2IvdHlwZWMvdWNzaS91Y3NpX2h1YXdlaV9nYW9rdW4uYyBiL2Ry
-aXZlcnMvdXNiL3R5cGVjL3Vjc2kvdWNzaV9odWF3ZWlfZ2Fva3VuLmMKaW5kZXggMjJmZmMxM2M0
-Li42YTlkNTBjMWMgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvdXNiL3R5cGVjL3Vjc2kvdWNzaV9odWF3
-ZWlfZ2Fva3VuLmMKKysrIGIvZHJpdmVycy91c2IvdHlwZWMvdWNzaS91Y3NpX2h1YXdlaV9nYW9r
-dW4uYwpAQCAtOCw5ICs4LDExIEBACiAjaW5jbHVkZSA8ZHJtL2JyaWRnZS9hdXgtYnJpZGdlLmg+
-CiAjaW5jbHVkZSA8bGludXgvYXV4aWxpYXJ5X2J1cy5oPgogI2luY2x1ZGUgPGxpbnV4L2JpdG9w
-cy5oPgotI2luY2x1ZGUgPGxpbnV4L2NvbXBsZXRpb24uaD4KKyNpbmNsdWRlIDxsaW51eC9jb21w
-aWxlci5oPgogI2luY2x1ZGUgPGxpbnV4L2NvbnRhaW5lcl9vZi5oPgorI2luY2x1ZGUgPGxpbnV4
-L2ppZmZpZXMuaD4KICNpbmNsdWRlIDxsaW51eC9tb2R1bGUuaD4KKyNpbmNsdWRlIDxsaW51eC9t
-dXRleC5oPgogI2luY2x1ZGUgPGxpbnV4L25vdGlmaWVyLmg+CiAjaW5jbHVkZSA8bGludXgvb2Yu
-aD4KICNpbmNsdWRlIDxsaW51eC9wbGF0Zm9ybV9kYXRhL2h1YXdlaS1nYW9rdW4tZWMuaD4KQEAg
-LTE5LDEzICsyMSwxNSBAQAogI2luY2x1ZGUgPGxpbnV4L3VzYi90eXBlY19hbHRtb2RlLmg+CiAj
-aW5jbHVkZSA8bGludXgvdXNiL3R5cGVjX2RwLmg+CiAjaW5jbHVkZSA8bGludXgvdXNiL3R5cGVj
-X211eC5oPgotI2luY2x1ZGUgPGxpbnV4L3dvcmtxdWV1ZV90eXBlcy5oPgorI2luY2x1ZGUgPGxp
-bnV4L3dvcmtxdWV1ZS5oPgogCiAjaW5jbHVkZSAidWNzaS5oIgogCiAjZGVmaW5lIEVDX0VWRU5U
-X1VDU0kJMHgyMQogI2RlZmluZSBFQ19FVkVOVF9VU0IJMHgyMgogCisjZGVmaW5lIFVTQl9FVkVO
-VF9USU1FT1VUCSgyICogSFopCisKICNkZWZpbmUgR0FPS1VOX0NDWF9NQVNLCQlHRU5NQVNLKDEs
-IDApCiAjZGVmaW5lIEdBT0tVTl9NVVhfTUFTSwkJR0VOTUFTSygzLCAyKQogCkBAIC04MCw3ICs4
-NCw5IEBAIHN0cnVjdCBnYW9rdW5fdWNzaV9yZWcgewogfSBfX3BhY2tlZDsKIAogc3RydWN0IGdh
-b2t1bl91Y3NpX3BvcnQgewotCXN0cnVjdCBjb21wbGV0aW9uIHVzYl9hY2s7CisJc3RydWN0IGRl
-bGF5ZWRfd29yayB1c2JfZmFsbGJhY2s7CisJdW5zaWduZWQgbG9uZyB1c2JfZmFsbGJhY2tfZGVh
-ZGxpbmU7CisJYm9vbCB1c2JfZmFsbGJhY2tfcGVuZGluZzsKIAlzcGlubG9ja190IGxvY2s7IC8q
-IHNlcmlhbGl6aW5nIHBvcnQgcmVzb3VyY2UgYWNjZXNzICovCiAKIAlzdHJ1Y3QgZ2Fva3VuX3Vj
-c2kgKnVjc2k7CkBAIC0xMDUsNiArMTExLDcgQEAgc3RydWN0IGdhb2t1bl91Y3NpIHsKIAlzdHJ1
-Y3QgZ2Fva3VuX3Vjc2lfcG9ydCAqcG9ydHM7CiAJc3RydWN0IGRldmljZSAqZGV2OwogCXN0cnVj
-dCBkZWxheWVkX3dvcmsgd29yazsKKwlzdHJ1Y3QgbXV0ZXggdXNiX2xvY2s7IC8qIHNlcmlhbGl6
-ZSBFQyBtb2RlIGFuZCBQQU4gb3BlcmF0aW9ucyAqLwogCXN0cnVjdCBub3RpZmllcl9ibG9jayBu
-YjsKIAl1MTYgdmVyc2lvbjsKIAl1OCBudW1fcG9ydHM7CkBAIC0zMjksNTYgKzMzNiw2MyBAQCBz
-dGF0aWMgdm9pZCBnYW9rdW5fdWNzaV9oYW5kbGVfdXNiX21vZGUoc3RydWN0IGdhb2t1bl91Y3Np
-X3BvcnQgKnBvcnQpCiAJZ2Fva3VuX2VjX3Vjc2lfd3JpdGVfcGFuX2Fjayh1ZWMtPmVjLCBCSVQo
-aWR4KSk7CiB9CiAKLXN0YXRpYyB2b2lkIGdhb2t1bl91Y3NpX3VzYl9ub3RpZnlfaW5kKHN0cnVj
-dCBnYW9rdW5fdWNzaSAqdWVjLCBpbnQgZXhwZWN0ZWQpCitzdGF0aWMgdm9pZCBnYW9rdW5fdWNz
-aV91c2JfZXZlbnQoc3RydWN0IGdhb2t1bl91Y3NpICp1ZWMpCiB7CisJc3RydWN0IGdhb2t1bl91
-Y3NpX3BvcnQgKnBvcnQ7CiAJaW50IG51bTsKIAotCWlmICghdWVjLT51Y3NpLT5jb25uZWN0b3Ip
-IHsgLyogc2xvdyB0byByZWdpc3RlciAqLwotCQlkZXZfZXJyX3JhdGVsaW1pdGVkKHVlYy0+ZGV2
-LCAidWNzaSBjb25uZWN0b3IgaXMgbm90IGluaXRpYWxpemVkIHlldFxuIik7CisJZ3VhcmQobXV0
-ZXgpKCZ1ZWMtPnVzYl9sb2NrKTsKKwlpZiAoIVJFQURfT05DRSh1ZWMtPnVjc2ktPmNvbm5lY3Rv
-cikpCiAJCXJldHVybjsKLQl9CiAKLQludW0gPSBnYW9rdW5fdWNzaV9yZWZyZXNoKHVlYywgZXhw
-ZWN0ZWQpOwotCWlmICghbnVtICYmIGV4cGVjdGVkID09IEdBT0tVTl9VQ1NJX0FOWV9QT1JUKQor
-CW51bSA9IGdhb2t1bl91Y3NpX3JlZnJlc2godWVjLCBHQU9LVU5fVUNTSV9BTllfUE9SVCk7CisJ
-aWYgKCFudW0pCiAJCWdhb2t1bl9lY191Y3NpX3dyaXRlX3Bhbl9hY2sodWVjLT5lYywgMCk7Ci0J
-ZWxzZSBpZiAobnVtID4gMCkKLQkJZ2Fva3VuX3Vjc2lfaGFuZGxlX3VzYl9tb2RlKCZ1ZWMtPnBv
-cnRzW251bSAtIDFdKTsKKwlpZiAobnVtIDw9IDApCisJCXJldHVybjsKKworCXBvcnQgPSAmdWVj
-LT5wb3J0c1tudW0gLSAxXTsKKwlnYW9rdW5fdWNzaV9oYW5kbGVfdXNiX21vZGUocG9ydCk7CisJ
-cG9ydC0+dXNiX2ZhbGxiYWNrX3BlbmRpbmcgPSBmYWxzZTsKKwljYW5jZWxfZGVsYXllZF93b3Jr
-KCZwb3J0LT51c2JfZmFsbGJhY2spOwogfQogCi0vKgotICogV2hlbiBpbnNlcnRpbmcsIDIgVUNT
-SSBldmVudHMoY29ubmVjdG9yIGNoYW5nZSkgYXJlIGZvbGxvd2VkIGJ5IFVTQiBldmVudHMuCi0g
-KiBJZiB3ZSByZWNlaXZlZCBvbmUgVVNCIGV2ZW50LCB0aGF0IG1lYW5zIFVTQiBldmVudHMgYXJl
-IG5vdCBibG9ja2VkLCBzbyB3ZQotICogY2FuIGNvbXBsZWx0ZSBmb3IgYWxsIHBvcnRzLCBhbmQg
-d2Ugc2hvdWxkIHNpZ25hbCBhbGwgZXZlbnRzLgotICovCi1zdGF0aWMgdm9pZCBnYW9rdW5fdWNz
-aV9jb21wbGV0ZV91c2JfYWNrKHN0cnVjdCBnYW9rdW5fdWNzaSAqdWVjKQorc3RhdGljIHZvaWQg
-Z2Fva3VuX3Vjc2lfdXNiX2ZhbGxiYWNrKHN0cnVjdCB3b3JrX3N0cnVjdCAqd29yaykKIHsKLQlz
-dHJ1Y3QgZ2Fva3VuX3Vjc2lfcG9ydCAqcG9ydDsKLQlpbnQgaWR4ID0gMDsKKwlzdHJ1Y3QgZ2Fv
-a3VuX3Vjc2lfcG9ydCAqcG9ydCA9CisJCWNvbnRhaW5lcl9vZih0b19kZWxheWVkX3dvcmsod29y
-ayksIHN0cnVjdCBnYW9rdW5fdWNzaV9wb3J0LCB1c2JfZmFsbGJhY2spOworCXN0cnVjdCBnYW9r
-dW5fdWNzaSAqdWVjID0gcG9ydC0+dWNzaTsKKwl1bnNpZ25lZCBsb25nIG5vdzsKIAotCXdoaWxl
-IChpZHggPCB1ZWMtPm51bV9wb3J0cykgewotCQlwb3J0ID0gJnVlYy0+cG9ydHNbaWR4KytdOwot
-CQlpZiAoIWNvbXBsZXRpb25fZG9uZSgmcG9ydC0+dXNiX2FjaykpCi0JCQljb21wbGV0ZV9hbGwo
-JnBvcnQtPnVzYl9hY2spOworCWd1YXJkKG11dGV4KSgmdWVjLT51c2JfbG9jayk7CisJaWYgKCFw
-b3J0LT51c2JfZmFsbGJhY2tfcGVuZGluZyB8fCAhUkVBRF9PTkNFKHVlYy0+dWNzaS0+Y29ubmVj
-dG9yKSkKKwkJcmV0dXJuOworCisJLyogQSBuZXdlciBjb25uZWN0b3Igbm90aWZpY2F0aW9uIG1h
-eSBoYXZlIG1vdmVkIHRoZSBkZWFkbGluZS4gKi8KKwlub3cgPSBqaWZmaWVzOworCWlmICh0aW1l
-X2JlZm9yZShub3csIHBvcnQtPnVzYl9mYWxsYmFja19kZWFkbGluZSkpIHsKKwkJbW9kX2RlbGF5
-ZWRfd29yayhzeXN0ZW1fZnJlZXphYmxlX3dxLCAmcG9ydC0+dXNiX2ZhbGxiYWNrLAorCQkJCSBw
-b3J0LT51c2JfZmFsbGJhY2tfZGVhZGxpbmUgLSBub3cpOworCQlyZXR1cm47CiAJfQorCisJcG9y
-dC0+dXNiX2ZhbGxiYWNrX3BlbmRpbmcgPSBmYWxzZTsKKwlpZiAoZ2Fva3VuX3Vjc2lfcmVmcmVz
-aCh1ZWMsIHBvcnQtPmlkeCkgPiAwKQorCQlnYW9rdW5fdWNzaV9oYW5kbGVfdXNiX21vZGUocG9y
-dCk7CiB9CiAKLS8qCi0gKiBVU0IgZXZlbnQgaXMgbmVjZXNzYXJ5IGZvciBlbmFibGluZyBhbHRt
-b2RlLCB0aGUgZXZlbnQgc2hvdWxkIGZvbGxvdwotICogVUNTSSBldmVudCwgaWYgbm90IGFmdGVy
-IHRpbWVvdXQodGhpcyBub3RpZnkgbWF5IGJlIGRpc2FibGVkIHNvbWVob3cpLAotICogdGhlbiBm
-b3JjZSB0byBlbmFibGUgYWx0bW9kZS4KLSAqLwotc3RhdGljIHZvaWQgZ2Fva3VuX3Vjc2lfaGFu
-ZGxlX25vX3VzYl9ldmVudChzdHJ1Y3QgZ2Fva3VuX3Vjc2kgKnVlYywgaW50IGlkeCkKK3N0YXRp
-YyB2b2lkIGdhb2t1bl91Y3NpX3F1ZXVlX3VzYl9mYWxsYmFjayhzdHJ1Y3QgZ2Fva3VuX3Vjc2kg
-KnVlYywgdW5zaWduZWQgaW50IG51bSkKIHsKIAlzdHJ1Y3QgZ2Fva3VuX3Vjc2lfcG9ydCAqcG9y
-dDsKIAotCWlmIChpZHggPCAwIHx8IGlkeCA+PSB1ZWMtPm51bV9wb3J0cykKKwlpZiAoIW51bSB8
-fCBudW0gPiB1ZWMtPm51bV9wb3J0cyB8fCAhUkVBRF9PTkNFKHVlYy0+dWNzaS0+Y29ubmVjdG9y
-KSkKIAkJcmV0dXJuOwogCi0JcG9ydCA9ICZ1ZWMtPnBvcnRzW2lkeF07Ci0JaWYgKCF3YWl0X2Zv
-cl9jb21wbGV0aW9uX3RpbWVvdXQoJnBvcnQtPnVzYl9hY2ssIDIgKiBIWikpIHsKLQkJZGV2X3dh
-cm4odWVjLT5kZXYsICJObyBVU0IgRVZFTlQsIHRyaWdnZXJlZCBieSBVQ1NJIEVWRU5UIik7Ci0J
-CWdhb2t1bl91Y3NpX3VzYl9ub3RpZnlfaW5kKHVlYywgaWR4KTsKLQl9CisJZ3VhcmQobXV0ZXgp
-KCZ1ZWMtPnVzYl9sb2NrKTsKKwlwb3J0ID0gJnVlYy0+cG9ydHNbbnVtIC0gMV07CisJcG9ydC0+
-dXNiX2ZhbGxiYWNrX2RlYWRsaW5lID0gamlmZmllcyArIFVTQl9FVkVOVF9USU1FT1VUOworCXBv
-cnQtPnVzYl9mYWxsYmFja19wZW5kaW5nID0gdHJ1ZTsKKwltb2RfZGVsYXllZF93b3JrKHN5c3Rl
-bV9mcmVlemFibGVfd3EsICZwb3J0LT51c2JfZmFsbGJhY2ssIFVTQl9FVkVOVF9USU1FT1VUKTsK
-IH0KIAogc3RhdGljIGludCBnYW9rdW5fdWNzaV9ub3RpZnkoc3RydWN0IG5vdGlmaWVyX2Jsb2Nr
-ICpuYiwKQEAgLTM5MCw4ICs0MDQsNyBAQCBzdGF0aWMgaW50IGdhb2t1bl91Y3NpX25vdGlmeShz
-dHJ1Y3Qgbm90aWZpZXJfYmxvY2sgKm5iLAogCiAJc3dpdGNoIChhY3Rpb24pIHsKIAljYXNlIEVD
-X0VWRU5UX1VTQjoKLQkJZ2Fva3VuX3Vjc2lfY29tcGxldGVfdXNiX2Fjayh1ZWMpOwotCQlnYW9r
-dW5fdWNzaV91c2Jfbm90aWZ5X2luZCh1ZWMsIEdBT0tVTl9VQ1NJX0FOWV9QT1JUKTsKKwkJZ2Fv
-a3VuX3Vjc2lfdXNiX2V2ZW50KHVlYyk7CiAJCXJldHVybiBOT1RJRllfT0s7CiAKIAljYXNlIEVD
-X0VWRU5UX1VDU0k6CkBAIC00MDEsNyArNDE0LDcgQEAgc3RhdGljIGludCBnYW9rdW5fdWNzaV9u
-b3RpZnkoc3RydWN0IG5vdGlmaWVyX2Jsb2NrICpuYiwKIAogCQl1Y3NpX25vdGlmeV9jb21tb24o
-dWVjLT51Y3NpLCBjY2kpOwogCQlpZiAoVUNTSV9DQ0lfQ09OTkVDVE9SKGNjaSkpCi0JCQlnYW9r
-dW5fdWNzaV9oYW5kbGVfbm9fdXNiX2V2ZW50KHVlYywgVUNTSV9DQ0lfQ09OTkVDVE9SKGNjaSkg
-LSAxKTsKKwkJCWdhb2t1bl91Y3NpX3F1ZXVlX3VzYl9mYWxsYmFjayh1ZWMsIFVDU0lfQ0NJX0NP
-Tk5FQ1RPUihjY2kpKTsKIAogCQlyZXR1cm4gTk9USUZZX09LOwogCkBAIC00MzYsNyArNDQ5LDcg
-QEAgc3RhdGljIGludCBnYW9rdW5fdWNzaV9wb3J0c19pbml0KHN0cnVjdCBnYW9rdW5fdWNzaSAq
-dWVjKQogCQl1Y3NpX3BvcnQtPmNjeCA9IFVTQkNfQ0NYX05PTkU7CiAJCXVjc2lfcG9ydC0+aWR4
-ID0gaTsKIAkJdWNzaV9wb3J0LT51Y3NpID0gdWVjOwotCQlpbml0X2NvbXBsZXRpb24oJnVjc2lf
-cG9ydC0+dXNiX2Fjayk7CisJCUlOSVRfREVMQVlFRF9XT1JLKCZ1Y3NpX3BvcnQtPnVzYl9mYWxs
-YmFjaywgZ2Fva3VuX3Vjc2lfdXNiX2ZhbGxiYWNrKTsKIAkJc3Bpbl9sb2NrX2luaXQoJnVjc2lf
-cG9ydC0+bG9jayk7CiAJfQogCkBAIC01MjIsNiArNTM1LDcgQEAgc3RhdGljIGludCBnYW9rdW5f
-dWNzaV9wcm9iZShzdHJ1Y3QgYXV4aWxpYXJ5X2RldmljZSAqYWRldiwKIAl1ZWMtPnZlcnNpb24g
-PSBVQ1NJX1ZFUlNJT05fMV8wOwogCXVlYy0+bmIubm90aWZpZXJfY2FsbCA9IGdhb2t1bl91Y3Np
-X25vdGlmeTsKIAorCW11dGV4X2luaXQoJnVlYy0+dXNiX2xvY2spOwogCUlOSVRfREVMQVlFRF9X
-T1JLKCZ1ZWMtPndvcmssIGdhb2t1bl91Y3NpX3JlZ2lzdGVyX3dvcmtlcik7CiAKIAlyZXQgPSBn
-YW9rdW5fdWNzaV9wb3J0c19pbml0KHVlYyk7CkBAIC01NDcsMTAgKzU2MSwxNCBAQCBzdGF0aWMg
-dm9pZCBnYW9rdW5fdWNzaV9yZW1vdmUoc3RydWN0IGF1eGlsaWFyeV9kZXZpY2UgKmFkZXYpCiAJ
-aW50IGk7CiAKIAlkaXNhYmxlX2RlbGF5ZWRfd29ya19zeW5jKCZ1ZWMtPndvcmspOwotCWlmICh1
-ZWMtPnJlZ2lzdGVyZWQpIHsKKwlpZiAodWVjLT5yZWdpc3RlcmVkKQogCQlnYW9rdW5fZWNfdW5y
-ZWdpc3Rlcl9ub3RpZnkodWVjLT5lYywgJnVlYy0+bmIpOworCisJZm9yIChpID0gMDsgaSA8IHVl
-Yy0+bnVtX3BvcnRzOyBpKyspCisJCWRpc2FibGVfZGVsYXllZF93b3JrX3N5bmMoJnVlYy0+cG9y
-dHNbaV0udXNiX2ZhbGxiYWNrKTsKKworCWlmICh1ZWMtPnJlZ2lzdGVyZWQpCiAJCXVjc2lfdW5y
-ZWdpc3Rlcih1ZWMtPnVjc2kpOwotCX0KIAogCWZvciAoaSA9IDA7IGkgPCB1ZWMtPm51bV9wb3J0
-czsgKytpKQogCQl0eXBlY19tdXhfcHV0KHVlYy0+cG9ydHNbaV0udHlwZWNfbXV4KTsKLS0gCjIu
-NTMuMAoK
+Armin Wolf <W_Armin@gmx.de> writes:
+
+>
+> Sorry for taking so long to respond, i totally forgot about this :/
+>
+> The patch looks good to me now so you can add:
+>
+> Reviewed-by: Armin Wolf <W_Armin@gmx.de>
+>
+> Please send a v6 version of the patch with the above tag an rebased on
+> top of for-next.=20
+>
+> Thanks,
+> Armin Wolf
+Thanks.  I've rebased and attached.
+
+
+From 583a8058bf5826e68ec6dd03d600fb0d865704f7 Mon Sep 17 00:00:00 2001
+From: Donjuanplatinum <donplat@barrensea.org>
+Date: Sat, 5 Dec 2026 11:21:24 +0800
+Subject: [PATCH] platform/x86: uniwill-laptop: Add support for MECHREVO WUJ=
+IE
+ Series 15 X Pro
+
+Add support for the MECHREVO WUJIE Series 15 X Pro (WUJIE
+Series-X5SP4NAG).
+
+Signed-off-by: Yifei Yao <donplat@barrensea.org>
+Reviewed-by: Armin Wolf <W_Armin@gmx.de>
+---
+ drivers/platform/x86/uniwill/uniwill-acpi.c | 23 +++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/drivers/platform/x86/uniwill/uniwill-acpi.c b/drivers/platform=
+/x86/uniwill/uniwill-acpi.c
+index e2a6a704e942..ca945f94fbe9 100644
+--- a/drivers/platform/x86/uniwill/uniwill-acpi.c
++++ b/drivers/platform/x86/uniwill/uniwill-acpi.c
+@@ -2797,6 +2797,20 @@ static struct uniwill_device_descriptor mechrevo_yil=
+ong15pro_descriptor __initda
+ 	.kbd_led_max_brightness =3D 4,
+ };
+=20
++static struct uniwill_device_descriptor mechrevo_wujie15xpro_descriptor __=
+initdata =3D {
++	.features =3D UNIWILL_FEATURE_FN_LOCK |
++		    UNIWILL_FEATURE_SUPER_KEY |
++		    UNIWILL_FEATURE_CPU_TEMP |
++		    UNIWILL_FEATURE_PRIMARY_FAN |
++		    UNIWILL_FEATURE_SECONDARY_FAN |
++		    UNIWILL_FEATURE_BATTERY_CHARGE_MODES |
++		    UNIWILL_FEATURE_KEYBOARD_BACKLIGHT |
++		    UNIWILL_FEATURE_AC_AUTO_BOOT |
++		    UNIWILL_FEATURE_USB_POWERSHARE,
++	.kbd_led_single_color =3D false,
++	.kbd_led_max_brightness =3D 4,
++};
++
+ static struct uniwill_device_descriptor mechrevo_jiaolong_series_x6xr55xk =
+__initdata =3D {
+ 	.features =3D UNIWILL_FEATURE_FN_LOCK |
+ 		    UNIWILL_FEATURE_SUPER_KEY |
+@@ -3166,6 +3180,15 @@ static const struct dmi_system_id uniwill_dmi_table[=
+] __initconst =3D {
+ 		},
+ 		.driver_data =3D &machenike_l16p_descriptor,
+ 	},
++	{
++		.ident =3D "MECHREVO WUJIE Series 15 X Pro",
++		.matches =3D {
++			DMI_MATCH(DMI_SYS_VENDOR, "MECHREVO"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "WUJIE Series-X5SP4NAG"),
++		},
++		.driver_data =3D &mechrevo_wujie15xpro_descriptor,
++	},
++
+ 	{
+ 		.ident =3D "MECHREVO Yilong15Pro",
+ 		.matches =3D {
+--=20
+2.56.0
+
+
+--=20
+Donjuanplatinum, Yifei Yao <donplat@barrensea.org>
+GPG: 1C9E EEE5 4C8E D5A8 3039  1C87 A9F6 8632 D259 40E6
+=E6=BB=A1=E5=A0=82=E5=85=AE=E7=BE=8E=E4=BA=BA =E5=BF=BD=E7=8B=AC=E4=B8=8E=
+=E4=BD=99=E5=85=AE=E7=9B=AE=E6=88=90
