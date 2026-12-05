@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.12.121.168
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441660;
-	b=M+kLnloSqfvcHpB3/3LDqx4JuIUgeAHjpD7pcaTklMduoxEvLY2iCOlNO24XrSQnald4
-	 U/Zw7SouSGYpS9HGb5p41sZ3i3OTkokacayPa5l2UXbPTZ5IoVukhPnO+BSBLCrfw6ip7
-	 LskNaPdWKyJiOqXlNjCbBvlxps93HrlfgLWRdEcwCaTq8jXKHCwMm+r9Jadl0D66x8ceP
-	 U7Ohg44ZauN2QT04iQ/1D1iiorOHBaiUISiuxxzHHmXt/d0F0rAn/+/IuewV2W7Fb0+P3
-	 JFOPOq7EVYG5LbK70lpO16Onvv8g1uyUaHdzyFGZvZts7ToMxmGnWqHlYQhaYJGFp4w==
+	t=1796451089;
+	b=wUbDtug0P3SjfhQ9CmWtg2LqRAj3pAAanBZgKeV90fTWvDul1CaY69oPgEt6g31Gr4Ri
+	 qzk3YIuhbO5/vL9JBnObbnQqMnX4FGW7Ei7+P67k1EV5duDRTFf7moDRb+z5H9IU6bMVo
+	 9FYFCAkbqOk9OZllH4f0EoAmV8SrH51lL3ceFEidkWvQW3VhJIrlfGoB2jx90v6jcBZu+
+	 YacNBr/yqB2ZxBRF+p2gTsVbQLQn6ehoi+RTy60nbaloQV3YIhlkBiIyh4N+XWuusLiZi
+	 fboJwCjqPsHGq43f0eqygm2jqZYKFPX6VCPoWKmMY3iSYK4KEdRLoZsTLw9XJMR9KAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441660;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LK9G9mzfZTFSSjo9R6tnq7s0Q9ZF4isnjA8Iz2yvppU=;
-	b=y4HSglpDYXnhdrHomW0qmeL51mSdfehWSJh9IRcDGUsnbSrPAKoeNnaQmAiph1riVCdi
-	 lpkunUA0T25KMIBsEI5DHkfuFyHr2X1ovrbLfI2yDMbxOTBbavpFrzZKsZYqfGGIivVIe
-	 m4V/ziFOnsCkxO32PHbVJoY4TA8U8O7qX4Yu6DwaPsMMMx2vYUwMarIB/+4UvLUA9OjV5
-	 d4yeJW980YzUGK9a0ubvDrb0GNGunlWBEpky+Xd/CvC1BN35yH2jjXNPn/1h56jnJFPK+
-	 owfX4y/MXCdOgKVFROvjsecX9hce9jP/EA8b4CM1vXeVOF/GniO/ZMaQEDeNBeug8/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796451089;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UdN7MsNwqz+dIOj3fIfRwnMPzytLuoXY/XpXNkN6hMw=;
+	b=LTfIPQmTzV5tItf6znZfNxhXHANcvvHOwLWQW14W278pCHxyHJqlUFL9Jo/4otnv1sij
+	 7fhh0s6pHEBEqCxlO6o/1fTO+TRtJTlnsiL6yL6KbQKmhKQ641lCREyp//JMcM8hrZ2Ej
+	 qqlH+j74rE5uzuKEffcOCTpj5w1RW3oWfVB7icSouuK/70ClC76uJAVX7Vm+6Kr+a0vvE
+	 OfjsrDrTHyoFVlMm2wm0DkryBkYlH5Eb5TSNSDYA03WI0QGfuWZJqfZodVH7kmmfXyF4g
+	 qCg4u5IqbYG3yS5LOvkJrTRxvzGoGBnuK8oUUz7+ZV9mDsdDwBIXsHdQOr6Ac35oWvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=barrensea.org;
-	spf=pass smtp.mailfrom=barrensea.org;
-	dkim=pass header.d=barrensea.org header.i=@barrensea.org header.a=rsa-sha256 header.s=mail header.b=gqhrRxag;
-	arc=none smtp.remote-ip=198.12.121.168
-Received: from mail.barrensea.org (mail.barrensea.org [198.12.121.168])
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=c7HETppH;
+	arc=none smtp.remote-ip=185.70.43.102
+Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00C9606A322;
-	Sat,  5 Dec 2026 03:34:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C00C9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=barrensea.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=barrensea.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF685606A32D;
+	Sat,  5 Dec 2026 06:11:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF685606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=barrensea.org header.i=@barrensea.org header.a=rsa-sha256 header.s=mail header.b=gqhrRxag
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=barrensea.org;
-	s=mail; t=1796441649;
-	bh=TK40oV4CM8UiGZ/ldXonJuNb4N0brAz7baw5fGv412M=;
-	h=From:To:Cc:Subject:In-Reply-To:References;
-	b=gqhrRxag6PX8scBGAnaPZS/mGntI21q2Zh4gaPD5du/uihFebZDcyJJN3xhwjxOd0
-	 AXiSc9faCvf8VMTkRwd0k5LTRHzGfl8OWxVfv8m2F7A1W7oA2LVwlPdyNixXb2SyIW
-	 8QWb3v4Ri4uNxTmeUm+ECbKefovq89HuEEyXytEcAXvgK/oKSBRxIomorGBs4yYA1X
-	 OzneOgPp2+/9cPch5nD4rEORNznFI0jfQrPArS4GI8nhgazeoz6u91K4fl7gMWqZmu
-	 dbT3JFkJtTlQGB+o0c0uLyGlsAo0b4HO/88AUH2Os29Fm6lZJ5gL+sV6RxbRSw30Ti
-	 HHlngjQweSzEA==
-From: Yifei Yao <donplat@barrensea.org>
-To: Armin Wolf <W_Armin@gmx.de>
-Cc: hansg@kernel.org,  ilpo.jarvinen@linux.intel.com,
-  platform-driver-x86@vger.kernel.org,
-  linux-kernel@vger.kernel.org,donplat@barrensea.org
-Subject: [PATCH v6] uniwill: Add support for MECHREVO WUJIE Series 15 X Pro
-In-Reply-To: <75dd6d6b-41b6-4da0-bb50-c82f397901a7@gmx.de>
-References: <87mrr1iejp.fsf@barrensea.org>
-	<75dd6d6b-41b6-4da0-bb50-c82f397901a7@gmx.de>
-Date: Sat, 05 Dec 2026 11:34:07 +0800
-Message-ID: <8733scv1sg.fsf_-_@barrensea.org>
+	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=c7HETppH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1796451086; x=1796710286;
+	bh=UdN7MsNwqz+dIOj3fIfRwnMPzytLuoXY/XpXNkN6hMw=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=c7HETppHbZHCzV3Qm/BNlfeCO4vyO+3A3yUdHx2//j4FN/YFZIUrkQPlzZ4Yap0NY
+	 96Kz4n8dVGGertQn9CRM9O+avUsR7os0qQPvjK98s8wPz0IQmKb7zaWMrz8z4UAh11
+	 CUDl0y1zBPslH9RUxMWthhe4G11skyO+2clsBScvmmv6emLrCxTYmjt5hv9m/AKR0Y
+	 Nd5ggCMQL93gyTXFghs45sJBuwi2sAsok1e1OyMwihJn6QeBmX/WvqIQDnOqL5E6Mq
+	 thakyXfjdCjvXoqEDqxc9gmsRg4fOIQI57jeG7nex0XJbTcl/dzRGvOXtElNlA4+p+
+	 VP4mPBsy2ISUQ==
+Date: Sat, 05 Dec 2026 06:11:18 +0000
+To: Sakari Ailus <sakari.ailus@linux.intel.com>
+From: Sergey Lebedev <lsa.uz@pm.me>
+Cc: Benjamin Mugnier <benjamin.mugnier@foss.st.com>, Sylvain Petinot <sylvain.petinot@foss.st.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Dan Scally <dan.scally@ideasonboard.com>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Peter Marshall <pm@petermarshall.ca>, George Neacsu <geocausa@gmail.com>, Hao Yao <hao.yao@intel.com>, Fernando Rimoli <fernandorimoli11@gmail.com>, Emfox Zhou <emfox@debian.org>, "D. Manresa" <dmanresa@gmail.com>, Jizhou Tong <fqwqf@fqwqf.xyz>, linux-media@vger.kernel.org, platform-driver-x86@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 0/6] media: Add the ST VD55G0 global shutter sensor
+Message-ID: <20261205061107.14640-1-lsa.uz@pm.me>
+In-Reply-To: <20261114095815.74012-1-lsa.uz@pm.me>
+References: <20261114095815.74012-1-lsa.uz@pm.me>
+Feedback-ID: 113843758:user:proton
+X-Pm-Message-ID: 6a7000312595d9c8dec060c47dddde45db2e263a
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -66,91 +67,15 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Armin Wolf <W_Armin@gmx.de> writes:
+Hi Sakari,
 
->
-> Sorry for taking so long to respond, i totally forgot about this :/
->
-> The patch looks good to me now so you can add:
->
-> Reviewed-by: Armin Wolf <W_Armin@gmx.de>
->
-> Please send a v6 version of the patch with the above tag an rebased on
-> top of for-next.=20
->
-> Thanks,
-> Armin Wolf
-Thanks.  I've rebased and attached.
+A gentle ping on v5. The fixup you asked for on 2/6 went out on 11-20;
+there have been no other comments.
 
+On media-committers next (fd568e1139cc), 2/6's MAINTAINERS hunk now
+conflicts with the sony-starvis line from 371d2cfa918; the rest
+applies. If a v6 with the fixup squashed in and that rebased is easier,
+I'll send one.
 
-From 583a8058bf5826e68ec6dd03d600fb0d865704f7 Mon Sep 17 00:00:00 2001
-From: Donjuanplatinum <donplat@barrensea.org>
-Date: Sat, 5 Dec 2026 11:21:24 +0800
-Subject: [PATCH] platform/x86: uniwill-laptop: Add support for MECHREVO WUJ=
-IE
- Series 15 X Pro
+Sergey
 
-Add support for the MECHREVO WUJIE Series 15 X Pro (WUJIE
-Series-X5SP4NAG).
-
-Signed-off-by: Yifei Yao <donplat@barrensea.org>
-Reviewed-by: Armin Wolf <W_Armin@gmx.de>
----
- drivers/platform/x86/uniwill/uniwill-acpi.c | 23 +++++++++++++++++++++
- 1 file changed, 23 insertions(+)
-
-diff --git a/drivers/platform/x86/uniwill/uniwill-acpi.c b/drivers/platform=
-/x86/uniwill/uniwill-acpi.c
-index e2a6a704e942..ca945f94fbe9 100644
---- a/drivers/platform/x86/uniwill/uniwill-acpi.c
-+++ b/drivers/platform/x86/uniwill/uniwill-acpi.c
-@@ -2797,6 +2797,20 @@ static struct uniwill_device_descriptor mechrevo_yil=
-ong15pro_descriptor __initda
- 	.kbd_led_max_brightness =3D 4,
- };
-=20
-+static struct uniwill_device_descriptor mechrevo_wujie15xpro_descriptor __=
-initdata =3D {
-+	.features =3D UNIWILL_FEATURE_FN_LOCK |
-+		    UNIWILL_FEATURE_SUPER_KEY |
-+		    UNIWILL_FEATURE_CPU_TEMP |
-+		    UNIWILL_FEATURE_PRIMARY_FAN |
-+		    UNIWILL_FEATURE_SECONDARY_FAN |
-+		    UNIWILL_FEATURE_BATTERY_CHARGE_MODES |
-+		    UNIWILL_FEATURE_KEYBOARD_BACKLIGHT |
-+		    UNIWILL_FEATURE_AC_AUTO_BOOT |
-+		    UNIWILL_FEATURE_USB_POWERSHARE,
-+	.kbd_led_single_color =3D false,
-+	.kbd_led_max_brightness =3D 4,
-+};
-+
- static struct uniwill_device_descriptor mechrevo_jiaolong_series_x6xr55xk =
-__initdata =3D {
- 	.features =3D UNIWILL_FEATURE_FN_LOCK |
- 		    UNIWILL_FEATURE_SUPER_KEY |
-@@ -3166,6 +3180,15 @@ static const struct dmi_system_id uniwill_dmi_table[=
-] __initconst =3D {
- 		},
- 		.driver_data =3D &machenike_l16p_descriptor,
- 	},
-+	{
-+		.ident =3D "MECHREVO WUJIE Series 15 X Pro",
-+		.matches =3D {
-+			DMI_MATCH(DMI_SYS_VENDOR, "MECHREVO"),
-+			DMI_EXACT_MATCH(DMI_BOARD_NAME, "WUJIE Series-X5SP4NAG"),
-+		},
-+		.driver_data =3D &mechrevo_wujie15xpro_descriptor,
-+	},
-+
- 	{
- 		.ident =3D "MECHREVO Yilong15Pro",
- 		.matches =3D {
---=20
-2.56.0
-
-
---=20
-Donjuanplatinum, Yifei Yao <donplat@barrensea.org>
-GPG: 1C9E EEE5 4C8E D5A8 3039  1C87 A9F6 8632 D259 40E6
-=E6=BB=A1=E5=A0=82=E5=85=AE=E7=BE=8E=E4=BA=BA =E5=BF=BD=E7=8B=AC=E4=B8=8E=
-=E4=BD=99=E5=85=AE=E7=9B=AE=E6=88=90
