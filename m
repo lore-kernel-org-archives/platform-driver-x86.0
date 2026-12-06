@@ -1,93 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598123;
-	b=ft1/IfovcPC5DepKirRGYF61UPhS+pkKIbcBBlBT1yYhQnHN6X/8TDFV6C69f/uwYBFj
-	 iz/NAOnf11ZNwct3zfMdS7fmczOOHNW9Y6KB4EkM060GO1Wnz31buhxrkHiaRekZWhsfj
-	 c+G9OOz0AfUVgMPfCqiblWrRGPLLzhtPTxutz9ojJJhL31V3fzVi9JBT4xnzcj7vvJAW0
-	 m+Tm9orDHZTrdotvW844Ed3TrIIojEAqnOIT7vchLApiWbeKYywYBAbehwzdQNrdZklFx
-	 iC6Bf9dIJMCLiO8NEvtxaJNcRWaVDn6lACSDBZcPd0qOImOy8ZPaBE+m5VQ+6vvaXaw==
+	t=1796598221;
+	b=S8PoochYzkNaDB77EfDbse9PGOArZSmewioh4jXJPMmaICHpcoU0CsCrrDAuLFGfr7fe
+	 aDmJVHZNUP1qtYFANSnZ4PgBR+BaeK21NZrQOk0J0BpIeCCqpZ+VTq8z55xg7xrKCqWBX
+	 lrZLND4MCjFcNHwkoJFcplHU0ewbKlpQCaqNoJvEl1a3jstwVJhDpBtZIhktvgn2ptVyi
+	 6WS6Mzi8QuBSfXHJMUtGFCVfvLrp0hkyGcKQ4QN/TJb65C1Zx0EOPcs1SdH6Gc5ErXmNC
+	 Vl2dPJyv/Sl/xQ8H0HX1xU6sPEQIaIYt/RBqyp6imqo6lDIKNDV/dj2XCGFV0nYfz9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598123;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-Mozilla-Identity-Key:
-	 X-Mozilla-Account-Key;
-	bh=sYMMAe2OTsZIFt55P3i+3JGprT74d6d0CmDR2KNr15o=;
-	b=P7I2caeqbp4dXnf66rMnU446Iru6+H8JaoersXKO4bmAllj4Akxs6G8IabYEMXv5gXnT
-	 ae+uQchTy0vrq9hstb63TQqaVDHPyBblEKWMJqIDu31CAWNDHTIB358EWgjvkHVTXM9Ir
-	 poMPYNvPZv9vV6LxVMUjTwQu6Pxp9SKIp3k72WudQiII4llwA69uGreVuaXxB6na3uNb4
-	 K3l1xQ30AnQYwja5+WBMQrznIeFWnD3UlJuoLLyh6ecIkQWqyacJ+5DtVYu6a1G/8LX6G
-	 Vr316CcIOW0cingdubc/52LmJBs0T0+9ykRZc+oy4+hkzt6ZDBQSaDY30pu2+LCCmxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598221;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted;
+	bh=dGGaWXH4PLAlJdSRCnYWOywy0xJMmamBaL5yDjl2kPA=;
+	b=QzuvsR7idQQfGE+grBZFYhchtR1GfAQP3CwLCarf5WB3n8t6brXb2pD0O0lqUZF/ZQI2
+	 GUkua/Uik9jLY0C1irbBHD5JZ9QjLThXJL6awY/lRPyb9ATnvNu8JToEt7iMIlqai7VFc
+	 IIcCBLmsIvS3nEKNSN6BGWNiewM9J/KUfq45fSjKXwsBPcG3kX+Z+nKYW/ctetpK/hpdn
+	 9WYkpONIjuiTLTmNis4TVvDmYOx4tZtj3VRfUI8Edg0p3rphmnfgoPQMSfmehYRK6MeTO
+	 NExcuP2COA+fxbwz7ji555JEilUmuw02VXHXFz2lxTKb7CneZ1OiUudupDoikhVP6Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BChrScDG;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=tjozwik.eu;
+	spf=pass smtp.mailfrom=tjozwik.eu;
+	dkim=pass header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail1 header.b=iYkEUKOL;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=aHW1MJI1;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF49F606A31F
-	for <platform-driver-x86@vger.kernel.org>; Sun,  6 Dec 2026 23:02:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF49F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0209B606A31F
+	for <platform-driver-x86@vger.kernel.org>; Sun,  6 Dec 2026 23:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0209B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tjozwik.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tjozwik.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BChrScDG
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b546061d58so6256991c88.1
-        for <platform-driver-x86@vger.kernel.org>; Sun, 06 Dec 2026 15:02:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796598122; x=1797202922; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sYMMAe2OTsZIFt55P3i+3JGprT74d6d0CmDR2KNr15o=;
-        b=BChrScDGUyrP/R0yYTDHGHsmJPazW/sK2iOJW2pggVng3TJWSJ95R/IpyW1f8MX5hQ
-         yuU8n4cRsjP5V7QFwF3bGSHKVxxMwnzL/lQ0Bgtaq0TW+Vc7Eqgaw+I8pxlflVY7zKTo
-         bBPTB+nI3qhbkceAojGQ/5UPHIMJElWKK+r4Ww8zFagOj0xv/McuVaUfdOfVbbj9aau8
-         F95QlVo3HVuiWokA/rSSvKy2xNPsNqUG17MC8hrcH+3huxek7Pw/BXrMz28zAzvNks/Y
-         1ww/CBQWwE4h/kNTv5czd7y5q3zCs0nNY8tHEBy0kemrNSBkaOGReN+WQWSGyTBHH/XX
-         sSEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598122; x=1797202922;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sYMMAe2OTsZIFt55P3i+3JGprT74d6d0CmDR2KNr15o=;
-        b=sAdX2rw/r4T8wA7QgXWwCqCqXndKrFABK93YcwOSv+prYdffKmjvzPgOPxA9fl107m
-         lD5YkbGEQJQ7B7VCvO+ViJi1FWKC9bqD+wdp4j6SKhcXLCnW7m7VxRAomdr+/aexNmg8
-         p2Exar6t/YwvFy+lGn5eqwofTFJ14G9xXU60y8V3QR5xZv+hUFMJElWXCgcvPkN14JCo
-         AZa6NEYigCZfL3trKcgLw6s7d3+woDiAmyqlcyx6bAMaRakiTUtf2PxYhKDuwI4dP32s
-         WT9MFjVBWnP4iOZ9qtuj45wsSWe84i8HC3Wbq/5s0kSRehmjukF+U5gIMTEOkBoeY9oK
-         hRQw==
-X-Forwarded-Encrypted: i=1; AL+hErEqNjG4Umi7JId/RU2V6WBTO7046Jca72GVpNjjO2wCNjsOeJjBv3APEf6nL3dwQbS4BRI1/rhhmOjyf+9Fw29gva1F@vger.kernel.org
-X-Gm-Message-State: APuU4Z9zqCkfoTj0hiq9DNWfq0VYYGPJ5r+1Zae+A+h8k/WWxsqkkEfl
-	wF/mM7W3zP4Fqv4c+n64e9xEbkxIvC7ryrI9+bx8P/QI1Q09jAVZujVz
-X-Gm-Gg: AZFdTZdyuffY0QV0Ng7yB7qcFqlL16vCzx4ieise2yl32kITZmr8wIVM+nkO7X8qvV5
-	79INdYQP68nGwiiSWz8oVo/u8DZnHLk5nEnzHzlfP5V8a45xYPaBOUVmocehH/BOhOGMRR5iqhD
-	cdAVvn1EXfxQ20dhAoM2rHr+sZ/KbwKOqIKzXeCPGYGOQ2Pt8kQnjkwMKrQbCl9ya4aa5X5efD7
-	H/apna2HumxPXxBB5UpnusDXvATutTOfUoz+30GhdS7EhdvDnLVAiz2gTICo7bwN5g6xJZA/TX2
-	p9r2CIg+nxU/oGAymZTtedy0QOUBQT0I8kE05MXGKfe76mykzsuRUBPaagSQZ0K9vvtpj6EFKi4
-	kdaYywbv8hyQpf0yTYzk7Mr/85+903eufLL/Ng2M0kpG+L/1V9ML0M6iSFfE5fcTTdhTsCv1B+P
-	khon81Wd3nQwKCuKYHhQ3bnKu8Q8Tdcm7OaBXoMwOTIPwXxmFY78z9fyLlqQz6mGkwX+7SQa3zA
-	r+CsXrXRLv1r1+Wusk8Pzhnn+kusZyaHIGf5LhgBDT+t9tFsFs6AFQ3hMA0APPQatx2xQoav/+N
-	tqHucfTCS1H4hNJ07yRcOaFJwDttyuR0tHa6wHozM8h64S6DUH+nk2frAKugKmBw7ze/NI5rJwc
-	E7l2yK551yA==
-X-Received: by 2002:a05:7022:7f0e:b0:1b3:b3de:9232 with SMTP id a92af1059eb24-1b5d70ccbdcmr8339329c88.9.1796598121943;
-        Sun, 06 Dec 2026 15:02:01 -0800 (PST)
-Received: from ?IPV6:2607:f598:b3da:290:e468:4155:5271:1f1f? ([2607:f598:b3da:290:e468:4155:5271:1f1f])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm29302439c88.9.2026.12.06.15.02.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 15:02:01 -0800 (PST)
-From: Bozhen Peng <bozhenpeng93@gmail.com>
-To: Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>, Mingyou Chen <qby140326@gmail.com>, Ilya Gladyshev <ilya.gladyshev@linux.dev>
-Cc: Hans de Goede <hansg@kernel.org>, Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v5 0/4] platform/x86: bitland-mifs-wmi: Support WUJIE15 PRO HPT
-Date: Sun, 06 Dec 2026 14:57:28 -0800
-Message-ID: <1877df10-8cce-426e-942a-789de5f65f80@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail1 header.b=iYkEUKOL;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=aHW1MJI1
+DKIM-Signature: a=rsa-sha256; b=iYkEUKOL0bdRwzPNUdnHrYZoUpBwGQy5GqW9AozXVYtY9vAsW6ubzXtr33ADREXUlxw5urDWny6GpImGkGk8ripKRsrGUI6VBcuasQDiVMejIbkubzxYzsRTCWd2WuUeBb3gTs/Iuxh1as1k1R91pY/SUQmBihplplSfopkfxBXx/26PrwOmYYuTgCQhHSof9FlS6KKhVv7eFrsXr+0dzfYn+oWDyfZoak1qggGFro9i1qEPbwJh9WUFUvXWmdyrz+wvCwCjJr205+c5SgkN2dGpWQo9cPfhUBgt2BMcbHhdXiKfWmA9fxK3CdXo0nVaB0GV5UHH1Wu1pi8azdd/uQ==; s=purelymail1; d=tjozwik.eu; v=1; bh=sMFnops8IhydZXI50gBLK5Ym42ZImCrhypamCwmxVS4=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=aHW1MJI198DPwL18WCKtNU8N2UwchAlFOVB1ML/V94zE6SLfSa+L1YWhCBvu71ZUFc6ywzpjMjfZy95hfhzGcLWi3huVLkrmfKWXs/F1deReoLoVG/KYWkOny9fqGTxllVKS2Yvx4ty8pHWugBJp5ysCUDo5FhB/VkM/24xiY0HdU02J6w1gJAh08LKUBi/2e00cBDFkJcMFx6e1M+YbHh6Rquz0rHi97rlnnGH2jnIw+Ku1bWWWLIKY5e89ITw8GddFTV5NcecjrVOsLZKmKDdDAgmYht7bPAeLq5W9utatg/jWIr3XHlnCGXIK361nyOjuZXLgtzFEhE34C9OvYw==; s=purelymail1; d=purelymail.com; v=1; bh=sMFnops8IhydZXI50gBLK5Ym42ZImCrhypamCwmxVS4=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1868138:1540:null:purelymail
+X-Pm-Original-To: platform-driver-x86@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1802503796;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sun, 06 Dec 2026 23:03:17 +0000 (UTC)
+From: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Cc: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Daniel Gibson <daniel@gibson.sh>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted s2idle entry
+Date: Mon,  7 Dec 2026 00:00:56 +0100
+Message-ID: <20261206230214.67295-1-tj@tjozwik.eu>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -97,8 +69,161 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mozilla-Identity-Key: id1
-X-Mozilla-Account-Key: account1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 
-I'm resending just the cover letter to fix the threading. Thunderbird
-changed its Message-ID on send; patches 1/4 to 4/4 are unchanged.
+Since commit 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate
+cycles with metrics table"), amd_pmc_s2idle_check() sleeps for 2.5s on
+every intermediate wakeup.
+
+A wakeup event that arrives during that delay, such as an EC SCI, makes
+s2idle_enter() bail out without entering a HW sleep cycle. After the EC
+event has been handled, s2idle_loop() calls amd_pmc_s2idle_check() again,
+which delays again. If the EC raises SCIs more often than every 2.5s
+while the system is awake, this repeats until the next real wakeup, and
+the system never gets back into HW sleep.
+
+This happens on an Acer Aspire A14-61M (Krackan), whose EC keeps sending
+UCSI notifications about every 0.6s. Since the above commit, suspend
+there no longer reaches HW sleep after the first intermediate wakeup,
+the fans keep spinning, and amd_pmc reports "Last suspend didn't reach
+deepest state" on resume.
+
+No HW sleep cycle happens between a check that returns with a wakeup
+already pending and the next check, so the time since the last HW sleep
+cycle has already been covered by the previous check. Record whether a
+wakeup is pending at the end of amd_pmc_s2idle_check() and skip the
+delay in the next check in that case. Every intermediate wakeup that can
+follow a HW sleep cycle is still delayed.
+
+Fixes: 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate cycles w=
+ith metrics table")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tomasz J=C3=B3=C5=BAwik <tj@tjozwik.eu>
+---
+Notes:
+- Tested on v7.3.7 (Fedora 7.3.7-300.fc45) on the Acer above, while the
+  EC was sending SCIs every ~0.6s. Three suspends of 399s, 1108s and 69s
+  spent 398.6s, 1106.9s and 68.5s in HW sleep, with no "didn't reach
+  deepest state" warning. The first two ran an earlier version of this
+  patch without the reset in amd_pmc_s2idle_prepare().
+- With pm_debug_messages, they had 1, 5 and 1 intermediate wakeups from
+  EC SCIs right after entry. In 5 of them, the SCI was already pending
+  when the previous check returned, so there was no delay. Twice the SCI
+  came in only after the previous check had returned, and the next check
+  delayed by 2.5s. Another SCI arrived during each of these delays, so
+  the check after it didn't delay, and the system got back into HW
+  sleep. Without this patch, that check delays again, and with SCIs
+  every ~0.6s so does every following one.
+- Ubuntu lists 0c2c928ea7d3 as the fix for resume hangs with a
+  Thunderbolt dock plugged in during s2idle (LP: #2168944). I couldn't
+  test that case. This patch keeps the delay for every intermediate
+  wakeup that can follow a HW sleep cycle.
+- pm_wakeup_pending() has a side effect while userspace uses
+  /sys/power/wakeup_count: the first call that sees a new wakeup event
+  clears events_check_enabled. If such an event arrives during the
+  delay, the call added here consumes it instead of s2idle_enter().
+  Such an event doesn't resume the system without this patch either:
+  s2idle_enter() bails out once, and acpi_s2idle_wake() doesn't see it
+  anymore. With this patch, the HW sleep cycle is entered right away
+  instead, and the next intermediate wakeup isn't delayed. Checking only
+  pm_abort_suspend would avoid that, but needs a new helper in the PM
+  core. I can add one if preferred.
+
+ drivers/platform/x86/amd/pmc/pmc.c | 32 ++++++++++++++++++++++++++++--
+ drivers/platform/x86/amd/pmc/pmc.h |  1 +
+ 2 files changed, 31 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/=
+pmc/pmc.c
+index 67731cd7c02b..7a6a9539030c 100644
+--- a/drivers/platform/x86/amd/pmc/pmc.c
++++ b/drivers/platform/x86/amd/pmc/pmc.c
+@@ -703,6 +703,26 @@ static int amd_pmc_verify_czn_rtc(struct amd_pmc_dev *=
+pdev, u32 *arg)
+ =09return rc;
+ }
+=20
++static bool amd_pmc_intermediate_wakeup_need_delay(struct amd_pmc_dev *pde=
+v)
++{
++=09/*
++=09 * Starting a new HW sleep cycle right after waking from one
++=09 * can cause electrical problems triggering the over voltage protection=
+.
++=09 * That is avoided by delaying the next suspend a bit, see also
++=09 * https://lore.kernel.org/all/20250414162446.3853194-1-superm1@kernel.=
+org/
++=09 *
++=09 * The first check of a suspend doesn't follow a HW sleep cycle. Neithe=
+r
++=09 * does a check after a wakeup that was already pending when the
++=09 * previous check returned: s2idle_enter() bailed out without entering =
+a
++=09 * HW sleep cycle then, and the previous check already covered the time
++=09 * since the last one. Delaying again in that case would keep the syste=
+m
++=09 * out of HW sleep entirely if wakeup events (e.g. EC SCIs) arrive more
++=09 * often than the delay.
++=09 */
++=09return !pdev->is_first_check_after_suspend &&
++=09       !pdev->wakeup_pending_after_check;
++}
++
+ static bool amd_pmc_want_suspend_delay(struct amd_pmc_dev *pdev)
+ {
+ =09/*
+@@ -762,8 +782,9 @@ static void amd_pmc_s2idle_prepare(void)
+ =09int rc;
+ =09u32 arg =3D 1;
+=20
+-=09/* Reset this variable because this is a fresh suspend */
++=09/* Reset these variables because this is a fresh suspend */
+ =09pdev->is_first_check_after_suspend =3D true;
++=09pdev->wakeup_pending_after_check =3D false;
+=20
+ =09/* Reset and Start SMU logging - to monitor the s0i3 stats */
+ =09amd_pmc_setup_smu_logging(pdev);
+@@ -793,7 +814,7 @@ static void amd_pmc_s2idle_check(void)
+ =09struct amd_pmc_dev *pdev =3D &pmc;
+ =09int rc;
+=20
+-=09if (!pdev->is_first_check_after_suspend ||
++=09if (amd_pmc_intermediate_wakeup_need_delay(pdev) ||
+ =09    amd_pmc_want_suspend_delay(pdev))
+ =09=09msleep(2500);
+=20
+@@ -806,6 +827,13 @@ static void amd_pmc_s2idle_check(void)
+=20
+ =09/* remember that first check after suspend is done (until next prepare)=
+ */
+ =09pdev->is_first_check_after_suspend =3D false;
++
++=09/*
++=09 * A wakeup event that is already pending here (e.g. one that arrived
++=09 * during the delay above) makes s2idle_enter() bail out without
++=09 * entering a HW sleep cycle.
++=09 */
++=09pdev->wakeup_pending_after_check =3D pm_wakeup_pending();
+ }
+=20
+ static int amd_pmc_dump_data(struct amd_pmc_dev *pdev)
+diff --git a/drivers/platform/x86/amd/pmc/pmc.h b/drivers/platform/x86/amd/=
+pmc/pmc.h
+index 4633abf2cca1..f18d78b19c12 100644
+--- a/drivers/platform/x86/amd/pmc/pmc.h
++++ b/drivers/platform/x86/amd/pmc/pmc.h
+@@ -137,6 +137,7 @@ struct amd_pmc_dev {
+ =09struct quirk_entry *quirks;
+ =09bool disable_8042_wakeup;
+ =09bool is_first_check_after_suspend;
++=09bool wakeup_pending_after_check;
+ =09struct amd_mp2_dev *mp2;
+ =09struct stb_arg stb_arg;
+ =09const struct amd_pmc_cpu_info *cpu_info;
+
+base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
+--=20
+2.56.1
+
