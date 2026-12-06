@@ -1,65 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598221;
-	b=S8PoochYzkNaDB77EfDbse9PGOArZSmewioh4jXJPMmaICHpcoU0CsCrrDAuLFGfr7fe
-	 aDmJVHZNUP1qtYFANSnZ4PgBR+BaeK21NZrQOk0J0BpIeCCqpZ+VTq8z55xg7xrKCqWBX
-	 lrZLND4MCjFcNHwkoJFcplHU0ewbKlpQCaqNoJvEl1a3jstwVJhDpBtZIhktvgn2ptVyi
-	 6WS6Mzi8QuBSfXHJMUtGFCVfvLrp0hkyGcKQ4QN/TJb65C1Zx0EOPcs1SdH6Gc5ErXmNC
-	 Vl2dPJyv/Sl/xQ8H0HX1xU6sPEQIaIYt/RBqyp6imqo6lDIKNDV/dj2XCGFV0nYfz9Q==
+	t=1796598762;
+	b=xk0HejH0yI4Ez1yNkAggL+ft0KJyWELJ9vhx7Bgotc/99oemv6/cqW7YL+tsFZhLKdVf
+	 S0e/t0UGXzB2mrDnpuvn7QCzIATF9jSLisjW9z5qrWpMQIslXPiuUF4tMQgvwGComwgiN
+	 WVF3+55MpuKd3V3pJFfriSEfX9tuZALkZuNJc75ov3uZqtiHu8RfT1kyv+LqV/crH6c38
+	 wjUTxKUxNhRRgMVbS2h1h/Rd25DkXmeA0L0xem6/YpJRQphQ9jA+FNZO49IpOsbC+TYHJ
+	 eHXkVfoxKLVePPMGxa+ZCAnFdrdKI0SLxvBwH+pEipDlbzGZj5r/q7vGbAorDqQtEgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598221;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted;
-	bh=dGGaWXH4PLAlJdSRCnYWOywy0xJMmamBaL5yDjl2kPA=;
-	b=QzuvsR7idQQfGE+grBZFYhchtR1GfAQP3CwLCarf5WB3n8t6brXb2pD0O0lqUZF/ZQI2
-	 GUkua/Uik9jLY0C1irbBHD5JZ9QjLThXJL6awY/lRPyb9ATnvNu8JToEt7iMIlqai7VFc
-	 IIcCBLmsIvS3nEKNSN6BGWNiewM9J/KUfq45fSjKXwsBPcG3kX+Z+nKYW/ctetpK/hpdn
-	 9WYkpONIjuiTLTmNis4TVvDmYOx4tZtj3VRfUI8Edg0p3rphmnfgoPQMSfmehYRK6MeTO
-	 NExcuP2COA+fxbwz7ji555JEilUmuw02VXHXFz2lxTKb7CneZ1OiUudupDoikhVP6Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598762;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
+	b=txig55pZceaLmpBWHb/kfk3RJWUQ6nVdO6S3yeWqSoWCYvh8fzHwe7vwXvGa0UHdaWvL
+	 CSYSNJ5TbPdmWgTKnBnz1O5tbEVY5sfuV3sO8+6/UayVkWsnPN5eSWNR31XlPHlZoroZH
+	 hLsDWTxs4KpWHu73uV3WWLIfJ29y5Qg8ZP++T1dlPBS5vS5w5rS+Qwp/NhnEyjROMQmkL
+	 fXUP81Jjcq8z0AJIctA2j170qLx1gmLNi9cow5/0N53IwP2ylZ7UgYab7ZUPrCxOQgWeG
+	 PQkdeLafEQQJE+uiXJUAqNszdoDDmXUXsZJMpDvaGCKx4lu8D4kHfqA7iu4HaILIcEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tjozwik.eu;
-	spf=pass smtp.mailfrom=tjozwik.eu;
-	dkim=pass header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail1 header.b=iYkEUKOL;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=aHW1MJI1;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0209B606A31F
-	for <platform-driver-x86@vger.kernel.org>; Sun,  6 Dec 2026 23:03:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0209B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tjozwik.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tjozwik.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6D0606A31F;
+	Sun,  6 Dec 2026 23:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail1 header.b=iYkEUKOL;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=aHW1MJI1
-DKIM-Signature: a=rsa-sha256; b=iYkEUKOL0bdRwzPNUdnHrYZoUpBwGQy5GqW9AozXVYtY9vAsW6ubzXtr33ADREXUlxw5urDWny6GpImGkGk8ripKRsrGUI6VBcuasQDiVMejIbkubzxYzsRTCWd2WuUeBb3gTs/Iuxh1as1k1R91pY/SUQmBihplplSfopkfxBXx/26PrwOmYYuTgCQhHSof9FlS6KKhVv7eFrsXr+0dzfYn+oWDyfZoak1qggGFro9i1qEPbwJh9WUFUvXWmdyrz+wvCwCjJr205+c5SgkN2dGpWQo9cPfhUBgt2BMcbHhdXiKfWmA9fxK3CdXo0nVaB0GV5UHH1Wu1pi8azdd/uQ==; s=purelymail1; d=tjozwik.eu; v=1; bh=sMFnops8IhydZXI50gBLK5Ym42ZImCrhypamCwmxVS4=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=aHW1MJI198DPwL18WCKtNU8N2UwchAlFOVB1ML/V94zE6SLfSa+L1YWhCBvu71ZUFc6ywzpjMjfZy95hfhzGcLWi3huVLkrmfKWXs/F1deReoLoVG/KYWkOny9fqGTxllVKS2Yvx4ty8pHWugBJp5ysCUDo5FhB/VkM/24xiY0HdU02J6w1gJAh08LKUBi/2e00cBDFkJcMFx6e1M+YbHh6Rquz0rHi97rlnnGH2jnIw+Ku1bWWWLIKY5e89ITw8GddFTV5NcecjrVOsLZKmKDdDAgmYht7bPAeLq5W9utatg/jWIr3XHlnCGXIK361nyOjuZXLgtzFEhE34C9OvYw==; s=purelymail1; d=purelymail.com; v=1; bh=sMFnops8IhydZXI50gBLK5Ym42ZImCrhypamCwmxVS4=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1868138:1540:null:purelymail
-X-Pm-Original-To: platform-driver-x86@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1802503796;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 06 Dec 2026 23:03:17 +0000 (UTC)
-From: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Cc: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Daniel Gibson <daniel@gibson.sh>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted s2idle entry
-Date: Mon,  7 Dec 2026 00:00:56 +0100
-Message-ID: <20261206230214.67295-1-tj@tjozwik.eu>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F33D1F0092B;
+	Sun,  6 Dec 2026 23:12:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796598762;
+	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=jk3WU6OM9o5/nutW6Nexi98tuQke6xXyjNqW/cATRWn6q7u9K/C5uvQLKeBYUoD9/
+	 Om2bgpyvYnaHPT6xlbpZofCbKHbkXqQCp4qDdnOiVNCQz2UGz8iqrFsD4pM+CVJP0m
+	 8PtSQ5+LiB4XwI8r8PqP5gRY6Qn/Hiw0CjxTqn6RPbAPBEv7M1p4MlzfP2SbEm3AsN
+	 IhZyaYJQinq9RPEASdWRD/4OgWLu60o4GWHP7xXQM3FcdnENAaxbxclKCDjkxLLS7f
+	 Aikyu6KYv+NxKY9krS58kdHplIgr5WXCV/24cFS8dLtpyrJ7J4ixJBhg+i+uyreeCL
+	 6tVL+yTdZuKoA==
+Date: Sun, 6 Dec 2026 23:12:29 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas
+ <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+ <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
+ <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
+ <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
+ <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau
+ <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Guenter Roeck
+ <linux@roeck-us.net>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Ilpo
+ =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Sebastian Reichel
+ <sre@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Wim
+ Van Sebroeck <wim@linux-watchdog.org>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
+ <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>, James Morris
+ <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
+Message-ID: <20261206231229.17e0a8b6@jic23-hlaptop>
+In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+	<20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -69,161 +86,74 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Since commit 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate
-cycles with metrics table"), amd_pmc_s2idle_check() sleeps for 2.5s on
-every intermediate wakeup.
+On Fri,  4 Dec 2026 08:12:47 -0500
+Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
 
-A wakeup event that arrives during that delay, such as an EC SCI, makes
-s2idle_enter() bail out without entering a HW sleep cycle. After the EC
-event has been handled, s2idle_loop() calls amd_pmc_s2idle_check() again,
-which delays again. If the EC raises SCIs more often than every 2.5s
-while the system is awake, this repeats until the next real wakeup, and
-the system never gets back into HW sleep.
+> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
+> work correctly on T2 Macs, so the clock from the SMC is
+> used instead.
+> 
+> On these machines the time offset is kept in the SMC instead
+> of NVMEM, and the clock rate is read from the SMC too.
+> 
+> Tested-by: Aditya Garg <aditya.garg@linux.dev>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-This happens on an Acer Aspire A14-61M (Krackan), whose EC keeps sending
-UCSI notifications about every 0.6s. Since the above commit, suspend
-there no longer reaches HW sleep after the first intermediate wakeup,
-the fans keep spinning, and amd_pmc reports "Last suspend didn't reach
-deepest state" on resume.
+One small comment below.
 
-No HW sleep cycle happens between a check that returns with a wakeup
-already pending and the next check, so the time since the last HW sleep
-cycle has already been covered by the previous check. Record whether a
-wakeup is pending at the end of amd_pmc_s2idle_check() and skip the
-delay in the next check in that case. Every intermediate wakeup that can
-follow a HW sleep cycle is still delayed.
+> ---
+>  drivers/rtc/rtc-macsmc.c | 132 +++++++++++++++++++++++++++++++++------
+>  1 file changed, 112 insertions(+), 20 deletions(-)
+> 
+> diff --git a/drivers/rtc/rtc-macsmc.c b/drivers/rtc/rtc-macsmc.c
+> index 8fe883066..900a46339 100644
+> --- a/drivers/rtc/rtc-macsmc.c
+> +++ b/drivers/rtc/rtc-macsmc.c
 
-Fixes: 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate cycles w=
-ith metrics table")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tomasz J=C3=B3=C5=BAwik <tj@tjozwik.eu>
----
-Notes:
-- Tested on v7.3.7 (Fedora 7.3.7-300.fc45) on the Acer above, while the
-  EC was sending SCIs every ~0.6s. Three suspends of 399s, 1108s and 69s
-  spent 398.6s, 1106.9s and 68.5s in HW sleep, with no "didn't reach
-  deepest state" warning. The first two ran an earlier version of this
-  patch without the reset in amd_pmc_s2idle_prepare().
-- With pm_debug_messages, they had 1, 5 and 1 intermediate wakeups from
-  EC SCIs right after entry. In 5 of them, the SCI was already pending
-  when the previous check returned, so there was no delay. Twice the SCI
-  came in only after the previous check had returned, and the next check
-  delayed by 2.5s. Another SCI arrived during each of these delays, so
-  the check after it didn't delay, and the system got back into HW
-  sleep. Without this patch, that check delays again, and with SCIs
-  every ~0.6s so does every following one.
-- Ubuntu lists 0c2c928ea7d3 as the fix for resume hangs with a
-  Thunderbolt dock plugged in during s2idle (LP: #2168944). I couldn't
-  test that case. This patch keeps the delay for every intermediate
-  wakeup that can follow a HW sleep cycle.
-- pm_wakeup_pending() has a side effect while userspace uses
-  /sys/power/wakeup_count: the first call that sees a new wakeup event
-  clears events_check_enabled. If such an event arrives during the
-  delay, the call added here consumes it instead of s2idle_enter().
-  Such an event doesn't resume the system without this patch either:
-  s2idle_enter() bails out once, and acpi_s2idle_wake() doesn't see it
-  anymore. With this patch, the HW sleep cycle is entered right away
-  instead, and the next intermediate wakeup isn't delayed. Checking only
-  pm_abort_suspend would avoid that, but needs a new helper in the PM
-  core. I can add one if preferred.
+> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
+> +{
+> +	u64 request = 0xffffffffffffULL;
+> +	u64 response = 0;
+> +	int i, j, ret;
+> +
+> +	for (i = 0; i < 4; i++) {
+FWIW it is now generally considered fine to do
+	for (unsigned int i = 0; i < 4; i++)
+in kernel code to keep the scope of index variables tighter.
 
- drivers/platform/x86/amd/pmc/pmc.c | 32 ++++++++++++++++++++++++++++--
- drivers/platform/x86/amd/pmc/pmc.h |  1 +
- 2 files changed, 31 insertions(+), 2 deletions(-)
+> +		for (j = 0; j < 40; j++) {
 
-diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/=
-pmc/pmc.c
-index 67731cd7c02b..7a6a9539030c 100644
---- a/drivers/platform/x86/amd/pmc/pmc.c
-+++ b/drivers/platform/x86/amd/pmc/pmc.c
-@@ -703,6 +703,26 @@ static int amd_pmc_verify_czn_rtc(struct amd_pmc_dev *=
-pdev, u32 *arg)
- =09return rc;
- }
-=20
-+static bool amd_pmc_intermediate_wakeup_need_delay(struct amd_pmc_dev *pde=
-v)
-+{
-+=09/*
-+=09 * Starting a new HW sleep cycle right after waking from one
-+=09 * can cause electrical problems triggering the over voltage protection=
-.
-+=09 * That is avoided by delaying the next suspend a bit, see also
-+=09 * https://lore.kernel.org/all/20250414162446.3853194-1-superm1@kernel.=
-org/
-+=09 *
-+=09 * The first check of a suspend doesn't follow a HW sleep cycle. Neithe=
-r
-+=09 * does a check after a wakeup that was already pending when the
-+=09 * previous check returned: s2idle_enter() bailed out without entering =
-a
-+=09 * HW sleep cycle then, and the previous check already covered the time
-+=09 * since the last one. Delaying again in that case would keep the syste=
-m
-+=09 * out of HW sleep entirely if wakeup events (e.g. EC SCIs) arrive more
-+=09 * often than the delay.
-+=09 */
-+=09return !pdev->is_first_check_after_suspend &&
-+=09       !pdev->wakeup_pending_after_check;
-+}
-+
- static bool amd_pmc_want_suspend_delay(struct amd_pmc_dev *pdev)
- {
- =09/*
-@@ -762,8 +782,9 @@ static void amd_pmc_s2idle_prepare(void)
- =09int rc;
- =09u32 arg =3D 1;
-=20
--=09/* Reset this variable because this is a fresh suspend */
-+=09/* Reset these variables because this is a fresh suspend */
- =09pdev->is_first_check_after_suspend =3D true;
-+=09pdev->wakeup_pending_after_check =3D false;
-=20
- =09/* Reset and Start SMU logging - to monitor the s0i3 stats */
- =09amd_pmc_setup_smu_logging(pdev);
-@@ -793,7 +814,7 @@ static void amd_pmc_s2idle_check(void)
- =09struct amd_pmc_dev *pdev =3D &pmc;
- =09int rc;
-=20
--=09if (!pdev->is_first_check_after_suspend ||
-+=09if (amd_pmc_intermediate_wakeup_need_delay(pdev) ||
- =09    amd_pmc_want_suspend_delay(pdev))
- =09=09msleep(2500);
-=20
-@@ -806,6 +827,13 @@ static void amd_pmc_s2idle_check(void)
-=20
- =09/* remember that first check after suspend is done (until next prepare)=
- */
- =09pdev->is_first_check_after_suspend =3D false;
-+
-+=09/*
-+=09 * A wakeup event that is already pending here (e.g. one that arrived
-+=09 * during the delay above) makes s2idle_enter() bail out without
-+=09 * entering a HW sleep cycle.
-+=09 */
-+=09pdev->wakeup_pending_after_check =3D pm_wakeup_pending();
- }
-=20
- static int amd_pmc_dump_data(struct amd_pmc_dev *pdev)
-diff --git a/drivers/platform/x86/amd/pmc/pmc.h b/drivers/platform/x86/amd/=
-pmc/pmc.h
-index 4633abf2cca1..f18d78b19c12 100644
---- a/drivers/platform/x86/amd/pmc/pmc.h
-+++ b/drivers/platform/x86/amd/pmc/pmc.h
-@@ -137,6 +137,7 @@ struct amd_pmc_dev {
- =09struct quirk_entry *quirks;
- =09bool disable_8042_wakeup;
- =09bool is_first_check_after_suspend;
-+=09bool wakeup_pending_after_check;
- =09struct amd_mp2_dev *mp2;
- =09struct stb_arg stb_arg;
- =09const struct amd_pmc_cpu_info *cpu_info;
+I'd do that here as well so it is clear this j is locally scoped.
+Ideally add any info you have on why 40 times.
 
-base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
---=20
-2.56.1
+> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
+> +			if (ret == RTC_BYTES)
+> +				break;
+> +		}
+> +		if (ret != RTC_BYTES)
+> +			continue;
+> +
+> +		msleep(20);
+> +
+> +		for (j = 0; j < 20; j++) {
+> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
+> +			if (ret == RTC_BYTES) {
+> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
+> +					return -EAGAIN;
+> +
+> +				if (response != 0xffffffffffffULL) {
+> +					*ctr = response;
+> +					return RTC_BYTES;
+> +				}
+> +			}
+> +			fsleep(1000);
+> +		}
+> +	}
+> +
+> +	return -EIO;
+> +}
+
 
