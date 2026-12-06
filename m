@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796579663;
-	b=Y+YzZxLdYxA+HpAXXfjyvncyhdzOCMCl15cHJhhNYUmNVjz3AFqoSfsC5HS0+G6AQSeg
-	 n42/JrsUXW2qHtlRpmLwlp7/ShjoYniyZw2zqF/XdwJerZ+pp+H58zpOKH9XJri1e5FMG
-	 XQrtRQUIEFcllmjcCa6MUTrHWsclulw/CnQIdoqYzeBlM3TOJ9YBXbJdqzEU1+XUOCjN6
-	 E1fhUwdVUosbHfBcitJtYpUvAsAPkpHlgMtjHCb+WZijbxIMq1cyEUFhhc/1JSymtaZT4
-	 lrj5uWMC2b6pGF73Z+IObjzDb7WeAifLIYjH0Pcf4DVUjYTArJeRw57/Zgclj+ncMFA==
+	t=1796590745;
+	b=EVUnTRqTux+jHa7D7oTxF7aPyMROiaFSnCobnohfM7sCnpFuraT5KXPIjUS/hNC1EDI7
+	 +nWDAB5RkZeOn0mwi0EzoQPysxvFheWbtEgy9PpxLODmMUa1BTYIJi0JLU6At/SXkr9jF
+	 Auvff0kXimImZUKW2utkKUBsB+h5Nr5SpJGjUjy2gSBfGZ3z8ap4F073V4oWDw/+84IoZ
+	 8Fw7kL0E9OzcvVMrTn972mO6QsHUZf4IiiowtMG5XDorZqamdbEvZGOjQoBp5kwWQnHaB
+	 nYDceuB0j2NJfBKVJt2fwdWA1Bag9b+suStCudlPQul7D+0G8tzGr65sEX6F1MuQuNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796579663;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=Ja9qxFMQ7Y/TJXDuLjy0IP8AF0oZLKFy42403myyySg=;
-	b=GJUUNIUCQkso8sqIoM/uRT1sjO9oIf/HkUMgNhvhCfTW1i+4SG5wt2ADDdRKMTWh0oVK
-	 GEX1TN7E0LLEsYBvsaPJe92U5mfn87iJ2Q5n0MOzZrwqr9snPvHCGRxq7QOPc4yzYzBMp
-	 mYNCEnYKJ6Q+exaG1DXPSoYhh/RECrZ2t+kuL3K/F8znQ8fXrjshSf2N/G1QimpQj4aLO
-	 ky8P3PwBY7yXUXkoEpfTanUlrpl3PlYL+k3yFtUfLC/2PVuRCaGZ1hqCZ0fof4CewAlYU
-	 2dYVWiRs2olz1U0MjCJcQd44q9qoknxuD1kaPGgbaj7TB3+SabGKEVrnSNny/3pmxCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590745;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=6fO/mXIpHzC17bB6fgfm66cYzgsVX5SPAhdYl+93+Ec=;
+	b=hYognrqpVgUGqAzpgu804A++e2Gl5blpQuVQcfV1fjpsOgOwxIQE7YbmLtpSm0e9nrC6
+	 a53wkWJaZY4Kitw/MrVH7H8AXlWPOFcwb1EaV1iAJTb7a6/pRfgclK3t0ToasEXL95Er6
+	 vHh4qGGl6z6QRHD/Rxm6eoGqDiL+nq5x8Sn/Qu5kYOh2S0X41UjijysAKpyGTf890qdhQ
+	 z2oWJJYtCoGZfYn4bM6Jc4+m5vaHafOcrmEDbsAPDO50KZXedb7hR0J1Mu/Oz5iavd+Lb
+	 e/TceirfAxFKNPkN/pjH3xbstGr0WgWJXbxxv64TIcQKb2/x2GFEX+fGPlRNthH9k8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VvWfz75O;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--shawnn.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CuNKFNd6;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3666606A31F;
-	Sun,  6 Dec 2026 17:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3666606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B581B606A326
+	for <platform-driver-x86@vger.kernel.org>; Sun,  6 Dec 2026 20:59:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B581B606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--shawnn.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VvWfz75O
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CuNKFNd6
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-30bcb065bfdso3507064eec.0
+        for <platform-driver-x86@vger.kernel.org>; Sun, 06 Dec 2026 12:59:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796579662; x=1828115662;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=Ja9qxFMQ7Y/TJXDuLjy0IP8AF0oZLKFy42403myyySg=;
-  b=VvWfz75OduID96FBxa6ew2LS4alcHQH95HzHuf7FEdHQqMrxWT/5fIx1
-   +DO6ttDvh1iG0EjGzH/naWBoNNnfItQGQRgwvhGbCu+3Ga7CZS0s39rRd
-   E13JMZUaitRPARHSdyDRxtjvEL7Bhubl6FBobfphRXqH7Zu+eESqVpXwd
-   yfEx0TSi3gAfI9a39SseBoB0UEdwWF5WsqIZ5du+F+SNAlB+Nhl2dbfiY
-   JrCh02HCbZctJy3rfNLzppOBuU30uiCaoAdKLWre6YAMpn6bEB/yqbbX8
-   rYqIyjDXynB+iuXNsLtLOQsbEDFBrEAbgiffdkd9h/mw2smSvUj/kT3SP
-   w==;
-X-CSE-ConnectionGUID: hL+/zamBQLW98vyR3IhfpA==
-X-CSE-MsgGUID: cmTxLxdwTBmfezgW98pFgQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5400972"
-X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="5400972"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 09:54:21 -0800
-X-CSE-ConnectionGUID: /Klli0i5SqqwmPTZoPT8VA==
-X-CSE-MsgGUID: p7r7AzWYRxG5WYJcSulXwA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="14328168"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.192])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 09:54:19 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Sun, 6 Dec 2026 19:54:15 +0200 (EET)
-To: Tzung-Bi Shih <tzungbi@kernel.org>, Xi Pardee <xi.pardee@linux.intel.com>
-cc: Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>, 
-    Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>, tfiga@chromium.org
-Subject: Re: [PATCH v4 0/3] platform/x86/intel/pmc: Disable ACPI PM timer
- during suspend on PTL
-In-Reply-To: <axWEzlWhKn8Ft9aP@tzungbi-laptop>
-Message-ID: <710c96b8-bc3b-ae1b-61b9-16037a1b3456@linux.intel.com>
-References: <20261119030117.3943303-1-tzungbi@kernel.org> <axWEzlWhKn8Ft9aP@tzungbi-laptop>
+        d=google.com; s=20260707; t=1796590744; x=1797195544; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6fO/mXIpHzC17bB6fgfm66cYzgsVX5SPAhdYl+93+Ec=;
+        b=CuNKFNd6hKzcTtXuMwcvrk+R1H9qRCeUixfm997KhwiObhRjZUms6ec8VNi/xE0Elq
+         KttRulNx+nSf2I8M3Bwr7aNffrwNKLFoXP1o+5P1PPmIhGiGY+7zV4w/NkokZVIXX9K1
+         Y/Y8JLrITD6mx5fWJCS9tNV08Ju16N2+Odb9XFAQJcXnKepNhoXItytj0EJouS3M4XIM
+         BJjBjY6o0MDTPgYvGwmCAW21qrc7reB50Rheodek5xVw6J+VVEoNKBYTepr9DiX9RjAq
+         He8gcLQhhPD95YS7M5hKMtCI82wjihs5kFylIDh7A6+aEvfNuLg9nqQ+YisnQP9oA380
+         U48w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796590744; x=1797195544;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6fO/mXIpHzC17bB6fgfm66cYzgsVX5SPAhdYl+93+Ec=;
+        b=czp7aSSUAUmZx2EdZGTXwcbvFGXfMSDKvwERsIBv5ZVyEHd4AUkN6ordCCOudFvyxb
+         4nh+aMuNqEHHLe2Dy9DVKA1KA0kTqs47j4+9g9cu5gSB1kr7vNSTw99jBvi3/uQTuv1k
+         XL93afx0pQVWZwU0rZMEtVxMdxlh6TGd63m/Zw3nnBAcGIDsEazV8JswxWWZNHiclihu
+         KhwroWAf+sn9vkS978tI60PQDxSVU2YsAf0Xje2WNnPAjqnwgUa7nn/N2YQ6COMuQiBy
+         6/UV6z6Pwoi+YERLx1KNSBHR5qzU8r7SEaXFxdv0KLbeXwkW/jiW20qoWo/SnLE9dGfG
+         2OWg==
+X-Forwarded-Encrypted: i=1; AL+hErFKzv5D8izxm2GSh7+5lEKO4DZ6XzQy3BU3ZTKNmC4KYVNzG5h/5QJquHGX2MxdmuoVn+JgBrckh5iapD+web8R6y5a@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbo7YsU8WmiOJ8wrLigHY1crmNfwvcvIR/CdcH7L5E9Kezm4Wn
+	/E8X/bmpYhzY1a0K1Jhs/GXwqcHHaq/qJGLZasGeqJSf7nFrBRJD7qQaG9cnPJ38PyNHi3PqH9f
+	8QQ0wTw==
+X-Received: from dyay11.prod.google.com ([2002:a05:693c:62cb:b0:386:a6f6:89d8])
+ (user=shawnn job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:9c90:b0:376:b957:bfb
+ with SMTP id 5a478bee46e88-3875218d7ecmr13576428eec.17.1796590743431; Sun, 06
+ Dec 2026 12:59:03 -0800 (PST)
+Date: Sun,  6 Dec 2026 12:59:02 -0800
+In-Reply-To: <20261005071610.885801-1-isma.ph@proton.me>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -79,45 +78,40 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Mime-Version: 1.0
+References: <20261005071610.885801-1-isma.ph@proton.me>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261206205902.1701491-1-shawnn@google.com>
+Subject: Re: [BUG] Lunar Lake: 400 MHz after s2idle; PL1 Tau affects
+ reproduction and recovery
+From: Shawn Nematbakhsh <shawnn@google.com>
+To: isma.ph@proton.me
+Cc: linux-pm@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+	rafael@kernel.org, rui.zhang@intel.com, sannnagy@icloud.com, 
+	srinivas.pandruvada@linux.intel.com, mario.limonciello@amd.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 6 Dec 2026, Tzung-Bi Shih wrote:
+I have been running into this for months on my X1 Carbon Gen 13.  This
+is a real issue in CPU FW, not the kernel.  The package energy counter
+(MSR_PKG_ENERGY_STATUS, 0x611) does not advance while the SoC is in
+S0ix.  Within 10 ms of S0ix exit, the energy for the whole time asleep
+(45 mW times the S0ix residency) is added to it at once.  The PL1
+running average takes that as power drawn in that instant, jumps far
+above PL1, and the CPU is throttled until the average decays.
 
-> On Thu, Nov 19, 2026 at 03:01:14AM +0000, Tzung-Bi Shih wrote:
-> > When the ACPI PM timer is enabled by firmware on Panther Lake to drive
-> > the wdat_wdt hardware watchdog, leaving it running during s2idle blocks
-> > S0i2.2 entry (keeping the SoC in S0i2.1).
-> > 
-> > This series adds lockless support in intel_pmc_core to disable the ACPI
-> > PM timer during suspend and restore it on resume if it was previously
-> > enabled:
-> > 
-> > - Patch 1 adds static inline stubs for the acpi_pm suspend/resume
-> >   callback helpers when CONFIG_X86_PM_TIMER is disabled.
-> > 
-> > - Patch 2 adds generic opt-in support in intel_pmc_core via
-> >   struct pmc_reg_map.
-> > 
-> > - Patch 3 opts Panther Lake in.
-> > 
-> > Note on testing: Runtime s2idle testing was performed with
-> > CONFIG_X86_PM_TIMER=n (TSC clocksource).  The CONFIG_X86_PM_TIMER=y path
-> > has only been compile-tested.
-> > 
-> > Regarding Wildcat Lake (WCL): I'm not sure whether WCL needs the same
-> > fix and don't have WCL hardware to verify it, so this series keeps the
-> > opt-in scoped to Panther Lake.  With Patch 2 in place, WCL can easily
-> > opt in via wcl_pcdn_reg_map if needed.
-> 
-> Friendly ping.  Does the series look good or does it need any changes?
+After 9.2 h of s2idle: 1495 J credited, 53 W over the 28 s window
+against a 17 W PL1, which results in 35.6 s throttled at 400 MHz.  The
+limit trips within milliseconds of exit, a second before the kernel
+touches RAPL.
 
-I've not forgetting this (I generally don't forget patches as patchwork 
-tracks them for me).
+Briefly shrinking the PL1 time window after resume cuts the throttle
+duration to 77 ms (tested over an 11.7 h sleep).
 
-I was hoping Xi has time to look at this again, the last time was very 
-helpful.
+Details, data and RFC patches:
+https://github.com/snematbakhsh/lunar-lake-s2idle-pl1
 
--- 
- i.
+Is this known inside Intel?  Would a kernel workaround be welcome?
 
+Thanks,
+
+Shawn
