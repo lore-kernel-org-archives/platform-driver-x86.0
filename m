@@ -1,75 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796590745;
-	b=EVUnTRqTux+jHa7D7oTxF7aPyMROiaFSnCobnohfM7sCnpFuraT5KXPIjUS/hNC1EDI7
-	 +nWDAB5RkZeOn0mwi0EzoQPysxvFheWbtEgy9PpxLODmMUa1BTYIJi0JLU6At/SXkr9jF
-	 Auvff0kXimImZUKW2utkKUBsB+h5Nr5SpJGjUjy2gSBfGZ3z8ap4F073V4oWDw/+84IoZ
-	 8Fw7kL0E9OzcvVMrTn972mO6QsHUZf4IiiowtMG5XDorZqamdbEvZGOjQoBp5kwWQnHaB
-	 nYDceuB0j2NJfBKVJt2fwdWA1Bag9b+suStCudlPQul7D+0G8tzGr65sEX6F1MuQuNg==
+	t=1796596521;
+	b=alpRVcPQjosgAXi8cV4xtXkeh6TGTLQBn8d9o24Fb4Fk9qh0+d7gKRHCbIPBwH2HEaq4
+	 IqYx3B78U/I6FD9sesFZSmVTxWM2O7aazLlFup8kGdGkwgrQgr6aY1fgmWkXNVEdWR4pu
+	 HDObFYYm2rV/rsyWeSAyUur1HcDKN2bihhq4mEuw4yeHXmN7WG9hYr4ufdLpIwy+Em3bV
+	 yam20Sw2P9AZ14PVSZU3JkJoiGPtZiApCYxNRBmBtfIxQcoNFpaC8wmBJDR7SUuE444Jp
+	 9NG5a5njW3cTCd1IGaX83H2Qzr8ewnESx3kAEqeehPWkd6Ok1cUt2aCatqdMt13fWoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796590745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796596521;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=6fO/mXIpHzC17bB6fgfm66cYzgsVX5SPAhdYl+93+Ec=;
-	b=hYognrqpVgUGqAzpgu804A++e2Gl5blpQuVQcfV1fjpsOgOwxIQE7YbmLtpSm0e9nrC6
-	 a53wkWJaZY4Kitw/MrVH7H8AXlWPOFcwb1EaV1iAJTb7a6/pRfgclK3t0ToasEXL95Er6
-	 vHh4qGGl6z6QRHD/Rxm6eoGqDiL+nq5x8Sn/Qu5kYOh2S0X41UjijysAKpyGTf890qdhQ
-	 z2oWJJYtCoGZfYn4bM6Jc4+m5vaHafOcrmEDbsAPDO50KZXedb7hR0J1Mu/Oz5iavd+Lb
-	 e/TceirfAxFKNPkN/pjH3xbstGr0WgWJXbxxv64TIcQKb2/x2GFEX+fGPlRNthH9k8Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:
+	 Content-Language:Content-Type:Content-Transfer-Encoding;
+	bh=wy8IMhZhytcDxTklngBjX4nFwT3CUzWvvuwFF8LHeJ0=;
+	b=hVqFP4c0UptPiWw1264tMOK+8+gJjKzpWTOUXLLqi0GuTgUj5//Zj+fU/o4dL1fXIgX5
+	 U/1H4alo2DZnTQwgQ6D1npK+Zkrb0dMy+2Zul1QPpkVhl6ksDDLB1TOQtPLa1DNZzZm4i
+	 vh3PdvPejVIMNM9URQuQirGyB2hbQkV4tuPf0KU1ipfhlWxvKT7pUtFSx39SZldTjZGgc
+	 PGu1HfuSchWTXA78Uq0TGbREyGaZKl6nHgISLIjJoYFiF3InVpTku6EovKfYokR6YdHID
+	 YPGKdlSGNjG2/gPiLv90YwJKejQpv6Hwvbviol/QK+itn+8E8OWJkvpL80DfnQZSeMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--shawnn.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CuNKFNd6;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zRil1iA4;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B581B606A326
-	for <platform-driver-x86@vger.kernel.org>; Sun,  6 Dec 2026 20:59:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B581B606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--shawnn.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC033606A31F
+	for <platform-driver-x86@vger.kernel.org>; Sun,  6 Dec 2026 22:35:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC033606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CuNKFNd6
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-30bcb065bfdso3507064eec.0
-        for <platform-driver-x86@vger.kernel.org>; Sun, 06 Dec 2026 12:59:04 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zRil1iA4
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38692f62b22so5792696eec.0
+        for <platform-driver-x86@vger.kernel.org>; Sun, 06 Dec 2026 14:35:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796590744; x=1797195544; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6fO/mXIpHzC17bB6fgfm66cYzgsVX5SPAhdYl+93+Ec=;
-        b=CuNKFNd6hKzcTtXuMwcvrk+R1H9qRCeUixfm997KhwiObhRjZUms6ec8VNi/xE0Elq
-         KttRulNx+nSf2I8M3Bwr7aNffrwNKLFoXP1o+5P1PPmIhGiGY+7zV4w/NkokZVIXX9K1
-         Y/Y8JLrITD6mx5fWJCS9tNV08Ju16N2+Odb9XFAQJcXnKepNhoXItytj0EJouS3M4XIM
-         BJjBjY6o0MDTPgYvGwmCAW21qrc7reB50Rheodek5xVw6J+VVEoNKBYTepr9DiX9RjAq
-         He8gcLQhhPD95YS7M5hKMtCI82wjihs5kFylIDh7A6+aEvfNuLg9nqQ+YisnQP9oA380
-         U48w==
+        d=gmail.com; s=20260707; t=1796596520; x=1797201320; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:content-language:cc:to
+         :subject:from:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wy8IMhZhytcDxTklngBjX4nFwT3CUzWvvuwFF8LHeJ0=;
+        b=zRil1iA4AWablRStsy0ZOzMbECAo2Jdwt9T2FYVxWjLPIcyFZS6ibaBvV8f7Zv2Nvr
+         GBKptl+WBNNA7IUJLNXTD18yjEfOIlMgn7Q2SC07EOK664X2M6L37btQL2FeYMoBibBd
+         65OgNx0ecHfDtFZNN7G5GlRxvdARw+dBR1j1+1i3QBVj/WVPXou6c7J4Tq7mDzu1l2Y0
+         cwqitTN2JZISRZIddTD2l1JM0lFOUSETreCFusTtOlVHarxczHRyGnbDul29DiSuOl7Q
+         +8fEkCQj3T2xX1CjPefq/AHMS5b6/hwFoavaw8WRiLqObC/scsOjkaGQPIwd8VMDHtuR
+         VYKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796590744; x=1797195544;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6fO/mXIpHzC17bB6fgfm66cYzgsVX5SPAhdYl+93+Ec=;
-        b=czp7aSSUAUmZx2EdZGTXwcbvFGXfMSDKvwERsIBv5ZVyEHd4AUkN6ordCCOudFvyxb
-         4nh+aMuNqEHHLe2Dy9DVKA1KA0kTqs47j4+9g9cu5gSB1kr7vNSTw99jBvi3/uQTuv1k
-         XL93afx0pQVWZwU0rZMEtVxMdxlh6TGd63m/Zw3nnBAcGIDsEazV8JswxWWZNHiclihu
-         KhwroWAf+sn9vkS978tI60PQDxSVU2YsAf0Xje2WNnPAjqnwgUa7nn/N2YQ6COMuQiBy
-         6/UV6z6Pwoi+YERLx1KNSBHR5qzU8r7SEaXFxdv0KLbeXwkW/jiW20qoWo/SnLE9dGfG
-         2OWg==
-X-Forwarded-Encrypted: i=1; AL+hErFKzv5D8izxm2GSh7+5lEKO4DZ6XzQy3BU3ZTKNmC4KYVNzG5h/5QJquHGX2MxdmuoVn+JgBrckh5iapD+web8R6y5a@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbo7YsU8WmiOJ8wrLigHY1crmNfwvcvIR/CdcH7L5E9Kezm4Wn
-	/E8X/bmpYhzY1a0K1Jhs/GXwqcHHaq/qJGLZasGeqJSf7nFrBRJD7qQaG9cnPJ38PyNHi3PqH9f
-	8QQ0wTw==
-X-Received: from dyay11.prod.google.com ([2002:a05:693c:62cb:b0:386:a6f6:89d8])
- (user=shawnn job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:9c90:b0:376:b957:bfb
- with SMTP id 5a478bee46e88-3875218d7ecmr13576428eec.17.1796590743431; Sun, 06
- Dec 2026 12:59:03 -0800 (PST)
-Date: Sun,  6 Dec 2026 12:59:02 -0800
-In-Reply-To: <20261005071610.885801-1-isma.ph@proton.me>
+        d=1e100.net; s=20260707; t=1796596520; x=1797201320;
+        h=content-transfer-encoding:content-type:content-language:cc:to
+         :subject:from:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wy8IMhZhytcDxTklngBjX4nFwT3CUzWvvuwFF8LHeJ0=;
+        b=2tRZ+Bz0cUIItv3WzKD+3SDkblqjVzxYdYBfQF2rqzP3jnnQecED3YRj150Cv9XlU0
+         W4ET1WOZPAZmna51SWkr8PGM4s1kbea20oBMCTTODDalTlNuAj8XG50r0Ix5fBLovH/p
+         wCRu34D7aUWhIBbJesulexgn9nhtsR1KjMfUGI9Ez+eooz3n02o5+6SZAYIDNkEOJN3z
+         ehzry0FqPTsgitU58W5lUa58kGWuxD55irMyJTp/2/97Uhq7CFKH+fAQfjtdDxGRcFry
+         7/HnaJ+5JzoZ6D2LfY06AeK2LA8iu0USi6TMTKZoFy7CSe6ZA4H4yed7VnVcqdTA/VKd
+         llGw==
+X-Forwarded-Encrypted: i=1; AL+hErHD6Veua4Az4r/fUEQPVVkGFblP2lmkN4a/5JvuIJGeSt9A0HdOmlBCEJv47djSAfpNrV0Sg4fk5J++fvZ8xdJ3naWT@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbf4hBPc2/Ix0W5UWkzTpb3kqDX+kwaG+lVQfMRBjcTblrlhIg
+	6xfMl95gB841nVGAQSc/0WQXsTSNpgkwg6hj9svlbPjBk+evdtJ7FsrU
+X-Gm-Gg: AZFdTZerX4kr2XNHzVjFoKav6alJPDmMYl+B2YFiMn99sIjmOjl5qjquvBYZnXoMvw/
+	Ih6zSN1R1/qD+BvyeovxVtrS3kcFp+lPBnvcFKC+KC36DG263UsN4GdgiMdqU3/abst4nxLxNoK
+	ln0vWgtKJrVhGFhJe8d3Ml8al5DtgmP+JRhqh0VUgjviUNaLVfAMv0Y0OX+v7aEC/KYLbZfMpkS
+	2fWJ1rmQK4rzBUkkNQOB7vljS1/JHt7M1u9KGfp2BxO7tiW8LaOOBspHTsVXzT0lPKoD8BiBuf/
+	q0XH2BmHyU46mBEpH+l67NwoIiIvGgyxrwLZGsoE4HsMkzEO/evxYm6h5I220e9tcUHIvDY8Zk4
+	L3TzHLKzbRJ+OAo0KN6ci/Ow83giwDLNo5XU9gXPREgqbhjvdPdLU83aenTnOcw2HA+toJALpuJ
+	UKbbw8plo7Q85mw3Aa6zmE3I+mEifBk061FJaiiE9zGgwQN/Eiz5j75e8B/pWEERz5YOP4VP5bB
+	RdRVPlx0A/PJE7p25H0b97As0ZBBH2NdRqfKvgpN0jScl2lU30nSoMsGaEOwiPlBxCCIE3yeeZF
+	pumXeBJwEZg4seSK2I+3hGOSGriBlZoFdhxqhN54OAMlkLao20dubg0sQe+EKo7rm3Bj0v0ZJg1
+	lYCRT/ikc
+X-Received: by 2002:a05:7301:1806:b0:386:9f4c:e07f with SMTP id 5a478bee46e88-38752169f2emr8856678eec.14.1796596519978;
+        Sun, 06 Dec 2026 14:35:19 -0800 (PST)
+Received: from ?IPV6:2607:f598:b3da:290:e468:4155:5271:1f1f? ([2607:f598:b3da:290:e468:4155:5271:1f1f])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm31769884eec.16.2026.12.06.14.35.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 14:35:19 -0800 (PST)
+Message-ID: <7a39319a-8fc5-4916-8169-6f08b89ee8e0@gmail.com>
+Date: Sun, 6 Dec 2026 14:35:18 -0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -78,40 +90,45 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261005071610.885801-1-isma.ph@proton.me>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261206205902.1701491-1-shawnn@google.com>
-Subject: Re: [BUG] Lunar Lake: 400 MHz after s2idle; PL1 Tau affects
- reproduction and recovery
-From: Shawn Nematbakhsh <shawnn@google.com>
-To: isma.ph@proton.me
-Cc: linux-pm@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
-	rafael@kernel.org, rui.zhang@intel.com, sannnagy@icloud.com, 
-	srinivas.pandruvada@linux.intel.com, mario.limonciello@amd.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Bozhen Peng <bozhenpeng93@gmail.com>
+Subject: [PATCH v5 0/4] platform/x86: bitland-mifs-wmi: Support WUJIE15 PRO
+ HPT
+To: Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>,
+ Mingyou Chen <qby140326@gmail.com>, Ilya Gladyshev <ilya.gladyshev@linux.dev>
+Cc: Hans de Goede <hansg@kernel.org>, Armin Wolf <W_Armin@gmx.de>,
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-I have been running into this for months on my X1 Carbon Gen 13.  This
-is a real issue in CPU FW, not the kernel.  The package energy counter
-(MSR_PKG_ENERGY_STATUS, 0x611) does not advance while the SoC is in
-S0ix.  Within 10 ms of S0ix exit, the energy for the whole time asleep
-(45 mW times the S0ix residency) is added to it at once.  The PL1
-running average takes that as power drawn in that instant, jumps far
-above PL1, and the CPU is throttled until the average decays.
+Hi Mingyou and Ilpo,
 
-After 9.2 h of s2idle: 1495 J credited, 53 W over the 28 s window
-against a 17 W PL1, which results in 35.6 s throttled at 400 MHz.  The
-limit trips within milliseconds of exit, a second before the kernel
-touches RAPL.
+Thanks for taking a look. I tested that my firmware itself has the 
+capability to keep performance on AC and switch to balanced when I 
+unplugged the charger during s2idle.
+Low-power and balanced stayed selected on AC too.
 
-Briefly shrinking the PL1 time window after resume cuts the throttle
-duration to 77 ms (tested over an 11.7 h sleep).
+So I dropped the _PSR override and switched HPT to the existing USB-C
+power check. It now leaves the resume profile to the firmware.
 
-Details, data and RFC patches:
-https://github.com/snematbakhsh/lunar-lake-s2idle-pl1
+I also replaced the single control flag with separate bits for GPU mode,
+RGB mode and fan boost, and rebased onto current for-next with TM2107
+and TM2309 included.
 
-Is this known inside Intel?  Would a kernel workaround be welcome?
+I compiled and linked the driver after each patch with W=1.
 
-Thanks,
+Bozhen Peng (4):
+  platform/x86: bitland-mifs-wmi: Allow per-model hwmon configuration
+  platform/x86: bitland-mifs-wmi: Describe optional controls with
+    feature flags
+  platform/x86: bitland-mifs-wmi: Allow skipping profile restoration on
+    resume
+  platform/x86: bitland-mifs-wmi: Support WUJIE15 PRO HPT
 
-Shawn
+ drivers/platform/x86/bitland-mifs-wmi.c | 136 +++++++++++++++++++++---
+ 1 file changed, 124 insertions(+), 12 deletions(-)
+
+
+base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
