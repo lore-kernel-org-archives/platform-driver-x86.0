@@ -1,87 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796596555;
-	b=Dgcz0UJgCfwu3KPXcciZN2CQCGZrEdbnlPGwZM79mZeUaICcNcx/5zBCTr9gw3FmQYNE
-	 9N+1hr23KYm9QavARkPuVZHbrwxmPoSL07arCmhN16gJDYlyY0Ptcx6nwzsstkZEo8qhH
-	 gViKvb6lrMwVPgkVo78SUFO1xTkKb2Yl3DAGSRspmcMSQWLDTtqYqRndwBgeCYdUmdTgf
-	 AV5q9SQk1RI/g+67YF2AYDTuAg7o9pkf5dO1KxAJau2IM1oZ25PPofI18Q/w+JybmjxZ+
-	 vZFbcnI5x0vZ8Tigzk8Jof7vDbM/fX/5KL9vzYFrTEztDIiCWN9AIyBYnIRikVmFAqw==
+	t=1796597725;
+	b=IpGcTcJgGYIqcCV56vfvUlIILkgDYS9UK9agAPVl48kSCY8l/fnFMtRze7vS5Mh9zrhX
+	 NQZO6QsPX8BktzmcRzDJZiYGKB6BD7eznYisLTmvMG2LlUgCQIM4TGyQrSHk2txqTOk1F
+	 WyJZJ9ZMGLmg6t6q2JvjtJRsZYlui9TINFGIWTnlJxWMgiP4MaOlwk2CFZMCcWd5ANVZf
+	 NaB+Pe6nOGvfa70xZ5TasE4b4O803YCTj1z42YoBFXusZD6nURXHO+3Ljxv3jKAMbwQgt
+	 4lJO9INKR2PWolLBIZApDxUacQKiWLPNQLYzhBr5SAH4eEQiclZQ5Qy+KKy13XLlUtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796596555;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=hW1gqSnHI7njlpWXtO26HMQjyVnrQRcOp1S7lojpSxo=;
-	b=1gZ/IMntSfo9VeJSSOaKmCbauw9O1UkR7XKro/9e62bhAiNpdLGoj03ACk9H7KF97pv2
-	 dekfwDB6uxZMg9Eum2AH/sSNtRnm73P8V/7EV95pGpgSvh1OICuez9/vM+znru+NsaPD+
-	 cccIyBvJOBh5MCH7xt3wSark72MJQsV+TV3GB2Hyaw8GyffmUqXoeVfnO40lXRR4+bAH9
-	 28xqZeDGCBi7RZHlBCX3UYTbI450boE71gLvMAOzv/A8VlgCeWAzkt/42An+sADZU1t3/
-	 a52Y15ZJ8mGogg1FXcvQSHm6pHFncJp+yd3UQ5hlIq375/A44cRF4UdZNIWLbvOchkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597725;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
+	b=Mu3hZRuw5iJq6g5ClWXoixhN0g/JI7uVWvwjd69xc8gn6t2fPiChvtx+mlSCruf4hKnb
+	 kiVXD9TKFvcccmHdiLJFwrSajcTPZq38JzqcdsMbTfHM459N4qBAn45ltUMaWxD+qT4wM
+	 rPrYf2fn9qOt/AIx0ePXZ7vv/U8S3XZH8gqY3TlNDknMSfSC4rhnkC4925uLwqvk08qfZ
+	 JoUdFKUnXAy7eFiOemwYJd8xHqwPNrA/71xJ0nWPXI8vAe9GbOLkvNYmUgZ5BcALgjyQs
+	 kxITzBZUDK7GXOd1HYIs3r9W0f4rJkQsBc0es8V+rYygaVkoi7emprXGEWqOesOW7HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rUBF+bFt;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29694606A31F
-	for <platform-driver-x86@vger.kernel.org>; Sun,  6 Dec 2026 22:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29694606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3879F606A31F;
+	Sun,  6 Dec 2026 22:55:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rUBF+bFt
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3874cf36e63so4111990eec.0
-        for <platform-driver-x86@vger.kernel.org>; Sun, 06 Dec 2026 14:35:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796596554; x=1797201354; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hW1gqSnHI7njlpWXtO26HMQjyVnrQRcOp1S7lojpSxo=;
-        b=rUBF+bFtdIUIotAxmInxNMyHAQWplfLS5JHMwMvp4vzlmv5CIsOn6LWiMbE8f7CCjd
-         IXf6M3RbBNf/tLWPOupvTQiWoLpcdWX8FJlrfViEc5Z1L9OitOUWIZCVF1rZJcBFK+/6
-         pckLPLKbyTQ36EehlX8K9ZcvuAYrheiJDgvlHpEgOMkJcOFAbLT/CsZDv+w8zDjyj9wK
-         58caiLnFMG2GvoPcfNBkricqI7gPvPq59XaX+VU2gnEx6zeH0xX3pNvnr6C/kdShj0F/
-         3zm8MpM+GN3rw7buaMH5QpLXPYqSXmddDdgEhKYlAc5S/ZPI+gt2W7OYQleKJoYkgRPv
-         ZZpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796596554; x=1797201354;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hW1gqSnHI7njlpWXtO26HMQjyVnrQRcOp1S7lojpSxo=;
-        b=E5nKTzbC4BEmEUY1khVWfKQmwLGVxxR6OWMkSbrdPuYNulDjoxKRINQV9CrTag6NV2
-         kdlzuO+uy4FF9YiInOcUlAwTsj1znPoj4E3VbPEXYM4bgmKx+1e+h6mfIYLLd6F+xuk2
-         TOApKWJqUWTXWrzUkOfwTYFi3rtzGWkvXIUd4zx99Pi7mv8HXMZDYwHgClb9g7uW61xe
-         Qbnv9/TvUsIAAPhM6vivMhuSwg2FoOuxSxXKldkLY7G3SQS9vbZFod6U98xeyi/xe5Ji
-         g4zJTSrRXyPSSU3j4LMyQ3srnpGjihcei+EkdcOuloWl7uL14v8YFyQ24lvO6n/Ezt2m
-         m9PA==
-X-Forwarded-Encrypted: i=1; AL+hErEJh4JVeYmZo+g0ZhqIjQ5XhwTBnydXyhKgu8XYPw6gVUF3nR65myNDs9LHVcii4/N04ltOE+dxNEdRVkrk1nONBDv3@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8WQnMJgs3x6Zwc/yNoRhfKo2jNgKYmknnR6HzaAOy84TL6+DO
-	5G55nuhNiPVRCZDYi7qNc4UO2oKR7XB3KpPkiIS5XAU2E+0p3fDvV1rD
-X-Gm-Gg: AZFdTZeRpx28VVD23OPmvBev20hTjjz7ir5Z+XGI0wRC07qNZtFoj2aL/aOmREaUoeG
-	Y5rvRI88ofZf0Jtyvff/yGaNoZccwrYk08VYasbVh0nvbHU+bwO8AqRQ4imFJytXTqMcYX+0qcA
-	fMINlGeJlFPxebGuUSzdy22x3lKvAukwBzhpR/u4YYIzlOnCcCZBap/uzIoCIJGglFXBy6OC8CR
-	eudZe4YV8XhS5TuOWosg/P9jFwXhRQS8Ns3SLUMVk196B9ixlFrPlNgyD96oSCHlLWRCDIa5MAz
-	okOwfl8sXzZbaREW2yCttqFmKX8M75YrfAStWWghrQqZT/dRawY1sZN+uQjQAk5yhKcv8G25wR/
-	P0sKBjFrTd06uwVaCG0/7S2T6jDXDk6SsOEwtZq89WwBNPEFA67tSoleR4uwnUwTRH7PZeOhcjS
-	3zrU5Itd16TjnbA0pmBr5NIxYn6ltQH0twzltzYOW4vcIBq1ysg3sQC7HdMBC4jHFKWfd8aS6w9
-	uSfRN0bfUhSpZSUlN+L01LPDSfoX+z6us+tKP1RkEwexLhctSWkaXgw43caLx6z4MigLqgdSCVX
-	QpgjC9mxlG7SuDul3xa7PW8tO1cjtmCA6JuOuYqfxmcUcTHczTgL6+RutMeJYk/7rtrpLreF8fN
-	02O9P2imXCgYUOGJaRhzESc2bumor5A==
-X-Received: by 2002:a05:693c:69c9:b0:387:6fdc:9e45 with SMTP id 5a478bee46e88-3876fdca6b5mr4421498eec.31.1796596554334;
-        Sun, 06 Dec 2026 14:35:54 -0800 (PST)
-Received: from ?IPV6:2607:f598:b3da:290:e468:4155:5271:1f1f? ([2607:f598:b3da:290:e468:4155:5271:1f1f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c102esm35905223eec.13.2026.12.06.14.35.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 14:35:54 -0800 (PST)
-Message-ID: <79755c8e-f3f0-43e8-b549-3f1885434e45@gmail.com>
-Date: Sun, 6 Dec 2026 14:35:53 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC29E1F0092B;
+	Sun,  6 Dec 2026 22:55:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796597725;
+	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=I2oLdLhr/tePMgG1H5HaCGNYW1G53/NiRYb5MwE0rKJxjk+xoiO7nIPIdZL0WIAFQ
+	 +fVnIp6ifp+7eAm59mxM9ZzvgzoOcuDk1Q6SKXHRADD+ZI7LoMmArbhh9hOUV3hsGz
+	 jVSUE9HmjEYQk1bMrjiNcOIubRr1uAMk/3uURUHlH7fDT4/iX345pndsexf449EnBc
+	 6THA1EbgVDIWI+LFutZ9XWCcAEFGcYZbxRw8NPT3hTFkpN5zZvda97lgi0eLsufPU9
+	 iTtmg46CFCEShusje/STtR5XNVK1TPC1Juoeb8qkZi9vE1s0VTyef2FmjL2/IZ1Q3C
+	 mwZk46Ee7jCkw==
+Date: Sun, 6 Dec 2026 22:55:10 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
+ <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
+ <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
+ <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau
+ <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Guenter Roeck
+ <linux@roeck-us.net>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Ilpo
+ =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Sebastian Reichel
+ <sre@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Wim
+ Van Sebroeck <wim@linux-watchdog.org>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
+ <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>, James Morris
+ <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
+Message-ID: <20261206225510.5bda292a@jic23-hlaptop>
+In-Reply-To: <20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+	<20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -91,130 +86,95 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Bozhen Peng <bozhenpeng93@gmail.com>
-Subject: [PATCH v5 4/4] platform/x86: bitland-mifs-wmi: Support WUJIE15 PRO
- HPT
-To: Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>,
- Mingyou Chen <qby140326@gmail.com>, Ilya Gladyshev <ilya.gladyshev@linux.dev>
-Cc: Hans de Goede <hansg@kernel.org>, Armin Wolf <W_Armin@gmx.de>,
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <1877df10-8cce-426e-942a-789de5f65f80@gmail.com>
-Content-Language: en-US
-In-Reply-To: <1877df10-8cce-426e-942a-789de5f65f80@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-My WUJIE15 PRO HPT uses performance (0), balanced (1) and low-power (2).
-It has only USB-C power input, so I use the existing quirk to skip the
-circular-hole adapter check.
+On Fri,  4 Dec 2026 08:12:44 -0500
+Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
 
-I leave the resume profile to the firmware, which preserves the
-selected profile on AC and switches performance to balanced when
-I unplug the charger during sleep.
+> Add a driver for the ambient light sensors, exposed through
+> the standard IIO interface with left and right channels.
+> 
+> This replaces the light sensor support in applesmc.
+> 
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> ---
+Hi,
 
-I expose its two fans in Fan 2/Fan 1 order, omit the unimplemented CPU
-temperature input and leave the unsupported GPU mode, RGB mode and
-fan-boost controls hidden. Keyboard backlight brightness stays available.
+This had an RFC I think?  There should be a change log either
+here (always my preference as focused on individual patches!) or
+in the cover letter (which can work better if big changes spanning
+lots of the series).
 
-Signed-off-by: Bozhen Peng <bozhenpeng93@gmail.com>
----
- drivers/platform/x86/bitland-mifs-wmi.c | 44 +++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
 
-diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-index 1ba7375ae025261122797ca87b4a71ee0d4d5fa1..cbcc7670d0d0f9e3552db1d5d6216c622f27bc51 100644
---- a/drivers/platform/x86/bitland-mifs-wmi.c
-+++ b/drivers/platform/x86/bitland-mifs-wmi.c
-@@ -101,6 +101,7 @@ struct bitland_hwmon_config {
- };
- 
- static const struct bitland_hwmon_config default_hwmon_config;
-+static const struct bitland_hwmon_config hpt_hwmon_config;
- 
- enum bitland_feature {
- 	BITLAND_FEATURE_GPU_MODE = BIT(0),
-@@ -195,6 +196,21 @@ static const struct bitland_mifs_quirks tm2424_quirks = {
- 	.skip_ac_type_check = true,
- };
- 
-+static const struct bitland_profile_entry hpt_profile_entries[] = {
-+	{ PLATFORM_PROFILE_LOW_POWER,   0x02 },
-+	{ PLATFORM_PROFILE_BALANCED,    0x01 },
-+	{ PLATFORM_PROFILE_PERFORMANCE, 0x00 },
-+};
-+
-+static const struct bitland_mifs_quirks hpt_quirks = {
-+	.profile_entries = hpt_profile_entries,
-+	.num_profile_entries = ARRAY_SIZE(hpt_profile_entries),
-+	.supported_features = 0,
-+	.hwmon = &hpt_hwmon_config,
-+	.skip_ac_type_check = true,
-+	.skip_profile_restore = true,
-+};
-+
- static const struct dmi_system_id bitland_mifs_dmi_table[] = {
- 	{
- 		.matches = {
-@@ -225,6 +241,14 @@ static const struct dmi_system_id bitland_mifs_dmi_table[] = {
- 		},
- 		.driver_data = (void *)&tm2424_quirks,
- 	},
-+	{
-+		.matches = {
-+			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "MECHREVO"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "WUJIE15 PRO"),
-+			DMI_EXACT_MATCH(DMI_BOARD_NAME, "WUJIE15 Series-HPT"),
-+		},
-+		.driver_data = (void *)&hpt_quirks,
-+	},
- 	{}
- };
- 
-@@ -629,6 +653,9 @@ static const char * const default_fan_labels[] = {
- 	"SYS", /* 2 */
- };
- 
-+/* The HPT firmware returns Fan 2 before Fan 1. */
-+static const char * const hpt_fan_labels[] = { "Fan 2", "Fan 1" };
-+
- static const struct bitland_hwmon_config *
- bitland_hwmon_config(const struct bitland_mifs_wmi_data *data)
- {
-@@ -699,6 +726,12 @@ static const struct hwmon_channel_info *laptop_hwmon_info[] = {
- 	NULL
- };
- 
-+static const struct hwmon_channel_info *hpt_hwmon_info[] = {
-+	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL),
-+	NULL
-+};
-+
- static const struct hwmon_ops laptop_hwmon_ops = {
- 	.visible = 0444,
- 	.read = laptop_hwmon_read,
-@@ -710,12 +743,23 @@ static const struct hwmon_chip_info laptop_chip_info = {
- 	.info = laptop_hwmon_info,
- };
- 
-+static const struct hwmon_chip_info hpt_chip_info = {
-+	.ops = &laptop_hwmon_ops,
-+	.info = hpt_hwmon_info,
-+};
-+
- static const struct bitland_hwmon_config default_hwmon_config = {
- 	.chip_info = &laptop_chip_info,
- 	.fan_labels = default_fan_labels,
- 	.num_fans = ARRAY_SIZE(default_fan_labels),
- };
- 
-+static const struct bitland_hwmon_config hpt_hwmon_config = {
-+	.chip_info = &hpt_chip_info,
-+	.fan_labels = hpt_fan_labels,
-+	.num_fans = ARRAY_SIZE(hpt_fan_labels),
-+};
-+
- static int laptop_kbd_led_set(struct led_classdev *led_cdev,
- 			      enum led_brightness value)
- {
+Otherwise this is looking good to me.  One suggestion inline
+that we might be able to generalize the notifier devm stuff so
+we don't need to keep open coding that!
+
+> diff --git a/drivers/iio/light/macsmc-light.c b/drivers/iio/light/macsmc-light.c
+> new file mode 100644
+> index 000000000..12d88035a
+> --- /dev/null
+> +++ b/drivers/iio/light/macsmc-light.c
+
+
+> +
+> +static void macsmc_light_unregister_notifier(void *data)
+> +{
+> +	struct macsmc_light *drv = data;
+> +
+> +	blocking_notifier_chain_unregister(drv->smc->event_handlers,
+> +					   &drv->nb);
+
+See below.  Feels like this driver alone justifies a general solution!
+
+> +}
+
+> +
+> +static int macsmc_light_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct iio_dev *indio_dev;
+> +	struct macsmc_light *drv;
+> +	struct apple_smc_key_info info;
+> +	int ret;
+> +
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*drv));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	drv = iio_priv(indio_dev);
+> +	drv->smc = dev_get_drvdata(dev->parent);
+> +
+> +	ret = apple_smc_get_key_info(drv->smc, SMC_KEY(ALV0), &info);
+> +	if (ret < 0)
+> +		return -ENODEV;
+> +
+> +	if (info.size < 3 || info.size > 10)
+> +		return -ENODEV;
+> +
+> +	drv->size = info.size;
+> +	drv->single_sensor = info.size == 10;
+> +	drv->indio_dev = indio_dev;
+> +	drv->nb.notifier_call = macsmc_light_event;
+> +	ret = blocking_notifier_chain_register(drv->smc->event_handlers, &drv->nb);
+
+This turns up quite a bit with devm_ actions added to unregister it again.
+Can we perhaps consider a standard devm_blocking_notifier_chain_register().
+I would be a little more complex as it would need to allocate storage for
+the two pointers needed to unregister but not too hard and there
+are a lot of devres examples that do this to copy.
+
+If that's for some reason not acceptable outside this driver you could
+still have a local version.
+
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(dev, macsmc_light_unregister_notifier, drv);
+> +	if (ret)
+> +		return ret;
+
