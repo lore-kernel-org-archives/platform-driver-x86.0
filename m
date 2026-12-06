@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577638;
-	b=MQtvlzDA6tZWrp5oNNAjfm0bc0/v7HqR+9vpt+eCRFpWFWiy9mC5O/Anyd+lbc3R3nzH
-	 nGOnO+0JbptEnQIiJVTHbIfwOiqhEM4UOa6fupq3Q+QsgZopbMQ6deTSrJ0GJDw/DMgIg
-	 XAPeS/5maMhTXnu1zBwcqIB7gzjNr7TemezQiU2iGb0KL+55GkN79HXx06SobvmO9BbsG
-	 nKZlT2yctuPPGBwdRIhuroV8ivSkpNYReTaJlXbxYJJtzqp3z0sl7tWpYqQ+aJKY9n7iB
-	 IaXZkdeE2quI1u2I/XUpeU1EMLSPPy7xfvrOBrbEqmsjba4IBfcje3uLIoWiX91NH9Q==
+	t=1796577641;
+	b=h11ZyQq5R+PIEHLcjUa33XeByJb2WV6oMEjBni7wRzY6YeD6uvKcq0oicfYCYcCC6sK5
+	 A7g9ups7st4hZf4FopQgVfQP2fDS7ENM83BZ503wxvMP/hUScI15AUg4TUY1P3nZTww4j
+	 ZcCVY7PvdvYyha+l1eVlBhMMfPcN76syTzAepNSCqM6cBAZRZXDvoMHvn0azMFfCW1hbG
+	 Q170tEU5VMjonihwD2Xx6uEhUHVRpjSTAx23zGXf+TcKMekwkvYrEPA13oEL3H8pQzMjs
+	 W/KjUoc4r1XuknSKNuOF3V6KH48heFfW/bnYdLFjY3udqc9Q7/QD/BZY6qhxZ2FzXjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577641;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=DgBFxEsehIrBmMsGzyxyFNjakyjPgwwd+TzvPIDBmv4=;
-	b=eBQIsVJhNg4YCRCiodttY/14fB6Dwty8yjNz7afgKTYHY+A+lXexQvgjoXVQY/O3cdUJ
-	 OS40Aoe/7NtVk5ERSw96Ac5p4hVthzvSJr0+HyE3fQI/chW00eYa1V/Dx0+t3ZtEvP0jm
-	 oi8s0xzFYF/PCCtd6Z6nt4MTdARem4h0VLsvnyQXJAun+kWVazy3UV7yUyPm+eRS/t8Nr
-	 mXrv3Csn0tdEShdfxsMBXSIfMtHsKL8yxyLbKnR6GfSUMUScoSQnBUpQUn6K5NVmuVORD
-	 hY3q5gJ0TWrojPQ9udTfVIqKf5A3g3fVsWRpAl2FJz2uclOd9H+8j8xTawhuVlwTKwA==
+	bh=wtG8cH/+r0YQluLYUBKhLEgAQA0gQhkf9dN4/kRcau0=;
+	b=3vps3LP1K6pfBNXk+bAnpuNJKntx/WJe7LsxGQsvzH9HNxMI8KN7tGvRQqktRCZ6tVR0
+	 Flrf6caFsFUN0By1pgP8OGtg/qNnlFJn2CVYoR9OrTDxKhSKXvJRSsicJsZW37czYpdEO
+	 AytGyluRtAnJD2AaQ7JUxR2KvtcqMgsjk8+WYNy7v/v6Y7LOFcj6sYeR30DIk7MIt0ba/
+	 7yrtz+feGKW1nXtk3CudTGMtzKeoSPUq6TuscKBpSWTP7USLvD+Zsw+fTC+8g7GuQAA9H
+	 FNbio4By2tL+3gRZJsPAvqApALans8u3y/a8jcHWpm6ElNXANyt6fnAHwIK1thLJRew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LmH7z2NY;
-	arc=none smtp.remote-ip=209.85.160.70
-Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jdoz++Qj;
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5D6606A31F
-	for <platform-driver-x86@vger.kernel.org>; Sun,  6 Dec 2026 17:20:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA5D6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AAB3606A330
+	for <platform-driver-x86@vger.kernel.org>; Sun,  6 Dec 2026 17:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AAB3606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LmH7z2NY
-Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-458326d2d9aso3047448fac.2
-        for <platform-driver-x86@vger.kernel.org>; Sun, 06 Dec 2026 09:20:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jdoz++Qj
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-47d75bcf3ebso2240174fac.0
+        for <platform-driver-x86@vger.kernel.org>; Sun, 06 Dec 2026 09:20:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796577637; x=1797182437; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796577640; x=1797182440; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DgBFxEsehIrBmMsGzyxyFNjakyjPgwwd+TzvPIDBmv4=;
-        b=LmH7z2NYAnbitgmc1oZMXR4I/YfmnQxFbpmgtBAmtRsQzTABY6TDRTLf5q1JY20PhU
-         iJV02eK76vMt5L/PwQ7C4dvrxvMum6TjGnnuaPt8Dr2XdY0y9uDi7BQ0YyBDCbx+5sYu
-         UGl/1x6H4IjuZpYsZOk1TnWOqj58/fVcpzQTeiNaIK0siaYA1kAw1MhMxem2KnY/LU5d
-         fguP0Qy+1hG6nRIBNrh22Lc1x5jWUWB0v7CKe7qp73uOwix3yZV5SMl72hE9z0JDoW/x
-         AgVMGu3yd9+bFslL+QwW/Fmf7pZBwuksnXOtX+CdhS3h94Q1KWeLhSalWgqfoUd8UpzJ
-         SXMg==
+        bh=wtG8cH/+r0YQluLYUBKhLEgAQA0gQhkf9dN4/kRcau0=;
+        b=Jdoz++Qjtfex6p5owRm4S6dwlx5BrHkVlO0DiwUdUIHJ72hydtmSV3Dqyxy8Syhfvd
+         RRiwBWfmvyI8eZfnXOfcKsHKwfh0H6oJ9BvVhlrIsx9hpZSfeimqNHTk26pqOqnDiIgn
+         YAM/CGcd5UigD9QLT65jP3TOz5K+AR09875xpBbmx4qTBR1bIBDSl+OhW6d5hySBtCmh
+         VF5b7NAL3mXlwBonyQctJjSPm7HWznCkcisMULpeUYsFWNsSuqMl//YxHcg7B0i2Sb+B
+         rjJWYtZN/EK9dRbo3ScynommNzVFOLeUY87oG8GwyU7RjS84YwwLUwxEM8HxDmDFXixB
+         ak5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796577637; x=1797182437;
+        d=1e100.net; s=20260707; t=1796577640; x=1797182440;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DgBFxEsehIrBmMsGzyxyFNjakyjPgwwd+TzvPIDBmv4=;
-        b=k85MJJbaJ+hzGaDxTTC8bzO/daoPXjIHy/G8R7hNH5pQY+N9T7G41SThPGqVkpgnEC
-         iX/HjgJk1hsejy95s8Ah5STgruU4Jt1Uh6FHr9vREJUwhd6nVxhizLHyQsP2xFvU3sNS
-         8AMcuY9PhtRGTXYWwJ+zZRREEkLzZRnwXaZSprlNiVx44x+fFi5KeznQMZ6QRr5JIZTU
-         8TyWoNlcNAJiwHt89FJpih+eBVrvKQ2+3fzOnn5IPr4feOivg7aoQtG/cRMxltkc7Hfc
-         d1oldElN1iVwuvmEYor5rI/05hIaLltnX/PmPg9XYL6kE5NyXjhcPEA+FWx7JUmPe7Y2
-         KoEQ==
-X-Gm-Message-State: AB4q+uEROSvZN6YDpa3opDuFV1HmbxAdaL142GpkvHvWbncOfi++S1w9
-	21v9+/0g2WbyZMHMtfV3KEov8sO9OxKv3xaCNiI/sFDIg0UM52Ib4Gb0o8J9uYO4N9+dr0iY3gJ
-	fxHOK7NblaA==
-X-Received: from oacwa11-n1.prod.google.com ([2002:a05:6870:b40b:10b0:4a7:348d:4121])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:9d15:b0:48f:e0f6:bd64
- with SMTP id 586e51a60fabf-4e3d72dbae8mr6007383fac.53.1796577636751; Sun, 06
- Dec 2026 09:20:36 -0800 (PST)
-Date: Sun,  6 Dec 2026 09:20:30 -0800
+        bh=wtG8cH/+r0YQluLYUBKhLEgAQA0gQhkf9dN4/kRcau0=;
+        b=q/IgN/TG3ZegwW6GYOPomfSZZllBjsDyH2GamMDIQDppsxUTpe6d8MBlH43LI8a/Kz
+         iV7Nvt3ST+VRctZi1yWTcAKXfpuSk5rvfo6FI+p8xmWIc7pwpNd70t+GguM9hEgaTx2h
+         hMiovlQ6rj4Nutft5D1RxCuE9FJIt9YVmvbixEvEZFSV1u+762g8KJR2PJLttJlNh/Ym
+         hcolEQOEIsUQRYGu9Cfqsxl3xat5+g67IACFT9sxc/4ANgcsDSS5jBmI25JibkaPROuL
+         ib/r54QVtv0WBuDlMBiuoXjAmMdFAGjDpfKhS75UpZea/jRw1UzoF2lL6P/xO2K//imq
+         YJ5w==
+X-Gm-Message-State: AB4q+uFiKfGDs1WNrIvex8w324TKW4PjwJkeaGI8sqboEHA+hyUuUrXS
+	uhUkSzbM+8/19zAwKvbgOBM+D0R4pCtFrqjiRz1Rl/OlSkJMPxk7QU8byRftAifWOYY6yF+Jusa
+	IZE3xCYk6Gg==
+X-Received: from oaccu26.prod.google.com ([2002:a05:6871:c69a:b0:46a:e400:19f4])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:1c7:b0:4b5:9cb:5a1e
+ with SMTP id 586e51a60fabf-4e3cb7dfb03mr6653514fac.0.1796577640019; Sun, 06
+ Dec 2026 09:20:40 -0800 (PST)
+Date: Sun,  6 Dec 2026 09:20:31 -0800
 In-Reply-To: <20261206172031.3905475-1-irogers@google.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
@@ -79,8 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261206172031.3905475-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206172031.3905475-2-irogers@google.com>
-Subject: [PATCH 1/2] platform/x86: ISST: Set .owner = THIS_MODULE in isst_if_char_driver_ops
+Message-ID: <20261206172031.3905475-3-irogers@google.com>
+Subject: [PATCH 2/2] platform/x86: intel_scu_ipcutil: Set .owner = THIS_MODULE
+ in scu_ipc_fops
 From: Ian Rogers <irogers@google.com>
 To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Hans de Goede <hansg@kernel.org>, 
 	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, 
@@ -89,27 +90,23 @@ Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-isst_if_common_init() registers /dev/isst_interface via misc_register()
-using isst_if_char_driver_ops, and isst_if_common_exit() deregisters it
-on module unload. When userspace opens /dev/isst_interface, misc_open()
-calls fops_get(iter->fops), which runs try_module_get(fops->owner).
+ipc_module_init() registers a character device via register_chrdev()
+using scu_ipc_fops, and ipc_module_exit() unregisters it on module
+unload. __register_chrdev() sets cdev->owner = fops->owner, and
+chrdev_open() uses both cdev->owner and fops->owner to pin the module
+while the device is open.
 
-Because isst_if_char_driver_ops omits .owner, try_module_get(NULL)
-silently succeeds without taking a reference on isst_if_common.ko
-(CONFIG_INTEL_SPEED_SELECT_INTERFACE=m). While isst_if_open() calls
-try_module_get(cb->owner) for any registered sub-driver callbacks, no
-module reference is held on isst_if_common.ko itself when no sub-drivers
-are registered (which is a valid configuration, e.g. for
-ISST_IF_MSR_COMMAND handled directly by isst_if_common). In that case,
-rmmod isst_if_common succeeds while /dev/isst_interface is still open,
-causing subsequent ioctl() or release() calls to jump into unmapped
-module text.
+Because scu_ipc_fops omits .owner, both cdev->owner and fops->owner are
+NULL. Although scu_ipc_open() calls intel_scu_ipc_dev_get(), that pins
+the underlying SCU IPC provider module rather than intel_scu_ipcutil.ko
+(CONFIG_INTEL_SCU_IPC_UTIL=m). Consequently, rmmod intel_scu_ipcutil
+succeeds while userspace holds an open file descriptor, leaving
+subsequent ioctl() or release() calls to execute freed module text.
 
-Set .owner = THIS_MODULE in isst_if_char_driver_ops so misc_open()
-unconditionally pins isst_if_common.ko while /dev/isst_interface is
-open.
+Set .owner = THIS_MODULE in scu_ipc_fops so the character device core
+pins intel_scu_ipcutil.ko while the device is open.
 
-Fixes: 35f2c14d2a07 ("platform/x86: ISST: Add common API to register and handle ioctls")
+Fixes: 5369c02d951a ("intel_scu_ipc: Utility driver for intel scu ipc")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
 Context:
@@ -123,21 +120,21 @@ Context:
 
   [1] https://lpc.events/event/20/contributions/2392/
 
- drivers/platform/x86/intel/speed_select_if/isst_if_common.c | 1 +
+ drivers/platform/x86/intel_scu_ipcutil.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/platform/x86/intel/speed_select_if/isst_if_common.c b/drivers/platform/x86/intel/speed_select_if/isst_if_common.c
-index 4c04f0bc9b47..0ce5cc868ac5 100644
---- a/drivers/platform/x86/intel/speed_select_if/isst_if_common.c
-+++ b/drivers/platform/x86/intel/speed_select_if/isst_if_common.c
-@@ -682,6 +682,7 @@ static int isst_if_relase(struct inode *inode, struct file *f)
+diff --git a/drivers/platform/x86/intel_scu_ipcutil.c b/drivers/platform/x86/intel_scu_ipcutil.c
+index 69b36ce41fa2..42092b4bf1f5 100644
+--- a/drivers/platform/x86/intel_scu_ipcutil.c
++++ b/drivers/platform/x86/intel_scu_ipcutil.c
+@@ -125,6 +125,7 @@ static int scu_ipc_release(struct inode *inode, struct file *file)
  }
  
- static const struct file_operations isst_if_char_driver_ops = {
+ static const struct file_operations scu_ipc_fops = {
 +	.owner = THIS_MODULE,
- 	.open = isst_if_open,
- 	.unlocked_ioctl = isst_if_def_ioctl,
- 	.release = isst_if_relase,
+ 	.unlocked_ioctl = scu_ipc_ioctl,
+ 	.open = scu_ipc_open,
+ 	.release = scu_ipc_release,
 -- 
 2.56.1.915.g69d5ec7298-goog
 
