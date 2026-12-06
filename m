@@ -1,40 +1,40 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796522179;
-	b=nPUW4F034YP3hZrML1H+1yDUFuHTJCfA/xDBTWIkkCEZhz/H790VGAuZWEPeiGGAzLkL
-	 flGvh4qFNqVaR2V6zDkBbApq3A10mL3W1Cp7xY+AmKuXkAXphOZ04MCObxL3lBHo1DqKa
-	 TKQCaMxi7r2p4CYiCisJHNdqSXSCZt3gVk2HVUqCzAq0bsgaFkfPHS1JP7vdte0PlV1WM
-	 DNyzdDpiNpa2cBfdcNbT/yYyTIpaStuEvuAiQyqcUlB8fQLnHxWY0e0zZcNc2io+Vwzae
-	 sjhsDiDEImf8s4/4gQhS7Bt/115gEeieAOqH/IzbwovVWRpZhA4ji6xgHWbdRqBoFEw==
+	b=U+TMn6IhrGlSwbV5c41eNmp5CnPV7xJRL5TpzqIQQIKA5VsK++ZCDiYm/5uExwm/qoHq
+	 YBzmAGC0KzulAw4beMdmG0D62cRr4Kg0QBT+w7uVlsfjO7pU+WE+c2FWDEpukLqZA1c1X
+	 1HHN9NNtgmZuxEccGCWro5dg3XHRB6dV8K7UulcB2RSnJi+S9kCKKTYK59v4pp6KsilLX
+	 wge38AaZKKZkjcuvyO9nFCbvddAwjpU6IysFF3CvMQUV5vi43NquZ+rnjgbWl5mPsH/Sm
+	 FEhI9SG3a7F6pS8U/9/mHSeUYeNXX2XJkfyRpBWbOk9aTi1cXookv9Od6j1cvbIKdQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796522179;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=p7W+bqXXRwMg/DYyFzD+7scf34NcFWueeTIvu/iQuTs=;
-	b=jHEGDjYaoTj3ICrqsI8a88TzAy8ygVOVx6fnf8hbS81ZY0V90PP8qOUvpj0rzL7h9LuS
-	 9AzexxkSqRKI2KD7dyeDxvb9neFDaxLYoiROLK5ZS1XubQdr5xt2qv2t9yjrYxzRCR04Q
-	 LFyHamTyC4I6MtZmAqYvDGjVtdocZxVrjlr2B19Q7x3KAqJ3nRW9lA5t8OOMFcUlioS1H
-	 GidzCs+ftcUOfTA9onVGQbLvUES0Qk6RifDdWRxREynF6QdqPygPqul83KdZnjIAfGnH0
-	 r7sCGlrHpWlmfEp08VNKGTQGl9kCAyRD6qPBqzVrY+EUfASiQm8bpI2Jf7HLQ1IuSyg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=4urX/aqY8VYH1TyeA3S+qtCjcKZbpbtL2Ksv+Vqvlnk=;
+	b=UdCG9NYXtTuIiYxXBpN2e8gaAHk9l3ROaWZVs7K9+VVKXPHeuZUjyyb/ZPc0nyou883M
+	 qT6LONN4RQRVKlsbxRk0aLdphddRBOiFt0a1aFYH9SRvTCA0iHJhI8eyZVEy2uLJ6y7NS
+	 aK+Gr4VtGfkL0qMchTh61YzlIxjeuP6NBRq6VYxy+MmSG6rmu/N2zpT5pl4ufNvFidnJ6
+	 SqZC4k6OtoaflDXCfJTgzW9Zun7XPdatwoZ8ywTIvABkpGrzk8j6TufqwzZVg7zKBrqkB
+	 UYRVl9Iiyk2Yz1Z6sZ69SbpaT1nWhvL7e2nY/vmE1HnRVW1o6w7I5AP9g6e61SwDmBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=N55cGSue;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=RmmNDKqU;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E13B5606A31F;
-	Sun,  6 Dec 2026 01:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E13B5606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C2D606A322;
+	Sun,  6 Dec 2026 01:56:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87C2D606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=N55cGSue
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=RmmNDKqU
 Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fdb52cb5;
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fdb51470;
 	Sun, 6 Dec 2026 09:56:14 +0800 (GMT+08:00)
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 To: corentin.chary@gmail.com,
@@ -43,10 +43,12 @@ To: corentin.chary@gmail.com,
 Cc: ilpo.jarvinen@linux.intel.com,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] platform/asus: Fix ASUS rfkill callback and teardown
-Date: Sun,  6 Dec 2026 09:56:11 +0800
-Message-Id: <20261206015613.3417733-1-202300460064@mail.sdu.edu.cn>
+Subject: [PATCH 1/2] platform/asus: asus-laptop: Use the GPS rfkill callback context
+Date: Sun,  6 Dec 2026 09:56:12 +0800
+Message-Id: <20261206015613.3417733-2-202300460064@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261206015613.3417733-1-202300460064@mail.sdu.edu.cn>
+References: <20261206015613.3417733-1-202300460064@mail.sdu.edu.cn>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -57,31 +59,45 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa24910e68403a2kunmf67466b69936e
+X-HM-Tid: 0aa24910e98c03a2kunmf67466b699370
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZT01MVhhDQhgYTElDHh1CGlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGkxPVh8YSk8YSktDGEtOSVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
 	NCSlVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=N55cGSueHTwWMA/GzlYwq8Zz2KshcE1Zw+fFGGgj3ztv8/ALnaAu+zxkt6Y9FPsnd3WObm+vxEoJtPoChVEXrDQYL8pLjP3+rMUQ5k664RPmDJf8pjsEwbIeG8sDEoqbE3XGa5tffoLnppn4eg/tztU3s6dT3DUVfQLCFpQOSO4=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=p7W+bqXXRwMg/DYyFzD+7scf34NcFWueeTIvu/iQuTs=;
+	b=RmmNDKqUkQcf3uGWUfPFAWnNCDga7NkL/nL6w/DbBxoz8sBDmmvEILT9xyUVrByDrc9rcj0Xqfqs3rPhCFNNujZzRhyXm8g+HGwunTSUlabBe+DWUvMc7S2u9bV5xXvhUZGf5XvG9csipm2jtclK0j1ZtwbAsqAywgRiEfu6VO8=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=4urX/aqY8VYH1TyeA3S+qtCjcKZbpbtL2Ksv+Vqvlnk=;
 	h=date:mime-version:subject:message-id:from;
 
-Fix the GPS rfkill callback context in asus-laptop and the lifetime of
-the rfkill hotplug workqueue in asus-wmi. The latter keeps WLAN rfkill
-notifications working when another driver owns the PCI hotplug slot.
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-Tian Xuechen (2):
-  platform/asus: asus-laptop: Use the GPS rfkill callback context
-  platform/asus: asus-wmi: Fix rfkill hotplug workqueue lifetime
+asus_rfkill_setup() passes struct asus_rfkill to rfkill_alloc(), but
+asus_gps_rfkill_set() treats the callback data as struct asus_laptop.
+This makes the GPS callback read the ACPI handle from the wrong address.
 
- drivers/platform/asus/asus-laptop.c |  3 +-
- drivers/platform/asus/asus-wmi.c    | 47 +++++++++++++++--------------
- 2 files changed, 26 insertions(+), 24 deletions(-)
+Retrieve the parent from struct asus_rfkill, as the other callbacks do.
 
+Fixes: 774b06780be2 ("asus-laptop: control how BLED and WLED should be exposed")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+---
+ drivers/platform/asus/asus-laptop.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-base-commit: fea9dfe6c4d93dc3f4b4b3534dc25bf283eaef08
+diff --git a/drivers/platform/asus/asus-laptop.c b/drivers/platform/asus/asus-laptop.c
+index e4f20ab52..b45ae8d7e 100644
+--- a/drivers/platform/asus/asus-laptop.c
++++ b/drivers/platform/asus/asus-laptop.c
+@@ -1290,7 +1290,8 @@ static DEVICE_ATTR_RW(gps);
+  */
+ static int asus_gps_rfkill_set(void *data, bool blocked)
+ {
+-	struct asus_laptop *asus = data;
++	struct asus_rfkill *rfk = data;
++	struct asus_laptop *asus = rfk->asus;
+ 
+ 	return asus_gps_switch(asus, !blocked);
+ }
 -- 
 2.53.0
 
