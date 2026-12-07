@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796656969;
-	b=S+DKepYt0X8NTrDRVFNWidL4iIDScr5iIWejrWqIxo40HEY2t3/KF30XU4ixL89viOvN
-	 t95Wy05i/I1uLD6CI4IrKS5nqMx2rpYWt87t8zefkd4DXh7hfU/9QnjQRYIqluuLoDeNm
-	 S73WNoM78nLtvDiEnLtPyMizV3a0NQfQ1lCKRa8NFpXoxhJjemoGUDpr79zzzF3+iQqr4
-	 fvHSmNt63/NnlqcY15MIGIgCELEOeWquRVQ22bj3QMGSYmNHk4p7FnJtLxVgJ0DMMGmvR
-	 c9kUrfaa3zLjFERP6M0Yhhi0zx8QdF9n0qnao4u7pYQZznzEQSoSVUWx8ZlxsM2nadQ==
+	t=1796660573;
+	b=1RD8GdrhfwbS95jcqU81bK9cT0hm8/Rz/rFgiwcpDHIhjYLL6hKCNqo3R6XqjIFT59gH
+	 HtFMNr1ZRlHQ1AVPQu8ymGpYf3+MDxVj6IMIUXprH8tsKfQn33rHRDPbC8xIklrAVJlPY
+	 s4ypQ8kPZzEJMPVtw8FYGbgQsiakn3iT5jW6zez+zgIkoiUg3aGBznq3v2iUICTbFRGuJ
+	 8StRwkxzL25CXsBmvJ2mKHT8MqLmNiR421JBrffyKQQzu9CyKVz4dNhGUareVOYn/GKg0
+	 eb+hr8YAJpzXsu1A+91a03Ubxf3m0ezYkjJk3HRhqgRfnyDo0UoW8mjd2JbBYxqmXXQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656969;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6ftSiuUlFtWeYsez3vE9r0mx3F441oRQFoCE/efxdQU=;
-	b=y8CnE9uyIWJbcunkO2sy3KAU35uU97KfEHGgMIcTA7Ke2EE7ZmfOhx1+fQ+OkVCy0BIw
-	 zOuBKHTc5ahOd5eMDpM//JyUl/O1eq1L4rGvWbFxDh9sdmEASGBckY+BT7k2IJEnUwFOb
-	 fqeVB+x5IOgLIYeGPzKtJRfDXQiB8SAj2KAFw3lh7CMCMDPQW+tLAeX7vmNOY37+jiWbK
-	 Qs3ZCFZhfsteIgno0l/9MxbRce0eUhYgtzKUHojsVHTS8o2SdUpBCooZZhL1/sPTrUNHa
-	 5I1vJpiGEde54uNWAEhmoUBiz8owPmtU8E6HXKyVLNA+mutIvUmKuwK+BvbG1+xotTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660573;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=fU3IM7EmvN7wWFrfeM79Wrwg1Kq6HNb5RZ0uE4tX92E=;
+	b=s34WVXD7qjRioE1oSRInQouWaHvRd7GRXu8PUzpvHJ49tNCly5ux/wig6+pt6mw47mOP
+	 jVV8ziifGHS6PAnccFkI/r69etvqvV8GWgUaeyKsYC9YFuN6GkElZtWvegN6/5G1lcteg
+	 cHHLkXL3RF4BbzFqDpK/7z33LS9BmZ3ReBMsAFvdyM48z6aD6oBdQGgcuGHHU2D0I7U7e
+	 scZknw7BzGMe6V1sjJPN6kAvpRPRWsOdYdkgkBCICv4REp+tJsKKSKjjPqIpZCz6eYabD
+	 Xkl6h7O1wjTny6cS2iXEjKKpU4dyKRFWQ7wy+GmNtMCpLBEoT0Ua2jxqzRLWUbBf50Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7+hCTxy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0BAD606A68E;
-	Mon,  7 Dec 2026 15:22:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7+hCTxy
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796656969;
-	b=DiWMVr9oJcSbzBMHNVsm3Kyi9iwSuqRK4R9ld2Pv1oudKjGUKvLFcE98yhP71Fov6y8I
-	 DM0y3rafI/rF6yjEheVp7qK43LoHfejqc7+kLnKPAQvvjYon/cEUPnSWM0Ef28yxzAEND
-	 3d658vUgJgk2z12gSL6Iq60F7dtJT91+b47TGaTbwVcsxUuZZGkVEZWOdt/IaLYI9LgZn
-	 Ocmx5bpYtEQMAv6HHp+pvmvAHXMlZ379tIZe27FfRdDUQKAcYnYYtSGUeNwF0hZWxvFqm
-	 NCSAuZNcVrEh18HJu60D5LqJ5X9nGqrPQwFOEhLhbLq6CibMM2TTgNvDVFwc7cECJjA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796656969;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6ftSiuUlFtWeYsez3vE9r0mx3F441oRQFoCE/efxdQU=;
-	b=oVk/fIJtFTvrR+/rc95bWuqeIakp0E9+RYaOTIYIJq/yrBJeB4duLZJA3A7NwMvfkpTG
-	 EO+KkfLqVzwaDhquwCeeQFu13EgTR/+nzEZeOty4Hc0x5BRLVIK1OMdcHyzn0/nFpSxXs
-	 OOdd71OU1Km0izgjHoWFBFkCQvlnu3rpxYuoB0ZX0tVvaKFXSOYeq0NOUTkSq2dxus7q/
-	 oaX3SxK19ERv8VPkusCRz8GeWEJzWFjh/0P9LswQihyZ77i249rU1pZ4Qt5l6u9FANav5
-	 GLstuMrZX35ai0CiRv5PG+vxaKKVC42hl6te+6LUNznR98PrF5XyLS6WDqWPUS9XvHQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qUTgiZTy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
+Received: from sender6-op-o12.zoho.com (sender6-op-o12.zoho.com [165.173.180.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 25B941F00A1D;
-	Mon,  7 Dec 2026 15:22:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656969;
-	bh=6ftSiuUlFtWeYsez3vE9r0mx3F441oRQFoCE/efxdQU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=f7+hCTxyobvlHxsreDdfQvcoGrnZ4ILdcfoDzH2hECBOZVMypmCCpWogLIbavPoon
-	 QNyuCvASe2uO2x3NLmL1GXYIh2GOnqS1aFGKUBpWnQggI0GMJ8RVlM0/vhJKjB6CHR
-	 45+GXsLHIyu4LvCBWlm0As52BCtwsTeYDZcF/A8d7PcNROG80NHkDDKQk5HRktKe/R
-	 e8/vXtDISmfQAID4NBsCaHdAW+Qk2XDpC0cU9Ea2dL74hMylTAEZGbK2TOGwTVVlLy
-	 voIV5G30CAIQHybaIeqVJPcrhqarWED8eRABVlO7ILXhYo55P0W2uv0A/IGbVGgne4
-	 SLVZB5UWmlnLQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A623950DCF;
-	Mon,  7 Dec 2026 15:22:47 +0000 (UTC)
-From: Lars Schellhas van Kisfeld via B4 Relay <devnull+lars.schellhas-van-kisfeld.schellhasconsulting.de@kernel.org>
-Date: Mon, 07 Dec 2026 16:22:12 +0100
-Subject: [PATCH 6/8] platform/surface: aggregator_registry: Add has_dptf
- property for battery and AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C94606A321;
+	Mon,  7 Dec 2026 16:22:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C94606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qUTgiZTy
+ARC-Seal: i=1; a=rsa-sha256; t=1796660545; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=I8B2PzVJKhunpWSwq77ECPhRz4+61SqQ2bEP9ePyq3jhYJG8z6/tP8xvt2T93jxylLIoLdJGyinClGgrUyhdl3UQ3Wj2rrUWnB/j+OcKx/v/v4ZP72tMzsVBGb0uOzADgwtxWD7i0aDaRFmQzciBLeqUsFv3KFkrsQQ1Qqb8/vQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796660545; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=fU3IM7EmvN7wWFrfeM79Wrwg1Kq6HNb5RZ0uE4tX92E=; 
+	b=fy0KzIZR0HoGAJrUv9KdGGaeqWuYK/ESdMIWUdKKoBlM1bIC3xnp9xycsQnOAwJfuT86FFT9FeLj08MfuUMFNCnnlUgN/SLYkPyzMcas4dVHTp2WtHhvsVAW2WNPnKQcYAYPb9trqbyO/O8Ex7pNixEc3d4cEnkTYJGJ0W7gCSs=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=qUTgiZTytbp7aVZ13KyEIpK6k1q26nDLbTFz7KSoR5AORyeSteBl+wHuPP8yG13wlK1XUNGFWuK4nsxedPDm+asJU21MwLScP4WXycUJwhO/ND2wS24vG/3X9SRStFkXsgABe+YtTv5RCwzdtdtlxO4Sj7kDjaCMaUx2LYYz8yP2/Cc1lR1RSuWjGD68AyjOkgP4t8Qo1HNx53BRuATjPYhIFalWFIZt1Zf8XmcEis1faFcGppSVLjL0oTUoaPGEWEJ+yN6PWeO3mpTkvlI2yS8YrcLlZ8dudb1X1UoSP2TS9eedhoAWQt1UQ2IQwyeGhtOnII/CPRYlkIOyca7dFw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=fU3IM7EmvN7wWFrfeM79Wrwg1Kq6HNb5RZ0uE4tX92E=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796660541782777.4995640820546;
+	Mon, 7 Dec 2026 08:22:21 -0800 (PST)
+Message-ID: <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe>
+Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes
+ while sysfs is disabled
+From: Rong Zhang <i@rong.moe>
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>, Lee Jones
+ <lee@kernel.org>,  Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede
+ <hansg@kernel.org>,  Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires
+ <bentiss@kernel.org>, Corentin Chary	 <corentin.chary@gmail.com>, "Luke D.
+ Jones" <luke@ljones.dev>, Denis Benato	 <denis.benato@linux.dev>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?=	 <ilpo.jarvinen@linux.intel.com>, David Lee
+ <david.lee@trailofbits.com>,  James Ye <jye836@gmail.com>, Armin Wolf
+ <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
+ <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
+	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+In-Reply-To: <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
+References: <20260709101210.104975-1-david.lee@trailofbits.com>
+	 <20260709103011.60FE51F000E9@smtp.kernel.org>
+	 <20260723112813.GA3363113@google.com>
+	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
+	 <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 00:21:35 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,349 +82,57 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-surface-sb3-dptf-v1-6-491025abc4f8@schellhasconsulting.de>
-References: <20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de>
-In-Reply-To: <20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de>
-To: Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Maximilian Luz <luzmaximilian@gmail.com>, 
- Guenter Roeck <linux@roeck-us.net>, Sebastian Reichel <sre@kernel.org>, 
- Ivor Wanders <ivor@iwanders.net>
-Cc: platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, 
- linux-pm@vger.kernel.org, 
- Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796656965; l=12048;
- i=lars.schellhas-van-kisfeld@schellhasconsulting.de; s=20261207;
- h=from:subject:message-id;
- bh=EKCCR+mJS/DHYW4sgmNIo8EjA/Oa9fzUAdbIC1mECCo=;
- b=3NvEwvCem7Re3kDmOqATQbuY8YH004BVTcqbBgty/C31s8B3ssVHuuyd9TDasHV291fy/9BRV
- btjcDi7Q8QYAWvceCK1eK22eDJ0Rf1Iv/HZYfszlweE7ossZ7N313FK
-X-Developer-Key: i=lars.schellhas-van-kisfeld@schellhasconsulting.de;
- a=ed25519; pk=mSRCyYurZdwIu/eF39qDn4p3VlBLoMsUxko24cXSMck=
-X-Endpoint-Received: by B4 Relay for
- lars.schellhas-van-kisfeld@schellhasconsulting.de/20261207 with
- auth_id=1782
-X-Original-From: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-Reply-To: lars.schellhas-van-kisfeld@schellhasconsulting.de
-Content-Transfer-Encoding: 7bit
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-From: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Hi Adrian,
 
-The battery subsystem of the Surface Aggregator Module EC has two DPTF
-commands: the battery data (command 0x53) and the adapter rating
-(command 0x0f). Not every EC supports them. An EC that does not support
-a command does not answer it, so the request runs into a timeout and the
-drivers cannot find out about the support by sending the request.
+On Mon, 2026-12-07 at 15:04 +0100, Adrian Ambrozewicz wrote:
+> multi_intensity_store() takes led_access but, unlike the brightness and
+> trigger stores, never checks led_sysfs_is_disabled(). It ends in
+> led_set_brightness(), which queues set_brightness_work for an LED with
+> brightness_set_blocking(), so a write that races led_classdev_unregister(=
+)
+> can still leave the work queued against an LED its driver is about to
+> free. It also ignores led_sysfs_disable().
+>=20
+> Refuse the write with -EBUSY, as the other LED class stores do. The
+> unregistration case depends on patch 1 of this series.
+>=20
+> Fixes: 55d5d3b46b08 ("leds: multicolor: Introduce a multicolor class defi=
+nition")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+> ---
+>  drivers/leds/led-class-multicolor.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+>=20
+> diff --git a/drivers/leds/led-class-multicolor.c b/drivers/leds/led-class=
+-multicolor.c
+> index 59d46f8a90d..06def87e0fb 100644
+> --- a/drivers/leds/led-class-multicolor.c
+> +++ b/drivers/leds/led-class-multicolor.c
+> @@ -80,6 +80,11 @@ static ssize_t multi_intensity_store(struct device *de=
+v,
+> =20
+>  =09mutex_lock(&led_cdev->led_access);
+> =20
+> +=09if (led_sysfs_is_disabled(led_cdev)) {
+> +=09=09ret =3D -EBUSY;
+> +=09=09goto err_out;
+> +=09}
+> +
 
-Add software nodes for the AC adapter and the primary battery with the
-boolean property "has_dptf", and use them in the groups of the devices
-whose EC supports the commands. The secondary battery of the Surface
-Book 3 gets the property as well. The surface_battery and surface_charger
-drivers send the requests only if the property is set (next patches).
+Thanks for working on this. I am actually planing to submit a series to
+align the behavior between multi_intensity and brightness. Since it will
+anyway conflict with yours, could you kindly integrate my patches into
+your series?
 
-Surface Laptop 3 (15", AMD) and 4 and Surface Pro 7+ shared a group with
-devices that have no evidence (see below). They get their own group with
-the property, and the devices without evidence stay on the old one. The
-group of Surface Pro 9, 10 and 11 (Intel) gets the property in place.
-Surface Pro 12 (Intel) used that group as well and moves to a group of
-its own without the property.
+I will reply with my series soon.
 
-Devices that get the property, and why. M: the EC was measured to answer
-both commands, on the author's device or on a tester's. P: the Windows
-power management configuration of the device uses the battery data and
-the adapter rating, i.e. it expects the EC to answer. D: the Windows
-driver package of the device contains the component that provides this
-data to the configuration.
+Thanks,
+Rong
 
-  Surface Book 3 (13.5", 15")                      M (15"), P, D
-  Surface Laptop 3 (15", AMD)                      P
-  Surface Laptop 4 (Intel; 15", AMD)               M (15" Intel), P, D
-  Surface Laptop 5, 6                              P
-  Surface Laptop Go 1, 3                           P
-  Surface Laptop Go 2                              P, D
-  Surface Laptop Studio 1                          P, D
-  Surface Laptop Studio 2                          P
-  Surface Pro 7+                                   M, P, D
-  Surface Pro 8                                    M, P, D
-  Surface Pro 9                                    M, P
-  Surface Pro 10 (also 5G), Surface Pro 11         M (10), P, D
-  Surface Pro 9 5G (ARM)                           P
-  Surface Pro 11 (ARM)                             P, D
-
-The 15" Intel Surface Laptop 4 has the ACPI ID MSHW0250 as well, which
-the registry comment names for the 13" model.
-
-Devices without the property, because the evidence above is missing
-for them: Surface Laptop 3 (13", Intel), Surface Pro 7 and Surface Pro 12
-(Intel). All other groups have no battery nodes. The property can be
-added for more devices when someone measures them.
-
-The analysis, the patch and this changelog were prepared with the help
-of an AI coding assistant (Claude, Anthropic). I reviewed the change.
-
-Link: https://github.com/linux-surface/surface-aggregator-module/issues/29
-Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
----
- .../platform/surface/surface_aggregator_registry.c | 117 ++++++++++++++++-----
- 1 file changed, 91 insertions(+), 26 deletions(-)
-
-diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index 1967376ae..5ed902737 100644
---- a/drivers/platform/surface/surface_aggregator_registry.c
-+++ b/drivers/platform/surface/surface_aggregator_registry.c
-@@ -51,6 +51,12 @@ static const struct software_node ssam_node_hub_base = {
- 	.parent = &ssam_node_root,
- };
- 
-+/* Property of the battery and AC adapter devices of an EC with DPTF support. */
-+static const struct property_entry ssam_node_has_dptf[] = {
-+	PROPERTY_ENTRY_BOOL("has_dptf"),
-+	{ }
-+};
-+
- /* AC adapter. */
- static const struct software_node ssam_node_bat_ac = {
- 	.name = "ssam:01:02:01:01:01",
-@@ -67,6 +73,25 @@ static const struct software_node ssam_node_bat_main = {
- static const struct software_node ssam_node_bat_sb3base = {
- 	.name = "ssam:01:02:02:01:00",
- 	.parent = &ssam_node_hub_base,
-+	.properties = ssam_node_has_dptf,
-+};
-+
-+/*
-+ * AC adapter and primary battery of devices whose EC answers the DPTF
-+ * requests (battery data, adapter rating). Sending these requests to an EC
-+ * that does not support them runs into a timeout, so the drivers only send
-+ * them if the device has the "has_dptf" property.
-+ */
-+static const struct software_node ssam_node_bat_ac_dptf = {
-+	.name = "ssam:01:02:01:01:01",
-+	.parent = &ssam_node_root,
-+	.properties = ssam_node_has_dptf,
-+};
-+
-+static const struct software_node ssam_node_bat_main_dptf = {
-+	.name = "ssam:01:02:01:01:00",
-+	.parent = &ssam_node_root,
-+	.properties = ssam_node_has_dptf,
- };
- 
- /* Platform profile / performance-mode device without a fan. */
-@@ -254,8 +279,8 @@ static const struct software_node *ssam_node_group_gen5[] = {
- static const struct software_node *ssam_node_group_sb3[] = {
- 	&ssam_node_root,
- 	&ssam_node_hub_base,
--	&ssam_node_bat_ac,
--	&ssam_node_bat_main,
-+	&ssam_node_bat_ac_dptf,
-+	&ssam_node_bat_main_dptf,
- 	&ssam_node_bat_sb3base,
- 	&ssam_node_tmp_perf_profile,
- 	&ssam_node_tmp_sensors,
-@@ -271,7 +296,7 @@ static const struct software_node *ssam_node_group_sb3[] = {
- 	NULL,
- };
- 
--/* Devices for Surface Laptop 3 and 4. */
-+/* Devices for Surface Laptop 3 (13", Intel), without DPTF. */
- static const struct software_node *ssam_node_group_sl3[] = {
- 	&ssam_node_root,
- 	&ssam_node_bat_ac,
-@@ -283,11 +308,23 @@ static const struct software_node *ssam_node_group_sl3[] = {
- 	NULL,
- };
- 
-+/* Devices for Surface Laptop 3 (15", AMD) and 4 (13", Intel; 15", AMD), with DPTF. */
-+static const struct software_node *ssam_node_group_sl3_dptf[] = {
-+	&ssam_node_root,
-+	&ssam_node_bat_ac_dptf,
-+	&ssam_node_bat_main_dptf,
-+	&ssam_node_tmp_perf_profile,
-+	&ssam_node_hid_main_keyboard,
-+	&ssam_node_hid_main_touchpad,
-+	&ssam_node_hid_main_iid5,
-+	NULL,
-+};
-+
- /* Devices for Surface Laptop 5. */
- static const struct software_node *ssam_node_group_sl5[] = {
- 	&ssam_node_root,
--	&ssam_node_bat_ac,
--	&ssam_node_bat_main,
-+	&ssam_node_bat_ac_dptf,
-+	&ssam_node_bat_main_dptf,
- 	&ssam_node_tmp_perf_profile_with_fan,
- 	&ssam_node_tmp_sensors,
- 	&ssam_node_fan_speed,
-@@ -301,8 +338,8 @@ static const struct software_node *ssam_node_group_sl5[] = {
- /* Devices for Surface Laptop 6. */
- static const struct software_node *ssam_node_group_sl6[] = {
- 	&ssam_node_root,
--	&ssam_node_bat_ac,
--	&ssam_node_bat_main,
-+	&ssam_node_bat_ac_dptf,
-+	&ssam_node_bat_main_dptf,
- 	&ssam_node_tmp_perf_profile_with_fan,
- 	&ssam_node_tmp_sensors,
- 	&ssam_node_fan_speed,
-@@ -327,8 +364,8 @@ static const struct software_node *ssam_node_group_sl7[] = {
- /* Devices for Surface Laptop Studio 1. */
- static const struct software_node *ssam_node_group_sls1[] = {
- 	&ssam_node_root,
--	&ssam_node_bat_ac,
--	&ssam_node_bat_main,
-+	&ssam_node_bat_ac_dptf,
-+	&ssam_node_bat_main_dptf,
- 	&ssam_node_tmp_perf_profile,
- 	&ssam_node_pos_tablet_switch,
- 	&ssam_node_hid_sam_keyboard,
-@@ -343,8 +380,8 @@ static const struct software_node *ssam_node_group_sls1[] = {
- /* Devices for Surface Laptop Studio 2. */
- static const struct software_node *ssam_node_group_sls2[] = {
- 	&ssam_node_root,
--	&ssam_node_bat_ac,
--	&ssam_node_bat_main,
-+	&ssam_node_bat_ac_dptf,
-+	&ssam_node_bat_main_dptf,
- 	&ssam_node_tmp_perf_profile_with_fan,
- 	&ssam_node_tmp_sensors,
- 	&ssam_node_fan_speed,
-@@ -359,13 +396,13 @@ static const struct software_node *ssam_node_group_sls2[] = {
- /* Devices for Surface Laptop Go. */
- static const struct software_node *ssam_node_group_slg1[] = {
- 	&ssam_node_root,
--	&ssam_node_bat_ac,
--	&ssam_node_bat_main,
-+	&ssam_node_bat_ac_dptf,
-+	&ssam_node_bat_main_dptf,
- 	&ssam_node_tmp_perf_profile,
- 	NULL,
- };
- 
--/* Devices for Surface Pro 7 and Surface Pro 7+. */
-+/* Devices for Surface Pro 7, without DPTF. */
- static const struct software_node *ssam_node_group_sp7[] = {
- 	&ssam_node_root,
- 	&ssam_node_bat_ac,
-@@ -374,12 +411,21 @@ static const struct software_node *ssam_node_group_sp7[] = {
- 	NULL,
- };
- 
-+/* Devices for Surface Pro 7+, with DPTF. */
-+static const struct software_node *ssam_node_group_sp7_dptf[] = {
-+	&ssam_node_root,
-+	&ssam_node_bat_ac_dptf,
-+	&ssam_node_bat_main_dptf,
-+	&ssam_node_tmp_perf_profile,
-+	NULL,
-+};
-+
- /* Devices for Surface Pro 8 */
- static const struct software_node *ssam_node_group_sp8[] = {
- 	&ssam_node_root,
- 	&ssam_node_hub_kip,
--	&ssam_node_bat_ac,
--	&ssam_node_bat_main,
-+	&ssam_node_bat_ac_dptf,
-+	&ssam_node_bat_main_dptf,
- 	&ssam_node_tmp_perf_profile,
- 	&ssam_node_tmp_sensors,
- 	&ssam_node_fan_speed,
-@@ -397,8 +443,8 @@ static const struct software_node *ssam_node_group_sp8[] = {
- static const struct software_node *ssam_node_group_sp9[] = {
- 	&ssam_node_root,
- 	&ssam_node_hub_kip,
--	&ssam_node_bat_ac,
--	&ssam_node_bat_main,
-+	&ssam_node_bat_ac_dptf,
-+	&ssam_node_bat_main_dptf,
- 	&ssam_node_tmp_perf_profile_with_fan,
- 	&ssam_node_tmp_sensors,
- 	&ssam_node_fan_speed,
-@@ -416,8 +462,8 @@ static const struct software_node *ssam_node_group_sp9[] = {
- static const struct software_node *ssam_node_group_sp9_5g[] = {
- 	&ssam_node_root,
- 	&ssam_node_hub_kip,
--	&ssam_node_bat_ac,
--	&ssam_node_bat_main,
-+	&ssam_node_bat_ac_dptf,
-+	&ssam_node_bat_main_dptf,
- 	&ssam_node_tmp_sensors,
- 	&ssam_node_hid_kip_keyboard,
- 	&ssam_node_hid_kip_penstash,
-@@ -432,8 +478,8 @@ static const struct software_node *ssam_node_group_sp9_5g[] = {
- static const struct software_node *ssam_node_group_sp11[] = {
- 	&ssam_node_root,
- 	&ssam_node_hub_kip,
--	&ssam_node_bat_ac,
--	&ssam_node_bat_main,
-+	&ssam_node_bat_ac_dptf,
-+	&ssam_node_bat_main_dptf,
- 	&ssam_node_tmp_perf_profile_with_fan,
- 	&ssam_node_tmp_sensors,
- 	&ssam_node_fan_speed,
-@@ -458,6 +504,25 @@ static const struct software_node *ssam_node_group_sp12in[] = {
- 	NULL,
- };
- 
-+/* Devices for Surface Pro 12 (Intel/x86), without DPTF. */
-+static const struct software_node *ssam_node_group_sp12[] = {
-+	&ssam_node_root,
-+	&ssam_node_hub_kip,
-+	&ssam_node_bat_ac,
-+	&ssam_node_bat_main,
-+	&ssam_node_tmp_perf_profile_with_fan,
-+	&ssam_node_tmp_sensors,
-+	&ssam_node_fan_speed,
-+	&ssam_node_pos_tablet_switch,
-+	&ssam_node_hid_kip_keyboard,
-+	&ssam_node_hid_kip_penstash,
-+	&ssam_node_hid_kip_touchpad,
-+	&ssam_node_hid_kip_fwupd,
-+	&ssam_node_hid_sam_sensors,
-+	&ssam_node_hid_sam_ucm_ucsi,
-+	NULL,
-+};
-+
- /* -- SSAM platform/meta-hub driver. ---------------------------------------- */
- 
- static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
-@@ -471,7 +536,7 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
- 	{ "MSHW0116", (unsigned long)ssam_node_group_sp7 },
- 
- 	/* Surface Pro 7+ */
--	{ "MSHW0119", (unsigned long)ssam_node_group_sp7 },
-+	{ "MSHW0119", (unsigned long)ssam_node_group_sp7_dptf },
- 
- 	/* Surface Pro 8 */
- 	{ "MSHW0263", (unsigned long)ssam_node_group_sp8 },
-@@ -486,7 +551,7 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
- 	{ "MSHW0583", (unsigned long)ssam_node_group_sp9 },
- 
- 	/* Surface Pro 12 (Intel) */
--	{ "MSHW0743", (unsigned long)ssam_node_group_sp9 },
-+	{ "MSHW0743", (unsigned long)ssam_node_group_sp12 },
- 
- 	/* Surface Book 2 */
- 	{ "MSHW0107", (unsigned long)ssam_node_group_gen5 },
-@@ -504,10 +569,10 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
- 	{ "MSHW0114", (unsigned long)ssam_node_group_sl3 },
- 
- 	/* Surface Laptop 3 (15", AMD) and 4 (15", AMD) */
--	{ "MSHW0110", (unsigned long)ssam_node_group_sl3 },
-+	{ "MSHW0110", (unsigned long)ssam_node_group_sl3_dptf },
- 
- 	/* Surface Laptop 4 (13", Intel) */
--	{ "MSHW0250", (unsigned long)ssam_node_group_sl3 },
-+	{ "MSHW0250", (unsigned long)ssam_node_group_sl3_dptf },
- 
- 	/* Surface Laptop 5 */
- 	{ "MSHW0350", (unsigned long)ssam_node_group_sl5 },
-
--- 
-2.43.0
-
-
+>  =09for (i =3D 0; i < mcled_cdev->num_colors; i++) {
+>  =09=09ret =3D sscanf(buf + offset, "%u%n",
+>  =09=09=09     &intensity_value[i], &nrchars);
