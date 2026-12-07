@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666636;
-	b=NQnR7lmQ/McS1k1b6sj9SDZovyq+msxOzzNcwDVsyuWZVUcZUUi2CJg2ptS9O3QETwur
-	 HNSA9ESHVkC8TrpjAgxS3KjTU5zNKB2DnmWYK/2vaIuXos8eJGt33M88ri+GEa6wufwbk
-	 dXJWujtw3nLmEKrsJ8NKxaG/tE/wQoW61BiPMMUZJfECOvipXlwBPzSyU5TwWy2f7MZYl
-	 d5IeX6VPFq2ASr5eKcUronMdq0aH0KzJf4Dv0Fb6+wK5jmSdMhQwGTkv9wu4umpNaqlmB
-	 NS6o20zC7FdBKCatuNDYpOiyf3aHeGTauR9QLII99vSPxFmg9U/cu/Ov1giGfSbK/3w==
+	t=1796666839;
+	b=RNK7NlcXFJK+lS/iMBhEkpt9rE0Wgnz7ynql43KHKfbjo9epc9kT2UAwBr3H/WHLCcgQ
+	 dcpgwW0C+kN/NxxNmRdsI8YArGs9c5Uqcnq0+HUgFP9WdDYKXjPtuHuXeL+kKc4rbDR8z
+	 mbQv/hSd2ji5P4JkzUSV5NJqux5Yvb1VBGaOT3WegwM08hWmb9e7ipWZnvF2LXHIGIMTT
+	 f8cEHfE2GE7Jk1XOV6FwgQkmpwM+zTpnSCDEP/tzLSbK8+5jVYL31AzCJoIuOnhKfHcMP
+	 9HTStQLlsUZt7K/tAt6vLXw5KVbtsvg8k0eU5QUA+6WQwm+hHCUzvy3aDSdazlxlIdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666839;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+41lnQ0HSWqvcTK3Acd+8S3LSvEsBaIiWOV7vZfxE+Y=;
-	b=A+4hyoqEWu8QcUv44xJe1Ea4jgRQ3/hOvIPzui4jQvcJ/VjImNWZBdaMyU4nogE+q+yI
-	 sBvMUuSXioxHsk3T0EksAiBUNw9km0lfXCUFRlOXyduxwb/ChkKBv0PxE+f2rpbJbfyBi
-	 g5E4PWqOmy4/wvo+BSbqTGeSKl2CdLiQcCfDX5BTbEFu1VhCfI9GykrLcanCRbk6lt6X0
-	 EyBCYVjSo0spUCQE+FyqSikvBSJ9ZQoe+ZAwAF817dwxnViYeSMDme3EWfOTAF1XYaLFs
-	 0Bs/v83ly181rLY7qR7B5KawgxrRf6FA2ptfsZ1ZATURjufskL7Q+jTOGbYPf8AYDkg==
+	bh=H4MmRuGXJx/gw6g2RYnY4/yXEb5ipP9OGLdKO+zqZsE=;
+	b=HjRIAroBVpqUIkwpeVfBzTTl2x6YHsdR1K0ec9x6wHkNEDGSj9SjnaZtKberaA0lFsrE
+	 ZeeecovW23CNRMIbOFLohNk3FoqDqtPY7e9ckBPlVTcsMJ/kVtdA8/kbc4C8Emf+QdPgz
+	 4SpYG9uS4CR00bFst0RRYmA4NLwpgfRm3sIvTp/knt2XFhi/dsCA1QByparvifeMr4Ic0
+	 cJL/13H+HOyxmIAJLTHdndFTj63mAqfm+CDpGgTbmGIZpBj0oI4sQpmmrVkgyDdFZER9t
+	 7LXLDUgH8dHTJBJmlUt4WeNr+MZ5JIpLeER5YpYOVbQ82dHVdJpPprhcxXfPg95SANQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDYouoyS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdrtoxtN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB252606A336;
-	Mon,  7 Dec 2026 18:03:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D838606A32D;
+	Mon,  7 Dec 2026 18:07:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDYouoyS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA9A41F0093B;
-	Mon,  7 Dec 2026 18:03:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdrtoxtN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26CDC1F00936;
+	Mon,  7 Dec 2026 18:07:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666636;
-	bh=+41lnQ0HSWqvcTK3Acd+8S3LSvEsBaIiWOV7vZfxE+Y=;
+	s=k20260515; t=1796666839;
+	bh=H4MmRuGXJx/gw6g2RYnY4/yXEb5ipP9OGLdKO+zqZsE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IDYouoyS6WkSvHBpHreqgtyLICWh/MD9QSXu1O6xTLpoI+zv2BSO8wd12hdZ3vsbB
-	 b5kLCuvO4i5sMMEgf9vTZ9QATbE8WKWchq8slt51i8yT4RVtXG0xEj6CPOdTu5dU1d
-	 qZYnYypO9iNI6c6XxItswSktHj04Ns6ARvEqkDrh9u2xgF4P0v9HdO7w4wCyBu2Rn7
-	 siLDT7GRjoQ8ujdNQw5oG9hJUBuF58lhWGh6LeNH8y/RknPAjD5wrfTk7NiuUxSOGs
-	 /Hj9jcXBis3G2LejO7RRhXAE3EwU8DrRobkY9zYuIGCmWBjNw1wp83Y10G1Dicfeck
-	 xgsVXNJrlmPAA==
+	b=hdrtoxtNaoNVtNERfNp3ooQSIbjfyoTXPVmVSS7IWCmsq6BUMBL2snC1V9e5wiUMF
+	 oCDJ9JKU0iicFocpOhkxWD3k2720i+vZfy3pVVJJYay/cE7Od6PF3RbAqbgwvvz1qr
+	 8MoTLDMdYQTdZ8iZKS5ZPQ4O65WOI64SzYMZ7tlMkGZx+R1ph8sdCLHh+WW0S0KVRj
+	 ElH35LlaBgLzjdFw6PdtRkSNSKcYA85C2wQ3QVFm79QAmSzUbrKufVHXj6YOwbmzWH
+	 V/l6azevnseH6rkVMZNi+ZP3+Zm1KUNMhqFFcDvPwHwhDorbjx5h4oJ5/XIw01kBjK
+	 oZkYVOumJlKUA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
 	Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	platform-driver-x86@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 08/10] platform/x86: lenovo-yogabook: Request IRQ after yogabook_probe()
-Date: Mon,  7 Dec 2026 17:42:55 +0000
-Message-ID: <20261207175250.1097664-9-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Subject: [PATCH 09/10] platform/x86: x86-android-tablets: Avoid use-after-free of adap->dev on error
+Date: Mon,  7 Dec 2026 18:07:06 +0000
+Message-ID: <20261207180715.1252401-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261207175250.1097664-1-lee@kernel.org>
 References: <20261207175250.1097664-1-lee@kernel.org>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
@@ -66,59 +63,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-yogabook_pdev_probe() requests data->pen_touch_irq before calling
-yogabook_probe(), which initialises data->work.  If the interrupt fires
-before yogabook_probe() runs INIT_WORK(&data->work, ...),
-yogabook_pen_touch_irq() calls schedule_work() on an uninitialised
-work_struct.
+x86_instantiate_i2c_client() calls put_device(&adap->dev) before
+passing &adap->dev to dev_err_probe() when i2c_new_client_device()
+fails.  Dropping the reference first allows the adapter device to be
+freed before dev_err_probe() dereferences it.
 
-Call yogabook_probe() before requesting the IRQ and unwind with
-yogabook_remove() if request_irq() fails.
+Release the reference on &adap->dev only after dev_err_probe() returns.
 
-Fixes: 6df1523fa0b7 ("platform/x86: lenovo-yogabook: Add platform driver support")
-Closes: https://sashiko.dev/#/bug/linux-6e425505-27f9-4ff2-a77c-95aac646b6f5
+Fixes: 55fa3c9665bf ("platform/x86: x86-android-tablets: New driver for x86 Android tablets")
+Closes: https://sashiko.dev/#/bug/linux-8607e323-594a-4510-b7a4-286d861948ea
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/platform/x86/lenovo/yogabook.c | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ drivers/platform/x86/x86-android-tablets/core.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/platform/x86/lenovo/yogabook.c b/drivers/platform/x86/lenovo/yogabook.c
-index 102f078f168d..877cf9c07fce 100644
---- a/drivers/platform/x86/lenovo/yogabook.c
-+++ b/drivers/platform/x86/lenovo/yogabook.c
-@@ -496,24 +496,22 @@ static int yogabook_pdev_probe(struct platform_device *pdev)
- 	}
- 	data->pen_touch_irq = r;
- 
-+	data->set_kbd_backlight = yogabook_pdev_set_kbd_backlight;
-+
-+	r = yogabook_probe(dev, data, "yogabook::kbd_backlight");
-+	if (r)
-+		goto error_put_devs;
-+
- 	r = request_irq(data->pen_touch_irq, yogabook_pen_touch_irq, IRQF_TRIGGER_FALLING,
- 			"pen_touch_event", data);
- 	if (r) {
- 		dev_err_probe(dev, r, "Requesting pen_touch_event IRQ\n");
-+		yogabook_remove(data);
- 		goto error_put_devs;
+diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
+index 2c262f117235..5cd200489ee2 100644
+--- a/drivers/platform/x86/x86-android-tablets/core.c
++++ b/drivers/platform/x86/x86-android-tablets/core.c
+@@ -224,11 +224,15 @@ static __init int x86_instantiate_i2c_client(const struct x86_dev_info *dev_info
  	}
  
--	data->set_kbd_backlight = yogabook_pdev_set_kbd_backlight;
--
--	r = yogabook_probe(dev, data, "yogabook::kbd_backlight");
--	if (r)
--		goto error_free_irq;
+ 	i2c_clients[idx] = i2c_new_client_device(adap, &board_info);
++	if (IS_ERR(i2c_clients[idx])) {
++		int ret = dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
++					"creating I2C-client %d\n", idx);
++
++		put_device(&adap->dev);
++		return ret;
++	}
++
+ 	put_device(&adap->dev);
+-	if (IS_ERR(i2c_clients[idx]))
+-		return dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
+-				      "creating I2C-client %d\n", idx);
 -
  	return 0;
+ }
  
--error_free_irq:
--	free_irq(data->pen_touch_irq, data);
--	cancel_work_sync(&data->work);
- error_put_devs:
- 	put_device(data->dig_dev);
- 	put_device(data->kbd_dev);
 -- 
 2.56.1.915.g69d5ec7298-goog
 
