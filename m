@@ -1,111 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.57
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796652283;
-	b=U/JG6cj83g93kJbkE26xa4m4qiaKLuxHhqmx9ELEpOMx12Bgz0bubw5hu1qO548OoARl
-	 u0BUZ1ijjk+X7UvbNTlFkNuS1fLNF/vV7GkGGherY6WVNrXXqsS1I6MFbf6D7ZJKoApzQ
-	 7VcPVl0OdhUJBgH7QODIpdpWCTvNVcQ0wHB6wk1dR3GTgW669Ucyb19U4PE4d+4fo//Lh
-	 Bbh14biCTtHdZI/APd0MMWVGuYULEWqDW+PKCwBBNPr0fyfoiCL69Ay8gY5BbcfUv+aG+
-	 GcA0c7RkvYvDe9GSXEUrDHldbQpSYuTbrLm0E52a8qiLA6oSz0mD9+T1baVT82LkckA==
+	t=1796656967;
+	b=gYorhpAahLSHzEmgN2LeK8HotDr3dWcQqAMN6O7CDxuVeIoNMMyDjqrsZNrVnGZXfsUv
+	 xz5jSSVC/hjXdBwAZT7APPnJ0Uf31o1MIaKrEaowailP1B3Z1mlaNn1ckccjcp2I1RJLR
+	 BXfh7ukCXVAB6PkaPJBCUXe7k5dWlsK/j07k5P/ab81ER9lsItmXiLJBWxgsP+N+Cr8+p
+	 M0L5VMmNzYaK4n8sgPnXmOZv6d0SrAKEcvcOTaeSGlkj2q5//axWH6qbpYwf2JbZjHok5
+	 h3tAar8ciKJsE7GTH3dHJX5Yahkktbd70UhYyvgE7ZoD0nSi8dC5xyWE3XN+RobVhKw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652283;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=titXRTOKTPr50gcAr9kWJRdhaapJ2ONIZbQkXl/+7FQ=;
-	b=VM7endWBGa6inAqKyMjqaaXuHZg3b32p0f+mqsDVGqTacWpDRE/MJi6fy+MfxoVO9Hj/
-	 6Rk3cgD9zMyx0fdj9hby/wiSuyNiwnFEfPNR/OSvQ/3zgA64C5E0F/mIwnr4YDuA21Z2L
-	 raSDVnqMO6oYSyFDgs+OAayWwbfBlHoCVqrwBLnfdxpZIG8p8cFdlRiHJAkveZIjHm7A1
-	 r00YfzYMbfFhmYixli82MvLyOlAbvqN/TIDPXvVUWk1vn9MX4+8V7XL3LUI0j+LgKNrf8
-	 WHpqSBB4fwIFzwGk0LHV8bkeeza9j6EFQ9sZoOIFefB52TyIbCkNapmgC+LHh6pTDqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656967;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=O5CqmsUME9E7SL3gS67tz6Wc3Y0rbJpv74D96qx6WZ0=;
+	b=TNlRK3rwFrMeGJq6pPfhfi8/1jOxqf4pN8czPXirg1W2bDQtdQxvZwG5UekeYZOLwnMw
+	 W9WzRccnyY+8spCQDWCnMtffahVdPNFvRIPVUm23GYhk3h9w6mBXn3ruep+Bv7kA6uOAY
+	 jlvf+hxzjO48Qa4H9hv3SRIGVOf1UpRvj7utL5MSs9K+GujeiarN5cMjVVjk+0pW4WidO
+	 7WnYlLhZVoe/kQ6rUHyCKY6lBnlvr3tDp8tOmiMtgXlUBZZ7vUqjdSpkOCRWya6RR0VwA
+	 5R1CIMjZ28Cd9U3robR+1DpN0U5ti18S54otz7YGPJBOt30fuamACY0R7LZGrVetZmw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="JCgirVs/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.57
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012057.outbound.protection.outlook.com [52.101.53.57])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AwVMFT/z";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F267B606A322;
-	Mon,  7 Dec 2026 14:04:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F267B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE468606A6B8;
+	Mon,  7 Dec 2026 15:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JCgirVs/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OKQQg6NsypmMoDirhC/Ghghgfz856x/71FnvY+v/+nWtxOrXn0N4HKIyciYCTEDE+WP1OaiArCM/NFBqEpxE6c6BpMPm1/WEApwwj+UJJ76nrp2rfsg8aAZg0qp1rESiGjo4po5d73UxMuWX2z94VDIuS4qn8zi2yq4z/ol8R0VGiB2Di9rQnnDU3IgfYrh6SwX/H6JzDczq3D6acHaXRxoinquruO1zQc+LR/9HwgtloJ70kK+38K7avpSIrvm4P7f/ASSkBOSUeism8q9itxZg2dmt2CfDEow0jMWpORc8F0RM/tAGnxoqp8Dj+YjHzMfE16rxzY5ieu40gHV2Nw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=titXRTOKTPr50gcAr9kWJRdhaapJ2ONIZbQkXl/+7FQ=;
- b=h9twov18YVPLoF2nfhGmzss9jBCJBFnp8wxPSonUqaS8i0UZeY6kpvpo50egbBVUP1g5uWdLEndrjb3nTUxpxrlFLkKW1LxSeKwg+eKvvdE+plAEJn9YiLfX9/QfMnKbkqDqa8Mgudyui0nTmIKdZqncAcswLCgwtG39VEYaPqjvvg7O6/FFL3YwCftZpHM5u2lZC7wC6cxni1oXQXiB300cUvwrRTdqo2CEjBoE3zDro6mytPJlbUuKM6oECWGCrUsWxTuTgOk6AjG7Dx8fP97cdFaekv/R3EUbgG9FiRAHv2WDGomscXyq5VakozUp+gZDpO0A7x8tj/7wqjQUng==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=titXRTOKTPr50gcAr9kWJRdhaapJ2ONIZbQkXl/+7FQ=;
- b=JCgirVs/5V7rdWZu6zV46rC1p2Nih9AoaWf5HO4LSC0wOhlXQYUn0kTv2+nmJ+UN5g/sY9BPjohe/WqBcDHZRIctZPdoFR64vWXb57pQJmHCIGvllyKevjwhnVtvzU/MxA1sm2sfIJGY+ygDhOOnfURS8Scj7UXp9QKcdJzY8aSPjld5RLpp2x0vjDhLi0fNMTAZ6dee07UKXF6qO2C8Js+WnCNbTcfWQ7fKWAP2Z1PgWEFauyPx/M2CQ2iXSF0HrVKaKP/IZq7n9ZrpVTXO99oprJ3/+XEGow2XKFYGnFTvrXKACYIygf9ekREBgrUEUtcTgv/9rMqTHNi9il2nSA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
- by CH3PR12MB8186.namprd12.prod.outlook.com (2603:10b6:610:129::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 14:04:35 +0000
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0%3]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
- 14:04:35 +0000
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D. Jones" <luke@ljones.dev>,
-	Denis Benato <denis.benato@linux.dev>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	David Lee <david.lee@trailofbits.com>,
-	Rong Zhang <i@rong.moe>,
-	James Ye <jye836@gmail.com>,
-	Armin Wolf <W_Armin@gmx.de>,
-	Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>,
-	linux-input@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 3/3] leds: trigger: Do not attach a trigger to an LED being unregistered
-Date: Mon,  7 Dec 2026 15:04:17 +0100
-Message-ID: <20261207-leds-unregister-v1-3-aambrozewicz@nvidia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
-References: <20260709101210.104975-1-david.lee@trailofbits.com> <20260709103011.60FE51F000E9@smtp.kernel.org> <20260723112813.GA3363113@google.com>
- <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TL2P290CA0009.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:2::10) To PH7PR12MB5974.namprd12.prod.outlook.com
- (2603:10b6:510:1d9::19)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AwVMFT/z
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796656967;
+	b=iZN/7hEUTs8Ytd8g/4lpCsNFPKkqjsSZQ1b9ctW5EQrKOgdP6bh0YT0mKiByrvhqOP5f
+	 otZAQyG4rxLM0QtMv9Dcx5fVfEuaSW3KUodyyj8jOaUecNR0V+OLIvzmlKoUgGJCu1hDa
+	 dj2Sx6eGV4K2TKog+H0XQ9LMF2CoOyjmHwxsZvfsXGe/s0b707Fj/xEE2TaN4sCRiqnoK
+	 ZyLKm0JEUoUUg4prNZk3zvRyCQOeoG4KvTkwmowTvqHROli4id8r8ZU3ZIb345ouBegzt
+	 LppSKEke3901uUZJD5LWFBj/D6qp3T/QVmqA0FNZFBa0WSojKtS9FE+r2EKPQTgOlUw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796656967;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=O5CqmsUME9E7SL3gS67tz6Wc3Y0rbJpv74D96qx6WZ0=;
+	b=MeGi3537rU6bCDT0fUix4A6Y3YDZcUAl18pI/joZsjWFDxG/HVM0O2Y74VEnX2OzBybS
+	 Kbs7MWHeG2tnp/GK+/3S9Sfz61sZtWgGX5JK4UZcX7rODSNzmdn/XVibeU57ANrm2ldAD
+	 FP4c968iLwdq9cU7JarOHzBKJQixB23MTEBosV/G57/ARyv+Wbv3MkCdZcQlY/C/NcLvq
+	 HA6oXMgNlaSKy61i8CvGYbp3WQS5IolMX2546hAgzzIz6sfan2b62p0ziVP6oiVeeWF7l
+	 qC/v0Q3kPjelQUIZBF+Ey37qh201h/nwXNjVqiYcerjWv9huq3PXoWievsjrXqQRp8Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D10AD1F00936;
+	Mon,  7 Dec 2026 15:22:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796656967;
+	bh=O5CqmsUME9E7SL3gS67tz6Wc3Y0rbJpv74D96qx6WZ0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=AwVMFT/zZzbphjQkV38yfcZ3EugcS/oTa1Th2WsgZkkzwpvO0y0hUX5PERRzK9QwD
+	 V4Ts9JOAqOuWAKYEE5ANEyA2iNUGU4BTf63Xht7wzCNqZjGWcMYjS3wNSdwn7nemKr
+	 gZO9Z1x8D0ArGWXxjKoH1aAKHl6MhEfUYUL9oR9Uo/bvIk2fzDXlXb6cHSZOFInRRY
+	 yI6HargT9EK36c1tpY87oA9wV61UitQ5yWlhu5wQYQCjYMGPAzF3a24xebD8Fn3Thu
+	 0IrqnzWbqMj9/IV19WTCpI0MYyZqiDleAbL5XCWsAZ5oE2OjK5WqRFM6i1b5mnjQ9U
+	 5RuUTUfQjXxNA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2E5EE50DBB;
+	Mon,  7 Dec 2026 15:22:46 +0000 (UTC)
+From: Lars Schellhas van Kisfeld via B4 Relay <devnull+lars.schellhas-van-kisfeld.schellhasconsulting.de@kernel.org>
+Subject: [PATCH 0/8] platform/surface: Surface Book 3 thermal sensors and
+ fans, DPTF battery data
+Date: Mon, 07 Dec 2026 16:22:06 +0100
+Message-Id: <20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -115,111 +84,131 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|CH3PR12MB8186:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2857fc8a-dda2-4832-2a3d-08df546b066f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|7416014|23010399003|366016|11063799006|4143699003|6133799003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261009223027099003|261026121527099003|261021121427099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	jtJex8dAl1vkAFG8/Xg1HBrboQESu+nlIIkf68XS6Qr76WBAlqYI4cLujPL0FIUBhLTEtJl0t2DPW7gGuJuIgBr/qG2BiitzWD3QEpl0RpmlU9dKRZoOYQtBzEesqpkbRa0z0pGwhWjC3AsPVEdzS+fFDJ2HRYyrUWN8IGiOzzfYuCgUMj41RtZxe9XBeiiog9bJ2Mukl4mwWEBqFh+XRioJw4GzjvQXYui02L4i1JaP2SHHiLNMKnIasgzSueob41EDoJ1iTIcf0mWU0rwFCRT4WgZ5Utuv7g126tIX+gyP/g9iq9irH6eWVLulWyZBEiN5DALH5us8bvDOpXe9/U0ppyOfsBwCJ0fn4tuBXkhDk1NHmh9uS3AF2PRrc0xdxpiSJwym/ddbL52qRptwhfrZH0tBdRJM5Cx+j/p3xrJdw3keHpH37otD2EZK75gwMbkpQq5j9r4KITSYE8RL/sg8XXdWFz2Vki71FaUXTNLghmeQpqfIkhvWJIATwbYi2NJIvTQ8vyg2GPMivW4JOUrlBDnSyKlcZnC2eCLXgW5DTY2MMYQpI+Yrlq3lZGtAtxIcLkEeVktQ21IZpRqk0kwwBTCImb6tFRhD+fYqicfyyGzcjfeKzJcalIn5ObthhyJEdo/iRkT5RtwTFWDD1eD4DnXHVgWr7+xgrxj8FWk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(23010399003)(366016)(11063799006)(4143699003)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261009223027099003)(261026121527099003)(261021121427099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?5RYDsr8smTGtAvr8XQy+dwW4LQ8Ijd39PbPxS8NXRkXErSlQ6PJcIAW4zKq2?=
- =?us-ascii?Q?ggAxpSVYI2prwxc7oMiDY7JCKnVpoi2xv9MR/QM4qP81MCEcTbF3GZagIDU9?=
- =?us-ascii?Q?zopDLI207L434pR1sJTllGo6T8cJ8MwrPG8DR/tZmpTnP3q1r8CH+BEb1FZc?=
- =?us-ascii?Q?aGeLS1NbHpSBvqafEAzp96A40K5Pq4Rgsm+8MNoTreF6Ba90vnfVLfCQKeB3?=
- =?us-ascii?Q?e3boYu9M24gmRYjMQ6gHb4xSP3JgsNDL0WwD11lnNF88Dl7gSInNsZJLQD1v?=
- =?us-ascii?Q?UYajR+hHWwiM1COV7QbpMMhVjMbC/Nbtcoq4KgowL+Jwh47QxfoC7NlGxIBp?=
- =?us-ascii?Q?LKHYRKrQrlMVa+y1hC+0C+1pSVXEv1nWf2kBeUtaE+4lIaQ5bPV/Xe5/Or9s?=
- =?us-ascii?Q?yFsdbAVbK+jE1mrx64UV7CFVERdhuVt6zRg3hxrD2pOf0Krvwbgyvtzb6rAg?=
- =?us-ascii?Q?m1UdJb9mzFpp2/MAEr4VNOzAW5onh/5Kahhj3MfrUPaZUYD7Vw2b7kzWG6pB?=
- =?us-ascii?Q?neR9l2zc7qGAPLaTZXMM4Td892ot0wVX0wgau9BTWjIZ4pgLFRypdXpzEsay?=
- =?us-ascii?Q?gPhL6uJBj0sZbd/ILEeMnMo4y2AZJGTwGrplEZPEHORXwXDENlNIYSs5ZMzU?=
- =?us-ascii?Q?cEyDal9LJvV7qhhQuDz3/JCVN9kI9ANNK2J67OvrgIyyAKYZWweU4Lpv+gOZ?=
- =?us-ascii?Q?M1jGyrY4COadOvvza79ZLO4L/UXU2H5AIrRm9Fjo5efCFJZKegWor+eQJK+O?=
- =?us-ascii?Q?pqVlPRraWyZEbSVaK1vAVp4wGhAqwIiES64WkI0qbK+LTDoFtuEBMLgKgaGj?=
- =?us-ascii?Q?1oiOBPZ0C72jd7w0haXMua9NGeC5Xlo9CtZKKRQBwDtr3d82MtrAC2f1+bY0?=
- =?us-ascii?Q?+Sy9oT48r/lbjm4fYRzn57JrQTVUZqqVqdtI6hV0li7PjTy9ZcCMwxclYJUf?=
- =?us-ascii?Q?wxbn9orGvgq8VAPBgYQ3T8fcPk1fsUBAnmzQyHDaxvvSF/jsFFCseJ8W+9/P?=
- =?us-ascii?Q?JvcJk0hp0nwnZdWWFLnIf9D5wsQQFVTxbZHLwtWCsRdU4GdH9qUwe6dKVu7t?=
- =?us-ascii?Q?HWBhKeMUD7iJ+1yJHd/x95L+pEuo4oFVvSAupBySc3vTgMI9Aobjv+kppx6E?=
- =?us-ascii?Q?ExWg245eGweyksn9AF0uVk6Vbi7nEwaaBKGqri5ip+H7Itxa8gGVvL+gSrMj?=
- =?us-ascii?Q?MlAbgpUx8HgehLHEyS7/h0aFRdNfyMjqta/hBuvK5RxV9DDL+vvoD6QWmrWX?=
- =?us-ascii?Q?GocQhgVLM9yX6+ksRG0LZh2Ts30iHVnHOB1KJcOIQTpxQ0llyH982P3vlZ6Q?=
- =?us-ascii?Q?8GcZRwOO8obpLSRzVczUHkbjrMwVZUs4BThGj4DMcriEuMDI3tdxZfgzxcZf?=
- =?us-ascii?Q?YtVaMJaKwNqgiYDWMoKvXKX10msj4KSPM6ozV790PXH01Wm5kM8kKyHl5b7c?=
- =?us-ascii?Q?neC90YB0cnL9sRI5LxRnB59JhPcp9iudPtqx5xNJy64ejS4YOymgg2BmP2uT?=
- =?us-ascii?Q?pw/94aaK1vI0GNCZtbYc14RR11Ln/kqLlgziPITnNNbfbn6WqnvsEUEv4TGM?=
- =?us-ascii?Q?LOil0T+OZfKALOUA2yzNrNR9sKj8FqZwSZEURxWpuVo1X/9QepO1iUbdcVbR?=
- =?us-ascii?Q?0RumCR5hER2xGVRbelITvjtXo6LReoOtfcpAjc46xDIB6YGtNx1vSKpgen4D?=
- =?us-ascii?Q?ZtJUJ5pNf9A0lFCILDBJhG/8lS4UT8yt09aIxo5iMTYDHJs/BOVHd3B6DMwy?=
- =?us-ascii?Q?enPIY9Zviw=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2857fc8a-dda2-4832-2a3d-08df546b066f
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:04:35.7608
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: mA/HUD1X4MHEiz2AToJajZSLnL6NREoLUTk7YsPod8TaqrlHXMZcwOLH99R5TSM8RJhwpcmf6pdzNm3aL5MSIA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8186
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAB/PFmsC/yXMOQ6EMAxA0asg11gKYVjEVRBFFofxFIBiQEiIu
+ 0+A8hX/nyAUmQS67IRIOwvPU0KRZ+C+ZhoJ2SeDVroutGpQthiMIxRbol/WgI0hZ6u2/qjSQ8q
+ WSIGPZ9kPr2WzP3Lr/YHr+gOBUO47dAAAAA==
+X-Change-ID: 20261207-surface-sb3-dptf-7aecb586403d
+To: Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Maximilian Luz <luzmaximilian@gmail.com>, 
+ Guenter Roeck <linux@roeck-us.net>, Sebastian Reichel <sre@kernel.org>, 
+ Ivor Wanders <ivor@iwanders.net>
+Cc: platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+ linux-pm@vger.kernel.org, 
+ Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796656965; l=5322;
+ i=lars.schellhas-van-kisfeld@schellhasconsulting.de; s=20261207;
+ h=from:subject:message-id;
+ bh=HR9j9vOxhpst0zROWiCXUG4TI+pl1vO4xnjzcr8GDM0=;
+ b=bchB6oEO4VZL9ylx/Umx5Tn0WVBTwykdgNupW6pCGEB+30N+CmpWiGDs/lERlerf36nb9ZZ55
+ NQFzBzwa9ObDJcflCRlLTSdZE5kH6Z+C8OlV6X6KF/T/sdhAOw5Tx6o
+X-Developer-Key: i=lars.schellhas-van-kisfeld@schellhasconsulting.de;
+ a=ed25519; pk=mSRCyYurZdwIu/eF39qDn4p3VlBLoMsUxko24cXSMck=
+X-Endpoint-Received: by B4 Relay for
+ lars.schellhas-van-kisfeld@schellhasconsulting.de/20261207 with
+ auth_id=1782
+X-Original-From: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Reply-To: lars.schellhas-van-kisfeld@schellhasconsulting.de
 
-Registering a trigger can attach it to an LED on leds_list with a
-matching default. led_classdev_unregister() removes the LED's trigger
-before taking it off leds_list, so a trigger registered in between is
-attached to an LED about to be freed and never detached.
+This series adds two things for Surface devices with a Surface Aggregator
+Module (SSAM) EC:
 
-Refuse a non-NULL trigger in __led_trigger_set() with -ENODEV once
-LED_UNREGISTERING is set. Callers hold trigger_lock, under which
-led_classdev_unregister() sets the flag before removing the trigger, so
-an earlier attach is removed there and a later one refused. Also clear
-LED_INIT_DEFAULT_TRIGGER, which led_match_default_trigger() set, so a
-re-registered LED does not pass it to a later activate().
+1. Surface Book 3: the thermal sensors and fan speeds of the main
+   controller (SAM) and of the base (KIP: nine sensors, two fans) as
+   hwmon devices (patches 1-5).
 
-This patch depends on patch 1 of this series. Before v7.4, apply only
-after a backport of "leds: class: Refuse sysfs writes once unregistration
-has started" setting LED_UNREGISTERING under led_access and trigger_lock
-before removing the trigger, and clearing it on registration.
+2. The DPTF data of the battery subsystem: the battery data (EC command
+   0x53, as request and event) and the adapter rating (command 0x0f), as
+   a "dptf" attribute group on the battery and AC devices (patches 6-8).
+   ECs that do not support these commands do not answer and the request
+   times out, so the drivers only use them on devices that have the new
+   "has_dptf" registry property. The commit message of patch 6 lists the
+   devices and the evidence for each of them.
 
-Rong Zhang's series had this check [1], dropped before merging.
+User space uses this to reproduce the Windows power management on Linux
+(for example the platform power limit from the available input power, or
+the base skin temperature that limits the dGPU on the Surface Book 3).
 
-In QEMU on a v7.4-rc1 based tree, unbinding a test driver while loading
-and unloading its LEDs' default trigger module gave 1533 KASAN reports in
-300 cycles; none with this series.
+Routing: the registry patches (1, 3, 5, 6) are for platform-drivers-x86,
+patches 2 and 4 for hwmon and 7 and 8 for power-supply. There is no
+build-time dependency between the subsystems: the registry nodes stay
+unbound and the drivers send no new requests until both sides are
+present. The registry patches depend on each other textually, so 6
+applies on top of 1-5. If it is easier, the hwmon and power-supply
+patches could go through pdx86 with an ack; I am happy to split the
+series instead if you prefer.
 
-Fixes: c3bc9956ec52 ("[PATCH] LED: add LED trigger tupport")
-Cc: stable@vger.kernel.org # see patch description, needs "leds: class: Refuse sysfs writes once unregistration has started"
-Suggested-by: Rong Zhang <i@rong.moe>
-Link: https://lore.kernel.org/linux-leds/20260821-leds-trigger-hw-changed-v5-8-3e00d6c4a936@rong.moe/ [1]
-Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+The series is based on pdx86/for-next. It was merged into the
+linux-surface downstream kernel in November 2026 after review by
+Maximilian Luz, and is part of its releases since 7.3.5-1:
+  https://github.com/linux-surface/kernel/pull/190
+  https://github.com/linux-surface/kernel/pull/195
+
+Changes compared to that version:
+- Patch 6: the Surface Pro 9/10/11 group gets the property in place, and
+  Surface Pro 12 (Intel) moves to a group of its own without it. The
+  device list includes measurements that testers reported since the
+  merge.
+- Patches 1 and 5: a note on the 13.5" Surface Book 3.
+- Patches 7 and 8: no "dptf" directory on devices without the property
+  (SYSFS_GROUP_VISIBLE), the description of the adapter rating without an
+  adapter corrected, and KernelVersion 7.5 in the ABI documentation.
+
+Testing:
+- On my Surface Book 3 (15", i7-1065G7), as described in the individual
+  commit messages, and in daily use with the released linux-surface
+  7.3.6-1 kernel: both sets of nine sensors, all three fans and the dptf
+  attributes of both batteries and the adapter are present.
+- The directory visibility of patches 7 and 8 is newer than that release.
+  I checked it with both drivers built for 7.3.6-1 and, for a device
+  without the property, with a build looking for another property name.
+- Testers reported answers to both DPTF commands on Surface Pro 9 and 10
+  through these drivers (linux-surface 7.3.6), and on Surface Pro 7+, 8
+  and Laptop 4 (15", Intel) with requests through the SSAM debug device:
+  https://github.com/larsschellhas/linux-surface-power/issues
+- On the base of this series (pdx86/for-next) it was only built, with
+  W=1 after each patch, and checked with checkpatch --strict. It has not
+  been booted or run there.
+- Not tested: the 13.5" Surface Book 3, which shares the ACPI ID
+  (MSHW0117) with the 15" model and therefore gets the same new nodes.
+  Its Windows power management configuration reads the same temperature
+  sensors. Whether every 13.5" variant has all three fans is not known;
+  surface_fan sends nothing at probe, so a missing fan would only affect
+  reading that fan1_input.
+
+The analysis, the patches and the changelogs were prepared with the help
+of an AI coding assistant (Claude, Anthropic). It also rebased the series
+onto pdx86/for-next, resolved the conflict in patch 6 and ran the build
+and checkpatch runs. I reviewed every change, and the device tests ran on
+my own machine.
+
 ---
- drivers/leds/led-triggers.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Lars Schellhas van Kisfeld (8):
+      platform/surface: aggregator_registry: Add thermal sensors and fan speed for Surface Book 3
+      hwmon: surface_temp: Add support for the KIP thermal sensors
+      platform/surface: aggregator_registry: Add base thermal sensors for Surface Book 3
+      hwmon: surface_fan: Add support for the KIP fans
+      platform/surface: aggregator_registry: Add base fans for Surface Book 3
+      platform/surface: aggregator_registry: Add has_dptf property for battery and AC
+      power: supply: surface_battery: Add DPTF battery data
+      power: supply: surface_charger: Add the adapter rating
 
-diff --git a/drivers/leds/led-triggers.c b/drivers/leds/led-triggers.c
-index f16603b5ff4..8cd85f7ebca 100644
---- a/drivers/leds/led-triggers.c
-+++ b/drivers/leds/led-triggers.c
-@@ -245,6 +245,13 @@ static int __led_trigger_set(struct led_classdev *led_cdev, struct led_trigger *
- 	const char *name;
- 	int ret;
- 
-+	/* A trigger attached while unregistering could outlive the LED. */
-+	if (trig && (led_cdev->flags & LED_UNREGISTERING)) {
-+		/* No activate() will consume it. */
-+		led_cdev->flags &= ~LED_INIT_DEFAULT_TRIGGER;
-+		return -ENODEV;
-+	}
-+
- 	if (!led_cdev->trigger && !trig)
- 		return 0;
- 
--- 
-2.43.0
+ .../ABI/testing/sysfs-class-power-surface          | 106 ++++++++++++
+ drivers/hwmon/surface_fan.c                        |   2 +
+ drivers/hwmon/surface_temp.c                       |   1 +
+ .../platform/surface/surface_aggregator_registry.c | 139 +++++++++++++---
+ drivers/power/supply/surface_battery.c             | 177 ++++++++++++++++++++-
+ drivers/power/supply/surface_charger.c             |  67 ++++++++
+ 6 files changed, 460 insertions(+), 32 deletions(-)
+---
+base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
+change-id: 20261207-surface-sb3-dptf-7aecb586403d
+
+Best regards,
+--  
+Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+
 
