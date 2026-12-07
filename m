@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668689;
-	b=uzIPYJU/4JRU47LbaT5dNcDfJPqQx8saQa2PAJG3e7cC0SUbCm2rhSqwOljZGIqWgMWc
-	 7yg8lvTy3NA0/KW/YczknHYRA18KKvl+XvYFba/2dyMtRTOdbLjpJJqHwFNG8xn3Qb1uJ
-	 vC+8lzw+GV4HpsyYnSjrTrXfH6RuBGRWTGXu6K77Q80oo5sJu6/Ipuj0ol72ZY3lv3XS/
-	 ioAUT++/i+4GWxy5D+5bIp7V90Wrj9os8sClKm0XoK18iAuhInfWkKxuZNkYb6JZnvKP6
-	 Sfb8Jk6pUO7W7X5Xqg40lVU8L/+yvS6+mLKHyxiDrNGhATVi2rZw+wSa3oD2naxsJgw==
+	t=1796668850;
+	b=EFIB96NAsJX3ZrW/MfM94BadQ35AoCLQnlNf9Y/yZC1TnIkcCQGnfOaPo2xhvf5A46Vu
+	 X8RBhx28ibPyxwPDHOjkr/ZlBjKs8kJjY9lRg2MzZeHo3pSHb/cn73tqO7yjatJ9hA0pr
+	 IMEpLpyEJKxWlRWgHyiUYaTwdiGj0q4mFpRSlgfpftG6KlzGCuTvbIWFvxZa8jpnYpEWT
+	 L3crCmrn+mU06L16nbHbNnUU+UuI4q9izJkaKVnb0Q3WDKXQUq5hn40Tkuz1QUo1Y3NDQ
+	 QN8cI2QFdKtilDPbTT89opVPKUBPHzauUIZO8IkzDSgGg6HNnNewMvJ1lqMLYeH1/lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668850;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=zfkZxN/1uYN+ty5q1CcRfX/rJc+RbeBmkLQF7uBOtkk=;
-	b=Mxo+1Zb1dYdPuxtDvOO8DDvntTqzkK2wPBoODSr4vsGzAvtZvUqzT/SlryDNOO1LfWav
-	 VSWEyFISD0p0oae/oboPcMbgqE+wSpJhIfhlV0igWkNewsZK0aulXGTcW8U5fCNcX9hsC
-	 yA64j5HndBRCQabhIhseg/qbwAfY02KZ1OfpF6k49McNZyE/x2pU6SZ/lqlTgOm5Ej47C
-	 YKFJLs1/ssShLq3AX+RaxFIo0mn2VzKHFyCt5VbPOGnYbUq5C4XqDkShL/oZlJj63WBCH
-	 ffqXBjYj9//UmXzXmxr0dQNvXFjjuLCqnIfpdyzhJoj2r9OoS+QTZP+ZBKwzSBSdXig==
+	bh=DnGxM2QHFVNtVuOf8PG02nb5FEpsUhRgElcid2HAjZI=;
+	b=krxGkql7O1sQ0YTsGjktOTbxeqDQJC1OCmEw84YcLfvtYePU2MYo5E/4kYjuxQZH71X8
+	 E+bT9/uX/L4817S3xtJ6Oapqcvhq70+wpG+WiNY4ClKJERV7grGgShpDwiD++KsksZqKY
+	 iUjHNgME5oaC6G0HV2verfGiAmstSFhQR4CK+bOoRMzXrDHQoVBSppHsFuLR+p3sWaQ2/
+	 z9fEKn3vuE0NB41b/PiSbGV8jioIxxw3fJ77CdMdDPqmPxmF3wbolwOdZe6TbvCKDGYUM
+	 r3y44pgcCIRn9nzUqhWjs8LkqN4pE7iuHB0h5ICCbVcfUuSxsNDp9VDRbBdfh7wkxfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9XpDdp1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGK78RWR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F9F9606A31D;
-	Mon,  7 Dec 2026 18:38:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B821606A31D;
+	Mon,  7 Dec 2026 18:40:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9XpDdp1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 183881F00936;
-	Mon,  7 Dec 2026 18:38:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGK78RWR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BC481F00936;
+	Mon,  7 Dec 2026 18:40:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668689;
-	bh=zfkZxN/1uYN+ty5q1CcRfX/rJc+RbeBmkLQF7uBOtkk=;
+	s=k20260515; t=1796668850;
+	bh=DnGxM2QHFVNtVuOf8PG02nb5FEpsUhRgElcid2HAjZI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=D9XpDdp1IDG33zn8ZOnxUmX2ZmKP02S53xppqWmrc2wjQO01bYNyrX0D1N5CQIV0W
-	 nhM++Ys9yWFqXx/V/Mpgt2ycH082X9RISmEqURRxQtO3h3qpMwaVC7+9Ms5TRj91Ni
-	 +jNFFNS4ujogN6LBNKLMIewHssrYk8/5t8T50oZAiPUZO03334VKdUpYbHPasCsbLM
-	 fd8oi+WAzfdrhXY/hSkZI6oGKNZzQ4TO23WOaTKJHkukFfqCPL8fI4gu0E+1dRa7Qi
-	 ghUB8m1NwTit5MG6yCjv7/Fx9depU1aVUJr00UF4mqdqs/RtYRMhQCrAeSJe3Ca0hG
-	 GwBlSbzs4z98g==
-Message-ID: <85ce8435-6a5a-4470-a717-bc3c5c12ed46@kernel.org>
-Date: Mon, 7 Dec 2026 19:38:06 +0100
+	b=QGK78RWRmox0XMj7RYV8ra299BQrWiVW8hIR9p99k9ATSpS7DFelPhZe9noemc6fT
+	 DAkbK1dlKb+6hsb2z0rgYcdf1Ii/00OxSBsNW/KJ3OIKP93HTjtYUj5c2ul7X9aPSm
+	 jE5sXO/L/TXnUE8hpb97x0Cj5jWhxEqt2Pbmq8ryZjXTPwpK4bLimSBzfad6KHkMSj
+	 xEVmRuY3tTOK2Kl7XAqNAANpbJjAQaBUsmi3olwttejMgohC01dTeiCd4HHYZ5UhwF
+	 6R0Lds+HVVRajkzloOBBKvQI4gYopj2zj6NCvWolYs5x7RNZuSlpAnrdj6pgt6s3Gg
+	 Nw7+BGcDeJx9g==
+Message-ID: <eb483f5f-677b-4735-a981-e2f03e04e105@kernel.org>
+Date: Mon, 7 Dec 2026 19:40:47 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -52,31 +52,35 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/10] platform/x86: x86-android-tablets: Avoid
- use-after-free of adap->dev on error
+Subject: Re: [PATCH 10/10] platform/x86: x86-android-tablets: Put local
+ pinctrl on error in Lenovo codec init
 To: Lee Jones <lee@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>, platform-driver-x86@vger.kernel.org
+ <ilpo.jarvinen@linux.intel.com>,
+ Andy Shevchenko <andriy.shevchenko@intel.com>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Linus Walleij <linusw@kernel.org>, platform-driver-x86@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
 References: <20261207175250.1097664-1-lee@kernel.org>
- <20261207180715.1252401-1-lee@kernel.org>
+ <20261207180732.1253040-1-lee@kernel.org>
 From: Hans de Goede <hansg@kernel.org>
 Content-Language: en-US, nl
-In-Reply-To: <20261207180715.1252401-1-lee@kernel.org>
+In-Reply-To: <20261207180732.1253040-1-lee@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hi,
 
 On 7-Dec-26 19:07, Lee Jones wrote:
-> x86_instantiate_i2c_client() calls put_device(&adap->dev) before
-> passing &adap->dev to dev_err_probe() when i2c_new_client_device()
-> fails.  Dropping the reference first allows the adapter device to be
-> freed before dev_err_probe() dereferences it.
+> In lenovo_yoga_tab2_830_1050_init_codec(), if
+> device_add_software_node() fails, the error path calls
+> pinctrl_put(lenovo_yoga_tab2_830_1050_codec_pinctrl).  Because the
+> global pointer has not been assigned yet, pinctrl_put() receives NULL
+> and crashes while the local pinctrl handle is leaked.
 > 
-> Release the reference on &adap->dev only after dev_err_probe() returns.
+> Pass the local pinctrl variable to pinctrl_put() in the error path.
 > 
-> Fixes: 55fa3c9665bf ("platform/x86: x86-android-tablets: New driver for x86 Android tablets")
-> Closes: https://sashiko.dev/#/bug/linux-8607e323-594a-4510-b7a4-286d861948ea
+> Fixes: 0536b0372927 ("platform/x86: x86-android-tablets: convert wm1502 devices to GPIO references")
+> Closes: https://sashiko.dev/#/bug/linux-f105b17a-3002-408b-a74e-e61ff2e3e8a0
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Lee Jones <lee@kernel.org>
 
@@ -90,32 +94,22 @@ Hans
 
 
 
+
 > ---
->  drivers/platform/x86/x86-android-tablets/core.c | 12 ++++++++----
->  1 file changed, 8 insertions(+), 4 deletions(-)
+>  drivers/platform/x86/x86-android-tablets/lenovo.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
-> index 2c262f117235..5cd200489ee2 100644
-> --- a/drivers/platform/x86/x86-android-tablets/core.c
-> +++ b/drivers/platform/x86/x86-android-tablets/core.c
-> @@ -224,11 +224,15 @@ static __init int x86_instantiate_i2c_client(const struct x86_dev_info *dev_info
->  	}
->  
->  	i2c_clients[idx] = i2c_new_client_device(adap, &board_info);
-> +	if (IS_ERR(i2c_clients[idx])) {
-> +		int ret = dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
-> +					"creating I2C-client %d\n", idx);
-> +
-> +		put_device(&adap->dev);
-> +		return ret;
-> +	}
-> +
->  	put_device(&adap->dev);
-> -	if (IS_ERR(i2c_clients[idx]))
-> -		return dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
-> -				      "creating I2C-client %d\n", idx);
-> -
+> diff --git a/drivers/platform/x86/x86-android-tablets/lenovo.c b/drivers/platform/x86/x86-android-tablets/lenovo.c
+> index 52d96ae89078..e45188094f03 100644
+> --- a/drivers/platform/x86/x86-android-tablets/lenovo.c
+> +++ b/drivers/platform/x86/x86-android-tablets/lenovo.c
+> @@ -540,7 +540,7 @@ static int __init lenovo_yoga_tab2_830_1050_init_codec(void)
 >  	return 0;
->  }
 >  
+>  err_put_pinctrl:
+> -	pinctrl_put(lenovo_yoga_tab2_830_1050_codec_pinctrl);
+> +	pinctrl_put(pinctrl);
+>  err_unregister_mappings:
+>  	pinctrl_unregister_mappings(&lenovo_yoga_tab2_830_1050_codec_pinctrl_map);
+>  err_put_device:
 
