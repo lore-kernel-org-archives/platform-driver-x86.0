@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666570;
-	b=DQm3tZ3lg1E/t/D8D7ekGPyk3KUe/F06KWuzYLRs29ulxefy/XU5AdaI8GcdJSjpzRPS
-	 o6H6/1buCDe6K51Hf5UI+albUz4epq2dTJI8ZsCAwNqZpDYWDqJfhxn4gSfA6fgTNNKEo
-	 Gaj6hJZ7bgF5pKI8h6C4Jn5rxYVUO2g7fdZnvYMZvp4C6m9Bah6QGpasSu1VbG1TV5MPI
-	 YCA4bU4Tx2SjydT6OObS412YNPUW67ZOd1VCmXafGajJLKVOZNlPAjTLCLMlmmJOYNZt0
-	 wG6eI+06e1XoHASeFNGiznvJe4MiDjT3E3SaOT8AZwcg5yOjpxCX3UWijQZAzdZcMpQ==
+	t=1796666636;
+	b=NQnR7lmQ/McS1k1b6sj9SDZovyq+msxOzzNcwDVsyuWZVUcZUUi2CJg2ptS9O3QETwur
+	 HNSA9ESHVkC8TrpjAgxS3KjTU5zNKB2DnmWYK/2vaIuXos8eJGt33M88ri+GEa6wufwbk
+	 dXJWujtw3nLmEKrsJ8NKxaG/tE/wQoW61BiPMMUZJfECOvipXlwBPzSyU5TwWy2f7MZYl
+	 d5IeX6VPFq2ASr5eKcUronMdq0aH0KzJf4Dv0Fb6+wK5jmSdMhQwGTkv9wu4umpNaqlmB
+	 NS6o20zC7FdBKCatuNDYpOiyf3aHeGTauR9QLII99vSPxFmg9U/cu/Ov1giGfSbK/3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666636;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vLl7OIUuSudQcccII963X9wIVDjI1+o+u9tkNZ4gmYk=;
-	b=wXg7Pi9+MmLXFGmTYtqDMgxbusyeEdn0e+E+CfJtZ+bSn1qPCeJdGGHZapcn8nAkRKCg
-	 hisCmlM7Ko8i19XOmDOysaT7I4AL/G6dLR5M/RiEyQRzUauH4AnTmniuZtCCUcBvh6M+u
-	 8VpYK+FKd377+ZnEoR8LZO0yb/cTyKzFuOighL3Wqj0O5qVTkpJPdZ6eEn6bHf3b0+IbD
-	 LiwR+F2yAxUTMH/wkJeKJEsRfZKStB3lb0hrhQw/4X1Cu6RybXEEAO8dnR8mLWbp1mOzc
-	 ZZy841Db4lAQPx0ysLRQR/FvJHlchB6V1Lo8zEig2G61SCJVd2M2umm3vaS24V/uf2Q==
+	bh=+41lnQ0HSWqvcTK3Acd+8S3LSvEsBaIiWOV7vZfxE+Y=;
+	b=A+4hyoqEWu8QcUv44xJe1Ea4jgRQ3/hOvIPzui4jQvcJ/VjImNWZBdaMyU4nogE+q+yI
+	 sBvMUuSXioxHsk3T0EksAiBUNw9km0lfXCUFRlOXyduxwb/ChkKBv0PxE+f2rpbJbfyBi
+	 g5E4PWqOmy4/wvo+BSbqTGeSKl2CdLiQcCfDX5BTbEFu1VhCfI9GykrLcanCRbk6lt6X0
+	 EyBCYVjSo0spUCQE+FyqSikvBSJ9ZQoe+ZAwAF817dwxnViYeSMDme3EWfOTAF1XYaLFs
+	 0Bs/v83ly181rLY7qR7B5KawgxrRf6FA2ptfsZ1ZATURjufskL7Q+jTOGbYPf8AYDkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6V8uchv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDYouoyS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 975B2606A31D;
-	Mon,  7 Dec 2026 18:02:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB252606A336;
+	Mon,  7 Dec 2026 18:03:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6V8uchv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A04181F00AC9;
-	Mon,  7 Dec 2026 18:02:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDYouoyS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA9A41F0093B;
+	Mon,  7 Dec 2026 18:03:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666570;
-	bh=vLl7OIUuSudQcccII963X9wIVDjI1+o+u9tkNZ4gmYk=;
+	s=k20260515; t=1796666636;
+	bh=+41lnQ0HSWqvcTK3Acd+8S3LSvEsBaIiWOV7vZfxE+Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j6V8uchvyAyIyv+1r2xiv3nKYixjE+DLnCmYgh1fki8VUhMfKkS6X2j6mFwSCkWBo
-	 s6kaynSsMyjWk66F71y1Jpvr7SVVDUhTOiLKpIp1XdcGBo3UcK0gIRP6irJDtDCMbe
-	 bM4xI7JsJfL1/2k3oWyQMsWrwVnPasqgXDE2UHbjoTafCJpm0vRQT2NJTQL5Hqs+rK
-	 jgevP+aanXudzGZbQcjyJSqanbwSDMx7P/0fXJ6ZAmXygZ9BPUYH6ZXPQ9oT/oHawQ
-	 qNPyfBxQfUKOn5qHiq+Acx48jrDXzNTf6SgZF643YmWAUaHJeLfRWtPppco1ITIAgu
-	 kYcIFu4JcYEmw==
+	b=IDYouoyS6WkSvHBpHreqgtyLICWh/MD9QSXu1O6xTLpoI+zv2BSO8wd12hdZ3vsbB
+	 b5kLCuvO4i5sMMEgf9vTZ9QATbE8WKWchq8slt51i8yT4RVtXG0xEj6CPOdTu5dU1d
+	 qZYnYypO9iNI6c6XxItswSktHj04Ns6ARvEqkDrh9u2xgF4P0v9HdO7w4wCyBu2Rn7
+	 siLDT7GRjoQ8ujdNQw5oG9hJUBuF58lhWGh6LeNH8y/RknPAjD5wrfTk7NiuUxSOGs
+	 /Hj9jcXBis3G2LejO7RRhXAE3EwU8DrRobkY9zYuIGCmWBjNw1wp83Y10G1Dicfeck
+	 xgsVXNJrlmPAA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Mark Pearson <mpearson-lenovo@squebb.ca>,
@@ -49,9 +49,9 @@ To: lee@kernel.org,
 	platform-driver-x86@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 07/10] platform/x86: lenovo-yogabook: Free IRQ before yogabook_remove()
-Date: Mon,  7 Dec 2026 17:42:54 +0000
-Message-ID: <20261207175250.1097664-8-lee@kernel.org>
+Subject: [PATCH 08/10] platform/x86: lenovo-yogabook: Request IRQ after yogabook_probe()
+Date: Mon,  7 Dec 2026 17:42:55 +0000
+Message-ID: <20261207175250.1097664-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207175250.1097664-1-lee@kernel.org>
 References: <20261207175250.1097664-1-lee@kernel.org>
@@ -66,40 +66,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-yogabook_pdev_remove() calls yogabook_remove(data) before
-free_irq(data->pen_touch_irq, data).  Because pen_touch_irq remains
-enabled while yogabook_remove() cancels data->work and calls
-device_reprobe() on kbd_dev and dig_dev, a pen-touch interrupt firing in
-that window can re-schedule data->work concurrently with teardown and
-unbind kbd_dev or dig_dev again after reprobing.
+yogabook_pdev_probe() requests data->pen_touch_irq before calling
+yogabook_probe(), which initialises data->work.  If the interrupt fires
+before yogabook_probe() runs INIT_WORK(&data->work, ...),
+yogabook_pen_touch_irq() calls schedule_work() on an uninitialised
+work_struct.
 
-Free data->pen_touch_irq before calling yogabook_remove(data) so
-teardown runs in reverse initialisation order and yogabook_remove()'s
-cancel_work_sync(&data->work) drains the work item once and for all.
+Call yogabook_probe() before requesting the IRQ and unwind with
+yogabook_remove() if request_irq() fails.
 
 Fixes: 6df1523fa0b7 ("platform/x86: lenovo-yogabook: Add platform driver support")
-Closes: https://sashiko.dev/#/bug/linux-5a6b0327-79af-4117-975f-cd362aa3feca
+Closes: https://sashiko.dev/#/bug/linux-6e425505-27f9-4ff2-a77c-95aac646b6f5
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/platform/x86/lenovo/yogabook.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/platform/x86/lenovo/yogabook.c | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/platform/x86/lenovo/yogabook.c b/drivers/platform/x86/lenovo/yogabook.c
-index ea8173200ed2..102f078f168d 100644
+index 102f078f168d..877cf9c07fce 100644
 --- a/drivers/platform/x86/lenovo/yogabook.c
 +++ b/drivers/platform/x86/lenovo/yogabook.c
-@@ -524,9 +524,8 @@ static void yogabook_pdev_remove(struct platform_device *pdev)
- {
- 	struct yogabook_data *data = platform_get_drvdata(pdev);
+@@ -496,24 +496,22 @@ static int yogabook_pdev_probe(struct platform_device *pdev)
+ 	}
+ 	data->pen_touch_irq = r;
  
--	yogabook_remove(data);
- 	free_irq(data->pen_touch_irq, data);
++	data->set_kbd_backlight = yogabook_pdev_set_kbd_backlight;
++
++	r = yogabook_probe(dev, data, "yogabook::kbd_backlight");
++	if (r)
++		goto error_put_devs;
++
+ 	r = request_irq(data->pen_touch_irq, yogabook_pen_touch_irq, IRQF_TRIGGER_FALLING,
+ 			"pen_touch_event", data);
+ 	if (r) {
+ 		dev_err_probe(dev, r, "Requesting pen_touch_event IRQ\n");
++		yogabook_remove(data);
+ 		goto error_put_devs;
+ 	}
+ 
+-	data->set_kbd_backlight = yogabook_pdev_set_kbd_backlight;
+-
+-	r = yogabook_probe(dev, data, "yogabook::kbd_backlight");
+-	if (r)
+-		goto error_free_irq;
+-
+ 	return 0;
+ 
+-error_free_irq:
+-	free_irq(data->pen_touch_irq, data);
 -	cancel_work_sync(&data->work);
-+	yogabook_remove(data);
+ error_put_devs:
  	put_device(data->dig_dev);
  	put_device(data->kbd_dev);
- }
 -- 
 2.56.1.915.g69d5ec7298-goog
 
