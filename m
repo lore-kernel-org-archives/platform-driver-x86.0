@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642234;
-	b=ulRvaThiLpchBWVAv7kvFj3LFHC6Y/zZG5aoM8R1Rh3g2dkNjuapD1iBbC8lKaKmHF5+
-	 XM2hC1JIZQBDi/ysZ/PYS4MHxAEYOjsVLOv0YWnLsvpl37jTBWxhYIw0TBlnyqcHrXM4r
-	 wz5nqTJCrfq1k+OJt2DrOLFjkfv+BjMzHLly7Ho9HKu5bxXQm3fAnkWMsohzcDXER0nld
-	 JjVHj1gZ3X5CQ6r0LncGNm5gPMFmxvGhReGcXhzg+ErJ6xyB5B1fQtmpSWr6i4zPLbezD
-	 Ghd8tdbZWHT/6Xol36Nc/rDVMD8CGgQHc1aB+2nKpZ0AC4zH1u9PANXjoN4xPuiq9Bw==
+	t=1796650710;
+	b=F4/F/N/Jm5yoDP4o9u/Po8DLQbdlpj6IuUMCK0bquv1ola3quTy5oUbz0mmbuCBN6arY
+	 UeGxQ5N8r10qkKqOh+3psho+jW9gvR3m/Xnj/ImCeNlNPyoxZp00FNyn7U5+QzqN1z0Dk
+	 XqW+939EIZRBDU/vE/7pP4rublZDSkKqOVKvS3eRJwObKL3VV7vwRDF12zm10sIH84LQJ
+	 HBNB3j4MlJGkti+16Y3cSsXcq7zdwpjLRFxS0ntS5uJJK/9lJ6OlbQSD10hyb3uS46X5B
+	 9ZiWCHh7BLzAv6VuhqZKEUqYoiOM7nUP0a1LamILpz5NHtoK7rus9rxtzo0s8eyBH9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642234;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=tJWVYsRMLMwEGNYcGdna5bUzJuXik6dfO5THz9/WpEM=;
-	b=pVcWjoUoLXLawWqab7AWmBCIz3jkuGCS0VvUb1+qcFqD32UWd1mnLNHstTmd0WmttDF1
-	 bcZST0nbpdu3gNBLsE3CgGv1YjyFl2LT8E0lV0XXnXx1QynlDcklVgOr/DizrZv2MdzAv
-	 3BXeAxIqJRTFSZ+9aAbPC66Oeo70nRfyAvqPvP3CtWcRytQQYdTe0XvefO52qdE6lnN5H
-	 h2PA1KfansaLjxvCAf0L6Nx8ekR3pNlxgxrCRVIzqja1SgABMxIWsdX0Hia3pjsvnQFJy
-	 mXJIKDGk6dMRZbNTDOjhBApwc6LlEcs946Bp0yyVJvUzsrcQH7oktyImO9hhXV+Sz8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650710;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:X-Bugzilla-URL:
+	 Auto-Submitted:MIME-Version;
+	bh=bT59ujce/qbgPA21HsDJm6KcqtCue1y4cXdGjH6qqk8=;
+	b=hnmN441xT+mgINMWshDT3KHqTjUtoj3HjiLkMYGo/iUZY3Q+krTIh8+LpSIk7+EzEQXh
+	 qo5D+sH3pXWpvX+aE2xU5tjJcIRzbK9mdFCpeNqfR2C8eQHl7v0T5ZGIywNgeOWKon+Nd
+	 Z5IdnLLg0FVb9IsqmZxPlWv7AmzFch7/4KWagi+77kspHSjlURW0oVsIABFWe73CMQxxQ
+	 uC8ZmqLLjhwsc9J7Y6jMbJ8P6brjUvOKe2APFG+YhoE6wK7l8wl4Fx3qGptRyyBcBRrUB
+	 k+5O2XkZyj8KdAK5kXs06cQ/c9KCDOZgifSrb0Zies3ddz6vw3i5lxw/pMTKQBFwvVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ibq9rPvA;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAtX9GuQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E468F606A31D;
-	Mon,  7 Dec 2026 11:17:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E468F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DCBC606A695
+	for <platform-driver-x86@vger.kernel.org>; Mon,  7 Dec 2026 13:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ibq9rPvA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796642234; x=1828178234;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=tJWVYsRMLMwEGNYcGdna5bUzJuXik6dfO5THz9/WpEM=;
-  b=ibq9rPvAdD4UArBVL3aHJxMxJ7KRjk+G60M6788ewLfi4g7Kz2FPiyag
-   xaVYdb7W6Q9lgXMr5cpa10CJC1b7nSOc5+0izyrRQa6hTF7gfcwKE+9y2
-   z9x8NOM61Ee7NTY9lPza1h6F+m0YFEyMuWKS/apU5LyQl45aOfI6P2ct8
-   iuvq3Entpsw2qC8ai/Qj2CyG/B+eQPTceZw6kIMnHZS4UVllt+mAQ5kug
-   r2iINo9P+QNyP1Sw1CZWdfR7O8IGc0ssU6yAkBvdOFk2JALpU/o6/uu7u
-   u/ehu8RGvI2nwnIJGWOmGE2YDJBIQQsYBc0ryHkcOQgekTDLvU7NOLpvB
-   w==;
-X-CSE-ConnectionGUID: q/q1wH58TcOEFoYa4TTu6g==
-X-CSE-MsgGUID: I9nFBYR2R22MNU0RIsSEIA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5437483"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5437483"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:17:14 -0800
-X-CSE-ConnectionGUID: 1gM8mi/mSkO0eFLam/TeLQ==
-X-CSE-MsgGUID: MjlWacHlQ8a5bW7V4R+m9A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14822886"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:17:11 -0800
-Date: Mon, 7 Dec 2026 13:17:09 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ian Rogers <irogers@google.com>
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] platform/x86: Set missing .owner = THIS_MODULE in
- char device fops
-Message-ID: <axaVtU_B8tay3fMC@ashevche-desk.local>
-References: <20261206172031.3905475-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAtX9GuQ
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 6609E1F00A20
+	for <platform-driver-x86@vger.kernel.org>; Mon,  7 Dec 2026 13:38:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796650710;
+	bh=bT59ujce/qbgPA21HsDJm6KcqtCue1y4cXdGjH6qqk8=;
+	h=From:To:Subject:Date;
+	b=SAtX9GuQZSFhAPGkilCyh7AABZTnD1eo/jQHIxje6893ia7OoJbkFstxAtkKwVvcv
+	 UfPsrZtbyNflLhS7btAYIxVdcC5+lKxEwLCa7zSChy++l8hV79+FhB0B7+eQszhK9J
+	 Wu03d/MdEvryZGYU4+hPxpE96zIitXWYU1sVvY6OoaUxz/hkt7AzEbrO2bh+ICkEwF
+	 Z5LPOb7V0Dk0knPK2jkPN2tKOkm4bMixX+0eDtiZc98uYJkRtIq+VK+YthpdkcUB1t
+	 1p2VXbsYEsVtO63o351rjTqZKgf4F25qz8JTod2oPt09PwDZTUQ15zd86HwT3qfhI3
+	 peD78CxCckNXQ==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id 62311240040C; Mon,  7 Dec 2026 13:38:30 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: platform-driver-x86@vger.kernel.org
+Subject: [Bug 222398] New: platform/x86: hp-wmi: query 0x4c error 0x6,
+ missing platform_profile, CPU capped at ~7.5W PL1 on HP 470 G7 (board 865B)
+Date: Mon, 07 Dec 2026 13:38:30 +0000
+X-Bugzilla-Reason: None
+X-Bugzilla-Type: new
+X-Bugzilla-Watch-Reason: AssignedTo drivers_platform_x86@kernel-bugs.osdl.org
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: Platform_x86
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: tracery.crest-32@icloud.com
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: drivers_platform_x86@kernel-bugs.osdl.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: bug_id short_desc product version
+ cf_kernel_version rep_platform op_sys bug_status bug_severity priority
+ component assigned_to reporter cf_regression
+Message-ID: <bug-222398-215701@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,63 +83,74 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206172031.3905475-1-irogers@google.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 06, 2026 at 09:20:29AM -0800, Ian Rogers wrote:
-> Two modular platform/x86 drivers register character devices without
-> setting .owner = THIS_MODULE on their struct file_operations:
-> 
->   1. isst_if_common (CONFIG_INTEL_SPEED_SELECT_INTERFACE=m) registers
->      /dev/isst_interface via misc_register(). misc_open() relies on
->      fops_get(iter->fops) to pin isst_if_common.ko; while isst_if_open()
->      pins registered sub-driver callbacks, nothing pins isst_if_common.ko
->      itself when no sub-drivers are registered (e.g. ISST_IF_MSR_COMMAND).
->   2. intel_scu_ipcutil (CONFIG_INTEL_SCU_IPC_UTIL=m) registers its char
->      device via register_chrdev(), which copies fops->owner into
->      cdev->owner. While scu_ipc_open() pins the SCU IPC provider, nothing
->      pins intel_scu_ipcutil.ko itself while the char device is open.
-> 
-> Background: Following the Linux Plumbers Conference discussion [1], the
-> __must_init macro (wrapping Clang's require_explicit_initialization
-> attribute) has been queued in driver-core-next for v7.5-rc1 (commit
-> b8a53320a885 ("Compiler Attributes: Add __must_init macro"), alongside
-> its initial user on struct kobj_type::release). These standalone fixes
-> were found while auditing .owner fields across kernel registration
-> structures and miscdevice/chrdev file_operations ahead of follow-up
-> __must_init work after v7.5-rc1.
-> 
-> [1] https://lpc.events/event/20/contributions/2392/
-> 
-> Tooling note: An AI coding assistant helped scan call sites, verify
-> Kconfig tristate eligibility and Fixes commits, and draft the
-> changelogs. Both drivers were build-tested as modules with LLVM=1
-> (x86_64 allmodconfig) and checked with scripts/checkpatch.pl --strict;
-> not runtime-tested on hardware.
-> 
-> Ian Rogers (2):
->   platform/x86: ISST: Set .owner = THIS_MODULE in
->     isst_if_char_driver_ops
->   platform/x86: intel_scu_ipcutil: Set .owner = THIS_MODULE in
->     scu_ipc_fops
-> 
->  drivers/platform/x86/intel/speed_select_if/isst_if_common.c | 1 +
->  drivers/platform/x86/intel_scu_ipcutil.c                    | 1 +
->  2 files changed, 2 insertions(+)
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> prerequisite-patch-id: 966f215f53d656dcba12a732318ffa81f727cb40
-> prerequisite-patch-id: 4ee682f4a68b627e44d1974ad553f2575020cb9d
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222398
 
-If there are dependencies, this series may not be applied without the other
-party to provide an immutable tag/branch (and this all has to be mentioned in
-the cover letter), otherwise, make your baseline clean first.
+            Bug ID: 222398
+           Summary: platform/x86: hp-wmi: query 0x4c error 0x6, missing
+                    platform_profile, CPU capped at ~7.5W PL1 on HP 470 G7
+                    (board 865B)
+           Product: Drivers
+           Version: 2.5
+    Kernel Version: 6.18.66
+          Hardware: Intel
+                OS: Linux
+            Status: NEW
+          Severity: normal
+          Priority: P3
+         Component: Platform_x86
+          Assignee: drivers_platform_x86@kernel-bugs.osdl.org
+          Reporter: tracery.crest-32@icloud.com
+        Regression: No
 
--- 
-With Best Regards,
-Andy Shevchenko
+On an HP 470 G7 Notebook PC (board 865B, Intel Core i7-10510U), hp-wmi fail=
+s to
+query the thermal policy during boot, no /sys/firmware/acpi/platform_profile
+interface is exposed, and sustained CPU power is capped at ~7.5-8.0 W (~1.60
+GHz all-core) at ~51-52 C on AC power. Under Windows on the same machine, f=
+ans
+spin up and the CPU runs at full TDP under sustained load.
 
+System info:
+- Kernel: Linux 6.18.66 #1-NixOS SMP PREEMPT_DYNAMIC x86_64
+- Vendor / Model: HP / HP 470 G7 Notebook PC (SKU: 8VU24EA#ACB)
+- Board: 865B
+- BIOS: F.78 (03/24/2026, latest available from HP; "Fan Always On" enabled)
 
+Relevant dmesg errors:
+[   20.094880] hp_wmi: query 0x4c returned error 0x6
+[   20.118987] ACPI Error: Aborting method \_SB.WMID.WQBD due to previous e=
+rror
+(AE_AML_OPERAND_VALUE) (20250807/psparse-543)
+[   20.144071] ACPI Error: Aborting method \_SB.WMID.WQBC due to previous e=
+rror
+(AE_AML_OPERAND_VALUE) (20250807/psparse-543)
+[   20.147543] ACPI Error: Aborting method \_SB.WMID.WQBE due to previous e=
+rror
+(AE_AML_OPERAND_VALUE) (20250807/psparse-543)
+[   20.353436] hp_bioscfg: Returned error 0x4, "Invalid command type"
+
+Observed power/thermal behavior on AC power under sustained multi-core load:
+- Brief initial boost (~15-20s), then sustained package power drops to 7.2-=
+8.0
+W (all 8 threads locked at 1.60 GHz) with CPU package temperature at 50-52 =
+C.
+- /sys/firmware/acpi/platform_profile does not exist.
+- Raising RAPL PL1 limits via sysfs on intel-rapl:0 (22W), intel-rapl-mmio:0
+(22W), and intel-rapl:1/psys (35W) has no effect.
+- MSR 0x64f (IA32_PACKAGE_THERM_STATUS / Perf Limit Reasons) reads
+0x000000003c000400 under load (bit 10 PkgPwrL1 active; no thermal/PROCHOT
+throttling; core_throttle_count =3D 0).
+- Running thermald --adaptive reads PPCC limits (TCPU.D0 Limit:0 max:15000
+min:7500 mW), logs "Unable to find a zone for SEN1"
+(\_SB_.PCI0.LPCB.H_EC.SEN1), and does not lift the ~7.8 W cap.
+
+acpidump output is attached. Happy to test patches or provide additional de=
+bug
+logs.
+
+Dene Ellis
+
+--=20
+You are receiving this mail because:
+You are watching the assignee of the bug.=
