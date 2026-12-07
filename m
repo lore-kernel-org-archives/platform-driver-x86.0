@@ -1,82 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598762;
-	b=xk0HejH0yI4Ez1yNkAggL+ft0KJyWELJ9vhx7Bgotc/99oemv6/cqW7YL+tsFZhLKdVf
-	 S0e/t0UGXzB2mrDnpuvn7QCzIATF9jSLisjW9z5qrWpMQIslXPiuUF4tMQgvwGComwgiN
-	 WVF3+55MpuKd3V3pJFfriSEfX9tuZALkZuNJc75ov3uZqtiHu8RfT1kyv+LqV/crH6c38
-	 wjUTxKUxNhRRgMVbS2h1h/Rd25DkXmeA0L0xem6/YpJRQphQ9jA+FNZO49IpOsbC+TYHJ
-	 eHXkVfoxKLVePPMGxa+ZCAnFdrdKI0SLxvBwH+pEipDlbzGZj5r/q7vGbAorDqQtEgg==
+	t=1796609412;
+	b=SV5p5m8FYWJ1ROgHaGKiXOtjQIoYfOUh/IB5D+WRFa2tbkefc9hn39FAAPQ1o9Tl8glQ
+	 XBj/Ywp/lxQ8cn2SgUSF3d7Lmj+P0skrzm/dbhcDUi/Ah2KWkf8IYASoBD+xISJHP7AQG
+	 YSHLQVTw+7HB5txf/YJ7w9HkVHKWlePVia171eCI2MSgOv1iX7Ze2YD6dZFuKZccwj4dM
+	 Np72il2Kp+nFgVMWI3k5t9Jg9rvKODJp16h5GIwhoepqtG0MVlLHDgTpZGxnOCL+F3t1m
+	 WB23UBWqKk3tglLYFAnN35FIqdsWKIZCakeK3MfIFDaqAOBKKKxCJNd2PPyCAqtVX5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598762;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
-	b=txig55pZceaLmpBWHb/kfk3RJWUQ6nVdO6S3yeWqSoWCYvh8fzHwe7vwXvGa0UHdaWvL
-	 CSYSNJ5TbPdmWgTKnBnz1O5tbEVY5sfuV3sO8+6/UayVkWsnPN5eSWNR31XlPHlZoroZH
-	 hLsDWTxs4KpWHu73uV3WWLIfJ29y5Qg8ZP++T1dlPBS5vS5w5rS+Qwp/NhnEyjROMQmkL
-	 fXUP81Jjcq8z0AJIctA2j170qLx1gmLNi9cow5/0N53IwP2ylZ7UgYab7ZUPrCxOQgWeG
-	 PQkdeLafEQQJE+uiXJUAqNszdoDDmXUXsZJMpDvaGCKx4lu8D4kHfqA7iu4HaILIcEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609412;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=73fasVNBZ/sNlPtfnSx70PDGa1X/Pj1cCU8ZlgfwUSo=;
+	b=yTIOSVDaGjEAV7BCd1AwrSAF1VTKeUs/mNaVibnGdEPjuGemokeR2Ia9AkMq9l2NU8cT
+	 Nubrjf39IaPyi1eFQ06mh7nPIN0t9vMAhISPjVE7fDPe3fGW8HLEp5119uI31arxHX23/
+	 EjK/EGRY56XZ4ro6uN3k8yCQPKzDlzj90KIuIFCU4o1zt8qjqyU/Z4rq2H8uQzmYQ9J81
+	 dLxYA5+El8Sjyxnm7nkAOpltrKsi2fxmhSDQGZLbJZoIFNViVc0KWLIMEwA/OVtij+kvh
+	 mvwj+uADUCswEC+nV4/lVkY/eSpgsna6nrL6PAtKBjLXHMbeIdSadfuaD2Kf3hbePZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LifScKIU;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6D0606A31F;
-	Sun,  6 Dec 2026 23:12:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA07606A337
+	for <platform-driver-x86@vger.kernel.org>; Mon,  7 Dec 2026 02:10:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DA07606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F33D1F0092B;
-	Sun,  6 Dec 2026 23:12:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796598762;
-	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jk3WU6OM9o5/nutW6Nexi98tuQke6xXyjNqW/cATRWn6q7u9K/C5uvQLKeBYUoD9/
-	 Om2bgpyvYnaHPT6xlbpZofCbKHbkXqQCp4qDdnOiVNCQz2UGz8iqrFsD4pM+CVJP0m
-	 8PtSQ5+LiB4XwI8r8PqP5gRY6Qn/Hiw0CjxTqn6RPbAPBEv7M1p4MlzfP2SbEm3AsN
-	 IhZyaYJQinq9RPEASdWRD/4OgWLu60o4GWHP7xXQM3FcdnENAaxbxclKCDjkxLLS7f
-	 Aikyu6KYv+NxKY9krS58kdHplIgr5WXCV/24cFS8dLtpyrJ7J4ixJBhg+i+uyreeCL
-	 6tVL+yTdZuKoA==
-Date: Sun, 6 Dec 2026 23:12:29 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas
- <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
- <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
- <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
- <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau
- <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Guenter Roeck
- <linux@roeck-us.net>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Ilpo
- =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Sebastian Reichel
- <sre@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Wim
- Van Sebroeck <wim@linux-watchdog.org>, Jarkko Sakkinen <jarkko@kernel.org>,
- Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
- <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>, James Morris
- <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-Message-ID: <20261206231229.17e0a8b6@jic23-hlaptop>
-In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-	<20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LifScKIU
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f0458cc9easo28039695ad.3
+        for <platform-driver-x86@vger.kernel.org>; Sun, 06 Dec 2026 18:10:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796609411; x=1797214211; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=73fasVNBZ/sNlPtfnSx70PDGa1X/Pj1cCU8ZlgfwUSo=;
+        b=LifScKIU9xmvjbHLhsW7M9t0l5qbPKXV9mS7qGaYS5L7R8ZYHCRHz/9k1+Q4BL5cej
+         URgfPB20gwdzz/2lI2aD7VEJ4mOw7VeSwXykdHOkVW+uXSws1yIFs67TGLQlo5XC1tZ5
+         goNLoT27DU6MlWWTJt1ydGOi7/Lm9RSD0pY+Vq/5NPmzfx+925ZxgNlH+QskPsNarj/w
+         j/QJz+UEKzS/yU85k7ifHFnFcFyluUJ7QtBKtLzj5JINylKKVSioPt4/iwUZU9tiMhZB
+         he8BCc0NAcZmeP1zy5RDqoxAZXjVx2BPVMvih7fSteFl6aFOzmBQqz/AW4KPu7YJfPo3
+         oL7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796609411; x=1797214211;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=73fasVNBZ/sNlPtfnSx70PDGa1X/Pj1cCU8ZlgfwUSo=;
+        b=1J98tN5s0O7ojbA7MRQHGne3zYnSSUaAmK9P5Fm88qYJfPajaXYfzEAy6LKgP6d3y3
+         qGjfENeMuTRASCU0T6qSUkV8ihG44UjqgnAplaWngtho+hTTBCcqx6VOIo4uZHOFNrFy
+         jpfNt1jT93GQc3SAncb9197l5FyqiFjN9xVITRh9geQRG/HCytgyIr/6vRucr5ktALSu
+         FY92RVZURdS1Hwl+HL+DTwWOBgqZ+jmPvxARWpgIn5IfzrvlIqHcnZXadJfYn1HStwRv
+         oeEWAHPYUrZCgzEqypyybI35Hhm//856bXLcK019jQ36x04Zt+IwFNwNa/MySCccpbRl
+         V4Jw==
+X-Forwarded-Encrypted: i=1; AL+hErGYDzz2wTrI70puxnvKvPs24ZK/smt7kQQPUiRwPNpiktL1PgnGn52VD51DEoqHV9mkJ2paGTGITapTHArfEX1wDC+G@vger.kernel.org
+X-Gm-Message-State: APuU4Z9YuHaOCo+O/xOZP1CurNLrM1zaqIHGCIOGSXbcmllRgde+hdgn
+	OU3dMOuI/viuLvfFZBVS3Kn0zySScisP6uIINO2oiPUucrzW7eTpZPsJ/aZzaytZ
+X-Gm-Gg: AZFdTZeJrH0SX9IqaDFSCbyJdvaxcaYJ1nPKQv2hIrDlVaOQW6HI6J3DtPyelA/QHfK
+	tea89ux29yoiiuuZe/SU7lzB6Izr6egQjIGJVqZyE2xKzxbMiY/0hPQ5QwSHg3YuDqp9ktsyfCI
+	JNk01uyyEhT33UB2d79Fze0ioHEIynRZCz50LNWx64zl5c5m32YDJrNkYPmP6DSVaOAobme/4Fs
+	LxkbOGnGtuhzb96YD/hqt4pi638oFpbO1xincK/0LZB35PtG7XM79BrsBogr88ZxZPi2jNvx3zG
+	gmk9ZSaYTPByf8ZdPlUAD5JZbcHyq2+ZlVVhghb1uGuxcbfyq80jo7WWBtM0dF68ZOruUh0ksv2
+	iIXV6AjTODyPNmbemPzBUIV/RvwLqyvwRQxBqTo5IyGN3qTPfa8tgyaEc7PEZnNO68cSfgq15Kc
+	oJ/2E6bl2vWr9p9mR1G/UQT7zdG18pVxjXWMZHsF9wzxV7oTDA34bjVrSK/XwRLVd7O2cY9Ugk5
+	1FEUofIA2ZiQ26LZ3PEA3dFO5AtZx4v8vx4MOiT8dMovJw8Z1Luq0aoso0AfWWi9CFZy0BLPX6T
+	BZB2l2JNDIycg2tHwGo=
+X-Received: by 2002:a17:903:37cf:b0:2ed:c9bf:9570 with SMTP id d9443c01a7336-2f1ba174bf7mr88949285ad.26.1796609411217;
+        Sun, 06 Dec 2026 18:10:11 -0800 (PST)
+Received: from localhost ([20.89.137.63])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791d29dsm40167935ad.37.2026.12.06.18.10.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 18:10:10 -0800 (PST)
+Date: Mon, 7 Dec 2026 10:10:07 +0800
+From: Mingyou Chen <qby140326@gmail.com>
+To: Bozhen Peng <bozhenpeng93@gmail.com>
+Cc: Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>, 
+	Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, Armin Wolf <W_Armin@gmx.de>, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/4] platform/x86: bitland-mifs-wmi: Describe optional
+ controls with feature flags
+Message-ID: <axYVFqVj-hVQenTQ@qby-laptop>
+References: <1877df10-8cce-426e-942a-789de5f65f80@gmail.com>
+ <21917de9-b641-43ba-aa49-5bb0e66d0792@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -86,74 +99,122 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <21917de9-b641-43ba-aa49-5bb0e66d0792@gmail.com>
 
-On Fri,  4 Dec 2026 08:12:47 -0500
-Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
-
-> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
-> work correctly on T2 Macs, so the clock from the SMC is
-> used instead.
+On 26/12/06 02:35PM, Bozhen Peng wrote:
+> I need to hide the GPU mode, RGB keyboard mode and fan-boost controls
+> on HPT. Use a separate feature bit for each control so models can
+> expose the controls they support. I enabled all three bits for the
+> existing models to keep their attributes and permissions unchanged.
 > 
-> On these machines the time offset is kept in the SMC instead
-> of NVMEM, and the clock rate is read from the SMC too.
-> 
-> Tested-by: Aditya Garg <aditya.garg@linux.dev>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-
-One small comment below.
-
+> Signed-off-by: Bozhen Peng <bozhenpeng93@gmail.com>
 > ---
->  drivers/rtc/rtc-macsmc.c | 132 +++++++++++++++++++++++++++++++++------
->  1 file changed, 112 insertions(+), 20 deletions(-)
+>  drivers/platform/x86/bitland-mifs-wmi.c | 43 ++++++++++++++++++++++++-
+>  1 file changed, 42 insertions(+), 1 deletion(-)
 > 
-> diff --git a/drivers/rtc/rtc-macsmc.c b/drivers/rtc/rtc-macsmc.c
-> index 8fe883066..900a46339 100644
-> --- a/drivers/rtc/rtc-macsmc.c
-> +++ b/drivers/rtc/rtc-macsmc.c
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+> index 417574b39bb66119678c2eb322bc19bd0dff0878..a0665b6b224725f9400b7c2847f33dcf564b78da 100644
+> --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> @@ -102,9 +102,20 @@ struct bitland_hwmon_config {
+>  
+>  static const struct bitland_hwmon_config default_hwmon_config;
+>  
+> +enum bitland_feature {
+> +	BITLAND_FEATURE_GPU_MODE = BIT(0),
+> +	BITLAND_FEATURE_RGB_MODE = BIT(1),
+> +	BITLAND_FEATURE_FAN_BOOST = BIT(2),
+> +};
+Please define with macro instead:
 
-> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
+#define BITLAND_FEATURE_GPU_MODE  BIT(0)
+#define BITLAND_FEATURE_RGB_MODE  BIT(1)
+#define BITLAND_FEATURE_FAN_BOOST BIT(2)
+> +
+> +#define BITLAND_DEFAULT_FEATURES (BITLAND_FEATURE_GPU_MODE | \
+> +				  BITLAND_FEATURE_RGB_MODE | \
+> +				  BITLAND_FEATURE_FAN_BOOST)
+> +
+>  struct bitland_mifs_quirks {
+>  	const struct bitland_profile_entry *profile_entries;
+>  	size_t num_profile_entries;
+> +	u32 supported_features;
+>  	const struct bitland_hwmon_config *hwmon;
+>  
+>  	bool return_code_at_end;
+> @@ -121,6 +132,7 @@ static const struct bitland_profile_entry default_profile_entries[] = {
+>  static const struct bitland_mifs_quirks default_quirks = {
+>  	.profile_entries = default_profile_entries,
+>  	.num_profile_entries = ARRAY_SIZE(default_profile_entries),
+> +	.supported_features = BITLAND_DEFAULT_FEATURES,
+>  };
+>  
+>  static const struct bitland_profile_entry tm2107_profile_entries[] = {
+> @@ -132,6 +144,7 @@ static const struct bitland_profile_entry tm2107_profile_entries[] = {
+>  static const struct bitland_mifs_quirks tm2107_quirks = {
+>  	.profile_entries = tm2107_profile_entries,
+>  	.num_profile_entries = ARRAY_SIZE(tm2107_profile_entries),
+> +	.supported_features = BITLAND_DEFAULT_FEATURES,
+>  	.return_code_at_end = true,
+>  	.skip_ac_type_check = true,
+>  };
+> @@ -145,6 +158,7 @@ static const struct bitland_profile_entry tm2135_profile_entries[] = {
+>  static const struct bitland_mifs_quirks tm2135_quirks = {
+>  	.profile_entries = tm2135_profile_entries,
+>  	.num_profile_entries = ARRAY_SIZE(tm2135_profile_entries),
+> +	.supported_features = BITLAND_DEFAULT_FEATURES,
+>  	.skip_ac_type_check = true,
+>  };
+>  
+> @@ -161,6 +175,7 @@ static const struct bitland_profile_entry tm2309_profile_entries[] = {
+>  static const struct bitland_mifs_quirks tm2309_quirks = {
+>  	.profile_entries = tm2309_profile_entries,
+>  	.num_profile_entries = ARRAY_SIZE(tm2309_profile_entries),
+> +	.supported_features = BITLAND_DEFAULT_FEATURES,
+>  	.skip_ac_type_check = true,
+>  };
+>  
+> @@ -175,6 +190,7 @@ static const struct bitland_profile_entry tm2424_profile_entries[] = {
+>  static const struct bitland_mifs_quirks tm2424_quirks = {
+>  	.profile_entries = tm2424_profile_entries,
+>  	.num_profile_entries = ARRAY_SIZE(tm2424_profile_entries),
+> +	.supported_features = BITLAND_DEFAULT_FEATURES,
+>  	.skip_ac_type_check = true,
+>  };
+>  
+> @@ -876,7 +892,32 @@ static const struct attribute *const laptop_attrs[] = {
+>  	&dev_attr_fan_boost.attr,
+>  	NULL,
+>  };
+> -ATTRIBUTE_GROUPS(laptop);
+> +
+> +static umode_t laptop_attr_is_visible(struct kobject *kobj,
+> +				      const struct attribute *attr, int n)
 > +{
-> +	u64 request = 0xffffffffffffULL;
-> +	u64 response = 0;
-> +	int i, j, ret;
+> +	struct bitland_mifs_wmi_data *data = dev_get_drvdata(kobj_to_dev(kobj));
+> +	u32 features = data->quirks->supported_features;
 > +
-> +	for (i = 0; i < 4; i++) {
-FWIW it is now generally considered fine to do
-	for (unsigned int i = 0; i < 4; i++)
-in kernel code to keep the scope of index variables tighter.
-
-> +		for (j = 0; j < 40; j++) {
-
-I'd do that here as well so it is clear this j is locally scoped.
-Ideally add any info you have on why 40 times.
-
-> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
-> +			if (ret == RTC_BYTES)
-> +				break;
-> +		}
-> +		if (ret != RTC_BYTES)
-> +			continue;
+> +	if (attr == &dev_attr_gpu_mode.attr && !(features & BITLAND_FEATURE_GPU_MODE))
+> +		return 0;
+> +	if (attr == &dev_attr_kb_mode.attr && !(features & BITLAND_FEATURE_RGB_MODE))
+> +		return 0;
+> +	if (attr == &dev_attr_fan_boost.attr && !(features & BITLAND_FEATURE_FAN_BOOST))
+> +		return 0;
 > +
-> +		msleep(20);
-> +
-> +		for (j = 0; j < 20; j++) {
-> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
-> +			if (ret == RTC_BYTES) {
-> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
-> +					return -EAGAIN;
-> +
-> +				if (response != 0xffffffffffffULL) {
-> +					*ctr = response;
-> +					return RTC_BYTES;
-> +				}
-> +			}
-> +			fsleep(1000);
-> +		}
-> +	}
-> +
-> +	return -EIO;
+> +	return attr->mode;
 > +}
-
-
+> +
+> +static const struct attribute_group laptop_group = {
+> +	.attrs_const = laptop_attrs,
+> +	.is_visible_const = laptop_attr_is_visible,
+> +};
+> +
+> +static const struct attribute_group *laptop_groups[] = {
+> +	&laptop_group,
+> +	NULL
+> +};
+>  
+>  static const struct key_entry bitland_mifs_wmi_keymap[] = {
+>  	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_OPEN_APP, 1, 0), { KEY_PROG1 } },
