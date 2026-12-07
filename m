@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796634084;
-	b=VflL0D2h5sc27o577+5X598F52+eaIOdqhaXu2U4euKea9g7Y/4Fq+RZVOOBOLP9yotH
-	 BeytotYn0NTv47Uu/fZ6wL9kGiCNGY/BVFZySz7//6dfj+EofTOp74xD+eAdeiFWscAHA
-	 wdRdrp/JyPGbXpiGnTSV1xL3RqfwNcIJmwp1tiqn5hbdjyS1jn54SupXAr8ESqfhB5dyg
-	 cQ5FnEmv2SJuotOmhH3pM83PVdTxZBTsHMRumGgQczC7CqsYXRpm2ncFNZcjouixnAoKv
-	 UI+pLt/dmZB6Dyk2RMFzODvJeEmdCfVBYvtElhS73rnRxwfL7eAeTBrbmAJb91e2GFg==
+	t=1796637620;
+	b=zD4CJFun2WueAoB5UrNH1qKv4iiAvxS/VxdylVWJWFWBb0Dd9jr96a9FkjT+KQRDgX+D
+	 sFhr/KDNTDYdf1wvDOFC4oBZ0P5kQkI3bXRfuuTWccp83v2KTjrK2nkOEgzUMGfZp4q7L
+	 JU3F3qhmTCoVUg75BfKZHNY//ZHFzZLyNfpCyqnj2zjnTL+tPzzvRyv2yHVGLd7igv8Ii
+	 9A0Oi1JV84Ao8wBptD/kmoKw+z186wvb3cyIxTwkkhDjC/V1Ktj8EUvGMc/TMCNd8ETsX
+	 Jf+z07/SOj63mUJ96oiy+HbIOYDsCjkA2RhZl3RZZmCTIL4x5wx4cpWDeA3RohA6X1Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634084;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637620;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=sc52Vm7dIRrJMXJ7sFctgAXCGnhXA9HMGc0NQ1A8hfg=;
-	b=gtOt7VSpnGe+lmonSqWSAmeTCgEgtfYhDnZLTl2eCCjLDsf687cfUWxMSn13AcT26mp5
-	 2EzayfEfxS+ym5lTxMJWu2i7rr0yFvSrhZmGDwm6BUCYqoYcYHoMNxTNoUnvMflMAJm3/
-	 SsJHwBS8tloL4zjLL9Kja26k7ZyHP6hv2oPXw0zmEZdk3TF+Ib1QL10/FlA98efuf6LBX
-	 o+SeDVv3q3noVLUkKDaIR/VCMvVjvMpqz+0+GUuwV1WbCeGNFX9+4WTSku1lDLCNFeTS3
-	 2X9SG0eJ1i/xEgahvhkRKnJT0faGMYYYFqgZVBZSClv2ydzuvheSb1haI62ImDMh29g==
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=1xrWHLJrw+D+Oi+2k1y0sDE/9ibjFiIDkHBTmkE7CLI=;
+	b=llLD75fz8WaXmmGhHzksqo0jCcD1H5hxaqDTN3aornmo5SIJ/skyg191LOjuT9Qil5jy
+	 2fDaWNceWKvkuaPGOOoLAJ0uahT1IgK2Gxx4Bhe6enJ3eCFaJaZL0mvn0tDiKdYHcW7Ws
+	 P4480ihku3MS8XXEPGphxL31C3tv3Wisj45aWePXerPLlG4gkWr9krdB5pdFC9PGJ9TXN
+	 oh6tp30VBuZlCdbWfOc+dUr2M7F72UTYz/cT6w8Febay1a30DkcDpUfvw8zwFZN7e7LeH
+	 lrGp59FtDNrG6hQ2nEzqEsijb/sms51EAenFK5R+lRZaqoK4SkNCkSqlT095F3UA2rQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q9BdVc1h;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dW5ylOYQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9883B606A31D
-	for <platform-driver-x86@vger.kernel.org>; Mon,  7 Dec 2026 09:01:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9883B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D075606A321
+	for <platform-driver-x86@vger.kernel.org>; Mon,  7 Dec 2026 10:00:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D075606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q9BdVc1h
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso2211300e87.0
-        for <platform-driver-x86@vger.kernel.org>; Mon, 07 Dec 2026 01:01:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796634082; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dW5ylOYQ
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3873d290514so479538eec.1
+        for <platform-driver-x86@vger.kernel.org>; Mon, 07 Dec 2026 02:00:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796637619; cv=none;
         d=google.com; s=arc-20260327;
-        b=BMQ3uo9xSZvFniCYTbj7TPxc4flF8RITy+DuJuigT4zmiGoHuMPQWv54qvym+floTO
-         TOd0PoZXogwSxn6P31nU2JHq1CF1rqows0NxwewDsaDtIdhYSw8yDfLG+j68y+2rzRro
-         FuL0Izkb8HjpWOG5+TZlDO5fTNpAMXNRxh4OCzgs5L/ed6wBYD14jB9FzGcKpwNFX1/Y
-         LRn9S2ycIxzP4UYs2ND/tpc+vlALqOibYKvixRkMehv1uqdcGS27uwgkWIX+4zAMmjjL
-         PZPpcxfA7MKcwcnntUkM/sdWAuTZ50pBHxll9WBEM64p4Tn6jl4FcGprwxl7lpG6idAJ
-         fGuw==
+        b=VJXeAGnU0V2ocWIBb5j+HemHynBMMKSYx1iXmIrUTBycT5peyE4inGaKbO5QxIG/ch
+         q72vcj+cgFh8FV6+ZT3Q/IqYI/tFaPGiL7QI+YqdGbnmjIpFPfiiwHVR7z1cSEwngW6w
+         n9YFg1Fp1HHs+wMUdFO7X21RMF4rxHHNXpVWoS4ih4MFsH1odr1eh2Vq2x338ar7dpIx
+         HwVmSnBwuNfv0pr4Dm8BtGYkKMOAwai/i2uM/Fi55uwz8VT4pzIbGnl/ctXsHez/5rdi
+         0+Fn8w8xxeL0cTEblhCKkfeduLLDWziA+0RZkEldgIXjtPqCVP6RucAX1Amz9TV2T7Fx
+         /oCw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=sc52Vm7dIRrJMXJ7sFctgAXCGnhXA9HMGc0NQ1A8hfg=;
-        fh=LAtpHtVR30q6rinFeyskR7Ff9QyURHB8q3bpp5R7hcA=;
-        b=ppeXvCRXte4CBw+ADfFk0/O34bF9kueKdyKw+0jhNCdXfNH4Ggh6QLP52W0yJoR9gp
-         pOmySHrp4Lq50PofAcKIXJBH0LXdv/Vfxu6sk4c2R1vtA+8seeHfYIBtQ/Lchf8kTdy9
-         LKPb9o8/YKj+VLeeUPKTUPRjDBXLYaUv/sIOARtgV/xyfMa5B4lhB0QPzqaBUCikhTcy
-         +OXu7rIxMzAwbtRzoPWrLhVggeTZN+ikqusPf2eKgvulu5JOahLsb0/tvhUiGwpxYmFU
-         sO6DlrlkfU9dvi0dV1YUbusGZhPxvaQvr3seJzstNlP61asFx/30fB7UFAaBS65onUS7
-         ejUg==;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=1xrWHLJrw+D+Oi+2k1y0sDE/9ibjFiIDkHBTmkE7CLI=;
+        fh=Gna6FNXyY5LolU1wEyQNn7JJSJyNAcOsggojQofvDZc=;
+        b=SfQjRuJ9B1ZzSaDY5cyTUw7y9Mfzym7awyng7CFnywSeAa5QUnTDrNMf6duLMyhU6v
+         m1dXh5pNgwT09mrKHdIc06VPR9HuapDNlbaCvPnPprPHk2UrUhfVQzW+soYT4csAVCRY
+         UJm+JPZ2j6Df/cGcvm3S54oLv8PMtnJyDeo1+WvA5t2B0IIGJxABpBIz9y2redvIfh9m
+         xlX81rGMKriVzSutwnVh5r51alM4pRxzGdJneltpkm3zyOsF6D1QrxdKETFpOzS/7/K2
+         DwqPSuHO+Yc99GSgo8X8AU3B+PoEKM3IKj73I5x2dXTYQCQ0qX1rKHDJty6Yc79xkj5o
+         oFJQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796634082; x=1797238882; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=sc52Vm7dIRrJMXJ7sFctgAXCGnhXA9HMGc0NQ1A8hfg=;
-        b=Q9BdVc1hcjqxtQL2T7SwxKWxgW4HMd8XbTkbHQLfCC9peOKMGPra4gQT2dXkhH+CAb
-         LD5Iyqp7/6F8YuoegDuuWwBFWmSnN1n7w0IesCELEKXCDXiBKA3wJ9RAclGTc9qpBEWg
-         yBEbOj2XZnjhNClOpKGIHFpor6mEYOiux/udJgB4lSwUll8MKzX10RZhfxmwZ9Tof2QR
-         HObA1INiNQdGBz4zS5zDBIcIiR9Zs0z7QODu42fmaWn99JXkbsycE79xrKNIHevXjxWZ
-         yaoeLYWRzKPRA0n4a8AlbEFucFNhelAn98+8nNpgEVvbp4EfLwA0kykqBdr64jPQLClY
-         lOig==
+        d=gmail.com; s=20260707; t=1796637619; x=1797242419; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1xrWHLJrw+D+Oi+2k1y0sDE/9ibjFiIDkHBTmkE7CLI=;
+        b=dW5ylOYQQhfFKdVB/gfEoMZEcWcEZcfIrbbWkJNVko9EtAB8Tkka1Opjdms+n2WNMb
+         w9IXVWlYwPy7qDALVxYR48KGtmX1RRY6i3cZa14accSNjECK267ln1TMlxq3hbNy/33d
+         Pd5e3jIxTozH1MsPahOBt+745HwSeiSMgFXXV+5id0jkQM0Np6UaOOmSJBVKaTxPcXpx
+         eH10mQ6zeTYse0oO+WWOWv47Wm6tyFJqZO/wCiCaGEPrF0TtoAqUf5Yj6czzfpVnG5KK
+         337bbbCzSeNOrqnxlwqC6oZ6ou+C7yMkqfcNk2MJbjHweVMWG+LRi9lXfKU4H88ecIOr
+         EXUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796634082; x=1797238882;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sc52Vm7dIRrJMXJ7sFctgAXCGnhXA9HMGc0NQ1A8hfg=;
-        b=HwxX+bAW3d1KfWa8ryTpme0HNXLcRvLb1w1FytTaPVnuRVnrkhWq7oARp4sXRGlSjS
-         ycfPO4+WO82Zcu5ZFpbE7CqCugKKbFkycKwBOug6iMmyOaicU/e0KcL0zpFRTZtA7glw
-         8ZiIvO/z5F1wgyvoItaeBu0b1d8p5pIr/a1xljHfUKXfu3lhHQNCqZweWAHdx42GDe24
-         Q+48Gv1uFEi5CSkXAuodNB0XlIx2NzZ8PhpB2Ag4/XaUYJjnKq0lUxLh26/t88PcQ2w+
-         Sya/mJo/kc+VoZcIvBNcERMiwk1er9mtvEfY9IBN0A/dImjO9XUcDkM2TUnZOzIABmDl
-         DWfA==
-X-Gm-Message-State: AB4q+uEyCEnge0qEoMK9QiHRx9EdxS2IDnBa+4YKKRgsU+nGpZGTFOLz
-	wjAZKV+czDXjmSRT5KS362lr7uzIu9vb0PF7ZQ4SNXuqbMxdNay3LSGCc9H0UbsOH8/jz8scT8m
-	phFXdbW7Bk4Q7jV2aCv6rrOMHWaL3ZsQvPPwy35UTwg==
-X-Gm-Gg: AZFdTZcczxKCohug3rrQ+hif3jW+hLUpb3Fa8R8nXPXscSTJe7ctc4mVHoOJZdFzLmW
-	TGa6D/De0K03PXxeHZ7gJ/vHFITSjsxSGyu+oaU2Xrxuj8WDUAtR2uPPLr1MSHmLmJ3A5Qi7keh
-	QhFuRti/7Sm7b0isgfTWOzEmSmfAX63AjPF+zcXaM0Nvg4imcLyhOH/9MA3pyooIi0+epQ7tUuA
-	t3rMdsH0TiDeEoDcrgwweJNiPvDBpmUnGWCXHuHcBnd7nE4d6zw1LrElL4mRcMV2J2KydEcBSO7
-	fsepjC0azll0nPU+xn3LeGHFsQdK9aXPUfmEGQfnuyz/Dl3+s/hD17gzL3EsdH09PbDaPu0Nv07
-	0iXPkUIDn5JMGcTjjbxpFIF3bwLu88dVU3hnYZA==
-X-Received: by 2002:a05:6512:2529:b0:5c3:2517:e864 with SMTP id
- 2adb3069b0e04-5c3861cd9abmr2221289e87.53.1796634081715; Mon, 07 Dec 2026
- 01:01:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796637619; x=1797242419;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1xrWHLJrw+D+Oi+2k1y0sDE/9ibjFiIDkHBTmkE7CLI=;
+        b=EWbKHprMgfn5eWWZWKAwwa2WOnL+KiFjgEj8my2hftc/Mvhz1nvO5tnh7FB0jArIeb
+         mnHlH3FuS3jxjejpFe4XBEvIsSA71FTeybRzkKzp0enimVd+5+zlkM2DwnaAnMX6cGN0
+         pSNFVNjkFewnlIGOYiFDh4O3+KGES6A7bbSWhTvumZ7Z6jQCy61U0ffiF1lFkpm5vXI0
+         o/rSF35nJ2mhjsxAiW3BKjr8H3MaqrikLBUZceYSWJj83kQbqwfi0wyvDe7adgFknvGX
+         k1txnKURShjEH+0SldyveMJq2gxDpaeuD7547K+h1btBbx0yPeyFvW0NM1YNjiIC1QLc
+         sGNw==
+X-Gm-Message-State: AB4q+uGULa56qKZ+Q953fJfrcugjZ6lUC/f/o9Xtwi97o4yhnBTyYfVs
+	0fitXlhiZMUqsDYmTHBcz+HsHALVwkK5a5bId6EmdwcTvXTkULmpXun/xuHpIW+uefC8bz3E9Ob
+	VbPV5/PuBzw1Sw2Vu8hVZPJkA4h6JRNx2VZdJwSQ=
+X-Gm-Gg: AZFdTZeo8ytK4wuemXlkX8qFlPRDIwidovsrK4SGn4CfD4LzEFi6au09bW8TauLoi2Q
+	pGcXQ46gjD7iI2Ym4HeYJc1bx/LphcaxGnjSG2edxAP8/qAUG1+xexhL9WDUVX0k189iTH7dK8E
+	kBerjpeVVwUepwXwMzsY06hGX31FP3SkznPf0fvJ3WFRlFqlthONcrAil1nF0oLLN6EGmuymQEn
+	fXlabUG/NFkr86DkP2Xpa8uc41lewv+BI6h6F2ehBZ4K9Z+JhqQPTh203u4LW6bbVuyfVctq5Ts
+	EsrF59D4dsUpgV3ShWZHQqvw7nNTpLlA6q4/cMAb4eSg9qAPIYy5dtIbKHrazfdQls+LedSUcDC
+	FeMCYwCqzz+kJavGBayeAmoV1OtMrKieC93A=
+X-Received: by 2002:a05:693c:8808:10b0:389:9ecb:135c with SMTP id
+ 5a478bee46e88-3899ecb177cmr3020681eec.0.1796637618414; Mon, 07 Dec 2026
+ 02:00:18 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -99,39 +99,55 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?0JDQu9C10LrRgdC10Lk=?= <korn3r@gmail.com>
-Date: Mon, 7 Dec 2026 12:01:09 +0300
-X-Gm-Features: Aa3M54rfxdUb0b6j0ge3t7wqRyP10ggyfqgZUUqw1m194VVNR8aIZzO8Dc1cuP0
-Message-ID: <CADnoEWTfOTmarE_4RtwJYeQ8wr3PsF4JS5hn4hgHQn9DQAWyGQ@mail.gmail.com>
-Subject: ASUS Vivobook pl switching not implemented (needed acpi calls attached)
+From: Muhammed Emin Eser <ebotexo3@gmail.com>
+Date: Mon, 7 Dec 2026 11:00:07 +0100
+X-Gm-Features: Aa3M54pAGlZig_5JFuNAGfHBMMl8uv97keqfTPWPLDmCfMLiBa8O7Q2cZPPVVuk
+Message-ID: <CAKMwXoShbVKxomuFx_g0A6trik60qTSUy2t4G3=AhYFtKo4eCA@mail.gmail.com>
+Subject: [BUG] intel_skl_int3472 / ov8856: Rear camera probe fails with -5
+ (-EIO) on Dell Latitude 7350 Detachable
 To: platform-driver-x86@vger.kernel.org
+Cc: linux-media@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Greetings. I have Asus Vivobook X1504VAP. platform_profiles are
-properly switched via asusd, tlp and ppd, but neither of those switch
-power limits.
+Hello Linux Platform x86 & Media Maintainers,
 
-My findings are follows
-How limit can be changed in firmware
-https://github.com/korn3r/x1504vap/blob/main/POWER_SWITCHING.md
-How its been calculated (advanced version)
-https://github.com/korn3r/x1504vap/blob/main/POWER_ADVANCED.md
+I am reporting a missing ACPI/INT3472 quirk for the rear-facing OV8856
+camera sensor on the Dell Latitude 7350 Detachable (Intel Core Ultra 5
+134U / Meteor Lake, IPU6-v4 [7d19]).
 
-First we need to invoke _SB.PC00.TCPU.TDPL ("echo
-'\_SB.PC00.TCPU.TDPL' | sudo tee /proc/acpi/call") to initialize
-mappings
-Then "\_SB.PC00.TCPU.STDP 0" (where 0 is number of desired power limit).
-On given laptop 0 is performance (28w limit), 1 is balanced (15w
-limit) and 2 is quiet (12w limit)
+System & Environment:
+- Hardware: Dell Inc. Latitude 7350 Detachable (CPU: Intel Core Ultra 5 134U)
+- OS: Kubuntu 26.04 LTS (Resolute)
+- Kernels tested: 7.0.0-44-generic and 7.0.0-1019-oem
+- libcamera version: v0.7.0 (using simple pipeline handler)
 
-(you can find more details via links i provided)
+Current Behavior:
+1. The front-facing camera (OVTI08F4:00 / ov08x40 on \_SB_.PC00.LNK1,
+wired via USBIO i2c-18) initializes properly and streams at 3848x2416
+via libcamera.
+2. Both front and rear cameras are enabled in BIOS Setup.
+3. The rear-facing camera (OVTI8856:00 / ov8856 on i2c_designware.1 /
+i2c-1) is detected by ACPI (status: 15) and intel-ipu6 ("Connected 2
+cameras"), along with VCM OVTI00AB:00 on usbio-i2c.0/i2c-17.
+4. However, ov8856 fails during probe with -EIO (-5):
+   ov8856 i2c-OVTI8856:00: failed to find sensor: -5
+   ov8856 i2c-OVTI8856:00: probe with driver ov8856 failed with error -5
 
-The problem is: after i manually invoke commands, limits are properly
-switched in firmware, but powercap does not apply new values.
+Root Cause Details (ACPI & Clock/GPIO Inspection):
+- In /sys/kernel/debug/clk/clk_summary:
+  INT3472:01-clk (19200000 Hz) and INT3472:03-clk (19200000 Hz) remain
+"deviceless", whereas INT3472:02-clk is properly bound to
+i2c-OVTI08F4:00.
+- In DSDT (CDEP / DSC0), Camera 0 (OVTI8856:00) is paired with DSC0
+(INT3472:01) on I2C1 and uses VPIN virtual GPIO definitions, which
+int3472-discrete does not map to i2c-OVTI8856:00. As a result, the
+sensor's clock and reset/powerdown GPIOs are not asserted when ov8856
+probes, causing I2C communication to fail even when reloading the
+ov8856 module after boot.
 
-I myself not an expert in all of this - i obviously used LLMs. I just
-want my laptop to fully support linux and ready to do testing if
-needed (i use gentoo, so i can test patches rather easily if you need
-so).
-Also i suspect this power limit switching algorithm is used in quite a
-large number of vivobook laptops.
+Please let me know if you need the full acpidump or additional dmesg
+output to add a DMI quirk for the Dell Latitude 7350 Detachable in
+intel_skl_int3472.
+
+Best regards,
+Muhammed Emin Eser
