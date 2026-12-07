@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668239;
-	b=Dsx4JSdWJflWcpZUU4P9by2OP9ACCfokjVAXATw1yMgwuvMDt1wxC8vNJLGLRFOAvzQv
-	 HDiTnPXrG+tYjk11sFl6QqRrfuIN/hsJm06HItB7yE3OiU0uenKu7c94Q6cpriRseIAyN
-	 WOOUouU+q36X4tkwZJgjf3/aqGXvz1CBrEZkOHLEZEKg15xqELYcNt09WGn5ZF3HjIk3D
-	 LhYgwW6qBUOdcEzdWjwD0vVZ0En1AJjvygsdnSw/HpWiV/iqoFPiK7IAU9bdpoLIS5Jzi
-	 vKz8AFlGTUKZ8rZpc0Bd8SwTotZ2Adn17azPVK98zkrVBuG5oSwM0TmdoipF5sT3p1A==
+	t=1796668287;
+	b=XeFbmiCOCeu8+GBM2GhBkzDSMFAyANhaViqYsCChAm+bECqMLWlHckDHxeeNbGux90Z3
+	 hhffG0ifvpQe4BkUkTPV/exyrLlg6XTqOjQFB29fV5abePt5jnv3WYQcpaMfRVrYqPoqf
+	 /ufh+vyEHPcfyYna9NUsY94Lcyeaig14CupcjfL8f/4oQmV6buT+XX8vHf6KJ9QtMkZyx
+	 uK9A3bBjhexPdL5N5K+OUEsmePo60jYU/09Qrb4ZMrN9gJOTSusSePxqVfG16ZfLFqd4x
+	 MIbZdTe9aGedle2Zfrr56jnxhqCcUzGySLMQrMq2NpX7N6JKBslDQGJuh8LVQT+zOAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668287;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=AS3J/KPwwqVvtiVCVRT8Nd+WXLJ0lzWELT+SQRwRBt4=;
-	b=158ZVOlPaLhOx28W77q2voXuYhECQHOPoTksw7ejuFlQPmp12tg7dOk2uYNcdcmwL/jI
-	 f6t+KytsLjsBv1F+09kotLxOiVow1sXXOvgBgi4zobNB8eSblybKD6Y0bVBicylUHyf1T
-	 Yg11x2XHa5tEErVXsV00YAwjHOC0VEs7zgVoJHR/bnt/D021WlcCDj9OubKWUao3/lkLx
-	 KzLjFfwzSz0LMozHX6OCHR0Ro4VAI6QjrI6T9g3waJOHPfLPDZCYPnVrj7NI3yHvCgzfT
-	 v9YwsJLegulX06cxsoImb00gc8+bCJn2UnGnANerOdS6U/Pwkj3hVHyfSUY+PClCgPg==
+	bh=9esrReORDenbHq3wDJhc9oi5G9pmEW81pzhFh1EhB88=;
+	b=qUOa2lL3ACtgQ+1KkaIT76/pk7cxuDJEEDOJuDQu0CEd1z6kpNccEQabGrWjUmPRweYg
+	 9JiRCB0DMN333D/0elkbDpZsSJRyzQDq+OS9bGNnEB2Ip6fnczjYjYl3Xpm63EfJC3qLK
+	 k4ICwjNt8kmKmo2yCLXWTXJfat/BUpLcns+cjdKyqX1ydnmHuwaxsoMDB8U6UAtw2Xt8A
+	 xFDqEvVy2m4bOJjgGNMsdnmt0qiav/G9flV8GWs31D1XdjhvkZlSmHHh+Y7EDxL4Nd+Y+
+	 ABM3oNuRr5Q50xOfMD3c8qEd2aRjeb8W9dKWdKo5QF/QNEPUCp1SYvevdSRFm2q3y0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVNi1BfG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0S9ACrw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA771606A31D;
-	Mon,  7 Dec 2026 18:30:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A88C606A31D
+	for <platform-driver-x86@vger.kernel.org>; Mon,  7 Dec 2026 18:31:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVNi1BfG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBC7F1F00936;
-	Mon,  7 Dec 2026 18:30:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0S9ACrw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 685B11F00936;
+	Mon,  7 Dec 2026 18:31:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668239;
-	bh=AS3J/KPwwqVvtiVCVRT8Nd+WXLJ0lzWELT+SQRwRBt4=;
+	s=k20260515; t=1796668287;
+	bh=9esrReORDenbHq3wDJhc9oi5G9pmEW81pzhFh1EhB88=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LVNi1BfGpXNfXh46npewlGuehnBm46B6KkCS2GuHRgXRQlRmvWuwZLqonhkpGx60d
-	 huj9eqTgMDzH6rJbtN4eqqVaPEgao03R8xQZZuLZzv/glBun1lk4NR1R5mpvpwonHO
-	 4IuAxnytVn+ICIBONpEGrJgZzTmLb7U8tBYtyRL7wTsJeYlWYEF4AnMzxAz5WiqF/q
-	 FFpEShZ3Vs280KSpQxIwbC493VKDDdyy8l+bE0RwjcxFPKYNYhvVCyQq8BXmb2AjpL
-	 2RgoUKpcthMamm2hgQvb/WSqDC4LHto7jC6j23qDwYqCgYMJ3hG8PkBjCDancA9Z6Q
-	 Y0/w1sv4/3bag==
-Message-ID: <c4be9cad-d3c9-4c19-b697-1f37ca40b287@kernel.org>
-Date: Mon, 7 Dec 2026 19:30:36 +0100
+	b=c0S9ACrwieQ6eI6cGeLShUofjLE6yClv1rHUDtkbBb0vKgwlsZMTOrf60b0cxvSw5
+	 ijCnt0F5cI8Ioqon3SNcvNPxL+lJfqQKClSCrD2nu91/8vupPdePZUTFkt+wtYTJjd
+	 U3qxrgN3SDbiMs0fRCkHzDMHk/HwmCQ7b+1p9JXwELRxhp2V1ZRQcrLZRF33n5O5iu
+	 n385HBnvIEMr1U9ummFILdqpr0tVVQ/dKvS1TMnbA3V1R1IV665Y44jjMgWOydKbmE
+	 56Gehe0QAAS0eGqmnrSjtTzV0u9tMWJ4vJHb5wrUz55ark8MH7xHwafIAJ4aeDLcB4
+	 ykBDRJzaAYsAQ==
+Message-ID: <8aec786a-ac0d-4d76-9f1e-a1c1a1b18207@kernel.org>
+Date: Mon, 7 Dec 2026 19:31:25 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -52,39 +52,51 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/10] platform/x86: lenovo-yogabook: Free IRQ before
- yogabook_remove()
-To: Lee Jones <lee@kernel.org>, Mark Pearson <mpearson-lenovo@squebb.ca>,
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261207175250.1097664-1-lee@kernel.org>
- <20261207175250.1097664-8-lee@kernel.org>
+Subject: Re: [PATCH] platform/x86: dell-smo8800: Don't include
+ <linux/mod_devicetable.h>
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org
+References: <20261207173255.1102803-2-u.kleine-koenig@baylibre.com>
 From: Hans de Goede <hansg@kernel.org>
 Content-Language: en-US, nl
-In-Reply-To: <20261207175250.1097664-8-lee@kernel.org>
+In-Reply-To: <20261207173255.1102803-2-u.kleine-koenig@baylibre.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 
 Hi,
 
-On 7-Dec-26 18:42, Lee Jones wrote:
-> yogabook_pdev_remove() calls yogabook_remove(data) before
-> free_irq(data->pen_touch_irq, data).  Because pen_touch_irq remains
-> enabled while yogabook_remove() cancels data->work and calls
-> device_reprobe() on kbd_dev and dig_dev, a pen-touch interrupt firing in
-> that window can re-schedule data->work concurrently with teardown and
-> unbind kbd_dev or dig_dev again after reprobing.
-> 
-> Free data->pen_touch_irq before calling yogabook_remove(data) so
-> teardown runs in reverse initialisation order and yogabook_remove()'s
-> cancel_work_sync(&data->work) drains the work item once and for all.
-> 
-> Fixes: 6df1523fa0b7 ("platform/x86: lenovo-yogabook: Add platform driver support")
-> Closes: https://sashiko.dev/#/bug/linux-5a6b0327-79af-4117-975f-cd362aa3feca
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+On 7-Dec-26 18:32, Uwe Kleine-K=C3=B6nig wrote:
+> The consumers of drivers/platform/x86/dell/dell-smo8800-ids.h only need=
+
+> two of the various *_device_id struct provided by
+> <linux/mod_devicetable.h>:
+>=20
+> 	$ git grep -Eo "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|a=
+uxiliary_device_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_de=
+vice_id|css_device_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id=
+|fsl_mc_device_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_devi=
+ce_id|i3c_device_id|ieee1394_device_id|input_device_id|ipack_device_id|is=
+apnp_device_id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device=
+_id|mhi_device_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_d=
+evice_id|pci_epf_device_id|pcmcia_device_id|platform_device_id|pnp_(card_=
+)?device_id|rio_device_id|rpmsg_device_id|sdio_device_id|sdw_device_id|se=
+rio_device_id|slim_device_id|spi_device_id|spmi_device_id|ssam_device_id|=
+ssb_device_id|tb_service_id|tee_client_device_id|typec_device_id|ulpi_dev=
+ice_id|usb_device_id|vchiq_device_id|vio_device_id|virtio_device_id|wmi_d=
+evice_id|x86_(cpu|device)_id|zorro_device_id|cpu_feature)\>" $(git grep -=
+l dell-smo8800-ids.h) drivers/platform/x86/dell/dell-smo8800-ids.h | sort=
+ -u
+> 	drivers/platform/x86/dell/dell-lis3lv02d.c:dmi_system_id
+> 	drivers/platform/x86/dell/dell-smo8800-ids.h:acpi_device_id
+>=20
+> The first file also includes <linux/dmi.h>, so it's enough to replace
+> <linux/mod_devicetable.h> by <linux/device-id/acpi.h>.
+>=20
+> This changes brins us one step closer to the goal of removing
+> <linux/mod_devicetable.h>.
+>=20
+> Signed-off-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
 
 Thanks, patch looks good to me:
 
@@ -95,24 +107,24 @@ Regards,
 Hans
 
 
-
 > ---
->  drivers/platform/x86/lenovo/yogabook.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/lenovo/yogabook.c b/drivers/platform/x86/lenovo/yogabook.c
-> index ea8173200ed2..102f078f168d 100644
-> --- a/drivers/platform/x86/lenovo/yogabook.c
-> +++ b/drivers/platform/x86/lenovo/yogabook.c
-> @@ -524,9 +524,8 @@ static void yogabook_pdev_remove(struct platform_device *pdev)
->  {
->  	struct yogabook_data *data = platform_get_drvdata(pdev);
->  
-> -	yogabook_remove(data);
->  	free_irq(data->pen_touch_irq, data);
-> -	cancel_work_sync(&data->work);
-> +	yogabook_remove(data);
->  	put_device(data->dig_dev);
->  	put_device(data->kbd_dev);
->  }
+>  drivers/platform/x86/dell/dell-smo8800-ids.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/platform/x86/dell/dell-smo8800-ids.h b/drivers/pla=
+tform/x86/dell/dell-smo8800-ids.h
+> index ec58e229ba7a..b09f856b45c3 100644
+> --- a/drivers/platform/x86/dell/dell-smo8800-ids.h
+> +++ b/drivers/platform/x86/dell/dell-smo8800-ids.h
+> @@ -8,7 +8,7 @@
+>  #ifndef _DELL_SMO8800_IDS_H_
+>  #define _DELL_SMO8800_IDS_H_
+> =20
+> -#include <linux/mod_devicetable.h>
+> +#include <linux/device-id/acpi.h>
+>  #include <linux/module.h>
+> =20
+>  static const struct acpi_device_id smo8800_ids[] =3D {
+>=20
+> base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 
