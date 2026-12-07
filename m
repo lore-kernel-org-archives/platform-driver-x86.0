@@ -1,69 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672706;
-	b=2QIDJaeUZ0TfiKN3FHYI/1rkYxj0KnJbHQCOkr6p1q/sL7M6TWltOkY++nRX36qf8yrG
-	 LNCnKYu7AZfWhGI2H/q+QXlo/NiYAanArU3bLjGB4khAAKAePPQFB3YrOgANR2ed5CfAg
-	 O4o8t8PF5SIUVFnXEE8V2jZu9BwcXN5LiqkHUrUBtMGeITevFSesqNA6MwLtggUUDTM1V
-	 CrId4Y2j1POkqaiCAq8PE8Rb8+uwniROlUwDmq2JJz0ppT1W47MYpbDJmEE8KcabsXtTe
-	 2Q3pP5dIInanirWdHnHfrPb1vhYWfQSLvvA4p91WC33TG+giwubb3qdpvEd+VfzA5NA==
+	t=1796675402;
+	b=wEH8PT9oEpuub2YLgYWS+NU84EHHntxIScLRI31nFeuhFN2nBerhdSzrSM4j9jqDAMNj
+	 8DOeqs5z9g6YP/YRFvFw0vnItpIfh+2aQ503voh2apK6QX9z0j26rdFLdOBWQnruSXH8N
+	 NvFW5vCeA7uoqXoTPb07PnRIHcMgYlM1+7Epf7OvQ8ADZcV/mILc8AqoEVR5DG9kyEmLy
+	 2LNjEmgaE7kJFncMe7GpYBvpwS/QtcUAd8M4v7N9XIgWcREO5yPSJ+MdiunVLAnqQvQ5V
+	 mq8XXoCzTmWWdLqbxw3TKaUfjjsZjlMWRwY3JV/DYnfLY2R1OWa284TpVQCNxScOlHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672706;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=yLBMEtUsaaV7ETYzFEispBQYNRJU7XNdLjbsvk9kqhU=;
-	b=MuNMUpkAcZ/Aptuag4QgSDpmtuPK/jsx4h5w0yPrq9Fs6EURRn/XifBS8M0q9j6Xmo33
-	 5EpjiQTnRmQmQOTgI8Qy7fS/Y7uu241bnktZCJ4UywpA3tNJROZz7f4Fw6yU5NnJmGwik
-	 48jhnA9QvpU1A8kr+QZ5v1EpBrekHBfKN4qii+cYIb9DgY3kN4aY0fnN0isDHFI4sFFYE
-	 9HxBp3wBr6crKQMC3ME8ZANLoknGNMLRfw94sL01nY+B8c7SPYtBQaMyuhZ+XbkhtvDdn
-	 QCFOAosxHyddu49TOyYo5ozYs4C0qqVsu4cwWwRCTZXO4PEqXm4FiMu/mFo9bsdD0Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675402;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=vn5vHpBmFweP4J3/XiwavU3/v9sopFMeUPnQz0VrLPw=;
+	b=TNQEPZDpFh9yeq43CR/dhd+OJ1I/UAQa/JtBYRrwlG9IHd1PsxgPMrpjL172r9gnCO4U
+	 7JYxQrkbNDw2C1jL6zRbuIHGkuRdb96Umq3NHd9OWeX2z+Wp9ggl0X1EKAucWMzvkL34t
+	 H3qGLlxlnYz0Gda9viyxETJkouUWLXL2L1CQs3HEmBvbcb9uXCvXTaI0JN3M+wXiNnjLk
+	 5UPpyFhmpLPuD77yu/+ksPQEnG/d7zTGjS80hQkw0Tp+n1InuImf7ybSd6BdFiP+ZN3Q7
+	 JcRRVKjrTPagKfbYt5X/6vymBX0zdb5vn+sWEXKwrSFggCAZqhRBFlPsteLroYyIgNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=stCphou4;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X7O6cpS2;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C925606A32F;
-	Mon,  7 Dec 2026 19:45:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C925606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 950B3606A31D
+	for <platform-driver-x86@vger.kernel.org>; Mon,  7 Dec 2026 20:30:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 950B3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=stCphou4
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 9AC1040662
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1796672705; bh=yLBMEtUsaaV7ETYzFEispBQYNRJU7XNdLjbsvk9kqhU=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=stCphou4u6P4N89dGTKI/fBALTCau4XwYDnDg45NShiC1if4TeP49fxfU88ubn7fu
-	 KpmWhbX/ClJ8b+Rm5IHnOabkZ/jZIRzmTpHrD+sNS+jx51TSzUed0a+EZDVBVZubts
-	 v9Th2gYyRky9q2O/X3vRAm9xVDHRHPNMSe2HMDmgGCTNgP1Yr44t3J4Wmbsy79uHhK
-	 tJFTbVAl+eYEFmNUjaHII27iQeUSpGERhyYbBXoK4saPnHvvSiyIRrM6H3b/JZzWFF
-	 BFRRawfOhmUQuoxiSkR7Pdf9+YvzS2WtFzh7kH0DIrcEWalTppVQRPUch+8L/ZZ1aT
-	 E3FQdr0pz9G4g==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 9AC1040662;
-	Mon,  7 Dec 2026 19:45:05 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: TAKANO Mitsuhiro <takano32@gmail.com>, linux-doc@vger.kernel.org
-Cc: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Mauro Carvalho Chehab
- <mchehab+huawei@kernel.org>, Jiri Kosina <jikos@kernel.org>, Benjamin
- Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, Hans de Goede
- <hansg@kernel.org>, Ilpo =?utf-8?Q?J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>, Vadim
- Pasternak <vadimp@nvidia.com>, platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: Re: [PATCH v2 0/3] docs: ABI: report a symbol that one file
- describes twice
-In-Reply-To: <20261125221758.2535044-1-takano32@gmail.com>
-References: <20261125221758.2535044-1-takano32@gmail.com>
-Date: Mon, 07 Dec 2026 12:45:04 -0700
-Message-ID: <87v75427un.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X7O6cpS2
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d6036854so10051387c88.1
+        for <platform-driver-x86@vger.kernel.org>; Mon, 07 Dec 2026 12:30:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796675401; x=1797280201; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vn5vHpBmFweP4J3/XiwavU3/v9sopFMeUPnQz0VrLPw=;
+        b=X7O6cpS2OcEOpE4kcd0NnoToI6P+zEMc39g/A7CnTLjOeAZmJwNKQjE51HuRJuAdDJ
+         8zQP2a1Yv2H1oztwIRMMfUacA8cav6H72yOpXBeom2QINL3XaAsDheaUGqTGyHGb5cHg
+         nuMLdfLTggCxICV1CveaUVi6ynR2CUA/CDy+F1xhiv3+paz9PeeuTgwec1jjPDmeiaqC
+         S4HJqnlYah2xGF+bJuQ+r1JIBMBqf+hlEkXTO+665M9xnEevc/sZ9EN7qtstRt/KcPVd
+         Lx1EoA/gFOKxrpI0VgBZSsdqcsk8wuOpdQLjwxG760M2OVOV57b3XYcxrDRM2K2ec44g
+         7uJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796675401; x=1797280201;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vn5vHpBmFweP4J3/XiwavU3/v9sopFMeUPnQz0VrLPw=;
+        b=g6sAZoCz/zqhUKr4A4XI6wh/RHGgCSU7tjpH8uSjU7uNqtHq+0WSvXcualCDYzuyPa
+         k4XD8brCySY/AEP7uNXIxmmu7fkz3x99/gz3zqYDZAx2v+F5HrXKr7RQi5ocNcP5DibX
+         KZRycNomvoZ/MoH8kQbSDUP/yF3J4+B5BFlyNcCu7oN78Zk3T8dkVgey1SYJaK8KVObk
+         6RKZmOYxhiBYuzAAOkWlfv0vS36dAW0RcYVkF2dG5ZoFgQpBsvUshDH0omAr/b5Jrq+j
+         e73HNqeItprBTfQ43Je+9JOQV+OEHwiYWGMGhjnjXbrz1RDA2UbfIKYKoE9DH+zAQ6az
+         EXzg==
+X-Gm-Message-State: APuU4Z9cGvyKd60M8VWmG+jZLhllmMSW3uucUGfIluqroNcnuvUsNGsc
+	D3cQvFzRpDAKKubwtvtQWT9ugG7qRJr/NWDLnNGlg9IVGZmDgBm1M7/RhkeB+QQIk714EBIDhU9
+	rCdngDQJwqg==
+X-Received: from dlep7.prod.google.com ([2002:a05:701b:4587:b0:1a3:1342:a32d])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:ca04:b0:1b5:d170:5ae7
+ with SMTP id a92af1059eb24-1b5d70f6ad8mr13132648c88.15.1796675400260; Mon, 07
+ Dec 2026 12:30:00 -0800 (PST)
+Date: Mon,  7 Dec 2026 12:29:51 -0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -72,59 +74,49 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261207202953.1293535-1-irogers@google.com>
+Subject: [PATCH v2 0/2] platform/x86: Set missing .owner = THIS_MODULE in char
+ device fops
+From: Ian Rogers <irogers@google.com>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Hans de Goede <hansg@kernel.org>, 
+	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, 
+	Mika Westerberg <mika.westerberg@linux.intel.com>, Andy Shevchenko <andy@kernel.org>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-TAKANO Mitsuhiro <takano32@gmail.com> writes:
+Set missing .owner = THIS_MODULE in the character device
+file_operations for isst_if_common and intel_scu_ipcutil so both modules
+stay pinned while their device nodes are open.
 
-> check_issues() compares a symbol across files, but it skips the case
-> where one file describes the same symbol twice: the loop returns as
-> soon as the symbol has one file.  The ABI parser keys every entry on
-> its own, so a repeated symbol on one file is visible as two entries
-> that point at the same file.  Compare at that level.
->
-> Doing so surfaces two entries that claim the same ABI:
->
->   - shutdown_unlock in sysfs-driver-mlxreg-io, described once in the
->     October 2021 block and again in May 2025 with a different default;
->   - the internal MCU protocol_version in sysfs-driver-hid-lenovo-go,
->     whose entry carries right_handle/, the group the removable
->     controller lives in.
->
-> The two documentation fixes come first, so the tree does not gain
-> warnings in the middle of the series, and the checker is added last.
->
-> Four symbols are described by two files each.  That is legitimate when
-> two drivers expose an attribute with the same name for different
-> devices, as hid-lenovo-go and hid-lenovo-go-s do, so the cross-file
-> case keeps being reported, but as information rather than as a
-> warning.
->
-> The first version was posted on 2026-11-25:
->
-> https://lore.kernel.org/all/20261125190742.2420486-1-takano32@gmail.com/
->
-> This version points the internal MCU entry at the top-level attribute,
-> which is where sysfs_create_groups() puts it since mcu_attr_group has
-> no name, and the checker keeps its warning for an entry that ends up
-> without a file, counts lines rather than occurrences, and drops an
-> unused loop key.
->
-> An AI coding assistant found the two duplicate entries and drafted the
-> checker.  The counts above come from running get_abi.py validate
-> before and after; the paths and the group were read from the driver,
-> not from the document being fixed.
->
-> TAKANO Mitsuhiro (3):
->   docs: ABI: mlxreg-io: Drop the second shutdown_unlock entry
->   docs: ABI: hid-lenovo-go: Point one entry at the top-level attribute
->   docs: python: abi_parser: Detect a symbol repeated on one file
->
->  .../ABI/stable/sysfs-driver-mlxreg-io         | 12 -----
->  .../ABI/testing/sysfs-driver-hid-lenovo-go    |  2 +-
->  tools/lib/python/abi/abi_parser.py            | 48 ++++++++++++-------
->  3 files changed, 33 insertions(+), 29 deletions(-)
+Found while auditing .owner fields for the __must_init effort queued in
+driver-core-next for v7.5-rc1 [1]. An AI coding assistant helped audit
+call sites and Fixes commits; build-tested as modules with LLVM=1
+(x86_64 allmodconfig) and checkpatch --strict, not runtime-tested on
+hardware.
 
-Patches 2 and 3 applied, thanks.
+Changes in v2:
+- Rebased directly onto clean v7.4-rc5 to drop spurious
+  prerequisite-patch-id entries (no external dependencies; thanks Andy).
+- Tightened commit messages and removed redundant per-patch notes.
+- Link to v1: https://lore.kernel.org/r/20261206172031.3905475-1-irogers@google.com
 
-jon
+[1] https://lpc.events/event/20/contributions/2392/
+
+Ian Rogers (2):
+  platform/x86: ISST: Set .owner = THIS_MODULE in
+    isst_if_char_driver_ops
+  platform/x86: intel_scu_ipcutil: Set .owner = THIS_MODULE in
+    scu_ipc_fops
+
+ drivers/platform/x86/intel/speed_select_if/isst_if_common.c | 1 +
+ drivers/platform/x86/intel_scu_ipcutil.c                    | 1 +
+ 2 files changed, 2 insertions(+)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
