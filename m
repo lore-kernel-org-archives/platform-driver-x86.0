@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.65
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796682092;
-	b=1xeaJ/Ycyk0qq+MJBnFbGaV05ofk0YjrOSUibvJUqkD5LDxbVj9Nv01nAgvotCfVejv9
-	 GiHN7jzn10mmb5dm8aqQLwqYEJ9boxGR4vPpLBnreLSIwPkuDEtPdlpMRu3E4k7acHGIB
-	 oXdxwyW5fo0nL3wYsvFkPnT+J31IZQXmbSkyVt/40m2WBTNO74s4vB2PJqocVj1yvPYoc
-	 KoGjWFB0ZhAL03I1MuzuGUpfWXwML8xGsS1b+zj62Bi4adKEUHw6ap1wDP+oI2ak0AFOt
-	 /hLqW82gQAXmp2p8FqFa39Qo83UkH+46hMEiqUCEXCBK6KncP77QLq+P0U/b1iC5HQw==
+	t=1796682096;
+	b=CqJv6VMLGRiXZ6laqBn2/ZrLYOZYvZc1axheTDEDf4M0zqfzULinC1kkRcC5h3sHkEJh
+	 klhJ3JOI4sGKmAUhb/kcvhDvcTchskHEsib9UCX+3pxgJDeegbiLIy0G1lH5MyoOcGwYN
+	 K1d/J/h5indhnNf7/0vx/oL0/wz8yKR+EQsfpmKRSVoNLMhnznMnVCcWiOQaiNuUJgoZ5
+	 +P5J46bBQZ4akPhLlc0uA8Zx7K48o+v2EYVKZzQGN7duZtIPO/cpL0yUh7o1fKxVfe5Kd
+	 xrmIFPy9xs65lt5womtUDdEytMlMfQq8uOGXf2lKw9awCgKS3gzi2cC9owxPbONnPKg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682096;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iLoQyYanyzUfA+7HwY9nG7g2B7Dj7k15AVRWuU+ddBM=;
-	b=aMkdE+SJdJ1+XjTN8u2AmMYtyRKfK9MdFUxfYvzLwdc6KXX0dj0Mh5TiXp1J63vk6/vo
-	 2AYE+26pqQ/kOrfRrhc2sv8Vd3CgextCfJlXDZpZvkXi0tcdftHN1D7XyQ5eoQcrh0/o0
-	 CruYlJHETVM3BWjg/5eMmdJDLlRPZOFOIZ9SNgN8FAIfVinMHGSzl5H8fT8ioJ5fSynyY
-	 BVYOBZa2TKg+DO4CgHD5x202KWfIhiq+wZhl/qj5MnzJp8ItXQjcr8LH/N3bveo5GATKp
-	 2h/AxG21J5jaoKFkFKjLxLpKox4FXMVnXL6dvXiHF7ogfzpRIEvkXv9Nti/9ZMVDN2A==
+	bh=bkTgQ3pxYpmxwS4hlOl6O6tEjw84CE3uOZ3kwUM9+Yw=;
+	b=VrbUHSJPhVGOpE6a36UOYIGGQiz5uZWRUVl7VnCVC+ZMbIW6G8CIg19Ic6FkdtXT6cvj
+	 TXZ4rtzYCeyR1KyuAVjyCdbMP6JATskyhB64B/UbWSNxVoW59IZjAnD9TNi9Xtq9/7W/L
+	 g08BD0JM7GVij1UXlYCJJeu0WJBlqOVOGnqedCXEATMwwhziNYU5EXB5+HAgmQQtYEfbO
+	 3tF5G20x0NITd40QbcT170Yv6+CbEaUAAaLw3abrwxVASn9rMOsbk+kFnnH/tCZGF3o2S
+	 ha4mesrp9A2bcUMUJfQpxh4jM794/MscHOPQQVcfWOmXSSiSPwlU+0HM5SjoGpO+xzQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kZyqSXNB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.65
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011065.outbound.protection.outlook.com [52.101.57.65])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="FeyAK/KZ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.18
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012018.outbound.protection.outlook.com [52.101.43.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E1A6606A691;
-	Mon,  7 Dec 2026 22:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E1A6606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 603FE606A680;
+	Mon,  7 Dec 2026 22:21:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 603FE606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kZyqSXNB
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FeyAK/KZ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GibZxIGfsC7uGQ4tQolJg7NvJskp+lbeITj+kGve7qkNLbH/G5CK0ro8RsAlVjw8umoMhk+wfJ//De2ZENQBJY8JOsg6AbGeV1ULLplmEybV0nHKcQO083vToThWVbceQemGOxC1bUU21Md6VI8HJdexG9zSOdnFSiaC+24OZ1xbDkx0n2B2uUBUy7RnwZx7AmvMUGl5+nvROdf16n0BibstOUwN7JKYddqaH0vAd2ghTPT4Gx1oMqqlpFiQcwmqjGd/bDFt9k6RFWN0Pb/Xn4VrKhNSKgif/hEIR0ks7OqxfxKS8X73QqcEP3mkug+KiE4Lo3NWobYWZGpcufnVdA==
+ b=WcnL25R12Tk4u8s/zRE6/lnxNpLlWqqOoQbF5h4z3YXq+s0gWHWBIfMt+Y9+Jq9BUq2iLFf5JMlv0FD/103WNIJS7zCNaBC8N1sjkT3PGb3IeK5EblG6gb/Db/49DlSU/YrEb1fx4uHkAXOQWdru0UxKgx7EDN+P7yFsRLfD8tLOE/iBOkexIYGxfwtgPKwwfcd2wx4DdLuL8B21ZCCkp0N+J7e+jo6yb0kqlnR11LaN4eHpr0PCmpwFDS7cZV85L3ET2Qi03xOXX4p588VJyZvIJOq+Mi4KTUZukL3NbYkTPcLMf3zKJCc6pMUE/DJexUxv5OO3kEX0362XHZxr2w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iLoQyYanyzUfA+7HwY9nG7g2B7Dj7k15AVRWuU+ddBM=;
- b=WOGAvQJE7V4ocgHKzls+6RgvxTKJeRgwnQHhkSGfqIe8d6Cu2aVe8Z24yisMg2DmU4oXBVDpR5aow+Ja+aQdcxJlYSB61tMZC2DSkZRTJRiC88BFy+sawgL5WTsKnq1W4Uip//bPRUolQBhJySv7mNq7rsQnqWF9Gq8g6TlmrqE4zFJDvBiZ9zcQzoMkf/629tkPUSaYScER77Mr5+qbdHtvSjh2bkuskoRy983L5np8Cu3XYEz6TOcUkdzeW7MZrc2Q0Wk8hBVWHzc6NojtSjehN3uDAtfQOhYY2rp4gOJkEKLSgTz6pu6xvnr102z5Lc8h9Gr7XdZF2LKx2Axc5w==
+ bh=bkTgQ3pxYpmxwS4hlOl6O6tEjw84CE3uOZ3kwUM9+Yw=;
+ b=ysw5Pbb91WH6eIylGczsmfejLU5NqaGll1QncO+x7V/CU99bglDeDu9nS+ap9qCP16BJHxY3lZJqCYWe0fqzsW4dSw4TkDhcJmNQ6oOW6blkr5kEHi/A587fdBnuAAcUtJd6dwjiYYjY8bZPMU27RbrLvG+fnK9tiWN3I64HbnL6+C8Z6rKBETLCarZW2nrqYYZTHvYcSyXxjMclwYCrSQ2pTk8GbGYNmlHyPedrIJVls2ntwthWz4GTJNzHs9jOUeteQO1bKEQuiK8UNpPLmH0hEleghAHv2GGjL511CqaE7nEfCcteMgC9DqQQOlykHL6g+2/VB17zm1FGiyOI3w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iLoQyYanyzUfA+7HwY9nG7g2B7Dj7k15AVRWuU+ddBM=;
- b=kZyqSXNByvNj5e/nk1ZAmuyK1BBO/F40WwSqmQnk0n/UHWmJ4/eoE2vfv/ARM97QhcZDjDgrnzxm3lTOG9Ne/T6TDOZN0nt1oIqYRthqt5JVIuL1Xs3Oj5efdMWbKeFXUG+AH5jNmPXyi4dMIyxl1xKC3XEV5/oNdbZY8VfXuWIwbmafbs2KaMvv/dXuSAJfz349H87RES67YMKvMe5+fsS3udk6QetHMYZZMTkFaeczE4953BXGeTll0MtSdWZ2MLPZsTzlIofygJ3yG4sJpOFOPjsd2dJTi3cyqV5GldOl4wzH0R40rEEA32Zs2sbSrcUtNm8oSjSXBUl0hZOrHA==
+ bh=bkTgQ3pxYpmxwS4hlOl6O6tEjw84CE3uOZ3kwUM9+Yw=;
+ b=FeyAK/KZgAT7CSXCXhTnSjNRMqzsCBRSQlBxTH5aB56lOVePLCjqZyCIXOUb9cT9BEvNvL2XSaJCJQjxKNEnF73dLxp2RboYJI11d8UbYawxcWb9ES+Eof399VMoaASlqNVh7h4d05fOxQohX8foWPptiLZLjnzGN/zbm8vh0Pw4FyH7FAHM6c2Zl+ip1aMMfSwPLTqjcSy6leXurWrwqoydCpcfgL9PCgwfU72OCU8fTtlRBhNlhkuqYvU1jA/yDUgR0eLYVNxg3sfCZIAbsIyfgawL9iZ+3SAQVIoGL8nKI/rBWBRnswVrcg7lvRfBojL9FJpo4MZ7n/Kk94JNpQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from MN0PR12MB5786.namprd12.prod.outlook.com (2603:10b6:208:375::13)
- by CY8PR12MB8243.namprd12.prod.outlook.com (2603:10b6:930:78::15) with
+ by SA3PR12MB991115.namprd12.prod.outlook.com (2603:10b6:806:515::15) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 22:21:22 +0000
+ 2026 22:21:30 +0000
 Received: from MN0PR12MB5786.namprd12.prod.outlook.com
  ([fe80::ae61:c9b4:847b:4854]) by MN0PR12MB5786.namprd12.prod.outlook.com
  ([fe80::ae61:c9b4:847b:4854%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 22:21:22 +0000
+ 22:21:29 +0000
 From: Brian Mak <bmak@nvidia.com>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
@@ -92,9 +92,9 @@ Cc: David Cemin <dcemin@nvidia.com>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Brian Mak <bmak@nvidia.com>
-Subject: [PATCH v3 6/9] platform: dell: Allow DELL_LAPTOP to be arch-independent
-Date: Mon,  7 Dec 2026 14:19:46 -0800
-Message-ID: <20261207221954.74225-7-bmak@nvidia.com>
+Subject: [PATCH v3 9/9] platform: dell: laptop: Don't load if SMBIOS replies are too short
+Date: Mon,  7 Dec 2026 14:19:49 -0800
+Message-ID: <20261207221954.74225-10-bmak@nvidia.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261207221954.74225-1-bmak@nvidia.com>
 References: <20261207221954.74225-1-bmak@nvidia.com>
@@ -113,83 +113,109 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN0PR12MB5786:EE_|CY8PR12MB8243:EE_
-X-MS-Office365-Filtering-Correlation-Id: 68d45856-1859-439a-38c3-08df54b06c78
+X-MS-TrafficTypeDiagnostic: MN0PR12MB5786:EE_|SA3PR12MB991115:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2179415d-d9b8-4d17-a01c-08df54b070fb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021121427099003|261021123027099003|261009223027099003|11063799006;
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|22082099003|18002099003|10067099003|56012099006|261022075727099003|261102123227099003|261022115727099003|261022113327099003|261021123027099003|261021130227099003|261021121427099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261009223027099003|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	YeMNKglIwiREt1431vaeSICInLyZvn+yXLd8DkuBqVJLh8YurL8a7d1O2pCdXlOtAlh96uLtIdjtWa+NzEyOEbddE2wUkyhasvC9sV3QYMQ5yf98OZeZkI2SQt5n0fKmUjurfvwYxRX7YVqrA+1tdfYkKraDgAIY7bOjXnPnP/MjJfKS1frc4Oyvc09mDIWbkNzM2fRNUdTsHg5RKq6j68TdNgouXQZFcMIoTHN4ZPAtdJNu3bnlS2HxKtAf26CrkZGddI345DpxHteewx8Bfp7bfpoB9NdC+pGJAgdYvtaDdLjeLzu9CG9kgKAeEAbifxnDI9ucLO4ajqI/X3GE6GS9vVgNzQ8gT8Q/H35KZOFdMfsZyFzAjg3cQbiUhlOJQhyNdWlMAOQ3kOmPbjCUGIgheV3gadwBT9Y+FlxAmUAnDPyLubOAaJicC5/BikQjNHLpR/x4E/aea8ZbY0fV+cb+vYR3nHunj+BnW7DfbH7RPhWVmDdtZDpL7zjoj6SeRm35MHeIa+48fEkOzaJ2oBF+WgqUV2QYPe0MzwT5de7PEw96M9+XThOMFWih286ZGKzaqmw2BmNtk6OMdGckBR47GZee5ZdaJ+yqI4XnwHQxV9oHr8QnTApWW/JJnu7p3Fp9jdy2MNUfs6khI7Bul66ICSLnOHGE5jTFC0o24C4=
+	sddPT3QfqgCI0xvCEFVObCqe4Z5pOSE8ZKmxEq8bs4gFtRPKYOMm/0rhyem4+5ItFszaNSWqe4VqTdZmVZ3RUC7xhK+b1RLnZlcnoD8WDgLQKGV2oitXO9iJZ59BzoUsaX41Rzve9gy1GWdWcVr3Mll1oN/tjGAt6IBV7As2MKqix/drPtaRlii1R+ksSz/PDCqYy6WLknTM1sD5jlc3G9McDNBPzTmBbSoWQSJBYGqfy3pFcZInoe75Tun6H/kYiBFpywplBNztLLFl2N1GIqKVnXbGu5npzwlWIoZWfLV4DTrFo4mxKlTyJnQoGJPskF634F+M4+91YuBkPPgZVkI8MvrSdvY9IQhyMfSrsqefZGStjncMULELzbJbeiwqY3qCKW6YEzWvIoJevXmexDjjDnnCWWxaDqrrcvGoCsvetmL0sgaShShj2H04Eze9RLGr9sx1ZbuY8zcd2qnmuJUWMdwsRQFmfWex67TSYWX+pXEB60bGx4sGv/dawxtMdjESQQkfUdHYvesl1Wfr1RIoLD5ANnLFKS3vyphMfgq0VAZmRF24IB/83oIJaqtlwZTy77DaKPhf7s247PGiKHBTdwyjCj5E1G+ts5fYlL+gU21RauoigFe0lXCDVOulV0iBkq1ymrOXDa1fKefd16G4bm2yycp3TRDrvDcP/eg=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN0PR12MB5786.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261021123027099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN0PR12MB5786.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261022075727099003)(261102123227099003)(261022115727099003)(261022113327099003)(261021123027099003)(261021130227099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261009223027099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?whdPeXW+qOctXE83auYGb8ERLH7UwIEV48K642eCgkuARLTj/KYJA30XkDWN?=
- =?us-ascii?Q?suux/Oq5cv1LY/YL2FEkRc4i8lps7awbpB3YaWVRc93K3MKnb5qgSRHzU27V?=
- =?us-ascii?Q?DC0zq/YhluVcoI6cR5umRsRDL1ealZ7HRjRn33leHEyuYpKdIFxbxwq6sHVV?=
- =?us-ascii?Q?6bnA2ohT2mqrrTo2nt5sqelYMGYg9ljoKLN75h5i/bpPlsXjtBePf005g+Xm?=
- =?us-ascii?Q?Cx9KnpVjwaJGrWohXGsSlUrYIVEtINWe8Bgr6oc3F5n36qKBWGtZ3aziUZ6o?=
- =?us-ascii?Q?Stppb0ZLcafuCC51BNp5PyhE8p3RP+yP8/1IkY9sEIG20ia/iQ2n1pVfDSkB?=
- =?us-ascii?Q?ihJr7Ge+IF4FoqWnOsjHhxcZZ2o0I0i5V1DLPhn1MbyGXwBI1xOYaTFK69Jd?=
- =?us-ascii?Q?xmZabl3Eyt0EXR5LkZsEu3/o8GnzdoAJxdQjekkIUIuALpIlAILVd0Yo2LJO?=
- =?us-ascii?Q?Z0+9XEyHoxtlaIUws5DplJctFcgudeyFWf/wV3p9PzVXzvrnKq8U1zyBNHYu?=
- =?us-ascii?Q?4bZsjPVGKwkmPFI1s1gqprBBe/XgDLOtaLpko5XL5UiNjvB/zXOZWaScranQ?=
- =?us-ascii?Q?kUYhvNDf39BZ37oDGspAQIbQZMusOPsPH4GWYh6pJ8eE2gA2IQ0p4SsNhdky?=
- =?us-ascii?Q?oYsnQcasE+8ly0JTCx6BsoBpDw49/rkMU/qcU1EkrHcNp8O/j5ActWRcyykY?=
- =?us-ascii?Q?y3biUJoWL0heAT941LdK1H7COdymIDGHlf/XnrKJTLibop7H3BNlRDgqXlW/?=
- =?us-ascii?Q?YxBvmYPFbTHWD82CkLOiLK+fskLX9QHxUvbTsKg66diUqBZeXX/n8KeYh5sd?=
- =?us-ascii?Q?xUeS2GQEd25wxmhD4JG0GFQvMOz/XNREHdeTnKX+OBKrejy0gZ1xz2YMuRzd?=
- =?us-ascii?Q?PBqvopSh8Ae4hZKhJGXyQclMotsvff+8MDci4rouMQe6BaZbd2CD4TeWyDlC?=
- =?us-ascii?Q?3B3F2QG19B5ATNhBwLoDeiyCZfpe8uf068mDJmjuTuoDLmKSco3PMYzrOSvo?=
- =?us-ascii?Q?RuvIXP3+mfCF8eHyacSds1eP3RKH4wgnJZfBSiopRdyz3bZ7sbLZHrJp+01H?=
- =?us-ascii?Q?DbshRCaH2nIgZlwgbfqVSc1EXfdEQK7Vjn3mpEvfCYNXfVac7qBqBJQ5qtT/?=
- =?us-ascii?Q?faAI0VifwlQoad1QT1O8FdcitMjmj5DPf33vzAf0OYkMG+/BQsVCOGFtZzTa?=
- =?us-ascii?Q?vSXxUwF2eAhd7IjTnaIIo0xXLIph5y6CqK77YYMOVw1olGfGl+Or/lv3ApYw?=
- =?us-ascii?Q?due/2LzKjSZ8X/UZfYcBamPWbZcWrjhN7Rh2003w3bbIpkDsJ/nXwj9nXn6R?=
- =?us-ascii?Q?M+JRerVvCuJYnH7HnV+omRwkdLV9yyLW4wG6Gq3RtrOoDSNPFzrISpvOdOo7?=
- =?us-ascii?Q?x/hb0qVDmCfYGXKl967vsMEA2JU4sVd9AzGGGvHV7cOm/PzNVquac3lkL3o0?=
- =?us-ascii?Q?xZnxI3WzuBJizIFkEYf1Pb/fs/MnwYFlHrBfIGoEAdEkJH/dUxg+w62ga/EC?=
- =?us-ascii?Q?rsbJpEmjvqKtTcU4itce2vMBnUyUHmdhVTANV/Gqg6nG525SsyA1JwZJCexF?=
- =?us-ascii?Q?x/GTXEb+qyr+lSzxXUTa4Q8ldw8yOoq7NuRN97zHCI644WJhuewm6zPEseoR?=
- =?us-ascii?Q?0MBBQ7EPXDRp2kPdk5RV18dvqW2JPD2Uxb+ItGAyn3WKY1suNE2GAZGyHUDO?=
- =?us-ascii?Q?o1uDavkxDia5mnYNuxR2y7rsHHxZS5EA/X87ccdBoha7kR1S?=
+	=?us-ascii?Q?fY456UXXVXaDoR+XAdBGyyxE1E53sgf1RjRxr+07d34/Oisjy3l4Hf4dD7Yk?=
+ =?us-ascii?Q?s6YmPwywrzNaJmuakZC5yJ6BG0PzeBRtKMz+a2AdtPtfL0eIHfh9MkW0+YOj?=
+ =?us-ascii?Q?xoA+eDkmUi1Q8AWvQCgtT2qk7vryiliZk79+t18nHV0f2NznrEQVyXQkEw39?=
+ =?us-ascii?Q?l+QXyh79N88l9/rs3nxke2HgoGDpkPUggIEoT6WCrqgwwjlfcMw+JhUNZBMk?=
+ =?us-ascii?Q?CRumnbWqosCnSN4jDTRET+4oR2dcihw2xqX07HkeC9nU0LbnHOKYCa0P49a6?=
+ =?us-ascii?Q?DP2aKqaHVm1SW0movbckE8/RIVAdeBdc92F4s4BXEUr8ETADbj1E+//kyAyp?=
+ =?us-ascii?Q?FEM23FmJX3H4riCiP5Bhy/aRjce0Z+IVaINanR1d092QuZ9ioosuX9N418mN?=
+ =?us-ascii?Q?/FJezlvDxl/54zsVwhrYXnpQz3yFTG4VJ4JhTY3bW6Ya61M/HHs3KmvleU0u?=
+ =?us-ascii?Q?1QPuNZS4oVuOt6PkoCEOdbl8FYx+YgX52zyfIjsyytGlUDC0WvWHo5FixCEA?=
+ =?us-ascii?Q?cfbl2aMPDomF+1LFYwd15GioG64YHmpmy5s53zUGzBjOj3cUZb+ja566WOdL?=
+ =?us-ascii?Q?0qUZeiHquPj3UfQAYptkpxnU2N1JCDTV3NgXMZiR4GuFm1aM8c+rCX1rcedY?=
+ =?us-ascii?Q?9aaeH/g7ba4mBVywNxK/LLGcsfH7oj03T0MqXjLy13h7Zn7ZnNTxrz2xmwUc?=
+ =?us-ascii?Q?emBfi5v2iI2QlfESR29NRw7zrGzf0hYZbMtkIDTz5xkYxVjShVDBhyc/whns?=
+ =?us-ascii?Q?+hqiTnWgzP51am70w+cqcw4KhtdFE8Np0Xr2W1WBZIkaIExyt5IJdTF3SgoT?=
+ =?us-ascii?Q?Pw9wFEXzP5/0hP8jy9LklceeK4/q9S+O07HkfWmnZTHFnHxyRu7iOPP0c7CG?=
+ =?us-ascii?Q?XtCU3ZhW18kOThdBx5/YHaNR1fB2w2HBpWvMcG3oaW5nJCFoPAAZgp35kSyQ?=
+ =?us-ascii?Q?B2YR6WK7qbLmo0vwaUM6nabFAj1Q7SFUyZLBzWu5Nf6x1nbAlQxeruKyGLzM?=
+ =?us-ascii?Q?I+4XbePPf71LdtsnJPDByE8UAQJuFfQ2Avqwwf50Xml/rZQfUflNWlxFl5tC?=
+ =?us-ascii?Q?jyw+2hBJpdi+3hkFmZjG0tisW//JWwD7PfwVVBuZoeUn2JoeStaws+1Nny3F?=
+ =?us-ascii?Q?9V8DtHf2akTckVlNT+BLCzl2s+/C7xomfP1eWuHA8tYp2BeEV+QwzDAnFNZl?=
+ =?us-ascii?Q?GXD8HHULnAU90EPjr6Kb82ndTQcdXgs4WD3BaUkyF1BWGbm3yZUoVCNdlOwv?=
+ =?us-ascii?Q?ebK4E2F5EySYn1Bze7QEDdW15ZbrnBsxkyPKJHrlR5hfGqwa1J4izlxgsReV?=
+ =?us-ascii?Q?GhADxMGUl9EBSLLgpDmbFAc9F2qHtcTWfApspykOgPPlQJXr/C+BMwoMp0+U?=
+ =?us-ascii?Q?5DH1Us+mfLQ+o203Jj89l3QEDPwXZOsd+XK53r11bdFNU/ksLF1fwvmjg4D2?=
+ =?us-ascii?Q?eQUqEmXnrRuigi8XrQwVQSwrpxZTWsAWszrP8itvTZYATFmZQ+uFaZ5n6xUO?=
+ =?us-ascii?Q?VEmjKFxhnLY7jn645pS1rhnqhLAYVImTDk4KXI3/0cifiyc5guQL07Mgy5sd?=
+ =?us-ascii?Q?XoUdaJuKYDwr/bULIYf9+m4tehc77w68egu6iQkYCpKnTzWprhRQsWT86IeD?=
+ =?us-ascii?Q?kcTN87m1SW6uUqDEqcMP+5YgrlGX6yD/Sm1IHwciXfgKr2Tf6Hw1IHEEMQCo?=
+ =?us-ascii?Q?jS2Ii0wu7Ynoq2LmL8klhMraOTfkEr4//vk56ZGVF7IBU21n4gpYmSP2egWx?=
+ =?us-ascii?Q?nRAqHPRSvg=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 68d45856-1859-439a-38c3-08df54b06c78
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2179415d-d9b8-4d17-a01c-08df54b070fb
 X-MS-Exchange-CrossTenant-AuthSource: MN0PR12MB5786.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 22:21:22.2820
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 22:21:29.8531
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: piyvWw/qcb91WTw/asgcCFh9dcy2aSZ7Bzp1/hf7gjmv8gZk/UnFQE+xoDS3lhNm
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8243
+X-MS-Exchange-CrossTenant-UserPrincipalName: hZ03w1ZPItOSpG1Ke/lr/Rp4OBtmiwbnv2y9xdqVgJOZuhTZX7CutUk+AdQQucNA
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB991115
 
-The i8042 uses in dell-laptop (touchpad LED and rfkill event fallback)
-are now compiled out when SERIO_I8042 is disabled, so the hard
-dependency is no longer needed. Relax it to be an optional dependency,
-which allows building dell-laptop on architectures without an i8042
-controller, such as ARM64.
+Since commit 6f918e3d95c9 ("platform/x86: dell-smbios-wmi: Use new
+buffer-based WMI API"), the WMI core rejects SMBIOS call replies that
+are shorter than the request buffer, and the call fails with -ENODATA.
+On the Dell XPS 16 Creator Edition, the firmware returns short buffers,
+so every SMBIOS call fails.
+
+dell-laptop still registers the mute and mic-mute LEDs and the battery
+charge control attributes, because they only depend on their tokens
+being present in the DMI table. Every access to them then fails.
+
+Before registering anything, send the keyboard backlight information
+request that kbd_init() already sends, and refuse to load if it fails
+with -ENODATA. Skip this on machines with quirks, as SMBIOS calls are
+presumed to be working on those machines.
 
 Signed-off-by: Brian Mak <bmak@nvidia.com>
 ---
- drivers/platform/dell/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/platform/dell/dell-laptop.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/drivers/platform/dell/Kconfig b/drivers/platform/dell/Kconfig
-index 7030f817b6af..0223e2373508 100644
---- a/drivers/platform/dell/Kconfig
-+++ b/drivers/platform/dell/Kconfig
-@@ -77,7 +77,7 @@ config DELL_LAPTOP
- 	depends on ACPI_VIDEO || ACPI_VIDEO = n
- 	depends on RFKILL || RFKILL = n
- 	depends on DELL_WMI || DELL_WMI = n
--	depends on SERIO_I8042
-+	depends on SERIO_I8042 || SERIO_I8042 = n
- 	depends on DELL_SMBIOS
- 	select POWER_SUPPLY
- 	select LEDS_CLASS
+diff --git a/drivers/platform/dell/dell-laptop.c b/drivers/platform/dell/dell-laptop.c
+index 514449fa6e05..e1089284c2a5 100644
+--- a/drivers/platform/dell/dell-laptop.c
++++ b/drivers/platform/dell/dell-laptop.c
+@@ -2480,6 +2480,24 @@ static int __init dell_init(void)
+ 	/* find if this machine support other functions */
+ 	dmi_check_system(dell_quirks);
+ 
++	/* Send a dummy kbd LED info request to make sure SMBIOS calls work. On some
++	 * ARM64 platforms, this may fail, leading to broken devices being
++	 * registered. If it fails with -ENODATA, SMBIOS calls are not working, as
++	 * the return buffer has failed validation.
++	 *
++	 * If the machine has quirks set, we don't need to send the request, as the
++	 * device is presumably known to have SMBIOS calls working. This is also to
++	 * protect against running the dummy SMBIOS call on machines that have the
++	 * kbd_led_not_present quirk set.
++	 */
++	if (!quirks) {
++		dell_fill_request(&buffer, 0, 0, 0, 0);
++		ret = dell_send_request(&buffer,
++					CLASS_KBD_BACKLIGHT, SELECT_KBD_BACKLIGHT);
++		if (ret == -ENODATA)
++			return -ENODEV;
++	}
++
+ 	ret = platform_driver_register(&platform_driver);
+ 	if (ret)
+ 		goto fail_platform_driver;
 -- 
 2.53.0
 
