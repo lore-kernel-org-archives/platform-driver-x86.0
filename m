@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796724890;
-	b=ieb4Yi6uUeTJgHcrz2e6hU4dfHUye3bHp4ipnyZjYzlFwecOLjpG2w8WWrPpcBWAoygM
-	 yQjj7+jpblDZ0pQ/zU3zGZmHpAoGUyH3nBPTRNWZkmOuP9Rj4/odyOpSCCOZI+IC0J5dt
-	 Edj09WABmQyjJygj5tAy2RNq/O8+SRlvIKB1BnNo01JqI5qeRlqQODo4tBDfjwW6bQMwe
-	 0SrWAha0DJn+53sC4akdHgo4WHr5ZcGybwJ3gnJefbgcvA9fBycWGk3t0gHvCEKvOURTy
-	 LweTtX4B0hF5uFjnr/TA+QUGHH3/Fd15RLI32Hn1euDFo5SzJtYxQCvmQOqlvnFlP5g==
+	b=SeKzFXckOrpEfx1U2Ql4DgdWShxrkEzqxBs+JZ66VmPdpB4jYmITNKGRmIeVv1Oel1wa
+	 0yw4gK45OIjKTV1/D7HLA22JWvYFSPW9AFPuwxcyG1dm1mAqYZWA0sEH1OvxA0xMZ7mKJ
+	 EYcdW3XlE2bJZWBx0ksaDLsBKy4etbxacNEnpUwIhX9VZ7MfxZglMtYxGdc3OPqkeFV7S
+	 4K48EgDCIjioQHVVfBRw4XgYs+JJUVOIe8ENMF02D8J/xTMUf1K1+OYMw0Ils/p18X2Ma
+	 Zqf3eDeqshkHP6An2RNQrRrNTUyOVChaSCUCK0C5FrOHAKDJCytFwFoN7CD87Dlo37g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796724890;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=If60zzbvswQPpNPIm6iGj06FyFP1y7EKvlHi1+I2rBA=;
-	b=kxLp+k4XnxjzERu7YfUuFoISS6o9RehKv9oxfqpRSza1atDQsoJc0WyIT0LZUv4AAY6u
-	 bbS4fcTPJX4T5ftlFPF6oTwdzpoINfsSU6vIZKJksYnUmfO6uvzLnzd20eJ8Yq05sct8z
-	 wt+m0deDPH6ZM/NrP83TEx5uJQdFuShc3fnWOXIL8Xlq6jaRaSwexcG9ZekaqEPJzoYjI
-	 uNmxLYW+lyZ/o0UQIuXpFiLdKvGNZaCUbJJQJiJB++ac25Fcv2gbZV/t0237S0pUau7Rp
-	 fv3OAIzV8A0ek71lhdWftsfegVq21lxwnABAnmx98hwBUCM0tbEq6rNhKE5UncLl5KA==
+	bh=7oocSeBNleaBuwsPMzvUYbn3wH6mz5oDXL+TIHY2cAs=;
+	b=xkzeAlHh/YnFV/9ntB1PgMjf0NzYmV25R1Vg7bxvYkQQzwSpPkwWUaRDlipQ4lEJaD2M
+	 jh5kNRzsQ+xIj9oGzkvV5sV60nQjJA5wdFS2Z8wjzBzihJV4yUjDjRswMmpiuUGJX9kzv
+	 /n4N7qnLgxj4LQw+w0yer6Ul/fAhrfVGjlVxTTrp7w7KOpQM1wxd4UL2LLp3yXoHWSsKz
+	 JNH/QKiK1w5VJzlks42PxkRuqbtVNilaTO65Vkf8WD0QZIFj06l0I08pCM9yuEog9LQZ/
+	 TOy9eP5jw1W93GdenTCI1G5PQflkgE6JTwH77ptKWYDWyg5w3byINb3u61AidSjNjNg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsuzrbOy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn7xu6bs;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B377606A689;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA68D606A698;
 	Tue,  8 Dec 2026 10:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsuzrbOy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn7xu6bs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796724890;
-	b=af+j3s0zAmNtoNhiMsJRAEi+tmhUo1oGLpyeaIDCD/tiY0aPEmGjVvD1h+ZVDaZUVkp/
-	 cAou3FMdTJF4zAAQaWgOe0jkC0cWnta9C0swvC+2IXcurdpciIMUgGdiBimUdcVnuMTAk
-	 vgPtu8AWAhH2PF1X71w4hWq7GV+is6a1De8d29aIr3h2MqzL8t9XuLBlfIm/vwIbHkI/U
-	 LClToPhash42Go2cCULw9zAU3AqmupWfb/vJCc3DwMN937x3+1OmwKOZ1XtRjHJC/mzsX
-	 i0WKW3MaQIR6SCQezEmf63fueIWqFYoaJaj1gb9rzzvC2Db7jMq595a+3nVUiKbKWqQ==
+	b=HcWPRynIhxSM8tWu/AH+mB0z9deMZ0ftvXaGWyys6vWmylItNMqU4W2r83vEMvUxF7nO
+	 8FPkVsNKaJSQvcT7UXKWUuXX4HBCpP/dULOj3iHsL8dzPO5zXmWMqHR8Rs73OWZv4EKD5
+	 SytdDE95o6vUlHuE8rajUu6puHSTXY5xWvWlZBA1aCD73nV9JwQIqUWNoS62/APQO83bR
+	 4OI5oGcc7LLvL/LKw+Z7PUTDL2wMyuM6U7IFX7XXD9WTElzyC/E1/0xXCd8JTqV2e5dC6
+	 EBQZtoKRLpjrU3Cfv6Xk2kQ3EI6pTcimwTr1VIK/Ic59BPBaMn+1IYjYQpVvwXgD7pA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796724890;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=If60zzbvswQPpNPIm6iGj06FyFP1y7EKvlHi1+I2rBA=;
-	b=VRiKFYNqM0K+qH2+8T670q1WPs+CFxVvRtrRdIm3pMtveuKr/1tt2gBmFsZWWbDcY9TN
-	 klRQ4U/3R3L0uvummAc18K3SMwMCv3dKwpFZ9U1zSlR5d1rMT5c0Rjq4LwOkcjjHlIN2E
-	 nDGXh/17gxow+VXjBIaMmAfb5AtMYZJRkBtFTJeLCLsCkewgoshGmoAFCWm0TX7OQlNEH
-	 G1mfAN/in9IKTetqXOXLfi1AuHAg4xeVRx6wH0FGT5wheNOyodTGwgaymoDBh0dQc4AAi
-	 aqu6dWCMVIySvwDpH6Oy4VaFVNn2JvAnXpdKjfl2WmSLXv0gAj5VFKvVJRspoJ5F1vA==
+	bh=7oocSeBNleaBuwsPMzvUYbn3wH6mz5oDXL+TIHY2cAs=;
+	b=cp5F2YWVbUhL0x4g5ds5xKsv3Dvq/fGMvEsIQcHVs5qQRdgvsxyHtNRxB3icmoysEX+o
+	 URhJx3i3W3VZbrM5pNxPYVdEM2F/zc2yxZXmQafPLXSuXBJkOmk5JONzATS/KSdODqmMI
+	 6S5ptE4VuUcTOUTwBx0buWpM9F6moRyr9yw262QUyBlqOr9jZuAHxiB/+yxZqEtOFatuz
+	 7n42O3le/vjpJUQcSoQsskLkbItm+J9+70EsaLt2fVDUs4O+hlPug66dAHZx70SNgHQCE
+	 4nswiqbQTStYWLLIeaQicq7I3kScpbQjfNeivGDQYc0bsQZ9/n6/5fxCq2CKVFiVscA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3D8CD1F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id 106BF1F00A06;
 	Tue,  8 Dec 2026 10:14:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796724890;
-	bh=If60zzbvswQPpNPIm6iGj06FyFP1y7EKvlHi1+I2rBA=;
+	bh=7oocSeBNleaBuwsPMzvUYbn3wH6mz5oDXL+TIHY2cAs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gsuzrbOyuhqkYMANpBmzdVrsj8o6CRaAggeKSj2uFjngK/9QUML6DpsTXE9v09gGI
-	 ZSJifl18sBKbPX8HYNe+kyZu6Vzn3OD8pn3WHJlQ7U8FG+nVVfH0EjCurrsOqQFz5u
-	 Dj86AtPwaEhOEuiQvpzqbPYf6o3JnRNJttFkeo+vTcxvgW4nCInC3VjN34zkkGuQVZ
-	 zfiI1kcBGiVcqOulrxRAqDFFZCUgpfo/1eQ9OwnQBrwGhENyOdf5SjLxWqcPljr2h4
-	 jmZJV+AOUokaCLMGOeh82wulZbCLcn1L60Y909kypr/k73TbUgKqlPhg/t7G1jy+A4
-	 H6e+NjWypTRtw==
+	b=Cn7xu6bs0zFFvtij7RlXtc477lhfiyOqYdL628+nCoDz8rq9j73WGAB5absVQXKRG
+	 +mX93n6q9ALtxUo4JSgwzRuiZXNkzGoqy1k5+6TtnKliWOk5MABRwoPJvocTmvBJyW
+	 hSZkRIOBErj0dZpJE7VMBeDqcBum94Dy4RExcKntqOucE/9DpdqSlZxhhyMi8nexJQ
+	 jBFYoWvGRnmYRRMU7TYuLkIF8Vt9wFipyVnpAnRxZmNdfVO4wF6tvKYgQ4rsx72hbc
+	 ml1pmZyaxC23tkhdomv2ZUMbhxmrgPACCgjhzesa2Rc0tRalmzD77j5sWMtCdEyJkh
+	 1w3gLsTpV+NGg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BDE6551290;
+	by lkml.kernel.org (Postfix) with ESMTP id 920775128C;
 	Tue,  8 Dec 2026 10:14:48 +0000 (UTC)
 From: Nick Dowsett via B4 Relay <devnull+nick42d.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 18:13:42 +0800
-Subject: [PATCH v3 4/5] rust: wmi: add Driver trait, Adapter and implement
- RegistrationOps
+Date: Tue, 08 Dec 2026 18:13:41 +0800
+Subject: [PATCH v3 3/5] rust: wmi: add DeviceId and wmi_device_table! macro
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-rust-wmi-v3-4-d9a4439612ed@gmail.com>
+Message-Id: <20261208-rust-wmi-v3-3-d9a4439612ed@gmail.com>
 References: <20261208-rust-wmi-v3-0-d9a4439612ed@gmail.com>
 In-Reply-To: <20261208-rust-wmi-v3-0-d9a4439612ed@gmail.com>
 To: Armin Wolf <W_Armin@gmx.de>, Miguel Ojeda <ojeda@kernel.org>, 
@@ -100,11 +99,11 @@ To: Armin Wolf <W_Armin@gmx.de>, Miguel Ojeda <ojeda@kernel.org>,
 Cc: platform-driver-x86@vger.kernel.org, rust-for-linux@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Nick Dowsett <nick42d@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796724886; l=7314;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796724886; l=2936;
  i=nick42d@gmail.com; s=20261127; h=from:subject:message-id;
- bh=F8gIIoPUTKBh3OIL1M8oqm92uv2WUIOWwr1cunBUduI=;
- b=8TZKoJF1IhcqLJcuu7X9IJ+YPpXLNQyDjmZocAgZowXeFZ5DQ0yrzwtJZR0I9uWBkkiLszIRY
- ofz8I2s7AotBH/QA0qB/5VAJaXWkm2liyn5BAEaeypSF5FSs9wDUgsR
+ bh=SYB4hiP+A1+j57uDNjZ+GSYE6ASQGk8iwhcAGeHGu1o=;
+ b=mxBocC5PKPnGAS29vEg0/ex97YJnXQDAJaX8eLJYE86bBu4MYJsy3C8Gd0fHhgfGZvDHcpEvA
+ +QmJGMaOOBZDpb0cutCRrwaXpuWByER7SHz7o9ApL/9sCm1Af9B5Vlx
 X-Developer-Key: i=nick42d@gmail.com; a=ed25519;
  pk=rewGRrQm8GTjt8ii+wLiI2tUWP5gtTF4pntVEMNXrj8=
 X-Endpoint-Received: by B4 Relay for nick42d@gmail.com/20261127 with
@@ -115,181 +114,92 @@ Content-Transfer-Encoding: 7bit
 
 From: Nick Dowsett <nick42d@gmail.com>
 
-Adds `wmi::Driver` and adaptor implementing `driver::DriverLayout` and
-`driver::RegistrationOps`. Also adds `wmi::Registration<T>` type alias
-for convenience.
+Adds `wmi::DeviceId` wrapping `struct wmi_device_id` and `wmi::IdTable`.
+Also adds a `wmi_device_table!` macro.
 
 Signed-off-by: Nick Dowsett <nick42d@gmail.com>
 ---
- rust/kernel/wmi.rs | 140 ++++++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 138 insertions(+), 2 deletions(-)
+ rust/kernel/wmi.rs | 60 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
 
 diff --git a/rust/kernel/wmi.rs b/rust/kernel/wmi.rs
-index f7fbde29177b..a1f049046ad7 100644
+index f821bf35220e..f7fbde29177b 100644
 --- a/rust/kernel/wmi.rs
 +++ b/rust/kernel/wmi.rs
-@@ -8,15 +8,151 @@
+@@ -7,6 +7,8 @@
+ use crate::{
      bindings,
      device,
-     device_id::RawDeviceId,
-+    driver,
-+    error,
-     prelude::*,
++    device_id::RawDeviceId,
++    prelude::*,
      sync::aref::AlwaysRefCounted,
--    types::Opaque, //
-+    types::Opaque,
-+    ThisModule, //
+     types::Opaque, //
  };
- use core::{
-     marker::PhantomData,
+@@ -15,6 +17,64 @@
      ptr::NonNull, //
  };
  
-+/// Type alias for [`driver::Registration<Adapter<T>>`], the registration of
-+/// a WMI driver wrapping a [`struct wmi_driver`].
-+///
-+/// When this struct is dropped the driver will be unregistered.
-+///
-+/// [`struct wmi_driver`]: srctree/include/linux/wmi.h
-+pub type Registration<T> = driver::Registration<Adapter<T>>;
++/// IdTable type for WMI drivers.
++pub type IdTable = &'static dyn crate::device_id::IdTable<DeviceId, ()>;
 +
-+/// WMI driver trait.
++/// A WMI device ID wrapping [`struct wmi_device_id`].
 +///
-+/// Drivers must implement this trait in order to register a WMI driver.
++/// [`struct wmi_device_id`]: srctree/include/linux/device-id/wmi.h
 +///
-+/// # Usage notes
-+///
-+/// - Currently, probe type is not able to be set, it is always
-+///   `PROBE_PREFER_ASYNCHRONOUS`.
-+/// - WMI drivers are required to be able to be instantiated multiple
-+///   times if there are multiple matching devices, so the driver must
-+///   be prepared for this scenario.
-+///
-+/// # Examples
-+///
-+/// ```
-+/// # use kernel::{device::Core, prelude::*, wmi};
-+/// struct MyDriver;
-+///
-+/// kernel::wmi_device_table!(
-+///     MY_DRIVER_WMI_TABLE,
-+///     [wmi::DeviceId::new(c"00000000-0000-0000-0000-000000000000")]
-+/// );
-+///
-+/// impl wmi::Driver for MyDriver {
-+///     type Data<'bound> = Self;
-+///     const ID_TABLE: wmi::IdTable = &MY_DRIVER_WMI_TABLE;
-+///
-+///     fn probe<'bound>(
-+///         _dev: &'bound wmi::Device<Core<'_>>,
-+///     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-+///         Err(ENODEV)
-+///     }
-+/// }
-+/// ```
-+pub trait Driver {
-+    /// The type of the driver's bus device private data.
-+    type Data<'bound>: Send + 'bound;
-+    /// The table of WMI device IDs supported by the driver.
-+    const ID_TABLE: IdTable;
-+    /// The `probe` callback is called when the WMI driver is bound to a matching WMI device.
-+    /// Allocating driver-specific data structures and initializing interfaces to other kernel
-+    /// subsystems should normally be done in this function.
-+    fn probe<'bound>(
-+        dev: &'bound Device<device::Core<'_>>,
-+    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound;
++/// # Invariants
++/// `self.0.guid_string` is a valid, null-terminated string of length [`bindings::UUID_STRING_LEN`].
++#[repr(transparent)]
++#[derive(Clone, Copy)]
++pub struct DeviceId(bindings::wmi_device_id);
++// SAFETY: `DeviceId` is a `#[repr(transparent)]` wrapper of `wmi_device_id`.
++// `wmi_device_id` does not have any invariants, so it's safe to transmute to it.
++unsafe impl RawDeviceId for DeviceId {
++    type RawType = bindings::wmi_device_id;
 +}
-+
-+/// Adapter to allow [`Driver`] to be used with [`driver::Registration`].
-+pub struct Adapter<T: Driver>(T);
-+
-+// SAFETY:
-+// - `wmi_driver` is a C struct.
-+// - Since `T` is a driver, `T::Data` is by definition the type of its
-+//   device private data.
-+// - `wmi_driver` embeds a `device_driver` at offset `DEVICE_DRIVER_OFFSET`
-+//   as per `core::mem::offset_of!()`.
-+unsafe impl<T: Driver> driver::DriverLayout for Adapter<T> {
-+    type DriverType = bindings::wmi_driver;
-+    type DriverData<'bound> = T::Data<'bound>;
-+    const DEVICE_DRIVER_OFFSET: usize = core::mem::offset_of!(Self::DriverType, driver);
-+}
-+
-+// SAFETY: It's always valid to unregister a registered `wmi_driver`.
-+unsafe impl<T: Driver> driver::RegistrationOps for Adapter<T> {
-+    unsafe fn register(
-+        reg: &Opaque<Self::DriverType>,
-+        name: &'static CStr,
-+        module: &'static ThisModule,
-+    ) -> Result {
-+        // SAFETY:
-+        // - It's safe to set the fields of `wmi_driver` on initialization.
-+        // - All set fields meet the invariants of `wmi_driver`.
-+        unsafe {
-+            // SAFETY: `name` is valid for the static lifetime.
-+            (*reg.get()).driver.name = name.as_char_ptr();
-+            // SAFETY: This callback will only be called with a pointer to a `wmi_device`
-+            // valid for the lifetime of the callback.
-+            (*reg.get()).probe = Some(Self::probe_callback);
-+            // SAFETY: `T::ID_TABLE` is valid for the static lifetime.
-+            (*reg.get()).id_table = T::ID_TABLE.as_ptr();
-+            // All new WMI drivers must set `no_singleton = true`, so this is set here
-+            // to prevent misuse (see `Documentation/wmi/driver-development-guide.rst`).
-+            // This allows WMI drivers to be instantiated multiple times.
-+            (*reg.get()).no_singleton = true;
-+            // Per the comment on the Driver trait, probe type will always be set to
-+            // `PROBE_PREFER_ASYNCHRONOUS`. This is the recommended probe type
-+            // by the subsystem (see `Documentation/wmi/driver-development-guide.rst`).
-+            (*reg.get()).driver.probe_type = bindings::probe_type_PROBE_PREFER_ASYNCHRONOUS;
-+        }
-+
-+        // SAFETY: `reg` is a valid `wmi_driver`.
-+        error::to_result(unsafe { bindings::__wmi_driver_register(reg.get(), module.as_ptr()) })
-+    }
-+    unsafe fn unregister(wdrv: &Opaque<Self::DriverType>) {
-+        // SAFETY: `wdrv` is a valid `wmi_driver` previously registered with `register()`.
-+        unsafe { bindings::wmi_driver_unregister(wdrv.get()) };
-+    }
-+}
-+
-+impl<T: Driver> Adapter<T> {
-+    /// C wrapper for [`Driver::probe`] function to use it as a C function pointer.
++impl DeviceId {
++    const WMI_UUID_LEN: usize = crate::num::casts::u32_as_usize(bindings::UUID_STRING_LEN);
++    /// Creates a new [`DeviceId`].
 +    ///
-+    /// # Safety
-+    /// - The caller must ensure that `wdev` is a pointer to a `wmi_device` valid for
-+    ///   the lifetime of the callback.
-+    unsafe extern "C" fn probe_callback(
-+        wdev: *mut bindings::wmi_device,
-+        _context: *const c_void,
-+    ) -> c_int {
-+        // SAFETY:
-+        // - As per the safety requirement for the function, `wdev` is a pointer to a
-+        //   `struct wmi_device` valid for the lifetime of the callback.
-+        //   This is the definition of the Core and CoreInternal marker lifetime.
-+        // - `Device` is `#[repr(transparent)]` over `struct wmi_device`.
-+        let wdev = unsafe { &*wdev.cast::<Device<device::CoreInternal<'_>>>() };
-+        let data = T::probe(wdev);
-+        // As per the C driver subsystem documentation, the return type of a driver
-+        // probe callback is 0 on success or a kernel error code on failure.
-+        error::from_result(|| {
-+            wdev.as_ref().set_drvdata(data)?;
-+            Ok(0)
-+        })
++    /// Fails at compile time if `guid.len()` is not [`bindings::UUID_STRING_LEN`].
++    #[inline(always)]
++    pub const fn new(guid: &'static CStr) -> Self {
++        let src = guid.to_bytes_with_nul();
++        // NOTE: Function is marked `#[inline(always)]` to help compiler optimise the error path.
++        build_assert!(
++            src.len() == Self::WMI_UUID_LEN + 1,
++            "WMI DeviceId length incorrect"
++        );
++        let mut id: bindings::wmi_device_id = pin_init::zeroed();
++        // TODO: Upgrade to core::slice::copy_from_slice(src) once rustc>=1.87
++        let mut i = 0;
++        while i < src.len() {
++            id.guid_string[i] = src[i];
++            i += 1;
++        }
++        // INVARIANT:
++        // - All bytes were copied from a Rust `&'static CStr`.
++        // - The build assert above guarantees `id` to meet the length invariant.
++        Self(id)
 +    }
 +}
 +
- /// IdTable type for WMI drivers.
- pub type IdTable = &'static dyn crate::device_id::IdTable<DeviceId, ()>;
- 
-@@ -140,7 +276,7 @@ impl<Ctx: device::DeviceContext> AsRef<device::Device<Ctx>> for Device<Ctx> {
-     fn as_ref(&self) -> &device::Device<Ctx> {
-         // SAFETY:
-         // - By the type invariant on `Device<Ctx>`, `self.as_raw()` is a valid pointer to
--        //   a `wmi_device which embeds a `device`.
-+        //   a `wmi_device` which embeds a `device`.
-         // - If you have a reference to a `Device<Ctx>`, then the reference count must be
-         //   non-zero.
-         // - If you have a reference to a `Device<Ctx>`, it is either:
++/// Create a WMI [`IdTable`] with an "alias" for modpost.
++#[macro_export]
++macro_rules! wmi_device_table {
++    ($table_name:ident, [$($id:expr),* $(,)?]) => {
++        $crate::module_device_table!(
++            "wmi",
++            $crate::wmi::DeviceId,
++            $table_name,
++            @none,
++            [$($id),*]
++        );
++    };
++}
++
+ /// A WMI bus device ([`struct wmi_device`]).
+ ///
+ /// # Invariants
 
 -- 
 2.56.1
