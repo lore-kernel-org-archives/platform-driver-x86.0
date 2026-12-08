@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690277;
-	b=axc32Jc9/f9k+A801wfuTyaqqmX4+MLBIiMfnG+Bj4VZ4Gg3LD6p0ZYM/i1VgPncn2tj
-	 9W03DocUN+JZ6NdEU5tJ1EFwNgyE1jUvBN8nCxNs+4XsNAvPjAxrYGLr2hHd5gkpz1NKd
-	 NU9cBk5kNbHqVExnLDpmn4ppS9FlvUjoP2WzABOqwUp4VMZnd2cik99zfgx1fWWLnKDW5
-	 EwwTLMX6n5iKr+SOKFoqzmQLIZFUdRC7Qpn9ZhETW/JLAaMcflaZyrxNh7P3VVM0/+Kdd
-	 3qxn6qMR7RQj/5dGvBMONYCuf1OV7WAex9T2L6tIPj8ZCk+ISBjoSx2fJkaKVNSpcgg==
+	t=1796691110;
+	b=WoD+xl9FONSD5gLPA5VUmqRep2PUXFHJOcKlgMPCI1JmgnoDgsODwuepHX9wwdijziAn
+	 9SKJH7LY7CGZ35UoyWyd6DNMgOUuZfZwP16NfHQrgVhiVcdrEOEml+dGO/HaPwaUeRB+U
+	 lTKlae3u9oblRTrPAc7sykgwYD6vfyr8Si1baHyPPvbLI+nCC+TagcuxfepRqursjBqgi
+	 ygGrtgvlzNtgkPh5JCIQsZhfqpwfIP1ZSajufaEJ6FhxQYh74qE2eLFqOQgiqq8hZr1Iw
+	 upGjij6Rpp/ByoA6QeOud9c3HjYtNGtdnYqKwvUy7ZaY+FiK10vNpjHb3S/64u6EzDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691110;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ReEoNLSwSjizzDLckCUADHdIgUm0PfqCJmzRmPcvTm8=;
-	b=5BZLWdQ45U2xfI75CB5wHLGE8qIChk/lqh6h1IPcYo8BQ3bx+xRXA160Q1jK8LmjRbhW
-	 PAWosgSzBV/J7IbZBtt5IYeDFEYG9jS8ssjUD3avOD/Knr89IQ8F2J9ItRJ32i5pLd7WQ
-	 OPV1BtPIaTpHhYGhUhPkHr0fQa0uwwvzos44OXMvXLwJka+UECv76oxJJFQJVmwbFgB25
-	 oxMfRFDs1/Y4jhsC6930ZaNR9Lqb4U30ONHJkOmGzBCIxrgl+DqzrTAvNlFmkc3fODdy+
-	 Ees3ncQpf+uCHjiQMxhNXIpZtFu3UCALJPxShXIooNtHdOgjlyBdHef5lvVdvFf0YEg==
+	bh=i9FpnsdQiJkbwT0lUqXjSqYJAPcqXgPRQf8qAGBsxSU=;
+	b=qaa6RTERlr0FKni0gl3s9odJX56+lczC1FMdRQtORbR9DFnYQnjKToOoQNDkYRUloYdc
+	 X1PJeqrEDxpA++6faxqHYYNR9oO2GUIdcA7d2+Jifriv6vrsiS7r8BnWV7is6rNaQdHKN
+	 JHgC8It4wE3FVjKW/appCs4uaKuci7I3n+AEI2ES/AyBGs2eroJFMxNy3FJTn8ICRkOdL
+	 cPOClItz4I6CO0npkQGZLGYJydD0pk4zseJV1Ordi8FeGbFUWh2X1Uxwv+ij/m74BTTqE
+	 LO4vCQ6Z2qmvZv7GWrO2ntMRLEYQexxSiPFNztW3wtJ/DureRPsul3MiAP1Zu4bXbyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NtIXQdV7;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jntgEA56;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA4E606A330;
-	Tue,  8 Dec 2026 00:37:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EA4E606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 343BA606A31D;
+	Tue,  8 Dec 2026 00:51:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 343BA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NtIXQdV7
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jntgEA56
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796690276; x=1828226276;
+  t=1796691111; x=1828227111;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=ReEoNLSwSjizzDLckCUADHdIgUm0PfqCJmzRmPcvTm8=;
-  b=NtIXQdV7Ncd6Y+43hJVTmDkEIFCqhZkbbmqmWYjDeJ4Tsn+fUfQHys5K
-   l5QRShF9ZIX9LF4sY9oCUNPxffy9cg2bfldwYG+NDHmzL5zW1KuYdVrWw
-   d8qgtOrgXbWTpfKSFyzs6+0YhJdN7XW7CiM+wN+t+zZnvr9dNxP13IvEf
-   OpUJLsvLfJ/CBzumTjDY+mQo2uQMzmVTSDdFRfXDXyQnNTgQVMZEE/BPV
-   /UuRwrgZEx6U5K9rE7nIqjn1OkccNHZHcKvVQH2Ygq4XnifJuw0D7nZuF
-   AS0nxHXLuAObNjNfewQAGKxqlFXUm4ndI32z+CYiD6kYsUAhQ8CuCHZfr
+  bh=i9FpnsdQiJkbwT0lUqXjSqYJAPcqXgPRQf8qAGBsxSU=;
+  b=jntgEA56cV1GyIrl2wGFW6/un0Bt+60mhVv6HCY8lsAUPW4tV4Mv69FO
+   5EnUQ7UFkTibHOdasuybf/98lSGMeKdd37h4UDCDi/Mo0/5vphPO639NJ
+   BZwldCNrnei8d2v7Z6V64/xmZPbrhnVzeB5Iks8mB6zAvJM30XSDGQNj6
+   GBKHBcPsCUxDPVHlw2cgYMWajihDzqnSqxUp5kvj7wQSjWnfz8ggXqI2i
+   JYvbILbDn1HXfz5U21zAqdWPkU+3qaaup9QA7TlWKs7mulCC9EWXU0AXx
+   //K08x32oVAoqcwHKjlcivlS34JzpOTTmslAC0wEz/66tEMbaSMsaTtx/
    Q==;
-X-CSE-ConnectionGUID: rGAI1JZSRpGe09lRN0p7WA==
-X-CSE-MsgGUID: oqQ91oGVTuWUoZ0nRBd2yA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5502820"
+X-CSE-ConnectionGUID: 2RFXtlxXTiCD9fgWsStLgA==
+X-CSE-MsgGUID: QGcJj/XJS7O2L6iH7fMyLQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5532124"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5502820"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:37:55 -0800
-X-CSE-ConnectionGUID: ocuGciUuTLCwQwZlzpACfw==
-X-CSE-MsgGUID: 0ShsSBFpSGGD4sN93N81hQ==
+   d="scan'208";a="5532124"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:51:50 -0800
+X-CSE-ConnectionGUID: LezwBQv3T821owuhMGpW7A==
+X-CSE-MsgGUID: 8T8+VmccRvi0PPmK7wAT/g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15432238"
+   d="scan'208";a="14873277"
 Received: from xpardee-mobl.amr.corp.intel.com (HELO [10.246.157.15]) ([10.246.157.15])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:37:55 -0800
-Message-ID: <7a638e79-84b3-456a-9385-d25ca88cca5c@linux.intel.com>
-Date: Mon, 7 Dec 2026 16:37:43 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:51:50 -0800
+Message-ID: <9f01ed76-9836-4312-a415-b277ad8890c7@linux.intel.com>
+Date: Mon, 7 Dec 2026 16:51:48 -0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -73,8 +73,8 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/3] platform/x86/intel/pmc: Disable ACPI PM timer
- during suspend on Panther Lake
+Subject: Re: [PATCH v4 2/3] platform/x86/intel/pmc: Support disabling ACPI PM
+ timer during suspend
 To: Tzung-Bi Shih <tzungbi@kernel.org>,
  Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
  Hans de Goede <hansg@kernel.org>,
@@ -82,72 +82,198 @@ To: Tzung-Bi Shih <tzungbi@kernel.org>,
 Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
  tfiga@chromium.org
 References: <20261119030117.3943303-1-tzungbi@kernel.org>
- <20261119030117.3943303-4-tzungbi@kernel.org>
+ <20261119030117.3943303-3-tzungbi@kernel.org>
 Content-Language: en-US
 From: Xi Pardee <xi.pardee@linux.intel.com>
-In-Reply-To: <20261119030117.3943303-4-tzungbi@kernel.org>
+In-Reply-To: <20261119030117.3943303-3-tzungbi@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 Hi Tzung-Bi,
 
 On 11/18/2026 7:01 PM, Tzung-Bi Shih wrote:
-> When the ACPI PM timer is enabled by firmware on Panther Lake to drive
-> wdat_wdt, leaving it running during s2idle prevents S0i2.2 entry
-> (staying in S0i2.1).
+> The ACPI PM timer is used to drive the ACPI Watchdog Action Table
+> (wdat_wdt) hardware watchdog.  Since the watchdog is stopped during
+> suspend, the timer does not need to remain active while suspended, and
+> leaving it running can block deep S0ix states.
 >
-> Populate acpi_pm_tmr_ctl_offset (PWRMBASE + 0x18fc) and
-> acpi_pm_tmr_disable_bit (BIT(1)) in ptl_pcdp_reg_map to disable the
-> timer during suspend.
+> Add acpi_pm_tmr_ctl_offset and acpi_pm_tmr_disable_bit to
+> struct pmc_reg_map so platforms can opt in to disabling the ACPI PM
+> timer on suspend and re-enabling it on resume only if it was enabled
+> prior to suspend.
 >
-> Tested on a Panther Lake Android desktop device (coreboot with
-> CONFIG_USE_PM_ACPI_TIMER=y, kernel 6.18 with CONFIG_X86_PM_TIMER=n,
-> wdat_wdt not active):
+> When CONFIG_X86_PM_TIMER is set, toggle the timer via
+> acpi_pmtmr_register_suspend_resume_callback() so it runs inside
+> clocksource_suspend()/clocksource_resume() and never stops an active
+> acpi_pm clocksource while timekeeping reads it.
 >
-> - Without patch:
->      S0i2.1: 100.00% (345,382 ms), S0i2.2: 0.00% (0 ms)
-> - With patch:
->      S0i2.1: 0.00% (11 ms), S0i2.2: 99.99% (343,699 ms)
-
-Thanks for version 4.
-
-The S0i2.2 results look good, but they were collected with 
-CONFIG_X86_PM_TIMER=n. With =y, the toggle runs from the acpi_pm 
-clocksource callbacks, which is only compile-tested.
-
-That is also the path where e86c8186d03a (merged in v6.12-rc1, then 
-reverted) hit "BUG: Invalid wait context".
-
-Could you test PTL with CONFIG_X86_PM_TIMER=y and 
-CONFIG_PROVE_LOCKING=y, and add the results to the commit message?
-
-• S0i2.x residency across suspend/resume.
-• No lockdep, wait-context or clocksource warnings in dmesg after 
-several cycles.
-
-Thanks,
-Xi
-
+> When CONFIG_X86_PM_TIMER is not set, fall back to
+> pmc_core_suspend()/pmc_core_resume().
+>
+> Unlike commit e86c8186d03a ("platform/x86:intel/pmc: Enable the ACPI PM
+> Timer to be turned off when suspended"), which was later reverted in
+> commit 5fa607880168 ("platform/x86:intel/pmc: Revert "Enable the ACPI
+> PM Timer to be turned off when suspended""), access the register
+> without pmcdev->lock so it is safe in tick_freeze() atomic context.
 >
 > Signed-off-by: Tzung-Bi Shih <tzungbi@kernel.org>
 > ---
 > v4:
-> - Reduce to ptl_pcdp_reg_map opt-in using the common helper from patch 2.
-> - Add S0i2.1/S0i2.2 residency results to the commit message.
+> - New to the series.
+> - Move code from ptl specific into common path (pmc_core).
 > ---
->   drivers/platform/x86/intel/pmc/ptl.c | 2 ++
->   1 file changed, 2 insertions(+)
+>   drivers/platform/x86/intel/pmc/core.c | 49 +++++++++++++++++++++++++++
+>   drivers/platform/x86/intel/pmc/core.h | 11 ++++++
+>   2 files changed, 60 insertions(+)
 >
-> diff --git a/drivers/platform/x86/intel/pmc/ptl.c b/drivers/platform/x86/intel/pmc/ptl.c
-> index a7d5d4f77934..a38b099679b3 100644
-> --- a/drivers/platform/x86/intel/pmc/ptl.c
-> +++ b/drivers/platform/x86/intel/pmc/ptl.c
-> @@ -529,6 +529,8 @@ static const struct pmc_reg_map ptl_pcdp_reg_map = {
->   	.num_s0ix_blocker = PTL_NUM_S0IX_BLOCKER,
->   	.blocker_req_offset = PTL_BLK_REQ_OFFSET,
->   	.lpm_req_guid = PCDP_LPM_REQ_GUID,
-> +	.acpi_pm_tmr_ctl_offset = ACPI_TMR_CTL_OFFSET,
-> +	.acpi_pm_tmr_disable_bit = ACPI_TIM_DIS,
+> diff --git a/drivers/platform/x86/intel/pmc/core.c b/drivers/platform/x86/intel/pmc/core.c
+> index 47759b2a8012..8d9b6962e3bc 100644
+> --- a/drivers/platform/x86/intel/pmc/core.c
+> +++ b/drivers/platform/x86/intel/pmc/core.c
+> @@ -16,6 +16,7 @@ enum header_type {
+>   	HEADER_VALUE,
 >   };
 >   
->   static struct pmc_info ptl_pmc_info_list[] = {
+> +#include <linux/acpi_pmtmr.h>
+>   #include <linux/bitfield.h>
+>   #include <linux/debugfs.h>
+>   #include <linux/delay.h>
+> @@ -1923,6 +1924,38 @@ static void pmc_core_clean_structure(struct platform_device *pdev)
+>   	platform_set_drvdata(pdev, NULL);
+>   }
+>   
+> +static void pmc_core_set_acpi_pm_timer(void *data, bool suspend)
+> +{
+> +	struct pmc_dev *pmcdev = data;
+> +	struct pmc *pmc = pmcdev->pmcs[PMC_IDX_MAIN];
+> +	const struct pmc_reg_map *map;
+> +	u8 val, old_val;
+> +
+> +	if (!pmc || !pmc->regbase || !pmc->map)
+> +		return;
+> +
+> +	map = pmc->map;
+> +	if (!map->acpi_pm_tmr_ctl_offset)
+> +		return;
+> +
+> +	if (!suspend && !pmcdev->pm_timer_enabled)
+> +		return;
+> +
+> +	val = readb(pmc->regbase + map->acpi_pm_tmr_ctl_offset);
+> +	old_val = val;
+> +
+> +	if (suspend) {
+> +		pmcdev->pm_timer_enabled = !(old_val & map->acpi_pm_tmr_disable_bit);
+> +		if (pmcdev->pm_timer_enabled)
+> +			val |= map->acpi_pm_tmr_disable_bit;
+> +	} else {
+> +		val &= ~map->acpi_pm_tmr_disable_bit;
+> +	}
+> +
+> +	if (val != old_val)
+> +		writeb(val, pmc->regbase + map->acpi_pm_tmr_ctl_offset);
+> +}
+> +
+>   static int pmc_core_probe(struct platform_device *pdev)
+>   {
+>   	static bool device_initialized;
+> @@ -1985,6 +2018,11 @@ static int pmc_core_probe(struct platform_device *pdev)
+>   	pm_report_max_hw_sleep(FIELD_MAX(SLP_S0_RES_COUNTER_MASK) *
+>   			       pmc_core_adjust_slp_s0_step(primary_pmc, 1));
+>   
+> +	if (IS_ENABLED(CONFIG_X86_PM_TIMER) &&
+> +	    primary_pmc->map->acpi_pm_tmr_ctl_offset)
+> +		acpi_pmtmr_register_suspend_resume_callback(pmc_core_set_acpi_pm_timer,
+> +							    pmcdev);
+> +
+>   	device_initialized = true;
+>   	dev_info(&pdev->dev, " initialized\n");
+>   
+> @@ -1994,6 +2032,11 @@ static int pmc_core_probe(struct platform_device *pdev)
+>   static void pmc_core_remove(struct platform_device *pdev)
+>   {
+>   	struct pmc_dev *pmcdev = platform_get_drvdata(pdev);
+> +
+> +	if (IS_ENABLED(CONFIG_X86_PM_TIMER) &&
+> +	    pmcdev->pmcs[PMC_IDX_MAIN]->map->acpi_pm_tmr_ctl_offset)
+> +		acpi_pmtmr_unregister_suspend_resume_callback();
+> +
+
+Could you please add a check to the pointer before dereference 
+pmcs[PMC_IDX_MAIN]? Thanks!
+
+Xi
+
+>   	pmc_core_dbgfs_unregister(pmcdev);
+>   	pmc_core_clean_structure(pdev);
+>   }
+> @@ -2032,6 +2075,9 @@ static __maybe_unused int pmc_core_suspend(struct device *dev)
+>   	if (pmc_core_dev_state_get(pmc, &pmcdev->s0ix_counter))
+>   		return -EIO;
+>   
+> +	if (!IS_ENABLED(CONFIG_X86_PM_TIMER))
+> +		pmc_core_set_acpi_pm_timer(pmcdev, true);
+> +
+>   	return 0;
+>   }
+>   
+> @@ -2124,6 +2170,9 @@ static __maybe_unused int pmc_core_resume(struct device *dev)
+>   {
+>   	struct pmc_dev *pmcdev = dev_get_drvdata(dev);
+>   
+> +	if (!IS_ENABLED(CONFIG_X86_PM_TIMER))
+> +		pmc_core_set_acpi_pm_timer(pmcdev, false);
+> +
+>   	if (ltr_ignore_all_suspend)
+>   		pmc_core_ltr_restore_all(pmcdev);
+>   
+> diff --git a/drivers/platform/x86/intel/pmc/core.h b/drivers/platform/x86/intel/pmc/core.h
+> index e55164e5807f..0ec874f2a992 100644
+> --- a/drivers/platform/x86/intel/pmc/core.h
+> +++ b/drivers/platform/x86/intel/pmc/core.h
+> @@ -362,6 +362,10 @@ enum ppfear_regs {
+>   #define PMC_DEVID_NVL_PCDS	0xd47e
+>   #define PMC_DEVID_NVL_PCHS	0x6e27
+>   
+> +/* ACPI PM timer */
+> +#define ACPI_TMR_CTL_OFFSET	0x18fc
+> +#define ACPI_TIM_DIS		BIT(1)
+> +
+>   extern const char *pmc_lpm_modes[];
+>   
+>   struct pmc_bit_map {
+> @@ -392,6 +396,8 @@ struct pmc_bit_map {
+>    * @num_s0ix_blocker:	Number of S0ix blockers
+>    * @blocker_req_offset:	Telemetry offset to S0ix blocker low power mode substate requirement table
+>    * @lpm_req_guid:	Telemetry GUID to read low power mode substate requirement table
+> + * @acpi_pm_tmr_ctl_offset: PWRMBASE offset to ACPI PM timer control register
+> + * @acpi_pm_tmr_disable_bit: Bit mask to disable ACPI PM timer
+>    *
+>    * Each PCH has unique set of register offsets and bit indexes. This structure
+>    * captures them to have a common implementation.
+> @@ -435,6 +441,9 @@ struct pmc_reg_map {
+>   	const u32 pson_residency_counter_step;
+>   	/* GUID for telemetry regions */
+>   	const u32 lpm_req_guid;
+> +	/* ACPI PM timer registers */
+> +	const u32 acpi_pm_tmr_ctl_offset;
+> +	const u8 acpi_pm_tmr_disable_bit;
+>   };
+>   
+>   /**
+> @@ -487,6 +496,7 @@ struct pmc {
+>    * @s0ix_counter:	S0ix residency (step adjusted)
+>    * @suspend:		Function to perform platform specific suspend
+>    * @resume:		Function to perform platform specific resume
+> + * @pm_timer_enabled:	Whether the ACPI PM timer was enabled before suspend
+>    *
+>    * @pkgc_ltr_blocker_counters: Array of PKGC LTR blocker counters
+>    * @pkgc_ltr_blocker_offset: Offset to PKGC LTR blockers in telemetry region
+> @@ -506,6 +516,7 @@ struct pmc_dev {
+>   	u64 s0ix_counter;
+>   	void (*suspend)(struct pmc_dev *pmcdev);
+>   	int (*resume)(struct pmc_dev *pmcdev);
+> +	bool pm_timer_enabled;
+>   
+>   	u64 *pkgc_res_cnt;
+>   	u8 num_of_pkgc;
