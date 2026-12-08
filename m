@@ -1,90 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735077;
-	b=zvAFsmwmz8pRF6+yRg/KFVMtVx6cgALnuCkOBjePblFLKtylJFIvOWJEJY0uKUYRtLZA
-	 wAzb+LYiU5/ri0t7pMK8xCz8paT4sbp9W3VhbgQkFt1btJAFR740QOgGjajZP7xWQttv4
-	 SXPzmB1fds2/VM8o/WBpJHbMWvxltJlEbVqL4b0laBgG4jN+BLVwkoj+u9/e76rs0QlwX
-	 AqG4gJCY+rO6HD1V1b6ZO+ZQYxCMfQgkHCtFv9YFmsvTzMG6CJIMH4kXqA0JOFk4t2RXU
-	 0GhF5zxpOSj/eEJ1076Qc/zsJee1hFvYCRHX6trt1xctUi5lXh+ay9iLvUo6dNnIc9Q==
+	t=1796738677;
+	b=JRmGDCMeUtiNim/yd+9IXSebVM/uj/KpkKlas4v9GZOCF5JqyWn7fDjF3Gr9B8ea6Nni
+	 pQNF/uGICR7OIgy9/RxMwkkQRkJWzeOAjCUTxJmQPJUVu85HFR1GvjbtFFUbtsvjMCnGj
+	 BCnZ0cRx10aCqzs8QNKj8c8wM2X5gf1AMvwhGo2oTsgbeg3SGtKmDG5DItuYhkvutp24m
+	 GVMu2UyxuMfvM3/gdo6m/e7CQFUGN7y84VqBsksZLWUERSmAvZrCBV3Ac0D2XmVhqNnk1
+	 VovEFZd4zfRQrr2Yif8owaFP2lqnzPDnn5nzNW04GPLtYhpwkLL5HKmCUTswKhvaKuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735077;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DN7DTKG2d3K2nYIZskAqfwV9xtPi/KglrHkbD0E1B8Q=;
-	b=mhTFvdpUo73LCFITOH4TBJwHASojlJAbhiWmAsnyUBpR81SMc11B40AfNSWyfGcoIqyR
-	 py5figzNVZMVyWdktxFhCZRpyE/BbnnhSjJbg081okM+3dSKY8sG6cB2LqdsAQE0YreSv
-	 PXOzLNaYLGI1HH+dc8eWqrlbZSe0Kmnsk1pu7jvI5nzWMcnId/L46DFe5JyeerR+sj4ur
-	 jEhKJ8rh56J3/r/kqPk+uT7WbZtIBT5isKM2XzWTlCOl7Ja73Yh0HaQXbwHgQEdzq3Nok
-	 vDVESASrHHh2osveRXl0nJPaxpH7f/urLGv50PnX00y9b9LVLX5zfS6Lb+DvfzPqJVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738677;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yS+ts8k1wkY2pEWTl1bFTrI41T7E0VchesiniIZXLwE=;
+	b=iCTDU+GUJ/hv5tvXqN4/QsTqZfF9dWrCfD6Yvmii7UcqU0nFoshMzzoIFkhdsqxwKD1r
+	 wxwYNTdoQKLdoYA3y5284G2aNZ9Z0xa9EX1/Tyt62Uy6HJRj3pPIQdcB7qihpkYEVI5t+
+	 9M7UrCO3ldIhmThyV4AVgiaXfLlA7DzL4iOIFDrT0++HB5ddhawwSLWlRUi1fGI1D4Bhu
+	 +RJjGVOyQt8fzAcdxYadyzqTzHhiWz14rPPEUAuHaw2R6gG0rDetLvbwhHesVtCSpWTTg
+	 pHiuSiY4WEBq2wLfoYQiFhZDW/Om9kl2U3QY6H9SaarZZhe7oTMRjVgycoP6uB/YI0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kn9XxNcL;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPc108CV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A377606A334
-	for <platform-driver-x86@vger.kernel.org>; Tue,  8 Dec 2026 13:04:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A377606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82371606A33C;
+	Tue,  8 Dec 2026 14:04:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kn9XxNcL
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso43682635e9.1
-        for <platform-driver-x86@vger.kernel.org>; Tue, 08 Dec 2026 05:04:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796735076; x=1797339876; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DN7DTKG2d3K2nYIZskAqfwV9xtPi/KglrHkbD0E1B8Q=;
-        b=kn9XxNcLErYnkUJ6+RpbTW3NDJcoPYDo39WLmnGEdFo2ejp0Ynbw0A9qqGC3iKmJ2y
-         4oA6L/vfrlv747dY8DpEs8+LjBD3fvV2alasAWCLwHtMLvhxagSixicIZ1UfmifbBbVH
-         UnmT9iUzxbBkae+6rz/cWGysywaM8150Y0ZlDiHq1CL5O9coiBIopPXAxQHXthwjdjKU
-         XrE+pvqvuDlwkPVA55gy68z7l8WAYvlrj6wqBlwhvgLFhs4Hcq+VUpv4mGZRN+C/zZ1y
-         omOue7Kl8hwS1M5HfiL26fvndcf6qDpBxVo/3E36qb8d7IT72gzPdbYl4xAPB8WxHnk9
-         WOFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796735076; x=1797339876;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DN7DTKG2d3K2nYIZskAqfwV9xtPi/KglrHkbD0E1B8Q=;
-        b=Ybx/PSkTaXhr0fx/SeSSq7J6Q0sU8wN+KIcuHm6FfRotGUNbQ0luu/nKWNn7sMbEHf
-         E7KE0JFQT6JV/gtwSlhQw8cVEuDSF//qdveEPvDEBdSs1GnmVH1hZpecddHkmjSp/Z55
-         GgwfYBgk1tYbJcTM0U4bh/AKNpmgXvArUscTUtcB0I0U2xLD4iGusoz5xfNcxRGkbNGj
-         U4XEKw267mCkacRvI1hpvbaUohbqaoOjWwHyeAQQGChkOKdHy9f4MbjrTRhJDKoXRUT1
-         UJ7mhSad/3sTZcdFXPVHHlUSiuWpkDkHauer7VU4WkRFnsnMSDgsGGeS/iRFwvMAjIzP
-         zrXQ==
-X-Gm-Message-State: APuU4Z/ZvjjHgVFay0EeAEGO33qprGP90fn2ybK2SKilL7AflHSxo3Q8
-	/TSkLW8hJeAPnvatVtIAqfB4P8fZp/FYm60Odl7ob/tAut6SOGMSOItVuw7xqS9V8wFryQ==
-X-Gm-Gg: AZFdTZf16K9Sf+Hi5XIfxmkLn05Y4FJq7h6v8G4rwKnAF0ktLs3VqDrazRvkM70iHUY
-	h8elJYdzrHl//O4NN+txSLLGq/LR3ogrssEInZHpxCgKhW39v09PKLjGyz/o8ThJimVYSXmPp+k
-	uT7Xgg69R7IHtPGf19iighlEvza5kOvMzz+3ts1T9r2QGphfM347EcjZelTCzPhTfhzNPOalslU
-	U/VGNi2q1UlGSbI6fyPFUq7kfBp4YxbqGGzbHE56T3hZmXFiJ4pzDjN+BoZwyAKBVvIhCrVb9CL
-	zTjPtgd7jjfeJ8fMNfjZ//I8M6ag+lgygqDs1tDC4G5v6ZpA/xJo9jnBqLAjLnofVYt8zLsjtaB
-	ZdE5fHrgccobd1eE/VDq5kp+mBGhWwGOnJidj6yqi1QtmS1dd1BTcCdhIANCf+eOLuUCD3Hh+W1
-	qqspDpsEDG6UoZjuljc3bTdqBPSQTaPZ3YB94zSUQ41Rbp+akAL3rpgDLlBI9vogp0hlPk+jjZq
-	YiVCz3zZ8wlYe7miFOOZn+75hRXM7YO89McYFV2Z18mViX+tEeRE5pTt3HyFsvZBhLU6mq7R5eN
-	b4QDU0gxVh5Hmt7TOvULFp8=
-X-Received: by 2002:a05:600c:6219:b0:4bb:d58e:eaa8 with SMTP id 5b1f17b1804b1-4bbeb6fced4mr262912475e9.1.1796735075370;
-        Tue, 08 Dec 2026 05:04:35 -0800 (PST)
-Received: from oslab.. ([23.81.37.170])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c126fcsm63685895e9.4.2026.12.08.05.04.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:04:34 -0800 (PST)
-From: Tuo Li <islituo@gmail.com>
-To: corentin.chary@gmail.com,
-	hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	Tuo Li <islituo@gmail.com>
-Subject: [PATCH] platform/x86: samsung-laptop: Fix NULL pointer dereference in samsung_sabi_exit()
-Date: Tue,  8 Dec 2026 21:04:16 +0800
-Message-ID: <20261208130416.620682-1-islituo@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPc108CV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678491F0092B;
+	Tue,  8 Dec 2026 14:04:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796738677;
+	bh=yS+ts8k1wkY2pEWTl1bFTrI41T7E0VchesiniIZXLwE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CPc108CVRrccJTr9LDmJxqyJwwNShF6ISI5Z69kCktNNoqlBJyXjvw5dIbsy9Xzgg
+	 055tTRhH5hqGunZhU0yRKhJiKfk1PCbRgl9mbNoDORoio7zrmSView7XGAoAqMQsOM
+	 3SSZvJNfcRWpOg3lMuN/E6UXWcrIk5Uh79aH52Wg1hqBXuYjAJeWCKoAGYuW313zFx
+	 AP5lcCSpQhJDPVHCsSQ8i75OzP6MnC8XklcF6J2TYvCMpQ83m/GdNsT17ttFHIjBaI
+	 yAYFLyJaMMPNvjU/YobPbpuCAOZingRC4fbNxG3XjKI3pHu2r9h+ldFHexAYTszdnB
+	 GKa4YEEGbPZBg==
+Date: Tue, 8 Dec 2026 14:04:30 +0000
+From: Lee Jones <lee@kernel.org>
+To: Rong Zhang <i@rong.moe>
+Cc: linux-kernel@vger.kernel.org,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
+	Jorge Lopez <jorge.lopez2@hp.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Muhammad Bilal <meatuni001@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Subject: Re: [PATCH 00/10] platform/x86: Fix 10 critical and high bugs across
+ x86 platform drivers
+Message-ID: <20261208140430.GU12361@kernel.org>
+References: <20261207175250.1097664-1-lee@kernel.org>
+ <79991341787e85c7baeafedfb2dd0b1788b2f2ab.camel@rong.moe>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -94,36 +74,17 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <79991341787e85c7baeafedfb2dd0b1788b2f2ab.camel@rong.moe>
 
-When the ioremap() call for the SABI interface fails, samsung_sabi_init() 
-jumps to the error path and invokes samsung_sabi_exit().
+On Tue, 08 Dec 2026, Rong Zhang wrote:
 
-However, samsung_sabi_exit() may call sabi_set_commandb() without checking
-whether the SABI interface was successfully mapped, resulting in a NULL
-pointer dereference.
+> Hi Lee,
+> 
+> Thanks for working on this.
 
-Check samsung->sabi_iface before issuing the BIOS command to avoid
-accessing an unmapped interface.
+YVW.
 
-Signed-off-by: Tuo Li <islituo@gmail.com>
----
- drivers/platform/x86/samsung-laptop.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/platform/x86/samsung-laptop.c b/drivers/platform/x86/samsung-laptop.c
-index 18631e96bb17..2bf1a1be7853 100644
---- a/drivers/platform/x86/samsung-laptop.c
-+++ b/drivers/platform/x86/samsung-laptop.c
-@@ -1402,7 +1402,7 @@ static void samsung_sabi_exit(struct samsung_laptop *samsung)
- 	const struct sabi_config *config = samsung->config;
- 
- 	/* Turn off "Linux" mode in the BIOS */
--	if (config && config->commands.set_linux != 0xff)
-+	if (config && samsung->sabi_iface && config->commands.set_linux != 0xff)
- 		sabi_set_commandb(samsung, config->commands.set_linux, 0x80);
- 
- 	if (samsung->sabi_iface) {
 -- 
-2.43.0
-
+Lee Jones
