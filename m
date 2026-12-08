@@ -1,97 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796744670;
-	b=Qgj6I5amRKeBl1LdKjXw5ub9Sxskn3O7NJWizAOpmuN44ZS5LvIiFOfcjBIJTe0jGoNA
-	 JvpRSnAxw7bhsCVU+5eRTx0mkjBQtoplJ+0iYdGqs64oO1Y/msL/FR8wvRZJNj2qUuPTL
-	 PqGRArSsNQsf4TcOGlTI2bpO7bQdSO78yirwfjC+PgXKbbY/cEeiQK986apoiG4hf4OTZ
-	 nURJerquQ2Y4W88eX+rqi7S61eoxEibJ4y2Kzi4izfSX4qLu0t6+f+IalCfsmCZTRivGP
-	 HW0fCaN93JJ9eFjYRTYhnJX7RIgZJIfVppPHWFNessaBxtpQ8SWjENaO7QN734EeyNw==
+	t=1796745095;
+	b=zeCpUz7UZxttho78BHqktSpt/9CAVOZGHBO4ngEcEkg1F2/bEze5NrZ2DkM8Kdns2BtQ
+	 eNxxuOMokaZ3/0iipiREU8RlfQ1U0xxkjzqJOps2w4zNz2CE3Qs5EORcRg2EVc9AmW5B6
+	 vh4AuCUkVj8Pj5OnxjcxWLlTgtti1g3b3ENNDrKbHkiwk8zMr4JXEkRwXPEY9pBV2sENN
+	 teba/RmHgfI3L2qb+krs55oScji2WOd5UJds2RlzShYldj69X4h7B3VVFMF/FaQtCQmvn
+	 6Am7Y3ErMHuGLOPT58eaK6ZPmljhUEHx4j+r0veInBuYZRtk6kj3CZmjURuceieNK3g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744670;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=HIYb+fsdjlAYZbjjp9pG4Kx2fOa1NxmL8dx0CWx/++o=;
-	b=tFu8Y1sfgov2zeNfr6uNsfsqsrjocb5wPk0Jeql2ciLp5gQ9qBmyD6llxWmt5GsYLBwH
-	 g70tJCY43Jd7L9XhvUCZs06ibzMUh4Qji9u5NroPB01iZ1pAgUN8tAMhj8ID0DzMT1VBQ
-	 FytQkPvfSQ8wNErvZo7+JkvNyRrUGrguV/HAXrO/FxUq19ojr0offNxntqcl61SsYQMpv
-	 UJC025bWQFBy7Nw5eB8NGkpqkZJ/5ofVEV0ZITW2Mnf+9UIAaKGOx2dwaaNhyf0zLknZb
-	 +TJbD3zp/X58UwV0O6uZD2v6O1Kn+O0x9oo6IL2jP1OM7bhbveUmT+iuvisEy4/ez2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745095;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:In-Reply-To:References:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=LUsB9Jevx+PRycdQWqt/r6qPQmu8262uvnfO1SD5E1c=;
+	b=XnbSPD4VsNoWtG4lLN1ytrOF5fnY5dE6nUQDBqgwkpb59EUsqWT6YQvVEj8b6+bOCq06
+	 HllAho+8IJLXCgp58Kq5O2mx9qg1lV6foI76d2eC3wqWJY2TOJv3es0v3H1w7D96gbwgC
+	 uqJMQi+j38Ej9SRRC0L0utIerWMksQ9fH65ebpTxAYL5aDmI4UQppnxTW8hizjpl8CkgS
+	 aJ/xmBwlzQZSRf+6xXwmtnMxsA6s+TdypRz4s1MJCvFW1dDdvhtEYmUCfyQS9vBDpTcp1
+	 1rs6tqST7j1Nf1g2KeJyzjQ1RYZ0Pler+0JfMThvFoiaJbm9itrRDvGEv50k4nQY7ug==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=criteo.com;
-	spf=pass smtp.mailfrom=criteo.com;
-	dkim=pass header.d=criteo.com header.i=@criteo.com header.a=rsa-sha256 header.s=selector2 header.b=MCqS8jgT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.14
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010014.outbound.protection.outlook.com [52.101.84.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BHpxdN+W;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F063F606A33A;
-	Tue,  8 Dec 2026 15:44:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F063F606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=criteo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=criteo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0737C606A32D
+	for <platform-driver-x86@vger.kernel.org>; Tue,  8 Dec 2026 15:51:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0737C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=criteo.com header.i=@criteo.com header.a=rsa-sha256 header.s=selector2 header.b=MCqS8jgT
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MSw5IZRNrJLzKN5CmP2stbkcPfTeJSu6o0lGiKGvJeF4fhIqLi+5iUl3bZKEU5ZAX4odho+dgv14mnkXa5SXXZbEfQWYnuqvayW32zYc0bifzQS5a5NRpn6+D8/4xcwc58l1hfzVpAPK1VPH6Rdk7XJA1M9odK+ZWyP9RcmuVQe4NJwXEleXRYANx7G+rZ9Xm5x6DHeWIDHmu9RZCTU8Ud3glgA/I8S2ko/KvYomI/km9J8b2jIIQHnAakIwomONyr+3Em0un4UmdwjXx7WNpmn6zrr38c7w3rETJXsA73lSvW8EuDgtiTYG7Hbbn+gbzgTR59DfWiwUK4d04by44A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HIYb+fsdjlAYZbjjp9pG4Kx2fOa1NxmL8dx0CWx/++o=;
- b=EEyyqEDiOEskDtWuao+Z2PITNF2DkX2tnIVHqP6qMk2OryGiF8tV7U77NhP9Zdsbu8lBmTpm+0mUibxCGG5XyfABlps+BalmlyUjI4qnDmy6ln81xUy8dISv/NikAxjm/WgMQNWpHr15kfLDEY6SUj79Nl29cNM2wAivYqHF/yvt6+eouFf5b0DVDUJMe3C3nHAVCv1FtSe/xLIQamIIiPPIPHL6DfXVZRCbMjT0N6Tj8KxHkA7fZx2VPgMaBhx6ni7CAU8UgzO48dN5sVZVPTnt/Cy2DVrBCyd5KC+I/q/J1VrqYiDq1K0qAmhKuGy+EYj4GNxtRrTkUpesFZ8WcQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=criteo.com; dmarc=pass action=none header.from=criteo.com;
- dkim=pass header.d=criteo.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=criteo.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HIYb+fsdjlAYZbjjp9pG4Kx2fOa1NxmL8dx0CWx/++o=;
- b=MCqS8jgTCXudD28dp4TuOTO68Pyg4Xm0BQldShYy+5kEYspVnOy2ucWc1KchzixpAcw9Z2dFpdYsJ5pe8NjKbur+aJK3QXdxXHLuS2FrlmiV+E1sR783kKsOysItLA9vxGmXtpPtq8dzTcL76iAnjXoORWAOSI75ngRDCYMCREz46AHg+GO7nfoXjolSTpN+glNhQGLn/CVo1unS5Clc8nTqa2dlLDyX81GQ623/KZwo4WED7KBhpXEY3wDiBWMcGZEz/hyu6h8qK7tQr2oiQQ6gd9Or0/NIcjT51vRWl7TszB4XgPQw+105JJCkeDaJ9fYzqDL3PhQU6lUOFl+oBA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=criteo.com;
-Received: from VI1PR04MB5310.eurprd04.prod.outlook.com (2603:10a6:803:57::26)
- by MI9PR04MB760823.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
- 2026 15:44:25 +0000
-Received: from VI1PR04MB5310.eurprd04.prod.outlook.com
- ([fe80::3b8e:ff4c:76b4:a012]) by VI1PR04MB5310.eurprd04.prod.outlook.com
- ([fe80::3b8e:ff4c:76b4:a012%4]) with mapi id 15.21.0688.011; Tue, 8 Dec 2026
- 15:44:24 +0000
-Message-ID: <3aee09df-b8e3-4c67-9095-1153219d306b@criteo.com>
-Date: Tue, 8 Dec 2026 16:44:23 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/5] platform/x86/amd/hsmp: Unify per-socket sysfs
- metrics
-To: Erwan Velu <erwanaliasr1@gmail.com>,
- Naveen Krishna Chatradhi <naveenkrishna.chatradhi@amd.com>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Hans de Goede <hansg@kernel.org>
-Cc: Carlos Bilbao <carlos.bilbao@kernel.org>,
- Muralidhara M K <muralidhara.mk@amd.com>, Suma Hegde <suma.hegde@amd.com>,
- Muthusamy Ramalingam <muthusamy.ramalingam@amd.com>,
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261116155147.769630-1-erwanaliasr1@gmail.com>
-Content-Language: en-US
-From: Erwan Velu <e.velu@criteo.com>
-In-Reply-To: <20261116155147.769630-1-erwanaliasr1@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-X-ClientProxiedBy: PR1P264CA0162.FRAP264.PROD.OUTLOOK.COM
- (2603:10a6:102:347::16) To VI1PR04MB5310.eurprd04.prod.outlook.com
- (2603:10a6:803:57::26)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BHpxdN+W
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5545be0390so249362666b.2
+        for <platform-driver-x86@vger.kernel.org>; Tue, 08 Dec 2026 07:51:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796745093; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YGWcJ5iPSC6Keu6IgV/owdCbc99sr5vYue3LjwhWPb/0vcrdlghZRAUMjgXwIXnK3Y
+         2oZ8cYa48UA5xbyebsC1zPNJcQg1qlP3AZLu/G7AqmcshPmF94zrEK3FYTbc/l6ouM41
+         bVTKvyuX8U7gVmWOX07etAQKlnolJLXhxgf+NdtHLevsYN3RZ02uYhgR4FMjOMl/Jt2C
+         wXfMetZcSHi9TbOMUQbx5kMBvof3VAPtXLVgb1v7yyyFItrPChnkJi7MRwyjGx7kVCQX
+         nxadB13W42QISpoY+CtK3F/8bB6QzxjiQ0404h3WH8Ep1VkIiB+wGH3anpIaNOwM2Tam
+         oheA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=LUsB9Jevx+PRycdQWqt/r6qPQmu8262uvnfO1SD5E1c=;
+        fh=ZTMcBtN05AcfeigRp8RWuSJKrZzBTFEmcpHX6Sua1+Y=;
+        b=YKVoi95qTJe2v4kYn6lpaRl2Hr7GwHcu6cjEsSqMTurG/jZQtPCbsU4TyvoAO7sPQ3
+         q2ryTZQyYVVd1e2buPpOruCVzeuSlGtTP9JGNq+Vnt0AGIX6VsCpjsyEDz6zjoZ/nGLu
+         t4Oi70egw8rKfRpgTWWZ99Ut/qxwkU4ZlirqImYPGdUGtu/StDTigjZgtQKnWEvp0yal
+         aviYj/XThxb4T2mYbEljH+gOntbp66193a9UThtAhLJvvHIwGQ8AS4y6jx/mKRQroOHT
+         gm6l4AFctMV8h129w6InAURz1gHG1L8krINk5rNZf+QZUHPep69T8OURGsaDx9BywmUa
+         LTWA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796745093; x=1797349893; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LUsB9Jevx+PRycdQWqt/r6qPQmu8262uvnfO1SD5E1c=;
+        b=BHpxdN+WskHJnIm7gyzuQAWqUZsH1Yf+pCbVNOndoydZR/m5v5MHhZ3yBPzFpKhJZ+
+         rIPkyuCmd8yP4cZ8g/9cJ7cAfgZHfCUn4UFP812F4ElSHf/IWHUT6EiLXdMLneAq3ZS4
+         7KqB7siM3Y6hufeA8JyeCyMjQv8BU7R3R5gOVzD+FQItj5puvtCPbREs4drBEvXssbY7
+         5CtK+Tcvwh5/tKdM21ySsRgw3nR8d8JpMU7Lfqb0XWNbjuQP9RTkwjEqm3ikkNbRHLm8
+         vIEKNoj8VTNiQO9rrXDLib5tHUjjDXYzXSKO+0r6Hby42VrdV5hgGDKUS6UBe62krVzx
+         +rPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796745093; x=1797349893;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LUsB9Jevx+PRycdQWqt/r6qPQmu8262uvnfO1SD5E1c=;
+        b=q2hjPjaGHyCostf3SBJBXbG7qWcjrS4ENESRf4m38mPabyzOIJBGFvCY2wOMwYmbLj
+         WeskH8cWF1JJmXppMz9plyHaub5DNwtdaSlsI1EXjqbSwxtqEhjDJtQucO0y7T6TBJnS
+         1IQzKq2ex3PmbSX9WI0IzVgbfCciAXxk2VC9D3aNyZokejD91FTYLJChXf9G9TXG9aXk
+         C6fIdzyKMvtoNgMoBoiFQkxAQU+1X5EFRPinFt3FxslEOCHLq3krLpPIIJ7vkc4nkKdY
+         i9JQNPZ/GQV1brgOT+njE4B87K7s/s1JI57EWGgBTVDel3ybCX+DZ2/DMg0EGTZZn798
+         tsVg==
+X-Gm-Message-State: APuU4Z+mbfehmL5zJiaIqpb7x//9jHdgHQcS4zoqva+s1wDrx8Dq3JWX
+	wuFIWTx2/en+WSKsHINMTwZq1MqdGibB8MKQx4QPqyhz6Phs0GsdiLI/GSzu0OHgu/ODlLdHtKr
+	vrjWSOUjyhzAmKh/lda9+Y3lViuG1Gg+XiOp9
+X-Gm-Gg: AZFdTZd+Xgs6nSziEy42vRKhBRdJhPgNGv49RmyZVTBdJyMWKp2g4/0cakCstecPBjO
+	EjOvJJ/RIWHOQPv6FAYfXIW6ujPJDU2HTv13iyL9RNmN59NCBkfQLvg/WUnbsGxnSPyuIHWE9jj
+	uDrTEVQt9iFByLkv6mpP8JDAPNNwyq4hytETbAieQ5AU2eTQjyW+alu1KpGfw19H9+in7Lm3yYP
+	Jn5lNAL/GDRRT5FUWsergL74Uqu87QEzxHTvyH2w46kVZUM+OOfCuTUgOI1a71ZvkJwai2nUg4H
+	kqu4ISIQno+HcAIvqk1A09WnG5fObdEhOVCuhD+DN5l8YU3c5AA0G2wLj8gLcwtdmkoGavAcqmy
+	18YFa/9bl8nSHIxHLztS5YZMLf26DU0CRrDyJqHuhndboNR/yMEsqlBN+L7w8HRqwFkS1I6Jhx2
+	pveIGMluv2ovN6dPqLJJZIscxrkZcnptHHsqGVFlqoOgofBnk6e8RPQ5VVXdRWGngBrw==
+X-Received: by 2002:a17:907:d40e:b0:c55:8652:d129 with SMTP id
+ a640c23a62f3a-c558652d633mr146474566b.17.1796745093233; Tue, 08 Dec 2026
+ 07:51:33 -0800 (PST)
+Received: from 313336824172 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 8 Dec 2026 10:51:31 -0500
+In-Reply-To: <6a3ffdf7-a3af-4662-8709-a8c4d6691844@gmail.com>
+References: <GVXPR03MB115256CD467A5B914F417057EB74F2@GVXPR03MB11525.eurprd03.prod.outlook.com>
+ <15abbd5c-beaa-4b24-9e97-975f3bd5e1b7@leemhuis.info> <7b3c1ec7-eff3-4d41-b6ef-aee10d326031@gmail.com>
+ <cb7e4987-05c6-448f-98e0-f27e4d0385c1@leemhuis.info> <6a3ffdf7-a3af-4662-8709-a8c4d6691844@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -101,155 +109,45 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VI1PR04MB5310:EE_|MI9PR04MB760823:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: c8c5d64e-75c2-4474-88d8-22fb7d565e3a
-request-id: 661892cf-3cf6-44fb-ef90-08df554222aa
-X-MS-Office365-Filtering-Correlation-Id: 661892cf-3cf6-44fb-ef90-08df554222aa
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|11063799006|22082099003|6133799003|261009223027099003|18002099003|3023799007|4133799003|261028144727099003|261022075727099003|261021130227099003|56012099006|261102130727099003|261021135927099003|261026121527099003|261022105027099003|261102123227099003|261022115727099003|261026130827099003|261022113327099003|261021121427099003|261026140227099003|261026135527099003|261021133027099003|10067099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info:
-	gmGcgUPgb+ZGQKOgPMDle/4rFo1dOHpX2i3IJbwriba4wJpbJFDWhyxIG/5PnGkgu8zPcfYJb8FjlfHQfi4I8WFpPB1EmR8oUR7UF95T3Ynoe6/OFMiIT1PVTbnl+S/ajA9JJxsxkIa+O7ISLLyVWqp5mTsdS4sW5Sw+5OeajXQnPMzOJfNWlsqEgvB2c6YLlWhBf7HAemsn+IlokBEewCWHYX20HsmG+gnzOFm5JnjfmFObQVKjPIGpbgzuq41+oLS1bgj9prFT+Ppqj8N6wMZ52ef3x838VOUrdTjvZzTjWINoEVY0C0Gp8FRZUqMW0ixIa6x4EtaFYyRhMdTj6JGCIsnRvgZuGr8UH4B9hXbLLzJYfeeuCzUXuOYhRMa+/g+vB39tc9gzCuBh3G9FpXzwkkJnsMq9Y4VbJJqB3g8ahCWTln4noug83Mp9qIa2R/GA/R9CaT2X9imT0SW7sBNLg2SaE1cVjwvl8znVvL5h3j8DoS+8EmyIyaBeLjIQ0Uy+2pB7ji+qnn/ARXbPMgd3takVvw73sWc7F5mYwCyprDLAZPDtGcJaPo62Ym19xICS33WNIN/eAyAoARVLrQXsNk4FyNof5bLdIF82D0UtmsIOB/aPyyM4Fk1vekVC
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(11063799006)(22082099003)(6133799003)(261009223027099003)(18002099003)(3023799007)(4133799003)(261028144727099003)(261022075727099003)(261021130227099003)(56012099006)(261102130727099003)(261021135927099003)(261026121527099003)(261022105027099003)(261102123227099003)(261022115727099003)(261026130827099003)(261022113327099003)(261021121427099003)(261026140227099003)(261026135527099003)(261021133027099003)(10067099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eEFPVjRwUGVHWEp3N1hKdkJUWFdQd2VIRG9QTWlHdFVtZk9vazE5UWRxRkUv?=
- =?utf-8?B?Z0ZMUFpIeVJkaC9WTlhQOGxqTTF4N3hQbUpVWU4wTjJOcURqbHNxNU9wUnFk?=
- =?utf-8?B?Y2hueGJEenRQbkoxbkNBMHp0UWh2VnNaTlczcFNIcFpEK2h2ZEU0R3EweWpx?=
- =?utf-8?B?SzFsQzROQ05Xc0s3Mk9QTnZxT2ljWnQ4VEpaZzFzSFExall5bytkUW9CL0FN?=
- =?utf-8?B?TzdudXl4dkg5RUtPS0NhNUNpZnkxYzhDRS9kR0t1dDVrd25nbnB6UTdFOWt0?=
- =?utf-8?B?cEdReUhlWnF2bWdjS210VytDY0w2cjhkY2tkZzFMWlVqb2oxTDJxd0xJdVBt?=
- =?utf-8?B?RXZaVitXUTFXYms5NlhXN2lxWGNkVzBwbVlld21QNjJ0Mlo3YUF3OVlHM29Y?=
- =?utf-8?B?bUYxbU5wdWhhS2VNb0djcFJYVDZBdE1qNzRUZFRtZDFRRE8vejF3TmVydWVP?=
- =?utf-8?B?ek41VEcvMEU3MDZDWk0rU0dRWXBxSExSNDMyYzF6RExkT3VFcHF2RklOdHBz?=
- =?utf-8?B?d1IvdGRwZ2cwYmI0R3dtQ1RGZ3pxa05QQXNKTUFsNnA0c1FyUHZzUkovanYv?=
- =?utf-8?B?MHZlWG91NVVma2NFeStxam12TzFZY2pScWJmbUNXKzBRZitnWWFqQ1RQTW45?=
- =?utf-8?B?Tk9zK2luOVl6QW8yY1VVY3Qyb1BsbWc1V2xzRHFIQ09oSWt6Y3JGWUx4cmlC?=
- =?utf-8?B?OUllSENhaVVMeDZIUE9zbXpjSXhaWDZTeGxBU2lBaXJSMGc2dXYvc2I2UmJ1?=
- =?utf-8?B?d1o2R0FXMXVTdGFuVWZKcjltcGZmSGRza3U1R0g2Sk5OODhyeTN5NFhKZ2ZB?=
- =?utf-8?B?Z1lvUW10cytVUFZtK2p0V0ViN3lXY2ZWN0dVSndYbkE3a0twV3B1a3pXUmxm?=
- =?utf-8?B?eVpURklmT0FsVkZsN0F6MmFOMGtKRGt2TnhPRXZYSjZuMzBzcGFRd3JHRHhO?=
- =?utf-8?B?aEhJbFQ0aC9LTURXM1Mvc0U1ODRmMmJyS2w5c2o3Uzd0bVdrNzRCTnpBNUxn?=
- =?utf-8?B?ZThMOERGNGF3QUlWeTk4MEI4Ylcwc01xWGRuYUVZY3ZsTHNlOTV2U3FudVM3?=
- =?utf-8?B?QnlIRDVCUmRLUkFKdkt6c1J0S0Jha0hHS1VDWUp0MGFhWnd5VkJmdHVndFdQ?=
- =?utf-8?B?RkprdzR0aFVNNkRyZnBYS2F2RVNpSWNrRXpzbE9vNkZreU1HS0FreTI4WEYx?=
- =?utf-8?B?S2Rxd0xTRStxeC95WFh3MVVkVEZWVzU1Tjk4Tm9wNVFGMHRBcDF5R21yYnNH?=
- =?utf-8?B?OHV4SnJFM3ZKZzFSc05ZbVZsckZHVEVPOHUybzllOHovbEh6Zy9zNXAxZGNU?=
- =?utf-8?B?NEh5K0dEQWkvLzR3UU5rTjA0QU1sVGpNaXFmUWRQSVh5RmNxWEVUdjNkaXBH?=
- =?utf-8?B?QzhTVGhCaW1zMkZnck9DdEZNdTFNR0twd0NJYVJFZ3UzcTRITmpvZGlxWVlF?=
- =?utf-8?B?TlZaQ05GU2ZQbSt5RVhoMlFtQ0llWDRSMzZHWlNwaGZ6WDl1cWdRWkxXZVFI?=
- =?utf-8?B?NkRDUVpFU1Vqc0w2ZHJPZDJpc1ZxdEJnZVlhQ3hHYXlNa0RNVXhQa29OTmR3?=
- =?utf-8?B?MmJRdC9heTVRVDZhcml0QXBvVTVBOVoycGJ0Y0dYZDY5b2pDQVkyT1VXQ01s?=
- =?utf-8?B?WTFvMThhRG1OR3ozekw3em9vVTMvMXhMTGVaWVlyRmt3Z2Q1MWltR1ZTUW1M?=
- =?utf-8?B?Rlc2YUtCTi9OVXFrVGNhdFdCZGdJQU5GbFcza2RoWG1RdVJPaW5LOVJjY3dB?=
- =?utf-8?B?QVFnTzFsK1ZOenZ6d0NoTDZ6NmdZeHk2SEx4dCtMM3FmQU1ON2xQYTM3M2pZ?=
- =?utf-8?B?M1cyOXNOZEV5OG1pazd4SXhEVnZpbG9kMWFRUTF1dXEwQ2p4OHVmRlZNYVAx?=
- =?utf-8?B?WmZ2K0lzOTcvM0ZlODBKZEdPQnNxQURKaGF2cm1OQ2FVUjV1U3Z6ZEF2OFRy?=
- =?utf-8?B?VytxQ1U4cWFSYnVjR0liNlRvMDhtY0p3MWpkeEhzMi9ZazlDVy9ZTnBYb0Jo?=
- =?utf-8?B?TDZLQWVCRFpOOU1xeUF0N1VtSUQ2dWZZSkd6Qm4zY0ZUbVIrVmZ6U3ZiY0t0?=
- =?utf-8?B?RjduOHdJQXpRTWd3aThQSTBqVXRRcWpuN2FhMDNsbGdUSmpIWTlGZjhxRUpF?=
- =?utf-8?B?UFIvdEFBa0xFbXZsdTVONkRQR0xRYWk1K3FkbEtRYTYwMU5TT1E1U0xpUkhx?=
- =?utf-8?B?SXB4YzU0cm9Wc1d0d2c2WFJHVjNTRDNOU0h6Qmd1K1NIQ0IyN3E1eHQwRDVs?=
- =?utf-8?B?dVZic3FySGRTWVdSU3p1K2ptVGJRdDVqM05IMVpzazM0b3RRby9jUGxiYVJF?=
- =?utf-8?B?Smt6d1JTVExTRWxUT3YrU25SRzAyMnpzUjFGZklFeElIVnI5b0E2Zz09?=
-X-OriginatorOrg: criteo.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 661892cf-3cf6-44fb-ef90-08df554222aa
-X-MS-Exchange-CrossTenant-AuthSource: VI1PR04MB5310.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 15:44:24.9333
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 2a35d8fd-574d-48e3-927c-8c398e225a01
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: G7Sn7bU/JGWeo86cnXzZpdaosZykisoan0oDr0horUXylWK5YW2mR6QPVPrEqE0qDxMXFLkxfLl1VlmFkmlFvA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR04MB760823
+From: Radhey Kalra <radheykalra901@gmail.com>
+Date: Tue, 8 Dec 2026 10:51:31 -0500
+X-Gm-Features: Aa3M54oScb-_NnTf7Uw6WqX3BJ0Q-OcxfZe3UVmHFLqgI79dEXJK55FPmiwUgns
+Message-ID: <CAJ5VyXL_ymiDXsBs5kkGQw1A18eV2R+ovv=ecWeC7HUym9N_ig@mail.gmail.com>
+Subject: Re: [REGRESSION] platform/x86: hp-wmi: Victus 15-fb0xxx (8A3D) stuck
+ at 400 MHz on battery since 7.3
+To: alex22_7@hotmail.com, nonameblank007@gmail.com, regressions@leemhuis.info, 
+	ilpo.jarvinen@linux.intel.com, hansg@kernel.org
+Cc: platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On 11/16/26 16:51, Erwan Velu wrote:
-> From: Erwan Velu <e.velu@criteo.com>
->
-> The goal of this series is to ease server monitoring, by exposing the
-> HSMP metrics the same way whatever the driver, in a format that is
-> straightforward to integrate in metrics exporters.
->
-> The per-socket HSMP telemetry attributes (c0_residency_input,
-> ddr_max_bw, pwr_current_active_freq_limit, ...) are only implemented by
-> the ACPI driver, although they are plain HSMP messages the platform
-> driver can send as well. Systems probed by the platform driver therefore
-> only get metrics_bin.
->
-> Their location also depends on the driver: AMDI0097:0X with the ACPI
-> driver, amd_hsmp/socketN with the platform one. "modprobe amd_hsmp"
-> picks the right driver, but userspace cannot know in advance which tree
-> it has to read.
->
-> This series moves the attributes to common code and adds an amd_hsmp
-> class with one socketN device per socket, registered by both drivers.
-> /sys/class/amd_hsmp/socketN/ is then the same path whichever driver
-> probed. The existing ACPI and platform sysfs paths keep working.
->
-> Patch 1 is a pure code move. Patch 2 adds the class and wires it in the
-> ACPI driver, patch 3 does the same for the platform driver. Patch 4
-> exposes the pwr_current_active_freq_limit_source bitmask as a single
-> hexadecimal value, whose interpretation can be centralized in the
-> monitoring stack (e.g. Grafana value mappings). Patch 5 documents
-> /sys/class/amd_hsmp in Documentation/ABI/testing.
->
-> This v2 reworks patches 2 and 3 following Carlos' review of v1, and is
-> meant as a basis for discussion: I would rather know early whether this
-> is heading in the right direction, in particular for the class approach
-> and the AMDI0097:0X ABI question raised in the v1 thread, before
-> polishing it further.
->
-> Changes in v2:
-> - Replace the separate /sys/devices/amd_hsmp tree, its root device and
->    its hand-rolled refcount by an amd_hsmp class, as suggested by Carlos.
->    The kref.h remark from Ilpo no longer applies, as there is no shared
->    object to refcount anymore.
-> - Platform driver: the socket devices replace the bare socketN
->    attribute groups. As class devices land in an amd_hsmp glue directory
->    below their parent, a socketN symlink keeps the existing
->    /sys/devices/platform/amd_hsmp/socketN/metrics_bin path working.
-> - New patch 5: Documentation/ABI/testing/sysfs-class-amd_hsmp.
->    Its content depends on the AMDI0097:0X ABI discussion with Carlos in
->    the v1 thread, and can be dropped or reworked accordingly.
-> - Collected Acked-by from Carlos on patches 1 and 4.
-> - Rebased on v7.4-rc3.
->
-> Tested on a Zen4 (Family 19h, HSMP protocol 5) server with the platform
-> driver, and on a dual socket Zen5 (Family 1Ah) server with the ACPI
-> driver: attributes read through /sys/class/amd_hsmp, legacy paths
-> still working, and 20 unload/reload cycles of the driver while reading
-> the attributes in a loop.
->
-> v1: https://lore.kernel.org/platform-driver-x86/20261007125908.321186-1-erwanaliasr1@gmail.com/
->
-> Erwan Velu (5):
->    platform/x86/amd/hsmp: Move per-socket sysfs attributes to common code
->    platform/x86/amd/hsmp: Add amd_hsmp class with per-socket devices
->    platform/x86/amd/hsmp: Expose socket attributes from the platform
->      driver
->    platform/x86/amd/hsmp: Add pwr_current_active_freq_limit_source_raw
->    Documentation/ABI: Add sysfs-class-amd_hsmp
->
->   .../ABI/testing/sysfs-class-amd_hsmp          | 120 +++++
->   Documentation/arch/x86/amd_hsmp.rst           |  24 +-
->   MAINTAINERS                                   |   1 +
->   drivers/platform/x86/amd/hsmp/Makefile        |   2 +-
->   drivers/platform/x86/amd/hsmp/acpi.c          | 345 +-------------
->   drivers/platform/x86/amd/hsmp/hsmp.c          |  19 +
->   drivers/platform/x86/amd/hsmp/hsmp.h          |   8 +
->   drivers/platform/x86/amd/hsmp/plat.c          | 155 +++----
->   drivers/platform/x86/amd/hsmp/sysfs.c         | 435 ++++++++++++++++++
->   9 files changed, 681 insertions(+), 428 deletions(-)
->   create mode 100644 Documentation/ABI/testing/sysfs-class-amd_hsmp
->   create mode 100644 drivers/platform/x86/amd/hsmp/sysfs.c
->
-Hi there,
+[Resending as plain text; my previous mail had an HTML part and was
+dropped by the lists. Sorry for the duplicate.]
 
-Sorry to ping again, any feedback on this v2 ?
+On Tue, 8 Dec 2026 16:25:01 +0100, Slex wrote:
+> So with the three patches the CPU is no longer stuck at 400 MHz on
+> battery.
 
-Erwan,
+Thanks for testing, Slex. Given this, Sourav's tested series looks like
+a better fix than a revert, though I'm fine with whatever Ilpo and Hans
+prefer.
 
+The root cause is victus_s_powersource_event()'s 0x29 power-limit
+refresh (from 6e4ab59b8391, v6.14, only tested on 8C9C): boards whose
+firmware rejects it get stuck at ~400 MHz, and dcabd63cd12c only made
+8A3D one more board exposed to it. The same symptom shows up on OMEN
+15-en1xxx (88D2), where David Davies-Jones posted "[PATCH v2 1/2]
+platform/x86: hp-wmi: Allow boards to skip the power limit refresh"
+(<20261122234351.278694-2-david@exultantmonkey.co.uk>), so a per-board
+way to skip the refresh may be worth considering alongside Sourav's
+series.
+
+Sourav, when posting the next version please add Slex's Reported-by and
+Tested-by along with:
+Fixes: dcabd63cd12c ("platform/x86: hp-wmi: Add Victus 15-fb0xxx support")
+
+It would also be good to check the low-power profile-after-load
+behaviour Slex saw. My 8A3D runs on AC only so I can't test the battery
+path, but I can review and test the series on AC.
+
+Thanks,
+Radhey
