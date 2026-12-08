@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691434;
-	b=fidjnH1WPe6S3K28Ryjk8hpnH4PTj8ZQ0yfq8TTr+47JH6qejk8C5W4vtM+IcDfeNhM9
-	 g9lh5euH5z86L+dnpu1UCcl65nZw9JeJIoQ5xUjg9Gyot1HsUl6fDlQZ32ie+NtnnrSbd
-	 1xMIWHDiS4fexpWmp4swgy2wzI2fawKOQuKHW5m1kqSkM97hRqZHndEF83Yd6EomTrrq4
-	 GdFoLy44W1DqacUvjUWaNbqfrBqdmrI+GcLgLBAbeXk1zNRTCcPv/YZCK7lExABQCrCxP
-	 dh+5T35F7ZbD23wximXKJp+JtuIpq3TAgKzAMHQJff0ZWmUyZDd5x8MoPVDZLv7yFUA==
+	t=1796693005;
+	b=LK/YMZVHFOEvt131IYGY11sxzARZDaZf/g18ds/cmvxQG+uLn/TDaKWG7TvxawUA2y8h
+	 nlwtMBJfNs2EFFgKZwlvOmJh8qHb2vCj2M9vu0u6r3C9pD6NJ8G9CJnehw/6U5ho6txWL
+	 jX087AfOhn/wjaiQ/sx+pQ50y4PtZ9F86L8hO16LkHib1N+PYcL6eshbhrrg7p/Nh5daR
+	 ajvTSgNI2ocaakLFnPp/w/iYC3vq8YXoC3Fs2/rqy7Ze357dL+IqG4IIK/15lt6D4Ra8f
+	 E7tbjOfG5YyVPZl8z+v9yF0uhO5eW1X04EMrZx0+aeZthdopSeTZ/vusP/7ish0IfNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691434;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=kalRxizKcBRGL32JQHkrsIbTg+HLNVTvkhQnuDxtoAc=;
-	b=jEJWKw04YeMqWG9aIGbAtxmNgpgAtvUK5g//9TmwPrUWZ78XOSq+oFi8BjCT7YQTe7j9
-	 9DtKaoYIfttzz92Ws+/q4SCdNsf+PujH8As5NhJX+6EoLmd3t0oW8ht1uuso+j315vs1U
-	 TC6RJ52ZomO8v5O7QBzkJ4KWytRyEd0XAnt3/ckSynJ1ktx7rzmd4FEDHOHMci52dQ68Y
-	 zoxQIx+l5+GpZIM1m9yGWLHc3nRdUkVPGOgBLpPjBccY/jN1FR+0c2X/EhLPxrxJ0PHIU
-	 Buj1P0hDHLj8VxDaiaZH4TTz0ACoSr7o03EMtn0G9Sa8JRxlkEmrGW5PmHkuoOJSJxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693005;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PHIBfNPStLuJGhpaR2Fg3pyUf0fygzaN9KosX2Rl6RY=;
+	b=b0NcEi0ZRX2RGPgdsrPGIu7x3wy9FT+tIP9ooFX6kGNY1Gw2C9rdMNMX5c9IkjCvVGRO
+	 EwPi85+dT5h6Qbdr3QIZPwA0lfHudEFHYFLIVprYB4Vmz4BPj8KDigDLTp6AlBPSQOfrW
+	 +MlPgut0ssxU0O5HkeAYB5mIRFtuOmn7hD5h+x5i4HnKzLCdNFATF6MpLR0rxIwg1VyJV
+	 eqCpbnB6Dj9zYmBgTy3Jjx0JLjN05NeAI/LXQN0trjTe82BaTFm45DTKP+342O+t+lDOk
+	 OqM01rMx9O8/p5zh9TKvqb/IlfuVtJfniJZHOzJqij+ILa7VuhFzVlEeqPm3e43krNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lipYVlJG;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkEgUq8p;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1352606A31D;
-	Tue,  8 Dec 2026 00:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1352606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61207606A31D
+	for <platform-driver-x86@vger.kernel.org>; Tue,  8 Dec 2026 01:23:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lipYVlJG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796691434; x=1828227434;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=kalRxizKcBRGL32JQHkrsIbTg+HLNVTvkhQnuDxtoAc=;
-  b=lipYVlJGwoe2x3iqnj54ewxnk3ElApBHYs2/PTuWQkqygytmL8B2oCtb
-   btBipp0HqrZ6zlmLIs5cePChy39OUqs8NmObbA4vTs6/bAcuF7IisEnhL
-   Qw8S6n5dbTP6mNghxuJbp7JzkbsPSTN0yGBGxnPBr7h0JwWwQ69cp1cUc
-   ODfNfnn4ji5Sv/uv45xqa0nLa7icOSfDQXJaIbo635kIAm2XBkmPI9kdQ
-   N/2eqruB0yLOhE8Yj9lGYF3PULCCe0DWxFZPGkuK/ZIMW5h/u7HLbpB//
-   gCcWILXviPICa6yrgqa+a7pwEjZYDf3K8S/BM/E5UJENnZr9pH2XeHFUn
-   w==;
-X-CSE-ConnectionGUID: gGWNyvSHRUSmfQtPIGDC5g==
-X-CSE-MsgGUID: qxTYoD4aShO9D+P0aVrO/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5532506"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5532506"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:57:14 -0800
-X-CSE-ConnectionGUID: ZyK7hy5FQ36qsOhhRym/ZA==
-X-CSE-MsgGUID: 2i5ppdq2RGuj1Sqy0eGJCA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14874243"
-Received: from xpardee-mobl.amr.corp.intel.com (HELO [10.246.157.15]) ([10.246.157.15])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:57:13 -0800
-Message-ID: <eb6167ad-796f-4867-8ce9-c5a7494e4eaa@linux.intel.com>
-Date: Mon, 7 Dec 2026 16:57:12 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkEgUq8p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F03AE1F0092B;
+	Tue,  8 Dec 2026 01:23:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796693005;
+	bh=PHIBfNPStLuJGhpaR2Fg3pyUf0fygzaN9KosX2Rl6RY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LkEgUq8pyobcIqtatm4dm0ZNZ0QWSRinExhE3+EbQMLczCbbLgUC5HGV+FgkEhsR5
+	 +vfkzVhUunTCandjBEKz231e6eFjSnLJq+wyCLXaDu8ox50hi0TrqUtqrtvs21fpqH
+	 5QlxWu6FxX68uk2l10PYd2qmgcOBH3pz2KbmjmShFnhSFJg0F5cZbImqpJn3OxqJFK
+	 eFq5FMy1zmJn1Ary+q73hm4GC4RaiVmsS2qiPZW9wOOLyIqzcirc+lyrFMIKVahr73
+	 iF+X3bO5E9TdxYUShuE793PcmR59qR9zGdnu8e8+nhM2A61JvLWz3JVSGdC2naGovA
+	 qhPQ2yiKQ1LAw==
+Date: Tue, 8 Dec 2026 02:23:20 +0100
+From: Thorsten Blum <blum@kernel.org>
+To: Daniel Dadap <ddadap@nvidia.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>
+Subject: Re: [PATCH v2] platform/x86: nvidia-wmi-ec-backlight: Bound
+ brightness values
+Message-ID: <axdcCME1tv6k0q3T@kernel.org>
+References: <20261206142832.184620-3-blum@kernel.org>
+ <DSVPR12MB664020C0C5B33B1535ABBACE77BC562@DSVPR12MB664020.namprd12.prod.outlook.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -72,89 +60,45 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/3] platform/x86/intel/pmc: Disable ACPI PM timer
- during suspend on PTL
-To: Tzung-Bi Shih <tzungbi@kernel.org>,
- Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
- Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "Wysocki, Rafael J" <rafael.j.wysocki@intel.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- tfiga@chromium.org
-References: <20261119030117.3943303-1-tzungbi@kernel.org>
-Content-Language: en-US
-From: Xi Pardee <xi.pardee@linux.intel.com>
-In-Reply-To: <20261119030117.3943303-1-tzungbi@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DSVPR12MB664020C0C5B33B1535ABBACE77BC562@DSVPR12MB664020.namprd12.prod.outlook.com>
 
+On Tue, Dec 08, 2026 at 12:16:08AM +0000, Daniel Dadap wrote:
+> On Sun, Dec 06, 2026 at 03:28:34PM +0100, Thorsten Blum wrote:
+> > -static int nvidia_wmi_ec_backlight_get_brightness(struct backlight_device *bd)
+> > +static int nvidia_wmi_ec_backlight_read_brightness(struct wmi_device *wdev, int max_brightness)
+> 
+> This probably doesn't need to be fully nvidia_wmi_ec_backlight_ namespaced,
+> but I don't feel strongly about that.
 
-Hi Tzung-Bi,
+I'll rename it to read_brightness() in v3.
 
-Since the series adds a hook to the ACPI PM timer clocksource 
-suspend/resume path and touches include/linux/acpi_pmtmr.h, please Cc 
-Rafael (added here), who may have other suggestions, and the clocksource 
-maintainers on the next version. scripts/get_maintainer.pl on each patch 
-will give you the full list.
+> > +	if (level > max_brightness) {
+> > +		dev_warn_once(&wdev->dev, "Clamping brightness %d to %d\n", level, max_brightness);
+> > +		return max_brightness;
+> > +	}
+> 
+> It occurred to me that the backlight core might already implement this kind
+> of clamping. I checked to see if this was the case, and it does not appear
+> to be. This could be a worthwhile addition to the core, to protect against
+> backlight drivers receiving erroneous information from their respective HW,
+> or bugs in the backlight drivers.
 
-I have also sent separate comments on patches 2 and 3.
+Adding this to the core is why I fixed this and 4 other drivers (links
+below) first, as the clamping would otherwise have silently changed
+their behavior. I'll post the core change soon and add you to Cc.
+
+https://lore.kernel.org/r/20261120134525.823067-2-blum@kernel.org
+https://lore.kernel.org/r/20261127103341.663905-3-blum@kernel.org
+https://lore.kernel.org/r/20261127131258.682952-2-blum@kernel.org
+https://lore.kernel.org/r/20261127155507.805377-2-blum@kernel.org
+
+> I have a slight preference for using a separate variable here, now that the
+> semantics of the return value have changed. But like with the function name,
+> I don't have a strong opinion.
+
+I agree and will send a v3.
 
 Thanks,
-Xi
-
-On 11/18/2026 7:01 PM, Tzung-Bi Shih wrote:
-> When the ACPI PM timer is enabled by firmware on Panther Lake to drive
-> the wdat_wdt hardware watchdog, leaving it running during s2idle blocks
-> S0i2.2 entry (keeping the SoC in S0i2.1).
->
-> This series adds lockless support in intel_pmc_core to disable the ACPI
-> PM timer during suspend and restore it on resume if it was previously
-> enabled:
->
-> - Patch 1 adds static inline stubs for the acpi_pm suspend/resume
->    callback helpers when CONFIG_X86_PM_TIMER is disabled.
->
-> - Patch 2 adds generic opt-in support in intel_pmc_core via
->    struct pmc_reg_map.
->
-> - Patch 3 opts Panther Lake in.
->
-> Note on testing: Runtime s2idle testing was performed with
-> CONFIG_X86_PM_TIMER=n (TSC clocksource).  The CONFIG_X86_PM_TIMER=y path
-> has only been compile-tested.
->
-> Regarding Wildcat Lake (WCL): I'm not sure whether WCL needs the same
-> fix and don't have WCL hardware to verify it, so this series keeps the
-> opt-in scoped to Panther Lake.  With Patch 2 in place, WCL can easily
-> opt in via wcl_pcdn_reg_map if needed.
->
-> ---
-> v4:
-> - Split into a 3-patch series.
-> - Hook acpi_pmtmr_register_suspend_resume_callback() when
->    CONFIG_X86_PM_TIMER=y to preserve ordering vs. the acpi_pm clocksource.
-> - Include S0i2.1/S0i2.2 residency evidence in Patch 3.
->
-> v3: https://lore.kernel.org/all/20261112032040.930597-1-tzungbi@kernel.org
-> - Rebase to next-20261111.
->
-> v2: https://lore.kernel.org/all/20261016075416.3139759-1-tzungbi@kernel.org
-> - Include <linux/bits.h> for BIT().
-> - Rename ptl_set_acpi_pm_timer_on_suspend() -> ptl_set_acpi_pm_timer().
-> - Update register values on separate lines.
->
-> v1: https://lore.kernel.org/all/20261015035712.3604634-1-tzungbi@kernel.org
->
-> Tzung-Bi Shih (3):
->    clocksource: acpi_pm: Add stubs for suspend/resume callback helpers
->    platform/x86/intel/pmc: Support disabling ACPI PM timer during suspend
->    platform/x86/intel/pmc: Disable ACPI PM timer during suspend on
->      Panther Lake
->
->   drivers/platform/x86/intel/pmc/core.c | 49 +++++++++++++++++++++++++++
->   drivers/platform/x86/intel/pmc/core.h | 11 ++++++
->   drivers/platform/x86/intel/pmc/ptl.c  |  2 ++
->   include/linux/acpi_pmtmr.h            |  5 +++
->   4 files changed, 67 insertions(+)
->
+Thorsten
