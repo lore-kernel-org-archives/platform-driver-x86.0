@@ -1,79 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751821;
-	b=f8jsZtzd4CpgtIJTqnPYhGwu8bNBy8qCzZlxd6uFUfzqijx+NzB7q8kz1r4pISxU4Ngd
-	 CfoqLfPsnYZYZzrhWm9nX0RJoTBeHQHv+Z/YRStC9gGyEUXpGxAPXnHVBxrkb2vsjzdTP
-	 /JfnK7lsPpK0ATiMGQ90WSpNg23A19lqo4pm6b1bIfS/7ODMaND16/lH3W9JLcuMRnpGv
-	 BCcFsONrCuN3+xw7kbDa15hanvG48HBDVNQxHgBuxz9Lex72FBdB0seq4UflsoC3bw3le
-	 5O61IyQ5RLTyLi8FjhyiBzhmD9Kf/HVe+MRIGDEhWfgth2r6CuJ+0mPl+Fd7+P4B+wA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751821;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=nvq9IN7HO19EPTKoMnMjyJw9jSn0/u1WPycQXfVln84=;
-	b=c3z6xiFl++p53SB7bLfLGxT9NovJHOtnKu+o/OqEMePimZOmg3DSIKlEKbdSPXynn7PE
-	 WNaTQIbBf1dJkFzO7X39zq5AdY5pk1qW9I1/wW/61OJvOqkZh92fuem4N/wECnUahc2e4
-	 YzDjgdCcwss9DvSIoM92gY2SKjTfT9/E93uJCypRb8zejoI+7NB0MVj7VDk35p10/yvjm
-	 N3U2rSxaG1vXkiUVsyjOIFKB7PuGRx13DlbXXREaX/PB5U8ys1xXhDeMHydLuEJc7SDxD
-	 xM/7Zn3FgyLrI9ZJ/wu7myVPQZZWI/HqgReBD0tLxMJsNil+J8j0n1JBFzUmeLgKs/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iovMvCYZ;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.121
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796752785;
+	b=3emUsZLqDbGZX6VA0V6yqvcQNtT8tSO3oaQxTMbJtmPt/ft0HpdjcNYeu/0W2t8Dpska
+	 lDMa+O7hJsvyRfcdi4DNk/oRKJN66PlOtzt7ZCVdjcv16oxJdHG5CYkINPjHjroAaALA3
+	 TGVM/zqQavdGnn7DDJ/3bJwVU0edVs34UlaeV74g+aAPwIEmoJzgAj9N7QrLDRp0/mIo5
+	 yjc5AsL/8vBkftiT85BXSbP4rh9RKgeW4aR0379xCbPGpL2pEB/j7lCLME/nmG2i726fR
+	 7J4yQ39+5w2TMpRtoqCVn27vEsB+H4+C+8ilQRzSCFJd7QZc8Pz8g8bT1VmBevJoJzQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752785;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=i7u6O8giBMpuNj0ITDgEs/Uo571Gf8hKXWEHvlrNx5U=;
+	b=2irOQYC8EiMBHUxrttKl8QzASFnjpVAf+x4FqYayv3t/M9shdn7iv8azFgHUalAe7VU4
+	 9P8FqbKqB/3iewKtt4wiu5L/rZM5mMA4+KBIzl9GC3lQQRF8d+EwmiVVgjrwpZlFf5+C4
+	 smbtX/PC0zlYZuK/5qOmXDFAxpklIYJiBmp2pOnYQm8mwV/mQeWK7mDeZQlVtf6nUloXU
+	 KpfULkweeBwMe4/5jf6E0U8BDfem8cpWu5pYeOuRafGZPlRGehWwP4iNUnGrrNwIEVc0J
+	 wVxxfuf3bjBK7t91fqR9kvEBzBRv9BWZS7GdYCOFaKhp+QG2+lxdRYpj2BE6YNGJPPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PoH2uvTK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.121
+Received: from sender6-pp-g121.zoho.com (sender6-pp-g121.zoho.com [165.173.180.121])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACC9606A330;
-	Tue,  8 Dec 2026 17:43:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ACC9606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA6F606A31D;
+	Tue,  8 Dec 2026 17:59:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABA6F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iovMvCYZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796751820; x=1828287820;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=nvq9IN7HO19EPTKoMnMjyJw9jSn0/u1WPycQXfVln84=;
-  b=iovMvCYZKpv3G6EyOEAepR1d4vxSDzG8cezWQ6piB4tk+luoUR1IXW1T
-   P19kgz8SJAonBHSApKlK0m3u+R9Sxjx1y9fc+VvjVdyl89xblKm3IWZNb
-   pDZOobDLOHGyT5k6kvBFIIMuxXbfbBszBfko2mwGIa4I/yJXzM9HU+e1m
-   yW7GG7iKtbn1kk0SpbKoL4hhHrozflewmkF1znNTuROUzATzxKcbJhIsK
-   ljvsroI3nCB2u2V8KjlOGI/XFuL0Z9UMXlIadbhcf+Pa5moOTZjFNd67O
-   uSgmGzRqvjuY+73LOQefU46D9ulc2ge8OMKVacnO2AUpx0viUoqxPDRFH
-   w==;
-X-CSE-ConnectionGUID: 7KL7Qwf1Qc2xJwMUqzqFHw==
-X-CSE-MsgGUID: xGnvbtiKT+uA4qeBLCCKYA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5621489"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5621489"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:43:40 -0800
-X-CSE-ConnectionGUID: uTx+hLytSqO40MYFYYgLuQ==
-X-CSE-MsgGUID: rSPMgsb1QyG04il1i/KS8A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14809198"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.204])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:43:35 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 8 Dec 2026 19:43:30 +0200 (EET)
-To: Carlos Bilbao <carlos.bilbao.osdev@gmail.com>
-cc: Erwan Velu <e.velu@criteo.com>, Erwan Velu <erwanaliasr1@gmail.com>, 
-    Naveen Krishna Chatradhi <naveenkrishna.chatradhi@amd.com>, 
-    Hans de Goede <hansg@kernel.org>, Carlos Bilbao <carlos.bilbao@kernel.org>, 
-    Muralidhara M K <muralidhara.mk@amd.com>, Suma Hegde <suma.hegde@amd.com>, 
-    Muthusamy Ramalingam <muthusamy.ramalingam@amd.com>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 0/5] platform/x86/amd/hsmp: Unify per-socket sysfs
- metrics
-In-Reply-To: <84bf38b6-023d-4a62-851f-542691cb1eef@gmail.com>
-Message-ID: <7959c329-b677-af47-a2d7-3624c3dfc44f@linux.intel.com>
-References: <20261116155147.769630-1-erwanaliasr1@gmail.com> <3aee09df-b8e3-4c67-9095-1153219d306b@criteo.com> <84bf38b6-023d-4a62-851f-542691cb1eef@gmail.com>
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PoH2uvTK
+ARC-Seal: i=1; a=rsa-sha256; t=1796752761; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=D/HGY1Zj2eA7KbpoFXl70pGjRHqSMFG5H7/y8TeqLa81NbWmhmlvOX7T0XiZaTXd6Swfl9+CEP9qI4J870F2+f8FcFzCVDtDfM1k/RIdjBh4doEC9nneC7zlmGgEyv1+ZPlVKi/xqBB3/XsJ/4Rr8RDd8Q6BNp+MoGm68lxYi3g=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796752761; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=i7u6O8giBMpuNj0ITDgEs/Uo571Gf8hKXWEHvlrNx5U=; 
+	b=knndvcIRJgG66k2Q3XshslctSdkgU5h5riMmx4GV5Mzq4ieMIJuwn7d0lgw7dbpk/MNUNAVAuGjUTcmhk7d6GDyBZYhm89rohEkBNKtuldqrO5LtOOAyclhsDTgIKTyB1KHE1n6Zo5pjzefWWt4W0RbNGVdimqzGZ6uIbqWqz+U=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=PoH2uvTKL6R1JbqfKP0lTe4DNK4h+kdZA3v4Eh/fAPbmQQnY7ydFYdGcEKBXayRDUyewJgMnlm1TI5j6Sxeg4vWQHxA1wmCPqmWIezyN9IrApTQNNqDqQSLUhBMphg4cNRkdlwvR4mXiXDyo3Bqy2LTWT+nnCkOug2EZISAk5K9vntMbcmNBcJQStcfbscmQcNMIzCTMsi+yGKc0PgzEf9BBStu1/jIhXep09KBiePFA8W9QyaPp/ql+d5ZbrskRFnPBrxb3AJUJZbw1/HU2ENO+TsckDnSowFHTcFbeFI8Z50kHvsjUWvQEBIBsy+dxm13U9NNehR8BqcB4XhG6uA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=i7u6O8giBMpuNj0ITDgEs/Uo571Gf8hKXWEHvlrNx5U=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796752757579909.1003025724476;
+	Tue, 8 Dec 2026 09:59:17 -0800 (PST)
+Message-ID: <875145c3aafc573cffe893080fca59de7b65e804.camel@rong.moe>
+Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes
+ while sysfs is disabled
+From: Rong Zhang <i@rong.moe>
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Jiri
+ Kosina <jikos@kernel.org>,  Benjamin Tissoires	 <bentiss@kernel.org>,
+ Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
+ <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, David Lee
+ <david.lee@trailofbits.com>, James Ye <jye836@gmail.com>, Armin Wolf	
+ <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
+ <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
+	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+In-Reply-To: <20261208172701.523788-2-aambrozewicz@nvidia.com>
+References: <20260709101210.104975-1-david.lee@trailofbits.com>
+		 <20260709103011.60FE51F000E9@smtp.kernel.org>
+		 <20260723112813.GA3363113@google.com>
+		 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
+		 <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
+		 <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe>
+		 <20261207210156.3639516-6-aambrozewicz@nvidia.com>
+		 <a4da758e6ede676db923e426cd8508614a751cd7.camel@rong.moe>
+		 <20261208172701.523788-2-aambrozewicz@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 09 Dec 2026 01:58:13 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,163 +86,73 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-149629921-1796751810=:1211"
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Hi Adrian,
 
---8323328-149629921-1796751810=:1211
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-
-On Tue, 8 Dec 2026, Carlos Bilbao wrote:
-
-> Hey Erwan,
+On Tue, 2026-12-08 at 18:27 +0100, Adrian Ambrozewicz wrote:
+> Hi Rong,
 >=20
-> On 12/8/26 07:44, Erwan Velu wrote:
->=20
-> > On 11/16/26 16:51, Erwan Velu wrote:
-> > > From: Erwan Velu <e.velu@criteo.com>
-> > >=20
-> > > The goal of this series is to ease server monitoring, by exposing the
-> > > HSMP metrics the same way whatever the driver, in a format that is
-> > > straightforward to integrate in metrics exporters.
-> > >=20
-> > > The per-socket HSMP telemetry attributes (c0_residency_input,
-> > > ddr_max_bw, pwr_current_active_freq_limit, ...) are only implemented =
-by
-> > > the ACPI driver, although they are plain HSMP messages the platform
-> > > driver can send as well. Systems probed by the platform driver theref=
-ore
-> > > only get metrics_bin.
-> > >=20
-> > > Their location also depends on the driver: AMDI0097:0X with the ACPI
-> > > driver, amd_hsmp/socketN with the platform one. "modprobe amd_hsmp"
-> > > picks the right driver, but userspace cannot know in advance which tr=
-ee
-> > > it has to read.
-> > >=20
-> > > This series moves the attributes to common code and adds an amd_hsmp
-> > > class with one socketN device per socket, registered by both drivers.
-> > > /sys/class/amd_hsmp/socketN/ is then the same path whichever driver
-> > > probed. The existing ACPI and platform sysfs paths keep working.
-> > >=20
-> > > Patch 1 is a pure code move. Patch 2 adds the class and wires it in t=
-he
-> > > ACPI driver, patch 3 does the same for the platform driver. Patch 4
-> > > exposes the pwr_current_active_freq_limit_source bitmask as a single
-> > > hexadecimal value, whose interpretation can be centralized in the
-> > > monitoring stack (e.g. Grafana value mappings). Patch 5 documents
-> > > /sys/class/amd_hsmp in Documentation/ABI/testing.
-> > >=20
-> > > This v2 reworks patches 2 and 3 following Carlos' review of v1, and i=
-s
-> > > meant as a basis for discussion: I would rather know early whether th=
-is
-> > > is heading in the right direction, in particular for the class approa=
-ch
-> > > and the AMDI0097:0X ABI question raised in the v1 thread, before
-> > > polishing it further.
-> > >=20
-> > > Changes in v2:
-> > > - Replace the separate /sys/devices/amd_hsmp tree, its root device an=
-d
-> > > =C2=A0=C2=A0 its hand-rolled refcount by an amd_hsmp class, as sugges=
-ted by Carlos.
-> > > =C2=A0=C2=A0 The kref.h remark from Ilpo no longer applies, as there =
-is no shared
-> > > =C2=A0=C2=A0 object to refcount anymore.
-> > > - Platform driver: the socket devices replace the bare socketN
-> > > =C2=A0=C2=A0 attribute groups. As class devices land in an amd_hsmp g=
-lue directory
-> > > =C2=A0=C2=A0 below their parent, a socketN symlink keeps the existing
-> > > =C2=A0=C2=A0 /sys/devices/platform/amd_hsmp/socketN/metrics_bin path =
-working.
-> > > - New patch 5: Documentation/ABI/testing/sysfs-class-amd_hsmp.
-> > > =C2=A0=C2=A0 Its content depends on the AMDI0097:0X ABI discussion wi=
-th Carlos in
-> > > =C2=A0=C2=A0 the v1 thread, and can be dropped or reworked accordingl=
-y.
-> > > - Collected Acked-by from Carlos on patches 1 and 4.
-> > > - Rebased on v7.4-rc3.
-> > >=20
-> > > Tested on a Zen4 (Family 19h, HSMP protocol 5) server with the platfo=
-rm
-> > > driver, and on a dual socket Zen5 (Family 1Ah) server with the ACPI
-> > > driver: attributes read through /sys/class/amd_hsmp, legacy paths
-> > > still working, and 20 unload/reload cycles of the driver while readin=
-g
-> > > the attributes in a loop.
-> > >=20
-> > > v1:
-> > > https://lore.kernel.org/platform-driver-x86/20261007125908.321186-1-e=
-rwanaliasr1@gmail.com/
-> > >=20
-> > > Erwan Velu (5):
-> > > =C2=A0=C2=A0 platform/x86/amd/hsmp: Move per-socket sysfs attributes =
-to common code
-> > > =C2=A0=C2=A0 platform/x86/amd/hsmp: Add amd_hsmp class with per-socke=
-t devices
-> > > =C2=A0=C2=A0 platform/x86/amd/hsmp: Expose socket attributes from the=
- platform
-> > > =C2=A0=C2=A0=C2=A0=C2=A0 driver
-> > > =C2=A0=C2=A0 platform/x86/amd/hsmp: Add pwr_current_active_freq_limit=
-_source_raw
-> > > =C2=A0=C2=A0 Documentation/ABI: Add sysfs-class-amd_hsmp
-> > >=20
-> > > =C2=A0 .../ABI/testing/sysfs-class-amd_hsmp=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 120 +++++
-> > > =C2=A0 Documentation/arch/x86/amd_hsmp.rst=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 24 +-
-> > > =C2=A0 MAINTAINERS=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 |=C2=A0=C2=A0 1 +
-> > > =C2=A0 drivers/platform/x86/amd/hsmp/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 2 +-
-> > > =C2=A0 drivers/platform/x86/amd/hsmp/acpi.c=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 345 +-------------
-> > > =C2=A0 drivers/platform/x86/amd/hsmp/hsmp.c=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 19 +
-> > > =C2=A0 drivers/platform/x86/amd/hsmp/hsmp.h=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 8 +
-> > > =C2=A0 drivers/platform/x86/amd/hsmp/plat.c=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 155 +++----
-> > > =C2=A0 drivers/platform/x86/amd/hsmp/sysfs.c=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 | 435 ++++++++++++++++++
-> > > =C2=A0 9 files changed, 681 insertions(+), 428 deletions(-)
-> > > =C2=A0 create mode 100644 Documentation/ABI/testing/sysfs-class-amd_h=
-smp
-> > > =C2=A0 create mode 100644 drivers/platform/x86/amd/hsmp/sysfs.c
-> > >=20
-> > Hi there,
+> On Tue, Dec 08, 2026 at 08:26:31PM +0800, Rong Zhang wrote:
+> > Could you please arrange them like:
 > >=20
-> > Sorry to ping again, any feedback on this v2 ?
+> >    My PATCH 1-2
+> >    Your PATCH 1-3
+> >    My PATCH 3 with only `guard(mutex) led_update_brightness()' and no F=
+ixes:
+> >    tag, see the attachment
 >=20
+> Thanks. I plan to carry all three of your patches in v2, your reduced
+> 3/3 included, after our three fixes. Your 2/3 would then convert our
+> check too.
 >=20
-> Yes, I should have feedback in the next couple weeks. Kernel review can b=
-e
-> slow, you don't need to ping every other week.
+> > Since both calls have to be stripped away, there should be no blocker I
+> > guess? You can add Cc: stable to my PATCH 1-2 so that they are backport=
+ed
+> > as needed.
+>=20
+> Right, that blocker is gone. In our order your patches need no Cc
+> stable, and stable takes the fixes without the two cleanups. In your
+> order, our check sits on your 2/3 as a plain "return -EBUSY;", and a
+> cherry-pick of it to a stable tree without your 2/3 applies cleanly but
+> returns with led_access held. Your 1/3 also does not apply to 6.18.y or
+> older.
 
-Extra challenge here is that there's overlapping work in the Suma's=20
-thread, which makes the process even slower...
+If your PATCH 2 goes first and mine is queued later, there will be a
+back-and-forth change.
 
-=2E..From maintainer's point of view, it would be the most optimal and=20
-smoothest if the submitters sending on similar things would end up=20
-agreeing to sending just a single series which contains no overlap of=20
-contributions, taking what's best in both series.
+Usually it's preferred to avoid back-and-forth changes as long as you can
+rearrange patches to get rid of them. For example:
 
-I cannot force that of course, but except very significant delay if I need=
-=20
-to comb through not just one but two proposals and make all those=20
-important decisions myself for a code piece I'm not the best person to=20
-make judgements calls on in the first place (those working with the code=20
-usually know it better than the maintainer, so we very often come in=20
-with a significant disadvantage, though LLMs might have changed that=20
-landscape a bit, the submitter could be even more clueless these days=20
-:-/).
+Your PATCH 1: leds: class: Refuse sysfs writes once unregistration has star=
+ted
+Your PATCH 3: leds: trigger: Do not attach a trigger to an LED being unregi=
+stered
+  My PATCH 2: leds: multicolor: Adopt guard() for mutex
+Your PATCH 2: leds: multicolor: Refuse multi_intensity writes while sysfs i=
+s disabled
+  My PATCH 1: leds: multicolor: Adopt sysfs_emit_at() everywhere
+  My PATCH 3: leds: multicolor: Update brightness when reading multi_intens=
+ity
 
---=20
- i.
+In this manner, all multicolor stuff is also gathered together so it's
+somewhat tidier.
 
---8323328-149629921-1796751810=:1211--
+Does the order make sense to you?
+
+>=20
+> > For this patch, taking the advantage of guard():
+> >=20
+> > Reviewed-by: Rong Zhang <i@rong.moe>
+>=20
+> In our order this patch would keep its v1 form. May I keep your
+> Reviewed-by on it?
+
+I don't have a strong preference about this. You can keep my tags anyway.
+
+Thanks,
+Rong
+
+>=20
+> Adrian
