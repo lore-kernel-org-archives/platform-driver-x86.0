@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.56
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796689895;
-	b=eQVfs4BeiuIxbhLF1OjmYQe6AjZ3Hc3p0cQTWHznCj4NLGj1o29GCiR5+AMajee7mfou
-	 YwA5DKmN1mW2VgCf2DjR3NLm9k1uVZxHC2wGfcatAuGnAVXl6HQWEvOeyeNaC9KyziVZD
-	 dEBE+B+RjS+NksMj7L7jMg8poSfdJ46zSiN44xy+e7OiTVFjz38eEhr6D05T/l9ahx2j8
-	 wp7sKcmk0pSaXrRm1PAd85uQMs7dtW4DPYxRF5himIfTipdtS19ScE9G70GYS1FoNXqpx
-	 iD9liUtprBlxsakPBDvaiR+g7mdIEdbMZihMcJo/qXkLxylJCk+j324RnDNJ8Ss+9Xg==
+	t=1796689897;
+	b=1bl800G+BP0mtxj6VuCgqfyJnQvQfd0JLQVzzXVRsl5Q4euZyOJAyRJMXOt0GhvrkM5e
+	 UP4sNE/GzKAfyIxzWm+4fzQjFFXmcbKX6Rl+mENgyoQQgXLC9QYJ4KNPherDw5MiJszG1
+	 mr9jejR5F/Pvrp2N88ezbCgG9ARdUeKAF3vWLUMS9MJr0lLJbQHR4dxe8HR0XmB3ySNzb
+	 MS/4Em3XaZ+LVWgxgMfja31Uv3It3Yj6z6iKmZZEguNEkm3Z0pZoI+NojnfT3HbAORovu
+	 TU7tY5hOssuZowkkeHOnWLPnSbCGPzjicokHFB9pLaDm6Seh5BksDJGFgRoTfNrndHw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689897;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=k81dRib//LOw/0OyRYiDipWZpu3vBJFpLeiL77UqZbM=;
-	b=QDutaokn4rZK5jcrhalghl+fQK4m7ulZxqpEnGVzdjzgmH0XoowFvQV2AdTBuBBGm+9s
-	 sT1NCUBxNLYwttawIyHNujYy1ZiNFWYp50Eq3ZvPSrKRUKWIZdbcCI7ip6/tnSQdke6sr
-	 DGGeoWyphh0Zi9g+BwyO50emp74uGqtt7kQyVYAaK8dEqrbTSCTjFLC0YX47Ia3jJyKtd
-	 uFExrsgT12UBCbhtNyddfqEyiqM9YBjKsezeOrjmrytowirSKvfp627jqKnyF6RIuwMcL
-	 Skbcmzmz4G7gIE7xIAkFRHKFbbAM1rlrMdIp2WyNXWHwfcIvxPSsFsEv4VNTeZ5YMUw==
+	bh=uFGfviS1AOtzvXO+aXFmNfgUalXAQvVo8BnF4fEYVFs=;
+	b=qdsgTxg2LO34UAkciY8tbgPiKYF9g7BwwKb2J5tZLeMLbdBWcKhYIScj8Bx8lLUcVXuB
+	 jiWjp8ETjoMVloZr08sVNc0Os5H0pSJyiHwJ5cp/Awm4tKVD0FITkMMEFPDA02CJ7wCvr
+	 CquIzwt+HfLSIInV8pC28lC5aK4SZlfeqTWb31bGgXT58m/1WrUr9FS/ncgt+/gONTXA9
+	 uDU1EIq7MalJx6HS+f8gwYRh2UQnS9+jJ205V3v+Esphs+by45oBpYF9iS05Xlt4gGTT3
+	 UM0AQOl2hV1d6wCEe0SDZmZgYj2nWwocrUStWKZ7XNJ5B8/NIOwL+puEU1ti4tUDG1w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="b/zcosSr";
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BXY1aUhp;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.56
 Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012056.outbound.protection.outlook.com [52.101.43.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE60606A684;
-	Tue,  8 Dec 2026 00:31:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAE60606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B38CE606A68E;
+	Tue,  8 Dec 2026 00:31:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B38CE606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=b/zcosSr
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BXY1aUhp
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ag5l4j2w9xfQEPpDHBchEXQVr35ut2wmCCVcCutOkWJKMDxDfgKZkJFp7cLymQdavu02qRvqf1S8Uo96Pc5s53JDFsJhaRdzOF8r2CL11R7TiBGhCcpBlox8bE4sUATC/t34J9bgAghJw8iAA9BzcRikf2xZTlcDwb+ecclYhfugcLwPd1EOvW4EOU3rP39aQ9VnyJ6zsdjHSLhC3iO8XX+JVc3rBGktg8fxqK7rH9u5KOBkpvfGE6lVqDKohDMT3G7s8iCYJ6Rowb/U8aIxk2MucdIl5i0VwbDblLOrCYHKTVUsObAupPOKboIgOXF7rDvn1OEdI8Bvpy06EGgt2A==
+ b=HtoVfjSwhpFZiP75CKyUU1rfgO3FdQpb3Sh+cSGN8u0OeX2xMD6kDr+b0Pqtt4fMP3bdm0CqQXmpsrWRtOi/xX4ZJfQ4yfLFyJ8c2Holz9XXBUC0fxuy3aJHHNoV1/op5wB48HHv9wh8lhduYqojABRslG/D6UvT16qIy6WWF3L87nOk7JGuOpqBZJoYX64CRhxpUdgeO/Ltc2Pyc5C/HCehRf3I4laW/gOMWYW8TR7VwHgAWKKnXNhV2xEhFBFRCvoy/Hp6qxuKAxz0+Rlcr0xHNLIQt+PwpR12dafUJu2vrfqSW/7i2LRfdbTc8uuQFFYJyylCADw7zM7obOwFzQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=k81dRib//LOw/0OyRYiDipWZpu3vBJFpLeiL77UqZbM=;
- b=rtjAaX3NHPVSKEpgr/rz52Ef9L24GHNQHJcV6CfBlpw/V01zwf0wTW96jmTxRBRY2SiLwTPEWGwn32t2zp1SKzni2BjbK00KaNrVh4DH3Nz9gDDLaeY/9xc0pXROM31lwcVc8+wtoL4AscfaBOBvqGNp0WioNaVLwFhU15V/KXLjnaLlRSZgi9JIc3IUcL7YpIaA5xTidtF3NHPy72V546pjW3n3UV18A2b/JMilAAi+7O78qRA1MgVckPyyachQMn59EC7rWDnjYf9IMeIwwrIory9MXIyVaCKtcl1Nr5H6BLvGLKmaZpIlaDk9j9NJoxQtv6KXKs3wixu8i/ZsBA==
+ bh=uFGfviS1AOtzvXO+aXFmNfgUalXAQvVo8BnF4fEYVFs=;
+ b=NwecLUJ7ldHIU7SG42vUFOpH1AFhP62+pnAgs7sueHMBq5UVKGzsfVx6xQSvYNbN8s24013Lf0MOzROVQyUnvmZHjh84qH43/vsvjUcUTVd8Az1vYj9SvUP8v8yAnVjxmc80Gkk+xROcssME+RqI7ZpGy9wQME0cVBk5CcFZ8WdwIz6b0jtBSNl+XLazHOK69iKI4thku4m7kDF+x4X+nRLUVMNghdEt3eQuyGSL3jZNqEZ+tvEiNX+xxKyk4Xq0EbLmFgEqVVTQEl9jhWSY07dGuTwyDRRoL0W+s/s5X4o69VnTeDwRNvTAp57YBQ1MgwR1teY4ZGI4B8BguNzhQg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=k81dRib//LOw/0OyRYiDipWZpu3vBJFpLeiL77UqZbM=;
- b=b/zcosSr/kJwESm4Xz1+ZJ0TfICqYai3SoEm+B2blPeBpQW+OWssckhghRTwHFvFE/Dymnxv2phR+vHPJyXyTXC78nR6AlGd8iKDCwDFXmHsNme7M8wDAPdN/2NHX0sAfM8xJpvFvs+A9ZeGcJ9QaR6JPVjsgtPuyCQkLzQNPljiQ3PxoETdThtSQoTkkBHgxn1v1S3h8PWpn4PtoYuIba2JMKRwgVw+QUTSJE74T1nfbLRX2Nk4kYwr7d7YHTNmEQKR8S+0CC0HuBChPnAVUGflLtiVpqqJkZIMepG4EpGDWvsuUr3Av/ELLECkAwEiv3D534kpKjB0YKKvf93lNw==
+ bh=uFGfviS1AOtzvXO+aXFmNfgUalXAQvVo8BnF4fEYVFs=;
+ b=BXY1aUhpVxHCwCfxf6Eez+cJLSWwji1kgda9LM67AgOex3XGG61Y8kaBUWoowpWq7aRYL+zL6baR5DktPE/t336n0Ion87UAj0ua1b1UihiBwAMttCnh7YjO7uJn2WI5QhjJOD4u6PERy0ZKx4hinuX+nxmYqNg8oQBbbenz3pu0T/IliDG01jOS/h3/QqC/CiZAQQA3Hibyv68kdsN2Y1HhmgToGjj24vgjYFnvAOfKg1U2MUWlPytO+5BopDENv0eHVWIw2bF0yRMjTTIzemh5HHyQ4ho3YjVb+e61bbclj5bcmoURQDuBP3S/2a8LyCBoFknsCbvvXZ+V97RFcQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
  by PH7PR12MB6561.namprd12.prod.outlook.com (2603:10b6:510:213::12) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 00:31:21 +0000
+ 2026 00:31:22 +0000
 Received: from CH0PR12MB5089.namprd12.prod.outlook.com
  ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
  ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 00:31:21 +0000
+ 00:31:22 +0000
 From: David Cemin <dcemin@nvidia.com>
 To: hansg@kernel.org,
 	ilpo.jarvinen@linux.intel.com,
@@ -85,17 +85,17 @@ Cc: mpearson-lenovo@squebb.ca,
 	ldemarchi@nvidia.com,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 3/4] platform: lenovo: wmi-fn-keys: ignore the keyboard backlight level events
-Date: Mon,  7 Dec 2026 16:31:08 -0800
-Message-ID: <20261208003109.1218014-4-dcemin@nvidia.com>
+Subject: [PATCH v6 4/4] platform: lenovo: wmi-fn-keys: ignore all Legion keyboard backlight events
+Date: Mon,  7 Dec 2026 16:31:09 -0800
+Message-ID: <20261208003109.1218014-5-dcemin@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208003109.1218014-1-dcemin@nvidia.com>
 References: <20261203000251.1006053-1-dcemin@nvidia.com>
  <20261208003109.1218014-1-dcemin@nvidia.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SJ2PR07CA0002.namprd07.prod.outlook.com
- (2603:10b6:a03:505::25) To CH0PR12MB5089.namprd12.prod.outlook.com
+X-ClientProxiedBy: SJ0PR03CA0149.namprd03.prod.outlook.com
+ (2603:10b6:a03:33c::34) To CH0PR12MB5089.namprd12.prod.outlook.com
  (2603:10b6:610:bc::8)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
@@ -108,90 +108,111 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|PH7PR12MB6561:EE_
-X-MS-Office365-Filtering-Correlation-Id: d831a64b-e31a-4ae5-63ee-08df54c292c4
+X-MS-Office365-Filtering-Correlation-Id: bfc6e2a3-d5d7-485a-d3f9-08df54c293ab
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|4143699003|11063799006|261009223027099003|22082099003|18002099003|56012099006|261102123227099003|10067099003|261021121427099003;
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|4143699003|11063799006|6133799003|261009223027099003|22082099003|18002099003|56012099006|261102123227099003|10067099003|261026121527099003|261021123027099003|261021121427099003;
 X-Microsoft-Antispam-Message-Info:
-	MGrsyN1tTeGa0TCWBjeTwNkjvGyn/guAb1nRSumytmy4qQqNmDJVSlhvijaZJXjQfKTfEmsxU3j+U5TINhfIPBn057W2ujzMnwpturQEzcBS4CP625s2PKwVNR2dKLOSCdvMppE3m3/VqAOWhPj8t4UJTU+rPV7NTE+Y1WSwG8KTUXjBfC9TFS6gKsGvJfpTV/wj51IrUox9bsFYLPBPw7tB5RSiIGlAlQMgJSQGl56LzaKN0Hybsz33iHTTxKJraMKLTw5UANj5d04hPEHl292R0/X25VHtSMx0X/8NxFUmRES4/V7ei5PfWBRv3tgifxB22OkXKoKYtuqoAe5+s6kKQbfS9hOdcFhh5FnNVNBpBJUWwRyOFd/2ZTeCdg5JDqkH4Ic6Me8yIjNSeRTXGclSm7BSueC8rzGiCrpJyqCMUbNtx+CzHS1sP5pBs7YzqRWAWI8y/X8qoD6/fg75815tmVm8daC9pEuwG840yJKcmGgyi+gLJtnGjcEZk4vk5iTEMZetvrhVe2spUUMu61tDjpRrzrQKjoS0MSxk+TDhflrwfanLQV5yZjUIpukTW+I8Aaz0WXirJgrSRuFQcB08FtoLXeMgwR7V7++2pwg5Ms1YTmiX3YYgN7xGnmLWtELZbrOXOA60kC9uYFfOtAxIX8mAwOo5kvYHDFV4CKM=
+	+Vn5UxAnrA0bO0HuLGk/o4sa2suFEJyzO4jRqRUz6+hhWDh6qkAbwCQCVtKGer69ogTRX1spzxCvzlCrInyJ0xgPyOHknAcsRec7xiRdUNQEovVrtYepqe/QBsrhCcI5CMda659ukd4Uy6cxDcxAm8ZUgKFM0dzdxlipSF/fh5nYI1c6gtKAR+kQENs9mClw26x3OWZurt20ChQaeBdcVB6rN6P9npFzl2g/5bB+OiABT4BiAaL7TdndKcTdIvo3NgfzHds68gCAYGjcsGZD3MJGliUvVJsIGEwhr3Q69LAkkdontCbKpJ3I9PO+CNVma5ePE0QZLplWpgzf/NqgcRHEuFbhRBBJiGJnKLvNzaohP8GzNYUBZ/PXv8cCybrR0V8y4XcesXnF5fhXts3bo7/hJxaio4s3XCVJdhWNADizrYRfUVmkKq/vjGvgUjNkYIBmiq1fMdezOVyZdgTxbn5pw8eVwh/QBU16vy0B18li/wGh9PIVxOjSq4efg3LIw3PFnEub1Ka9xAe9p4OvrVqIIiySSgd8r991ThtalQ1Eq7U5h27fZ1D1kpa4JJ8/5pW2LMpU0dYtMk6K1abFdTyHOXmj5xrSnio1yt3KH3Y/ZzPK+LEd2VLBP4BPwOxLAWbEBas9RBVXv0UkQ0fAdPxmxCHxE5YBPOcBB9Qd3T4=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(10067099003)(261021121427099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(4143699003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(10067099003)(261026121527099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?tcFq7uGNEH0BEjXIE47Vy9NsCuYX937o9bOs6ygr/of/UNwTb8pgJ7K+19NU?=
- =?us-ascii?Q?7dYvGnmYrGeq9WlqpJ/dkT0JCcoomq4cmocAOYisqeKnOx10mgOM/qm1xyll?=
- =?us-ascii?Q?qmPyiC+A+4ZrpcRDhQs4uso2jRUZpbW07vx8nXlWgxWWAOju6/MOI0Q893XM?=
- =?us-ascii?Q?POaon/C79lkjcJZYOVdrcCG8ztxITN2K5StM5olpR9omwch/pj/UWvT/VnKh?=
- =?us-ascii?Q?2e011aJAlkVR6XBu853chcSfzocE174tE6zWxyTZstIOt9jQG9PZ1DIYk9lT?=
- =?us-ascii?Q?cHb8DIz97dWXkckYwE3rFH/NPBgAMBorqSSHv4yL/jisF0XmFPJIEGcXAfyD?=
- =?us-ascii?Q?2y65SGauiaBBmxBJljEEGpe1tS8XBvpYPV+FyInezb1Iv+1sPlf4lkG3oJVW?=
- =?us-ascii?Q?oz15wK7EninOJNuORIzLGOaqGhZ+61RdWg9RXHZPwrugrtFZ9EPa2UIUoraW?=
- =?us-ascii?Q?U7o+l5hrl/lXcnQOXm4UixE5gQQ42DFutNGKXp7Ly8eZhwDUvNU99GG93Z2E?=
- =?us-ascii?Q?gpTI4a2bEiLvt3x25UK7l1KmrkBAa8DPaPuGZAXA0uXr5qDhdf7TMs+/Jr+0?=
- =?us-ascii?Q?LCHYu9IL54TPgjBPrMw15JPz1Yfo5YRW0cwuwRZxQX3YJRGXfA0WUVe0d2ej?=
- =?us-ascii?Q?imByKFlNrqUevJeSc4odwzIYHf9fsOnI+je2AKu55+KeXfS9LLcoJkGVX5Nm?=
- =?us-ascii?Q?wr8o7XCieDI4FuChk89d5ps7ZfsWVnSTP9Pw1oeGgtws0Hs1ESRTr2sMcmxU?=
- =?us-ascii?Q?vG6GRSIYEqPndfZmuNyfhifbGAphJTRko+0dV7kXpFJmhxw18QQukRFkvlc+?=
- =?us-ascii?Q?gx77g3bDpwNuhsNYvYm/vUDfHkgyidiynHYJcZoQfm8EWJvCv8e3O1dt4ppo?=
- =?us-ascii?Q?5TI1zt6gaF0c3bzVttpxxXboCqumSZOX+v5jePmoBxkjQ/1h5XpR2dGz/EUh?=
- =?us-ascii?Q?K+Ayp5kV49kAzpzvDTxGN3iHh/liUk5TQ+WDn/EBijwFmNDj8AbA95Cetn6U?=
- =?us-ascii?Q?NY4JaDn3viWZ3hBKN9/hmUgX+hZmPuaWMcaHLXP1pC8p8NqZQfWpMNeU47Gc?=
- =?us-ascii?Q?Q89d3tQpWOxNg1FJtu0yxzr/ibjujoEahCT78pa/wVsd1oT5+XQNDbKGfeg3?=
- =?us-ascii?Q?BvWvijs2qA0lG0g44z4XYSVGFrSSoicbfpHLSjyyw/GtGTSO0OrtfjLeUw5Z?=
- =?us-ascii?Q?pUJF74F+y1nzSoi5JgHA/GK3kcU2niN+WOAurdsyBfLoNHyls/wkSNXQSNQ4?=
- =?us-ascii?Q?ZmLGMTG1E+fo2L9cuhUg3fWstVAVpWIsnYOltXImQCyq8lmHNw5Qivj92EOn?=
- =?us-ascii?Q?w+IMks0TL1qkxH+JJjNuYFIGIPBiyudDWvMGopFZsI25dXtMTvfbiwmSz62w?=
- =?us-ascii?Q?7hdZVjzcgls1hs9GYK+rqNmHr1o+2FLWsXEoo1u5DDk3q25HM4XQcypH3ZtO?=
- =?us-ascii?Q?9U9Y+zZQyR8zlgU5Ynk/qkkWVoenG5RAP4DUohX6tv0EdmRlDDBud9TtnztG?=
- =?us-ascii?Q?RxwDGtHBcxm9OsuHpYPbrIA3MXJ1B4KCirg2NIivsybOSpBzIug3wFpjIWMn?=
- =?us-ascii?Q?Nw/p+Auh5rVNldz1Tu7v6wwC+oArr+ZX1LOK012BNHCYvgnBEHGq0IhUooeN?=
- =?us-ascii?Q?x8/nrZn946Xh8F+XglZYLtawc+pJiT4/mGm3rbY9jXffh9D+trZrzJ66dvPr?=
- =?us-ascii?Q?IdTK3swMbUcKZwiZYW7CO8pZ1ABWD9fT35qul46U7Z/1y30O4SVp/Xqw117E?=
- =?us-ascii?Q?IaRA3AxeoQ=3D=3D?=
+	=?us-ascii?Q?9nn1Ji6zJDq2fftTG9tb5Uxxx17aI7uwiF+Yz8XhiA4JEDnqbk+V6X5bJxfH?=
+ =?us-ascii?Q?DX84PEG358vZHsEs1cznFOfg1QzMWxvnaTiEUTKPW8hPOmqitXcfYdpHsGLb?=
+ =?us-ascii?Q?rMHT1Q0/V9asyn1MSsUH59N/Za1Y7N3ILL+LBkJO6EFafjB/zT/p/gzLDZBo?=
+ =?us-ascii?Q?3SzYiSLZx5IrZsl4Mg2vMSDJDncEOd6EBBFjrYVTJBx+Fjo280g9YjG8M7ag?=
+ =?us-ascii?Q?E5pOxdFB5QPjpiMU28+Mbj+bLeL2cxj4ffvbi1T68xaIQSVkrCXnomR0qnIe?=
+ =?us-ascii?Q?B7nG4Rbda3dgJ1lE4eaqApPK9qgh6+qUqk+iSY0raSdylmPktEpo5Sh5NFOK?=
+ =?us-ascii?Q?4sBvdamWY+1pK+omMUvBQZd/YvaUOXFjQULoygHXY8pMzPj/qYNY1tM8L/7C?=
+ =?us-ascii?Q?V1rbiWdPOH/jOf3+isCWGZp2T5QsZ8oeD/pbFqmkEWRX1umMi/zHVfr6S4Xx?=
+ =?us-ascii?Q?6roYySbo6hjTDShCOAfLZ/YnmfQ36tFNYawFOHC6A+LoOmBQVmW68Mg8aRm4?=
+ =?us-ascii?Q?UOwHr1CPmZHohulFJIj45Z9QjtHsZN6/nxRkiJlmv2NW9w2saaCkfjMBgXny?=
+ =?us-ascii?Q?33IaHISiYv5a6ekivTOTKedfO+spCijGCLDin/9l1Mtp3fiWBu11HEJaLt5q?=
+ =?us-ascii?Q?YXv1/BEGk5h5YbOqluHpJZ5Gv1478rnQeyQxEapZ6Tcj7S5/50tyL3q5l3/h?=
+ =?us-ascii?Q?LvLb+mdixfR8g+ScaTH3Bk9BL9JznlTWMVRv/hubvh4Y2F0GFGacT0NT6EVx?=
+ =?us-ascii?Q?4BbIl6KirUA8pR2cwpHJf6Xiy8IqAeQuKlUwzAebUvNq3ZLYvQexyYUaVcBo?=
+ =?us-ascii?Q?+VFJXgqdq78cEvsdbrjk+k9AHh1Xx5GvJrxNbA2PgH1+hcmzxEwP4TelwE2w?=
+ =?us-ascii?Q?n7f/g9AqzO6kG8tFNuzl5/u5qXRsnTuWzk0Dxwkzc//K8nXRK3ut6RJ9uL23?=
+ =?us-ascii?Q?b6CYn7l3eTHEvgcfBSvr++7BVSTAMX6aEY4tvtDGPoxgdQIlaAKGxp8LI2Hi?=
+ =?us-ascii?Q?xYQyz0t6o16R/HWM8g6rMpuuZAXfAJNgQIWwNwYT+FBGremtv5bjlqgg22LS?=
+ =?us-ascii?Q?S+w2B9s+AvPtxwVFOpTmqNHSmtIjG/6/WGn+yUEEbJlaa9Sj+FV4Erd83UHr?=
+ =?us-ascii?Q?vI0C31Bwul3O2ghd8FHL7sqJadPvZvtE+tx4rDwK5oEVVk1eJ4866XoyPexV?=
+ =?us-ascii?Q?PJUWAVlDfYfzrzA01Krn6LEUtsk2DWnWgZHCYDaggb13LHNROJaFyAUXrhDJ?=
+ =?us-ascii?Q?grvcTCfH5wlwhw4CenSSytEOFnL5255MXzSV/asYdivPP5dP/eApLtm9ewNU?=
+ =?us-ascii?Q?S1bLY5FQdbNrXPH2twHVXK+0Xc9T9UDv4cwAHh2pFvVw/lNylOmlE1N9A+z7?=
+ =?us-ascii?Q?eJqXsufIQs8j6WxrG/KtixFs5+igApq7QGlWrNi1BaewgGV58rf7K3n46Juv?=
+ =?us-ascii?Q?Je7J4EGFL0AensJ6KRFz1I6kDVW3uPLPaLEU/ky+ZKtUsNjTfTrMooLwB4LS?=
+ =?us-ascii?Q?kifQDSgH2NCNRu0f9Gs5L5vB1vE6lvUdJDCoISQe+cim7qRC8sMYFylhU4RE?=
+ =?us-ascii?Q?6jKTuV0O8RdXwWbX/ieoUKfBHHe15t+gmN07GPPK+N9W4f343AP2X9bb4y+1?=
+ =?us-ascii?Q?AjJzw9TfdfMy7MQCWFtLATO1tjPvWbixRCwGaRrzshRUrNjRDcFzd6IM2np8?=
+ =?us-ascii?Q?WslCzfSImnXDY30MeYoCg0nKTTkkFiOlBBnrFeIRbk9lfr69n836H5OKRr/5?=
+ =?us-ascii?Q?7Ob0EhaN8A=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d831a64b-e31a-4ae5-63ee-08df54c292c4
+X-MS-Exchange-CrossTenant-Network-Message-Id: bfc6e2a3-d5d7-485a-d3f9-08df54c293ab
 X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:31:17.3910
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:31:18.9066
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kj6FTh3LB3Rr5E1nifM3CNEmnaVqwkdlp2frx6ZcSYWqId/sGPCGPY7OOdW+sz+s4FW96PW/XT3/r3wBgLU/QQ==
+X-MS-Exchange-CrossTenant-UserPrincipalName: dRxhmKjZbSKGgkhCnbtWee47wvLS7lcpH4eKA8SHrArtpWXXVgQOwbjmgVkai4M5ia2Lg9xVQIxJnPzS+YHypg==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6561
 
-The Yoga 9 2-in-1 16 reports the keyboard backlight level selected with
-Fn+Space on the Fn key event GUID: 0x40 for off, 0x41 for low, 0x42 for
-high, and 0x43 was seen once while cycling. The firmware changes the
-backlight itself, so these events carry no action for the OS; add them
-as KE_IGNORE entries so they stop being logged as unknown key codes.
+On the Legion Pro 7 16AFR10H and 16IAX10H, the WMI events emitted by
+Fn+Up/Down and Fn+Space do not name a key, but encode the state that
+was reached: Fn+Up/Down report the new brightness level (0x18 off, 0x19
+low, 0x1a medium, 0x26 high), and Fn+Space reports the new lighting
+preset (0x20 to 0x25 for presets 1 to 6).
 
+Commit eb119fefaae6 ("platform/x86: ideapad-laptop: Ignore keyboard
+backlight hotkeys") ignored only 0x19, 0x1a and 0x21, so the other seven
+still reach userspace as KEY_UNKNOWN.
+
+The keyboard controller handles these keys itself and reports the
+brightness on its own HID interface, so none of these WMI events
+carries an action for the OS. Ignore all ten.
+
+Co-developed-by: Marco Giunta <marco_giunta@outlook.it>
+Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
 Reviewed-by: Rong Zhang <i@rong.moe>
 Signed-off-by: David Cemin <dcemin@nvidia.com>
 ---
- drivers/platform/lenovo/wmi-fn-keys.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/platform/lenovo/wmi-fn-keys.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/platform/lenovo/wmi-fn-keys.c b/drivers/platform/lenovo/wmi-fn-keys.c
-index 00df63e73268..2bf5c3b80eca 100644
+index 2bf5c3b80eca..ae1749e5d939 100644
 --- a/drivers/platform/lenovo/wmi-fn-keys.c
 +++ b/drivers/platform/lenovo/wmi-fn-keys.c
-@@ -83,6 +83,14 @@ static const struct key_entry lwmi_fn_keys_keymap[] = {
+@@ -79,10 +79,24 @@ static const struct key_entry lwmi_fn_keys_keymap[] = {
+ 	{ KE_IGNORE,	0x02 | LWMI_FN_KEY },
+ 	/* Esc (handled by the firmware) */
+ 	{ KE_IGNORE,	0x03 | LWMI_FN_KEY },
+-	/* Keyboard backlight down, up and effect (handled by the keyboard) */
++	/*
++	 * Legion keyboard backlight level after Fn+Up/Down, handled by the
++	 * keyboard: 0x18 off, 0x19 low, 0x1a medium, 0x26 high
++	 */
++	{ KE_IGNORE,	0x18 | LWMI_FN_KEY },
  	{ KE_IGNORE,	0x19 | LWMI_FN_KEY },
  	{ KE_IGNORE,	0x1a | LWMI_FN_KEY },
- 	{ KE_IGNORE,	0x21 | LWMI_FN_KEY },
++	{ KE_IGNORE,	0x26 | LWMI_FN_KEY },
 +	/*
-+	 * Keyboard backlight level after Fn+Space, handled by the firmware:
-+	 * 0x40 off, 0x41 low, 0x42 high
++	 * Legion keyboard lighting preset after Fn+Space, handled by the
++	 * keyboard: 0x20 to 0x25 are presets 1 to 6
 +	 */
-+	{ KE_IGNORE,	0x40 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x41 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x42 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x43 | LWMI_FN_KEY },
- 
++	{ KE_IGNORE,	0x20 | LWMI_FN_KEY },
+ 	{ KE_IGNORE,	0x21 | LWMI_FN_KEY },
++	{ KE_IGNORE,	0x22 | LWMI_FN_KEY },
++	{ KE_IGNORE,	0x23 | LWMI_FN_KEY },
++	{ KE_IGNORE,	0x24 | LWMI_FN_KEY },
++	{ KE_IGNORE,	0x25 | LWMI_FN_KEY },
  	/*
- 	 * WMI keys
+ 	 * Keyboard backlight level after Fn+Space, handled by the firmware:
+ 	 * 0x40 off, 0x41 low, 0x42 high
 -- 
 2.56.1
 
