@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732660;
-	b=rJmb9dhmzrLamWWlKdd5LESSlPQOl6HVD4nAeRcACB/0zPUm5vScsCB386gi4hDydt4m
-	 BJNPVSu8tBLpSfXWz2XHhPWegs0zJc4x/BrEULY0fNw5EhYKQs21ETXDYo3vIuNXut7JB
-	 cB0a5brYJRF8e9yzrFHg6Y1P98XD5qzQS2SPAalh/TWGKihuDZEZDmbtuRMjclkAiMUeP
-	 58lzyN6VjNUI/lsKqcajvSyDyVP2kzCz3kAhfunRL+KvZX8KGLUwk4H68el69Ouagbj9f
-	 hJbgQ7v7xO4m8r8NOkr9JyjjmPH45JF5L56UXRx5PokFM0l3llY0uTrKCYFO3Frbxxw==
+	t=1796732785;
+	b=PQAp9fx4BiskAtHW/qk4XXZHDV9XT+KY8Rz+8dXk5sobWR4LQYAdHR1oz54F2zJsuXbe
+	 XmxUaJODErdiYZPBJ7h3fD845I4jKRyc0EQsakA0S0qfY5ktXsavQ7xT6NN5d1jPPxYoD
+	 Gs4e3mLh3r1MhbagJcgO0tSqcZJRt5iqQIlBngzXXCdwqvtWR4YyZUxEqv+NA4rGMf4NJ
+	 jfDteeU1b2RT8S/dHeg2k6LF2LiZwk+0PriUyMKCF7O6liwXJfb/ODB16S7mryjA8r6ev
+	 LIPBp34C0RrO0KW9ISx3ZSzs9fqjlB2JOqgV0ISOYhFLjWxWwmesF2EByNDrUVckBEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732660;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fvz65Dh0R1+szAO1Uk6pb2cXsZS1OS50mDQOaVx1sGw=;
-	b=Nq/7R8MKEZTNLgi0/F0GF7Oy9h0lIXEExIp/dg2vHDkb1BsLLQzaVDGQC9cAwiIE84lm
-	 2FZhWGrb59Qqx1ZDj+GkggOYxUJbQT34y02fAlBtrUZE8wlqMvjpB08ePH/ZSpGXLZTw9
-	 HTUvJ4/eG6BrW/HBU9LKIIdi0xszNANUQzg79wo3g/uuG9MwkP91O6iavIti7bY1I2Sfb
-	 dmmKKN4OJ7TUHlb6CQ+JDSVWDGs1n4akn4JULgUA95IFCnI++T1Bb3Sjz2syVy6ry1c5a
-	 hN/lZjlQEUL6A7QH+NcwBDchMqTULzMQCOBWFQBCMIXKQOSYzbT56+At/aaipfF/tCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732785;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VN8py3FXFRubutVyr7kEdkFeRGmVeXQCHH6MXbcJa8w=;
+	b=GImWYvxE+aisyv/7dL1b7hAvZdg/2tP7vQmT9GtrTUdd/LiuUAm6SWaDr8C32/QPPbSm
+	 YuPnBBwj+k//kYDa2F6nc5mqFSnT+5Fp/JOTN/Bx3fFujjXzNDPf0IE5GP9imAh3tGZo7
+	 ELBmAagEWEy6INamPXqytWZJHYq5ldoNjIY+U1XaRzrUbKA2yKmFa0yexG4WTR4rJcfCJ
+	 BL/awxOudPs1uD03tX7XvP6Lm8DSwnsWquznvPveF45SFHQYzYyKrsk9r27wjElXAqgVm
+	 +/V/TlDb+sGPpWQ/CK7H/8TlJSb71Dxyv5xiiJ9INNvzLvhD4JD91gtKz9qOFyNZ3Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hzkYlJ/g";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNGjhQyu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A87606A684;
-	Tue,  8 Dec 2026 12:24:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCBB7606A32D;
+	Tue,  8 Dec 2026 12:26:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzkYlJ/g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7D71F00A1A;
-	Tue,  8 Dec 2026 12:24:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNGjhQyu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66AF41F00A11;
+	Tue,  8 Dec 2026 12:26:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796732660;
-	bh=fvz65Dh0R1+szAO1Uk6pb2cXsZS1OS50mDQOaVx1sGw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hzkYlJ/g/p3iqDPpVc0JhgoQI6fCKKqaFb21rHnOl9oAOSdmCBeVFvpg3yPE/fa5X
-	 3D3afPlTNWRrnc5Gg8uKENnSD7F6Q2rH1NkKIUlEM/OVgmKzofNWB3ZacHc3FiAKAU
-	 enCiDb+kFJGtb+xna1uvJNHBETv+ievnz5oqnyKLy8j0V1RyMixjRz93DNOcuBF+5i
-	 MrxDjTga2gKak720lZQprgjQU+FSCbp8dEDJsTYOZl2Q0TQBohttai/Rw0ni7s+r87
-	 sgTDlzvZOfJ5/+3QItKm4jBoWnNfwcDLNYLfduY2BY4IiLQWtXstjBKt9lm6HiHfrt
-	 FAgVs1Fp1XLDg==
+	s=k20260515; t=1796732785;
+	bh=VN8py3FXFRubutVyr7kEdkFeRGmVeXQCHH6MXbcJa8w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lNGjhQyuZH+KrSgvTjTEiH1RZuDtUEkXGW2kiwpIb5GI4a/vwEx/Jv0h0tOvdQ+wY
+	 3yYVS9yH9JZ54OMC9v5E02RWYkazjLD8R4Yq7HTwpWSYApoCWXkgidtr3ucmYOOC46
+	 S0/jIkZhC1L24ePEC3mBY8qAj2Ek/dWiYfCgEISZLFkW9Iq7oINUmWeaxFrHhC+vjG
+	 lc+PBb03/UoAS9so9f7rT9ypcEWfvGPFNCX/MJc6la0g89qBdXIzvh3XHEbqcWBjUh
+	 YmOpGEIn/n9oB96h33MMrJqxWdxw2coDpqhLCQmWbKs8nZZk5PKgQRJXxXupo1Iz/8
+	 YMvPeweuv66qA==
+Date: Tue, 8 Dec 2026 12:26:22 +0000
 From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
-	Xi Pardee <xi.pardee@linux.intel.com>,
+To: Xi Pardee <xi.pardee@linux.intel.com>
+Cc: Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
 	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>
-Cc: tzungbi@kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	tfiga@chromium.org,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-Subject: [PATCH v5 3/3] platform/x86/intel/pmc: Disable ACPI PM timer during suspend on Panther Lake
-Date: Tue,  8 Dec 2026 12:22:18 +0000
-Message-ID: <20261208122218.1180301-4-tzungbi@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208122218.1180301-1-tzungbi@kernel.org>
-References: <20261208122218.1180301-1-tzungbi@kernel.org>
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+	tfiga@chromium.org
+Subject: Re: [PATCH v4 2/3] platform/x86/intel/pmc: Support disabling ACPI PM
+ timer during suspend
+Message-ID: <axf3boMKRlEYi3Bh@google.com>
+References: <20261119030117.3943303-1-tzungbi@kernel.org>
+ <20261119030117.3943303-3-tzungbi@kernel.org>
+ <9f01ed76-9836-4312-a415-b277ad8890c7@linux.intel.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -66,54 +62,24 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9f01ed76-9836-4312-a415-b277ad8890c7@linux.intel.com>
 
-When the ACPI PM timer is enabled by firmware on Panther Lake to drive
-wdat_wdt, leaving it running during s2idle prevents S0i2.2 entry
-(staying in S0i2.1).
+On Mon, Dec 07, 2026 at 04:51:48PM -0800, Xi Pardee wrote:
+> > @@ -1994,6 +2032,11 @@ static int pmc_core_probe(struct platform_device *pdev)
+> >   static void pmc_core_remove(struct platform_device *pdev)
+> >   {
+> >   	struct pmc_dev *pmcdev = platform_get_drvdata(pdev);
+> > +
+> > +	if (IS_ENABLED(CONFIG_X86_PM_TIMER) &&
+> > +	    pmcdev->pmcs[PMC_IDX_MAIN]->map->acpi_pm_tmr_ctl_offset)
+> > +		acpi_pmtmr_unregister_suspend_resume_callback();
+> > +
+> 
+> Could you please add a check to the pointer before dereference
+> pmcs[PMC_IDX_MAIN]? Thanks!
 
-Populate acpi_pm_tmr_ctl_offset (PWRMBASE + 0x18fc) and
-acpi_pm_tmr_disable_bit (BIT(1)) in ptl_pcdp_reg_map to disable the
-timer during suspend.
+Ack, fixed in v5[1].
 
-Tested on a Panther Lake Android desktop device (coreboot with
-CONFIG_USE_PM_ACPI_TIMER=y, kernel 6.18, wdat_wdt not active):
-
-- CONFIG_X86_PM_TIMER=n:
-  - Without patch: S0i2.1: 100.00% (345,382 ms), S0i2.2: 0.00% (0 ms)
-  - With patch:    S0i2.1: 0.00% (11 ms), S0i2.2: 99.99% (343,699 ms)
-- CONFIG_X86_PM_TIMER=y, CONFIG_PROVE_LOCKING=y:
-  - available_clocksource: tsc acpi_pm
-  - Without patch: S0i2.1: 100.00% (345,618 ms), S0i2.2: 0.00% (0 ms)
-  - With patch:    S0i2.1: 0.00% (8 ms), S0i2.2: 100.00% (347,827 ms)
-  No lockdep, wait-context, or clocksource warnings in dmesg.
-
-Signed-off-by: Tzung-Bi Shih <tzungbi@kernel.org>
----
-v5:
-- Add s2idle residency results with CONFIG_X86_PM_TIMER=y and
-  CONFIG_PROVE_LOCKING=y.
-
-v4: https://lore.kernel.org/all/20261119030117.3943303-4-tzungbi@kernel.org
-- Reduce to ptl_pcdp_reg_map opt-in using the common helper from patch 2.
-- Add S0i2.1/S0i2.2 residency results to the commit message.
----
- drivers/platform/x86/intel/pmc/ptl.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/platform/x86/intel/pmc/ptl.c b/drivers/platform/x86/intel/pmc/ptl.c
-index a7d5d4f77934..a38b099679b3 100644
---- a/drivers/platform/x86/intel/pmc/ptl.c
-+++ b/drivers/platform/x86/intel/pmc/ptl.c
-@@ -529,6 +529,8 @@ static const struct pmc_reg_map ptl_pcdp_reg_map = {
- 	.num_s0ix_blocker = PTL_NUM_S0IX_BLOCKER,
- 	.blocker_req_offset = PTL_BLK_REQ_OFFSET,
- 	.lpm_req_guid = PCDP_LPM_REQ_GUID,
-+	.acpi_pm_tmr_ctl_offset = ACPI_TMR_CTL_OFFSET,
-+	.acpi_pm_tmr_disable_bit = ACPI_TIM_DIS,
- };
- 
- static struct pmc_info ptl_pmc_info_list[] = {
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+[1] https://lore.kernel.org/all/20261208122218.1180301-3-tzungbi@kernel.org
