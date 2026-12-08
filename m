@@ -1,80 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796733092;
-	b=E2PZtrkMSJKdcptT+tfywXCZNJx1QdFZ3kgDgKdOwar6k3Rl7l85nTmhXVmkCXZnc15X
-	 seh3PuYeCUsIkg53x7EcS87bSTDc7Htt68CM+knQNSlZQ56u4wSKzmFfwu+Io5njE23LO
-	 TctzqyNKPc3cOovFL2SpSHt0LefsU+hwUVYQoQVK4nOX7EeQRqi4yupPLiyVahPsTRE5W
-	 GzcqFlHduS2eZWj16dT1ZL6sDJHVDa8+2p+ulCypt2NjcGkU3spabEe2oWbl+MZTQKmnB
-	 cufUzGJu/gW0SalWFUeiQY127IhF0H5xyFyGJCGysBvovtTabB41bBFq9zGuxoWZtjw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733092;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=oWZEQ3jYFDdFQpOOh16Kk+KSUZMAy3/rYUC/8yk5Nlg=;
-	b=hREm7lWEwMBfuvgL+pbU8+uzE2Tc3BR6okrAKX1H+A7Fr0lfXNehPyki8crQT3t2F29V
-	 8gTi3LVifOiW8cVFvYes8eLf3AYeq8kC50P0Eep38s/01yqb+QQVs6T9cjFDOdz25oNo3
-	 XuF/cjF/mThrTCPch1aw4Rl6s+g0YlexlTFAeieItDGaJ+k8/3OOBNpJ31Z3yIv/tfqjv
-	 hnDTJ8v5q2ajxsdVvXX1p3B3arNaz6CjSHcagecOJylwRa4G/bA2dSVoRyi4V2ndQFs+f
-	 mxdx9S8lYJ3XnGZVI4zCgKsme9OTpnKk+2VkMsMqTqUFyDq7Fp1PiOJu7AZbd7zpt8g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=GSyDvCEN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
-Received: from sender6-op-o12.zoho.com (sender6-op-o12.zoho.com [165.173.180.12])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796733130;
+	b=YgGJ+geK5OVl9UzrClmByIfS9wZppnJSk7YbykO5w+zZgw3YH3mdcCH1LQdA6h0wTAgm
+	 lurzlYmaWPTwQW8G3/5FXLilwStNAoKFdR/6l3OhilZfpgJjfPV+9e2ySvHNBT6yDC6Jz
+	 fuTsLsUdTNwRYXulszmx+6udObk6QmEwN56aLscfPi/vJpzb4GI4z2lRznoVjaSvori4f
+	 bxrASYYLshMQGyncQgl2IonTEclQjBJNTU7qMNBxsP65kVEogg8CnjLcrDhXAC200s9/Q
+	 8EmoA8KtdUNWjez2FX38wk0msQUJ4o9ucg2JsAwcAyoh7ZRN3gf5T6Q9yw9GkI1uCfQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733130;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ppEjgwAQ36cvzq3+yX6gmu+yhjKgLODa9V6IJCJ90NE=;
+	b=mnFkBgtnvrcOGITGC/VdPYFT51FrzMAI3IARgLOYukx5h1F8i+1Q/URC33picVRVM+QX
+	 rIc/Pn2NmwAKuPJpjLoqjnqZkAL2IOzU5gev1TKiLbipECeAsT3BD4zAkUOc6Emjj9HFw
+	 q/AFzfAYxJU0kDo+uoxtXa6Pbjl7Jh8AJxxtYBE8dNSSMFNrqxf0kE2wSne/dU1Frdwtj
+	 QK5kpvIEGTsnVe29Cq5rj3knBwB08K99B5suXaF57mTe/2D5vnBt0adCuRsvSi92nqFRX
+	 yhg6cUyAYaxlouMmmpj+xV4xl1q5ic9teBKuAUxz5cC26NJFmngUjEOstHxi1jxm/GA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6PVQxoW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA6B606A31D;
-	Tue,  8 Dec 2026 12:31:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA6B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51503606A31D;
+	Tue,  8 Dec 2026 12:32:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=GSyDvCEN
-ARC-Seal: i=1; a=rsa-sha256; t=1796733064; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=SzM8+gQmHQtwraIKgfsMCF7123UU/nXMzO/Nfb+72yo33h50kkk/2fpW9Yx4IBq5ewYWjRiIcyHaPn3vPSSC2uFthww+15U8QAkMRjY/3kPec4ufijHX12lIXv2vcyGqyN7gYk+JV8nfaNGOTSveLBf5ZihnG1ak1aNY2IKb/yk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796733064; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=oWZEQ3jYFDdFQpOOh16Kk+KSUZMAy3/rYUC/8yk5Nlg=; 
-	b=mCMRLSPk5xcFGMcZXC2D7E7p8Se3BlVrscDsCMJIsFGOVD6MVzfHD/gY9U5BQkvtdT1a7Ir6fgOYPpvjgbepguEVWOSLcwR7ujdqmmefB3KHymug6s3SOXhO1MYELsqiU1FaT6YWuc/e8wwsywPj4Vn5RT9pxF+9aiqs3NjgepA=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=GSyDvCENclOMyPBk/hc0rBcaN/X1+TVZC09OCGJAqe58tuhdwCuxJIo1lN+3oQfSA5wlHjxrMWuhOyBfyc3vQDfZO3bKr/N6ENUiI3RUqByzDk/kJovQfpG6mQn/3CgVGZo43AsDMFLEBgEC5wndBkgBcJsMcIoMfd7V5HyTdrABd4RO6wJ8dbu1ziJrADaRR1X9649FB6LjPdYGH6YKs1xEG/+oQreM1IFCtw6boPRqtNC4vsFGQSmbiWgyt5Zwq24Rsw1Sj3oL3ELLosRrEIOUBsdYNS82H/qEX8lrlY103qtAa9TMNk6YtnlaY8hrteovZIRLjAkRaryGaCkWMQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=oWZEQ3jYFDdFQpOOh16Kk+KSUZMAy3/rYUC/8yk5Nlg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179673306070643.15377352535779;
-	Tue, 8 Dec 2026 04:31:00 -0800 (PST)
-Message-ID: <5b83cbc277691ce9c317caa25f9d0d9c46135b89.camel@rong.moe>
-Subject: Re: [PATCH 1/3] leds: class: Refuse sysfs writes once
- unregistration has started
-From: Rong Zhang <i@rong.moe>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Jiri
- Kosina <jikos@kernel.org>,  Benjamin Tissoires	 <bentiss@kernel.org>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
- <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, David Lee
- <david.lee@trailofbits.com>, James Ye <jye836@gmail.com>, Armin Wolf	
- <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
- <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
-	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-In-Reply-To: <20261207210156.3639516-5-aambrozewicz@nvidia.com>
-References: <20260709101210.104975-1-david.lee@trailofbits.com>
-	 <20260709103011.60FE51F000E9@smtp.kernel.org>
-	 <20260723112813.GA3363113@google.com>
-	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
-	 <20261207-leds-unregister-v1-1-aambrozewicz@nvidia.com>
-	 <fe88a6272ccc455e74f957fda74ba1e0fcaf70f3.camel@rong.moe>
-	 <20261207210156.3639516-5-aambrozewicz@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 20:25:50 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6PVQxoW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA8CF1F0092B;
+	Tue,  8 Dec 2026 12:32:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796733130;
+	bh=ppEjgwAQ36cvzq3+yX6gmu+yhjKgLODa9V6IJCJ90NE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=L6PVQxoWKJKDx75gzH1asKPiOOFfAZn2+VLVWc3tK7QYZFKEd4o5WjaRYfaDfhEiH
+	 6zf+jLltlaM34hA0XL7cR+yRLwZFpLpra/Bsm2QHIGYmJc9YmlMJ0AZYEQSi9ze6ut
+	 u6zlhiwdUn3GyTFhDELMgW/ddujly7RXVGaMAGYWv1uy6yDr8xe4IpYUD0Y7pbOWOO
+	 vxWm+W61puRrh3L4GIcQVdSNl+dyu/WEq4czySY/36m4KA9n5b9TswmJ0xBcCdxLUS
+	 TjTsI7b1umRJj5J7lm7nrCPCkZ4WDFoLtXONHZPreE7hPXptXmJJl3B3BppuJeEUaZ
+	 70JAFOzrcBsPw==
+Date: Tue, 8 Dec 2026 12:32:07 +0000
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Xi Pardee <xi.pardee@linux.intel.com>
+Cc: Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	"Wysocki, Rafael J" <rafael.j.wysocki@intel.com>,
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+	tfiga@chromium.org
+Subject: Re: [PATCH v4 0/3] platform/x86/intel/pmc: Disable ACPI PM timer
+ during suspend on PTL
+Message-ID: <axf4x2mHD5PF5oQ9@google.com>
+References: <20261119030117.3943303-1-tzungbi@kernel.org>
+ <eb6167ad-796f-4867-8ce9-c5a7494e4eaa@linux.intel.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,45 +62,31 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <eb6167ad-796f-4867-8ce9-c5a7494e4eaa@linux.intel.com>
 
-Hi Adrian,
+On Mon, Dec 07, 2026 at 04:57:12PM -0800, Xi Pardee wrote:
+> Since the series adds a hook to the ACPI PM timer clocksource suspend/resume
+> path and touches include/linux/acpi_pmtmr.h, please Cc Rafael (added here),
+> who may have other suggestions, and the clocksource maintainers on the next
+> version. scripts/get_maintainer.pl on each patch will give you the full
+> list.
 
-On Mon, 2026-12-07 at 22:01 +0100, Adrian Ambrozewicz wrote:
-> Hi Rong,
->=20
-> On Tue, Dec 08, 2026 at 12:20:49AM +0800, Rong Zhang wrote:
-> > This can be simplified with scoped_guard(), i.e.,
-> >=20
-> > =09scoped_guard(mutex, &led_cdev->led_access) {
-> > #ifdef CONFIG_LEDS_TRIGGERS
-> > =09=09scoped_guard(rwsem_write, &led_cdev->trigger_lock)
-> > #endif
-> > =09=09=09led_cdev->flags |=3D LED_UNREGISTERING;
-> > =09}
->=20
-> Thanks, that is much shorter. For v2 I plan to use a close variant:
->=20
-> =09scoped_guard(mutex, &led_cdev->led_access) {
-> #ifdef CONFIG_LEDS_TRIGGERS
-> =09=09guard(rwsem_write)(&led_cdev->trigger_lock);
-> #endif
-> =09=09led_cdev->flags |=3D LED_UNREGISTERING;
-> =09}
->=20
-> so that the #ifdef wraps a whole statement rather than the head of one,
-> as the scoped_guard() calls under an #ifdef elsewhere in the tree do
-> (e.g. sound/core/ump.c).
+Realized why v4 didn't send to clocksource maintainers as the series only
+changes a header include/linux/acpi_pmtmr.h.
 
-Yeah, your variant is indeed neater than mine.
+$ ./scripts/get_maintainer.pl include/linux/acpi_pmtmr.h 
+"Rafael J. Wysocki" <rafael.j.wysocki@intel.com> (commit_signer:1/1=100%)
+Randy Dunlap <rdunlap@infradead.org> (commit_signer:1/1=100%,authored:1/1=100%,added_lines:6/6=100%,removed_lines:4/4=100%)
+linux-kernel@vger.kernel.org (open list)
 
-With this:
+$ ./scripts/get_maintainer.pl drivers/clocksource/
+Daniel Lezcano <daniel.lezcano@kernel.org> (maintainer:CLOCKSOURCE, CLOCKEVENT DRIVERS)
+Thomas Gleixner <tglx@kernel.org> (maintainer:CLOCKSOURCE, CLOCKEVENT DRIVERS)
+linux-kernel@vger.kernel.org (open list:CLOCKSOURCE, CLOCKEVENT DRIVERS)
+CLOCKSOURCE, CLOCKEVENT DRIVERS status: Supported
 
-   Reviewed-by: Rong Zhang <i@rong.moe>
+Also sent v5[1] to clocksource maintainers.
 
-Thanks,
-Rong
-
->=20
-> Adrian
+[1] https://lore.kernel.org/all/20261208122218.1180301-1-tzungbi@kernel.org
