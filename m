@@ -1,107 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.7
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796711516;
-	b=SO4dI36OhjYX4LhgMoTlfsPoFf7cfd2w+S/OkFh6E5v1PTRUxtuf56HMpqId5JaXt5Vo
-	 AvQdmbjmZEyMm4sPEokTapEiy4Dc6QsPcnZT7ttRuTQp2Al0REH/WprYqjUD+LTmsE1zK
-	 vUnAL2ym/CyLLNzG4CROeQpuXC2YBmcurIwDUq18Y9U78nAp8zWB6dzWmhdqdToITyQiM
-	 wlMheMeTLg0eCW4CYpsRnJ+7u7tqEcAKU9OEGCqjCyuCrcVyy2npk4Q6P+olgVidjqvhr
-	 9Z6QO4eGs50ggTVQhxpWsmrzKic8mk7zu+/xvPvPCvKtoyv5Jw6SUHTWuDFIbuClDuQ==
+	t=1796717682;
+	b=XoHm5u5nPGxBA0r/TaEkBR38UY6nCVvTy0jv25hIb7LkTKUfy+Wfp/hOXGr3eQ5yPkJx
+	 oAfBjS0Z8HtdtuUrfg6FKwG2Q0fG5e1QJh3MzezR7q6Eb4N+HMDA/qM2EWPUKPLQcIhkt
+	 KMuyxGNs5teHdcxyQKgh8y9moFMgAxbMg5W8EYGnnCmysEg4KQpmV0CC14sPGFmB2pcDY
+	 X5u3En9IiTidyimzHUKVzMDVWJdH991SRDavzO6y5TX6OPWSoqxre5LOOMj8iFSThx4Bo
+	 YA/mHny7P8lCx164RSCfxqLZygfZp9pk9QV8PcVBBUlPq2yGd70QCDWczPn5jws67KQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711516;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0H3CRWC354jHv8oN8Rit4ynFF/do9ID/gZrw3CK7JaI=;
-	b=mnaAqV74Vch6bQh6FZh5XCPsJ/jzohtuNyxu7Y1gQIXodU5mXoYJTxkMmyVlG4AZzoIp
-	 oJKpEfEQ6dSC1CaYkb8BmsUMq9lD8ddENljCPjMLEhNGqLnpRUmQl8z9cL7dWXFJwYk5/
-	 STE+Cq8TfQR2tJhkhrzvRAEaF6KaJ+TX8dSsaOtCopXQp97bpiOz7FcLOOv//fWVpR+Yq
-	 2tS9w+3w8oqV7OTE/blwDJJ1Ow8LkJ4nU93Wa8SRy5/iCPoWu40ESbgRZGHWwmsaaefEc
-	 n/vA5Hou/twM3essinSO7jWu+ZaJafR4s6BJ2m84YhwejEGwmmbjlsjLS7LhSdbQdjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717682;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Jy9KHziggeQ9hIaWWSl0ZNLxcFUxLVj1DjREjD1GC80=;
+	b=iydINuRATyGavihbu/mffSJzXnUalYQh9HvRGvJJRrs11yaPjw50Vzi7of41ySMoLaRn
+	 BZVJPiUHIf4FAP3uutT5ADsXLneYQ7Ncu9Zi4TRNoBCepz0anL35vNOEQMz+EpHCluudU
+	 cwxtLOm8f6wcv05fjjqTnSeL++3cIPnUQG22MOY0ls5Swr0n8+dxDJ/d/Uf3GcIum5WjO
+	 T4qqkvuH9g256AOeU+MkA9Q1ZssHyW4cRdm6UKXnp9HE0lnbcmJaKdf0dvWaAQh9Jkupy
+	 GNEbiDaXJ/NI8J2AUCP94WqbQVM7qgDyTWYAXThDZQV1v0im0TSS+bwbHwF4eF1/BXA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=CksUv+Zy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.7
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013007.outbound.protection.outlook.com [40.93.196.7])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWnfdiCb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A44AC606A31D;
-	Tue,  8 Dec 2026 06:31:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A44AC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0790606A31D;
+	Tue,  8 Dec 2026 08:14:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=CksUv+Zy
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=k/ILT1rNe/Ym+BpoTsQZjfjLAVwldC2oAqeXELSRCOYyKHUl9nVNQJ80qSBmcW9Y2+Zvd+DVq8d4gOylUgyLwIdxjvfDMlKmfTbYemGEVDn+uhGvDC+Zx1uWF7Ge0UA/H60Fok0bryePOkdt5y8gp8o8lo8S2Rotpfh79p/R4cWGryG0nlJjO8GdRP8mLrjLbZVkGdu5Yhx/FPgr+DOjyoLLV4Epxui5V5e19oGz1XKw4gOHgwtskX2nhemjyDz9Mo7jHzTvQ0NCBO7joBs7nTEMp8YnV0q04l0nzz33xMhp1XkbGS3epcEOroJXW9SrtFULvJW0SGrFJcEVmlsnfg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0H3CRWC354jHv8oN8Rit4ynFF/do9ID/gZrw3CK7JaI=;
- b=DPydxZfKZJsJ7NwnIXxCLkb0+hppqa+oQaX/Ym/Ff9y/nmR6PyddPe3NTODLqbeY3fwZNE/I7wjI1sce4wyvsKQJcNsDhe+jmTfqPMx/LEGV37stm/LeoPq7IhAMwFdqUwxj/+d6nRb/9IWLaZcqemGgVXGPiEOz6BBOIwAVsJETjDH143PZZ6wk+1W+KlD9fSDzm0rHNSg8UbPZLMMPVvUNtC07H9DcLKkzC7KVjc44R0IJWDCL/7TKef4BXGeaYFUsUTYMZMIYhydqkEJRYsImiEgFH4Veur+IMfUmeAK8CTp0rqC5mEhZbKzVT6OVop4VcI57W45m5qybMFiBLA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0H3CRWC354jHv8oN8Rit4ynFF/do9ID/gZrw3CK7JaI=;
- b=CksUv+ZygRAZ3pXJuqgqDWL1mjvl0SXlsxfTJGSyxWE5T3WQaUDFNil+ll0jHpCUT1HDTa2FSjh4A10cvuuCeTAfQJRg4V8t5QTI4OCMiUE/H6b5zbLL8uWFHAINT/0zUACuJGEeBVwrsb/lQahQMvzc4lzmRIK/y9taC+zKjHc=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from IA4PR12MB663679.namprd12.prod.outlook.com
- (2603:10b6:207:12d::18) by CY8PR12MB7266.namprd12.prod.outlook.com
- (2603:10b6:930:56::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 06:31:51 +0000
-Received: from IA4PR12MB663679.namprd12.prod.outlook.com
- ([fe80::ef2:e849:3d0c:c6af]) by IA4PR12MB663679.namprd12.prod.outlook.com
- ([fe80::ef2:e849:3d0c:c6af%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 06:31:51 +0000
-Message-ID: <a6b48f07-d00a-4e53-9536-86945f9eecd0@amd.com>
-Date: Tue, 8 Dec 2026 14:31:42 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 2/3] platform/x86: amd_isp4: add the OV13B10
- (OMNI13B1) board configuration
-To: Seifelden Abdelmonem <saif.elden.hatim@gmail.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Mario Limonciello <superm1@kernel.org>,
- Alex Deucher <alexander.deucher@amd.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Nirujogi Pratap <pratap.nirujogi@amd.com>,
- Benjamin Chan <benjamin.chan@amd.com>, King Li <King.Li@amd.com>,
- Caspar Adriani <caspar.adriani@proton.me>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Arec Kao <arec.kao@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- platform-driver-x86@vger.kernel.org, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261103155313.114347-1-saif.elden.hatim@gmail.com>
- <20261103155313.114347-3-saif.elden.hatim@gmail.com>
- <aw84eTXIVXvRtVKy@kekkonen.localdomain>
- <20261206092859.29516-1-saif.elden.hatim@gmail.com>
-Content-Language: en-US
-From: Bin Du <Bin.Du@amd.com>
-In-Reply-To: <20261206092859.29516-1-saif.elden.hatim@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SI2P153CA0012.APCP153.PROD.OUTLOOK.COM
- (2603:1096:4:140::15) To IA4PR12MB663679.namprd12.prod.outlook.com
- (2603:10b6:207:12d::18)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWnfdiCb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796717682;
+	b=Dsxte+UbTTnTQg7ze16Fdyu4bh+0dUThTPApf669SsvY0pCbCweEZBPnF2NfRKzzg3ZG
+	 xD2os48QnoxlJOKmla144ClqY1PM4fcfuK1S1HZ311aoprQwAihbI35NC+hSY2iRcYS/Q
+	 PPTEgDE5wjxqqEqvTryX5qAaOjtKRIEEO24ga9pwTiLHmAkcmtTNhqrGUwoSaPcKLdhsd
+	 RS/Zdxs61lrJtjkNBBKYSjuHd1fKCzUov4F7atk0WqXhH6aWuhXVn8NrKmPeLg6HDVNtH
+	 wUrqDMInnRjSWPZugIs0sbDh1qxcUOM+XyvWBwVEMiU6IQ92+pMIamyqS/uROQemDHA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796717682;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Jy9KHziggeQ9hIaWWSl0ZNLxcFUxLVj1DjREjD1GC80=;
+	b=oze06XoWIIWwzCxXBBMX9TkFGN5iHk3WcWnokfZzNXAr9EBnqkFPz3F2SIVfCA09sQ6w
+	 Wp6uJMYo8d5H1O+xPIhxJbLjzV5OWRyZw1eDYkWVB/j4eHg4KpZ3/bmsmsn9FsMRyZLVp
+	 10L/J6EF8tt8o90RaB/ExGWNf3qPWeK64CS4tWKdS29FeW9dvNpRxxLoZ9WiwtzsFuASU
+	 X9nZ4L61Tme1duWiL7wJHmtrc9eZovynDIHK0diB6z+Hvb7azhvcsfOwv8AGja4trr8vo
+	 mUSBBUGbe0SC91u05iRkFpGJruWyYIFy+jOVGQeC6iClDX4MDxIYgxJ200Q6SKknkZQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id DAB571F0092B;
+	Tue,  8 Dec 2026 08:14:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796717682;
+	bh=Jy9KHziggeQ9hIaWWSl0ZNLxcFUxLVj1DjREjD1GC80=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=SWnfdiCbAQMhuUCsJqRC+6shkgmmHh/MNq176IiuUQk+PcUpY9rPMPAQOqNdK/HMH
+	 i4KIkXdQ7i3GW8UGsFg731vhn04ID8y4u8H5k4HeXcko9Qzv404Ld6oBREhDD4NiYT
+	 bqVaLUMrvx3RHjwCLxm3PRqvgwfzN0FpSy2DzsQvm7MxpqsmEgUK/q1+y3gCqyWwp6
+	 uNvT+goLeeJkztEbQOF+F3E8oSC67kqwaqfNvjpkc/wlhTvtxjLQo+wuEtzg+NZlbY
+	 DXG5JJNtX7HJAJ/731bTeLE7JaCDdHoCPaKsm+Y4PRWpE3GPH1GAFeBTOWWPA37z1+
+	 1+3uzhKJvawDA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 68046511F1;
+	Tue,  8 Dec 2026 08:14:41 +0000 (UTC)
+From: Slava Birin via B4 Relay <devnull+slavabirin1.yandex.ru@kernel.org>
+Date: Tue, 08 Dec 2026 11:14:40 +0300
+Subject: [PATCH] platform/asus: asus-wmi: Restore mic-mute LED state after
+ resume
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -111,127 +83,78 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA4PR12MB663679:EE_|CY8PR12MB7266:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7aedcedd-ab2b-4255-9725-08df54f4f13d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|5023799004|4143699003|11063799006|261009223027099003|4133799003|22082099003|18002099003|56012099006|261102123227099003|10067099003|261021121427099003|261028144727099003|261026140227099003|261021123027099003|261026121527099003|261022075727099003|261022115727099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	FN1SN883t1OohfoopLsntyHSGd0q39P28lBRnQkoIxpNBGI43E+VBk2lp/pddNjIgL5MyHU6pPSKZBrlpX3hMq0b8ckomVZLaYS10ULC30nDy/5hrsZHoRd+7nDbtCJnwwFPburFDza7BKIBXP/ncUK2cJ/yYl3NQyknB6yef2HmNnCPUOBFMLUJhN9xMaTPzQHZCLqk2kCwp4N5KQRQb2gz5TDeuwSuTkjYllGC9WwxZZ987zMCuf5UCmzoj/YuBYtZyi2Eeek3ZTVIYXAFJoMh2HwBQLoCiRcdRgyidxCjGWUV3e8UHIX4xyCDzWeH3EbFTYcoRRjPvOqQ7j2TeAl2qrGcCD/LZleeKLfbNol0uHq9vDpPUA6gOgzXU/WZMDEAlLdL6KVthieDVB9THKFuLN1CYKUFrSoJUuwTqzaflKlXERe3cU2/VALjdQt5Fz4WQ2IcFsUDq859aUiJnbXKIXvsuZcldbBPQmY+7DBO7yob4wg2GRzDyerv8ClGuEwNu/t6gAykHiOgiOR9MDT1uqA9lSAogrLbojpUHmFVNpWp3THCV2nMP+xVGS1xx/DR3oLiZioq3gHa7sUkHk2L5NSQqyamwpnVVGMINnyGCoGQLvkNI1MC1nbEqKbl
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB663679.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(5023799004)(4143699003)(11063799006)(261009223027099003)(4133799003)(22082099003)(18002099003)(56012099006)(261102123227099003)(10067099003)(261021121427099003)(261028144727099003)(261026140227099003)(261021123027099003)(261026121527099003)(261022075727099003)(261022115727099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RDBrUEsrVFd1UURrdE9lTHpxcDRQVGk3dUpmZXZxYkNsRE9WSlI1eDU1TFBG?=
- =?utf-8?B?L1dZNm9DaGJFNUM2K1prZlRlMFE3V1llVGJRMVFURzhaUXZhME9BVWljZ1JQ?=
- =?utf-8?B?LzlyUU9qalJNT1hlVUFsNVNRT25EMTdNQ1MyaHR5b0hPc2g0WnhDN2Z6dmYw?=
- =?utf-8?B?YmdaTTVPcmdadk1SS2VCeGZVOEdoTCtGaU0zU2tJVHoxaUcwK3FXWjYvTG9N?=
- =?utf-8?B?SW5sTkdzU1pEOUYrdlF5QXFibGpGN0RsOWQ2MEhEQWUvOG92R1FpaGN3dTla?=
- =?utf-8?B?MEFVU3pIWnI1QjFHUmR6SG1IRzVjanR6NFJ5UGsxSFJQVWh5REtKMDRBeEMr?=
- =?utf-8?B?T0t3OWlpdzk0S3FnM2x0dDR6ZTI1RzlzSFJTbk8vT0hNNitMVzlLRG5STGd3?=
- =?utf-8?B?cWxPemViWWNSR3NKZzM3TUZTMUsvSWpmNURQYXJ0d2ozdDdKTUZPeXNSU05K?=
- =?utf-8?B?UDNhbXJxV25SUXo4ZDVNVklYemV5aWpZbllUejRFNjArcWh6Q0dxdzFvUzdF?=
- =?utf-8?B?bDR5NnNhMHJLZm50VDAwMVFacm5TK2luUmFLdXgyZ2M1TDlNT1Z0NGhoa21j?=
- =?utf-8?B?dTFUck5sZlZtZnFaenNvWXV0NWtGbHZHbFdkVENCL2E1RjJpWGVjbUVFWFFX?=
- =?utf-8?B?RW52Q093RTQrb1ViU09QMXhEME9RUHdZQW5Rck5xaGM1QVhaMU5FYTNITnQx?=
- =?utf-8?B?cnBjSjJlM0ZSUW1ya1A1TmUybHZWZXdJRnpPbHZ1dlVKUnVDRGJqaW9ldjdG?=
- =?utf-8?B?OGtmeHdjSExiZzBlbnNqRStHSVlPUVNUbFYvUHZJREVRTzY2Wis5dWpTZG9H?=
- =?utf-8?B?UlZmcFlYNDkwUjdhSFhzbEoyYWlqbHI4S2V3WVJXMGs2eXlGN1R5ZHByRERz?=
- =?utf-8?B?dXJnMzJmbXBkblAvOTE0UCtqcmUxQTdWdUlnTktNZW1zRGxSSVdlSjdqTVhs?=
- =?utf-8?B?R0k2V1h1c0hkVEQ1WTkreEhpRjd5c053SWxtZ3lqSkVIRENhQ1p3bW8rWUtB?=
- =?utf-8?B?VU0xQnBvQVRMRC85eXM5OFowUElEK1dwQ3NGWlpjbHdMZFVxeEJqcTBwVGdJ?=
- =?utf-8?B?U3BneVordGtFOWlZdkY2YWozWmxlY0pZbWNRNFYzVG1pM2VGTllBOWRVUFgv?=
- =?utf-8?B?R0VEeUxRN1N1QWE2N2Y4UjdPKzcxRGtLKzdxRkFtcEtFczNSRVlmelJNU092?=
- =?utf-8?B?MWM2dEFZb3ZxcUJ4MXVvbUhIZG1ZbFhFWStzOXZFa2x2NW4rcWlGVWgvdDd4?=
- =?utf-8?B?dnE1b3dSdDVGM05nYkNQam1aNk14UWpqZzBNUDlQNU9NTEk0ZHZrbGZ0UVRS?=
- =?utf-8?B?R1l4VnFnMzE1TU8rZEx5a1B4cy9qaXp0VmVvWnUrVWJUbmh1Z3F1cTFrRThr?=
- =?utf-8?B?Skw0dDk2MmQ5dnRzWE5KbHJLaUdsM0tMN05VNGpYYStBOWl0MWFPKzNCcERo?=
- =?utf-8?B?aDFpODViYU5pNC84cWtJQ2hDQXV5TGtGMG5kU0ZoWDFSSTQ3bkluU1gwaUhX?=
- =?utf-8?B?OUNjMW9qMHFUdTVYYTVXODUyMHUvSXFnaUpXVEZ4VXZGdkkyTWh3WC9kQWc0?=
- =?utf-8?B?Qko5R2RhazA3d2d3R0l6ckV4dW15N0RmVVY3Wk1xZGVMYXBTeUkweFRvWVNz?=
- =?utf-8?B?OWlNWFZWUStFYm9TUmJwdWxUSnI5R0tocGpmcVJ4d01kb200a1ZLMkxFeTVo?=
- =?utf-8?B?bFU5NURoc3ZpSkFjOWp5ZmhwUnlwSjRXeDlHR1c0WTRNK3V3UkNyNTJJdmRB?=
- =?utf-8?B?N05yMFhlWmJwVVZvUVhwTjgrL3dmZEdTMHMzKzRMRXcwUjZBSWkzb2VmdkhE?=
- =?utf-8?B?RGo1S3B3cG9GQjlUaHZ0emJFYnMrT0g1bk1uY2ZXTkhJN1FmcnJCNUxYMnhC?=
- =?utf-8?B?NzZpR08vbXI3Rk1RWTZGdEd6dkxtV2JlZEE4dXlLZ2dMV1ZqeVdYaFBodzF6?=
- =?utf-8?B?aGtIMTRNODE4d0h6aFFoUFZDOWh2RjhqbGJGdTN6aXZuWkQyODhRTmRqdUQ0?=
- =?utf-8?B?S3prdWMyL3BmUUx1Tm9DWnZhR2N2WkxuWlBkODc3SnpBRjBvOEZUcFVldXFE?=
- =?utf-8?B?ajlPSy9Xa25lRitMRTF4dHdNY1VZeWRuZEFlSng3anRiQ3M4RXVnNjdpVy9h?=
- =?utf-8?B?YjJMRklVTXp2Y0YwZlBLdVBUbllYa3BjSW5UTjRLU0VYTzBzcGJqZ3gvZzdR?=
- =?utf-8?B?TkNkVWt1RmZLNm9IWERMYzhqeS81elN3aHBaTXBQV3RNZDNBczlDZ05mRkUz?=
- =?utf-8?B?dHMzSGhIWGllQ3pNakoyb0dPa1V3SkdkZjZ1blg1RGNBUVpqTHlFdXU4VE1F?=
- =?utf-8?Q?Di4kMVbpY4+8rCh6Rj?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7aedcedd-ab2b-4255-9725-08df54f4f13d
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB663679.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 06:31:50.9185
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: sXGy4tCi8nplLeO9BVtmwen3DF1+7cHKCdQdIYMVeu3nczYFBq5b6OeaVQ6dmRQD
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7266
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-for-next-v1-1-f1e8df2df195@yandex.ru>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDVpR2jjKmJBTRmLkhaRiLsrl
+ l/yv3dBpMAUoc4uCHRw5MUnqDwDO3V+JMFDMqDESqE0wi1BeDo3oUxZoNYGXSEh5Wsgx+d31bS
+ /497PZLd3D/f9ADI0ZoxsAAAA
+X-Change-ID: 20261208-for-next-185327782f30
+To: Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Slava Birin <slavabirin1@yandex.ru>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796717680; l=1855;
+ i=slavabirin1@yandex.ru; s=20261208; h=from:subject:message-id;
+ bh=hO9ZCHOUTDWdXSfw2TJEao0feptoAw5Y/tSe+QlYDhU=;
+ b=mm4hPbRiu/hrYADFQrxn20PcYDznm/mdC6i4tASYi5bn4lDfNuUc8ZJQ53eDmH4WL/FHhKrb6
+ HziCWU/HOe8BPkshpLHBUnSujAPadpZx05eaq3aApNuQ0lhU9FFGblf
+X-Developer-Key: i=slavabirin1@yandex.ru; a=ed25519;
+ pk=lCMJTKIqpFN0JekBqI0LyzjdOZEYZxVJ4VIx403ESMA=
+X-Endpoint-Received: by B4 Relay for slavabirin1@yandex.ru/20261208 with
+ auth_id=1794
+X-Original-From: Slava Birin <slavabirin1@yandex.ru>
+Reply-To: slavabirin1@yandex.ru
+Content-Transfer-Encoding: 7bit
 
-Hi Sakari, Seifelden,
+From: Slava Birin <slavabirin1@yandex.ru>
 
-On 12/6/2026 5:28 PM, Seifelden Abdelmonem wrote:
-> Hi Sakari,
-> 
-> On Tue, Dec 01, 2026 at 11:13:29PM +0200, Sakari Ailus wrote:
->> Just a question about the cameras with AMD ISP4 -- the isp4 driver in
->> upstream doesn't use sensor drivers, which would be consumers of this
->> information, at all. Is there an intention to change this?
-> 
+On the ASUS Vivobook 15 M1502YA the firmware turns the mic-mute LED off
+across hibernation. After resume the microphone is still muted and the
+LED class device still reports brightness 1, but the physical LED stays
+off until the mute state is toggled again, so it no longer reflects the
+actual mute state.
 
-The current upstream ISP4 support is specific to the HP ZBook Ultra
-G1a 14-inch Mobile Workstation PC with the OV05C10 sensor. The capture
-driver does not use any host sensor driver, so this information has no
-consumer today.
+Set LED_CORE_SUSPENDRESUME on the mic-mute LED so the LED core turns it
+off on suspend and re-applies the cached brightness through
+micmute_led_set() on resume. The Lenovo WMI hotkey utilities driver
+does the same for its audio-micmute LED.
 
-Yes, we intend to change this. Our long-term direction is to make the
-ISP4 driver and firmware sensor-agnostic through integration with host
-sensor drivers, which will consume this information. Until that work is
-completed and upstreamed, we do not plan to add support for additional
-platform/sensor combinations, including the GZ302EA with OV13B10.
+Tested on an ASUS Vivobook 15 M1502YA: with the microphone muted, the
+LED is lit again after resume from hibernation.
 
-> That is AMD's decision and I don't know their plans, so I'll leave the
-> answer to Bin and Pratap. What I can say from the code and from this
-> machine:
-> 
-> - Upstream, nothing reads the endpoint properties: the capture driver
->   does not parse the graph, and the ISP firmware sets up the sensor.
->   amd_isp4 registers the nodes and creates the sensor's I2C client,
->   and amdgpu looks up the "isp4" node for the capture device, so the
->   nodes themselves are what patch 3 depends on.
-> - The clock, lane and link-frequency values only matter if a host
->   sensor driver binds. That is how my out-of-tree setup starts the
->   OV13B10, since the linux-firmware ISP image does not support it.
-> - Pratap wrote in the GZ302 thread [1] that the sensor-agnostic driver
->   will still describe sensors in the amdgpu and amd_isp4 tables. If
->   that driver stays firmware-only, patch 1 can be dropped, and whether
->   the endpoint values in patch 2 are still wanted is up to you and AMD.
->   I am happy to respin either way.
-> 
-> Bin, Pratap: could you say which model the sensor-agnostic driver will
-> use for sensors like this one?
-> 
-> [1] https://lore.kernel.org/all/lWYl1YJwDSh-q2Ew2f8b0BweQ4V-SUnPMSMurU5gT1LkqVdrmWFunj0sSgjC7m66bORBAD_jRCFTt1_ZOkotOMukY46rI4ayYbIfPQq4E9U=@proton.me/
-> 
+The problem was diagnosed and the change drafted with the help of an AI
+coding assistant (Claude); I reviewed and tested the result.
 
-The planned solution will use host sensor drivers, as described above.
+Fixes: b644c95598ad ("platform/x86: asus-wmi: Add mic-mute LED classdev support")
+Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
+---
+platform/asus: asus-wmi: Restore mic-mute LED state after resume
+---
+ drivers/platform/asus/asus-wmi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-The OV13B10 RFC patches become relevant only once the sensor-agnostic
-driver and firmware are available. They can be revisited when that
-solution is ready for upstream submission.
+diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
+index 552080ff5..c57908e6c 100644
+--- a/drivers/platform/asus/asus-wmi.c
++++ b/drivers/platform/asus/asus-wmi.c
+@@ -2239,6 +2239,7 @@ static int asus_wmi_led_init(struct asus_wmi *asus)
+ 		asus->micmute_led.max_brightness = 1;
+ 		asus->micmute_led.brightness_set_blocking = micmute_led_set;
+ 		asus->micmute_led.default_trigger = "audio-micmute";
++		asus->micmute_led.flags = LED_CORE_SUSPENDRESUME;
+ 
+ 		rv = led_classdev_register(&asus->platform_device->dev,
+ 					   &asus->micmute_led);
 
-Seifelden, thank you for your work on this and for offering to test.
+---
+base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
+change-id: 20261208-for-next-185327782f30
 
-Regards,
-Bin
+Best regards,
+--  
+Slava Birin <slavabirin1@yandex.ru>
 
-> Regards,
-> Seifelden
 
