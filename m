@@ -1,96 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765908;
-	b=gsRhCNN3KB7ZjfvyVAj8NapGKApv9fPrNTJTaAngHC6e5xqTwv9M5wyApCYWv+ESvHnD
-	 2EiFt64v4FgUCKrBqP3/q8BzexJsnCQYpXWjTGdXLyUiQUWkYgoaXFhf3HXAIKxKWM/8R
-	 BgIM18+EoJpYTjt8IyJgBwfPP/6Q/J8R7PXylRa3VSlsYpXkDJTaeKN9MAAZnf2C69qY9
-	 MHP8GARLQmFKfRS4FrXBjsU3RQWlzR7qM8az1EgUFxlCMaa+ZKtWNOU5lCuu+dB5zj4ME
-	 3y3iqw3NBsVebHdl1uSBll8P+pM15jx1WrCdUXs/U2JEHtUzPg/NsWOiWIWQ4vvZmCg==
+	t=1796770699;
+	b=NWBi5evpCJ89hl1vh8MN75YmJFQ5Ethxry6PVdk/mjZxAiaEHNhkEE9cuP0vbRjOSo73
+	 DHLB3mZhykcStKG/EeBnb6bncS2XlfuPGdwqainAn2nK8ShprfeJVJM+yu+Skc+sg2gz/
+	 fb7daE1+JbAgvzEwl/Spl2PWlnndRTWJnMkP8qxtWeoGSNy0pV/ZJr9uNBlgO9YbSQ6vH
+	 WMuMjklm40bgXAYgxwnTs8u8Tn0XhErIqdQ768KVMHicGdSG1EQrtErIPUKEn6ZWDbjF/
+	 bjLI+ihAEdr4Pbew7JlUMdpIqeb2eQ4TKW7K07HdUR1ew0AW2gU7ruTDSemRjhjz0GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770699;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IBJ6n+SW7ocDLEUYC7GdLzhQE+cQuNx7gvjXxKwk0ZI=;
-	b=G9a7cs/dJ38Mn4ZIMxuIWMftHdXM6KExMhFPdjzXGn8k1A7wtQeHskQcUjuoZ/89R1md
-	 MmX8yg8styZamTfE0opwK++3R0ximpAkdINzqv2I1/XLSkH/g8j41X5KqlthzvQJOMKw3
-	 VLbv+VbgXnv/5CSEs9F+Ew+oUXiEyNtojzsgcsUb+so4LDWK2X9J9v90AOaaHdsUehQrC
-	 QhAtvFGXybSHIEJb4ZNEQ1Qt4pNdB9iZ+0Nj5aYnBGuaClL1AzCWSNy8JZc0w4A8xdNU5
-	 RGjYwVgdg/8xkE5fn8pqOLVHb2T6qSojnCSolgg434O+HXYg9WdiZLcDKGZp7rT2fRw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=g2HVwHipKdKsDPT8paFtIdmqU8/cyf29OyYnjs+vRzc=;
+	b=s144FEG/M/3Zq9mdhH+MiShOQ1TwKZJFHlR1L1vnLacV9tBxHZd7lql0SNvaxL5PwCj8
+	 rvtCmiHl2NoSTLdJQQAi0R1LaeRHnuEwac4Safxz16eaFIiMxwvkJMMPwwieqZgcE79cD
+	 vpmgmxgnYPznbL54zO3DE4McrMt79lez4JDaJEc4hvPyW6yGeo3BPGkN0ck/wNQLBhSQE
+	 x8+7ZFxATQFvGKIu1hyjQyS+S9vVXA3yaZst13q3d8rzZ7TD1O1oPfZbWaWEDA8ONZ7Wx
+	 17Wko3AsY3YfMo2pZ53rCKybeOwnxVRGK7ijW8nYrhjx87BT0ERqbNYuQcv8RO7rjVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="f1Okez/s";
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MevRkC+N;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A956A606A333
-	for <platform-driver-x86@vger.kernel.org>; Tue,  8 Dec 2026 21:38:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A956A606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F9AD606A32D
+	for <platform-driver-x86@vger.kernel.org>; Tue,  8 Dec 2026 22:58:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F9AD606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f1Okez/s
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso2378285e9.1
-        for <platform-driver-x86@vger.kernel.org>; Tue, 08 Dec 2026 13:38:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MevRkC+N
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso2132105e9.1
+        for <platform-driver-x86@vger.kernel.org>; Tue, 08 Dec 2026 14:58:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796765906; x=1797370706; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796770698; x=1797375498; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IBJ6n+SW7ocDLEUYC7GdLzhQE+cQuNx7gvjXxKwk0ZI=;
-        b=f1Okez/sHd+RxYDaWQaDZHcwJisr6Zfok0dVMIKvps5E7CC1VOwG2i3QV3AjVXsI0y
-         5qAFm7XDpwm96f13vMa0Wdd60cG4VcE5Q1QzOkQbfkf2VIhmXWZQS51ZAiihxrYyc3RV
-         VnLxWg+HKv3yhlG9Fh0EMswpei/qLABb4B3zd6LqjYHhER8djQbO0lf1/iV3nWOLLWva
-         UZzqmDVAgoL1y/KL3JIoBPK2PnVNtmfibWcP0KLT4etd/6vR3AOOJyi/wAoHYdbtjDhU
-         pe4GGrB05ScgtL9FqU7NWJTmykE9O5f2i3dcLrm8cGvAZbjZ4JHxyfL4fEAhF2mJxQy2
-         avKA==
+        bh=g2HVwHipKdKsDPT8paFtIdmqU8/cyf29OyYnjs+vRzc=;
+        b=MevRkC+NiEnXmU2AendVCWYj39oTnjuuHk0VPCPdFlQR2dzK+rSqxDw2Hi1mDGOVLB
+         D/ff5wrZUlF9h7pjNtMymsxMZcSsUh+Mb7xynbtGrb0O7qOdG5II1fl3/9Fa79CQZ16F
+         AwfuOlBwXoUPcKHB6tBfNXsm0glfbSVya1PskVS5cxlqWuLxBBIlsV6VFVQb8xExSB6z
+         9I/O3rAK00gUqHXWNMWG0BRjsXxHr3jHYEtvyXHWvYQHemzUtkujfQhpfRyhjaTwWtzC
+         DyOYpf4x+BFKDd2pYpDBGwQVN856SubwHKzvJuP1Ume0+ChU6r3YODS8VbwvovbJDgBB
+         iYTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796765906; x=1797370706;
+        d=1e100.net; s=20260707; t=1796770698; x=1797375498;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IBJ6n+SW7ocDLEUYC7GdLzhQE+cQuNx7gvjXxKwk0ZI=;
-        b=koVV8jlNGP5tfn2OfElxXrVR3Pbk5XwrgojvYkeTxu82FzBUa1PardRigBOiZD11kK
-         AAPRDT/k0FLPmNwYqN5QjNU6EVNvzcESpsyTJgYXvO5sW0i7e3JPVdP275Tjm+cad+tG
-         jPNgIHdKLTTpZ6+/Sbci3fiseikMCiWAVt+JesiQz40wUaYLyiRWpmNIZgFrOfLZsr3Y
-         2wduFYTZhRo4wTaTQHC2DA1RaZhlFgcR4QG18IkXRIw4ktBVrjfHqJBmYOiHw9FfVjiT
-         ySX+PlcTCx60Q5cPe7NOhsNoOYJNDaBagGFc8rvqXelrO0iS3SKGv3zfnNisdnwWG/de
-         VJoA==
-X-Forwarded-Encrypted: i=1; AL+hErHGh3nBVmlZRazS81ziHOJDe9o5ThADzcx71hCq+6VSIL+PlUAkjGm5ceM3beNMrBzHs9neA+AeMWiL+3mOlBoUT+CN@vger.kernel.org
-X-Gm-Message-State: APuU4Z/b1t2A6BSqB92pPqyNSgaPZ9odJRXdIo9mcLwA6e+7LVse+7lM
-	3LLKdycd/mbKq0Nmnd0ellqPIUl0bLIhifAJfco+BbDzaqQ3ShHfRHs=
-X-Gm-Gg: AZFdTZcEj5dVEvCNctMPjoYgCXJ5RqQcIJjADouUrkhvh03bVB5GRhvbJ0pJV/YrJuW
-	WkyTtVZTNAyiLIsTJkfWykwaDJ6tWbjD2OvjU5Vz2E8q83NKXT7iXm4V69wjEDVoiS+IsK1eJOw
-	4FyICTd7TLXW4EZe6oBmgdg7iP8YWa9hY/Tb0mrxDPvp8p3jLEEwb4udPlco2/FMLr1sUfV1v95
-	pCuhcb2d0JtdCkT1NqdJPNZAj0XircKnzNgGd0hTzBjlnl7bOELwdI0fEbsFzoV//mhm92RbNY1
-	DFurNNTYjGp1UNug7diuCfkgUEEuVelCMfQbt3jiOxLaom+92amv5PAQfIl5C1aVam3WoiywNPE
-	u63q+ndbmGWfLAiUw020Den9sL1mU1bjk5ply7tjPQOLZ2saw19f0OMX7dbABRT38awfG2eHfK8
-	WKF3weB1UB56A7GnljstOyE7OUlFq/a9DZxQDSvk0mTZp2MNTYjPTwuSFrNp7CVqh0GWu9mOSg2
-	w9n4UdblxHA5pfbfW+0jJ8b+sbxyiTHlt6Gv0YHGP2odlQERXmzKG5ztI/zI8EgOrpsrTYRCByN
-	dhBJG3MR+VK+sLvBIeCh5aILear8jxkMlUI7SHS0w1UKfgzGH5P/ZP3iYhaKLC3FOIolC3qM2Cj
-	02F5DzkeUE4cQYI1H9LUhm19bhKd9TFOYnDnM4/DRgwwXO6fMzqUGzSGgRBJJ+nJlKOAkVNDl2A
-	==
-X-Received: by 2002:a05:600c:3acb:b0:4bc:ae4:81fd with SMTP id 5b1f17b1804b1-4bc0ed53516mr11369835e9.33.1796765905842;
-        Tue, 08 Dec 2026 13:38:25 -0800 (PST)
-Received: from sulf.fritz.box ([2a02:2455:84af:fb00:bb6f:1759:b2a0:d17a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c80c7csm1490645f8f.50.2026.12.08.13.38.23
+        bh=g2HVwHipKdKsDPT8paFtIdmqU8/cyf29OyYnjs+vRzc=;
+        b=rihUAKBpdFRkxI1imQ0eqUV4fBjHUeUsKwAm5HlPTAuEnbQZ6MIU2+TPhSf60YIRG1
+         74zZwKDHwXqwqY79llSvr4Rp0XWd/7KgnhnxsswH7080hffusMKPgKeMxMSYm0QBL9HG
+         xAf8wluKjsyXLC9wDHWkYjtRoLVwMNjio7t0cEZShkF9XXz7NkP9s534vEKy/GfUUf5V
+         +1p3ti5M5kqN1lNgyJwsBpeSQe+uvL+ukdfzgcy8aQW1d4/E/vmj066siUTk6iThOhxn
+         KihyiIKED1plXHB4g7dSsZM1NdIdmG+PUGOXxDt2ge6gNGhlgefMTsIOqpgtonSVbstT
+         PJkA==
+X-Gm-Message-State: APuU4Z+mGz8Jt6aOTeLmbEpQ1V/OUIodxpXkI+etCyLyAc6sNDBIp7vJ
+	yDk4K5kgpLOZgLtfTdGwy8VvS3K4VxQRwy3FKlS0ETOzVVjiC4vsIAiI3Z4dwVAHsH6lxg==
+X-Gm-Gg: AZFdTZfHf+lJZQL6FIzni5VTSgMQg7TUyhm8BEFngT0zAJgx5NAHbbsSJPPzcg3fPUN
+	Fc7ASYKKsW31J6Ym4DZfOi+4TkRR9Jga3MQ5p2i6NRo3lvSJCYoO5zg0MI2aYmbWnnAYoxUMvGD
+	X/WfCvTMaUOQESs4pUWb5F7cUEUXbPdzVd1NtpZKjvFyQbdiabPcZry0wuQNa/Rp8Plhf84va+D
+	whV0dIoUswj2+8IpsfD6XM5O41jWDycYnI02hHnU12vG3V+S38CCLc1W++SRFmxyvt4SKP9O6Lg
+	Nq2WcZ84HJFRsRa8+c1p/KpqdNvdz4NsQ+kMsOvRAYzUHerT0CIsKUq8WYkTXXntghCP7t5oUdF
+	KzpVnIpiO/WBCJpJUw+XJFCO29hfPdPeUCkVmuGHjYoqTVdr/3F6EcCAWZcs0cMveNV38AcQYzw
+	sPKNMLWRkDxv+UHDrYuA+afDvNYyHFp9vBNaCUCPiH7DtkO4ENn6SxoPS2GtsZuaOlrlHoITw2O
+	PHKiRbVYMe+cQbF4uaWr0yONlHLsy5Ug/CIB+GZEPaRPXJOnXiSD+uepQG0u4+xgA2v9O396KKm
+	c7gbczZOhN5v4dk+7zBbeV9C
+X-Received: by 2002:a05:600c:348e:b0:4bb:694e:496c with SMTP id 5b1f17b1804b1-4bc0ed2ee58mr14494535e9.22.1796770697376;
+        Tue, 08 Dec 2026 14:58:17 -0800 (PST)
+Received: from archlinux ([84.17.43.237])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02df9eb39sm1762723f8f.36.2026.12.08.14.58.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 13:38:24 -0800 (PST)
-From: Daniel Betz <dnlbtz@gmail.com>
-To: Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
-	Xi Pardee <xi.pardee@linux.intel.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Angel Lindo <angellindo@gmail.com>
-Subject: [PATCH v2] platform/x86/intel/pmc: Add Sunrise Point-H support
-Date: Tue,  8 Dec 2026 22:38:10 +0100
-Message-ID: <20261208213810.562280-1-dnlbtz@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Tue, 08 Dec 2026 14:58:16 -0800 (PST)
+From: Martiya Aryan Mehr <martiya.ar@gmail.com>
+X-Google-Original-From: Martiya Aryan Mehr <Martiya.ar@gmail.com>
+To: platform-driver-x86@vger.kernel.org
+Cc: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	qby140326@gmail.com,
+	ilya.gladyshev@linux.dev
+Subject: [PATCH] platform/x86: bitland-mifs-wmi: add TM2309 charge limit support
+Date: Wed,  9 Dec 2026 02:28:08 +0330
+Message-ID: <20261208225808.32930-1-Martiya.ar@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -102,96 +98,508 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Angel Lindo <angellindo@gmail.com>
+On Xiaomi Redmi Book Pro 16 2024 (TM2309), WMI function 0x1000 is
+used by the firmware WMAA battery interface rather than RGB keyboard
+mode. Subcommand 2 controls the fixed 80% charge limit: GET reports 1
+when enabled, and SET writes 1 to enable it or 0 to disable it.
 
-spt_core_init() decides between the Sunrise Point and Cannon Point
-register maps by looking for the Sunrise Point PMC PCI device, but only
-the SPT-LP ID (0x9d21) is listed. On Skylake-H/Kaby Lake-H systems with
-a Sunrise Point-H PCH (PMC 8086:a121), pci_dev_present() fails and the
-driver takes the Coffee Lake path, using cnp_pmc_dev. That map does not
-describe this PCH, so the debugfs output is wrong.
+Expose the setting through the power-supply CHARGE_TYPES property,
+using Standard and Long Life. Attach the extension to BAT0 through
+the ACPI battery hook and advertise only those two charge types.
+After a successful write, defer power_supply_changed() for two seconds
+because the EC updates BAT0 after 0.6-1 seconds and an immediate
+notification can hit the one-second ACPI _BST cache.
 
-Seen on a MacBookPro14,3 (i7-7820HQ, PCH-H, PMC 8086:a121). With the
-stock driver, ltr_show lists Cannon Point IP names (SOUTHPORT_A, CNV,
-EVA, ...) and every entry reads RAW 0xffffffff. I was debugging why
-the package never goes deeper than PC3 on this machine, and without a
-working PMC map there is no way to see which PCH IP blocks it.
+The same WMI function is used for RGB keyboard mode on other Bitland
+machines. On TM2309 its keyboard-mode GET is unsupported, so only
+expose kb_mode when GET succeeds. Do not register the keyboard LED
+on this model because its brightness command is also unsupported.
 
-Add the SPT-H PMC ID to spt_pmc_pci_id[] so these systems use the
-Sunrise Point map.
+Add an ACPI_BATTERY dependency for the battery hook API.
 
-The PFEAR map is reused from SPT-LP as is. SPT-H has two more PCIe
-controllers (SPD and SPE) which spt_pfear_map does not cover, so
-pch_ip_power_gating_status is incomplete for them. Bits 13 and 21 are
-RSVD in the SPT map but SPD/SPE in the Cannon Point map; without
-documentation for PCH-H the map is left unchanged.
+Link: https://lore.kernel.org/all/20261008-xiaomi-charge-limit-0x10-uselessfire@gmail.com/
+Link: https://lore.kernel.org/all/20261008-bitland-kb-mode-v1-uselessfire@gmail.com/
 
-Tested on MacBookPro14,3 (Apple firmware 529.140.2.0.0), kernel 7.2.5,
-with the module built with this ID:
-- ltr_show lists the Sunrise Point IP names, and the values match a
-  direct read of the PWRMBASE registers through /dev/mem bit for bit.
-- pch_ip_power_gating_status follows device state: LPSS reads On while
-  the Bluetooth UART (00:1e.0) is bound and turns Off once it is
-  unbound and the UART enters D3hot.
-- No warnings on load.
-- slp_s0_residency_usec reads 0 on this machine.
+Testing:
+- Tested on TM2309 using the existing DKMS build with the same
+  battery-extension implementation; Long Life was enabled through
+  /sys/class/power_supply/BAT0/charge_types.
+- The integrated in-tree patch has not been built or tested on
+  hardware.
 
-Also tested on a second MacBookPro14,3, kernel 7.3.6: ltr_show,
-pch_ip_power_gating_status and slp_s0_residency_usec match the
-PWRMBASE registers read through /dev/mem; ltr_ignore and ltr_restore
-set and clear the IP's bit in LTR_IGNORE at 0x30c; after a hibernation
-the module is still loaded and LTR_IGNORE reads as before it.
-
-Assisted-by: claude-opus-5-5
-Signed-off-by: Angel Lindo <angellindo@gmail.com>
-[Daniel: dropped the Fixes tag, stated that the PFEAR map does not
- cover SPD and SPE, added the tests on a second machine]
-Signed-off-by: Daniel Betz <dnlbtz@gmail.com>
+Signed-off-by: Martiya Aryan Mehr <Martiya.ar@gmail.com>
 ---
-Changes in v2 (Daniel Betz):
-- Dropped the Fixes tag.
-- Stated that the PFEAR map does not cover SPD and SPE.
-- Added the tests on a second MacBookPro14,3.
+ drivers/platform/x86/Kconfig            |   1 +
+ drivers/platform/x86/bitland-mifs-wmi.c | 332 ++++++++++++++++++++++--
+ 2 files changed, 312 insertions(+), 21 deletions(-)
 
-I sent a patch for the same bug on 2026-12-05 without having seen
-Angel's v1, and Xi asked us to coordinate. Since Angel's v1 got its
-review on 2026-11-16 and no v2 yet, this is his patch with Xi's
-comments applied, Angel kept as author. This replaces my patch. Its
-Union Point ID (0xa2a1) is left out until someone can test it on a
-200 series system. Angel, if you would rather send v2 yourself, say
-so and I'll withdraw this one.
-
-v1 (Angel): https://lore.kernel.org/all/20261005-intel-pmc-spt-h-v1-1-78c98e4f4620@gmail.com/
-my patch: https://lore.kernel.org/all/CAH5ZuK96PB4dwHxHLKGA8xxL9tT_0Jr3=LuVfjWpVXK+Y_gV2Q@mail.gmail.com/
-
- drivers/platform/x86/intel/pmc/core.h | 1 +
- drivers/platform/x86/intel/pmc/spt.c  | 1 +
- 2 files changed, 2 insertions(+)
-
-diff --git a/drivers/platform/x86/intel/pmc/core.h b/drivers/platform/x86/intel/pmc/core.h
-index e55164e58..7d3c4318c 100644
---- a/drivers/platform/x86/intel/pmc/core.h
-+++ b/drivers/platform/x86/intel/pmc/core.h
-@@ -36,6 +36,7 @@ DEFINE_FREE(pmc_acpi_free, void *, if (_T) ACPI_FREE(_T))
+diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
+index 78e39ca..582082a 100644
+--- a/drivers/platform/x86/Kconfig
++++ b/drivers/platform/x86/Kconfig
+@@ -112,6 +112,7 @@ config GIGABYTE_WMI
+ config BITLAND_MIFS_WMI
+ 	tristate "Bitland MIFS (MiInterface) WMI driver"
+ 	depends on ACPI_WMI
++	depends on ACPI_BATTERY
+ 	depends on HWMON
+ 	depends on INPUT
+ 	depends on LEDS_CLASS
+diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+index e0f7911..b386161 100644
+--- a/drivers/platform/x86/bitland-mifs-wmi.c
++++ b/drivers/platform/x86/bitland-mifs-wmi.c
+@@ -18,6 +18,7 @@
+ #include <linux/err.h>
+ #include <linux/hwmon.h>
+ #include <linux/init.h>
++#include <linux/jiffies.h>
+ #include <linux/input-event-codes.h>
+ #include <linux/input.h>
+ #include <linux/input/sparse-keymap.h>
+@@ -35,6 +36,9 @@
+ #include <linux/unaligned.h>
+ #include <linux/units.h>
+ #include <linux/wmi.h>
++#include <linux/workqueue.h>
++
++#include <acpi/battery.h>
  
- /* Sunrise Point Power Management Controller PCI Device ID */
- #define SPT_PMC_PCI_DEVICE_ID			0x9d21
-+#define SPT_H_PMC_PCI_DEVICE_ID			0xa121
- #define SPT_PMC_BASE_ADDR_OFFSET		0x48
- #define SPT_PMC_SLP_S0_RES_COUNTER_OFFSET	0x13c
- #define SPT_PMC_PM_CFG_OFFSET			0x18
-diff --git a/drivers/platform/x86/intel/pmc/spt.c b/drivers/platform/x86/intel/pmc/spt.c
-index b50534aa2..5c4b8d536 100644
---- a/drivers/platform/x86/intel/pmc/spt.c
-+++ b/drivers/platform/x86/intel/pmc/spt.c
-@@ -138,6 +138,7 @@ static const struct pmc_reg_map spt_reg_map = {
+ #define BI_HOTKEY_CODE(id, low, high) \
+ 	(((u32)(high) << 24) | ((u32)(low) << 16) | ((u32)(id) << 8) | WMI_EVENT_TYPE_HOTKEY)
+@@ -58,6 +62,7 @@ enum bitland_mifs_function {
+ 	WMI_FN_TP_LOCK			= 0x0C00,
+ 	WMI_FN_FAN_SPEEDS		= 0x0D00,
+ 	WMI_FN_RGB_KB_MODE		= 0x1000,
++	WMI_FN_XIAOMI_BATTERY		= 0x1000,
+ 	WMI_FN_RGB_KB_COLOR		= 0x1100,
+ 	WMI_FN_RGB_KB_BRIGHTNESS	= 0x1200,
+ 	WMI_FN_SYSTEM_AC_TYPE		= 0x1300,
+@@ -100,6 +105,8 @@ struct bitland_mifs_quirks {
  
- static const struct pci_device_id spt_pmc_pci_id[] = {
- 	{ PCI_VDEVICE(INTEL, SPT_PMC_PCI_DEVICE_ID) },
-+	{ PCI_VDEVICE(INTEL, SPT_H_PMC_PCI_DEVICE_ID) },
- 	{ }
+ 	bool return_code_at_end;
+ 	bool skip_ac_type_check;
++	bool has_battery_charge_limit;
++	bool no_kbd_led;
  };
  
+ static const struct bitland_profile_entry default_profile_entries[] = {
+@@ -153,6 +160,8 @@ static const struct bitland_mifs_quirks tm2309_quirks = {
+ 	.profile_entries = tm2309_profile_entries,
+ 	.num_profile_entries = ARRAY_SIZE(tm2309_profile_entries),
+ 	.skip_ac_type_check = true,
++	.has_battery_charge_limit = true,
++	.no_kbd_led = true,
+ };
+ 
+ static const struct bitland_profile_entry tm2424_profile_entries[] = {
+@@ -294,6 +303,10 @@ struct bitland_mifs_wmi_data {
+ 	struct wmi_device *wdev;
+ 	struct mutex lock;		/* Protects WMI calls */
+ 	struct mutex profile_lock;	/* Serializes profile changes */
++	struct mutex battery_lock;	/* Serializes battery operations */
++	struct acpi_battery_hook battery_hook;
++	struct delayed_work battery_changed_work;
++	struct power_supply *battery;
+ 	struct led_classdev kbd_led;
+ 	struct notifier_block notifier;
+ 	struct notifier_block ac_notifier;
+@@ -361,6 +374,222 @@ fn_ok:
+ 	return 0;
+ }
+ 
++/*
++ * On Xiaomi TM2309 WMI function 0x10 is the battery interface, not
++ * the RGB keyboard mode interface used by other Bitland systems.
++ */
++static int bitland_battery_charge_limit_get(struct bitland_mifs_wmi_data *data,
++					    bool *enabled)
++{
++	struct bitland_mifs_input input = {
++		.operation = cpu_to_le16(WMI_METHOD_GET),
++		.function = cpu_to_le16(WMI_FN_XIAOMI_BATTERY),
++	};
++	struct bitland_mifs_output_head_rc output;
++	u32 value;
++	int ret;
++
++	put_unaligned_le16(2, input.payload);
++
++	ret = bitland_mifs_wmi_call(data, &input, &output);
++	if (ret)
++		return ret;
++
++	value = get_unaligned_le32(&output.data[2]);
++	if (value > 1)
++		return -EPROTO;
++
++	*enabled = !!value;
++	return 0;
++}
++
++static int bitland_battery_charge_limit_set(struct bitland_mifs_wmi_data *data,
++					    bool enabled)
++{
++	struct bitland_mifs_input input = {
++		.operation = cpu_to_le16(WMI_METHOD_SET),
++		.function = cpu_to_le16(WMI_FN_XIAOMI_BATTERY),
++	};
++
++	put_unaligned_le16(2, input.payload);
++	put_unaligned_le32(enabled ? 1 : 0, &input.payload[2]);
++
++	/* TM2309's SET response contains only the return code. */
++	return bitland_mifs_wmi_call(data, &input, NULL);
++}
++
++static void bitland_battery_changed_work(struct work_struct *work)
++{
++	struct bitland_mifs_wmi_data *data =
++		container_of(to_delayed_work(work),
++			     struct bitland_mifs_wmi_data,
++			     battery_changed_work);
++	struct power_supply *battery;
++
++	mutex_lock(&data->battery_lock);
++	battery = data->battery;
++	mutex_unlock(&data->battery_lock);
++
++	if (battery)
++		power_supply_changed(battery);
++}
++
++static void bitland_battery_cancel_work(void *data)
++{
++	cancel_delayed_work_sync(data);
++}
++
++static int bitland_battery_ext_get_property(struct power_supply *psy,
++					    const struct power_supply_ext *ext,
++					    void *ext_data,
++					    enum power_supply_property psp,
++					    union power_supply_propval *val)
++{
++	struct bitland_mifs_wmi_data *data = ext_data;
++	bool enabled;
++	int ret;
++
++	if (psp != POWER_SUPPLY_PROP_CHARGE_TYPES)
++		return -EINVAL;
++
++	mutex_lock(&data->battery_lock);
++	ret = bitland_battery_charge_limit_get(data, &enabled);
++	mutex_unlock(&data->battery_lock);
++	if (ret)
++		return ret;
++
++	val->intval = enabled ? POWER_SUPPLY_CHARGE_TYPE_LONGLIFE
++			      : POWER_SUPPLY_CHARGE_TYPE_STANDARD;
++	return 0;
++}
++
++static int bitland_battery_ext_set_property(struct power_supply *psy,
++					    const struct power_supply_ext *ext,
++					    void *ext_data,
++					    enum power_supply_property psp,
++					    const union power_supply_propval *val)
++{
++	struct bitland_mifs_wmi_data *data = ext_data;
++	bool enable, enabled;
++	int ret;
++
++	if (psp != POWER_SUPPLY_PROP_CHARGE_TYPES)
++		return -EINVAL;
++
++	switch (val->intval) {
++	case POWER_SUPPLY_CHARGE_TYPE_STANDARD:
++		enable = false;
++		break;
++	case POWER_SUPPLY_CHARGE_TYPE_LONGLIFE:
++		enable = true;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	mutex_lock(&data->battery_lock);
++
++	ret = bitland_battery_charge_limit_get(data, &enabled);
++	if (ret)
++		goto out_unlock;
++
++	/* Avoid an unnecessary firmware write when the requested state is set. */
++	if (enabled == enable) {
++		ret = 0;
++		goto out_unlock;
++	}
++
++	ret = bitland_battery_charge_limit_set(data, enable);
++	if (!ret) {
++		/*
++		 * The EC updates BAT0 0.6-1 s after the WMI write. Delay
++		 * notification to avoid the one-second ACPI _BST cache.
++		 */
++		mod_delayed_work(system_percpu_wq, &data->battery_changed_work,
++				 msecs_to_jiffies(2000));
++	}
++
++out_unlock:
++	mutex_unlock(&data->battery_lock);
++	return ret;
++}
++
++static int bitland_battery_ext_property_is_writeable(struct power_supply *psy,
++						     const struct power_supply_ext *ext,
++						     void *ext_data,
++						     enum power_supply_property psp)
++{
++	return psp == POWER_SUPPLY_PROP_CHARGE_TYPES;
++}
++
++static const enum power_supply_property bitland_battery_properties[] = {
++	POWER_SUPPLY_PROP_CHARGE_TYPES,
++};
++
++static const struct power_supply_ext bitland_battery_extension = {
++	.name = DRV_NAME,
++	.properties = bitland_battery_properties,
++	.num_properties = ARRAY_SIZE(bitland_battery_properties),
++	.charge_types = BIT(POWER_SUPPLY_CHARGE_TYPE_STANDARD) |
++			BIT(POWER_SUPPLY_CHARGE_TYPE_LONGLIFE),
++	.get_property = bitland_battery_ext_get_property,
++	.set_property = bitland_battery_ext_set_property,
++	.property_is_writeable = bitland_battery_ext_property_is_writeable,
++};
++
++static int bitland_battery_add(struct power_supply *battery,
++			       struct acpi_battery_hook *hook)
++{
++	struct bitland_mifs_wmi_data *data =
++		container_of(hook, struct bitland_mifs_wmi_data, battery_hook);
++	int ret;
++
++	/* The WMI battery command is verified for BAT0 on TM2309 only. */
++	if (!battery->desc || !battery->desc->name ||
++	    strcmp(battery->desc->name, "BAT0"))
++		return 0;
++
++	mutex_lock(&data->battery_lock);
++	if (data->battery) {
++		ret = data->battery == battery ? 0 : -EBUSY;
++		goto out_unlock;
++	}
++
++	ret = power_supply_register_extension(battery,
++					      &bitland_battery_extension,
++					      &data->wdev->dev, data);
++	if (!ret)
++		data->battery = battery;
++
++out_unlock:
++	mutex_unlock(&data->battery_lock);
++	return ret;
++}
++
++static int bitland_battery_remove(struct power_supply *battery,
++				  struct acpi_battery_hook *hook)
++{
++	struct bitland_mifs_wmi_data *data =
++		container_of(hook, struct bitland_mifs_wmi_data, battery_hook);
++
++	mutex_lock(&data->battery_lock);
++	if (data->battery != battery) {
++		mutex_unlock(&data->battery_lock);
++		return 0;
++	}
++	mutex_unlock(&data->battery_lock);
++
++	power_supply_unregister_extension(battery, &bitland_battery_extension);
++	cancel_delayed_work_sync(&data->battery_changed_work);
++
++	mutex_lock(&data->battery_lock);
++	if (data->battery == battery)
++		data->battery = NULL;
++	mutex_unlock(&data->battery_lock);
++
++	return 0;
++}
++
+ static int laptop_profile_get(struct device *dev,
+ 			      enum platform_profile_option *profile)
+ {
+@@ -769,26 +998,38 @@ static const char *const kb_mode_strings[] = {
+ 	"custom",	/* 3 */
+ };
+ 
+-static ssize_t kb_mode_show(struct device *dev, struct device_attribute *attr,
+-			    char *buf)
++static int bitland_kb_mode_get(struct bitland_mifs_wmi_data *data, u8 *mode)
+ {
+-	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
+ 	struct bitland_mifs_input input = {
+ 		.operation = cpu_to_le16(WMI_METHOD_GET),
+ 		.function = cpu_to_le16(WMI_FN_RGB_KB_MODE),
+ 	};
+ 	struct bitland_mifs_output_head_rc res;
+-	u8 mode_val;
+ 	int ret;
+ 
+ 	ret = bitland_mifs_wmi_call(data, &input, &res);
+ 	if (ret)
+ 		return ret;
+ 
+-	mode_val = res.data[0];
+-	if (mode_val >= ARRAY_SIZE(kb_mode_strings))
++	if (res.data[0] >= ARRAY_SIZE(kb_mode_strings))
+ 		return -EPROTO;
+ 
++	*mode = res.data[0];
++
++	return 0;
++}
++
++static ssize_t kb_mode_show(struct device *dev, struct device_attribute *attr,
++			    char *buf)
++{
++	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
++	u8 mode_val;
++	int ret;
++
++	ret = bitland_kb_mode_get(data, &mode_val);
++	if (ret)
++		return ret;
++
+ 	return sysfs_emit(buf, "%s\n", kb_mode_strings[mode_val]);
+ }
+ 
+@@ -849,12 +1090,20 @@ static const DEVICE_ATTR_WO(fan_boost);
+ 
+ static const struct attribute *const laptop_attrs[] = {
+ 	&dev_attr_gpu_mode.attr,
+-	&dev_attr_kb_mode.attr,
+ 	&dev_attr_fan_boost.attr,
+ 	NULL,
+ };
+ ATTRIBUTE_GROUPS(laptop);
+ 
++static const struct attribute *const kb_mode_attrs[] = {
++	&dev_attr_kb_mode.attr,
++	NULL,
++};
++
++static const struct attribute_group kb_mode_group = {
++	.attrs_const = kb_mode_attrs,
++};
++
+ static const struct key_entry bitland_mifs_wmi_keymap[] = {
+ 	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_OPEN_APP, 1, 0), { KEY_PROG1 } },
+ 
+@@ -920,9 +1169,11 @@ static int bitland_notifier_callback(struct notifier_block *nb,
+ 
+ 	switch (action) {
+ 	case BITLAND_NOTIFY_KBD_BRIGHTNESS:
+-		brightness = data;
+-		led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
+-							  *brightness);
++		if (!data_ctx->quirks->no_kbd_led) {
++			brightness = data;
++			led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
++								  *brightness);
++		}
+ 		break;
+ 	case BITLAND_NOTIFY_PLATFORM_PROFILE:
+ 		platform_profile_notify(data_ctx->pp_dev);
+@@ -953,6 +1204,7 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+ 		.devname_mandatory = true,
+ 	};
+ 	const struct dmi_system_id *dmi_id;
++	u8 kb_mode;
+ 	int ret;
+ 
+ 	drv_data = devm_kzalloc_obj(&wdev->dev, *drv_data);
+@@ -969,6 +1221,10 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = devm_mutex_init(&wdev->dev, &drv_data->battery_lock);
++	if (ret)
++		return ret;
++
+ 	dev_set_drvdata(&wdev->dev, drv_data);
+ 
+ 	drv_data->quirks = &default_quirks;
+@@ -995,6 +1251,17 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+ 		return input_register_device(drv_data->input_dev);
+ 	}
+ 
++	/* Probe keyboard mode and expose it only if GET succeeds. */
++	ret = bitland_kb_mode_get(drv_data, &kb_mode);
++	if (ret) {
++		dev_dbg(&wdev->dev,
++			"kb_mode not supported (%d), hiding it\n", ret);
++	} else {
++		ret = devm_device_add_group(&wdev->dev, &kb_mode_group);
++		if (ret)
++			return ret;
++	}
++
+ 	/* Register platform profile */
+ 	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
+ 							  &laptop_profile_ops);
+@@ -1023,17 +1290,40 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+ 	if (IS_ERR(drv_data->hwmon_dev))
+ 		return PTR_ERR(drv_data->hwmon_dev);
+ 
+-	/* Register keyboard LED */
+-	drv_data->kbd_led.max_brightness = 3;
+-	drv_data->kbd_led.brightness_set_blocking = laptop_kbd_led_set;
+-	drv_data->kbd_led.brightness_get = laptop_kbd_led_get;
+-	drv_data->kbd_led.brightness = laptop_kbd_led_get(&drv_data->kbd_led);
+-	drv_data->kbd_led.flags = LED_CORE_SUSPENDRESUME |
+-				  LED_BRIGHT_HW_CHANGED |
+-				  LED_REJECT_NAME_CONFLICT;
+-	ret = devm_led_classdev_register_ext(&wdev->dev, &drv_data->kbd_led, &init_data);
+-	if (ret)
+-		return ret;
++	if (drv_data->quirks->has_battery_charge_limit) {
++		INIT_DELAYED_WORK(&drv_data->battery_changed_work,
++				  bitland_battery_changed_work);
++
++		ret = devm_add_action_or_reset(&wdev->dev,
++					       bitland_battery_cancel_work,
++					       &drv_data->battery_changed_work);
++		if (ret)
++			return ret;
++
++		drv_data->battery_hook.name = "Bitland MIFS Battery Extension";
++		drv_data->battery_hook.add_battery = bitland_battery_add;
++		drv_data->battery_hook.remove_battery = bitland_battery_remove;
++
++		ret = devm_battery_hook_register(&wdev->dev, &drv_data->battery_hook);
++		if (ret)
++			return ret;
++	}
++
++	if (!drv_data->quirks->no_kbd_led) {
++		/* Register keyboard LED */
++		drv_data->kbd_led.max_brightness = 3;
++		drv_data->kbd_led.brightness_set_blocking = laptop_kbd_led_set;
++		drv_data->kbd_led.brightness_get = laptop_kbd_led_get;
++		drv_data->kbd_led.brightness = laptop_kbd_led_get(&drv_data->kbd_led);
++		drv_data->kbd_led.flags = LED_CORE_SUSPENDRESUME |
++					  LED_BRIGHT_HW_CHANGED |
++					  LED_REJECT_NAME_CONFLICT;
++		ret = devm_led_classdev_register_ext(&wdev->dev,
++						     &drv_data->kbd_led,
++						     &init_data);
++		if (ret)
++			return ret;
++	}
+ 
+ 	drv_data->notifier.notifier_call = bitland_notifier_callback;
+ 	return devm_blocking_notifier_chain_register(&wdev->dev,
+
+base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
 -- 
-2.43.0
+2.56.1
 
