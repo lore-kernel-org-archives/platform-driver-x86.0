@@ -1,88 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831537;
-	b=KoSO8GA26+zt83xY9T0Qw0D7DfJej5SoEAOq3uQcBNCnhBFDN258aRPpqxlxVTWBjpoh
-	 vWtyFK2tSnwhB+yr3dgdKGY/M55RVZDfzT9SD1u8ITXLrQp9Cdqa0d+7GnZ1NccT4AHG8
-	 68EvWHSyl6kHnwM/n0ewk2sAaWbyZD9yp1Px7FZJ6GsHwpnfWZVI/dCSun/wwgfpsD7fD
-	 M5h19GUWyVouqVtpEgbaL0ep3p3yy011XnkyCAsrfIdREiVuM8EfMOQRhV3fWkNDhyfmA
-	 KRw9+EvyI5T32WU25FcNPkR9mK+nxfklFyveF0bUO5uHTjybnefhAHwEL8C+bbLB6Ng==
+	t=1796835791;
+	b=s6ehuA5cnnn72T8CNnYBfD6Cfuli5MCbtr4axGKGRiF02Zd2/7UMuRelr8jtfVgySOA+
+	 qcSv0iIP+tySb28GfqBKpowqaKQU/HuozGZ4iGyK09gCq//KhrFi6zbfmZkh7St58WtrJ
+	 XC1ztHNNtIPn5LieaZvfLTtiBcZXYiC/9NirISlqyMNtF346vgf0wREhUOVKlbkuM7I5D
+	 ykiLCi5yqwC2iOp24bj7O22qETQJ8V8SzoRfPQK5DccHSt/Mde8OUa5IDqCFkJpeK5oZg
+	 AwEanrIWvymkXQ/zL+C8BNJVB98pHtwSQgeJo2tZWNuWBnK+X2XcZs5YkGRTXfBn7Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831537;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:Organization:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-PPP-Message-ID:X-NC-CID;
-	bh=GJHMmONmkUS9WLhL6P9gHRKL/EM2kiZwU0+jlp4jJIg=;
-	b=h6H1tdOKbqf5dbBURX1RaoR9JcUIIchimdMoMZHS2FM/Z72sgG5WcD/RvHHGaYehUjZ8
-	 89FATDmNzhj6iGiFs1eLO9vSbOHpGUvTQEMfnnQV9Z3BtSkL1/7WWOQfS6hPSdeemnkR9
-	 EcyriLDAQ2dU5HarQYGzsvBk9zr3cegmFQOPw/EfKhYqO+SO/5Y/Xjutu3WETBOUzlS9V
-	 0zberYEDFTCzuQ1DWBb/v8vH5FyihyH1KpXEcJF/kzw3B2KmfSVjqHMNs/a0iAbfpJwuw
-	 Ph4X0gtoiXkVHmz5CqaCFk4UdmzEG1JtnUG9g2Yg+uMMsSMSa/4fmz4cQfPMU0FoaHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835791;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=wnzYOyyaHx0pTCEUOOu0ca5MAIUlIUPR+Dv5ulx5gjU=;
+	b=gOB2y9kqUFPHxveqJG9fnKfjhjJwJKYATC+KRZL7S5SP/emzO0Ukwi2zLWvB2dBEvXQ8
+	 QB4DI5xdsGb2vOxBLnWMGfTxHfx6SegfK+96+Pe8Gzts4nwxAV94g5zrXT1B8ZYOeoHT6
+	 TltJVbCPbFerJ5Ljj3wdWjEn2gTTkbQRIy2KrOqDBX7C0EklYXEzRCsDNlGGeSqZ/Giff
+	 df9DgBUinMbZZcrvPa30Lp/Z85aI39KHvAcTWJzoUmHEmf7aezNbD1kels9NSiU4buV5f
+	 yX/5USU14MPD0dKCXEWxqEUt9o8QUqBX3cb5jQXgTsLEOBMlbPcwCEWW0i8blAtOD5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=colorcube.de;
-	spf=pass smtp.mailfrom=colorcube.de;
-	dkim=pass header.d=colorcube.de header.i=@colorcube.de header.a=rsa-sha256 header.s=key2 header.b=k2G4+azR;
-	arc=none smtp.remote-ip=188.68.61.103
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VTotTu17;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3333606A32D;
-	Wed,  9 Dec 2026 15:52:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3333606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=colorcube.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=colorcube.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60DC3606A31D
+	for <platform-driver-x86@vger.kernel.org>; Wed,  9 Dec 2026 17:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60DC3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=colorcube.de header.i=@colorcube.de header.a=rsa-sha256 header.s=key2 header.b=k2G4+azR
-Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jl0hY3r76z8dgn;
-	Wed,  9 Dec 2026 16:52:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=colorcube.de; s=key2;
-	t=1796831533; bh=ye8N25zJXHPHgONExsMGgi2PtaPqjpH156Ej/wABc80=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=k2G4+azRbbHjI+E2C6VaSAJtDMDbnSHdcF7o2JJ7wfcD1blPiys64LdRvW81QSo3W
-	 4Mhrgb8CB/sutvASqlx+Wv/MAKREC+f8/+fkJz/LO0Ip/5/hryiph6WXWs/+bKaXNo
-	 on+3Jae3t787n2cXhTSqrGiy+w4I/OEXjJGji4fsYBRFgDgs58+nmbkbqnfgTxfiNp
-	 I0UHM7MGkOXSdt/HTqRV20UXZqZRiHZYxquSYFh8bje3ajvLaPnsT6zilg82X4QTYQ
-	 VDJQr2QL5IOkSz/GwkU6VZwPTLxEBpoBgMyfGCE5YIALwsxSs8pjWJEqBx70xa4TK3
-	 PGkbL7JWokYQA==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jl0hY36h5z8dbH;
-	Wed,  9 Dec 2026 16:52:13 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.898
-X-Spam-Level: 
-Received: from mxe8c3.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jl0hP0Gggz8vLW;
-	Wed,  9 Dec 2026 16:52:05 +0100 (CET)
-Received: from eiron.localnet (unknown [IPv6:2001:9e8:6c68:fb00:496f:4b68:85f8:b96b])
-	by mxe8c3.netcup.net (Postfix) with ESMTPSA id 706931C64E0;
-	Wed,  9 Dec 2026 16:51:14 +0100 (CET)
-Authentication-Results: mxe8c3;
-        spf=pass (sender IP is 2001:9e8:6c68:fb00:496f:4b68:85f8:b96b) smtp.mailfrom=rf@colorcube.de smtp.helo=eiron.localnet
-Received-SPF: pass (mxe8c3: connection is authenticated)
-From: =?UTF-8?B?UmVuw6k=?= Fritz <rf@colorcube.de>
-To: Ilpo =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
- Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org
-Cc: Fuwei Xie <12313607@mail.sustech.edu.cn>, Armin Wolf <W_Armin@gmx.de>,
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- Eren =?UTF-8?B?w5Z6ZW4=?= <erenozen@protonmail.com>,
- Zheng Shuyang <yhshzh0@gmail.com>, Fuwei Xie <12313607@mail.sustech.edu.cn>
-Subject: 
- Re: [PATCH v5 0/3] platform/x86: huawei-wmi: expose native firmware power
- profiles
-Date: Wed, 09 Dec 2026 16:51:12 +0100
-Message-ID: <EXdzov-6TNKTInoS2KjQ8Q@colorcube.de>
-Organization: Colorcube
-In-Reply-To: 
- <C155DF63B372E25F+20261201144116.357623-1-12313607@mail.sustech.edu.cn>
-References: 
- <C155DF63B372E25F+20261201144116.357623-1-12313607@mail.sustech.edu.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VTotTu17
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a2af4c8d00so2159712c88.0
+        for <platform-driver-x86@vger.kernel.org>; Wed, 09 Dec 2026 09:03:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796835790; x=1797440590; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wnzYOyyaHx0pTCEUOOu0ca5MAIUlIUPR+Dv5ulx5gjU=;
+        b=VTotTu17GX5opOHf7s7nKuamo+NALoICDzpLA8w+jZh/IdtabTyeZhLScGtH2KmYJ0
+         UBV07CsWmBGMjMZxSdm74OlM5movP0eZomaaFSbi7fi36/QLccGXG5RBVIU+d4Shcekf
+         +VBM2dF9ylRsDUlzmcDm/D9W4AHNtg3bXDW6smfr1JYKWRZCNvsGKUHGns1yTL9OBGt2
+         9f+nMxUFBU4G0VYPFQlmGGZ53UVFFePtiusv75TambCMAa2dWZJtoUmF4NDy4OFFYRz8
+         Y9eu9JxfIxsokN8AH13E9nGOk435fNdwbUV3LZUd5pFUVdn0/usoGLbt+FoZM5RUR6fa
+         Cxpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796835790; x=1797440590;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wnzYOyyaHx0pTCEUOOu0ca5MAIUlIUPR+Dv5ulx5gjU=;
+        b=wdtJ3EqQMiBJCmibqFBzQBQrz7Wy9+hlgfFj1SHfsrorFdFJvk3q/M4Au5mvjj/I+9
+         0r8tI1rF79VMiWjOyFrO7BlJoNeZZTYlTfa24ImIpGGDkVW/ijqeeQV+6zNz/UmIFYG1
+         6TIwG7HhjZMZDquoJNAqZjsBnxP6emIJ6COnNkcDai0y5Q6pG/rv8P8weGcfqTePwDH4
+         n3M79hYYhue36oggvKqQ7dvnK5yJKunIX/X4z+bHcnAAJhM9/x5mSNfOzgzoCEOUNr3q
+         NZsuCI3ARsp+RK3vlWhDR6UXw6jOfzg2Bx0QLXFwWnLiCeAqDqrvFotiEzt9oSctOYJz
+         B6BA==
+X-Forwarded-Encrypted: i=1; AL+hErGFgwqRlED8LlXLnF7GvXOonP8f+VKnyCxv3PSpYrP/y6DkalPzSMPcNezgw5D8SgyeGzga2jDyffm5jgrLc0GmyHqg@vger.kernel.org
+X-Gm-Message-State: APuU4Z8CroQV8fbWqjpIIAftymrQDjn9ijjkWPNFgpAXhIw6wzJjah6s
+	KzXiR07KdHrr5YUIA+hFnmASoRnyEiAYbKfa9fLRg/sg52MR7/CdOSjhu2+kow==
+X-Gm-Gg: AZFdTZdpOU2btiRFta8pmdl5OVoPLsu1LQ3ONks/ka9EQPQ0j5f/JWsp5RNOrE9GJiW
+	wRm4WMKYvMex1Y1efKyWnvxjhjQLhWNWVGCqmO7ShMQyjHQ4UFzGYL1I6qvFJEID0FG4M+WFspc
+	iLlml5wM3pKZv0ft2qR+l5E8mE8W7Otmn1fhzxMITrqVT++QJpMUvc1CQDjQNNxLvqVYJb9RYRJ
+	ZIDerSwXZdC6ycOlxd7p+fF5ylNy0SMU0IRTw/eApNjpph13q9M0Uikiz23gInNI6Fd74OL9UOZ
+	LRMS/c0RXNHqwpgAKmwIkvF3EW4zB/ylry6o78hhrlaCh6t7NPWAznZVtdLH3WJp5N2QbaPkXiZ
+	wCL5iaYMtq6eM5P4uUMQSgUCpGnhKmAtDSoeB92gH7wTL2x3vDDX9ghgmqYdt7cL8baYXqrniAK
+	rQXU2tP7T1J8ma4k7CVdowh3lCt8+Xz0LngFvOWVFcbrzArtzL+1y1OsJf8QVVx3tMP8s98CXfr
+	4G58N+oMDQG/po75IeDvoC1p1GT1tViaPue3cZunW2hb1AyD6P4HBLMb/M3h6CbVuWLjFKL5A1t
+	1fGj6B269kQlPobM80f7IdKFqESe0IqTxAkPIidroixGj279iN8SGbVvMSHX9Qcg6ebiaSRZWGD
+	1S7pD+pjBH0ETmFD3AlDu4A==
+X-Received: by 2002:a05:7022:b04b:10b0:1b5:dd7e:40b5 with SMTP id a92af1059eb24-1b5fe846258mr2715026c88.27.1796835790267;
+        Wed, 09 Dec 2026 09:03:10 -0800 (PST)
+Received: from archlinux ([2405:201:1b:2287:ed28:7c0b:d858:e8d3])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe4b3f9csm9844743c88.0.2026.12.09.09.03.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:03:09 -0800 (PST)
+Date: Wed, 9 Dec 2026 22:33:04 +0530
+From: Krishna Chomal <krishna.chomal108@gmail.com>
+To: Yogesh Gaur <yogeshgaur.83@gmail.com>
+Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] platform/x86: hp-wmi: Add thermal profile support for
+ OMEN MAX 16-ah1xxx (8E9A)
+Message-ID: <axmIMb4GDtMBYlLx@archlinux>
+References: <20261209111747.564-1-yogeshgaur.83@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -92,98 +98,59 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-PPP-Message-ID: <179683147479.1907268.884365685504161351@mxe8c3.netcup.net>
-X-NC-CID: fDt76LBI6/377nteklA4Gho6baf+to/+oHepI0wHag==
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261209111747.564-1-yogeshgaur.83@gmail.com>
 
-Hi Fuwei,
+On Wed, Dec 09, 2026 at 04:47:46PM +0530, Yogesh Gaur wrote:
+> Board 8E9A is missing from hp_wmi_feature_boards, so no platform_profile
+> is registered and the GPU stays capped at about 110 W.
+>
+> Add it with the OMEN v1 no-EC thermal profile, like 8D41 and 8D87. Leave
+> the fan profile unset, as this board's fan table layout is not supported.
 
-I tested v5 on a HONOR MagicBook Pro 14 2025 (FMB-P, global unit,
-Core Ultra 9 285H, BIOS 1.13), Fedora 45, kernel 7.3.6. The series was
-applied unchanged to v7.3 drivers/platform/x86/huawei-wmi.c and built
-out of tree with W=3D1 (no warnings), together with a small FMB-P hotkey
-keymap addition.
+Hi Yogesh,
 
-=2D platform_profile_choices is "balanced performance"
-=2D writing the profile switches the EC between Smart Mode and High
-  Performance (\GTUB confirms it, PL1 65 -> 75 W)
-=2D Fn+P updates platform_profile, and tuned-ppd / the KDE power applet
-  follow it
-=2D unplugging AC drops back to balanced; Fn+P on battery is refused and
-  the profile stays balanced
-=2D charge_control_thresholds are unaffected
+Thanks for sending the patch. From what I can find, it looks like fan
+control is supported on this board, can you share your acpidump? I am
+curious to know why it is blocked.
 
-Tested-by: Ren=C3=A9 Fritz <rf@colorcube.de>
+Thanks
 
-One note on patch 2/3: the debugfs "call" output changes from the ACPI
-object dump (two buffers) to the raw reply as one flat buffer. debugfs
-is not ABI, but a userspace helper for this laptop parses it
-(honor-fmbp-perf by Zheng Shuyang, in Cc), so this is just a heads-up.
-It is easy to handle on that side.
-
-Thanks for working on this!
-
-Ren=C3=A9
-
-
-> Hi Ilpo, Hans, Armin, Eren and Zheng,
->=20
-> I am truly sorry for the v4 series. It was badly split: 1/5 cleaned up
-> code that 3/5 replaced, and 2/5 introduced an intermediate
-> platform-device path that 5/5 removed. I wasted your time reviewing
-> code that did not survive, and Armin was asked about a design that was
-> already gone by the end of the series. I should have caught this before
-> posting; that was my mistake, and I am sorry.
->=20
-> Armin, the v4 pdev question is moot: the final v4 tree already had no
-> legacy_pdev, and the new three-patch repack has no such intermediate
-> state in any commit. No need to look at it anymore.
->=20
-> This is v5. It exposes the firmware's balanced and performance modes
-> through platform_profile, binds the WMI method, hotkey and optional
-> key-data devices, and keeps the existing platform sysfs paths.
->=20
-> 1. What changed since v4
->=20
->    I fixed the order in this repack: hotkeys first, the HWMI method and
->    sized interface second, and platform_profile last. Each commit is a
->    coherent step.
->=20
->    - The old decoder cleanup is not a separate patch. The sized
->      interface patch replaces that code directly.
->    - The method patch uses wmidev_invoke_method(), names the result
->      data size, the battery threshold pair and the Fn Lock wire values,
->      and keeps each reply for one attempt.
->    - Profile event handling is added after the hotkey path, in
->      input_notify, instead of adding a temporary hook to process_key.
->=20
-> 2. Base and related change
->=20
->    This is based on c339f4010dea. Eren's charge-mode series also changes
->    the battery helpers; I will rebase after that fix lands, as discussed
->    in the charge-mode thread.
->=20
-> 3. AI assistance
->=20
->    OpenAI Codex helped me with the code and drafting.
->=20
-> Thanks,
-> Fuwei
->=20
-> Fuwei Xie (3):
->   platform/x86: huawei-wmi: bind hotkeys and key data on the WMI bus
->   platform/x86: huawei-wmi: use the bound HWMI device for laptop
->     controls
->   platform/x86: huawei-wmi: expose native firmware power profiles
->=20
->  drivers/platform/x86/Kconfig      |   1 +
->  drivers/platform/x86/huawei-wmi.c | 804 ++++++++++++++++++------------
->  2 files changed, 488 insertions(+), 317 deletions(-)
->=20
->=20
-> base-commit: c339f4010dea8b0d754f84ace70cd1b089878ef8
->=20
-
-
-
+> Closes: https://bugs.launchpad.net/bugs/2190872
+> Assisted-by: LLM
+> Signed-off-by: Yogesh Gaur <yogeshgaur.83@gmail.com>
+> ---
+>  drivers/platform/x86/hp/hp-wmi.c | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+>
+> diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+> index 0069af86800e..2a91fff91f1c 100644
+> --- a/drivers/platform/x86/hp/hp-wmi.c
+> +++ b/drivers/platform/x86/hp/hp-wmi.c
+> @@ -183,6 +183,11 @@ static const struct hp_wmi_board_params omen_v1_no_ec_board_params = {
+>  	.fan_profile		= &victus_s_fan_profile_params,
+>  };
+>
+> +/* Thermal profile only: the fan table layout is not supported yet */
+> +static const struct hp_wmi_board_params omen_v1_no_ec_no_fan_board_params = {
+> +	.thermal_profile	= &omen_v1_no_ec_thermal_params,
+> +};
+> +
+>  static const struct hp_wmi_board_params *active_board_params;
+>
+>  static const struct thermal_profile_params *hp_wmi_thermal_profile(void)
+> @@ -373,6 +378,10 @@ static const struct dmi_system_id hp_wmi_feature_boards[] __initconst = {
+>  		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8E41") },
+>  		.driver_data = (void *)&omen_v1_legacy_board_params,
+>  	},
+> +	{
+> +		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8E9A") },
+> +		.driver_data = (void *)&omen_v1_no_ec_no_fan_board_params,
+> +	},
+>  	{
+>  		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8F1C") },
+>  		.driver_data = (void *)&omen_v1_legacy_board_params,
+> -- 
+> 2.53.0
+>
