@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821879;
-	b=G33DB0hUmo6LYcEldKcJDmpHfTsAunPotH22Q2YO/tRtOK7YS6nbRKoI/yfehRz62ZVo
-	 jaApOLG/42oMXdMFZNwTXmuDVk7LnNagSHn9L4DAB4MCr1ArpdNDFo3iS9ea0uDOSo56z
-	 3WjRF8d1sx4NaQdh1LpYwndzp84i9cOSBB8Yq0fPIRXJ6OB4sn1qpsLaLvjuIxLfP53dv
-	 gpfiSYg5j5MnREkkGcYCkewx6Pgqwnw08hMChsmKCmn8pQAUw+158BTA2IgXMcB6pDmon
-	 OUULTHImQj+v3XPqulLUtIdmrk3r/R5Nc+GBwdF6SWUJfebq3SUigCnWs7ogICZCqPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821879;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=I5UQOwoI9xwRmWKXLNjq43FyGDhk9L74Vb9cNC8qLjY=;
-	b=MKZXTimEpGpdK0XV5uJnbkwg7KttJdr3YQhHZRbAPVe3GGe6kPyGAxve7KEjWx1aJ1d6
-	 e518j1iIiRugAqtBK8MutBVSRv1L+Y8voscrxUt7rho0w7YjFme1Vmc2eka7HyIDMKgLX
-	 vSnFHlYKKerK2dbh8A3LyKYBRaYMU/2T/L5hgBpVieZr/MzpK6rhEgBLTHnQf+GDVhYW6
-	 ikbHm2gs+BMTAbQnHcnw8Dy3rUmp0cq/g3ZmLQjppxjdl6BqqY3PlvL5d0v3Fn7zSVrK2
-	 PlpeD5DM65B+DBUmkSh2imOoG7dPR5mw/oLyDcsfTPYaP1rOQ4yGIXZReOxHR3yZZnQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULTn5J10;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.122
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796821981;
+	b=X20Mty1Y1aIduYmpG0MS0ZP9xAqVaCxgws1ihtiQ+47XmUiIVq5tU5Lxp/qdFVJSn9ne
+	 Jxxwm1zC978O0er/egdEQPIPjMMglx1Cj9ZPygqVLVkIYK1crvAAyOp1ZnqfyByKrNTeP
+	 rjMaUF29EQsfw0XTZPlp5+W4x6oTrGBNBz2t/usrdEtGKNO5swS4adc3Tk07b2gqwLLpD
+	 FuZ6VthncGIqp6aLYspo6E1bqOSez3jx44eanAiCw9E8+ZoUQC+IeKwnk/7MBSQyCcbhG
+	 lv5Fjui+Q6TNeZJloHQXcAUyR/tXhcZIXAxZf+DZGGH/X5CpCb56LByT8Kl/RBWtByA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821981;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=+DUiEiLb0VVc9I/EG8YKeUMujo9H1tMXpft+W3brRqY=;
+	b=o44ifbJFd9M62RfDy02yR79DKdkJRTP6JakGGeVQ5p8OHpRRtkg7n3cMtYIjgLBGf0h8
+	 WWj+EPNcIm+LQwHLYOWeV42Y/LVFapw2l8fmhz7jWo2jpgb+6jdPuMiMKhSL4vwkQ5b2Y
+	 mIPqxe4/dZBfmKTr9DBXyMXmFm011MUMBchtvK2xHXIdIhnGMIYz1gprHIaUNFequQMwz
+	 lkbkEQgsKkZcY04fkX4zSyibcrNy+cjXo4Tofs8wTzolaYmk12XFZ0JZ3TipgAiyIETMY
+	 /+dLq3R9VzDliUrbyJcjYQw46vrlRcG5w0lgn4nnsos+sVryWdb9BqixDhFt5kmiHaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EduNGaCw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.122
+Received: from sender5-pp-g122.zoho.com (sender5-pp-g122.zoho.com [165.173.182.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDC9606A31D
-	for <platform-driver-x86@vger.kernel.org>; Wed,  9 Dec 2026 13:11:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C25606A32D;
+	Wed,  9 Dec 2026 13:13:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C25606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULTn5J10
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20AB61F00936;
-	Wed,  9 Dec 2026 13:11:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796821878;
-	bh=I5UQOwoI9xwRmWKXLNjq43FyGDhk9L74Vb9cNC8qLjY=;
-	h=From:To:Cc:Subject:Date;
-	b=ULTn5J10xr9nmlOoomrshbPYjug5gaVrkTvnV3UGj1xYHQpy2b5GwauyRR74TCgjV
-	 DQi+ssqxssvxAIu4uRdzIuyeOvouBKWc3nWklUnraY3cTFP65gxYMoTnryTMMkb18G
-	 Csldk2d8d3qG5edKuRRvNy/zqXHy9A+kBYfBHleXOFmvmNNy+oLVB0Cdg3GE8S95/I
-	 k67+C8yfYYLjfYL4pQgJK+DlerEQiUG//YCdKBSHGntoUH4CqDY/DpipdHR0Ld/8Vp
-	 lZiqozfoc2szGrljcWZY2sAlwmxP/xWWyoDkLqGQVvnyspeQIcSclGWuTE7QqGRBZZ
-	 TvxH6neEH+5yw==
-From: Thorsten Blum <blum@kernel.org>
-To: Daniel Dadap <ddadap@nvidia.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Cc: Thorsten Blum <blum@kernel.org>,
-	platform-driver-x86@vger.kernel.org
-Subject: [PATCH v3] platform/x86: nvidia-wmi-ec-backlight: Bound brightness values
-Date: Wed,  9 Dec 2026 14:10:07 +0100
-Message-ID: <20261209131007.141395-2-blum@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EduNGaCw
+ARC-Seal: i=1; a=rsa-sha256; t=1796821957; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=cHu4ovRpDsF0fnghRsVq+AmF+YSJVr5MjpbDwCA0IsZ0Kq3HoVF04kd1W/8TJ/qEeGP/Sb2ar2X7sDxSoeMoCK950Ym/7Vi1rBaZME+qtLLcGl2pZBcoAVrxMBf7G/eQ28VzpUBw1T4P4Tl8HP1WmNZvWuZdD8y5Ru2JXf0ASDg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796821957; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=+DUiEiLb0VVc9I/EG8YKeUMujo9H1tMXpft+W3brRqY=; 
+	b=VpoUmkXAFpEBIdfuZjVFolQjeV7qUzqG27OGVBMNMw2c4dpSswQwoXJx0gBXaWV1CblpPGJ9KkpPPOyYUKeUxDi8vW/C/MCwf6yH5YkhAhAc7fgS51AJOTxqldss+FIlDFEWP0efYYDZRgohfpfxsW3R6UE/1++WQzkmHiEeiUg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=EduNGaCwzmpBUloXsvCg4pJ4SbVgvLSCXzXR3WVhFJhnKA+lYiRD3zT/J0pKtXtCXip/dtnS96LaNDmCJTWujvmykKI2+MYRNiiWuKPy2ealkpIGD+aWlSJF1pym2O8xWlQV2WKsFx28ufFhk5oSfZvNFjZk4Fv/+ZjRnm2ePWa6yhL8OH+p+BeV+khRWXwbs+tyZAklgADsVFy/Z4KLqRTVodrZ2+Bash643ewpSsRQgaB+J/Rlhkd7Ynz/DzXbRjJpd7A7q/WoXi7VsfAvq2bou0czMi+IPOZqyMd1j2N+XDDnFv/7dM2NMxOmpjR/xtQmvMF0jL9xaz0aeMS0zA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=+DUiEiLb0VVc9I/EG8YKeUMujo9H1tMXpft+W3brRqY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796821952677788.7213417144138;
+	Wed, 9 Dec 2026 05:12:32 -0800 (PST)
+Message-ID: <2284caa5e5ac7b6a6365a39ec176615e03528d42.camel@rong.moe>
+Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes
+ while sysfs is disabled
+From: Rong Zhang <i@rong.moe>
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Jiri
+ Kosina <jikos@kernel.org>,  Benjamin Tissoires	 <bentiss@kernel.org>,
+ Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
+ <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, David Lee
+ <david.lee@trailofbits.com>, James Ye <jye836@gmail.com>, Armin Wolf	
+ <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
+ <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
+	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+In-Reply-To: <20261209115344.454496-2-aambrozewicz@nvidia.com>
+References: <20260709101210.104975-1-david.lee@trailofbits.com>
+	 <20260709103011.60FE51F000E9@smtp.kernel.org>
+	 <20260723112813.GA3363113@google.com>
+	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
+	 <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
+	 <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe>
+	 <20261207210156.3639516-6-aambrozewicz@nvidia.com>
+	 <a4da758e6ede676db923e426cd8508614a751cd7.camel@rong.moe>
+	 <20261208172701.523788-2-aambrozewicz@nvidia.com>
+	 <875145c3aafc573cffe893080fca59de7b65e804.camel@rong.moe>
+	 <20261208203832.1813551-2-aambrozewicz@nvidia.com>
+	 <20261209115344.454496-2-aambrozewicz@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 09 Dec 2026 21:07:28 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -60,132 +89,61 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4746; i=blum@kernel.org; h=from:subject; bh=xVDjTwjvXv3C0+IGCbjnSWh8evoKEjja0vHNxngugkk=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNmSwfpbbdm2hPbt1Dvqfbooz1f8xXXpKy7a7+dsbXBt2 Sz6M0aqo5SFQYyLQVZMkeXBrB8zfEtrKjeZROyEmcPKBDKEgYtTACay6hHD/0KZa66aer2T7+RL P3diqLLyNZruaaCtrhJ1qnLKhqSH1Qz/fd1/L8jqZVjhr2i0g+dAlqiZs6nnzZWure/rUyruMyz hAQA=
-X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
-Content-Transfer-Encoding: 8bit
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-The driver reads maximum and current brightness as u32, but the
-backlight API uses int values and reserves negative values for errors.
-Validate the values in wmi_brightness_notify() before converting them to
-int and return -ERANGE if they exceed INT_MAX.
+Hi Adrian,
 
-Use a common read_brightness() helper to read the current brightness
-during probe and via the .get_brightness callback. If the brightness
-level fits in an int but exceeds the reported maximum, warn once and
-clamp it to the maximum.
+On Wed, 2026-12-09 at 12:53 +0100, Adrian Ambrozewicz wrote:
+> Hi Rong,
+>=20
+> Two points on your "leds: multicolor: Update brightness when reading
+> multi_intensity" before I send v2. Neither is new: brightness_show()
+> already calls led_update_brightness(), so both can happen today through
+> a brightness read; your patch adds a second way in. Both are from
+> reading the code, not reproduced.
 
-Fixes: ad62cd93198b ("platform/x86: Add driver for ACPI WMAA EC-based backlight control")
-Reviewed-by: Daniel Dadap <ddadap@nvidia.com>
-Signed-off-by: Thorsten Blum <blum@kernel.org>
----
-Changes in v3:
-- Rename the helper to read_brightness() (Daniel)
-- Use a separate brightness variable in probe for clarity (Daniel)
-- v2: https://lore.kernel.org/r/20261206142832.184620-3-blum@kernel.org/
+Thanks for pointing these out. My two cents:
 
-Changes in v2:
-- Validate brightness in wmi_brightness_notify() and return -ERANGE for
-  values above INT_MAX instead of clamping them (Daniel)
-- Add a read_brightness() helper used by get_brightness() and probe()
-  that warns when clamping to max_brightness (Daniel)
-- v1: https://lore.kernel.org/r/20261203110051.2078319-2-blum@kernel.org/
+>=20
+> 1. With a blocking setter and a getter (the G13 in hid-lg-g15), a read
+>    while a brightness write is queued stores the old level in
+>    led_cdev->brightness, and the next multi_intensity write applies it.
 
- .../platform/x86/nvidia-wmi-ec-backlight.c    | 39 +++++++++++++------
- 1 file changed, 28 insertions(+), 11 deletions(-)
+This is not an issue. Writing to multi_intensity always reapplies the
+latest led_cdev->brightness. It doesn't care where the latest value comes
+from. A led_update_brightness() beforehand (no matter through
+brightness_show() or multi_intensity_show()) does not violate the
+definition of "latest".
 
-diff --git a/drivers/platform/x86/nvidia-wmi-ec-backlight.c b/drivers/platform/x86/nvidia-wmi-ec-backlight.c
-index b4eebfb96fe5..6748396579fb 100644
---- a/drivers/platform/x86/nvidia-wmi-ec-backlight.c
-+++ b/drivers/platform/x86/nvidia-wmi-ec-backlight.c
-@@ -5,6 +5,7 @@
- 
- #include <linux/acpi.h>
- #include <linux/backlight.h>
-+#include <linux/limits.h>
- #include <linux/module.h>
- #include <linux/platform_data/x86/nvidia-wmi-ec-backlight.h>
- #include <linux/types.h>
-@@ -28,7 +29,8 @@ MODULE_PARM_DESC(force, "Force loading (disable acpi_backlight=xxx checks");
-  *
-  * Returns 0 on success, or a negative error number on failure.
-  */
--static int wmi_brightness_notify(struct wmi_device *w, enum wmi_brightness_method id, enum wmi_brightness_mode mode, u32 *val)
-+static int wmi_brightness_notify(struct wmi_device *w, enum wmi_brightness_method id,
-+				 enum wmi_brightness_mode mode, int *val)
- {
- 	struct wmi_brightness_args args = {
- 		.mode = mode,
-@@ -53,8 +55,11 @@ static int wmi_brightness_notify(struct wmi_device *w, enum wmi_brightness_metho
- 		return -EIO;
- 	}
- 
--	if (mode != WMI_BRIGHTNESS_MODE_SET)
-+	if (mode != WMI_BRIGHTNESS_MODE_SET) {
-+		if (args.ret > INT_MAX)
-+			return -ERANGE;
- 		*val = args.ret;
-+	}
- 
- 	return 0;
- }
-@@ -68,20 +73,31 @@ static int nvidia_wmi_ec_backlight_update_status(struct backlight_device *bd)
- 			             &bd->props.brightness);
- }
- 
--static int nvidia_wmi_ec_backlight_get_brightness(struct backlight_device *bd)
-+static int read_brightness(struct wmi_device *wdev, int max_brightness)
- {
--	struct wmi_device *wdev = bl_get_data(bd);
--	u32 level;
-+	int level;
- 	int ret;
- 
- 	ret = wmi_brightness_notify(wdev, WMI_BRIGHTNESS_METHOD_LEVEL,
- 	                            WMI_BRIGHTNESS_MODE_GET, &level);
--	if (ret < 0)
-+	if (ret)
- 		return ret;
- 
-+	if (level > max_brightness) {
-+		dev_warn_once(&wdev->dev, "Clamping brightness %d to %d\n", level, max_brightness);
-+		return max_brightness;
-+	}
-+
- 	return level;
- }
- 
-+static int nvidia_wmi_ec_backlight_get_brightness(struct backlight_device *bd)
-+{
-+	struct wmi_device *wdev = bl_get_data(bd);
-+
-+	return read_brightness(wdev, bd->props.max_brightness);
-+}
-+
- static const struct backlight_ops nvidia_wmi_ec_backlight_ops = {
- 	.update_status = nvidia_wmi_ec_backlight_update_status,
- 	.get_brightness = nvidia_wmi_ec_backlight_get_brightness,
-@@ -91,7 +107,7 @@ static int nvidia_wmi_ec_backlight_probe(struct wmi_device *wdev, const void *ct
- {
- 	struct backlight_properties props = {};
- 	struct backlight_device *bdev;
--	int ret;
-+	int brightness, ret;
- 
- 	/* drivers/acpi/video_detect.c also checks that SOURCE == EC */
- 	if (!force && acpi_video_get_backlight_type() != acpi_backlight_nvidia_wmi_ec)
-@@ -109,10 +125,11 @@ static int nvidia_wmi_ec_backlight_probe(struct wmi_device *wdev, const void *ct
- 	if (ret)
- 		return ret;
- 
--	ret = wmi_brightness_notify(wdev, WMI_BRIGHTNESS_METHOD_LEVEL,
--	                           WMI_BRIGHTNESS_MODE_GET, &props.brightness);
--	if (ret)
--		return ret;
-+	brightness = read_brightness(wdev, props.max_brightness);
-+	if (brightness < 0)
-+		return brightness;
-+
-+	props.brightness = brightness;
- 
- 	bdev = devm_backlight_device_register(&wdev->dev,
- 	                                      "nvidia_wmi_ec_backlight",
+OTOH many drivers have been overriding led_cdev->brightness on event to
+provide the latest value, due to their legacy design...
+
+>=20
+> 2. silicom-platform's getter writes subled_info[].brightness, which its
+>    setter uses as scratch. A read during a set can change what the
+>    setter writes,=C2=A0
+>=20
+
+My patch protects multi_intensity_show() with led_cdev->led_access,
+doesn't it? brightness_show() is also protected due to a patch of mine a
+few cycles ago.
+
+> including the final off in led_classdev_unregister().
+
+If you are concerning about this, you can also harden the LED core in a
+follow-up series after this one.
+
+>=20
+> I plan to keep your patch in v2 as is,=C2=A0
+>=20
+
+Please go on.
+
+Thanks,
+Rong
+
+> unless you would rather change
+> it or leave it for later.
+>=20
+> Adrian
