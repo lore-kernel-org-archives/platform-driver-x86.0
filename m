@@ -1,15 +1,15 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796848425;
-	b=Q+tQAC/2+djVt13JxLO5qEo6niR9Fesqwc3gNiwbdVIdHjUGAuP35a/lZAckzjQPNJeS
-	 BKjcqO/a5E/LC4Z61knNZJOD5Xel1+J8Qz9UNCU3LUlnZJTo+8M2Makxa7v+J8YBPVwYy
-	 PGsMkLnyxB0Lcbi21A/zeUVSlbBpsgqolgu7/l7wqW+3F43ErRnS7vq18Dt3hFdnxTfMI
-	 j++kre0x5dq3e7k1sCNIrVjkYFjnq0rDxUSZmuPGiacKz5ctrdiE/8qBvhuFw+Ev7dngM
-	 rPNlagrrxJ+bUEYyYmREOZEvRg5xX/pIUQLEtA1ylhqdIB+EmywbxX0oXhor32ywGZQ==
+	t=1796849038;
+	b=LKbt99wIF2SJp30upSgN/seXB1k5hUXyWiac7H3RZWjVI40gQhr6X+ZBz+K73WPdzkhR
+	 1WEmLQU997qZWfuaPaDxVATK8Eh87tjI+Xr3LCuwHEyTZslVIIm/8ZR32IHiitp8hAP+L
+	 zL2G0y7hIoz+LVJSNWvkRqVyLYacfzsQkia1I9FAs3jLEXpMWAZAFAcssz8/v3QaLLCKu
+	 xc+mh7NzLFUxi61BXmJTUWeHTZJfhmkpZ+Y0DUuuc4VQHsUjNIMIB09RwZ4Kgrqyz8809
+	 4FnuvctgoBMKXJU4MSG6pQUT62tdEKuvNfm3ZU11H7nNws6FYzi8aOAwc2AojoS0FeQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849038;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:From:To:Cc:References:In-Reply-To:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
@@ -24,75 +24,73 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zobnizhSk2sR4FsVN2NX9QeSAJMHsb8wJvBZpTVOQXw=;
-	b=lVN3G6s6t9PjHIb0m5r8fKIHDloPyCHq9j0HoZRjipAoktKZSTWMY+1tn+0MFgNzugjJ
-	 +IsHaBk+yBaewodWdLAf4bBkGEvaJmrADpWQGzIPid8dNltEOPnd/+HPLrwLfkIBI66SC
-	 VKE6af1uE5/9+/4I9mO136HXV4i40Wk4Z4Teuc8k1fuaG/5sFblEAnC0U2JfbpPzJ+OtE
-	 pE8rQVdYZQLFiImc2xRKibuvMRhhW99earauFxcvne6cYjeK22RSWQpfKN7Er7vQZniv7
-	 9z2/uMtACjiwLzBC3kcoPg7YP8FXXXkJqIDsBrRfLk0Zu366uM3E8u1CzAynu4TimjA==
+	bh=nlszElFsCFx/01UaLUEK+OJlY9rWYCtxxphEKkoCbY4=;
+	b=NWD5lcbXEqm3ZxXJPbaUCwT+SGmxk5igjbkMdr/G1uUchhyveKIukINoVJMIWhROXi2s
+	 YfhQo7APggKyBOP+4DumHukIA79C4vsOw0e3+4WWvtkAXwV/vwEOdsNkaR0eIG+PYMfJu
+	 iSouq3ND/X4eR7WS5OeCHUwAWHiG6dQozuqs0ZnzmvzgB6J1lfxh1l07gvfKZH0UF9jmG
+	 2+0er2vDnv1HXqH3oe8T6SC2JRV3EGnUJmsJerBiwU/s+9aI6P2oto+3r1Z+CD6Zg1q3I
+	 Wx1trwcVd88X0ueCW8G7eQAHxbTjY8IqbvAKp3sTBd2aAAYsVUDGHloFJ6M9eV2qaow==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2DKrYxn5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.47
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011047.outbound.protection.outlook.com [40.107.208.47])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wgRgpj4R;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.48
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011048.outbound.protection.outlook.com [40.107.208.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E72606A31D;
-	Wed,  9 Dec 2026 20:33:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93E72606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A40C606A31A;
+	Wed,  9 Dec 2026 20:43:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A40C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2DKrYxn5
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wgRgpj4R
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uVtk49A9BQCMf/HQjj95EBCctteGnnzKG5GfqjSqGDtAkCbbf7flP+8iHaV1j8ZoyT8Grohind9JOrmGgLLW6/fZ9Xffnohj8d4Yo6vEfL7ieeMtVLoH/i+XWPwmORTRkn+7O3p4EE7HQ36WJTSol9Z7hnHWLrDYTRbsAEurcCG4VLMpaRfp5/9cKogomddypF/ASsupRviNCbK1jCT8wVgRl+b84AVAHaXAeKv2KDHsQnhyUWFzEfI4AermjnxCxAclFbTq0N0nSPu7ThIiF4MeuD99kwZBi5ntgjAT20FTIjhPeKl+p9uM9FQTWHO2foqjVtX+CJyfNNl3MM64AQ==
+ b=OlgFdI/ry7LibDg3x5tJRIWBD9Y/Cm6cCnryI/rWbla/d7Cr3az1+ioVADcAUYCo1dkAdqqjVNLcnGu/iUVvGN7RWep7xcJYn5lo3+/glsoMnYbIBEmNekEGY7udC6q+RGtM8K3yFZWgZp+lvQ18WVVqM6+9+S7CoM2VPrtXWOCverm4OQ74nkJaCZDjVQ6/KKgoIN9UuVCElAZUNC2ZYsBsd2O7oI/F7IF9ECY67AWDJdQJmZWSQ2vNaQ2yKNk9f82jHYxesLsgyqhOu4BvGps/+ZkDxn1SHdCwGFj3q+hysvjeG3GvHNmT60Nm5r23GB9Zfh83puxKZjR4TDLn9g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zobnizhSk2sR4FsVN2NX9QeSAJMHsb8wJvBZpTVOQXw=;
- b=F37MzfQUqq8ivR0UVmBn7l5SCI3trZ0Stcvx8Iahk+LP3cAT9IMX7/LxJ6sf2ipidi45UYuRSAVZyJ7sX8Tctyn0irSclojx6ru2aFj0/SB25HXcTgykNZwHfeI6BgYT7otu9tITX3OwBfSG/TQOpIN9kfmgnVtlEVlSIaE82B4KdGcOUnMLeYFc7C/5QjgIRRvoucGdwvKaLzLM0L+z8doUoD5fgGWoFHYIPE8uwR2mBG7ONnVsFL1cXzU+qHNDyBykq/6JaEhRzXfzuVvdTqwq2D2lwLxHyOOsBDUfUsZZIhsjsE4J6AFjbYzfsTyYeCDJvu/+J4HjMS+GNk0s4Q==
+ bh=nlszElFsCFx/01UaLUEK+OJlY9rWYCtxxphEKkoCbY4=;
+ b=D/FMwArOmBpYDAUjxsis0sRO42T8uxmeOAP+hp1NBmsAPemhUS37ikzBrEtCft+BBdeQ4RuwEp2VxnDZN+dfgOK4WKFxw/hipPypcDgdtZB2R8orUMmYC7qSZ321a1PwbhN94hMkPaPwB/i7xzNj4vnA+Q8tXp2KGXm2ik5lnnVBUmS7qOv6BOJ2uBjgpJeaoRqfQR/lz/fFpIvlXBp8sd1wdYDEBcNFtDLu/MolK8XhjkYo2dy56MTYoFbwUIHl2aqhiYFoiMEmTXnuiGuRKrifKQ0cMTZ/XpFveIH1ohsmGcWRaS745pRw9kzIpoFnHSE2iR0Zj5lTzFpPYHtKSA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zobnizhSk2sR4FsVN2NX9QeSAJMHsb8wJvBZpTVOQXw=;
- b=2DKrYxn5JHPpWq9UpxGOD5CFF2Qdblo9e9QNxnVqKxG68a9xdEJ86lvVCqcm9err1XWiVTkUURY+VFAmz3cDZ7i5a36phUFoYwws8YanLIzpvSrbxnDxUKp8sgnt0Vh89+/4zhM/RNA5/Nfln5UtS5V/M11cBF0bWKfxfY6os4Q=
+ bh=nlszElFsCFx/01UaLUEK+OJlY9rWYCtxxphEKkoCbY4=;
+ b=wgRgpj4R0tuoC5S8BghJqNwAnK1k2DQmkvm5kXqRbgNc1dLItetTEdpoy8YiC04bbXjADTI+XblOI7m6LiS64RLOYmavMWOgVCJZ29mRanZfk77qk1i+fxvqK51wm3YPn8q/gGYBSv3wbl8hMqNYpC1m6NvaClrwDjMEV1BTo88=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
- MW4PR12MB7440.namprd12.prod.outlook.com (2603:10b6:303:223::22) with
+ MN0PR12MB5739.namprd12.prod.outlook.com (2603:10b6:208:372::18) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Wed, 9 Dec
- 2026 20:33:41 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 20:43:54 +0000
 Received: from DM4PR12MB5867.namprd12.prod.outlook.com
  ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
  ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 20:33:40 +0000
-Message-ID: <ab61d621-8e32-4e31-b18b-6ccbc7c3537d@amd.com>
-Date: Wed, 9 Dec 2026 14:33:38 -0600
+ 20:43:51 +0000
+Message-ID: <ef8d6266-0eb7-4cc4-955e-db09e6c5d9b8@amd.com>
+Date: Wed, 9 Dec 2026 14:43:49 -0600
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/5] platform/x86/intel/pmc: Put devices in D3 during
- suspend
+Subject: Re: [PATCH v4 2/2] platform/x86/amd/hsmp: Report raw SMU mailbox
+ status via smu_response
 Content-Language: en-US
+To: "M K, Muralidhara" <muralimk@amd.com>,
+ Muralidhara M K <muralidhara.mk@amd.com>, ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Muthusamy Ramalingam <muthusamy.ramalingam@amd.com>
+References: <20261201161129.767731-1-muralidhara.mk@amd.com>
+ <20261201161129.767731-3-muralidhara.mk@amd.com>
+ <5fb9bfb4-a36a-4403-9d1d-7687891ed2ce@amd.com>
+ <71826be2-bb35-4567-9b4c-0684729e6481@amd.com>
 From: Mario Limonciello <mario.limonciello@amd.com>
-To: Yogesh Gaur <yogesh.gaur@intel.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- platform-driver-x86@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
- Thomas Koch <linrunner@gmx.net>
-Cc: Xi Pardee <xi.pardee@linux.intel.com>,
- Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
- "David E . Box" <david.e.box@linux.intel.com>,
- "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
-References: <20261209053109.981058-1-yogesh.gaur@intel.com>
- <0d1d7925-419b-4c7c-8e07-657085b16e5b@amd.com>
-In-Reply-To: <0d1d7925-419b-4c7c-8e07-657085b16e5b@amd.com>
+In-Reply-To: <71826be2-bb35-4567-9b4c-0684729e6481@amd.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: CH2PR15CA0030.namprd15.prod.outlook.com
- (2603:10b6:610:51::40) To DM4PR12MB5867.namprd12.prod.outlook.com
+X-ClientProxiedBy: CH2PR02CA0006.namprd02.prod.outlook.com
+ (2603:10b6:610:4e::16) To DM4PR12MB5867.namprd12.prod.outlook.com
  (2603:10b6:8:66::18)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
@@ -104,123 +102,212 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|MW4PR12MB7440:EE_
-X-MS-Office365-Filtering-Correlation-Id: 58ee17e1-e540-463d-b22a-08df5633b5db
+X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|MN0PR12MB5739:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0a18363e-b585-4cdb-cc21-08df563521c5
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|7416014|1800799024|23010399003|56012099006|261026121527099003|261009223027099003|10067099003|261022105027099003|261102123227099003|261021123027099003|261022075727099003|261021121427099003|261026140227099003|261028144727099003|18002099003|22082099003|11063799006|4143699003;
+	BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|4143699003|5023799004|11063799006|6133799003|261009223027099003|3023799007|18002099003|22082099003|261022105027099003|56012099006|261102123227099003|261021123027099003|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261022075727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	9GU5FYhDyGr+BTTIKsc7Xe3wOfiRsdGxUE93zYwOKu2yuuVUiD7+sT8+C4EFN68AiBJt8qX9eNLKsp0OsQI9aOjQWQw49l83M0jNPU6Yg2mwipl9PnWlpjUBpKfx08t+3gOcFaoMlMP3th8gvByqyYORRj7ErSwcwE/6iADdJ3tuC00XcZuuYiwaWRDV7J75vAYacABnSOCIAE35zE4iTQaCpHVmfDkibgklGmrJjxTVm0AnP2CTCUxMYWKCJkvprz3KeyHFfHUP7hiZc3YfuTe58eSz+bhdHWfq1ZWCgdKGk0M8oogmW4r9n7idC1k0vGImEo6cu695fElikFmm3yPezJinfQ7/iuMGGGKQv3hFIjX8cvaiq94EpmeFqWS1bnppM38fbrMoTymFBmXSKj/OhPR4J9Uaw9D2FEAafnPd/iSDbv35sQ65HwnZ8hAgL+bU6P/rW/3Ym86qzfp5AYunEYOpGZ/FXwL4feVhjb3W4yJUGkcVaJ4wq6F6XT+KtLGCEOYQHOrncpEfNAAOhAUIIuFYLx6L8hb/Ict0whDoAokyxqIcv1Kq0nW4zUcr9GnCtPOL8vqbEg0FMAeN0oLpUsfn2Ba9KLy2uNrD/hZPSnFZCnt/fSyRO03ExKbR
+	kEttlPV0RTEwiJ0+qSbnk8lBx+aKsjWpEvmYG+hnGL7t09CljcIuKM3KL+hsFp0GwtFCFY6CH6Uf2y+nAe/xCHdKZPK6o8eMQKjd1tN/5XpcmRi6QyDTmmDSLWOYNKecQdPGYzLBwHWn5yYEl/+CSTV/6ppYpoO1Pt3APAk1ciXFBwCsHcMdNj+w9oTUGHlDBNFJ0ZDipmjpYvFJhYOD7f7vIq1vyahRKYVmvz8jY2vWpVUJu3iTP34DAvMsLqOnAh0Vzb88i+rehr4jjcc1GqfN975HpkILI4lYJH3Ch1h2bGp9cwFoZQIgqaMtsT5jNHfU6v56W8gZuoi44bpY/L6bkAM1KLkhMQyMSpNrJX8900TLztgq4BaAaop0EOwFDeAqBjlh9LppHszV1MviiLO/HrtyXsoQ0AsPRxX5htB6n/DjdZClzW69VNZOqZVW3uwGRqa59ZCk05a87kcCWRAHt/GKkSdH/KlBOk5Z1HpcMhZ14NCbiN8w3g387lL0N2TJNbqDNcFpO1qg+NnOCNqXrEe8DjB46ImCdXjqFTvgSayd41BUT4oWHIP+28Db753+UcWdtiK7LwWSydv+hYUEQrf0+rLI8cPT9NbD4H9602+aCLbRI+YqcFWjELAOeEvu3fQ+T5nFmVG09yJ7G9BLsw2IyLzq3Yus41BFMwM=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(1800799024)(23010399003)(56012099006)(261026121527099003)(261009223027099003)(10067099003)(261022105027099003)(261102123227099003)(261021123027099003)(261022075727099003)(261021121427099003)(261026140227099003)(261028144727099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(4143699003)(5023799004)(11063799006)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(261022105027099003)(56012099006)(261102123227099003)(261021123027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WXpTWThQN1BzVVpVUjg0bDR0N3lTOEtNbVlUT1NWNGVKK0xXV3Y2cnhUOFpH?=
- =?utf-8?B?VFNxa3hJTm5ROEZleDdkN2xxcGJTWkVET0k5OWp3cVR2M3I1OFZ1UktCY041?=
- =?utf-8?B?cjIrdlJKRmJvRllFemtXd1JmaXVmY0RnSDV0L0Y5TXJYMGtJeDBQVnppNzl5?=
- =?utf-8?B?WHVoTzRFK3hSdXdvL2k2WEw2elR4blA5cHd0SVhyWWcydURPeEgrazNKd20z?=
- =?utf-8?B?aGJLQ2htamhtNGsvbEt1eHpYaTk1QzNKbVd2N1JWY1ovNGMzS29WY3hkY2FZ?=
- =?utf-8?B?Yy9BUHVKMEtuWlBGM1hlYnNQdllmNDQ5NTFITURrT1N0S2VwRVh4Z2VMbDVt?=
- =?utf-8?B?L29USlVuYWhlc010ditxQTBtSExWMHlvRmJwZHhxOTIyWTY4RzhiR3lyeTU0?=
- =?utf-8?B?K3lISzUza0xKU3hYTy94Q3BRKzBmU01SM09jS0lqb1Y3U2dRcHo0VGJjbUxH?=
- =?utf-8?B?ZGV0NHBqYXBvSFFlZmc0K0JiQ0NPV2JhN1BvMFJ3ajd0b3Z1SUp3YlVhVU8r?=
- =?utf-8?B?dzNXaUFLemE4Qzk2a1kwaDFwd1lqZGhESzl4QUZkWjVGVFBIR04zZ3YrOEFh?=
- =?utf-8?B?Q3BNZ1VCZlpMWFN6eVl1TVdxVnFzVHBmL0dpTzFxYlJMYXUxTHVXNUdkTHF2?=
- =?utf-8?B?RHpBdGtYaUUrWFR6djZDTGVpQUZ5ekU5aG9PSFpYSHVaeUJiTzZ3MkFLTGNx?=
- =?utf-8?B?R1ZKWjYrb1ViNUFON3Y1OTdPRk84OG15eC9rTXlLcmVzdXBGWTZIa3lMclI5?=
- =?utf-8?B?UWVtWEVSMThUTm5Hc1QrQjVBdVREM05vK2NMNDJ4ZUNEM3J3WFg1bXJhbWly?=
- =?utf-8?B?S2ZkbllyODFaVkcvNlJDYzlRS0h6M2sxMytYa2Q0bm1SSzdEYnlkeXU1UExC?=
- =?utf-8?B?elRBRTgwT2tQL0ZZUkdTeUg1a0xIV0RFRDB5T0k1THgzRnRhRlFQYmhSR081?=
- =?utf-8?B?N0trNWNJanc1MTh0REd2UDNveVgvYkRVOTg4ZkNoUzJHOFBHYkdyS09nbDBs?=
- =?utf-8?B?RWNBUGlPRW8reERyNFNaT21RbVJpbVVSVzZib2Q4RmlGTTZhOWRqd3Jsam42?=
- =?utf-8?B?ek5lMG9kRHA4ZkNkQjYzSHFmWW1mMkIrOFBhWnFpNG1DRm9mdDFPYjZiQSsr?=
- =?utf-8?B?VmdiWlFqWkZWUUdxZjF2RUZ5MFhSL2lDanFTdms5Z09xTDZuYVEyQ2Z2TGRT?=
- =?utf-8?B?NXoxZFY4VExzWHJQelRWV2VSRVFIVFdjQ0tZN1pIY3IrVTN3UHpHVDJiRlpL?=
- =?utf-8?B?QVBnb25YSlZ5Si95eHhkdjRrZlprWDR4bmVIOXNLaHZwRVByTVppMmx3a2dt?=
- =?utf-8?B?MHNnQ1ZOem9qMHZrZlgrVkYxZjMwK0UxbmtyVzF3YkY2MEE5aUEvY0VQU055?=
- =?utf-8?B?MlkwR3F3a1lNZDZDVkd0SU0wM3dBMzh2STBaMkJVYlptbW16M3hnditwZ2xk?=
- =?utf-8?B?NkNmTzlVZitaS3hBVUpjMHlZTXlwSlhpRlZVUzFuY2MvUHNpWDBvRUpwZWZE?=
- =?utf-8?B?VWlpbW1pcTkzM3RMMUpQTXBMRkJkNDIxeHJ0SkpFVW9VZXRPRkFsWlJMRTZJ?=
- =?utf-8?B?bm1iUGZnRnBIaVFSdzRrTzlDU0pRLzFCbFdaV0tYQldLVkQvcnlJRzlGSHI5?=
- =?utf-8?B?eGRtS3VkdWVabjMrcnB6L3BwV2I1MzRTeGtxdWM3dThzT3BQZjNCbkU1RTNw?=
- =?utf-8?B?NGNmVTVHY2NKNFFSSXJMWUtHZ0FvQ3hSR1pYRXZvSm1xbmNnbFp5UVR5cHdL?=
- =?utf-8?B?eXl6WUM1emNCU01UaU8vZDkyZitSbkxtT2QwSkZET1M4M1ArM3RqekFYbEs4?=
- =?utf-8?B?Nno2bVZlampySXA1MGwySHFUZzRUVi9ENVRiQWZzV1BKa2c3ZlNuaWhPbVB0?=
- =?utf-8?B?enFYNGJJclJ2UndySzhYTEg5OUxrOWNFYUxtRENFRWdNNk1wNC9vMWliTnVr?=
- =?utf-8?B?QjV6NTRLUUNoYU1MbndBbjdmQjZlVXA0N2VzY21HSnhJeEpIOGdFOWhtb2Iw?=
- =?utf-8?B?SXBxY2dBRFBsd25zOWl1MHBBTmhHUFZDaEdYV0tWdTBNUHJtQWRldEVyR2FE?=
- =?utf-8?B?Z1N6TVJ2dS9zZGFnbFhvUWx3bWdpWE9nRnJMTi9COEZkclVkQWx0MjFrMFQ0?=
- =?utf-8?B?RFFhekYxL0lLVm9EajVMNDFLSElJOWhJdUZHUXNzdU8wbWJDS0NUWXBqaWx2?=
- =?utf-8?B?RlJkbjJyRFBWd0hwMzJhMXVKSC9LdWZvUXNsM3ZYTkExemp5ZXpyeHY1YVpj?=
- =?utf-8?B?eTR5OTRoTkVIOXFVeGxmbGlMOFhldzZzcUFPdGtJTG01TGtwNUxKVzBuWGVT?=
- =?utf-8?Q?ppFmTHCIQGhnEDDhCw?=
+	=?utf-8?B?bEFaU0Fzb0F0dW9zZHBSOUJHTUtBYm1mNitRbGwzZU5NVThCK2szVThkUDFK?=
+ =?utf-8?B?dFBGaXJXSnhSRUxqOXo2QUoxaHZEL2lidVZ4Z2g3L1hMTzJsYnIvVHFONXd1?=
+ =?utf-8?B?UVJrd0M3dzZnRjYrcTZKMExOUWM5VTRZYWJSWmo1UGlBQWRETVR1bkZYdnVa?=
+ =?utf-8?B?VlZSY21SOFBJNUlqU2ZyQ1V4RE5EcllYTCtZVTZnTXduOE9pZXRSdU5WMEs5?=
+ =?utf-8?B?TEh4ZHNtYnF6UkVna2RrWFZEdzZWRFpZeWIyeSsrZWx5Y2pKM01PK1BUT256?=
+ =?utf-8?B?TzhaZkFudjJEUjhYc2Qzbm90VHFNRDZXTTR5M2hSUERQekZaVXJ2ZkJkWU5V?=
+ =?utf-8?B?a3gvK1gzM1dEODkwQnNsZHFuczFFY05DK3RxcG8rWjRYb3E5VVdHUzBTckh1?=
+ =?utf-8?B?ZldVekw1ZlNKMjdtbGE5YmlyN1UvcU5rZlY3TkpDZVJmTktqbW1ZdndqTmdn?=
+ =?utf-8?B?N25meFBJaTNwSmRsV2g0SmVHcG5lYkNaanJranlURy93T3VTOUFOemtNV1I2?=
+ =?utf-8?B?eWNuZ0dzYmVMUXdDVWNRVzNna0taMHRNeGVDdklpZVh5Rk1mMVdOczdqcDJB?=
+ =?utf-8?B?QTdKc3lUSjJ5K0YxSDRvUHFtVGg2TThBcWY5RFNWTWxVd0dXUzVaU0Y0c3ZH?=
+ =?utf-8?B?TVJ1TEJkOVJmdDR3K2doMC84Sk1tUWc4TWNqcFlOTG1vU2I0YVZHb2wrWkJM?=
+ =?utf-8?B?TVI5VzRMd21IWUh3b3hubzFpL2RtMU9ITUpDV3hxeTl6UGV1bFVjT0I5ZGVG?=
+ =?utf-8?B?c1prNkRXdy9ZR1RFTms3OGw1b0RkU2JYUXhzVVJNUnF0enJ5MkhRb1ZDWUtQ?=
+ =?utf-8?B?NDNpUk13VXdnN0JCZDhiZVF1eEZjQlV1QlhnL1NBcmpmNmpTdXRUUDBabzZG?=
+ =?utf-8?B?OW1DZnFoQ2lGK0p5UU5QOVQ4azFMeHluRjVJenFLbzdTbmxVbnN0ZldCZk9r?=
+ =?utf-8?B?d0NxQWtka3R4Nkl6b3VrbERoaXE0QTNVbFJFNUxmdFpiSWlCU3YzQ3JXVUhr?=
+ =?utf-8?B?OXZVNW5mMGxGa1R0dnJjaEpRVUtjSlFKeFpZdmxLcGcvRVRMcDhiWldJa2Zv?=
+ =?utf-8?B?S1lUTFhHbE5VL0NxMVV0MGcrbzZsZW1VS0tPRlJWclBUamR0UUM3WHUrRStr?=
+ =?utf-8?B?SU40TDdRNXJBMUQ5bnYwdDh1WGxuSlpWZDUvc09pN0wvaGdKSDJUcnRESUUv?=
+ =?utf-8?B?Mkt5ZkpyR3hBWEFDNDlIUURtVys3R2htdDdrUDlBVWNMVnc0RGFZSzRYTE9B?=
+ =?utf-8?B?S1MrWjYyb3NwRlE5eDB2NVhJOUdhL1E1YzFOWjdFVk94VDY3NDNKRUo0d0t5?=
+ =?utf-8?B?OWYvOHIrVDB4Yk9vRktoMUdkV1JYZUxNQ0RsZVVqQzNnSmMyL21HSmoya0Zy?=
+ =?utf-8?B?RTRVaThESXZmZldoUzZ4QndFcURSbnRsMW1wak95NzNhUWdhUmFoS05ieEEr?=
+ =?utf-8?B?dHlWVTZ4dVk1UXlsNXgweVhoTkZYVE1xR3U5R01RQlA0bTViaHdaWjRlZ25W?=
+ =?utf-8?B?cm8xUEl5WU96aFQrSU1PUHhiVTY3K2Rnb0NxbnBPdXgvQUdTSlZDdFk3UUZx?=
+ =?utf-8?B?QmNSS25KYnh6TVcrR00wNzRhRzVvUzdoaGg2ZVk3angvU2ZuRHZGd1BVaWdB?=
+ =?utf-8?B?UExFWlc1NDR4NTdjVDlWa0NOcjN6d0hwR3ZzVHNXZ0dvSUN5ajJ6eDRNVVpr?=
+ =?utf-8?B?OHhUZkVSNGgyQVZBR2xYaHE5RDY2Um81bUZPZnVGbnp4cFpoYytGVHZhNW91?=
+ =?utf-8?B?aFdXUmFuSDZiYzJpRlpsZ2FqOUxEQlJnMzZkRjZnWUlKQ0YwK2tHSHpLWDlv?=
+ =?utf-8?B?M1Y1WWhsKzRjS1lZMEtZbWJxcGJldWN4RXRTcS9uV2wwRUcwMUFFY29ydkhO?=
+ =?utf-8?B?SG0ydVRBcmFuTUZWM3dpemRyWE5Wc2Nsam9lT3R0a3NnUGJpeHBaQ1A1bktL?=
+ =?utf-8?B?QlhMZ1BxNjd5b2QyejRRYVBvT2dhTC9iZXFjZ2hna09qUHB4ekozN08zT3dS?=
+ =?utf-8?B?bEhaNFU2c01HMEVZUGkzYmE3d0FsTTcyQjg1ZjVaRjFZYmFrT1ZTa1hRSFdG?=
+ =?utf-8?B?aFVwN2xGaVV6aVBxNjF3emQrUTZSMDRkK2tiaDA5cUxuTTkvYzF2Y2dKN2Rv?=
+ =?utf-8?B?VXRSbS81S040dFFDNHNBMFd2aElsYXZCaXBMei9BTmdyNFI4N3ovN2VwNzZQ?=
+ =?utf-8?B?NGE1V1VOTDFqaWlOTHRJcXg3TlRhd0cxMFVObW5XclZxc2k1ZG12ZmMzZmxq?=
+ =?utf-8?B?dXBxa0dYWWlqb09HakxHL1pmT2NQaWxqOE5xVkdhSk9waHlzVUVEZk4vS3ZT?=
+ =?utf-8?Q?MsNCBMBjFUrQYRglAM?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 58ee17e1-e540-463d-b22a-08df5633b5db
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0a18363e-b585-4cdb-cc21-08df563521c5
 X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:33:40.8807
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:43:51.7006
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EonU/9T52ZroZLIj5xTlsGe09OfhOVvV5N9bJOIeFho3Qu7/6ea3d2nyEz3g16DwPRIcemnoxmDsECDZH27OoQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7440
+X-MS-Exchange-CrossTenant-UserPrincipalName: nmRjNScSKuJvjjJXB3j+UJhQfv2u8dhaTJKuPaBNPDvWufPgciBTSliunYRDi3pPDViGm42sz1+6rT72Mg/vrQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5739
 
 
 
-On 12/9/26 08:36, Mario Limonciello wrote:
-> ++ linux-pci and Bjorn (PCI) and Thomas Kock (TLP)
+On 12/7/26 00:36, M K, Muralidhara wrote:
+> Hi Mario,
 > 
-> On 12/8/26 23:31, Yogesh Gaur wrote:
->> The MTL, ARL, LNL, NVL and WCL PMC drivers put driverless devices
->> (GNA, IPU, NPU/VPU) in D3hot only at init and on resume. A runtime
->> resume, for example writing "on" to power/control as TLP does on AC
->> power, brings them back to D0, and the PCI core does not lower the power
->> state of unbound devices on suspend. The next s2idle cycle then misses
->> PC10 and S0ix (Ubuntu LP 2173730 on MTL).
->>
->> Each patch calls the platform's D3 fixup from the suspend callback too.
->>
->> Yogesh Gaur (5):
->>    platform/x86/intel/pmc/mtl: Put devices in D3 during suspend
->>    platform/x86/intel/pmc/arl: Put devices in D3 during suspend
->>    platform/x86/intel/pmc/lnl: Put devices in D3 during suspend
->>    platform/x86/intel/pmc/nvl: Put the NPU in D3 during suspend
->>    platform/x86/intel/pmc/wcl: Put the NPU in D3 during suspend
->>
->>   drivers/platform/x86/intel/pmc/arl.c | 24 ++++++++++++++++++++++--
->>   drivers/platform/x86/intel/pmc/lnl.c | 12 +++++++++++-
->>   drivers/platform/x86/intel/pmc/mtl.c | 12 +++++++++++-
->>   drivers/platform/x86/intel/pmc/nvl.c | 14 ++++++++++++--
->>   drivers/platform/x86/intel/pmc/wcl.c | 12 +++++++++++-
->>   5 files changed, 67 insertions(+), 7 deletions(-)
+> On 12/1/2026 9:59 PM, Mario Limonciello wrote:
 >>
 >>
->> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> 
-> Isn't this a workaround for userspace making a bad decision?  If 
-> userspace sets sets to D0 that's basically "user intent" of device being 
-> in D0.  I genuinely don't understand why userspace would change an 
-> unbound device to D0 on AC.  It's just going to raise power consumption 
-> of the hardware and furthermore "lead" to problems like this.
-> 
-> ---
-> 
-> But ignore that for a moment, why doesn't PCI core clean this up?  I 
-> would think it makese sense even for unbound devices in D0 to go to D3 
-> during the suspend sequence.
-> 
-> I don't think it should be the responsibility of individual drivers to 
-> do it.
+>> On 12/1/26 10:11, Muralidhara M K wrote:
+>>> Add smu_response to struct hsmp_message and struct
+>>> hsmp_telemetry_data, set from the polled SMU mailbox status register
+>>> and surfaced to userspace on every HSMP_IOCTL_CMD and
+>>> HSMP_IOCTL_GET_TELEMETRY_DATA call. Both fields fit in existing spare
+>>> bytes, keeping sizeof() and both ioctl command numbers unchanged.
+>>>
+>>> Update Documentation/arch/x86/amd_hsmp.rst to match.
+>>>
+>>> Signed-off-by: Muralidhara M K <muralidhara.mk@amd.com>
+>>> ---
+>>>   Documentation/arch/x86/amd_hsmp.rst  |  23 +++++-
+>>>   arch/x86/include/uapi/asm/amd_hsmp.h |  19 ++++-
+>>>   drivers/platform/x86/amd/hsmp/hsmp.c | 111 ++++++++++++++++-----------
+>>>   3 files changed, 103 insertions(+), 50 deletions(-)
+>>>
+>>> diff --git a/Documentation/arch/x86/amd_hsmp.rst b/Documentation/ 
+>>> arch/ x86/amd_hsmp.rst
+>>> index c483c68dcfad..081082b9c523 100644
+>>> --- a/Documentation/arch/x86/amd_hsmp.rst
+>>> +++ b/Documentation/arch/x86/amd_hsmp.rst
+>>> @@ -193,8 +193,20 @@ The following IOCTLs are defined:
+>>>           __u16    response_sz;            /* Number of expected 
+>>> output/response words */
+>>>           __u32    args[HSMP_MAX_MSG_LEN];        /* argument/ 
+>>> response buffer */
+>>>           __u16    sock_ind;            /* socket number */
+>>> +        __u16    smu_response;            /* Output: raw SMU mailbox 
+>>> status */
+>>>       };
+>>> +  ``msg`` is copied back to userspace after every call, regardless of
+>>> +  whether the ioctl succeeds or fails, so ``smu_response`` is always
+>>> +  visible: 1 means the SMU accepted the message, and any other
+>>> +  nonzero value is an SMU-specific error code. 0 
+>>> (HSMP_STATUS_NOT_READY)
+>>> +  is overloaded: it means either the message was rejected before
+>>> +  dispatch (e.g. an invalid msg_id or argument count, or an unprobed
+>>> +  socket) and never reached the SMU at all, or it was written to the
+>>> +  mailbox but the SMU never responded before the driver's internal
+>>> +  timeout (reported as ``-ETIMEDOUT``). Callers cannot tell these two
+>>> +  0 cases apart from ``smu_response`` alone.
+>>> +
+>>>   ``ioctl(file, HSMP_IOCTL_GET_TELEMETRY_DATA, struct 
+>>> hsmp_telemetry_data *req)``
+>>>     Atomically fetch the firmware metric (telemetry) table for a socket.
+>>>     The ioctl copies the table in one shot, so unlike the metrics_bin
+>>> @@ -206,14 +218,19 @@ The following IOCTLs are defined:
+>>>           __u64 buf; /* User pointer to destination buffer */
+>>>           __u32 size; /* Size of @buf in bytes */
+>>>           __u16 sock_ind; /* Socket index */
+>>> -        __u16 reserved; /* Reserved, must be zero */
+>>> +        __u16 smu_response; /* Output: raw SMU mailbox status */
+>>>       };
+>>>     ``size`` must be non-zero and no larger than the table size firmware
+>>>     reports for that socket; a larger value is rejected with ``-EINVAL``
+>>>     rather than short-written, and a smaller one returns the leading
+>>> -  ``size`` bytes of the snapshot.  A non-zero ``reserved`` is also
+>>> -  rejected with ``-EINVAL``.
+>>> +  ``size`` bytes of the snapshot.  ``req`` is copied back to userspace
+>>> +  with ``smu_response`` filled in, using the same values as ``msg``'s
+>>> +  ``smu_response`` above, on every call that reaches the point of
+>>> +  reading ``req`` from userspace, including failures from there on.
+>>> +  The one exception is a request on an fd not opened for reading,
+>>> +  which is rejected with ``-EPERM`` before ``req`` is read at all, so
+>>> +  there is nothing to copy back.
+>>>     The table layout depends on the protocol version, which userspace
+>>>     reads from the ``protocol_version`` sysfs attribute.  On version 6
+>>> diff --git a/arch/x86/include/uapi/asm/amd_hsmp.h b/arch/x86/include/ 
+>>> uapi/asm/amd_hsmp.h
+>>> index dcbe89dc4d2b..df91186a7a25 100644
+>>> --- a/arch/x86/include/uapi/asm/amd_hsmp.h
+>>> +++ b/arch/x86/include/uapi/asm/amd_hsmp.h
+>>> @@ -88,6 +88,13 @@ struct hsmp_message {
+>>>       __u16    response_sz;        /* Number of expected output/ 
+>>> response words */
+>>>       __u32    args[HSMP_MAX_MSG_LEN];    /* argument/response buffer */
+>>>       __u16    sock_ind;        /* socket number */
+>>> +    /*
+>>> +     * Output: raw SMU mailbox status. 1 = accepted; any other nonzero
+>>> +     * value is an SMU-specific error code. 0 means either the message
+>>> +     * never reached the SMU, or it did and the SMU never responded
+>>> +     * (-ETIMEDOUT); the two are not distinguishable from this field.
+>>> +     */
+>>> +    __u16    smu_response;
+>>>   };
+>>
+>> Isn't this still breaking for userspace?  It will send the wrong sized 
+>> struct with the older  struct hsmp_message.
+>>
+> The sizing concern is not valid. HSMP_IOCTL_CMD remains 0xc02cf800 and 
+> sizeof(struct hsmp_message) remains 44 bytes before and after the 
+> change. Since smu_response (__u16) occupies existing reserved trailing 
+> padding, neither the struct layout nor the ioctl number changes, and no 
+> userspace rebuild is required.
 
-I did go and post a patch [1] that would let PCI core do it, but Sashiko 
-found some pretty big problems with the design that now that I think 
-about really are real.
+I'll admit I didn't double check from examining compiler output, but I 
+am confused how that happens.
 
-Link: 
-https://lore.kernel.org/linux-pci/20261209-pci-suspend-unbound-d3-v1-1-8a868d59765f@amd.com/ 
-[1]
+You are adding a new u16 member.  How can you possibly have the same 
+size struct?  Is it because it wasn't __packed and the compiler thus had 
+left space for it to be u32 anyway (IE you got lucky)?
 
-So I'd say this is back at either take this series as is or fix 
-userspace not to put devices into D0 willy-nilly.
+> 
+> 
+>> Why not instead map the SMU error codes and return the code to the 
+>> caller?  Then you don't need to change your interface at all.
+>>
+>> This is what we do in other code that talks to the ASP.
+>>
+>> Take a look here: https://github.com/torvalds/linux/blob/master/ 
+>> drivers/ crypto/ccp/dbc.c#L30
+>>
+>> I think you can do something pretty similar.
+>>
+> We already perform this errno mapping in __hsmp_send_message(). Every 
+> known HSMP status code is translated to a specific errno, similar to dbc.c:
+> 
+> HSMP_STATUS_NOT_READY → -ETIMEDOUT
+> HSMP_ERR_INVALID_MSG → -ENOMSG
+> HSMP_ERR_INVALID_INPUT → -EINVAL
+> HSMP_ERR_PREREQ_NOT_SATISFIED → -EREMOTEIO
+> HSMP_ERR_SMU_BUSY → -EBUSY
+> Unknown values → -EIO (catch-all)
+> 
+> The value of smu_response is that it exposes undocumented or unknown SMU 
+> status codes that currently fall into the generic -EIO path. Today, 
+> those raw status values are only visible in dmesg and are not available 
+> to the calling userspace application.
+> Therefore, we need to expose the raw SMU status code to userspace so 
+> that applications can distinguish between different SMU responses, 
+> rather than receiving a generic error indication.
+> 
+
+Thanks for pointing that out.  How many more messages are we talking 
+about?  Should we just have more mappings?  I think it makes a cleaner 
+experience to userspace this way rather than getting an error and 
+needing to look up what that error means separately.
+
