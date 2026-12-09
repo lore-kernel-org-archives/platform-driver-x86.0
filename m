@@ -1,137 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796774919;
-	b=Zp3BjIDoh3aymKAfPm7Jwg1jGxQzvytnUOI6V/UJ2HeeNX4TXOUQrTM0N5RnND4FBzga
-	 Z5tU8jzou+m5vic6pf/ZGWXUduihASHGpTeNWRD+lh9JgffpMyj3/CG1ZaaDsImsk1wKM
-	 dZM355aSXSrxyRUQBBoZD82oLTaRGSI1iZSdcxwObCa8BNLe66ZMi/pI7iG/5MQZJ2B7S
-	 f9coe/RozvphzOOHNBsrunSt/j3f7TUmnGFs2VvFIHrvPevRSnoHulGyx8gRyv7TcZDUG
-	 vYsPVKvtbyD+4+EPJkXw/RrdPQqW9f4A5cnUxXZGbB2kGv8bE2E4KX3/MZWQccjAM7w==
+	t=1796775643;
+	b=YYxRIdH7YJj134OBIjgBFg59J09jGqmo7XJV5REbSNQ2M2e/tPMJztdlVsbLQu/2xIcF
+	 UF+7lqBC2FeV+cjhuEfSiycJma1yhbE627DjR5avO7WQXcxqgckJzx6QhO1sk9VpeHt4M
+	 S9qlRp1BX6sqDtOow4V+Bz5TDdKaEjE3TS4QnD6HOV9uqaUdWLs0e7hvQBS8LNcJHuleH
+	 ty+pLIRGFAekW+czLaSs+TANS94UL0TuK4n/tSi4Z23VQri3wS+fwfvCXGJ9YRBapMUYl
+	 /8Or+set0T6mvHz+GoLswdB7xgiNKVjaMR0C6N8plVuF7B23me3GanuOi0Yt8j5OJlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774919;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=VSxk7fdBsnJKMiIz450ftFQ83JWOxNfZJsc0id+owEI=;
-	b=qikHtMsdrevMrjqtLhfgZWuX0vTMdAJz3JU07hcEhiLZSN5ixt69VNIHRZ5XwwkfLkQf
-	 3liMuWoqsrSlvXctGXMn9OKLzTEEy5Os+J7twiP8El3xodCXM7lWBNaVSAh+O4Yf6Wd3k
-	 q/OLFrkUBN1cT4rQL/rsRT6gQDD+RyMopTGsKMfEroz8UAik+MFj0eL+7Xpv7vjt3ovHq
-	 ag18pXsJ0YHdZpBEPFyPZU8SeiZqHgyHl5/4IPBSaxwQ+baJplm9UvPllILLb+GSk0yFr
-	 oK3e0AuWc7BpwBlmQDjviNQaj0CI/HmkFfLNvyD6XtnXkBLRrI3MSr1fyCLg0saBuQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796775643;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=oXqTQjw8EEGCdOZ+Pl9bLs9dm1nlZBo9bzX/XjX1GIU=;
+	b=ZnxOqr68MzFl76tV2c3FWPEt50WNnrVUCGZBNy69CjOK4GN6gpN55g67KvLmBWcsmvXt
+	 x00ZsuI0Za1LEOGKt4tTrIpkqjvuOmSvDy4sF1uW5/lUlvSfgvxDIh3ykESZtRF56ZRzV
+	 wRwIoRwHovOB0H0VQS1k74lkzYyIuC0KUnxUr1S+xD9QwKWcUtSNAn1NcbhDXzBdUM8en
+	 sp0G3F9Z/kdgeeoDczWk4AsPpxayxWkh68YhWvYY9bl12pY5a+IMQ519UwIV9kbTnrP6W
+	 8TjPgOPaq2anG65MOm9ewMa7+DqVRkULpQ6u6PcParTUuvWy2VyfO1BeaiSwTqQLemQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hp.com;
-	spf=pass smtp.mailfrom=hp.com;
-	dkim=pass header.d=hp.com header.i=@hp.com header.a=rsa-sha256 header.s=mimecast20250822 header.b=TLI5WtoQ;
-	arc=none smtp.remote-ip=170.10.129.162
-Received: from us-smtp-delivery-162.mimecast.com (us-smtp-delivery-162.mimecast.com [170.10.129.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MrQBwx59;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB2D3606A33B
-	for <platform-driver-x86@vger.kernel.org>; Wed,  9 Dec 2026 00:08:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB2D3606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A7DD606A32F;
+	Wed,  9 Dec 2026 00:20:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A7DD606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hp.com header.i=@hp.com header.a=rsa-sha256 header.s=mimecast20250822 header.b=TLI5WtoQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hp.com; s=mimecast20250822;
-	t=1796774917;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=VSxk7fdBsnJKMiIz450ftFQ83JWOxNfZJsc0id+owEI=;
-	b=TLI5WtoQNXhXJTCTEnm8oWFrHwm2Gdh1/2gFzxBxIG30vvTXrI4xhE8ydZfMhclYFZcK2E
-	ye092jdcr2Rtu/5ocxQB4ext9/xcV0cboBkyzHSjrKXZbN+OZ7lYfZKmY86VFmuGc4/wYv
-	X2V18dBssdjn3igGNWkz2HzD25/7taiHkBFehJ+hJ78Xh/DU0bjdh+qvIXAoBD7m0di8rQ
-	fFruxWDxwg9eSmT5uVeefGeh4Aob9S7dEdX/nTy162UXGNfZ36wQ+2n7NTkkWrTzrMEhBZ
-	hkpSaPhlwOKmSkFF9Gwenp+Y210RsK9PIgTsGyLdqv4W+YN74cSGzXESByz/OQ==
-X-MC-Rep: binary re single
-Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012059.outbound.protection.outlook.com [40.107.209.59])
- by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-133-9MLqnO_nPiqDSVca2GtcqQ-3; Wed,
- 9 Dec 2026 00:08:35 +0000
-X-MC-Unique: 9MLqnO_nPiqDSVca2GtcqQ-3
-X-Mimecast-MFC-AGG-ID: 9MLqnO_nPiqDSVca2GtcqQ_1796774914
-Received: from LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM (2603:10b6:408:21c::11)
- by DS2PR84MB4069.NAMPRD84.PROD.OUTLOOK.COM (2603:10b6:8:2b9::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 00:08:30 +0000
-Received: from LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM
- ([fe80::7f78:4444:3882:1d01]) by LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM
- ([fe80::7f78:4444:3882:1d01%5]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 00:08:30 +0000
-From: "Pinheiro, Endrigo" <endrigo.pinheiro@hp.com>
-To: "platform-driver-x86@vger.kernel.org"
-	<platform-driver-x86@vger.kernel.org>, "ilpo.jarvinen@linux.intel.com"
-	<ilpo.jarvinen@linux.intel.com>
-CC: "hansg@kernel.org" <hansg@kernel.org>, "Rodrigues, Filipe"
-	<filipe.rodrigues@hp.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH 3/3] MAINTAINERS: Update hp-bioscfg maintainers
-Thread-Topic: [PATCH 3/3] MAINTAINERS: Update hp-bioscfg maintainers
-Thread-Index: Ad2HcWj4QIpkUEK+TiGrxLi1SGJJ4w==
-Date: Wed, 9 Dec 2026 00:08:30 +0000
-Message-ID: <LV3PR84MB3477117709A9A484AF428E89F1552@LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM>
-Accept-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: LV3PR84MB3477:EE_|DS2PR84MB4069:EE_
-x-ms-office365-filtering-correlation-id: d934914e-42db-43ce-e200-08df55888ebb
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|19092799006|376014|23010399003|366016|18002099003|38070700021|10067099003|261102123227099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261009223027099003
-x-microsoft-antispam-message-info: C7TWLCvziJ7qLOArjGnQQcErPUmD7P1SHaPSWgz4znIyQGOW0c2NvLJiSWVtPSF43GH4MoPE7O51siZEZ2zFuaZScnn+RbbIG8Z1bVMBwV3SufZ2hwfmCpBX6OT3nBVFv9R3pTPa/3xxCkD0Mv+Knyjw0VbfgcP6E1uxdW/84Nhy/5rHisNFFJEUptZGrkZwQMsmvsl3vgB9Pa6ecuTJqkb8jFUnSQuAnClyd4I9fGW64u16VAJwF7xwAojadZd8hI0M3vZ8H84GS1rBLOGAwQ+pveZX0dpQt7xC09epBq80W3VLFJO4ABYKq01nk9pw0NBj6X/zUG67oixp8Y0ZWvzaz+lNTvKpWxzLPrlB6b5TtqTfVIuC6/+YckPahH7yyQV/OlyeaFal31VpxAKozxFmZ6gxks5TLy2rtUB+/pxGtgl6Kl+2jJvHYGwhkIg1F+9G32rD90ere/GP8d/kAQpdi/Uh35+UPYtuJzJBYW7jfIK0Q0H9oPw7HKe4CVYQ0j4eXsGsaeRC+wvnsRtN/gZQtgyjJVQQ63BDZl11wzgEhflx40HQhqox/L2cGHaKeB4+bCb2tHpxq3PcA2zNzO2MjxDIOmvSm8XMECACPB6hmJpg8OWOrPSdX5s2TKiKHEzKI52XSWbI0o+53XTsgZwj90ZHLAtgZzf9WvcJzit++YOVicVs61Gf3ivw+Z39NIi2lsjK/D7IX/e0DK6KCniMhJXvTBBapIbsbhxzuVw=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(376014)(23010399003)(366016)(18002099003)(38070700021)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1101
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?961GX9UiWecgtUIxyO69J77nnHXu52CsqwhwtCyYk05/fk7D+FioKDJf/kLH?=
- =?us-ascii?Q?DwQKZZ5CEOrkmU/5L5zudv/hMqSUOWUeP6JNyKrJH52vLZHLnDDPalDnwH5O?=
- =?us-ascii?Q?P8CPycqQQ8QESfzz0VEwyggumkwGekTZyBpjv4dEkLXy91HeNSqO+ETC/eV2?=
- =?us-ascii?Q?SjSZr924PFA9fDc6+xblbRmfOZkfzpKJti54+luEJZgj6PYr5JyYI71I3nII?=
- =?us-ascii?Q?nyQo8t1tgl7Z7N/CJYTbRfxaTouTyDoIYbUHepb+5pYPTRBMygisaeOzik7T?=
- =?us-ascii?Q?aNWGAdG8rta3a8/vhzxwKhlWkM12XPbr9vAkFXcUq4LZtQy5/71c/TFMwYRr?=
- =?us-ascii?Q?ZacjIAI89cJLNEw1ED0njU0ung8PvJOYAtqgEt8+5R7bhgEjt2/TdCBHJ5do?=
- =?us-ascii?Q?VrotMdnm2/dxAvZvuh7RmuDVKIYAVsU45WQrtXFvq8axcvYLs962bsxvXQHj?=
- =?us-ascii?Q?n85knoxof+JGFCyEcPMKNx1s5laFwUkNKaxlxlrjNYQCMKjvV0uTUV/G1BIk?=
- =?us-ascii?Q?iS3f1r/SOXGyYPoib71hPGNB7iJu5x34ls1E0asiSSrtb3BHgPylBOcgoFm1?=
- =?us-ascii?Q?WfEUV+WABUHuPQEWcv0WTu6+gc+kyGmqhULy8the2nkPscXnMRvsRz34iNF6?=
- =?us-ascii?Q?5f7NIkL32DKbvuIMXK8cV1nmjMKM0CUeeRN1jq6t+faAkHwzXDAV6/D70NZA?=
- =?us-ascii?Q?UmMOQeZuRcAn5Xr+RvWW7PRYdqlm+WX/vKnNnejsXgCrB+tALJfTRt4TnSAZ?=
- =?us-ascii?Q?I2fNRyCABLYhKWdDtVK9oSh/novN22pdaGq1SOwhsVL3waCp9JFwStwv7vje?=
- =?us-ascii?Q?LFSQJEDug3piQgH9YF7PxyN6SY1MptFHCa+vRKVPzZB/DFVDzTa1lK3kxn7F?=
- =?us-ascii?Q?UhgzEz5w8mrmgWrjTz2Nk3pP651Vjqwx2w5gDCGaSqoMtlkuO/Q3n+Ce4D/P?=
- =?us-ascii?Q?FC9bPfwpCN2mPM4htAbZDNhV9P9Q6sI2ghexQPcbSTien6DxKElSTN598UGj?=
- =?us-ascii?Q?wdc+3anI31+bpIm9XWQ7PBp6KFAhbo2LusLj3SDVk4xw0DB0me9OjrRAqT7v?=
- =?us-ascii?Q?YnXkPhbUFZl8VPpQ6t7ulJghZqt23omxAYCAJV3ps3GZrtAFGiutZweIcpWm?=
- =?us-ascii?Q?lw8Ax6XTTktcEHD2CVeIorTHqG6L98QFLxktxvDcW8fstI71cWO3ZNbwEU4c?=
- =?us-ascii?Q?EHOTgag30TnCh2ND/NmmHUDzpdyxk8j19enz/x8vvd3i2OlViQibD6vHqSu1?=
- =?us-ascii?Q?teUwstnnczkLRHpEOiDD8LMAeNz80KqMO5LIMc/tGUiDtV169Ib4BewggIPe?=
- =?us-ascii?Q?E2XEUMr0mzqn7Iwzwh73wQ4/SZU8m1t6ERslgzKQmIrAxYmnQQ4zACz9FzKx?=
- =?us-ascii?Q?Ig6WBVL0MLXVmsY7lJdBcq8XQHJiXQDYJ9y9N/pnfeAxtrbgL7iR9DiEBlMr?=
- =?us-ascii?Q?bPonzWhvmJLvxfC2NSHhlVGbt6nJ9i/5fUVbW4ZO1LXafu121adO86zKggEo?=
- =?us-ascii?Q?bgECw2hJtaY2zOFeWYIVwxaaLexnn4zPnLYfhVXtrZkEK0qZzlegJQ8D6FaE?=
- =?us-ascii?Q?ayrvPvnOJ37Y/86rpMGNOgsC2+woUiEiOQQOlaYpswqmgeE4lJq35FlupwNW?=
- =?us-ascii?Q?yUkb8iU8us737TiS5kZ0JkKcIKI2ENRT+0wSGyIip7pnebQ+USv3J7W57zuD?=
- =?us-ascii?Q?fXKjdviwTkJHw5CZDllSz9PYUW8MpVn4xv7AJt+Cm6m+Eovjz/q3X1RabPEo?=
- =?us-ascii?Q?c6hIoA9PPA=3D=3D?=
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MrQBwx59
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796775643; x=1828311643;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=oXqTQjw8EEGCdOZ+Pl9bLs9dm1nlZBo9bzX/XjX1GIU=;
+  b=MrQBwx59CBOUB3auCvjhn7q+MzdFnuktW0blRmAldRBIKjyOoAG6DIPC
+   h1YPRvFSUYcxcemcbcDsRZoEPuDUHl3i3EiA2TFXKW3jbtlyv9sPF/UvR
+   tAvXTutaHjY2nJsw9RS4Cu28Ewt84CSjgoMc8s09+2XHrsM5zI6pms+Nq
+   kGB0DoI9VplSkqySxJo09a5a4OSFhtUAtrzUhhBWRgQ3SpyzQaf3blxfj
+   TApa0WcCstRZAsqM7tyXfCgfjK6jIbhiRBHgueDi7UU73VMa0f0My28Zi
+   StMKMzkVSZKWOmJkuY8wqfAxDNtGu9Gdzc0N8NyXZFGQuqwhdVdzuiuHU
+   Q==;
+X-CSE-ConnectionGUID: oV1ABrawRUGERBK1PykKGg==
+X-CSE-MsgGUID: XoWabEcfRCKYuBfb0biR3w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5741308"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5741308"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 16:20:42 -0800
+X-CSE-ConnectionGUID: R04spMeoQIGNBxHHVNReFQ==
+X-CSE-MsgGUID: WfcvvQ8ySGSzveQGweb79w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="17092603"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.204])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 16:20:38 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Wed, 9 Dec 2026 02:20:35 +0200 (EET)
+To: "Pinheiro, Endrigo" <endrigo.pinheiro@hp.com>
+cc: "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>, 
+    "hansg@kernel.org" <hansg@kernel.org>, 
+    "Rodrigues, Filipe" <filipe.rodrigues@hp.com>, 
+    "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+    "prasanth.ksr@dell.com" <prasanth.ksr@dell.com>, 
+    "mpearson-lenovo@squebb.ca" <mpearson-lenovo@squebb.ca>, 
+    "Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>
+Subject: Re: [PATCH 2/3] platform/x86: hp-bioscfg: Add EpSC bootlog evidence
+ interface
+In-Reply-To: <LV3PR84MB347704C89E80AE1561C3DEE7F1552@LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM>
+Message-ID: <3288d6bc-0177-8e04-db5a-2541afe87fa3@linux.intel.com>
+References: <LV3PR84MB347704C89E80AE1561C3DEE7F1552@LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -141,46 +84,241 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: II2t4kW7Bxqzg7fqb3iDgI3p/Dhxu9eJrhyntwktxpLYStd8jvMH/B8EZnAh0Jl13ZLwN3jfIsJY1x6Yn/xBpb2glPsQsdZEcM+u307SyQbXRFjg38vb+QuiylmjAU0kL8Kh202SaGxk+aoxG0JekFG7q9WpkqqJkFESHjRDYzddc0oGjYLKUvrbnOiREDVC01on7VUSuHRJk3YZLXPSQDpj7F4mqrhdv6ZoCoEKQtOVlHqUp8yY2vKiYpFogyYU/ZDrTbGtPxVXIcQ7P9EKpHj4mNQeN9cx+PomtGWlON8UdjweRIAoU+UVNjFhmhF8u2s7MK+9LuOMog65A8Gy0Q==
-X-OriginatorOrg: hp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: d934914e-42db-43ce-e200-08df55888ebb
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 00:08:30.8247
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: ca7981a2-785a-463d-b82a-3db87dfc3ce6
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: DVvY6QGkwApoptHDovaMEzl3Q6lS/uKm0hvs2xgFTxRPyjXtTlIa5Lp8Gt6O2cLndnpPT9O3CYmfxrKL6Yce+w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR84MB4069
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: Z0DjlVQhXNT2qrGiltNHCu0bIlIG1NpQy6rMUsMCeqQ_1796774914
-X-Mimecast-Originator: hp.com
-Content-Language: en-US
-Content-Type: text/plain; charset=WINDOWS-1252
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
 
-From: Endrigo Pinheiro <endrigo.pinheiro@hp.com>
+On Wed, 9 Dec 2026, Pinheiro, Endrigo wrote:
 
-Jorge Lopez is no longer with HP. Endrigo Pinheiro and Filipe
-Rodrigues take over maintenance of the HP BIOSCFG driver.
+> From: Endrigo Pinheiro <endrigo.pinheiro@hp.com>
+> 
+> HP EpSC bootlog evidence is served through the BIOS WMI method that the
+> driver already uses for its queries (command 0x20018 with a 32-byte
+> nonce), but nothing exposes it to userspace on Linux, while Windows
+> reaches it through WMI.
+> 
+> Add a root-only epsc_evidence binary attribute to the firmware-attributes
+> device. Writing a 32-byte nonce and reading the file back returns the
+> evidence the EpSC produced for that nonce. Document the new file in the
+> firmware-attributes ABI.
+> 
+> Tested on an HP ZBook Ultra G1a.
+> 
+> Link: https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=4AA8-5831ENW
+> Signed-off-by: Endrigo Pinheiro <endrigo.pinheiro@hp.com>
+> ---
+>  .../testing/sysfs-class-firmware-attributes   | 15 +++
+>  drivers/platform/x86/hp/hp-bioscfg/Makefile   |  1 +
+>  drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  |  4 +
+>  drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |  4 +
+>  .../x86/hp/hp-bioscfg/epsc-evidence.c         | 97 +++++++++++++++++++
+>  5 files changed, 121 insertions(+)
+>  create mode 100644 drivers/platform/x86/hp/hp-bioscfg/epsc-evidence.c
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-class-firmware-attributes b/Documentation/ABI/testing/sysfs-class-firmware-attributes
+> index 40e35fe97..e5474467a 100644
+> --- a/Documentation/ABI/testing/sysfs-class-firmware-attributes
+> +++ b/Documentation/ABI/testing/sysfs-class-firmware-attributes
+> @@ -495,3 +495,18 @@ Description:
+>  		log entry size identifies audit log size for the current BIOS version.
+>  		The current size is 16 bytes but it can be up to 128 bytes long in future BIOS
+>  		versions.
+> +
+> +What:		/sys/class/firmware-attributes/*/epsc_evidence
+> +Date:		December 2026
+> +KernelVersion:	7.5
+> +Contact:	"Endrigo Pinheiro" <endrigo.pinheiro@hp.com>
+> +Description:
+> +		'epsc_evidence' is a root-only binary file that returns the bootlog
+> +		evidence produced by the HP Endpoint Security Controller (EpSC).
+> +
+> +		Write a 32-byte nonce to the file, then seek to offset 0 and read it
+> +		back. The read returns the 645-byte evidence structure that the EpSC
+> +		generated for that nonce. Writes of any other size fail with
+> +		-EINVAL and reading before a nonce was written fails with -ENODATA.
+> +		If the BIOS does not support the query, the read fails with -EOPNOTSUPP;
+> +		other BIOS errors are returned as -EINVAL, -EACCES or -EIO.
+> diff --git a/drivers/platform/x86/hp/hp-bioscfg/Makefile b/drivers/platform/x86/hp/hp-bioscfg/Makefile
+> index 7d23649b3..7111a7272 100644
+> --- a/drivers/platform/x86/hp/hp-bioscfg/Makefile
+> +++ b/drivers/platform/x86/hp/hp-bioscfg/Makefile
+> @@ -8,4 +8,5 @@ hp-bioscfg-y := bioscfg.o	\
+>  	passwdobj-attributes.o	\
+>  	spmobj-attributes.o	\
+>  	string-attributes.o	\
+> +	epsc-evidence.o		\
+>  	surestart-attributes.o
+> diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
+> index 1ef0388b6..c09cf1bb6 100644
+> --- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
+> +++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
+> @@ -1123,6 +1123,10 @@ static int __init hp_init(void)
+>  	if (ret)
+>  		pr_debug("Failed to populate sure start object type attribute\n");
+>  
+> +	ret = hp_populate_epsc_evidence();
+> +	if (ret)
+> +		pr_warn("Failed to create EpSC evidence file\n");
+> +
+>  	return 0;
+>  
+>  err_release_attributes_data:
+> diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
+> index 43bd1fc2e..f4c9a80a8 100644
+> --- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
+> +++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
+> @@ -85,6 +85,7 @@ enum hp_wmi_command {
+>  	HPWMI_SURESTART		= 0x20006,
+>  	HPWMI_GM		= 0x20008,
+>  	HPWMI_SECUREPLATFORM	= 0x20010,
+> +	HPWMI_GET_DEVICE_IDENTITY = 0x20018,
+>  };
+>  
+>  struct bios_return {
+> @@ -467,6 +468,9 @@ int hp_wmi_set_bios_setting(u16 *input_buffer, u32 input_size);
+>  int hp_wmi_perform_query(int query, enum hp_wmi_command command,
+>  			 void *buffer, u32 insize, u32 outsize);
+>  
+> +/* EpSC evidence */
+> +int hp_populate_epsc_evidence(void);
+> +
+>  /* Sure Start attributes */
+>  void hp_exit_sure_start_attributes(void);
+>  int hp_populate_sure_start_data(struct kobject *attr_name_kobj);
+> diff --git a/drivers/platform/x86/hp/hp-bioscfg/epsc-evidence.c b/drivers/platform/x86/hp/hp-bioscfg/epsc-evidence.c
+> new file mode 100644
+> index 000000000..7b64cc9cf
+> --- /dev/null
+> +++ b/drivers/platform/x86/hp/hp-bioscfg/epsc-evidence.c
+> @@ -0,0 +1,97 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * EpSC bootlog evidence interface for use with hp-bioscfg driver.
+> + *
+> + * Writing a 32-byte nonce to epsc_evidence and reading the file back returns
+> + * the evidence the HP Endpoint Security Controller produced for that nonce.
+> + *
+> + * Copyright (c) 2026 HP Development Company, L.P.
+> + */
+> +
+> +#include "bioscfg.h"
 
-Signed-off-by: Endrigo Pinheiro <endrigo.pinheiro@hp.com>
----
- MAINTAINERS | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Please add proper includes for things used in this file, not a local one 
+that pulls them indirectly.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ba7650cb8..f881c32b4 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12249,7 +12249,8 @@ F:=09Documentation/hwmon/honor-fmi.rst
- F:=09drivers/hwmon/honor-fmi.c
-=20
- HP BIOSCFG DRIVER
--M:=09Jorge Lopez <jorge.lopez2@hp.com>
-+M:=09Endrigo Pinheiro <endrigo.pinheiro@hp.com>
-+M:=09Filipe Rodrigues <filipe.rodrigues@hp.com>
- L:=09platform-driver-x86@vger.kernel.org
- S:=09Maintained
- F:=09drivers/platform/x86/hp/hp-bioscfg/
+> +
+> +#define EPSC_NONCE_SIZE		32
+> +#define EPSC_INPUT_PREFIX	0x01
+> +#define EPSC_EVIDENCE_MAX	645
+> +#define EPSC_QUERY_OUT_SIZE	1024
+
+SZ_* + header.
+
+> +
+> +static DEFINE_MUTEX(epsc_mutex);
+
+All locks must document what they protect.
+
+> +static u8 epsc_nonce[EPSC_NONCE_SIZE];
+> +static bool epsc_nonce_set;
+> +static u8 epsc_evidence[EPSC_EVIDENCE_MAX];
+> +static size_t epsc_evidence_len;
+
+All these including the mutex belong to a priv structure?
+
+> +
+> +static ssize_t epsc_evidence_write(struct file *filp, struct kobject *kobj,
+> +				   const struct bin_attribute *attr, char *buf,
+> +				   loff_t off, size_t count)
+> +{
+> +	if (off || count != EPSC_NONCE_SIZE)
+> +		return -EINVAL;
+> +
+> +	mutex_lock(&epsc_mutex);
+> +	memcpy(epsc_nonce, buf, EPSC_NONCE_SIZE);
+> +	epsc_nonce_set = true;
+> +	epsc_evidence_len = 0;
+> +	mutex_unlock(&epsc_mutex);
+> +
+> +	return count;
+> +}
+> +
+> +static ssize_t epsc_evidence_read(struct file *filp, struct kobject *kobj,
+> +				  const struct bin_attribute *attr, char *buf,
+> +				  loff_t off, size_t count)
+> +{
+> +	u8 *query;
+> +	ssize_t ret;
+> +
+> +	mutex_lock(&epsc_mutex);
+> +
+> +	if (!epsc_nonce_set) {
+> +		ret = -ENODATA;
+> +		goto out;
+
+Use guard() to avoid need to do unlock separately. It will cleanup your 
+code flow.
+
+> +	}
+> +
+> +	/* The query runs once per nonce so that paged reads stay consistent. */
+> +	if (!epsc_evidence_len) {
+> +		query = kzalloc(EPSC_QUERY_OUT_SIZE, GFP_KERNEL);
+
+You can use __free() to avoid having to play reverse logic tricks with 
+return value below.
+
+With __free() also declare variable on this line, not up in the local 
+variables block. Remember to also keep call and it's error handling 
+without a blank line in between (there's a temptation to add the blank 
+line in this case).
+
+> +		if (!query) {
+> +			ret = -ENOMEM;
+> +			goto out;
+
+> +		}
+> +
+> +		query[0] = EPSC_INPUT_PREFIX;
+> +		memcpy(query + 1, epsc_nonce, EPSC_NONCE_SIZE);
+> +		ret = hp_wmi_perform_query(0, HPWMI_GET_DEVICE_IDENTITY, query,
+> +					   1 + EPSC_NONCE_SIZE,
+> +					   EPSC_QUERY_OUT_SIZE);
+> +		if (!ret) {
+
+Please handle errors first. Wtih guard() + __free(), you can return right 
+away.
+
+> +			memcpy(epsc_evidence, query, EPSC_EVIDENCE_MAX);
+> +			epsc_evidence_len = EPSC_EVIDENCE_MAX;
+> +		}
+> +		kfree(query);
+> +		if (ret) {
+> +			ret = ret < 0 ? ret : -EIO;
+> +			goto out;
+> +		}
+> +	}
+> +
+> +	if (off >= epsc_evidence_len) {
+> +		ret = 0;
+> +		goto out;
+> +	}
+> +
+> +	ret = min_t(size_t, count, epsc_evidence_len - off);
+> +	memcpy(buf, epsc_evidence + off, ret);
+> +out:
+> +	mutex_unlock(&epsc_mutex);
+> +	return ret;
+> +}
+> +
+> +static const struct bin_attribute epsc_evidence_attr =
+> +	__BIN_ATTR(epsc_evidence, 0600, epsc_evidence_read, epsc_evidence_write,
+> +		   EPSC_EVIDENCE_MAX);
+> +
+> +int hp_populate_epsc_evidence(void)
+> +{
+> +	return device_create_bin_file(bioscfg_drv.class_dev, &epsc_evidence_attr);
+> +}
+> 
+
+-- 
+ i.
+
