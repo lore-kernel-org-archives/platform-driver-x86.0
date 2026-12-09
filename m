@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796810417;
-	b=rj9mb8FRQ8NuvgozMrog/6g+QI7FxLyUoosITPRy/BfbnzeVULyr6T8LAbdTP7CGbieH
-	 QNJgsosRPCs3SWm1vcmq/stJ51c7IlmUXkR83qIH5VXMTac8p9rATYuNJq/Wgeuxg60fb
-	 VKlSy60z5MvddljsW1GboYI4Cb9AR6nmSIEqpQmI2OUB0W8B/9WhGdsWmbHKN3z79sVAV
-	 6STx/4vBk7Io+ZU6k0k78kMhMyxac5BJCwHI+uFQDHrC87CxfnLEKCfKfQJw0FnF9VHm4
-	 jadRVAif+uIfhV292iDqQjV7ZhL2ytwpTr5D3Q8Sr1hBDNIE55XUxXbXsAFZg2eJX1A==
+	b=Tq8IkFnJ/jMrznquIS8BarKHs1bBqUR1nRzVZI9ixIWFhOa4S2OPQeyRKAcMGdD32CQ7
+	 BJKtYDy4WDyTvcCxlQzNmMozoVZvmoje11jIWL2enXdX4Bf1fg0n7Q7ZghdyZnVmhr9k4
+	 +sRexvnisRUuSlPWwa9Wsiisg89LL+K+/kgZeLDnQ62wXewt1QjUH/T3CoXBKLVuVplDV
+	 0xEAkJWLuYuoKYaktxE+CbnDDSeQDo6ZHr9Rl1HWtwC0ICcfpg7QTPFIAtkfN0VO7dL0r
+	 V6odJmV+RTS3T0CAXkJMWjEvNwmHQIGidX0vWOuAtUGjDTeTHUOpxzSWz6IfoCf4lKA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796810417;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xm4uHb4aUAZN3K6PFZCGcnrmyyu6qRal8dDBzDmDW0o=;
-	b=kaqB5CT2GtwXzHXr5LSYqLewgppJ/HInAnwEakogQThL8y1a7A7aJJrrUeyRObcmpXiL
-	 VhSVZgCZ2NICzKL1zOBKZubslcBAK72Fr91l3MTkbwtmmSdy0aMMqglGyG+FOZNpYagrP
-	 N0NwIxQpwbF3iGNqU+PI3AuqGOibgvD32KfoEW1olTcGoNBoHvgjwhK5PdiaVe/B4sHXb
-	 xWqXnDi+hQD7xUzo27lkupf/3HjjNU/+Rve1Xe0qet1F0CMJh6LkAG4YpskFnFlgTTjjc
-	 NqgylmR4xtj4OFptZU2QWd+o3ozz2zqASAcOLhiALqh9pa6NlkvzHlABb70xhsTQvUQ==
+	bh=RuhSm2Ip5Lg45lmflPq4qT1+oiG+XeouaBOevWngb+o=;
+	b=1RXpeRxOPyp/CALWyH99N+O9HrKclR0Tp/f9LoWYt5wrbAYTjV15Q0yvlvtXyH2c5J3a
+	 Tj31MVF3GnEZIb5vYIxBMCtTVO0jlP4TLceawyvUxlwGRWlLr7ioIHwVJETMYNP7CGUuR
+	 KJyyA+Xd34VOpJyknYXJJMaIOXFsCbiQFCYv3ENsbGlmoyOwMGEF2St96zLO9vw5fBh34
+	 89eA44x5jdlXZky3KtlEz7ueq4ZRuhwOnfkl7TZeDijjv3lTOwKhavpw8CtZUQTuqZ0/X
+	 rjLDoy82X9tMl1J9vzwp6THLhBLnlY4WC2ExdEZVMldl0DK3y5xbeVydmZCjfwhUQlg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F37vlRbM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e/ux0iMp";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED57E606A692;
-	Wed,  9 Dec 2026 10:00:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBE0606A699;
+	Wed,  9 Dec 2026 10:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F37vlRbM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e/ux0iMp
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796810416;
-	b=Xyj4yHSkXsyghIbz0lHKojCmCNTXvqYzcWO19in+r8Q/9rNfZv00OcsB4E9NQrMbJm0M
-	 IsGu0Tq73DomFjGQzaBOAY/Lelvg+967VeFor3qxf5+dwEFw35PcwlNB/3s8N631GuyHY
-	 O8s3fcx09JjcCK4YDOiOIccDOZ4OYqAsmCKXwlPt3WCwNXtyFp9MieeeSU++6HXTl9gsM
-	 qXpxki+mUDWS/8TD6nxmJfsBAO3+MZdZEuAywIeP4yfwY2UwJhhDq9Ejht0jpoKN/XBoA
-	 8718V7M9fKVRb/no7S7unNXEUdUM8TflGm2pAajfzWx5xwnFflgce6hnQjEfiCeY9Ag==
+	t=1796810417;
+	b=HTsqIsswzic2vTSNIpaLAfAmyKeyESCCrFJjgo0XvYkIGa0ovRt+b7UiMhB6ppk1iD0z
+	 astOkj2XAMtCY/H4rIRjkyz2H1Y375QYRM/iaAytYWKLt3/WTr0Rg3ymb7IJCFf9L4oxp
+	 g5tUyUiqI3rx8PiELK90eaHS/GbBQl5xFjXEDp3MYkbC/qmZikczB7JDiFV0Q7etROv71
+	 pmgtEnVmufl2OLhwS6Bv8tiL1h3Jv0EZB2eP3EKRekUFo7/taGZpzFOsSShjfMeLq8giN
+	 1pSQDndTTYWszagPBRxo/3BY4gbRrAd6kwPddaXiT3AjERjZUbrLvnTrLUekhJWrY+w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796810416;
+	c=relaxed/relaxed; t=1796810417;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xm4uHb4aUAZN3K6PFZCGcnrmyyu6qRal8dDBzDmDW0o=;
-	b=tYsnWYAhkh+OhhmyY/8Gp/YcqD5v4ks500I14UHXzgQEdJbaDB+zUc27MhzZ5yhxP/+u
-	 RnWiGkSkbppOCIldXwNczpoBueNWZuYOKSW8RZNqw5orVSpvUqlEUfyjQFpt1WXpL48Hi
-	 co/jnydwnDhcMOpFa9miDK/mUE2n3o/AwWaaeA1NtPW1AlH+P68ZXWLwoD6dzV9TrjO8y
-	 /DJwvKcFoJSQ4yeq5lOgQrejrMVXQ6CW+9yLQbvjE496SJeRDxf8pJ/W6jpV/+K2whrY5
-	 51HjoMBICt5VtHHuMD/03ovpqwWgeDk/9P9Q22OQNg8H3m4oapn7kXFymchD5A/rwUw==
+	bh=RuhSm2Ip5Lg45lmflPq4qT1+oiG+XeouaBOevWngb+o=;
+	b=FxS3iekHgiKeYWS1u6wyT3FrvFa9B8IOtdRM4RefDHhdlGeODDhv1lNLqyTtoC8ZnWTk
+	 uQolOairqnfAeGkYiDRhKW+lemdUPDnHypE+1p6kGnD0Zdu6ZZVhWnqQRG868kYNqugsQ
+	 lQJcBtAm9o4j+xmk87la1hVveC6TvurXMUJBJE9VeuK8TWmn8vJNVB/ttqDdvVk4ZcT2w
+	 XgRFJDlqj8qNbS2GMZPpV58m3Kz1xUlkvJhoRSmCrBugmC8MypzhbXWT3/Cnmd/0P/upH
+	 M7FkYmydyk64iSOejgLgoMU0BQNOvvIqP1EQtmDo2Mydz78wyFlCDWwVgGXN/6l7ojQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CD0BC1F00A1E;
-	Wed,  9 Dec 2026 10:00:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 319141F00A14;
+	Wed,  9 Dec 2026 10:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796810416;
-	bh=xm4uHb4aUAZN3K6PFZCGcnrmyyu6qRal8dDBzDmDW0o=;
+	s=k20260515; t=1796810417;
+	bh=RuhSm2Ip5Lg45lmflPq4qT1+oiG+XeouaBOevWngb+o=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=F37vlRbMIHe9PWts3wrUtvgGN0oM/wxe92e/xjFDchf3lDK75ZT2BW+PM52w+Yc2Q
-	 PT+fbNlCDWSSKy00Z4twsfKryKG4oBFBNpEWfbNX94V+ItTLEcRSQp4BKukLu+2cRK
-	 YWEfDdS4quCSVlP/zJd9XGAhI8NYSRtb24P+0ieflaP18JO4udLYiZPdak+2s9bVCl
-	 Ds59Q8YEs8LSWi8a++0nu+Gp86ef0HLDuQOHPAQLxzw8b5TFESDJS4M22rB2q64nDv
-	 7Yp5MOD11FhfZ41oQ3yKaA/XUSO9sQRsrLGIe/N5JQC+zb2p3ibAT/Yd0VLf8dP4Hm
-	 0EOAWVGGc9NzQ==
+	b=e/ux0iMpWWMI1mR60k1qdttCd/vm6qqxRUMkTOzgAT3hVPzGPOHGtCHqcJko7MdlV
+	 kAGzEGhyO+pEPJ8KyrSZg8smq7XhESleDn3Rm3EpI1tgEMTZnaM+gRoygY3luJyeLD
+	 9KrY2SsPxiQY6nrjz8oIe3IeG+zFSF3A+h/JELOAU9DbRAKMXUrKyWHdy1foijULme
+	 EE8UySXbEQf/2nKtH/EQOY1xN82jvpJFYnJ+2MpvzqldTUEPK5Sjc4mxebaZWKBcz6
+	 4as4oZ1gds+YTgm40SoytTxq3mhbTgOW72WjtUJ9+awf/wOV557xNfHdRCQCageOtl
+	 q25fSSRMq07KA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4FAD051817;
+	by lkml.kernel.org (Postfix) with ESMTP id A99415181F;
 	Wed,  9 Dec 2026 10:00:15 +0000 (UTC)
 From: Nick Dowsett via B4 Relay <devnull+nick42d.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 17:58:20 +0800
-Subject: [PATCH v2 2/4] platform/x86: clevo-laptop: add EC WMI query
- interface and BIOS feature check
+Date: Wed, 09 Dec 2026 17:58:22 +0800
+Subject: [PATCH v2 4/4] platform/x86: clevo-laptop: register 5-step white
+ keyboard backlight LED device
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-clevo-laptop-v2-2-dfb810482782@gmail.com>
+Message-Id: <20261209-clevo-laptop-v2-4-dfb810482782@gmail.com>
 References: <20261209-clevo-laptop-v2-0-dfb810482782@gmail.com>
 In-Reply-To: <20261209-clevo-laptop-v2-0-dfb810482782@gmail.com>
 To: Hans de Goede <hansg@kernel.org>, 
@@ -103,11 +103,11 @@ Cc: Armin Wolf <W_Armin@gmx.de>, Werner Sembach <wse@tuxedocomputers.com>,
  linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
  rust-for-linux@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796810413; l=4534;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796810413; l=6764;
  i=nick42d@gmail.com; s=20261127; h=from:subject:message-id;
- bh=TAOYeC1QCIzSS4wSGMxzRb+cyFPdgFasjbsIyJaEgfU=;
- b=5SCmhAKbDaRbnrm4FQdW/oVovSkcZ34S0/hIes5TYqhPzq/lXU3+v2wJdeBWH08cwAxmFcrFr
- Yzi3Bi9fUCuA0vzoDWj8FqeBLIv4oeAj1VqZz4FBpgqwyuRAw3a/VaZ
+ bh=S/0A3LakF0oycd/irADy+bKHWJ7S5HMsZo2LFxlnlSs=;
+ b=p86latJEmHFzFxdSffbFwq5P0Vhp43mNnkPmJbuXsR8H1ZLXyspl8baSbbwLZjG7NklR1QADY
+ Sw4Fx+K8C/NCcYs47pqVhMjG9VbnCTSvRAuZ1mQALEPKTWnGUzBX6UR
 X-Developer-Key: i=nick42d@gmail.com; a=ed25519;
  pk=rewGRrQm8GTjt8ii+wLiI2tUWP5gtTF4pntVEMNXrj8=
 X-Endpoint-Received: by B4 Relay for nick42d@gmail.com/20261127 with
@@ -118,144 +118,202 @@ Content-Transfer-Encoding: 7bit
 
 From: Nick Dowsett <nick42d@gmail.com>
 
-Adds EcQuery trait and EcInterface - mechanism for invoking methods on
-the Clevo EC and receiving a typed response. As a proof of concept, adds
-GetBiosFeatures1 query, to verify the EC responds during probe.
+Adds SetWhiteBrightness and GetWhiteBrightness EC methods, and implements
+the keyboard backlight as a LED class device.
 
 Signed-off-by: Nick Dowsett <nick42d@gmail.com>
 ---
- drivers/platform/x86/clevo-laptop.rs | 104 ++++++++++++++++++++++++++++++++++-
- 1 file changed, 102 insertions(+), 2 deletions(-)
+ drivers/platform/x86/clevo-laptop.rs | 121 +++++++++++++++++++++++++++++++++--
+ 1 file changed, 116 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/platform/x86/clevo-laptop.rs b/drivers/platform/x86/clevo-laptop.rs
-index 57098f42782a..6a1919646817 100644
+index 35e836485413..94c69d732ca9 100644
 --- a/drivers/platform/x86/clevo-laptop.rs
 +++ b/drivers/platform/x86/clevo-laptop.rs
-@@ -24,6 +24,8 @@
- /// DMI board name allowlist, restricted to tested boards since the WMI GUID is not
- /// unique.
- const SUPPORTED_BOARDS: &[&CStr] = &[c"NLx0AU"];
-+const CLEVO_EC_CMD_GET_BIOS_FEATURES_1: u8 = 0x52;
-+const CLEVO_EC_WMI_INSTANCE: u8 = 0;
- 
- module! {
-     type: ClevoLaptopModule,
-@@ -33,6 +35,21 @@
-     license: "GPL",
- }
- 
-+/// Represents a query that can run on the Clevo Embedded Controller (EC).
-+///
-+/// # Endianness note
-+/// Clevo EC sends and receives little endian data.
-+/// As this is a `platform/x86` driver, no conversion is required.
-+trait EcQuery {
-+    type Output;
-+    /// EC method code.
-+    fn cmd(&self) -> u8;
-+    /// EC method args.
-+    fn args(&self) -> EcMethodArgs;
-+    /// Each command must know how to deserialize itself from the raw EC output.
-+    fn deserialize_output(output: &[u8]) -> Result<Self::Output>;
-+}
-+
- /// RAII guard for Clevo Laptop Module holding all subsystem drivers e.g WMI.
+@@ -12,6 +12,11 @@
+ use kernel::{
+     device,
+     dmi,
++    led::{
++        self,
++        LedOps,
++        Normal, //
++    },
+     prelude::*,
+     time::{
+         delay::fsleep,
+@@ -32,6 +37,8 @@
+ const CLEVO_EC_CMD_GET_BIOS_FEATURES_1: u8 = 0x52;
+ const CLEVO_EC_CMD_GET_BIOS_FEATURES_2: u8 = 0x7A;
+ const CLEVO_BIOS_FEATURE_CODE_INVALID: u32 = 0xFFFF_FFFF;
++const CLEVO_EC_CMD_SET_KB_WHITE_LEDS: u8 = 0x27;
++const CLEVO_EC_CMD_GET_KB_WHITE_LEDS: u8 = 0x3D;
+ const CLEVO_BIOS_FEATURE_CODE_WHITE_ONLY_KB: u32 = 0x4000_0000;
+ const CLEVO_BIOS_FEATURE_CODE_3_ZONE_RGB_KB: u32 = 0x0040_0000;
+ const CLEVO_BIOS_FEATURE_CODE_WHITE_ONLY_KB_MAX_5: u32 = 0x4000;
+@@ -64,7 +71,7 @@ trait EcQuery {
  #[pin_data]
  struct ClevoLaptopModule {
-@@ -65,8 +82,91 @@ impl wmi::Driver for WmiDriver {
-     type Data<'bound> = WmiDriver;
+     #[pin]
+-    _wmi_driver: wmi::Registration<WmiDriver>,
++    _wmi_driver: wmi::Registration<WmiDriver<'static>>,
+ }
+ 
+ impl kernel::InPlaceModule for ClevoLaptopModule {
+@@ -84,12 +91,14 @@ fn init(module: &'static ThisModule) -> impl PinInit<Self, Error> {
+ 
+ /// RAII guard for Clevo WMI driver holding all subsystem devices e.g LED device.
+ #[pin_data]
+-struct WmiDriver {}
++struct WmiDriver<'a> {
++    _led: LedRegistration<'a>,
++}
+ 
+ kernel::wmi_device_table!(WMI_TABLE, [wmi::DeviceId::new(CLEVO_WMI_METHOD_GUID)]);
+ 
+-impl wmi::Driver for WmiDriver {
+-    type Data<'bound> = WmiDriver;
++impl wmi::Driver for WmiDriver<'_> {
++    type Data<'bound> = WmiDriver<'bound>;
      const ID_TABLE: wmi::IdTable = &WMI_TABLE;
      fn probe<'bound>(
--        _dev: &'bound wmi::Device<device::Core<'_>>,
-+        dev: &'bound wmi::Device<device::Core<'_>>,
-     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
--        try_pin_init!(WmiDriver {})
-+        pin_init::pin_init_scope(move || {
-+            let backend = EcInterface::Wmi(dev);
-+
-+            backend.query(GetBiosFeatures1).map_err(|_| ENODEV)?;
-+
-+            Ok(try_pin_init!(WmiDriver {}))
-+        })
-+    }
-+}
-+
-+/// Interface to Clevo Embedded Controller.
-+enum EcInterface<'a> {
-+    Wmi(&'a wmi::Device<device::Bound>),
-+}
-+impl<'a> EcInterface<'a> {
-+    /// Send a query to the EC, receiving a response.
-+    fn query<Q>(&self, query: Q) -> Result<Q::Output>
-+    where
-+        Q: EcQuery + core::fmt::Debug,
-+        Q::Output: core::fmt::Debug,
-+    {
-+        let cmd = query.cmd();
-+        let arg = query.args();
-+
-+        match self {
-+            Self::Wmi(wdev) => {
-+                dev_dbg!(
-+                    wdev.as_ref(),
-+                    "ec cmd {query:?} method_id 0x{cmd:02x} arg {arg:x?}\n"
+         dev: &'bound wmi::Device<device::Core<'_>>,
+@@ -108,11 +117,58 @@ fn probe<'bound>(
+                 return Err(ENODEV);
+             }
+ 
+-            Ok(try_pin_init!(WmiDriver {}))
++            let initial_brightness = backend.query(GetWhiteBrightness::<5>).unwrap_or_else(|e| {
++                dev_warn!(
++                    dev,
++                    "Error {e:?} reading keyboard brightness on initialization.\n"
 +                );
-+                let buf = wdev.invoke_method(
-+                    CLEVO_EC_WMI_INSTANCE,
-+                    cmd.into(),
-+                    arg.as_bytes(),
-+                    core::mem::size_of::<Q::Output>(),
-+                )?;
++                Brightness::OFF
++            });
 +
-+                let res = Q::deserialize_output(&buf)?;
-+                dev_dbg!(wdev.as_ref(), "ec cmd {query:?} -> {res:?}\n");
-+                Ok(res)
-+            }
-+        }
++            let led_dev = KBox::pin_init(
++                led::DeviceBuilder::new()
++                    .name(c"white:kbd_backlight")
++                    .color(led::Color::White)
++                    .initial_brightness(initial_brightness.raw().into())
++                    .build(
++                        dev.as_ref(),
++                        try_pin_init!(FixedColorLedOperations { backend }),
++                    ),
++                GFP_KERNEL,
++            )?;
++
++            Ok(try_pin_init!(WmiDriver {
++                _led: LedRegistration::White5Step { _dev: led_dev },
++            }))
+         })
      }
  }
-+
-+/// Args for a command sent to the EC.
-+#[derive(Debug)]
-+enum EcMethodArgs {
-+    Scalar(u32),
+ 
++/// RAII guard for Clevo LED device holding the appropriate sysfs device for the backlight type.
++enum LedRegistration<'a> {
++    White5Step {
++        _dev: Pin<KBox<led::Device<'a, FixedColorLedOperations<'a, 5>>>>,
++    },
 +}
-+impl EcMethodArgs {
-+    /// Convert to the type expected by the EC.
-+    fn as_bytes(&self) -> &[u8] {
-+        match self {
-+            // Clevo EC expects little-endian integers; x86 is always little-endian.
-+            Self::Scalar(val) => val.as_bytes(),
-+        }
++
++/// Represents how to perform LED operations for a Clevo single-color LED keyboard, generic over
++/// `MAX_BRIGHTNESS`.
++#[pin_data]
++struct FixedColorLedOperations<'a, const MAX_BRIGHTNESS: u8> {
++    backend: EcInterface<'a>,
++}
++#[vtable]
++impl<'a, const MAX_BRIGHTNESS: u8> LedOps for FixedColorLedOperations<'a, MAX_BRIGHTNESS> {
++    const BLOCKING: bool = true;
++    const MAX_BRIGHTNESS: u32 = MAX_BRIGHTNESS as u32;
++    type Mode = Normal;
++
++    fn brightness_set<'bound>(self: &led::Device<'bound, Self>, brightness: u32) -> Result<()> {
++        let clamped = Brightness::<MAX_BRIGHTNESS>::from_u32_clamped(brightness);
++        self.backend.query(SetWhiteBrightness(clamped))
 +    }
 +}
 +
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+struct GetBiosFeatures1;
+ /// Interface to Clevo Embedded Controller.
+ enum EcInterface<'a> {
+     Wmi(&'a wmi::Device<device::Bound>),
+@@ -188,6 +244,31 @@ fn detect_backlight_type(&self) -> Result<Option<KbBacklightType>> {
+     }
+ }
+ 
++/// Keyboard backlight brightness level.
++#[derive(Default, Debug, PartialEq, Eq, PartialOrd, Ord, Copy, Clone)]
++struct Brightness<const MAX: u8>(u8);
 +
-+impl EcQuery for GetBiosFeatures1 {
-+    type Output = BiosFeatures1;
++impl<const MAX: u8> Brightness<MAX> {
++    const OFF: Self = Self(0);
++    const fn new(val: u8) -> Result<Self> {
++        if val > MAX {
++            return Err(ERANGE);
++        }
++        Ok(Brightness(val))
++    }
++    const fn from_u32_clamped(val: u32) -> Self {
++        // CAST: This is a lossless cast.
++        if val > MAX as u32 {
++            return Brightness(MAX);
++        }
++        // CAST: We checked that val <= MAX, which is a u8, so this is also a lossless cast.
++        Brightness(val as u8)
++    }
++    const fn raw(self) -> u8 {
++        self.0
++    }
++}
++
+ /// Keyboard backlight type - e.g Fixed Color
+ #[derive(PartialEq)]
+ #[repr(u8)]
+@@ -225,6 +306,10 @@ fn as_bytes(&self) -> &[u8] {
+     }
+ }
+ 
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++struct SetWhiteBrightness<const MAX: u8>(Brightness<MAX>);
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++struct GetWhiteBrightness<const MAX: u8>;
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ struct GetSpecs;
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+@@ -232,6 +317,32 @@ fn as_bytes(&self) -> &[u8] {
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ struct GetBiosFeatures2;
+ 
++impl<const MAX: u8> EcQuery for SetWhiteBrightness<MAX> {
++    type Output = ();
 +    fn cmd(&self) -> u8 {
-+        CLEVO_EC_CMD_GET_BIOS_FEATURES_1
++        CLEVO_EC_CMD_SET_KB_WHITE_LEDS
++    }
++    fn args(&self) -> EcMethodArgs {
++        EcMethodArgs::Scalar(self.0.raw().into())
++    }
++    fn deserialize_output(_output: &[u8]) -> Result<Self::Output> {
++        Ok(())
++    }
++}
++impl<const MAX: u8> EcQuery for GetWhiteBrightness<MAX> {
++    type Output = Brightness<MAX>;
++    fn cmd(&self) -> u8 {
++        CLEVO_EC_CMD_GET_KB_WHITE_LEDS
 +    }
 +    fn args(&self) -> EcMethodArgs {
 +        EcMethodArgs::Scalar(0)
 +    }
 +    fn deserialize_output(output: &[u8]) -> Result<Self::Output> {
-+        let (feat, _) = BiosFeatures1::read_from_prefix(output).map_err(|_| ENODATA)?;
-+        if feat == BiosFeatures1::INVALID {
-+            return Err(ENODEV);
-+        }
-+        Ok(feat)
++        let (raw, _) = u32::read_from_prefix(output).map_err(|_| ENODATA)?;
++        let brightness_u8 = u8::try_from(raw).map_err(|_| EPROTO)?;
++        Brightness::new(brightness_u8)
 +    }
 +}
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq, FromBytes)]
-+struct BiosFeatures1(u32);
-+
-+impl BiosFeatures1 {
-+    const INVALID: Self = Self(0xFFFF_FFFF);
-+}
+ impl EcQuery for GetBiosFeatures1 {
+     type Output = BiosFeatures1;
+     fn cmd(&self) -> u8 {
 
 -- 
 2.56.1
