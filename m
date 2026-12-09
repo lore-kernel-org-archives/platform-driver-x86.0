@@ -1,110 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.61
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796817233;
-	b=LU2onA2us8MpDxDf2GhMzEXtEr5ypnNBzttQc+tKDQmDEO53MyTTVzsB7s1pgk0L64M3
-	 r2B4qlkqooLZYgt29/DpMfcwpcVcx2nauujzUGTz1glwMA+0nsfp8NAdBbHLk2pmPz5z5
-	 kNswppm5nZ3PBtDUwKqP7F/KnmYQoxnZd5r6TAJO9F7EZFTgh0MLjJXVbW0tzByIj/9Fm
-	 Gje7YPykc/5d/mxlVVvqifgB+VT/XN+Rgd6qJQx/2wcT4w8UC4b3E7Yaxehb4kSnfaTkt
-	 TzNZ20qmZLrRF3OOkpUkmI7judOvUImbGHF58z+HhPyLhyXEQTsb+d4jz+FHYajJlmA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817233;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DodfjCYC5Z5kxlIud5BHXPBatQizJAOHbtaFLvUby4M=;
-	b=3ATvriTS4GLGoWJDeYFOf+la0kvay/38QD+EjtIHQF8UT+JVlu0zyzZtEcwEuGlvpy3F
-	 KU5eA4Vk64961XdZz0ezVooxfmxsLJ4F8r31NXBZImkAa6F9UgYMdxJ+x/mi/5EbHWTRh
-	 Y6s3biLJ9YkBctf4v+wtHu4pVaxhPuAABdBpFfc8NIztHrPjFGcXvOCdWLxrhzv5NVvxt
-	 V1N8x1AXPLwpdTN16nz6CSxLEIrY8kA7aTuxqDgmPVySAtTOdcI0wbBW47opXlLZrPqr/
-	 Vop9hOcjrLTLPa70TL4Mkn7ZFIO/eRH5FwpIYodqH+OAPs6BSiDzvRaKfJZA8Go743Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZTpbQbuB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.61
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010061.outbound.protection.outlook.com [52.101.193.61])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796821879;
+	b=G33DB0hUmo6LYcEldKcJDmpHfTsAunPotH22Q2YO/tRtOK7YS6nbRKoI/yfehRz62ZVo
+	 jaApOLG/42oMXdMFZNwTXmuDVk7LnNagSHn9L4DAB4MCr1ArpdNDFo3iS9ea0uDOSo56z
+	 3WjRF8d1sx4NaQdh1LpYwndzp84i9cOSBB8Yq0fPIRXJ6OB4sn1qpsLaLvjuIxLfP53dv
+	 gpfiSYg5j5MnREkkGcYCkewx6Pgqwnw08hMChsmKCmn8pQAUw+158BTA2IgXMcB6pDmon
+	 OUULTHImQj+v3XPqulLUtIdmrk3r/R5Nc+GBwdF6SWUJfebq3SUigCnWs7ogICZCqPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821879;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=I5UQOwoI9xwRmWKXLNjq43FyGDhk9L74Vb9cNC8qLjY=;
+	b=MKZXTimEpGpdK0XV5uJnbkwg7KttJdr3YQhHZRbAPVe3GGe6kPyGAxve7KEjWx1aJ1d6
+	 e518j1iIiRugAqtBK8MutBVSRv1L+Y8voscrxUt7rho0w7YjFme1Vmc2eka7HyIDMKgLX
+	 vSnFHlYKKerK2dbh8A3LyKYBRaYMU/2T/L5hgBpVieZr/MzpK6rhEgBLTHnQf+GDVhYW6
+	 ikbHm2gs+BMTAbQnHcnw8Dy3rUmp0cq/g3ZmLQjppxjdl6BqqY3PlvL5d0v3Fn7zSVrK2
+	 PlpeD5DM65B+DBUmkSh2imOoG7dPR5mw/oLyDcsfTPYaP1rOQ4yGIXZReOxHR3yZZnQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULTn5J10;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57442606A32D;
-	Wed,  9 Dec 2026 11:53:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57442606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDC9606A31D
+	for <platform-driver-x86@vger.kernel.org>; Wed,  9 Dec 2026 13:11:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZTpbQbuB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RJuP/bS0S31kdCRDIB+bf/FnqP8NVuyzCbNl8uLK1lbVmJxXXNsjke/+DY29V8ufH1UAMqy4bOJtOqPxs7zmWy3mA3qkl/mVK7Xagks+AtDe8a3/D3Edtk1NmOu8qTkn3kH+xJrgRhzgSDXOvmPPNJ/s94YKedDxX5DOSVzYLrygMTeWPETJhH27s7FD83/MBhYXmc60Avcdr7GNXIBULX/dJmj2nCmVJWNJ9M918czblDH71mRjEX2564c8G+O08KONmbvCyVnMmLTTiuQ2S7NSIXfAIhVeXE+P9V3H9lCw5PkWnYCjf0/tSuLqSwjJvOixeKtbZC1Sd89Vfqc4mg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DodfjCYC5Z5kxlIud5BHXPBatQizJAOHbtaFLvUby4M=;
- b=vosO1G+4x3M8oiHRCaSfV8ly5tcgN58wnLuYKYf4A/oHXxZbWPoEF2wx2u2qrL3iyVau7rImYfAj+AakbZ/d9FfW2cQjAyhFc2UXjl+uFq2jG9lHMty+zs9+i62/kn+Yy6KhVRLjmDJyL9ZUmCPm/idC/Nctx9CSpbBFGRd1wIG/fBtU8XcEP5UZVH3X125XDVrFqETI6C3NufQLpAVDhXuHpENhdfV8MkXqHlXqCyZGXGz3AQVBn2GBqfyWS0yPuLC5ax9EljUHZnIZwkAimAw2Rwx0ZDNdGy7kkfRiheWfCZMxklPc5t941sga2Gt2fYBNngnEozGWaw5c5ADbmQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DodfjCYC5Z5kxlIud5BHXPBatQizJAOHbtaFLvUby4M=;
- b=ZTpbQbuBwD1XjOLUNP24bmYCnpk08G5jALWaGdw370W6LttdoHZB2Pzo+ncz7Ia3JE2/bTqVAFuxVyeRf6YbEKRUJ5K9rjSIvs8tkAQe6XeZfXhlXXdAEozbqO7PUz4DtsS49sbeIRG3S0B9MQG9qtXh8Je124RewhCRd3aOMPZnBJJrULZY70QdVkVJT2OIZ2XuvZrORjtkPZ+EvC+8cQ2b0WjFU5wL/u1MaFz1omu1D8pspRy7chnkeStkQbL5gznOzyXLhF228mBdI6Zh9x/4rLh+kd/KpJZJxw1TGoElfmnHMTEHHOvE0W8iAOCSR/G0P56xX8z8Xgd9pwRrhQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
- by SAEPR12MB181460.namprd12.prod.outlook.com (2603:10b6:802:200::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 11:53:50 +0000
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0%3]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
- 11:53:50 +0000
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-To: Rong Zhang <i@rong.moe>
-Cc: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULTn5J10
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20AB61F00936;
+	Wed,  9 Dec 2026 13:11:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796821878;
+	bh=I5UQOwoI9xwRmWKXLNjq43FyGDhk9L74Vb9cNC8qLjY=;
+	h=From:To:Cc:Subject:Date;
+	b=ULTn5J10xr9nmlOoomrshbPYjug5gaVrkTvnV3UGj1xYHQpy2b5GwauyRR74TCgjV
+	 DQi+ssqxssvxAIu4uRdzIuyeOvouBKWc3nWklUnraY3cTFP65gxYMoTnryTMMkb18G
+	 Csldk2d8d3qG5edKuRRvNy/zqXHy9A+kBYfBHleXOFmvmNNy+oLVB0Cdg3GE8S95/I
+	 k67+C8yfYYLjfYL4pQgJK+DlerEQiUG//YCdKBSHGntoUH4CqDY/DpipdHR0Ld/8Vp
+	 lZiqozfoc2szGrljcWZY2sAlwmxP/xWWyoDkLqGQVvnyspeQIcSclGWuTE7QqGRBZZ
+	 TvxH6neEH+5yw==
+From: Thorsten Blum <blum@kernel.org>
+To: Daniel Dadap <ddadap@nvidia.com>,
 	Hans de Goede <hansg@kernel.org>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D. Jones" <luke@ljones.dev>,
-	Denis Benato <denis.benato@linux.dev>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	David Lee <david.lee@trailofbits.com>,
-	James Ye <jye836@gmail.com>,
-	Armin Wolf <W_Armin@gmx.de>,
-	Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>,
-	linux-input@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes while sysfs is disabled
-Date: Wed,  9 Dec 2026 12:53:45 +0100
-Message-ID: <20261209115344.454496-2-aambrozewicz@nvidia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208203832.1813551-2-aambrozewicz@nvidia.com>
-References: <20260709101210.104975-1-david.lee@trailofbits.com> <20260709103011.60FE51F000E9@smtp.kernel.org> <20260723112813.GA3363113@google.com> <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com> <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com> <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe> <20261207210156.3639516-6-aambrozewicz@nvidia.com> <a4da758e6ede676db923e426cd8508614a751cd7.camel@rong.moe> <20261208172701.523788-2-aambrozewicz@nvidia.com> <875145c3aafc573cffe893080fca59de7b65e804.camel@rong.moe> <20261208203832.1813551-2-aambrozewicz@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TL2P290CA0014.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:2::17) To PH7PR12MB5974.namprd12.prod.outlook.com
- (2603:10b6:510:1d9::19)
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Cc: Thorsten Blum <blum@kernel.org>,
+	platform-driver-x86@vger.kernel.org
+Subject: [PATCH v3] platform/x86: nvidia-wmi-ec-backlight: Bound brightness values
+Date: Wed,  9 Dec 2026 14:10:07 +0100
+Message-ID: <20261209131007.141395-2-blum@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -114,78 +60,132 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|SAEPR12MB181460:EE_
-X-MS-Office365-Filtering-Correlation-Id: 187f52ae-e2ed-4fb3-4222-08df55eb16cf
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|7416014|376014|1800799024|22082099003|18002099003|10067099003|261022075727099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	SsSdtGcUE+Q3Uz79h/eDstxMfjPLFoe1kG06lfzH+wD/Aa60oH2lz8uOxcj5SFi49B0Ujd9ZQKlt2hj7uNkRuhOwO7k1Y1Tgfk9bg/x+0BOhZaENW/8REU1aM+o3zvzRC/YOUcRBRn/cvUkse+x6Ef+WsbfuRJyot/wgRgj8aqZqvloHDWPAPdpycv7S+MxOpMBw5F4d/p2sYderlEktBSQb6HtC5WMDSMCqo1V/p6RJbwkPS8kO4Sx+qqXMOaEL9McGIvjpUFXl6Dln8bAMbZ2gs1JU4uWQ1AKM6vE+vztDoVICdLbw514w8ZBUJYHys6ojk/5lgMZML7srnPkf1DZ0s7cud4+T/IVzUs+McDpZizka+2i37tQJI12nAARa3Ve+Ji9H1BBFcjQ/toPE0G8SxBaExOLBXzKBNwmzA18YEKjktSN+J3AIqx4yFHJbkNcbq687iJRNdJpK33opCWw2uLZVRhAomv5iWL0/OlfzECxFJ/ocauOVTjBIKMGK0sRHnVujOJA0kQMLGHAdhICOfaVsMu1OeZ9cw3p2y9Avideph3vjwOceqUYHiYUFB8cTUhcih/UWMBq24GzKJEVWTC6rxpsUlNwCIeXlg26Lj//n/mMbKEiH2rcnAxqgb3KQKNl+OsWxlBtlTybKZ1Ck9hQ8Igl2sws9ENQRzJo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(376014)(1800799024)(22082099003)(18002099003)(10067099003)(261022075727099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?AWVPbCEJypUhXE4EMR7lqz10nZjGIvvMurA/uaa7/eBkweF8KkW9tMi1q/QE?=
- =?us-ascii?Q?FWvZexHY065HhCTC3KVhpnfmO4QxyU7PzOQzd38NgrPslxu4Cd6IHyYazNII?=
- =?us-ascii?Q?gvMhAa5EK5jtViPBHxrUKHkj3+gViTU5WHguO5lyGprdNTMT/yTm5eutQ1+l?=
- =?us-ascii?Q?7A/F6o993xjAoXsGYCSN+UlmLSQxLLsFT6HvBZFtgWSPsPUEX41COrI75YGc?=
- =?us-ascii?Q?PCpykC/AypJlzgvrVYyG2SS1kpWxFu6PaA1D6+C0O8xK/7ldcwgaulvnYqhD?=
- =?us-ascii?Q?/Txwy9pBUCLphSx+M/Vvle6WeSC/71wuPIy9PUbNE3vfiKw0od1P5l6heX9s?=
- =?us-ascii?Q?Boj2WiWFJ52gxY8ZiwGxHtzzaViIy0LVgbcCGJBeqtDPTIrDXz9u+/EhkwiE?=
- =?us-ascii?Q?8piyNmo5LTUB6AJfAmcK7RJuR3bTgrqNxk+nO1sjiFIcCHvLxA3V81rBlyQf?=
- =?us-ascii?Q?bvVOz8uNZZ+oenmqRcDE0vOPWvogkULoxiKATqyg44GWWBHhnDyrzB9eOxQW?=
- =?us-ascii?Q?l3vwREnpwiauLcI1sfwexioheW349Ng8sR9ZUje2geO43oEy1XyIWUQw1wNM?=
- =?us-ascii?Q?ub43tZ5BwYKiaqAw7cQ8mpeoIPZm8ZIIpAoKnTpHTLxzUnK4+N8CzAE20ieJ?=
- =?us-ascii?Q?Gn/2Mh9IFPOCv+lCOfXSLThbgZnAawT5/2MS7EwL+RL+0GlasF2EB/QxUi/Y?=
- =?us-ascii?Q?g2zuL2M3wIG+zKYknrkx/3zIisEo2XaKBC25eABes35njMjfBSffqHWsjP2y?=
- =?us-ascii?Q?g+5Nfzsqnq2ucFzKqrCHHI/dEfe67MNs+cBdGEuyF3q7jttjACEB5v7d3tGm?=
- =?us-ascii?Q?Mx7UdSaSr74yY0aQzDUkYVxtpR+UqpOzDjGj6uehzTWaZClAjCeK0P/MBfF6?=
- =?us-ascii?Q?jFo9zpyyrF/D/npZY+f2T3k6Z7PAk7Rkf6/A8Ik30sBrYEI1EQe/kergV8us?=
- =?us-ascii?Q?4jAa5taTZkymF5RLtc2ojkGo4EbE5nDPAAPU30E/BXYNVRmI8PKxNZ4MqZYg?=
- =?us-ascii?Q?xG9cy9GFomVbKQgY2KGogXcplyj34j5pMcdRSO4jmTLnAkE0wX90C+e6Qwly?=
- =?us-ascii?Q?zzTtIEu2BRk7kJ6Dj1fzZ4TW/9agGzAVK0xxErmZRVdpLiFpdo/V9d96dKsO?=
- =?us-ascii?Q?a/9oWnK5V2PWst9pccjSRchwoElLm9dWxsXQYhp+X+TU8Zg7/aS2L2za9usM?=
- =?us-ascii?Q?xttW7O712YSf4ZVZUwCMoOwnHc8MoWBLiFc/wuSqsRPgHENwOek+Hebz2Qx6?=
- =?us-ascii?Q?roxzpqSe+R6rYJnwTEQvGsSn+6x4JVAmk2p3dOjqkaYw5ZI9OYcN7aD89i9j?=
- =?us-ascii?Q?KbX6bVJ12R9nhLdFyuHi9EBKVBsSROE5BteVdijgxOJSGE8BmJAxycANyLaV?=
- =?us-ascii?Q?PGsyTF54O+UAWHpwHmP5fUC/8HdT7tTT0SfbAp3s98eVrrl5iFFOeEE3AauS?=
- =?us-ascii?Q?vweFNVm73j02SS0IYRuEsPJDt9MnhE9NRuIdIJQPlsOCYI+nGAAm0IhVhTur?=
- =?us-ascii?Q?i22BgV4GVzRc8pkc3yRKw9d92NTFX4fuGnED4sqIzbjWzSQLLirTBs2DLnou?=
- =?us-ascii?Q?Or47cMOy5M6YCtI5+XYqfTksUAR3oqZWaVR7Z5pP5L2OJNYtkJbgVLJjgmTO?=
- =?us-ascii?Q?BzUx8nuuKpPQ6e0DxlVz2isC4qwshaux2lC1uibOUPZsKUbrqXusJAIcecIZ?=
- =?us-ascii?Q?5tSKlDwaEBsJW6r/aM+++WgemF+TUsyNzo4ne2vI+9JXlAdjxIavdGyGBOSw?=
- =?us-ascii?Q?DhUT4yCTgw=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 187f52ae-e2ed-4fb3-4222-08df55eb16cf
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 11:53:50.2596
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: GeZeCCVbLX09fn5mjTZ1JrTADnyy+B2AwAFaRIcEpKFIT+4OgFlwRdWHunzFZJV175yuHdkUDJsCrzANbpg8yA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAEPR12MB181460
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4746; i=blum@kernel.org; h=from:subject; bh=xVDjTwjvXv3C0+IGCbjnSWh8evoKEjja0vHNxngugkk=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNmSwfpbbdm2hPbt1Dvqfbooz1f8xXXpKy7a7+dsbXBt2 Sz6M0aqo5SFQYyLQVZMkeXBrB8zfEtrKjeZROyEmcPKBDKEgYtTACay6hHD/0KZa66aer2T7+RL P3diqLLyNZruaaCtrhJ1qnLKhqSH1Qz/fd1/L8jqZVjhr2i0g+dAlqiZs6nnzZWure/rUyruMyz hAQA=
+X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
+Content-Transfer-Encoding: 8bit
 
-Hi Rong,
+The driver reads maximum and current brightness as u32, but the
+backlight API uses int values and reserves negative values for errors.
+Validate the values in wmi_brightness_notify() before converting them to
+int and return -ERANGE if they exceed INT_MAX.
 
-Two points on your "leds: multicolor: Update brightness when reading
-multi_intensity" before I send v2. Neither is new: brightness_show()
-already calls led_update_brightness(), so both can happen today through
-a brightness read; your patch adds a second way in. Both are from
-reading the code, not reproduced.
+Use a common read_brightness() helper to read the current brightness
+during probe and via the .get_brightness callback. If the brightness
+level fits in an int but exceeds the reported maximum, warn once and
+clamp it to the maximum.
 
-1. With a blocking setter and a getter (the G13 in hid-lg-g15), a read
-   while a brightness write is queued stores the old level in
-   led_cdev->brightness, and the next multi_intensity write applies it.
+Fixes: ad62cd93198b ("platform/x86: Add driver for ACPI WMAA EC-based backlight control")
+Reviewed-by: Daniel Dadap <ddadap@nvidia.com>
+Signed-off-by: Thorsten Blum <blum@kernel.org>
+---
+Changes in v3:
+- Rename the helper to read_brightness() (Daniel)
+- Use a separate brightness variable in probe for clarity (Daniel)
+- v2: https://lore.kernel.org/r/20261206142832.184620-3-blum@kernel.org/
 
-2. silicom-platform's getter writes subled_info[].brightness, which its
-   setter uses as scratch. A read during a set can change what the
-   setter writes, including the final off in led_classdev_unregister().
+Changes in v2:
+- Validate brightness in wmi_brightness_notify() and return -ERANGE for
+  values above INT_MAX instead of clamping them (Daniel)
+- Add a read_brightness() helper used by get_brightness() and probe()
+  that warns when clamping to max_brightness (Daniel)
+- v1: https://lore.kernel.org/r/20261203110051.2078319-2-blum@kernel.org/
 
-I plan to keep your patch in v2 as is, unless you would rather change
-it or leave it for later.
+ .../platform/x86/nvidia-wmi-ec-backlight.c    | 39 +++++++++++++------
+ 1 file changed, 28 insertions(+), 11 deletions(-)
 
-Adrian
+diff --git a/drivers/platform/x86/nvidia-wmi-ec-backlight.c b/drivers/platform/x86/nvidia-wmi-ec-backlight.c
+index b4eebfb96fe5..6748396579fb 100644
+--- a/drivers/platform/x86/nvidia-wmi-ec-backlight.c
++++ b/drivers/platform/x86/nvidia-wmi-ec-backlight.c
+@@ -5,6 +5,7 @@
+ 
+ #include <linux/acpi.h>
+ #include <linux/backlight.h>
++#include <linux/limits.h>
+ #include <linux/module.h>
+ #include <linux/platform_data/x86/nvidia-wmi-ec-backlight.h>
+ #include <linux/types.h>
+@@ -28,7 +29,8 @@ MODULE_PARM_DESC(force, "Force loading (disable acpi_backlight=xxx checks");
+  *
+  * Returns 0 on success, or a negative error number on failure.
+  */
+-static int wmi_brightness_notify(struct wmi_device *w, enum wmi_brightness_method id, enum wmi_brightness_mode mode, u32 *val)
++static int wmi_brightness_notify(struct wmi_device *w, enum wmi_brightness_method id,
++				 enum wmi_brightness_mode mode, int *val)
+ {
+ 	struct wmi_brightness_args args = {
+ 		.mode = mode,
+@@ -53,8 +55,11 @@ static int wmi_brightness_notify(struct wmi_device *w, enum wmi_brightness_metho
+ 		return -EIO;
+ 	}
+ 
+-	if (mode != WMI_BRIGHTNESS_MODE_SET)
++	if (mode != WMI_BRIGHTNESS_MODE_SET) {
++		if (args.ret > INT_MAX)
++			return -ERANGE;
+ 		*val = args.ret;
++	}
+ 
+ 	return 0;
+ }
+@@ -68,20 +73,31 @@ static int nvidia_wmi_ec_backlight_update_status(struct backlight_device *bd)
+ 			             &bd->props.brightness);
+ }
+ 
+-static int nvidia_wmi_ec_backlight_get_brightness(struct backlight_device *bd)
++static int read_brightness(struct wmi_device *wdev, int max_brightness)
+ {
+-	struct wmi_device *wdev = bl_get_data(bd);
+-	u32 level;
++	int level;
+ 	int ret;
+ 
+ 	ret = wmi_brightness_notify(wdev, WMI_BRIGHTNESS_METHOD_LEVEL,
+ 	                            WMI_BRIGHTNESS_MODE_GET, &level);
+-	if (ret < 0)
++	if (ret)
+ 		return ret;
+ 
++	if (level > max_brightness) {
++		dev_warn_once(&wdev->dev, "Clamping brightness %d to %d\n", level, max_brightness);
++		return max_brightness;
++	}
++
+ 	return level;
+ }
+ 
++static int nvidia_wmi_ec_backlight_get_brightness(struct backlight_device *bd)
++{
++	struct wmi_device *wdev = bl_get_data(bd);
++
++	return read_brightness(wdev, bd->props.max_brightness);
++}
++
+ static const struct backlight_ops nvidia_wmi_ec_backlight_ops = {
+ 	.update_status = nvidia_wmi_ec_backlight_update_status,
+ 	.get_brightness = nvidia_wmi_ec_backlight_get_brightness,
+@@ -91,7 +107,7 @@ static int nvidia_wmi_ec_backlight_probe(struct wmi_device *wdev, const void *ct
+ {
+ 	struct backlight_properties props = {};
+ 	struct backlight_device *bdev;
+-	int ret;
++	int brightness, ret;
+ 
+ 	/* drivers/acpi/video_detect.c also checks that SOURCE == EC */
+ 	if (!force && acpi_video_get_backlight_type() != acpi_backlight_nvidia_wmi_ec)
+@@ -109,10 +125,11 @@ static int nvidia_wmi_ec_backlight_probe(struct wmi_device *wdev, const void *ct
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = wmi_brightness_notify(wdev, WMI_BRIGHTNESS_METHOD_LEVEL,
+-	                           WMI_BRIGHTNESS_MODE_GET, &props.brightness);
+-	if (ret)
+-		return ret;
++	brightness = read_brightness(wdev, props.max_brightness);
++	if (brightness < 0)
++		return brightness;
++
++	props.brightness = brightness;
+ 
+ 	bdev = devm_backlight_device_register(&wdev->dev,
+ 	                                      "nvidia_wmi_ec_backlight",
