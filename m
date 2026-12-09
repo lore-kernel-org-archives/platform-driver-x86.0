@@ -1,85 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.122
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796821981;
-	b=X20Mty1Y1aIduYmpG0MS0ZP9xAqVaCxgws1ihtiQ+47XmUiIVq5tU5Lxp/qdFVJSn9ne
-	 Jxxwm1zC978O0er/egdEQPIPjMMglx1Cj9ZPygqVLVkIYK1crvAAyOp1ZnqfyByKrNTeP
-	 rjMaUF29EQsfw0XTZPlp5+W4x6oTrGBNBz2t/usrdEtGKNO5swS4adc3Tk07b2gqwLLpD
-	 FuZ6VthncGIqp6aLYspo6E1bqOSez3jx44eanAiCw9E8+ZoUQC+IeKwnk/7MBSQyCcbhG
-	 lv5Fjui+Q6TNeZJloHQXcAUyR/tXhcZIXAxZf+DZGGH/X5CpCb56LByT8Kl/RBWtByA==
+	t=1796823705;
+	b=H32CvFcopQlZnD3lEiwRLnFzy6YPjevvXzpV0nguSTA7f01B1+SxZPGYgWdIF/3IRMSF
+	 L3rd3qn06tNNEHcDdl7+j+Wxv8aYS2M4+1Kr8gj9q1PImvmN5zJ3I3P7F33ydnpM5SE1R
+	 0NAVJuFw+UPhMyJ/BqJWYre5KPYxjfj86zyEmiqzYyb4d51g12ATl1VixjaJvCJ3f6Qvw
+	 vvHWxEDVwUNUv5YGP+FCVmfTChvohgdBZVLhBiV9857VjtfQkkgc/xmvZ1RXEOliG8Tlw
+	 rHmeXpd2Uz7oFXceMBBIV7Nr44v/eyr+Te3gXkrXz1jtL3RqhEv1eTsxXE/VTn4e4ww==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821981;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=+DUiEiLb0VVc9I/EG8YKeUMujo9H1tMXpft+W3brRqY=;
-	b=o44ifbJFd9M62RfDy02yR79DKdkJRTP6JakGGeVQ5p8OHpRRtkg7n3cMtYIjgLBGf0h8
-	 WWj+EPNcIm+LQwHLYOWeV42Y/LVFapw2l8fmhz7jWo2jpgb+6jdPuMiMKhSL4vwkQ5b2Y
-	 mIPqxe4/dZBfmKTr9DBXyMXmFm011MUMBchtvK2xHXIdIhnGMIYz1gprHIaUNFequQMwz
-	 lkbkEQgsKkZcY04fkX4zSyibcrNy+cjXo4Tofs8wTzolaYmk12XFZ0JZ3TipgAiyIETMY
-	 /+dLq3R9VzDliUrbyJcjYQw46vrlRcG5w0lgn4nnsos+sVryWdb9BqixDhFt5kmiHaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823705;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=j2Vo0E3E4mNG6o8/pl3LB/tSPwpi9H+6wBcYLoFs6DU=;
+	b=MLXfn33703rYXeyCGprlJIMSLolkVCLmXK696bH5vJ5Y6qI50xUaQxgjPwfUsUzWDMda
+	 CwDZo/q6OVOHuwuC85u/w2kQUuZVBKvkfpsjkcV4nqvsvdkM9RL2SYfa1whnojoyO6P6i
+	 KWIeZ8mOP8SqlLDX8BUZ09L7SbePrbji1+C4SZtJ8IlTyw+FitpTR23x+CqkQQNTGwmsr
+	 /lMkgKQq7fTigu04PnQCmkC4OtxER1X92hbeoxQ7T1ZHlubePYztyPVoII9PozHJHM07J
+	 d5ofexU3WVH+NlE3NZORhypfRs1dCGvV2SClW0ivsy+n3nrX0HJ21+HzKCqjQNYG8lg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EduNGaCw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.122
-Received: from sender5-pp-g122.zoho.com (sender5-pp-g122.zoho.com [165.173.182.122])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sJn0Rqx0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C25606A32D;
-	Wed,  9 Dec 2026 13:13:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C25606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7E6606A32D
+	for <platform-driver-x86@vger.kernel.org>; Wed,  9 Dec 2026 13:41:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B7E6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EduNGaCw
-ARC-Seal: i=1; a=rsa-sha256; t=1796821957; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=cHu4ovRpDsF0fnghRsVq+AmF+YSJVr5MjpbDwCA0IsZ0Kq3HoVF04kd1W/8TJ/qEeGP/Sb2ar2X7sDxSoeMoCK950Ym/7Vi1rBaZME+qtLLcGl2pZBcoAVrxMBf7G/eQ28VzpUBw1T4P4Tl8HP1WmNZvWuZdD8y5Ru2JXf0ASDg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796821957; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=+DUiEiLb0VVc9I/EG8YKeUMujo9H1tMXpft+W3brRqY=; 
-	b=VpoUmkXAFpEBIdfuZjVFolQjeV7qUzqG27OGVBMNMw2c4dpSswQwoXJx0gBXaWV1CblpPGJ9KkpPPOyYUKeUxDi8vW/C/MCwf6yH5YkhAhAc7fgS51AJOTxqldss+FIlDFEWP0efYYDZRgohfpfxsW3R6UE/1++WQzkmHiEeiUg=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=EduNGaCwzmpBUloXsvCg4pJ4SbVgvLSCXzXR3WVhFJhnKA+lYiRD3zT/J0pKtXtCXip/dtnS96LaNDmCJTWujvmykKI2+MYRNiiWuKPy2ealkpIGD+aWlSJF1pym2O8xWlQV2WKsFx28ufFhk5oSfZvNFjZk4Fv/+ZjRnm2ePWa6yhL8OH+p+BeV+khRWXwbs+tyZAklgADsVFy/Z4KLqRTVodrZ2+Bash643ewpSsRQgaB+J/Rlhkd7Ynz/DzXbRjJpd7A7q/WoXi7VsfAvq2bou0czMi+IPOZqyMd1j2N+XDDnFv/7dM2NMxOmpjR/xtQmvMF0jL9xaz0aeMS0zA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=+DUiEiLb0VVc9I/EG8YKeUMujo9H1tMXpft+W3brRqY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796821952677788.7213417144138;
-	Wed, 9 Dec 2026 05:12:32 -0800 (PST)
-Message-ID: <2284caa5e5ac7b6a6365a39ec176615e03528d42.camel@rong.moe>
-Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes
- while sysfs is disabled
-From: Rong Zhang <i@rong.moe>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Jiri
- Kosina <jikos@kernel.org>,  Benjamin Tissoires	 <bentiss@kernel.org>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
- <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, David Lee
- <david.lee@trailofbits.com>, James Ye <jye836@gmail.com>, Armin Wolf	
- <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
- <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
-	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-In-Reply-To: <20261209115344.454496-2-aambrozewicz@nvidia.com>
-References: <20260709101210.104975-1-david.lee@trailofbits.com>
-	 <20260709103011.60FE51F000E9@smtp.kernel.org>
-	 <20260723112813.GA3363113@google.com>
-	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
-	 <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
-	 <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe>
-	 <20261207210156.3639516-6-aambrozewicz@nvidia.com>
-	 <a4da758e6ede676db923e426cd8508614a751cd7.camel@rong.moe>
-	 <20261208172701.523788-2-aambrozewicz@nvidia.com>
-	 <875145c3aafc573cffe893080fca59de7b65e804.camel@rong.moe>
-	 <20261208203832.1813551-2-aambrozewicz@nvidia.com>
-	 <20261209115344.454496-2-aambrozewicz@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 09 Dec 2026 21:07:28 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sJn0Rqx0
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67da69e7c31so1024713d50.3
+        for <platform-driver-x86@vger.kernel.org>; Wed, 09 Dec 2026 05:41:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796823704; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LHws0HozDWSpwu0KuxvP3BLRdViYjUQ+6u32lbvA6Djj4R12b8ZT6hrnwXNFJEl+so
+         ALu+mQYRHGrOwXpba3dwZMRky6BKtSKvJAskPtkWsYjN3y3kO4yrGJcH0vC7a9WNb2hA
+         4QQWuEz5h2q+w47F6Xd5IY93vbQh5ar7X+o55g39xBPFKNVjCfr8YknmJMwqkt8eKNkE
+         U01ZtnoW5VS3lTI+2IJ7lXyG7zCFaAmZR3CGAdQA+qcYglvXW3Gz2b5wyliBei8yIaXw
+         YEAaZh6TOekZjm7dNVpg/Ls5NNrMbqrBfbp7r2ae0ogWsuFBGtiJSKzasw4jWqswqaJG
+         k/+Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=j2Vo0E3E4mNG6o8/pl3LB/tSPwpi9H+6wBcYLoFs6DU=;
+        fh=M/2ZFN64wuVUTWf7lmeBqgpFmC5rBrGY8v+BlIr8CqA=;
+        b=lPh2mJr++o857N3ihKwKA8MTV9RdZIIKiEkFPxZIFpGTwd4XbBrWvBARZNNYL4NStt
+         dEpBwYYyHIAzfACYWe3nDb+3yLJ2h2Rs5CfkmkHHy2f7EndE0zwgvh6asuNyw9Z7ybPF
+         /sHptteMJKZv7CzExv+Df3YZu6RdBxX/0S05+gbUfPLbxQesmrxrWZnadYCtRjOznNZH
+         mvpcYZl/G7soYxzFOrMnYebkIQQjg9l2mgAipsRClxsYN6ItzsUWp5nFkG+4rRe3h0b5
+         odlBB1ICEBwZjisIW4+oNk1GvkHL9iRmcE+ID/yFa2AXWafTka+dXTEamB5hY884T1Si
+         L00A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796823704; x=1797428504; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=j2Vo0E3E4mNG6o8/pl3LB/tSPwpi9H+6wBcYLoFs6DU=;
+        b=sJn0Rqx0mEwLOYW8MoV4qSIfMk1u6pnR6/5XtCm7+Cf9oWocf3qJ5dJGigzM0u8pD2
+         0QOiEBCmR3zcAXtTVM3c+YZDK7qruhtrVxRlNd6TNmMMmyvZZOXyz3BgNVGagTVW+wkq
+         iMMAdr/naQmpnI5gVaPKAf8NMtlAu7wjY5U3p2LGAryxDpQ96b1z0uIaPKD2EW+Otsct
+         fNEDUuz8mvFuyPNZrBOw5NxpkEPYDGSLaS2N8H7Z1T8vpiy2+pG3PnDN+0OQ8wb46P4l
+         JOH1C3nrw4QON+kevAjzHucCO+cxzeva2TM11neONLHSQYE3d6UhyMu4Eo8QrdV7wO8M
+         DQYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796823704; x=1797428504;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=j2Vo0E3E4mNG6o8/pl3LB/tSPwpi9H+6wBcYLoFs6DU=;
+        b=OreF8xh0pPHsiljRaTKRQt3gNxGLEMtKNBsdEfQc/H2otzDnZAdPzj26sRPsahHEju
+         BSbVrU7RmomwRd+15difqokgNqkfkmmQX/wsgSKdhrx60C9AiCvAFxm7SwiaGL1yHknU
+         mlQAoJfK0px73IeRaP8FAbyL/fDT5JGXJ+Z4HQRgCoICJkuxda/xd+oqi0X6TwHG+2Hl
+         QaajesNokVshaeXYYsYtVEEn3U11OMRfrx2cd3YhhMBlrkkDr9SulTp55hEbH4Q0+TgK
+         sPmFc0lt4YRD2gpMQgyZomRDsw1GIPWgDniyRx9VtlMxLQ9fmACaGTSv98vMiNgXNXb+
+         LWiw==
+X-Forwarded-Encrypted: i=1; AL+hErEuwKnsmM8hc1LH+k+YYYqa2ELz08ls/zyJ3z80cLRuuI8eHvSRS6V82FVIWoyQZhrnQ+oPmyxY7R+jV4DNOeaPxija@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Zn4MfSz6QZA5uU92R7pt0nDKfVjFPGCas2kQKtm+TNRnYxEWm
+	JX60+SJ43RU7TQMfoN7+EdcHjeLh9/40W8kvn1EUug19AMnaYr2eSl0/Va5SyevsUVDtXdf+nNH
+	ywJecpyo87npZLbNgDY5ja3CUyO/9q84=
+X-Gm-Gg: AZFdTZeagyxcQ5QZKPbP2SNQn+scETs6A48v4FsEEtMF4NkstSv7oq8F6MRCncejQyG
+	WptooiqhtaQUt4TmnE+KkEtYXdGGfDOstKHTmKVBGkG9bVaK07cEbTT0UL60myTpgQtW8QbDz99
+	4DJ35HDwJBJJ4P92j/4Nw0WDfUhGD4NsmoUhz0EUcK62QjzBSv4EnaqE8X2I0GVqnrAJvhJmLGE
+	p3nSFHQyeNe71lXwK0lbTciWtcpzFOg6Gq/yozoPjb6pFagpT7+GOVH5b1skmZBkDrsgx0gF4ar
+	yQuZB7NIL4i2SsqFWamNx91X73E9CyfwiOdZtLUIwqHTJtoxP+fqiSqGL3/cPLqayXEzmACfvAr
+	gpl/f3osh0NbPDhF0yptKficn/kzn9YKx0Qz2jiP/Ir68H/+5b2dBNCMTfXppvaKDH+pmnrYIaX
+	6YhonaS454sINz+L8MhIyHTEKQWFEujYRzgWwU6Ylb4C1vvsSN
+X-Received: by 2002:a05:690e:806:10b0:67d:b472:88b0 with SMTP id
+ 956f58d0204a3-6802db1a55emr775876d50.86.1796823704000; Wed, 09 Dec 2026
+ 05:41:44 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -89,61 +104,56 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+References: <20261205-ideapad-refine-kblc-v1-1-21a42513cae2@rong.moe>
+In-Reply-To: <20261205-ideapad-refine-kblc-v1-1-21a42513cae2@rong.moe>
+From: Punnay Sharma <punnaysharma805@gmail.com>
+Date: Wed, 9 Dec 2026 19:11:31 +0530
+X-Gm-Features: Aa3M54odcIqCq57BAfiTN-HpD35a67AHjNf0T99uCG10mhnVESXecJxBtVhRX3Y
+Message-ID: <CANw-i3kUR77rrQcE0M+OA9Zj6GwBnpT1u6HesFWkOZDwf3G4jA@mail.gmail.com>
+Subject: Re: [PATCH] platform/x86: ideapad-laptop: Unify keyboard backlight handling
+To: Rong Zhang <i@rong.moe>
+Cc: Ike Panhc <ikepanhc@gmail.com>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
+	"Derek J. Clark" <derekjohn.clark@gmail.com>, Hans de Goede <hansg@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Artem <temmi556@mail.ru>, Arnav Kapoor <kapoorarnav43@gmail.com>, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Adrian,
+On Sat, 5 Dec 2026 at 01:11, Rong Zhang <i@rong.moe> wrote:
+>
+> a QUERY_TYPE failure no longer prints a warning on devices with a
+> stubbed KBLC method, and the warning message itself now prints the
+> correct type (with only the relevant bit field).
 
-On Wed, 2026-12-09 at 12:53 +0100, Adrian Ambrozewicz wrote:
-> Hi Rong,
->=20
-> Two points on your "leds: multicolor: Update brightness when reading
-> multi_intensity" before I send v2. Neither is new: brightness_show()
-> already calls led_update_brightness(), so both can happen today through
-> a brightness read; your patch adds a second way in. Both are from
-> reading the code, not reproduced.
+Hi Rong,
 
-Thanks for pointing these out. My two cents:
+Tested on my LOQ 15IRX10 (BIOS R3CN44WW) on fea9dfe6c4d9, old and new
+module on the same kernel. It has no KBLC backlight, so only QUERY_TYPE
+runs: the warning now says type 0 instead of 1 as expected, and nothing
+else in the probe output or sysfs changed.
 
->=20
-> 1. With a blocking setter and a getter (the G13 in hid-lg-g15), a read
->    while a brightness write is queued stores the old level in
->    led_cdev->brightness, and the next multi_intensity write applies it.
+Tested-by: Punnay Sharma <punnaysharma805@gmail.com>
 
-This is not an issue. Writing to multi_intensity always reapplies the
-latest led_cdev->brightness. It doesn't care where the latest value comes
-from. A led_update_brightness() beforehand (no matter through
-brightness_show() or multi_intensity_show()) does not violate the
-definition of "latest".
+> +#define KBD_BL_PARAM_VALUE GENMASK(31, 16)
+> +#define KBD_BL_PARAM_TYPE GENMASK(15, 4)
+> +#define KBD_BL_PARAM_OP GENMASK(3, 0)
+> +
+> +#define KBD_BL_RETURN_VALUE GENMASK(15, 1)
+> +#define KBD_BL_RETURN_SUCCESS BIT(0)
 
-OTOH many drivers have been overriding led_cdev->brightness on event to
-provide the latest value, due to their legacy design...
+From the ASL, these match my KBLC, and it sets BIT(0) before the
+Switch, so SET returns it too.
 
->=20
-> 2. silicom-platform's getter writes subled_info[].brightness, which its
->    setter uses as scratch. A read during a set can change what the
->    setter writes,=C2=A0
->=20
+> + /* KBLC does not define KBD_BL_STANDARD. */
 
-My patch protects multi_intensity_show() with led_cdev->led_access,
-doesn't it? brightness_show() is also protected due to a patch of mine a
-few cycles ago.
+Also from the ASL, my KBLC GET/SET do handle IDTL == 1 (SET does
+KLEN = IDTH & 1), only QUERY_TYPE never returns it, so maybe
+"QUERY_TYPE never reports KBD_BL_STANDARD"? Same for
+ideapad_kbd_bl_kblc().
 
-> including the final off in led_classdev_unregister().
+> + if (!(FIELD_GET(KBD_BL_RETURN_SUCCESS, res)))
 
-If you are concerning about this, you can also harden the LED core in a
-follow-up series after this one.
-
->=20
-> I plan to keep your patch in v2 as is,=C2=A0
->=20
-
-Please go on.
+Extra parentheses.
 
 Thanks,
-Rong
-
-> unless you would rather change
-> it or leave it for later.
->=20
-> Adrian
+Punnay
