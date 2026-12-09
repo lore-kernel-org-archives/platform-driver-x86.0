@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796774900;
-	b=IS8eZoPt5WcyQhOVazMRbGAhVNcylX5qj5zp+15acvzyp1vdyJdkkHzW17hzzq1f/PY6
-	 pEQK6sS+ORq/Zkxd6aWbyWGzi1a2Q7fB40DGU2ZLuZ4PoElHocLJqUVfgWrPy2qRkeKSD
-	 foWXpeK5cNCDATB0Tc7fGAP2rWjMaC+zms65iBJp1cJN09t48rKQlsNSANpjghAvCq+mm
-	 zOH5A9YYwVg+dWt4fYktMfgkaATISNX/AE52/3EDAavNjIS8GSR6HI6tpaorfGaNQ7O6R
-	 hvK+WgdE9dBT6e4mS8EWzRO5ZxGWe24g0jILahmNWMDswK84dwRTdJAQu/KdrcmPLUw==
+	t=1796774909;
+	b=ajhhBxWetdIh+qEYcRXjzywL/VhQqhPHqnL5ASPyJXvu2SuWTBg+8Y0mdZiT8P+IHBWO
+	 cLMx0+FJ0xoJtVgPLnghBT1OW1kiP9Pp4Rhe01UQ++R6+tLZLLjGFE0cG+nlQ4F6/ziNc
+	 5V1bxabA+zEeM0odcGeB9+cS28PmRytOZiCTXUwhTH3WO0APzk/HDh4kA/sW/x0RXWgvR
+	 Mx9KAIHYiPHcHlxjX0b/dBNXkBX38NUGeSxQ1Pe+o21Ark2cXGrcb3rWdJvu5mP0jCRc0
+	 z61K7ZFgXQYlg55DR6ART6rXYCnOcW5zcsX6R/qkMYbPVH61wqtGnh9I51MZ0KO1PQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774909;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:CC:Subject:
 	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
@@ -28,115 +28,112 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
 	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
 	 Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=FLSc4wNGpd9V32av0T5pldHfUCGYYuQmr2YMDdftxxY=;
-	b=TGGCpwPpmAYxKT8af66Sd/RtT0eS1qF3fn49dlz/nks+UVLhgR140eq/WnvwGINz1qXL
-	 zSrTUMhgLeTUiF4HMC5PsPC2ixznaN3uxq2kNxSlUDySTrcdLOmH/NY3aQvOghlLb1/CN
-	 ImFAdi4vP5R8JjeqCCQDtHSCyqnICVyvawxe1FxlhfwjDl9/Ttf4F6FLU3VjYnplxKRNv
-	 mqbekoNW21i4jLFokYNP5LjSNWTWfKa7VX93GNgdPtkepsal5IaWzo2vI7OZGmvlIVpGw
-	 JAXe0wt0abVtgit3rBBHhjpoIJ2MCKjzXKoYcL8tFPTND2SoDnty+qE1iIOjRIeVZkQ==
+	bh=Bp4L8GAERp3UxTNQAdbfENfilh5KQZx3+Ar2slXu6gg=;
+	b=dfBFZ4PCa6xkomresom4DVMPbR3kQiQQKrsvMbifsQbFlGrOURZUlaivCIJd/Co0TYh2
+	 pVMroF5r5ipF55gi4lCtZ9iyaH91EXhsKBeuiQSZCRStETyrAqZVurwyzu384g+qEa4NW
+	 k/7GWZjj7yTnjmAD2iMrsJHq2hdE9BWAKLABj9Cad8/LdFrV05JurRm7i/HI8zrdhZsQT
+	 8EzfKuXU21LHhi80w3OzlqksKSXHZtXmOKew59tTL6D7/gOFiwpgRzIdaT2B6uE5RXKxn
+	 dAPgRIoBkdFAdR79bWNqMN6Y5GgPAqOAGY0gUN7t33gEtioMVhTxKcPoUCv/tfdHsvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hp.com;
 	spf=pass smtp.mailfrom=hp.com;
-	dkim=pass header.d=hp.com header.i=@hp.com header.a=rsa-sha256 header.s=mimecast20250822 header.b=CXD53Lpk;
+	dkim=pass header.d=hp.com header.i=@hp.com header.a=rsa-sha256 header.s=mimecast20250822 header.b=OwdeRSvV;
 	arc=none smtp.remote-ip=170.10.129.162
 Received: from us-smtp-delivery-162.mimecast.com (us-smtp-delivery-162.mimecast.com [170.10.129.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71041606A31D
-	for <platform-driver-x86@vger.kernel.org>; Wed,  9 Dec 2026 00:08:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71041606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B82606A31D
+	for <platform-driver-x86@vger.kernel.org>; Wed,  9 Dec 2026 00:08:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B82606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hp.com header.i=@hp.com header.a=rsa-sha256 header.s=mimecast20250822 header.b=CXD53Lpk
+	dkim=pass (2048-bit key) header.d=hp.com header.i=@hp.com header.a=rsa-sha256 header.s=mimecast20250822 header.b=OwdeRSvV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hp.com; s=mimecast20250822;
-	t=1796774897;
+	t=1796774907;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding;
-	bh=FLSc4wNGpd9V32av0T5pldHfUCGYYuQmr2YMDdftxxY=;
-	b=CXD53LpkZVrqktOFamlfmYbZ4jlJxq0PsaGeUpEvL6kxnSav1Q9d+IBWA1esFZxQPohb/p
-	8JOjbPCchZd4UVK4Cu1bzgKeuQIl7Q42DHRFiV0h5/09JDoy9jT+0UD4esd2qO9b/CFZ8r
-	OfzxlEtVlNJVsz+fn9jCNaQGkEFejB7wGN1kmp9zWer4/YO3FqFeGo2WaPD/W/hjOMa/Pu
-	sP4nKZJ19mWxPG9rtRaSdMWQHmvT1QRu1mNWnyspCidA4xmpgAJ2khf98U7gryMQflJNd0
-	JVbn68Z2acLs7uW4ryV/H7Ew9WDho20YhdMKbwlJ15c5aP8qNnMdukIWdH0zug==
+	bh=Bp4L8GAERp3UxTNQAdbfENfilh5KQZx3+Ar2slXu6gg=;
+	b=OwdeRSvVNqVr3DsQqDRoFMUgcqvAON99ML9r6Iw/4J+aHG0f2DdcddSmHL1+zNYb8Meeew
+	/ONvgPY79NRuN3U+ROSRAtGJx4lrOAU/ObEz0Qlbp5Lb8B3F9JIpFrk5rk0OXW2j6XZYhw
+	D2K0DJMlIYz/LKjIAvW/jOjy2SBCH8PLWgcz084EAX4tTVGu7v0DrBJcKbvpzd0c6IMe5m
+	3agogxoleJmfllRIgZnfG5gWgvDFRJmBuNmg7Eb3QhefLfXzNSJZ6Mh1gg+1AL95WVVR4q
+	n0pyvcVKLjW5DunamXu6aESTuciwC941gy+GGYDiFphkS4BLhEHG7BbvTCoMVg==
 X-MC-Rep: binary re single
 Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012023.outbound.protection.outlook.com [40.107.209.23])
+ (mail-westus3azon11012021.outbound.protection.outlook.com [40.107.209.21])
  by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-573-EcssUhxHMFCre3dhXUZagg-1; Wed,
- 9 Dec 2026 00:08:14 +0000
-X-MC-Unique: EcssUhxHMFCre3dhXUZagg-1
-X-Mimecast-MFC-AGG-ID: EcssUhxHMFCre3dhXUZagg_1796774892
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-191-wIjzHm6_Ms6X9V0FbVOsVw-1; Wed,
+ 9 Dec 2026 00:08:24 +0000
+X-MC-Unique: wIjzHm6_Ms6X9V0FbVOsVw-1
+X-Mimecast-MFC-AGG-ID: wIjzHm6_Ms6X9V0FbVOsVw_1796774903
 Received: from LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM (2603:10b6:408:21c::11)
  by DS2PR84MB4069.NAMPRD84.PROD.OUTLOOK.COM (2603:10b6:8:2b9::6) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 00:08:10 +0000
+ 2026 00:08:21 +0000
 Received: from LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM
  ([fe80::7f78:4444:3882:1d01]) by LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM
  ([fe80::7f78:4444:3882:1d01%5]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 00:08:10 +0000
+ 00:08:21 +0000
 From: "Pinheiro, Endrigo" <endrigo.pinheiro@hp.com>
 To: "platform-driver-x86@vger.kernel.org"
 	<platform-driver-x86@vger.kernel.org>, "ilpo.jarvinen@linux.intel.com"
 	<ilpo.jarvinen@linux.intel.com>
 CC: "hansg@kernel.org" <hansg@kernel.org>, "Rodrigues, Filipe"
 	<filipe.rodrigues@hp.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "prasanth.ksr@dell.com"
-	<prasanth.ksr@dell.com>, "mpearson-lenovo@squebb.ca"
-	<mpearson-lenovo@squebb.ca>, "Dell.Client.Kernel@dell.com"
-	<Dell.Client.Kernel@dell.com>
-Subject: [PATCH 0/3] platform/x86: hp-bioscfg: Long string values and EpSC
- evidence
-Thread-Topic: [PATCH 0/3] platform/x86: hp-bioscfg: Long string values and
- EpSC evidence
-Thread-Index: Ad2HcV34dkSkl4PyShutS5M9LZUW3A==
-Date: Wed, 9 Dec 2026 00:08:10 +0000
-Message-ID: <LV3PR84MB34770EE447383C5477AD653DF1552@LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM>
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH 1/3] platform/x86: hp-bioscfg: Don't truncate string values at
+ 511 characters
+Thread-Topic: [PATCH 1/3] platform/x86: hp-bioscfg: Don't truncate string
+ values at 511 characters
+Thread-Index: Ad2HcWILMl+CKhW8QYaiaki6/btkiQ==
+Date: Wed, 9 Dec 2026 00:08:21 +0000
+Message-ID: <LV3PR84MB3477B192FBEF8E19FF11E544F1552@LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM>
 Accept-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: LV3PR84MB3477:EE_|DS2PR84MB4069:EE_
-x-ms-office365-filtering-correlation-id: 70c89b60-4a3c-4f3b-ca3a-08df55888298
+x-ms-office365-filtering-correlation-id: 0d528a4d-47c4-4983-b989-08df55888908
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|19092799006|376014|23010399003|366016|18002099003|38070700021|10067099003|261102123227099003|56012099006|261026130827099003|261026121527099003|261022113327099003|261026135527099003|261026140227099003|261022115727099003|261028144727099003|261022105027099003|261022075727099003|261021130227099003|261021123027099003|261021133027099003|261021135927099003|261021121427099003|261009223027099003|6133799003
-x-microsoft-antispam-message-info: n0qUdY94yJ4V33G4uZyCe/JZhhiU34kj3Fduf/QMKINV3HBqWQKWKuwR9+/Th4IkR84ZOD67w5NZFlwHaQUZxKg4/SAAPXgdOVdA6/ocE8NvfGEVwqjqE7+qMxmRDe7sVnFY+Oc12Pm1cdeOGBfSVm7QBBcBj2oiGz1Z3yBDrYNPQBpmhx6iWK0L3WsZOdWe5YvRZQrsLr8l29r8lHbCvLfPidf2ibV+UtvtEWxlAbNj6UDksRQUTmAcBE4/wisBj8m6QM6zYLV8bgeIbADouACtRfmMnYjjT+nxRUoi4xdTIQYMj+lfE2BBuNXtVeN+V1cNxi/eWJG2Eibm8ggxbuMnWdCPrFTkt5khwayaiZ35Je0/3F4iB44Yww4KQcoBN9FvP1aOnPe3kfCXPFm4V2Xz0GFX1oWLjsoA0RWQSBlmJy3Qxql8LVhRUahKdr3/tVMd7OxMyrSnP4qIRGvqMdR+UlyV4kYWjjyQqZ/p6JXvbyxujPfskVT/1GtsmLoHz+hpw/ZlCO+mYoIOTALfzoEQkk8kNUpdf89Pg7F5HAhWXwJTKTyNDlRF6Q9TqQ9REYPecsPX9eBOPepGKWfEtiFRUn8WS2g8s/AvtIA4mBY4DlO7rkY/XaxXzUWLnLZvlA4EQdbOW5uYIooLpDy3tbqVCyq1Cseih85938993Lk=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(376014)(23010399003)(366016)(18002099003)(38070700021)(10067099003)(261102123227099003)(56012099006)(261026130827099003)(261026121527099003)(261022113327099003)(261026135527099003)(261026140227099003)(261022115727099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021130227099003)(261021123027099003)(261021133027099003)(261021135927099003)(261021121427099003)(261009223027099003)(6133799003);DIR:OUT;SFP:1101
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|19092799006|376014|23010399003|366016|18002099003|38070700021|10067099003|261102123227099003|56012099006|261026121527099003|261021123027099003|261009221227099003|261021121427099003|261009223027099003|3023799007
+x-microsoft-antispam-message-info: sNqUhjPOZ6c643PaY+fx6dpNIEkp83LSEXHP1xXMW4ilBhmdz+73+nKHNsp6NaRxxJ/1k4qGY2R9i7Er4bPtkbBDtmdXGFZDTY2oejkKCJo+mWXcjG6WKMfe3WRTn7aeQN2myBNp+hPAgWhd1o2HUmlkXdAL4ObIbDe7EfvolJ/lisLMDrspVRp/NYI8JeTQ+k/jIM6aRG8OvIRuLx5usJwXCZLyo3gvTNknbkIUi82wJkI0Lc1iHrnyYvFuL0t/C/xlr4lTj6M9eixKUlQAP1eNT4CtFMR5EmFr61PrSqRYeDhS32X5LZaFUI2ih9Fn/9rR848PgxbWCkJDtaqpNWfSqK665k2hLKhLZOACpgJwhOnPWJQXavH6habf2cIxwebTKZA8MipZhxt+6pYGoeA/FeXTGuB3aq8gNoBK0WPZVMNoqnU6yKhO9aHXyuQ1in3NOZmIiq/SomN4hbBLOQggPanKxd6qCH+CNqK1EQfoEZxfqBQtATaqY8JDUOAo14Ty8KqqFaj+GF3UL7CQPTDMDkYps340uGVJyW32FFgz+WugsLaXtWT8Fm5tnD+l8Ro4b25Y9bxdpu1/csIRc3QMYE9HVkSPx+AufiR9B8niJj0aAtzX5AGQvv5VujzgR873F63uuez+iQSOVfKRMxzT3ecfK3JxttoKDIM5pvH+xeg8awejLXiJ+0ybWLtRamB/huPhO4xTREU6mjcjE/cNjJHu6Ln8ZetyZie9Arg=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(376014)(23010399003)(366016)(18002099003)(38070700021)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261021123027099003)(261009221227099003)(261021121427099003)(261009223027099003)(3023799007);DIR:OUT;SFP:1101
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?Dv60PmIpBxUjZfRoklW0sxtro3q3TcjVl4k98VlQhmUBDAPfoXd64ZwgFrCD?=
- =?us-ascii?Q?5gI7hxaDGCwtUAK0/90AgwoTz4bZGi7qeOsONuLmA3woLXRu92OrtpB7lol0?=
- =?us-ascii?Q?Bm4NKBZycGStVLqWlhLMnCsVsI7N8yq9MfO2xHkhBF8gB9n3jLJe0NttOiOC?=
- =?us-ascii?Q?RvOMMW967aWJuc+BVLT4u3l64rUKiU30EUck4EXMyqiAYiIMfkVQKAH+ckWd?=
- =?us-ascii?Q?7rudeArHC7EbxcOFI7yRsxwpuzfaP5pgJ3ryPW9KSxIfTPBkyoni1jFS7Qs4?=
- =?us-ascii?Q?Mn9dEOh/529VBTWqCDm9WmGyzPMJ3SeDv/Zi+oEbBRYwaLqDOW6enUyMb32r?=
- =?us-ascii?Q?p7eNSIsE/wchA73SUPGUFr6vFdoT2jpPPuXBLrJj3xaQNoCTKaPIroLW9wi2?=
- =?us-ascii?Q?aTJq/zV7eMFZm0Twq4wFqcu9XUR3ojYzczOblul0oQ/dEoimQN0LA8RbAdvw?=
- =?us-ascii?Q?FHNZovSI/skSUcNFqKluovt6koYfVjlMbXGsXxMNMf1FzSMQDGikK/Yks+HV?=
- =?us-ascii?Q?gmBQJhm7sWQtgF1izDQIo28e+LcWRaeXxQ0Vf0NNt8uXc/zUzILXKbj0zwKr?=
- =?us-ascii?Q?JX7iz/7K5wLkvj4Nvbawzx7y/lLfNSVMx1KIzVaL07GU4qrNWJBIAh9wykkL?=
- =?us-ascii?Q?ePV6wJQ70DHdVHQCV2lWkLvF/KiZYekXPJaxBONiJvdG4qW6dVl0kXK5IU7O?=
- =?us-ascii?Q?BaszdaUWQ34hmyHRpFRbrEECh0HWgIq0b/gCnTMP1asqcDWf/JOeR3A3vZoq?=
- =?us-ascii?Q?znkWLkfUbUj9p4Gorqnm9x4SsXd+ZDMf3Wm6nOPy64hgyJvYHTwW4JozyAD7?=
- =?us-ascii?Q?KnPHe/Pqov5TQGB5FfJ01jZ/MhE2t1P4Vnht6tOmtWdFMYEUSkKbHOYoCQRg?=
- =?us-ascii?Q?s3AEvzLAphz6rUqF4ABbe7wtXW1cHsmLd47v9ymTzb7ChJNXEKFuE5I2yphM?=
- =?us-ascii?Q?2CJSkUH+ZmjVT8BoDVb3V7/syGyqPz1KZ+3ZtUiib1EdrjicM7G0pokdm7Od?=
- =?us-ascii?Q?+9w60WqHfQRxJdD/hT6zeC6sxAxAMcwT0L2w2c9ixIY9UUY4tTjQEdRjDl8I?=
- =?us-ascii?Q?gB0nOXXA/HaLIsNHGBGoZO3AxUN2/gqzdhs/e/d228Dbk0xXurWAPx6+gUB8?=
- =?us-ascii?Q?xTooEpu/2a8P09iwExWa5xIxAfzG4tjbH+T2ci1I4CCZG3hB/EzvaX1+JhDK?=
- =?us-ascii?Q?dYOiCObwZfs2T0jVvYovjH7ZYQk7XhMvkLIMd4Tv557ILBkEp/YrFAiEPMaX?=
- =?us-ascii?Q?+noNl/Tw9gV/wPn58RUkDUt+7zp4r7y4AYh76xjYn5WvpnOVxpsiY5iC4vMj?=
- =?us-ascii?Q?/5/3Qwy4OknrB1fZoeS/ITJ/Ihv1BcD66vyNxm4BuEV1uWAQ/HNhC2TQ9sEU?=
- =?us-ascii?Q?Xs23FXMHuY0qRIr2KB3PZod+OE4ohrEOLDkecV3Ulpz1ZQF+8peG5eZ/l1ki?=
- =?us-ascii?Q?QKEHK1XSesCp+CRkickXaQo/TvcN/6HlyEjjRsV6HjKDG4XQBbJQqQ2Fd19i?=
- =?us-ascii?Q?sSgGFcBAHP6SyBBvTzHnK5OY7uSKdFhEHC495OJoBYx7/K/9zSfOEXHFeiub?=
- =?us-ascii?Q?UeDaWBh4X3QOn6lONyQohcpIv11oJID/6vyEkqD8+gfzKJEB4ue3u32Hy+iZ?=
- =?us-ascii?Q?WqoG6yi/PexgndkTfdb2x/gvL6qJzMPCs8s6GRGT277ZCQoqT6a++vBjIVhA?=
- =?us-ascii?Q?5eQLCmDlhVkn8ZEmZNY/BRzlJdVer68QwVkAMR3gFY8n37Zu9i63Vr2HU8Gn?=
- =?us-ascii?Q?AK7oz4SX/A=3D=3D?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?mbPKbpSuE0yk5GSmJ+gaBTXiZWiaVn9oEGMhvodKDQ3MGCqp9DJd6W4zqxa7?=
+ =?us-ascii?Q?4uWbbRRb+ak771z+bnQGxOP+goAgBUwwR0Atfq8DbYskSzqRjj4MGIsyqbLz?=
+ =?us-ascii?Q?mvGODTDrpTP/r/KBWJmzBzwaER8lNoQtaRwPN7eO/GMLMnaPR9kcbtS3c2KX?=
+ =?us-ascii?Q?tuTcdK0BRqThBNnv0nps9z8CHFlUCUgYYoCQZ00Nh+Ot0hIytLjdVsOOT2UX?=
+ =?us-ascii?Q?shF92rnKCOpn3ny5XMBVpYbcc49G6JVSDrmOM9pzqZJxd9YsgLCuX1fLtou1?=
+ =?us-ascii?Q?7cf5F9J0GoyvGhuqobDPVR8+dyuavBHUathfUzlQLd+K6/B4WsRo+XYvEJzu?=
+ =?us-ascii?Q?YofZeNKPyAWyXPx7YT2H50l6C+JOpP6e5WORaEuF+GdQZSndcbEsnQ3ZefAR?=
+ =?us-ascii?Q?18P73XKoJWlzvqOlzFs9i4nIfWGhjVFN6hIFamNfEQTkUp5MMnnEcJnmz9PU?=
+ =?us-ascii?Q?W280Om/7RIqzc9xorhWq02qPm/jZADXXlDtWASsv909i/wAiXYY/AXCmLWRb?=
+ =?us-ascii?Q?McdMU+nQwWHzjqcaoSf9uC0m2oSL/gd3SMhSwMd34Dwd/kPKlXRrugBk9JH8?=
+ =?us-ascii?Q?/rHJUvblP4vSqf4JVBQAZBHZsRLeu4tgvwZonU5Uc2ZohKpOWwKAdMJMnu/J?=
+ =?us-ascii?Q?0D9gMdZ1h0liaQjUuiQUQvUBpfW9RX+YAdTe25OgUe9/pw1XrsK/lL/9c0Ys?=
+ =?us-ascii?Q?2w5gdXBcfvs8HIhQy16BSMVrGvshWuKy8tAuG0GBkzKBHqcCRAyf9jGTwlGQ?=
+ =?us-ascii?Q?hO/o61CnDIxcY4B6ellfeavcE/CTLraVQBDFqooALr2Q5BBoB2N//tnEtegP?=
+ =?us-ascii?Q?an5zWLP/YZTFAMyEcK5+QBQC6b5xouXc7KvU7bCCblWxyeE4m16Q7zmwU1XM?=
+ =?us-ascii?Q?UmWan8AMp/YcOAkb8DKmZBI2HrCR9EbSSZR3urtaSVaGA54/qs3ENWVjpL1l?=
+ =?us-ascii?Q?BH7cmaiRynBmIX8AhZ8CN2Cbq6l8/RO1P433xefwYKxz2llUkCsddEO5O6AZ?=
+ =?us-ascii?Q?I3lk5mGLwzmBUDZ2ubeGroHek5a7qz1nHay2cZ65YEqyljx8/aTypxIt3v0V?=
+ =?us-ascii?Q?SRy3KxP9wga88kjWui3Krf8yVixgA+ZylEHScYbfCLMwvDGmrEbu2wfi5N8E?=
+ =?us-ascii?Q?LjAkf4e/53B8rGaOUlsGV40hqhBsZk+y4alEgwkHgZymKFFqRWxo177xauvI?=
+ =?us-ascii?Q?n47EfdTlVPARci+gd0uD5aUbWRoZddfAuiPgZOkldtSJbFbVbeaisv8g9us0?=
+ =?us-ascii?Q?V0jOQmZ0TErYvQ+l6ldx3bNkKbgaR549sbI2tjOwt8VX0TT98T7X14ulB3hF?=
+ =?us-ascii?Q?8OWH5LNLt7oXThkhSXM1vuNUAqQ3UKXza65l8rBzS9ISTfrNk19pP40buehj?=
+ =?us-ascii?Q?L8J3nDVe7OLpwjBXjECO5qVWOpj3yIIaJ07CccY2v2c20G/W7gfSVOnFaPUM?=
+ =?us-ascii?Q?1Tx2JF+zo5yas6rvzHebojursXUzhWrDE82oPiOvH31mDHr11dE3xAtY4Ft9?=
+ =?us-ascii?Q?Ei3lz5jkQz3qFzT/O5BLp0KeYLRbAiBvpnbGBtKardz3uwHyMww0nApGzktM?=
+ =?us-ascii?Q?pwanaV1bglIYLowFdyKdmK0GMeXzpRqgW8PWwHwP9gSarlciJaug1OnTIjHx?=
+ =?us-ascii?Q?cbY+mrjcYgyfqqV4eqINZrEN2jHkPTLkVgS3cTMUWjky9aXQ3Cs9IzR9A12U?=
+ =?us-ascii?Q?pnspXX8GNph3IJtkE3BbA+UJRH8m/gV4G9ZocsJn7zMbE/0i/wZMh+gMdcHI?=
+ =?us-ascii?Q?jIP8Z63YJg=3D=3D?=
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -146,68 +143,110 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: nfYCwfYMAIJLZvdCuwiOXW0PKZPg/+1f5mH3phNcKI4LNgECDi5lR16r3c/pak80mjnG/rkzoujnEsmE5PSZjiPdFSm1egir6Xn5ZBAwTzWlaj1ZijQIyQDlSUrIhc7PAAOWvHXTv7nWYU0dXtRXiMDfbf1q68j4Lv4L6Ccmg0nLSo4/11SCT/3wNMD+qLBZR9qGOvQbGulLDzKqcW2CvJIKzBLXoXNts//N/XNlR/7eeFlfx3TECNJfg355FOLLk3EcHx5OizwKFIER/D4HIMQWSVcHWYWk+3NpWFdQdDjT6lsPCwCqCDBr7z+fhguUFLwVz7XeHxBLtOtvQ89yTw==
+X-Exchange-RoutingPolicyChecked: oET1UljfWdT/tfRi/sawAuBcJI4y6K1FwFxcPz1/L09m4sHeb92si8SV65IRZt2/dAwZoHb0LLolHmtwFls5njsq++cxZlgCMnYTDCNgMdAy7+gN3afqZIB/Evnr+FDeh5Nro20uzcOSFjNky2CF9L4A+zamXcS4HqtAw8D6rsw1GEU3jELwzuZV0SPmCXC04XMlSzTJAfcGKlSi8PKYvi6a9DwnURRYkhTZ+e+vw8Htx33USqLHj/7krmWlohFQVKtfqmLeZ3CmnT1bSfph1oEsUVf5EiSTYttCL9FPHB/sigu8+vXrbOsSotd9nI6tzGQ5PMn0v1NN7ch/YMiS1g==
 X-OriginatorOrg: hp.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 70c89b60-4a3c-4f3b-ca3a-08df55888298
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 00:08:10.4380
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0d528a4d-47c4-4983-b989-08df55888908
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 00:08:21.1743
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: ca7981a2-785a-463d-b82a-3db87dfc3ce6
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: FLGTdYuMkydm4+rRbA1jASIJhHuFE+O3cKzmJ/6XglBNOwg6LqDRYE/aSDPQFhjFsmvPHyp2/9+WTn0k4vhBIg==
+X-MS-Exchange-CrossTenant-userprincipalname: 12fpHYS+mmuh5X0EiWOpYdRuW5lceN+T9s5Rl+KOv9usrodDU47WZZJ6U1GtcU3LnDPWwoRM7Brea4TYkL7DIQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR84MB4069
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: hCBIlSf0jjVAohEQboJrDpHF85p9-EmDUC4718YvlrE_1796774892
+X-Mimecast-MFC-PROC-ID: bNFBbxVA9Oe4tWd33luADp6YrB0fs3lr0fVGlNdo-GY_1796774903
 X-Mimecast-Originator: hp.com
 Content-Language: en-US
 Content-Type: text/plain; charset=WINDOWS-1252
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+From: Filipe Rodrigues <filipe.rodrigues@hp.com>
 
-We are implementing a new feature for Linux and ran into two hp-bioscfg
-limitations on an HP ZBook Ultra G1a:
+String attribute values are stored in MAX_BUFF_SIZE (512) byte buffers
+and hp_get_string_from_buffer() converts them through a 512-byte stack
+buffer, so current_value never returns more than 511 characters.
 
-1. String attributes are limited to 511 characters (MAX_BUFF_SIZE 512).
-   The "HP EpSC Device ID Certificate" setting (825 bytes) is truncated
-   and cannot be parsed.
-2. The EpSC bootlog evidence (BIOS WMI query 0x20018 with a 32-byte
-   nonce) has no Linux interface, although Windows reaches it through
-   WMI. The evidence format is described in the HP document at
-   https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=3D4AA8-5831ENW
+BIOS string settings can be much longer: the HP EpSC certificate
+settings hold base64-encoded DER certificates and report a max_length
+of several thousand characters. Reading them through sysfs returns a
+truncated, unusable value, while WMI on Windows returns the full value.
 
-Patch 1 stores string values up to 4096 bytes. Patch 2 adds a root-only
-epsc_evidence binary attribute: write a 32-byte nonce, then read back the
-645-byte evidence structure. It adds a new ABI that wraps a vendor-specific
-WMI call, so I would appreciate your view on whether this is the right
-interface or whether you prefer something else.
+Give struct string_data its own 4096-byte (sysfs page sized) buffers
+for current_value and new_value, and allocate the UTF-8 conversion
+buffer in hp_get_string_from_buffer() to match the destination size
+instead of using a fixed 512-byte stack array.
 
-Patch 3 updates the MAINTAINERS entry for the HP BIOSCFG driver. Jorge
-Lopez is no longer with HP, so Filipe Rodrigues and I are taking over
-maintenance.
+Signed-off-by: Filipe Rodrigues <filipe.rodrigues@hp.com>
+Signed-off-by: Endrigo Pinheiro <endrigo.pinheiro@hp.com>
+---
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.c | 9 +++++++--
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.h | 5 +++--
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-Tested on an HP ZBook Ultra G1a (kernel 7.0.0-14): the certificate
-decodes as a valid X.509 certificate, and the evidence parses and echoes
-the nonce.
-
-Filipe Rodrigues is the author of patch 1.
-
-Endrigo Pinheiro (2):
-  platform/x86: hp-bioscfg: Add EpSC bootlog evidence interface
-  MAINTAINERS: Update hp-bioscfg maintainers
-
-Filipe Rodrigues (1):
-  platform/x86: hp-bioscfg: Don't truncate string values at 511
-    characters
-
- .../testing/sysfs-class-firmware-attributes   | 15 +++
- MAINTAINERS                                   |  3 +-
- drivers/platform/x86/hp/hp-bioscfg/Makefile   |  1 +
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  | 13 ++-
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |  9 +-
- .../x86/hp/hp-bioscfg/epsc-evidence.c         | 97 +++++++++++++++++++
- 6 files changed, 133 insertions(+), 5 deletions(-)
- create mode 100644 drivers/platform/x86/hp/hp-bioscfg/epsc-evidence.c
-
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platfor=
+m/x86/hp/hp-bioscfg/bioscfg.c
+index e6b5489aa..1ef0388b6 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
+@@ -53,7 +53,7 @@ int hp_get_integer_from_buffer(u8 **buffer, u32 *buffer_s=
+ize, u32 *integer)
+=20
+ int hp_get_string_from_buffer(u8 **buffer, u32 *buffer_size, char *dst, u3=
+2 dst_size)
+ {
+-=09char utf8_buf[MAX_BUFF_SIZE];
++=09char *utf8_buf;
+ =09u16 *src =3D (u16 *)*buffer;
+ =09int escaped_len;
+ =09u16 orig_size;
+@@ -76,8 +76,12 @@ int hp_get_string_from_buffer(u8 **buffer, u32 *buffer_s=
+ize, char *dst, u32 dst_
+ =09/* size value in u16 chars */
+ =09orig_size =3D src_size / sizeof(u16);
+=20
++=09utf8_buf =3D kmalloc(dst_size, GFP_KERNEL);
++=09if (!utf8_buf)
++=09=09return -ENOMEM;
++
+ =09utf8_len =3D utf16s_to_utf8s(src, orig_size, UTF16_HOST_ENDIAN,
+-=09=09=09=09   utf8_buf, sizeof(utf8_buf));
++=09=09=09=09   utf8_buf, dst_size);
+=20
+ =09escaped_len =3D string_escape_mem(utf8_buf, utf8_len, dst, dst_size - 1=
+,
+ =09=09=09=09=09ESCAPE_SPACE | ESCAPE_SPECIAL,
+@@ -86,6 +90,7 @@ int hp_get_string_from_buffer(u8 **buffer, u32 *buffer_si=
+ze, char *dst, u32 dst_
+ =09=09escaped_len =3D dst_size - 1;
+ =09dst[escaped_len] =3D '\0';
+ =09strreplace(dst, '"', '\'');
++=09kfree(utf8_buf);
+=20
+ =09*buffer +=3D sizeof(u16) + src_size;
+ =09*buffer_size -=3D sizeof(u16) + src_size;
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h b/drivers/platfor=
+m/x86/hp/hp-bioscfg/bioscfg.h
+index 94619c034..43bd1fc2e 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
++++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
+@@ -19,6 +19,7 @@
+ #define DRIVER_NAME=09=09"hp-bioscfg"
+=20
+ #define MAX_BUFF_SIZE=09=09512
++#define MAX_STRING_VALUE_SIZE=094096
+ #define MAX_KEY_MOD_SIZE=09256
+ #define MAX_PASSWD_SIZE=09=0964
+ #define MAX_PREREQUISITES_SIZE=0920
+@@ -132,8 +133,8 @@ struct common_data {
+ struct string_data {
+ =09struct common_data common;
+ =09struct kobject *attr_name_kobj;
+-=09u8 current_value[MAX_BUFF_SIZE];
+-=09u8 new_value[MAX_BUFF_SIZE];
++=09u8 current_value[MAX_STRING_VALUE_SIZE];
++=09u8 new_value[MAX_STRING_VALUE_SIZE];
+ =09u32 min_length;
+ =09u32 max_length;
+ };
