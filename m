@@ -1,94 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.0
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796830791;
-	b=j6ho1vsx1WKFSSwwi3RSVnuEfh15lnQiSYjrY0CegqrDEJyXGn5FAEmUgi1RbRkooPjn
-	 yQARRvEIX9+fbudk1TVQhj75RzDc6rFgfGovo3rQnR8rQ/3ah5KRBPe+3zL6IfM13Nanx
-	 fVhDVlX6q+hvduI2iDF5xeZqqrAc+uqageJXJ9Ijteilpx7Z38gxQqtW34QBg2kfdjFOL
-	 oogHaqLnm19Y5fnk3cfUhazGCS6OkdrRzGVwtCOZXRvxHdK6UsW8RoXFiJ1nrWA1JDleM
-	 IOlMwe2Ab+C+OuHzTirSdGEqbrCRQPJytgKgRzVc6fpZvOvfUXAkgL8sG5NJ5AZdciQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830791;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ssWj4m9lgG1svHrRcuu1hD0ueeSGXKrWZlmhgHBGrDg=;
-	b=3ZBMnhp+r1xDyDUR6miuJuLKjHLgaQc3Ur2NWnFYPybvlzBLtkIu03q9u13XsBorMCQt
-	 GtOxyYA4bWAdOoNCaITApz3Q8IbbrweEWKAQdqfZuUdZKtPYKUt9104O0PRWlxi1sF9tt
-	 zH/09p12tRo2RkRnSVVSrMQZF3WiERztPgOr8euXPRY0LGKvAHIFm7/p6vJeXpiJmAOUu
-	 lKmX7bO2nA30MvGbNJReDBa8Jpp4tqAeMnekDE74a/73VKk79SQ01IY0tDvWX4gzu2rdW
-	 W3f8l/dOAxEVqHvoVY0x+N+iHqrBtTdfeJkUUaha7bhgFb6MzNPoMJnBsXgg//jEGdg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pU7lMM2n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.0
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012000.outbound.protection.outlook.com [40.93.195.0])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796831537;
+	b=KoSO8GA26+zt83xY9T0Qw0D7DfJej5SoEAOq3uQcBNCnhBFDN258aRPpqxlxVTWBjpoh
+	 vWtyFK2tSnwhB+yr3dgdKGY/M55RVZDfzT9SD1u8ITXLrQp9Cdqa0d+7GnZ1NccT4AHG8
+	 68EvWHSyl6kHnwM/n0ewk2sAaWbyZD9yp1Px7FZJ6GsHwpnfWZVI/dCSun/wwgfpsD7fD
+	 M5h19GUWyVouqVtpEgbaL0ep3p3yy011XnkyCAsrfIdREiVuM8EfMOQRhV3fWkNDhyfmA
+	 KRw9+EvyI5T32WU25FcNPkR9mK+nxfklFyveF0bUO5uHTjybnefhAHwEL8C+bbLB6Ng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831537;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:Organization:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-PPP-Message-ID:X-NC-CID;
+	bh=GJHMmONmkUS9WLhL6P9gHRKL/EM2kiZwU0+jlp4jJIg=;
+	b=h6H1tdOKbqf5dbBURX1RaoR9JcUIIchimdMoMZHS2FM/Z72sgG5WcD/RvHHGaYehUjZ8
+	 89FATDmNzhj6iGiFs1eLO9vSbOHpGUvTQEMfnnQV9Z3BtSkL1/7WWOQfS6hPSdeemnkR9
+	 EcyriLDAQ2dU5HarQYGzsvBk9zr3cegmFQOPw/EfKhYqO+SO/5Y/Xjutu3WETBOUzlS9V
+	 0zberYEDFTCzuQ1DWBb/v8vH5FyihyH1KpXEcJF/kzw3B2KmfSVjqHMNs/a0iAbfpJwuw
+	 Ph4X0gtoiXkVHmz5CqaCFk4UdmzEG1JtnUG9g2Yg+uMMsSMSa/4fmz4cQfPMU0FoaHw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=colorcube.de;
+	spf=pass smtp.mailfrom=colorcube.de;
+	dkim=pass header.d=colorcube.de header.i=@colorcube.de header.a=rsa-sha256 header.s=key2 header.b=k2G4+azR;
+	arc=none smtp.remote-ip=188.68.61.103
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5CA606A32D
-	for <platform-driver-x86@vger.kernel.org>; Wed,  9 Dec 2026 15:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A5CA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3333606A32D;
+	Wed,  9 Dec 2026 15:52:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3333606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=colorcube.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=colorcube.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pU7lMM2n
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZmbcXS6SxPdtS/lDr/9o5rCqb//p9pvZlV5EVLjh56aM0xSy19NmVQNj8tDCKvbBzFSBtQ1F79FeL28H8ksfRQBisn5k1ngakgFdhAhIEzjc+tjXMxqevV/HaQChgsTfO7BHvSIcb2UkcQn0T3yPrzBAzC/LsZ6xfBixXzYM1X8VM6U1OtVoadv9lDGEIEnzVoCioVKTMNA6xbYlDyPKRDNSoglY6XYz/uT2q8vkMBDHRPXZ/m5g16a9oh+LtMVF+XrALwtx3lV2U4GVq4dA3xhOuUnp3qXOopQBtd4rStXt9u+JHHvwLgBA1tMsHdVGGhM51KmantlfRkkuHCBsAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ssWj4m9lgG1svHrRcuu1hD0ueeSGXKrWZlmhgHBGrDg=;
- b=XUYEDwV5GXNG7vdsH9MXrc01zFr/uoQl5YhbzilpW84QI9mcszlx/i8Ml3HfWKBrDWL5lqULM9tvoV7aV9hu5wcpZyDwUihHKZl4gSGuGJrr8LTzXN2n9OrzJgC6jCcfSvFGv5JbyaFWmbvReq86L8rtaIWDBt2wDEekDgSAtyf8R9f0l1gcH877dw4gEDyioXAmoo+k1OSr0xz3mZGmiI9cj+gv4TlIfReN1n1GBvtplK6jXy6UK8/Ck+PKBrrcdATcLzhciT0LH13kEBZK71vGsLLSY7pVyn6qJubeVHL8P3TRyNnuM86UOBeFPsiZtK/vjCG+XaSu2U5n1VBHTA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ssWj4m9lgG1svHrRcuu1hD0ueeSGXKrWZlmhgHBGrDg=;
- b=pU7lMM2nrKh7koUq3su24KlHNtl+xclrotvnhw+d94mEZp1hB8KpTlelRr1sI/yYLlak9UVteAVGmHI/dMXS2XmjYMgyz3c3pWiu2Qqmt9zMHmK+MqRhsEtzGbSpL77kNm54rsnztGB5OM7Aju8X9AfiWSEi/dlFJ3LCqmzEBZ69Ujw9C7WwJS2g9AzWhz9ugncMNX0kif8q6xI4ftrPLW8FXcUKD/21ILf8LKx3fQGCizR/OIORZEHfVGlUYt4DEToWy/ru/JqG7VC5ShRqSHvrxCLwBXfd6cyyOfHIw357PDNx2LZ4V0qE7rdW7OzU4pPz383dnczsLegy6IVspw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB443627.namprd12.prod.outlook.com
- (2603:10b6:610:36c::8) by SJ0PR12MB6685.namprd12.prod.outlook.com
- (2603:10b6:a03:478::17) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 15:39:46 +0000
-Received: from CHBPR12MB443627.namprd12.prod.outlook.com
- ([fe80::c482:a5d4:5f51:18c1]) by CHBPR12MB443627.namprd12.prod.outlook.com
- ([fe80::c482:a5d4:5f51:18c1%3]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 15:39:46 +0000
-Date: Wed, 9 Dec 2026 09:39:43 -0600
-From: Daniel Dadap <ddadap@nvidia.com>
-To: Thorsten Blum <blum@kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
-	platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH v3] platform/x86: nvidia-wmi-ec-backlight: Bound
- brightness values
-Message-ID: <axl2P5kbCtSlZVlB@ddadap-lakeline.nvidia.com>
-References: <20261209131007.141395-2-blum@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209131007.141395-2-blum@kernel.org>
-X-ClientProxiedBy: BY5PR20CA0025.namprd20.prod.outlook.com
- (2603:10b6:a03:1f4::23) To CHBPR12MB443627.namprd12.prod.outlook.com
- (2603:10b6:610:36c::8)
+	dkim=pass (2048-bit key, unprotected) header.d=colorcube.de header.i=@colorcube.de header.a=rsa-sha256 header.s=key2 header.b=k2G4+azR
+Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jl0hY3r76z8dgn;
+	Wed,  9 Dec 2026 16:52:13 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=colorcube.de; s=key2;
+	t=1796831533; bh=ye8N25zJXHPHgONExsMGgi2PtaPqjpH156Ej/wABc80=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=k2G4+azRbbHjI+E2C6VaSAJtDMDbnSHdcF7o2JJ7wfcD1blPiys64LdRvW81QSo3W
+	 4Mhrgb8CB/sutvASqlx+Wv/MAKREC+f8/+fkJz/LO0Ip/5/hryiph6WXWs/+bKaXNo
+	 on+3Jae3t787n2cXhTSqrGiy+w4I/OEXjJGji4fsYBRFgDgs58+nmbkbqnfgTxfiNp
+	 I0UHM7MGkOXSdt/HTqRV20UXZqZRiHZYxquSYFh8bje3ajvLaPnsT6zilg82X4QTYQ
+	 VDJQr2QL5IOkSz/GwkU6VZwPTLxEBpoBgMyfGCE5YIALwsxSs8pjWJEqBx70xa4TK3
+	 PGkbL7JWokYQA==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jl0hY36h5z8dbH;
+	Wed,  9 Dec 2026 16:52:13 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.898
+X-Spam-Level: 
+Received: from mxe8c3.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jl0hP0Gggz8vLW;
+	Wed,  9 Dec 2026 16:52:05 +0100 (CET)
+Received: from eiron.localnet (unknown [IPv6:2001:9e8:6c68:fb00:496f:4b68:85f8:b96b])
+	by mxe8c3.netcup.net (Postfix) with ESMTPSA id 706931C64E0;
+	Wed,  9 Dec 2026 16:51:14 +0100 (CET)
+Authentication-Results: mxe8c3;
+        spf=pass (sender IP is 2001:9e8:6c68:fb00:496f:4b68:85f8:b96b) smtp.mailfrom=rf@colorcube.de smtp.helo=eiron.localnet
+Received-SPF: pass (mxe8c3: connection is authenticated)
+From: =?UTF-8?B?UmVuw6k=?= Fritz <rf@colorcube.de>
+To: Ilpo =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+ Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org
+Cc: Fuwei Xie <12313607@mail.sustech.edu.cn>, Armin Wolf <W_Armin@gmx.de>,
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Eren =?UTF-8?B?w5Z6ZW4=?= <erenozen@protonmail.com>,
+ Zheng Shuyang <yhshzh0@gmail.com>, Fuwei Xie <12313607@mail.sustech.edu.cn>
+Subject: 
+ Re: [PATCH v5 0/3] platform/x86: huawei-wmi: expose native firmware power
+ profiles
+Date: Wed, 09 Dec 2026 16:51:12 +0100
+Message-ID: <EXdzov-6TNKTInoS2KjQ8Q@colorcube.de>
+Organization: Colorcube
+In-Reply-To: 
+ <C155DF63B372E25F+20261201144116.357623-1-12313607@mail.sustech.edu.cn>
+References: 
+ <C155DF63B372E25F+20261201144116.357623-1-12313607@mail.sustech.edu.cn>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -98,188 +92,98 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB443627:EE_|SJ0PR12MB6685:EE_
-X-MS-Office365-Filtering-Correlation-Id: b76e4506-6f55-4f74-747e-08df560aa6f3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|18002099003|22082099003|10067099003|260925021311599003|260925021911599003|56012099006|260925022911599003|261028144727099003|261021121427099003|261022075727099003|261021123027099003|261026140227099003|261009223027099003|261022105027099003|261102123227099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	WuxTNS4OqvO0CJTDdcjVSg0xX05IKV4fb3Gr6TSoejNzhPsxyMwzbFuIQk/vy80EqbkkL/TiklEaqEwltqXU9tAwlGdz5iD7BLa+3pEhh2DW7T2XmW5ko9EPKmOZkR5YYrP0T5135e6zqoaSyWy25u8IvHNsx6YQwk2JlRZ7Qe9JvBZzJzExgT8r0xJGmjriBhSKDY/xPQojNyWYd8HLBi1c/jjrNA9Mhr3fRe0qHAelJ0/uEfEkyjRaqRfO6pYwGc5WvuI6p8YLqOwZrjxj07lj7dYhe6mO5COiV+hpnJu4R1j4AZkZlJ7RsV5ADBl0WUXSVgCrjVAKPaz7oC5+p16thpgeNZ+05YwURb4CFj03pWy+8pSmcuIOKeXNZ7VmRTtRC70d1uEeUbnHaENzKjMjdHGdZIcjdZKWHDre1YXn9M/Q3CE5bB6gWjfaqhWk3PKGF771DF1MUQpZ0SPqFVSleGdydYMPv3E0d+7o3fs++pdmTDwl0RzDuu6WrYBpLifzp2tG4RGc6OOI4vqZ89+EgKOlPvq9QNrWOjnY1sAlmksa4g7ZYyyuPSaP6ZDmDXOGUNtRm/D2E6LjJlSOeEKZjQVoFqunfb0MhRrElBWpP2a6sYp3YMFMkYyU7uB36WiFfaFUt4Cfd/DGSJ9M1Dv22qcmLPTw9g5ba2IsKkw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB443627.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(260925021311599003)(260925021911599003)(56012099006)(260925022911599003)(261028144727099003)(261021121427099003)(261022075727099003)(261021123027099003)(261026140227099003)(261009223027099003)(261022105027099003)(261102123227099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?KtVLia/i4H4VomqfBiGfHfYEruWrza5lgMjN3dPY1Zxh9k63VHOhVvvQ3WjB?=
- =?us-ascii?Q?XcYSQcdnV/96g+MSzcvaRYvTXh3QI7BJap9HBQl8tqYA4xmrUrT0HTbpTLgu?=
- =?us-ascii?Q?uQx+HO+fmdQmqFBEwKmosPewBHxVcgiM6a1/w5IxxcdCcju+18UNEzb4Z4qR?=
- =?us-ascii?Q?MCXOISze8ZCXVCxxQU3JSBjLMOUA1APfaOUZGx2ABQTcwe3dxHxOCv1TG9Mk?=
- =?us-ascii?Q?VAh2BgqORa6WtPn7+FKl3838KllHbJY9f0zBCtN5Pt4lo3Prg51Tg2qTK6eT?=
- =?us-ascii?Q?FTvfytAoN0j2kFmI7ndUvmmL2SduQzkXGoBd7kKO9b9NuCzZqeD3kcxzI/4s?=
- =?us-ascii?Q?unDi736vEuXv0KzHL0IRt3I5A2qYwElMEX7OHIx202tmHW2tRtbqawGN1yyk?=
- =?us-ascii?Q?30Ce8f7bbrg7k5b8JPQMiFU9rArEu6pegGK1Yd5JZsjIq/aLqEXzt1oJjiCy?=
- =?us-ascii?Q?U3ZyAgML2NK09mDdabKDO3P7yf1BqFng1vNBKDgMb0UYin0RUGx0BAZ//iD6?=
- =?us-ascii?Q?DjeTRh89VpMPxDG4N+lEQVSjBtNbnYHjPZ4dO7tCAk6BHzdilp3AWRa6Y62y?=
- =?us-ascii?Q?BIIZ0oasDLM5lVipxwt2li3vq3GGWszH8cR+mf+mivJospZ+LkbYgjOx6CkD?=
- =?us-ascii?Q?omcLN8hDaiutSRwXeaUN9r322lFTfFLu1lOJ8oAqyf76EXSdV228/LRKtk9I?=
- =?us-ascii?Q?VaZc3f+0qg8CEsIN5NBvNpq+tuzWn+mDJaDe/n1oLCwGPxvKJAhi2W8to4w2?=
- =?us-ascii?Q?vHSFzMx9fdnX2xDoTSQBdTt27rIs1o2IXwg75N6RDzF0qBtzzzqbZS/Tokmv?=
- =?us-ascii?Q?6kOcynwjVUxoI1XTeI9cdAQCJEveMlJZ0JlaP28FOqAuS9StLU5lXtP1jlTn?=
- =?us-ascii?Q?BG0TwGRWyqstKChiziDNXeNGdi3LzYgOTGWzd8pCe8FyvnvYY9RrpySJNsD6?=
- =?us-ascii?Q?DFnjkyUqRuML9VlwDMxxkyloB1lm0I72wkO4T1BeA8HW/YvARBOBGPujzIAP?=
- =?us-ascii?Q?B5CAiy//T0fM3Ui2MqYWyoNeMlQN7HYprLcYwQlyNc5zRktvNAXukF9sO8Ns?=
- =?us-ascii?Q?JoZ8Rw6BqpnSvotSwuLlYhJ6DGUbBgVvKWsGy5y+0jIC2dthqQkkqws3i6w0?=
- =?us-ascii?Q?GUobSmtQVcvuxSoCAA7m/e9Ga3uyd8vUUs5DF2kpPqna/F/VJBxkGKvZk12g?=
- =?us-ascii?Q?6RfnmsMWFxVBbkr5lf5c74bTIQ4mwCVIsyDN92T1Qo2GvZ/374rP6cwgsE7z?=
- =?us-ascii?Q?KzRk7wif5QIBdb9CJi+ekYXq/i0acjwxNRZwyMoVzUiJSZbkAInJ3a3RUEpt?=
- =?us-ascii?Q?frngB70t6V3IaaAi9WEnAvSD9r8MmWSx9iBw0eUJICochPyRFeOU4WiTU+vW?=
- =?us-ascii?Q?vyH8fNz3iwoL6KFowuZZO3y+BZMi8TeHJA5dCjP++lxEbOmCdTtFzfD00CwR?=
- =?us-ascii?Q?390SfUsuUjYQXPF9biEA6Sxu5j/eziGgStbkKjo9tLjdJuS1gbpM1D5sAx0R?=
- =?us-ascii?Q?VcPW9mmGBnokqBkaVyxog7762RH5WC1uKYGIvMI8Uwe2F6DxPfxsVuqwElL8?=
- =?us-ascii?Q?HSxaggy7a+cQ9+7bENcqEkfSlGfkSa/BUwKQNKN7A+Qg5sG+ixzpVa/uHt8D?=
- =?us-ascii?Q?BNA234Emd6xupSiSJVvfjBPywIpole4ZM6jYUqbZoiWKp1lyxtsOYqBUtHgb?=
- =?us-ascii?Q?FqE4C+uIEjMoWzKiG8mkK+PfAPM7XsYYjLmZngBaA1jROISvZAMIKbxbOKHZ?=
- =?us-ascii?Q?U63U8N7BNQ=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b76e4506-6f55-4f74-747e-08df560aa6f3
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB443627.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 15:39:46.1493
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jZX3iOuw9lvCopZxFcbcmgabx0RUeQPUqHS+7cvLkctgoyVEuMWgzSJhfDJz56gIfgwYJVddcFjPhUvfEcAMkw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6685
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-PPP-Message-ID: <179683147479.1907268.884365685504161351@mxe8c3.netcup.net>
+X-NC-CID: fDt76LBI6/377nteklA4Gho6baf+to/+oHepI0wHag==
 
-Thanks, Thorsten. This remains:
+Hi Fuwei,
 
-Reviewed-by: Daniel Dadap <ddadap@nvidia.com>
+I tested v5 on a HONOR MagicBook Pro 14 2025 (FMB-P, global unit,
+Core Ultra 9 285H, BIOS 1.13), Fedora 45, kernel 7.3.6. The series was
+applied unchanged to v7.3 drivers/platform/x86/huawei-wmi.c and built
+out of tree with W=3D1 (no warnings), together with a small FMB-P hotkey
+keymap addition.
 
-On Wed, Dec 09, 2026 at 02:10:07PM +0100, Thorsten Blum wrote:
-> The driver reads maximum and current brightness as u32, but the
-> backlight API uses int values and reserves negative values for errors.
-> Validate the values in wmi_brightness_notify() before converting them to
-> int and return -ERANGE if they exceed INT_MAX.
-> 
-> Use a common read_brightness() helper to read the current brightness
-> during probe and via the .get_brightness callback. If the brightness
-> level fits in an int but exceeds the reported maximum, warn once and
-> clamp it to the maximum.
-> 
-> Fixes: ad62cd93198b ("platform/x86: Add driver for ACPI WMAA EC-based backlight control")
-> Reviewed-by: Daniel Dadap <ddadap@nvidia.com>
-> Signed-off-by: Thorsten Blum <blum@kernel.org>
-> ---
-> Changes in v3:
-> - Rename the helper to read_brightness() (Daniel)
-> - Use a separate brightness variable in probe for clarity (Daniel)
-> - v2: https://lore.kernel.org/r/20261206142832.184620-3-blum@kernel.org/
-> 
-> Changes in v2:
-> - Validate brightness in wmi_brightness_notify() and return -ERANGE for
->   values above INT_MAX instead of clamping them (Daniel)
-> - Add a read_brightness() helper used by get_brightness() and probe()
->   that warns when clamping to max_brightness (Daniel)
-> - v1: https://lore.kernel.org/r/20261203110051.2078319-2-blum@kernel.org/
-> 
->  .../platform/x86/nvidia-wmi-ec-backlight.c    | 39 +++++++++++++------
->  1 file changed, 28 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/nvidia-wmi-ec-backlight.c b/drivers/platform/x86/nvidia-wmi-ec-backlight.c
-> index b4eebfb96fe5..6748396579fb 100644
-> --- a/drivers/platform/x86/nvidia-wmi-ec-backlight.c
-> +++ b/drivers/platform/x86/nvidia-wmi-ec-backlight.c
-> @@ -5,6 +5,7 @@
->  
->  #include <linux/acpi.h>
->  #include <linux/backlight.h>
-> +#include <linux/limits.h>
->  #include <linux/module.h>
->  #include <linux/platform_data/x86/nvidia-wmi-ec-backlight.h>
->  #include <linux/types.h>
-> @@ -28,7 +29,8 @@ MODULE_PARM_DESC(force, "Force loading (disable acpi_backlight=xxx checks");
->   *
->   * Returns 0 on success, or a negative error number on failure.
->   */
-> -static int wmi_brightness_notify(struct wmi_device *w, enum wmi_brightness_method id, enum wmi_brightness_mode mode, u32 *val)
-> +static int wmi_brightness_notify(struct wmi_device *w, enum wmi_brightness_method id,
-> +				 enum wmi_brightness_mode mode, int *val)
->  {
->  	struct wmi_brightness_args args = {
->  		.mode = mode,
-> @@ -53,8 +55,11 @@ static int wmi_brightness_notify(struct wmi_device *w, enum wmi_brightness_metho
->  		return -EIO;
->  	}
->  
-> -	if (mode != WMI_BRIGHTNESS_MODE_SET)
-> +	if (mode != WMI_BRIGHTNESS_MODE_SET) {
-> +		if (args.ret > INT_MAX)
-> +			return -ERANGE;
->  		*val = args.ret;
-> +	}
->  
->  	return 0;
->  }
-> @@ -68,20 +73,31 @@ static int nvidia_wmi_ec_backlight_update_status(struct backlight_device *bd)
->  			             &bd->props.brightness);
->  }
->  
-> -static int nvidia_wmi_ec_backlight_get_brightness(struct backlight_device *bd)
-> +static int read_brightness(struct wmi_device *wdev, int max_brightness)
->  {
-> -	struct wmi_device *wdev = bl_get_data(bd);
-> -	u32 level;
-> +	int level;
->  	int ret;
->  
->  	ret = wmi_brightness_notify(wdev, WMI_BRIGHTNESS_METHOD_LEVEL,
->  	                            WMI_BRIGHTNESS_MODE_GET, &level);
-> -	if (ret < 0)
-> +	if (ret)
->  		return ret;
->  
-> +	if (level > max_brightness) {
-> +		dev_warn_once(&wdev->dev, "Clamping brightness %d to %d\n", level, max_brightness);
-> +		return max_brightness;
-> +	}
-> +
->  	return level;
->  }
->  
-> +static int nvidia_wmi_ec_backlight_get_brightness(struct backlight_device *bd)
-> +{
-> +	struct wmi_device *wdev = bl_get_data(bd);
-> +
-> +	return read_brightness(wdev, bd->props.max_brightness);
-> +}
-> +
->  static const struct backlight_ops nvidia_wmi_ec_backlight_ops = {
->  	.update_status = nvidia_wmi_ec_backlight_update_status,
->  	.get_brightness = nvidia_wmi_ec_backlight_get_brightness,
-> @@ -91,7 +107,7 @@ static int nvidia_wmi_ec_backlight_probe(struct wmi_device *wdev, const void *ct
->  {
->  	struct backlight_properties props = {};
->  	struct backlight_device *bdev;
-> -	int ret;
-> +	int brightness, ret;
->  
->  	/* drivers/acpi/video_detect.c also checks that SOURCE == EC */
->  	if (!force && acpi_video_get_backlight_type() != acpi_backlight_nvidia_wmi_ec)
-> @@ -109,10 +125,11 @@ static int nvidia_wmi_ec_backlight_probe(struct wmi_device *wdev, const void *ct
->  	if (ret)
->  		return ret;
->  
-> -	ret = wmi_brightness_notify(wdev, WMI_BRIGHTNESS_METHOD_LEVEL,
-> -	                           WMI_BRIGHTNESS_MODE_GET, &props.brightness);
-> -	if (ret)
-> -		return ret;
-> +	brightness = read_brightness(wdev, props.max_brightness);
-> +	if (brightness < 0)
-> +		return brightness;
-> +
-> +	props.brightness = brightness;
->  
->  	bdev = devm_backlight_device_register(&wdev->dev,
->  	                                      "nvidia_wmi_ec_backlight",
+=2D platform_profile_choices is "balanced performance"
+=2D writing the profile switches the EC between Smart Mode and High
+  Performance (\GTUB confirms it, PL1 65 -> 75 W)
+=2D Fn+P updates platform_profile, and tuned-ppd / the KDE power applet
+  follow it
+=2D unplugging AC drops back to balanced; Fn+P on battery is refused and
+  the profile stays balanced
+=2D charge_control_thresholds are unaffected
+
+Tested-by: Ren=C3=A9 Fritz <rf@colorcube.de>
+
+One note on patch 2/3: the debugfs "call" output changes from the ACPI
+object dump (two buffers) to the raw reply as one flat buffer. debugfs
+is not ABI, but a userspace helper for this laptop parses it
+(honor-fmbp-perf by Zheng Shuyang, in Cc), so this is just a heads-up.
+It is easy to handle on that side.
+
+Thanks for working on this!
+
+Ren=C3=A9
+
+
+> Hi Ilpo, Hans, Armin, Eren and Zheng,
+>=20
+> I am truly sorry for the v4 series. It was badly split: 1/5 cleaned up
+> code that 3/5 replaced, and 2/5 introduced an intermediate
+> platform-device path that 5/5 removed. I wasted your time reviewing
+> code that did not survive, and Armin was asked about a design that was
+> already gone by the end of the series. I should have caught this before
+> posting; that was my mistake, and I am sorry.
+>=20
+> Armin, the v4 pdev question is moot: the final v4 tree already had no
+> legacy_pdev, and the new three-patch repack has no such intermediate
+> state in any commit. No need to look at it anymore.
+>=20
+> This is v5. It exposes the firmware's balanced and performance modes
+> through platform_profile, binds the WMI method, hotkey and optional
+> key-data devices, and keeps the existing platform sysfs paths.
+>=20
+> 1. What changed since v4
+>=20
+>    I fixed the order in this repack: hotkeys first, the HWMI method and
+>    sized interface second, and platform_profile last. Each commit is a
+>    coherent step.
+>=20
+>    - The old decoder cleanup is not a separate patch. The sized
+>      interface patch replaces that code directly.
+>    - The method patch uses wmidev_invoke_method(), names the result
+>      data size, the battery threshold pair and the Fn Lock wire values,
+>      and keeps each reply for one attempt.
+>    - Profile event handling is added after the hotkey path, in
+>      input_notify, instead of adding a temporary hook to process_key.
+>=20
+> 2. Base and related change
+>=20
+>    This is based on c339f4010dea. Eren's charge-mode series also changes
+>    the battery helpers; I will rebase after that fix lands, as discussed
+>    in the charge-mode thread.
+>=20
+> 3. AI assistance
+>=20
+>    OpenAI Codex helped me with the code and drafting.
+>=20
+> Thanks,
+> Fuwei
+>=20
+> Fuwei Xie (3):
+>   platform/x86: huawei-wmi: bind hotkeys and key data on the WMI bus
+>   platform/x86: huawei-wmi: use the bound HWMI device for laptop
+>     controls
+>   platform/x86: huawei-wmi: expose native firmware power profiles
+>=20
+>  drivers/platform/x86/Kconfig      |   1 +
+>  drivers/platform/x86/huawei-wmi.c | 804 ++++++++++++++++++------------
+>  2 files changed, 488 insertions(+), 317 deletions(-)
+>=20
+>=20
+> base-commit: c339f4010dea8b0d754f84ace70cd1b089878ef8
+>=20
+
+
+
