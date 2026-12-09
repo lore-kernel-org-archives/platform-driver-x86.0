@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.0
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796846976;
-	b=UcWHtx6NFchzDjuFK3DORbXVVU08o7yy66XqypCdL3PUgHZgeKlz7fEywI4G+SiPbnMd
-	 WsjbVgFI2f/T0k1QS16pU7Dm0diJ26K3jZOyp1rKxhV5kKwoEPvBky3Cx0nWYGJY0SoIC
-	 UE1izBZiEmXfyeZ2IYPSSLC+gmiKYGeKtRpdKPUhhNRGHwVkrthabMzbB6LjrbrPlaBvw
-	 yL3WqJ68abfRmsxhUGF5n403mbJJLwYYlovyCZdRBK4xpElV02+mGbkJFd5dkUKrMZBYf
-	 oNkVOGE/Ug/Tkhh7BpMuQ+8gaZDIde0AkkxnD8kKj8OxUd/vq6IIsBlnw/ObT6Mq+Dw==
+	t=1796848425;
+	b=Q+tQAC/2+djVt13JxLO5qEo6niR9Fesqwc3gNiwbdVIdHjUGAuP35a/lZAckzjQPNJeS
+	 BKjcqO/a5E/LC4Z61knNZJOD5Xel1+J8Qz9UNCU3LUlnZJTo+8M2Makxa7v+J8YBPVwYy
+	 PGsMkLnyxB0Lcbi21A/zeUVSlbBpsgqolgu7/l7wqW+3F43ErRnS7vq18Dt3hFdnxTfMI
+	 j++kre0x5dq3e7k1sCNIrVjkYFjnq0rDxUSZmuPGiacKz5ctrdiE/8qBvhuFw+Ev7dngM
+	 rPNlagrrxJ+bUEYyYmREOZEvRg5xX/pIUQLEtA1ylhqdIB+EmywbxX0oXhor32ywGZQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846976;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848425;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:Content-Language:From:To:Cc:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0AsdC1SxhZKUWy71mHMXGJEPgkoBcCK/dIMvnZfUiM8=;
-	b=WhA16PibydauNvC4tJPIOSHQB8DAsZ3T2wE0gTb7FKgunFnepBUhsUaEMVc5urGANc7z
-	 Lea7H595fi4RGImXqNY6ThjfEV1bbFriwrGQf/u85feeTaupFxp1VISnh3t6DnMc7/Vcx
-	 +ORh1buS53ve/PTRTu1K3haL1k/39WgTyW/N50m0RDR8vfG7oWGHKPWgFWIPHnaAQtCv5
-	 HqrAi0eMi9Zu1S0P5zKOX9d7rL+Fo7l8TX5qDCbsRjCF9vUOber90m+5Hj9kDVrmMFMHC
-	 mx7qolMbg+cnbr6ioI2nc34OVDVCC/pkeD/gzLmN+XDyVYtQdpcxX6k/Y82aVtMqDrg==
+	bh=zobnizhSk2sR4FsVN2NX9QeSAJMHsb8wJvBZpTVOQXw=;
+	b=lVN3G6s6t9PjHIb0m5r8fKIHDloPyCHq9j0HoZRjipAoktKZSTWMY+1tn+0MFgNzugjJ
+	 +IsHaBk+yBaewodWdLAf4bBkGEvaJmrADpWQGzIPid8dNltEOPnd/+HPLrwLfkIBI66SC
+	 VKE6af1uE5/9+/4I9mO136HXV4i40Wk4Z4Teuc8k1fuaG/5sFblEAnC0U2JfbpPzJ+OtE
+	 pE8rQVdYZQLFiImc2xRKibuvMRhhW99earauFxcvne6cYjeK22RSWQpfKN7Er7vQZniv7
+	 9z2/uMtACjiwLzBC3kcoPg7YP8FXXXkJqIDsBrRfLk0Zu366uM3E8u1CzAynu4TimjA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lrXBpSP9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.0
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010000.outbound.protection.outlook.com [52.101.201.0])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2DKrYxn5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.47
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011047.outbound.protection.outlook.com [40.107.208.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60287606A31A;
-	Wed,  9 Dec 2026 20:09:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60287606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E72606A31D;
+	Wed,  9 Dec 2026 20:33:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93E72606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lrXBpSP9
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2DKrYxn5
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=m2DDJOXs7aKzTx0cA+/NsRPq2sbJYfUNKE8q7v0CObflKl4qRem0F31QkVNIltHmfXDi5S02gJ7XoXx1MY8bDivhZQpaH5J9YX5LiHv2HwOlWii9lXQqT+5tegptJTXvqdKd4txBurY318EK+KZX8m5xcDicsP9EA1lWuuXLHTy9cJSkxbuxJimOD+yKTJiXIjqWGnJV32FRAx8laO7/2lb767WJGvJs2YRH6SYoXuj8WOpGZ+gZh1/Jr9cgQDxLas1NU8f5hT1p8ydckLJpNQXdoSfSMuJasF3l0uenWek6sUv8Ws7OcWwOgGivZJIMxjF88J4t2sP1Zun2cML21g==
+ b=uVtk49A9BQCMf/HQjj95EBCctteGnnzKG5GfqjSqGDtAkCbbf7flP+8iHaV1j8ZoyT8Grohind9JOrmGgLLW6/fZ9Xffnohj8d4Yo6vEfL7ieeMtVLoH/i+XWPwmORTRkn+7O3p4EE7HQ36WJTSol9Z7hnHWLrDYTRbsAEurcCG4VLMpaRfp5/9cKogomddypF/ASsupRviNCbK1jCT8wVgRl+b84AVAHaXAeKv2KDHsQnhyUWFzEfI4AermjnxCxAclFbTq0N0nSPu7ThIiF4MeuD99kwZBi5ntgjAT20FTIjhPeKl+p9uM9FQTWHO2foqjVtX+CJyfNNl3MM64AQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0AsdC1SxhZKUWy71mHMXGJEPgkoBcCK/dIMvnZfUiM8=;
- b=rrf86fXcZBK6ualZurSLMTHqtsG8y+Zv17uOuCig+qtayLCMZOXTXfph98arvySSRlI2Xw1b3qnUOH2/3O/j+2CIeDbO6SaU/8msMkFfmpgTuP3fFzBeVKkaYfiMqkLJxHslf+SAZaZzGqqorBdHMPM2QmMfBnS3RE5BQ7yN9eDxb+kViKYOTbzcxE9dTtIrfvqnHDXYvtfY8pq7ticQEeGWfV8DzNK1qZ+Q1+GYVJf9fQFFw3k/y3M7TjHrV44sh8kVAYeCQkWV4CX6sDnyEp5wUFxYHNcU8pgGbWcSSWQmho4ICI0uv1nJSRg66Re7cpQ/jbQO5Ui6DslhN791Ww==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
+ bh=zobnizhSk2sR4FsVN2NX9QeSAJMHsb8wJvBZpTVOQXw=;
+ b=F37MzfQUqq8ivR0UVmBn7l5SCI3trZ0Stcvx8Iahk+LP3cAT9IMX7/LxJ6sf2ipidi45UYuRSAVZyJ7sX8Tctyn0irSclojx6ru2aFj0/SB25HXcTgykNZwHfeI6BgYT7otu9tITX3OwBfSG/TQOpIN9kfmgnVtlEVlSIaE82B4KdGcOUnMLeYFc7C/5QjgIRRvoucGdwvKaLzLM0L+z8doUoD5fgGWoFHYIPE8uwR2mBG7ONnVsFL1cXzU+qHNDyBykq/6JaEhRzXfzuVvdTqwq2D2lwLxHyOOsBDUfUsZZIhsjsE4J6AFjbYzfsTyYeCDJvu/+J4HjMS+GNk0s4Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0AsdC1SxhZKUWy71mHMXGJEPgkoBcCK/dIMvnZfUiM8=;
- b=lrXBpSP9ukh2JCyxU2BZPiSfOvkHjeQTucnJmu+v7pRNfqTqDub2G4brc3ATDjVF35xHkLm4bUbeYvW1+Zsnq8SqXhnR08GswoH8QjuS1iyiXfyuSuaqbQajWiNlViYVXsNWQyX6PRrQ2Hi+oTIRhpoYKDglmH5iGyZK8GDeHOw=
-Received: from MN2PR08CA0010.namprd08.prod.outlook.com (2603:10b6:208:239::15)
- by LV2PR12MB332773.namprd12.prod.outlook.com (2603:10b6:408:3b4::18) with
+ bh=zobnizhSk2sR4FsVN2NX9QeSAJMHsb8wJvBZpTVOQXw=;
+ b=2DKrYxn5JHPpWq9UpxGOD5CFF2Qdblo9e9QNxnVqKxG68a9xdEJ86lvVCqcm9err1XWiVTkUURY+VFAmz3cDZ7i5a36phUFoYwws8YanLIzpvSrbxnDxUKp8sgnt0Vh89+/4zhM/RNA5/Nfln5UtS5V/M11cBF0bWKfxfY6os4Q=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
+ MW4PR12MB7440.namprd12.prod.outlook.com (2603:10b6:303:223::22) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 20:09:32 +0000
-Received: from BN1PEPF00018546.namprd05.prod.outlook.com
- (2603:10b6:208:239:cafe::10) by MN2PR08CA0010.outlook.office365.com
- (2603:10b6:208:239::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 20:09:32 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- BN1PEPF00018546.mail.protection.outlook.com (10.167.248.5) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 20:09:31 +0000
-Received: from [127.0.1.1] (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 14:09:30 -0600
-From: Mario Limonciello <mario.limonciello@amd.com>
-Date: Wed, 9 Dec 2026 14:09:19 -0600
-Subject: [PATCH] PCI/PM: Put devices without a driver or PM ops into D3 on
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Wed, 9 Dec
+ 2026 20:33:41 +0000
+Received: from DM4PR12MB5867.namprd12.prod.outlook.com
+ ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
+ ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 20:33:40 +0000
+Message-ID: <ab61d621-8e32-4e31-b18b-6ccbc7c3537d@amd.com>
+Date: Wed, 9 Dec 2026 14:33:38 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/5] platform/x86/intel/pmc: Put devices in D3 during
  suspend
+Content-Language: en-US
+From: Mario Limonciello <mario.limonciello@amd.com>
+To: Yogesh Gaur <yogesh.gaur@intel.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ platform-driver-x86@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+ Thomas Koch <linrunner@gmx.net>
+Cc: Xi Pardee <xi.pardee@linux.intel.com>,
+ Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
+ "David E . Box" <david.e.box@linux.intel.com>,
+ "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
+References: <20261209053109.981058-1-yogesh.gaur@intel.com>
+ <0d1d7925-419b-4c7c-8e07-657085b16e5b@amd.com>
+In-Reply-To: <0d1d7925-419b-4c7c-8e07-657085b16e5b@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: CH2PR15CA0030.namprd15.prod.outlook.com
+ (2603:10b6:610:51::40) To DM4PR12MB5867.namprd12.prod.outlook.com
+ (2603:10b6:8:66::18)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -100,120 +103,124 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261209-pci-suspend-unbound-d3-v1-1-8a868d59765f@amd.com>
-X-B4-Tracking: v=1; b=H4sIAG61GWsC/yWMSw6DMAwFr4K8xhIEiUKvUrHIxxSzCFHcICTE3
- euWzXuaxcwJQplJ4FmdkGln4S0qtHUFfrHxTchBGUxj+tY0IybPKEUSxYAluq3ohw4f1Nlhtrr
- Ggcop08zHP/yabpbiVvKfXw2u6wtm9xIMegAAAA==
-X-Change-ID: 20261209-pci-suspend-unbound-d3-7e3a8fae3a2b
-To: Bjorn Helgaas <bhelgaas@google.com>
-CC: <linux-pci@vger.kernel.org>, <platform-driver-x86@vger.kernel.org>,
-	"Yogesh Gaur" <yogesh.gaur@intel.com>, Hans de Goede <hansg@kernel.org>,
-	=?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Xi Pardee
-	<xi.pardee@linux.intel.com>, "David E. Box" <david.e.box@linux.intel.com>,
-	Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>, Thomas Koch
-	<linrunner@gmx.net>, Mario Limonciello <mario.limonciello@amd.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN1PEPF00018546:EE_|LV2PR12MB332773:EE_
-X-MS-Office365-Filtering-Correlation-Id: 12028eb5-3b6b-4e83-1582-08df5630567c
+X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|MW4PR12MB7440:EE_
+X-MS-Office365-Filtering-Correlation-Id: 58ee17e1-e540-463d-b22a-08df5633b5db
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|23010399003|82310400026|1800799024|36860700016|11063799006|5023799004|261021123027099003|261009223027099003|261021121427099003|3023799007|13003099007|18002099003|56012099006|261102123227099003|261022105027099003|261026140227099003|261028144727099003|10067099003;
+	BCL:0;ARA:13230040|366016|376014|7416014|1800799024|23010399003|56012099006|261026121527099003|261009223027099003|10067099003|261022105027099003|261102123227099003|261021123027099003|261022075727099003|261021121427099003|261026140227099003|261028144727099003|18002099003|22082099003|11063799006|4143699003;
 X-Microsoft-Antispam-Message-Info:
-	zxOZu2CuEdkWmZ9hEYk7vNw7JPNp/bKqPZcixbn4N2ue8nTAqleE0IpWOpfHRlfV8Tki3CnCvVn7TWmCOBOPoUzZWsMt34jKJc9WCI+NKIKKlN2gl5K7ljQN5WffZ8NEsHoNKpepv6BPLgAeanBF9/LMw0If2+D+8koba+Ad+C0ciHk2oyrAHrUUZjNhI++Rt7OsyVak6SYGkI24gWHW+jKJZ8A0eWn256hi5ofzjB2mWrn/5ruT4c/z38S+bQB8S3R2j+TajrtZ35R5AxHNNA9J5OdnP974HDKK7vDwr++Q+QhCFdQDEn+B9iUoDaBdt1H5JlCGtOboL/wmbwwL+53H+deW4OxtPS9ldpIdCbAtyRkXF0lTxLL0isJBjnTnr/Mgqibhz0l+lFcaY/2vfduWGuEOIQD6mubL18DMtxpaBzuSvNYy+y1J60sBuEBYO/utvQbAiIniW4q7ilrzq5/fuPKo9EFJFip3ZkMxXTbITiPG/u3RJ08SPqW+RBRXTWNDcuQPA0h2Hvod3ZGQY97fOaw5tGfYTRKgDlYYulGZMknPJ8ZCwamDnj13Ch81rwyab5WZbS3bBwanHcrwhbjNJaF2M11bjCcKa7Qk09jYqyFyx9ViUr4fNvD5Qw0qhEEIirjoNOjffDc0wYjiog==
+	9GU5FYhDyGr+BTTIKsc7Xe3wOfiRsdGxUE93zYwOKu2yuuVUiD7+sT8+C4EFN68AiBJt8qX9eNLKsp0OsQI9aOjQWQw49l83M0jNPU6Yg2mwipl9PnWlpjUBpKfx08t+3gOcFaoMlMP3th8gvByqyYORRj7ErSwcwE/6iADdJ3tuC00XcZuuYiwaWRDV7J75vAYacABnSOCIAE35zE4iTQaCpHVmfDkibgklGmrJjxTVm0AnP2CTCUxMYWKCJkvprz3KeyHFfHUP7hiZc3YfuTe58eSz+bhdHWfq1ZWCgdKGk0M8oogmW4r9n7idC1k0vGImEo6cu695fElikFmm3yPezJinfQ7/iuMGGGKQv3hFIjX8cvaiq94EpmeFqWS1bnppM38fbrMoTymFBmXSKj/OhPR4J9Uaw9D2FEAafnPd/iSDbv35sQ65HwnZ8hAgL+bU6P/rW/3Ym86qzfp5AYunEYOpGZ/FXwL4feVhjb3W4yJUGkcVaJ4wq6F6XT+KtLGCEOYQHOrncpEfNAAOhAUIIuFYLx6L8hb/Ict0whDoAokyxqIcv1Kq0nW4zUcr9GnCtPOL8vqbEg0FMAeN0oLpUsfn2Ba9KLy2uNrD/hZPSnFZCnt/fSyRO03ExKbR
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(82310400026)(1800799024)(36860700016)(11063799006)(5023799004)(261021123027099003)(261009223027099003)(261021121427099003)(3023799007)(13003099007)(18002099003)(56012099006)(261102123227099003)(261022105027099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(1800799024)(23010399003)(56012099006)(261026121527099003)(261009223027099003)(10067099003)(261022105027099003)(261102123227099003)(261021123027099003)(261022075727099003)(261021121427099003)(261026140227099003)(261028144727099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	NmQV3TPln1FcsOSfRdpyekd+yaQJXmRRNXPdae6VE9+jfr+t/2VWAO7q5e9hd5J7ExlrFaOWmw9z8wZM0z9N0Fnhlhhdk128IOH9rE5SD3dZhrr3Qpr9rZ8zSrA1/0tYu2stH3PxfzbgdijV6oeR2HYYg6JwcrOFTfp2Wae5u8wYh+p9GyUqQ4nKfIh8H7dEPTBjB1QGwHSTWSKDslAulqiEFR51CHGCBADgHaSVQkLCOhvir4lfccYOYLhvo8XQTOk+yAfePjZgquJ+6Q0Ht1bZNZux/sioTFbP/idDGxsyW8NEc2mULRbP1dpU+P+a3gbmUOG/jZHlv+UmGExWeuO2Hd6FGjetdWFDj7jdvX09xmLi20byJ8jlVD4xnDywgOGpWQG3Kql/FC3kdz42WvZWDjHf+bGFHxOw5beMTvdiYbz+1Gcu9oI2W/5IIUjC
+	=?utf-8?B?WXpTWThQN1BzVVpVUjg0bDR0N3lTOEtNbVlUT1NWNGVKK0xXV3Y2cnhUOFpH?=
+ =?utf-8?B?VFNxa3hJTm5ROEZleDdkN2xxcGJTWkVET0k5OWp3cVR2M3I1OFZ1UktCY041?=
+ =?utf-8?B?cjIrdlJKRmJvRllFemtXd1JmaXVmY0RnSDV0L0Y5TXJYMGtJeDBQVnppNzl5?=
+ =?utf-8?B?WHVoTzRFK3hSdXdvL2k2WEw2elR4blA5cHd0SVhyWWcydURPeEgrazNKd20z?=
+ =?utf-8?B?aGJLQ2htamhtNGsvbEt1eHpYaTk1QzNKbVd2N1JWY1ovNGMzS29WY3hkY2FZ?=
+ =?utf-8?B?Yy9BUHVKMEtuWlBGM1hlYnNQdllmNDQ5NTFITURrT1N0S2VwRVh4Z2VMbDVt?=
+ =?utf-8?B?L29USlVuYWhlc010ditxQTBtSExWMHlvRmJwZHhxOTIyWTY4RzhiR3lyeTU0?=
+ =?utf-8?B?K3lISzUza0xKU3hYTy94Q3BRKzBmU01SM09jS0lqb1Y3U2dRcHo0VGJjbUxH?=
+ =?utf-8?B?ZGV0NHBqYXBvSFFlZmc0K0JiQ0NPV2JhN1BvMFJ3ajd0b3Z1SUp3YlVhVU8r?=
+ =?utf-8?B?dzNXaUFLemE4Qzk2a1kwaDFwd1lqZGhESzl4QUZkWjVGVFBIR04zZ3YrOEFh?=
+ =?utf-8?B?Q3BNZ1VCZlpMWFN6eVl1TVdxVnFzVHBmL0dpTzFxYlJMYXUxTHVXNUdkTHF2?=
+ =?utf-8?B?RHpBdGtYaUUrWFR6djZDTGVpQUZ5ekU5aG9PSFpYSHVaeUJiTzZ3MkFLTGNx?=
+ =?utf-8?B?R1ZKWjYrb1ViNUFON3Y1OTdPRk84OG15eC9rTXlLcmVzdXBGWTZIa3lMclI5?=
+ =?utf-8?B?UWVtWEVSMThUTm5Hc1QrQjVBdVREM05vK2NMNDJ4ZUNEM3J3WFg1bXJhbWly?=
+ =?utf-8?B?S2ZkbllyODFaVkcvNlJDYzlRS0h6M2sxMytYa2Q0bm1SSzdEYnlkeXU1UExC?=
+ =?utf-8?B?elRBRTgwT2tQL0ZZUkdTeUg1a0xIV0RFRDB5T0k1THgzRnRhRlFQYmhSR081?=
+ =?utf-8?B?N0trNWNJanc1MTh0REd2UDNveVgvYkRVOTg4ZkNoUzJHOFBHYkdyS09nbDBs?=
+ =?utf-8?B?RWNBUGlPRW8reERyNFNaT21RbVJpbVVSVzZib2Q4RmlGTTZhOWRqd3Jsam42?=
+ =?utf-8?B?ek5lMG9kRHA4ZkNkQjYzSHFmWW1mMkIrOFBhWnFpNG1DRm9mdDFPYjZiQSsr?=
+ =?utf-8?B?VmdiWlFqWkZWUUdxZjF2RUZ5MFhSL2lDanFTdms5Z09xTDZuYVEyQ2Z2TGRT?=
+ =?utf-8?B?NXoxZFY4VExzWHJQelRWV2VSRVFIVFdjQ0tZN1pIY3IrVTN3UHpHVDJiRlpL?=
+ =?utf-8?B?QVBnb25YSlZ5Si95eHhkdjRrZlprWDR4bmVIOXNLaHZwRVByTVppMmx3a2dt?=
+ =?utf-8?B?MHNnQ1ZOem9qMHZrZlgrVkYxZjMwK0UxbmtyVzF3YkY2MEE5aUEvY0VQU055?=
+ =?utf-8?B?MlkwR3F3a1lNZDZDVkd0SU0wM3dBMzh2STBaMkJVYlptbW16M3hnditwZ2xk?=
+ =?utf-8?B?NkNmTzlVZitaS3hBVUpjMHlZTXlwSlhpRlZVUzFuY2MvUHNpWDBvRUpwZWZE?=
+ =?utf-8?B?VWlpbW1pcTkzM3RMMUpQTXBMRkJkNDIxeHJ0SkpFVW9VZXRPRkFsWlJMRTZJ?=
+ =?utf-8?B?bm1iUGZnRnBIaVFSdzRrTzlDU0pRLzFCbFdaV0tYQldLVkQvcnlJRzlGSHI5?=
+ =?utf-8?B?eGRtS3VkdWVabjMrcnB6L3BwV2I1MzRTeGtxdWM3dThzT3BQZjNCbkU1RTNw?=
+ =?utf-8?B?NGNmVTVHY2NKNFFSSXJMWUtHZ0FvQ3hSR1pYRXZvSm1xbmNnbFp5UVR5cHdL?=
+ =?utf-8?B?eXl6WUM1emNCU01UaU8vZDkyZitSbkxtT2QwSkZET1M4M1ArM3RqekFYbEs4?=
+ =?utf-8?B?Nno2bVZlampySXA1MGwySHFUZzRUVi9ENVRiQWZzV1BKa2c3ZlNuaWhPbVB0?=
+ =?utf-8?B?enFYNGJJclJ2UndySzhYTEg5OUxrOWNFYUxtRENFRWdNNk1wNC9vMWliTnVr?=
+ =?utf-8?B?QjV6NTRLUUNoYU1MbndBbjdmQjZlVXA0N2VzY21HSnhJeEpIOGdFOWhtb2Iw?=
+ =?utf-8?B?SXBxY2dBRFBsd25zOWl1MHBBTmhHUFZDaEdYV0tWdTBNUHJtQWRldEVyR2FE?=
+ =?utf-8?B?Z1N6TVJ2dS9zZGFnbFhvUWx3bWdpWE9nRnJMTi9COEZkclVkQWx0MjFrMFQ0?=
+ =?utf-8?B?RFFhekYxL0lLVm9EajVMNDFLSElJOWhJdUZHUXNzdU8wbWJDS0NUWXBqaWx2?=
+ =?utf-8?B?RlJkbjJyRFBWd0hwMzJhMXVKSC9LdWZvUXNsM3ZYTkExemp5ZXpyeHY1YVpj?=
+ =?utf-8?B?eTR5OTRoTkVIOXFVeGxmbGlMOFhldzZzcUFPdGtJTG01TGtwNUxKVzBuWGVT?=
+ =?utf-8?Q?ppFmTHCIQGhnEDDhCw?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:09:31.8851
+X-MS-Exchange-CrossTenant-Network-Message-Id: 58ee17e1-e540-463d-b22a-08df5633b5db
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:33:40.8807
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 12028eb5-3b6b-4e83-1582-08df5630567c
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN1PEPF00018546.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB332773
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: EonU/9T52ZroZLIj5xTlsGe09OfhOVvV5N9bJOIeFho3Qu7/6ea3d2nyEz3g16DwPRIcemnoxmDsECDZH27OoQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7440
 
-pci_pm_suspend_noirq() special-cases a device without dev_pm_ops: it
-saves config space and marks a D0 device PCI_UNKNOWN, but never calls
-pci_prepare_to_sleep().  A driver-less device in D0 therefore stays in
-D0 for the whole sleep cycle.
 
-That defeats s2idle on Intel SoCs where the driver-less GNA, IPU and NPU
-devices must be in D3hot to reach PC10 and S0ix.  The PMC drivers put
-them there at init and on resume, but a runtime resume, for example
-writing "on" to power/control, returns one to D0 and nothing lowers it
-before the next suspend.
 
-Drop the special case so such a device takes the same
-pci_pm_suspend_noirq_common() path as one with PM ops.  The target state
-still comes from pci_target_state(), so platform and wakeup constraints
-are honored, and skip_bus_pm keeps a bridge with a D0 child in D0.
+On 12/9/26 08:36, Mario Limonciello wrote:
+> ++ linux-pci and Bjorn (PCI) and Thomas Kock (TLP)
+> 
+> On 12/8/26 23:31, Yogesh Gaur wrote:
+>> The MTL, ARL, LNL, NVL and WCL PMC drivers put driverless devices
+>> (GNA, IPU, NPU/VPU) in D3hot only at init and on resume. A runtime
+>> resume, for example writing "on" to power/control as TLP does on AC
+>> power, brings them back to D0, and the PCI core does not lower the power
+>> state of unbound devices on suspend. The next s2idle cycle then misses
+>> PC10 and S0ix (Ubuntu LP 2173730 on MTL).
+>>
+>> Each patch calls the platform's D3 fixup from the suspend callback too.
+>>
+>> Yogesh Gaur (5):
+>>    platform/x86/intel/pmc/mtl: Put devices in D3 during suspend
+>>    platform/x86/intel/pmc/arl: Put devices in D3 during suspend
+>>    platform/x86/intel/pmc/lnl: Put devices in D3 during suspend
+>>    platform/x86/intel/pmc/nvl: Put the NPU in D3 during suspend
+>>    platform/x86/intel/pmc/wcl: Put the NPU in D3 during suspend
+>>
+>>   drivers/platform/x86/intel/pmc/arl.c | 24 ++++++++++++++++++++++--
+>>   drivers/platform/x86/intel/pmc/lnl.c | 12 +++++++++++-
+>>   drivers/platform/x86/intel/pmc/mtl.c | 12 +++++++++++-
+>>   drivers/platform/x86/intel/pmc/nvl.c | 14 ++++++++++++--
+>>   drivers/platform/x86/intel/pmc/wcl.c | 12 +++++++++++-
+>>   5 files changed, 67 insertions(+), 7 deletions(-)
+>>
+>>
+>> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> 
+> Isn't this a workaround for userspace making a bad decision?  If 
+> userspace sets sets to D0 that's basically "user intent" of device being 
+> in D0.  I genuinely don't understand why userspace would change an 
+> unbound device to D0 on AC.  It's just going to raise power consumption 
+> of the hardware and furthermore "lead" to problems like this.
+> 
+> ---
+> 
+> But ignore that for a moment, why doesn't PCI core clean this up?  I 
+> would think it makese sense even for unbound devices in D0 to go to D3 
+> during the suspend sequence.
+> 
+> I don't think it should be the responsibility of individual drivers to 
+> do it.
 
-Link: https://lore.kernel.org/r/20261209053109.981058-1-yogesh.gaur@intel.com
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
----
-The Intel PMC drivers (MTL, ARL, LNL, NVL, WCL) put driver-less devices
-(GNA, IPU, NPU/VPU) into D3hot at init and on resume.  A runtime resume,
-for example TLP writing "on" to power/control on AC power, brings such a
-device back to D0, and the PCI core then leaves it in D0 across the next
-suspend because pci_pm_suspend_noirq() skips pci_prepare_to_sleep() for a
-device without dev_pm_ops.  The next s2idle cycle misses PC10 and S0ix.
+I did go and post a patch [1] that would let PCI core do it, but Sashiko 
+found some pretty big problems with the design that now that I think 
+about really are real.
 
-Yogesh posted per-platform PMC workarounds that repeat the D3 fixup from
-each driver's suspend callback:
+Link: 
+https://lore.kernel.org/linux-pci/20261209-pci-suspend-unbound-d3-v1-1-8a868d59765f@amd.com/ 
+[1]
 
-  https://lore.kernel.org/platform-driver-x86/20261209053109.981058-1-yogesh.gaur@intel.com/
-
-This is not specific to Intel or to the PMC drivers, so fix it once in
-the PCI core by letting a device without PM ops take the same suspend
-path as a bound one.
----
- drivers/pci/pci-driver.c | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
-
-diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
-index 7efe808cdf0cc..aa6e56534d12c 100644
---- a/drivers/pci/pci-driver.c
-+++ b/drivers/pci/pci-driver.c
-@@ -961,12 +961,7 @@ static int pci_pm_suspend_noirq(struct device *dev)
- 	if (pci_has_legacy_pm_support(pci_dev))
- 		return pci_legacy_suspend_late(dev);
- 
--	if (!pm) {
--		pci_save_state(pci_dev);
--		goto set_unknown;
--	}
--
--	if (pm->suspend_noirq) {
-+	if (pm && pm->suspend_noirq) {
- 		pci_power_t prev = pci_dev->current_state;
- 		int error;
- 
-@@ -989,7 +984,6 @@ static int pci_pm_suspend_noirq(struct device *dev)
- 	if (skip_bus_pm)
- 		goto Fixup;
- 
--set_unknown:
- 	pci_pm_set_unknown_state(pci_dev);
- 
- 	/*
-
----
-base-commit: 15ae8c04390e44385bae9bd859226b01342dd7ad
-change-id: 20261209-pci-suspend-unbound-d3-7e3a8fae3a2b
-
-Best regards,
---  
-Mario Limonciello <mario.limonciello@amd.com>
-
+So I'd say this is back at either take this series as is or fix 
+userspace not to put devices into D0 willy-nilly.
