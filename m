@@ -1,77 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905417;
-	b=yZQLPELx2xCU/e6bnBkxdn0zFrXyGM80U9oEHa8+QxfOOi7JLcbBNItwo0FacDcU5DSU
-	 VseTOOA68FOWg7M6IOM8m4Rsm/QOzbN6A9I2srAih7zZfBLNL8+nzuMz4rHWR2YwxHVzV
-	 YqxFXsNWLWssVdb536dNKpBFtSfe2C0C2bN4/nvXc38GzgHpsJ5QdxSrT1GIpMhnTAn7D
-	 9RrG4JZN6h5x/Yt1gtRFYZyRVLHxXnSkKIOar1ooIO2DdhIUX6JKrchP5gOExGDjqZsMK
-	 fkzzkmDGrDZfnxjp0S+tvvZgRkDljkJI672Id+3jPvODb03SpVvbpa+zu/2IJsPZ2bQ==
+	t=1796905420;
+	b=iOgX8X4saS5v1Qf2Siysd92pkw9uAEC4jCwjWtZ4uthfPaOyWCcpyQPvzvIlMPhIF7AJ
+	 Vs13lhyV+5ipnAtaMQR5qxttNcJzyu1j+43fzwCGTWxud9FrwgFUHoA7hPpEEtbGIwusZ
+	 8HncACmekqWU7q8myjjRFxWNpsqcH04vrTS53Kfm0ZEW76CPjRCDsqN/SzVIVou8cl8yD
+	 keikIp+NGgmCvjwLdwrwS5GGlDsDi6/JmnSue+2EumBlThPCQq1MI+10zEQVVWuVNEaLD
+	 AmBhL8vRePTC+7It3DI9KLFkAce6+PoQMfaJfGGJleTGBO+U7p0t7TFFrx2WsCc192A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905420;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=4mnjvyozJmCJqG8uoF3dxjA40wI40v+ninJotSUokLo=;
-	b=rkCySJM6Vb+M7107liGKaQ03TBJ0DSv7TIklZ4cA9Stg8l61xztLa/x+rdoh3aBILlkx
-	 lxZGu5eJA8qtnFUMb3oL7lo5v460I6RoowgLLBa80GXnBJV7aH8V14DGJr8TwAOGwTxEP
-	 3lpIoFyTyipSOwn7G38Ece5SiEsJRSJ2hVn+V212Hy25yCh7C64cScswqSN0lwjGniBOG
-	 nfGtj1mWEqe2eL95UE/bP5tXJuFXx9FKKFmHxT2kkGiDLuYDSVCEkV6VBfIpx8SvB1ipt
-	 YdAY4UfnhePZ0OzoM/E0PhNIatBD3m313XlFa1em1pujGuWMQCOQqvXNmwKlIz/41eA==
+	bh=gXJMkg1g6WGWuXe1BbkK3RnzrfOcXecnLhlh3+l75Bk=;
+	b=qgNh23/cqTWgNS0RNiQbpLLpkmpOLKhdNIQT5QTobJU3TjtxUGCVVCZzPLhs8VPcMJ26
+	 OQ5pfz/RCRZHZoYX2oWCoNI6kOr+lX8gbPTeU93+R7YncHHo59S+hDHqLl/eH821W7DvY
+	 sWhef7bKujMgxAcqkynQ7qHim5QwsffpGJRxE4dtnYOVYnVfHMJohEtLZcIEBVRhBeCZW
+	 iBTgAXN+N6QcjAJFtN5TaXGALDCd8TNDbX0Uu9BPFw+3I2a85Nt7mgPUmKxfSwDGcuQ3O
+	 /FKpkK+yQYr4mlAsVfIvHus+oTrExEH9FLD8wb3myW+6YjGH43A3ZRQl4F/O7NAdOIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WWSx0vNl;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VtEjXo5l;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C7D606A31A
-	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 12:23:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44C7D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BB8606A31A;
+	Thu, 10 Dec 2026 12:23:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13BB8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WWSx0vNl
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VtEjXo5l
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796905418; x=1828441418;
+  t=1796905420; x=1828441420;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=4mnjvyozJmCJqG8uoF3dxjA40wI40v+ninJotSUokLo=;
-  b=WWSx0vNlfeCwHbQejZKqMjstrZOmxoqE6tZGOpo4utBau8DrbF9Aalcx
-   3IQOczBOCru6aUxF7U/DTWbFWzqqFDkmdyBC95UqsalKu1ynXYdmBG2IF
-   KIFuR54/+9TScEMlc/7I3WgawW/UjrdSdotQmkJwwFzDo1HFfNJxaE3Mp
-   K0ARr3FL6ctB/Zfq7MoTKDCrVMQ5QIvDbT+y5QW1aCQcVj46etTFNlRkn
-   T2EuBpEX2tTVLVsJ4SkP2PG/4aXZbpqehkoXs1NzAocuxXYcnkab1bpSH
-   xwW0gIwbVk4B8np+dPgZqGfujdrJQGOokon3sPKh9fgXzU2tyiI6YW0Js
-   g==;
-X-CSE-ConnectionGUID: 66MINlaLTyGafh4d+2dk2w==
-X-CSE-MsgGUID: vdg6NKcZRoGfHmrxKqQghg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5976873"
+  bh=gXJMkg1g6WGWuXe1BbkK3RnzrfOcXecnLhlh3+l75Bk=;
+  b=VtEjXo5l4xlIjzeIlj2Hxc72Q4UjuIBtI9u/LB42j4f0mnnQo4PpS8N4
+   y0IhBbEfHf4aE+8TPtI/6QXStx9fI9z9dJJwXDsmdvwj9ehNqpqGJIq/Q
+   d1Rn10JAcAg6P48aSplDeJPRa/yngJhP3dWC+Ohy3QU68EKWxStFv8edb
+   JbZi4N/FkprYGGUJOM/xRyx2WToPL6kl4YSIyUo7CJbcMjEKTAbW8TZNy
+   5NqOv1/Px5oqfDm6PpfxwOJLxPuUZf9iL1a0xLgYgtliy5QGGD0x5S9A8
+   vE9mMP7QyXw+FwH70GNFoJzITwAXaU7pRYhVh9P0Ph9CNcWdnVWv7nCvQ
+   Q==;
+X-CSE-ConnectionGUID: EezlETAUSk6HcV4lupoOmA==
+X-CSE-MsgGUID: 4uYC8H1/RBmZUpMXo8fr4w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5884690"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5976873"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:23:37 -0800
-X-CSE-ConnectionGUID: 1iq5K1kyTnuVgCT4ijZ32g==
-X-CSE-MsgGUID: P7PImY+jTMuGkBmxCde/Zw==
+   d="scan'208";a="5884690"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:23:39 -0800
+X-CSE-ConnectionGUID: MobH2C2GQxWDPT6WPg25Ag==
+X-CSE-MsgGUID: GnxyIOYXRSi2sQWkwJuPtA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="7058652"
+   d="scan'208";a="15594919"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:22:28 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:23:36 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Corentin Chary <corentin.chary@gmail.com>, 
- "Luke D . Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
- Martin Szathmari <martin.szathmari@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org
-In-Reply-To: <20261122171818.9948-1-martin.szathmari@gmail.com>
-References: <20261122171818.9948-1-martin.szathmari@gmail.com>
-Subject: Re: [PATCH v3] platform/asus: asus-wmi: Add quirk for on/off-only
- keyboard backlight
-Message-Id: <179690533453.7055.18233887731335154384.b4-ty@b4>
-Date: Thu, 10 Dec 2026 14:22:14 +0200
+To: Maximilian Luz <luzmaximilian@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261027-surface-laptop-8-sam-compatible-v1-1-022cc782b0f4@oss.qualcomm.com>
+References: <20261027-surface-laptop-8-sam-compatible-v1-1-022cc782b0f4@oss.qualcomm.com>
+Subject: Re: [PATCH] platform/surface: aggregator_registry: Fix Surface
+ Laptop 8th Edition compatible
+Message-Id: <179690541071.7055.14597935217044912720.b4-ty@b4>
+Date: Thu, 10 Dec 2026 14:23:30 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -85,14 +86,16 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Sun, 22 Nov 2026 18:18:18 +0100, Martin Szathmari wrote:
+On Tue, 27 Oct 2026 04:29:30 -0700, Gopikrishna Garmidi wrote:
 
-> asus-wmi always registers asus::kbd_backlight with max_brightness = 3
-> (ASUS_EV_MAX_BRIGHTNESS). On the ASUS ExpertBook B7402FEA the keyboard
-> backlight only supports two states: levels 1, 2 and 3 all produce the
-> same, full brightness. Userspace therefore shows a 4-step control where
-> the top three steps are identical, and the backlight hotkey cycles
-> through steps that visibly do nothing.
+> The Surface Laptop 13.8" 8th Edition was renamed from
+> microsoft,surface-laptop-8-13in to microsoft,surface-laptop-8-13p8
+> during review of the DT bindings, after the registry entry had already
+> been applied with the old name. "13in" would also clash with the 13"
+> model, which is a different board.
+> 
+> Match the new compatible so the SAM client devices (keyboard, fan,
+> platform profile) are registered on this board.
 > 
 > [...]
 
@@ -107,8 +110,8 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/1] platform/asus: asus-wmi: Add quirk for on/off-only keyboard backlight
-      commit: 46f97e59c811444d43fc3d9a232ef06e5c469bc5
+[1/1] platform/surface: aggregator_registry: Fix Surface Laptop 8th Edition compatible
+      commit: d0282a166482df5314d61b35158b5fbaafedb264
 
 --
  i.
