@@ -1,79 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796905838;
-	b=5E93uYMeL/ZgcU9WTcjsQrY3gWbv0NzsBK4sV5VHwJv/nU3rz+aR/nRhSXaIR6rp7934
-	 XBxHIF3JbXJgw3ZyULPjloDf8REoDO96cbHqvKf05UVFmJJrflyprzJ9jhFHB9VWvLfD2
-	 I0kk4JPoXNe/8VmqprgFGb1P/VnqHvAL4KBw/A+9X66Z5VEebZ+B1cf/zHTKMEQ6zoUUz
-	 pk0P+j8SYVAvn2X0RAqRE7DxPt07+6FpFKyirZODgR+MQ/s7poxtcCjh6V+knDr6MSdYb
-	 AvJhgR5+NbZ9yT72o5LyVDM1foGfpBVzFJadScxVhRV38Lk9SN9KdE385Z+WkoNOoVg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905838;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Jy4d4YvaQqz7iCCKIrv1qYjQrLsy2nI6WalVPuRbX9o=;
-	b=ec8RFiC7rOh6Z0QBkWms1JDSNxh6QHm2qbj9bO6RFLuqrDnwrulG62QewXueXLJh0mIV
-	 QDLtVVK37l85Wf5G9XS9sGhvOYujP55tfJhfBKmx//q9zp51bY23keOI7RDz6rCHgQ0RT
-	 M4U8e4mOchmHKJxnUiuvE/kYDIdTw+6GgI1WmswzUx3OThemLxmEN/bbDXbkMFtjdbIk7
-	 9aYtKZLGcvvFkrsCS2zz1oE12yHoH+lDmeUV4oMGpp3KSf2sS6bte5e/yOtJ8XBLMuuVd
-	 s4r7yRSDNQFc5XIV4dHDqMcNrh6EH3Jfxls3CsHJrORXY5tZWlqTZCg281dF+kwS06A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HObSNV16;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 476F8606A31A
-	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 12:30:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HObSNV16
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796905837;
-	b=ktD3ZqPRXbGdr84bgjFCe0nVJ6lRM7+lx1GgBdUyzmtfnJLvKY5pngbaKa495AwEs/K1
-	 AA9yp2wGOLMnsHlnRhzjzffdW3K3Jk6p0nJJBgrP4y3ep8QOQyC+TIkuCA6WIkhKDRqfV
-	 YQhkUBxXmpQkUBRanPvdFKM6L6TXNIf9MPs0kPaKFLHadOySlSai0oQ5rAqup9qjyNCyw
-	 lD1yCQWjX85Hc9pkW06kqdcaWnQhKvbo+nzOQHwPEdtgbwr9QXMv9vvZ9Roe5OnFARaM1
-	 pOQlfiHuVVBoIdpco8HnZzuhRXyFUTTY8iTkkq2UdfmKj8PQuGXPQpHWNhCkshj4yyQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796905837;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Jy4d4YvaQqz7iCCKIrv1qYjQrLsy2nI6WalVPuRbX9o=;
-	b=IDb5pFYh1hNt+mHcsndESGklmpaDKLSVl6yPBWbJmSzTLctyuaHSOm84XajVTSd7WOMT
-	 pFXcxUsyWq845luFqDr2PDvXtt9EN4mJQD+/Dykx5IhOasDCXzULX5KhNq99/GyV4XEh9
-	 KF7ol/iaCJGpuTEUb5+e7fovHtypSv+yWGJosXhsmYNi+fix+LWR+2AsJ+y4YViFTilly
-	 SiArQaQ+aM6S0CX2PXj7evVJ5kCJ/KZrkFcw2PFUdYl7hhqsGP14kWH2MLj0JUr1xajHa
-	 0+C6kjmslU2azNzeThij6jEXHlsaRob5/IHXmK8A8KsUKPMDVGh68KScvpPGHXRmPCA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.32.127.22
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796908244;
+	b=2E0fcsHh/MUQHeOmsHMW3ORz1P76fGqfkOfguJDNd3S8nojZEGoB9OiFRmibol3ifaUR
+	 S/z+N8bdd7swt/xLoN+bW81whNBck2Ucl6HaIh4j8cie/5reMtWvmeDMuAl2NQiFlxqxl
+	 oB3HfycbinKz8it/6Go19O0hc+zcQLtXwdKDY7A8r93wvQ5Yik2J/AIHQ7lsAcf4F6hcG
+	 HpeZXEn1cPRTWT4foE0M3eYnSYnZ9YL5o1PUZ0dOQN+Fg4Vbee+tTtZJQBLpcOk3omKR+
+	 IUSGCmdX9SCCatTuMeohAA1DsMqarJLnslRW+t+LsC1b52Ei8sUKefnm3Pb4HjKD9oA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908244;
+	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=no0njn+cL+f7vXCrGqvRprQiQRabVM+EkjDuKbByygQ=;
+	b=Q5Avfa1bB2Pn14uT5D/PGv+dzFz0C26NcqGY8qRg4PtXC2dZWbC9JYKUVG7laPhpKJTz
+	 FRRaUKaxW/+cgUilCABrS0A7F/LCICJSOxPziswLNuM/AiiSOj7nQK5pf7Cc6yU57B3lR
+	 0uyrKfFNtdSDu5DBX0StFqIQ0j6W83/Lx6GM/6x8rqzlPAItgdjdJ6pizllvgk+SJxNfU
+	 E8RHb3/ydoGCskP0aKQIzvXd03ttlZCrQHYS1fKYiyOM0NeQEmMxAf6zgTIOhpQkxFIPu
+	 iTsVhTu0Mv7QzHaOtveM9jQFfCB2eYbbFCt8JwLcZlmcc6d5rTcGQYtlxU6hlj+NXMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=3mdeb.com;
+	spf=pass smtp.mailfrom=3mdeb.com;
+	dkim=pass header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=XC6BPuwN;
+	arc=none smtp.remote-ip=178.32.127.22
+Received: from 1.mo550.mail-out.ovh.net (1.mo550.mail-out.ovh.net [178.32.127.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F1DD31F0092B;
-	Thu, 10 Dec 2026 12:30:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905837;
-	bh=Jy4d4YvaQqz7iCCKIrv1qYjQrLsy2nI6WalVPuRbX9o=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=HObSNV16UDBmyXKuaz5hhlj1QB2w6jWcc9JpK8cHDDt72KA7dociHG4QxZMqw2Jkb
-	 OscOllDmA4YvwS5zG9JtrRKc1pzbSBJY1z4FpJXwZk5g86C+qlol74HzPc+8cpVRFW
-	 ZMPNG+y0xSXBNsk2zuYlemNiF/A+ko9zQAOq+4dQqhwOz3k9CPSLtn4eeWX47pzbpK
-	 TpxGmkfRfuMRbuOsmasfiquwmHihAFqc8U8uzlfqNfqJthg8ib9n7N+YOS9ZvOSjuw
-	 1jpzJTCmgKs7IXfF5u+UC+RlJFVr1KAYjnNvQFUf+/3b5EuSb3dWAQK8essYqrwJ+v
-	 Wdpwy0OzCnTNA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7DE115200F;
-	Thu, 10 Dec 2026 12:30:36 +0000 (UTC)
-From: Jaroslav Hejtmanek via B4 Relay <devnull+hejtmanek.jaroslav.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 12:30:32 +0000
-Subject: [PATCH] platform/x86: asus-wmi: support Vivobook full-speed fan
- via pwm1_enable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1633B606A325
+	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 13:10:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1633B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=3mdeb.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=3mdeb.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=XC6BPuwN
+Received: from director8.ghost.mail-out.ovh.net (unknown [10.110.0.52])
+	by mo550.mail-out.ovh.net (Postfix) with ESMTP id 4jlY3h6VXTz6117
+	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 13:10:40 +0000 (UTC)
+Received: from ghost-submission-7ccd8bbbb6-tf6cn (unknown [10.110.164.244])
+	by director8.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 33C6BC017D;
+	Thu, 10 Dec 2026 13:10:40 +0000 (UTC)
+Received: from 3mdeb.com ([37.59.142.105])
+	by ghost-submission-7ccd8bbbb6-tf6cn with ESMTPSA
+	id VB+ANM6kGmuxlS4A4PxpTw:T2
+	(envelope-from <filip.golas@3mdeb.com>); Thu, 10 Dec 2026 13:10:40 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-105G006643b47cb-c51a-497f-927a-0cde1053a734,
+                    AD663B9FAB5E71DF863D96EEC03FBF91451632FD) smtp.auth=filip.golas@3mdeb.com
+X-OVh-ClientIp:213.192.77.249
+From: =?UTF-8?q?Filip=20Go=C5=82a=C5=9B?= <filip.golas@3mdeb.com>
+To: =?UTF-8?q?Micha=C5=82=20Kope=C4=87?= <michal.kopec@3mdeb.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Guenter Roeck <linux@roeck-us.net>,
+	=?UTF-8?q?Filip=20Go=C5=82a=C5=9B?= <filip.golas@3mdeb.com>
+Subject: [PATCH v6 1/3] platform/x86: dasharo-acpi: Extract dasharo_call() from dasharo_read_channel()
+Date: Thu, 10 Dec 2026 14:10:33 +0100
+Message-ID: <20261210131035.1884261-2-filip.golas@3mdeb.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210131035.1884261-1-filip.golas@3mdeb.com>
+References: <20261210131035.1884261-1-filip.golas@3mdeb.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,154 +71,102 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-asus-wmi-vivo-fullspeed-v1-1-e637b66da9ee@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CMBBG4Vchs3YS2kQivopx0cuPjkEgHVpNC
- O9u1eW3OGcjRRIonZuNEoqozFOFOTQU7m66gSVWk21tZ6xp2WlWfj2Fi5SZhzyOugCR48kH1wf
- foztSrZeEQd6/8+X6t2b/QFi/O9r3D/I422N7AAAA
-X-Change-ID: 20261210-asus-wmi-vivo-fullspeed-d8bca9cb9e65
-To: Corentin Chary <corentin.chary@gmail.com>, 
- "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
- Ahmed Yaseen <yaseen@ghoul.dev>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, 
- Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796905834; l=4201;
- i=hejtmanek.jaroslav@gmail.com; s=20261210; h=from:subject:message-id;
- bh=+7TMQPAncLs7LO4Bag8WHMhSbjr+ItaLeNvAP18M4kc=;
- b=VnS/hEyBdTBpCEJkhiIFVmaRIARnK3mZY3A8DL/5frm3NYYjjYhzHGSDDPpyfNZ9b9r/qFQqg
- TgBGXCV8YyND2bOw2p92rY+ca4Y7B+Mcy2FL+9lnwTE4/tmYkfwCF9r
-X-Developer-Key: i=hejtmanek.jaroslav@gmail.com; a=ed25519;
- pk=p5rgPvgeYNAAuw2frvX16o5zGFzK0FTdr5b0dpzabxs=
-X-Endpoint-Received: by B4 Relay for hejtmanek.jaroslav@gmail.com/20261210
- with auth_id=1819
-X-Original-From: Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>
-Reply-To: hejtmanek.jaroslav@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 11875992217983709167
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGRGWkZANpNyEzm/89FFX8xA3djtWW7P+q3N+prSkCWbzVWqRc+m3cHFHvaXu9qdSjfcQrReTUTOastOULab+kUh75cv5FevlNUbJBukJ6NCGGwMJpm4guLLzAOsoWL2RX0t1gID8WgtOLqIDBM9X/1R6RvAuQ4UrzFUji92jbSRtfHp89oGcaj2gEcmn2yufaC9f3Y3+X/9M3dtcDsjshsizBcRKTa3uoRq8gHUxAo6X8Pq4e9Z2rOks2/EKXANCFlnUUGGLvX/E2YnSBps+B/16Pcitepa79L5Y+hbLKwUxjkG8Acgq5IKAYn30GWS/3+gAtGqmTeeiRcVC+NX4T+iylllyHurLu2VgEtamA/20to825UQ/2FzF/EefmoQNKLA3TsRzVfc5l65gDv6JUoxCYIxgjMPXvb8PSc7yukmg1dfo/qcrYF6qpat5+rHNnmY7c0m5tAemHXPmc7UqcSNcmz7U+kE/G+smpsMPQY0Kn+SNQ7G0tmVoNobN2PSoTnBGTeSzGbbJGRJnObaw6n5n+NFQax/W/Os8W8kMkNSIwDlTfmJrfsIpirrhOvxNS8TFEe24MX2+pmPx8037L3WTHusLAXfPSPS1D6l+AJLyonfWkoGtackzvYt67hkJciE58Hl3maN4EE07TPA7gyuLM+mewGQ6apAw83+A98JA
+DKIM-Signature: a=rsa-sha256; bh=no0njn+cL+f7vXCrGqvRprQiQRabVM+EkjDuKbByygQ=;
+ c=relaxed/relaxed; d=3mdeb.com; h=From; s=ovhmo3617313-selector1;
+ t=1796908240; v=1;
+ b=XC6BPuwNxPWdy70NlOUPQb7Q48c2J8zPcl62in6goN/2cfhUBZeQIQjtSFVg2Dw+vGe0/Hh4
+ 2pN7yFqk/vNbDdWwAlJIr5E9geFXPZyB2M0SXJ95mYI8c5mO2fkfryH25xE9osLkNX5AupaYPGC
+ 68DKtsWFJmLNDI+P4IpzoPxXdK5V0dsZMDIxzjj0RIRW60RJK5MTwgp2GcRsAfu1VFIb0EfzYNw
+ 30Rp4NFkPMBZT31sHCeHJdtB8rY23xMeBd2SfjBhof1prBIAconl+MezdfcFXHLaa7oOPk0zZwg
+ IUmMiUhgc9QoYv5TNlnVfCNp+us09R2gxhp5zA0U6dFfg==
 
-From: Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>
+Move the ACPI method evaluation out of dasharo_read_channel() into a new
+dasharo_call() helper, which additionally accepts up to two extra integer
+arguments after the channel's group and index. This allows the upcoming
+write and fan curve support to reuse the same code path.
 
-On ASUS Vivobook 18 M1807HA, DSTS(0x00110013) reports CPU_FAN_CTRL as
-present so fan_type is FAN_TYPE_SPEC83 and hwmon exposes pwm1_enable,
-but DEVS(0x00110013) returns ASUS_WMI_UNSUPPORTED_METHOD (-ENODEV) for
-both FULLSPEED (0) and AUTO (2) writes.
+No functional change intended.
 
-Meanwhile, the Vivobook throttle thermal policy device (0x00110019)
-accepts a fourth mode 3 ("Full-Speed") in addition to 0/1/2:
-DEVS(0x00110019, 3) succeeds, DSTS(0x00110019) latches 0x03
-(0x2a070003), and fan1_input ramps past both the balanced (3600 RPM)
-and performance (4200 RPM) ceilings to 4900+ RPM.
-
-In pwm1_enable_store(), when DEVS(CPU_FAN_CTRL) returns -ENODEV on a
-machine using THROTTLE_THERMAL_POLICY_VIVO, fall back to:
-- writing mode 3 and verifying the low byte via DSTS read-back for
-  ASUS_FAN_CTRL_FULLSPEED (0), protecting older Vivobooks that ignore
-  or coerce mode 3;
-- re-applying throttle_thermal_policy_write() to restore the active
-  platform_profile mode for ASUS_FAN_CTRL_AUTO (2).
-
-Reset the cached fan_pwm_mode from FULLSPEED back to AUTO whenever
-throttle_thermal_policy_write() runs so platform_profile switches stay
-in sync. Existing ROG and Vivobook machines with working CPU_FAN_CTRL
-writes keep the exact previous path unchanged.
-
-Signed-off-by: Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>
+Signed-off-by: Filip Gołaś <filip.golas@3mdeb.com>
 ---
- drivers/platform/x86/asus-wmi.c | 52 +++++++++++++++++++++++++++++++++++++----
- 1 file changed, 47 insertions(+), 5 deletions(-)
+ drivers/platform/x86/dasharo-acpi.c | 40 +++++++++++++++++++++--------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/platform/x86/asus-wmi.c b/drivers/platform/x86/asus-wmi.c
-index b33ebdb21..79a4fb27d 100644
---- a/drivers/platform/x86/asus-wmi.c
-+++ b/drivers/platform/x86/asus-wmi.c
-@@ -102,6 +102,7 @@ module_param(fnlock_default, bool, 0444);
- #define ASUS_THROTTLE_THERMAL_POLICY_DEFAULT_VIVO	0
- #define ASUS_THROTTLE_THERMAL_POLICY_SILENT_VIVO	1
- #define ASUS_THROTTLE_THERMAL_POLICY_OVERBOOST_VIVO	2
-+#define ASUS_THROTTLE_THERMAL_POLICY_FULLSPEED_VIVO	3
- 
- #define PLATFORM_PROFILE_MAX 2
- 
-@@ -3144,6 +3145,34 @@ static ssize_t pwm1_enable_show(struct device *dev,
- 	return sysfs_emit(buf, "%d\n", asus->fan_pwm_mode);
+diff --git a/drivers/platform/x86/dasharo-acpi.c b/drivers/platform/x86/dasharo-acpi.c
+index dfea00cdde18..13d97eb43511 100644
+--- a/drivers/platform/x86/dasharo-acpi.c
++++ b/drivers/platform/x86/dasharo-acpi.c
+@@ -93,13 +93,18 @@ static int dasharo_get_feature_cap_count(struct dasharo_data *data, enum dasharo
+ 	return count;
  }
  
-+static int throttle_thermal_policy_write(struct asus_wmi *asus);
+-static int dasharo_read_channel(struct dasharo_data *data, char *method, enum dasharo_feature feat, int channel, long *value)
++/*
++ * Evaluate a DASH method taking the group and index of a channel, followed by
++ * up to two more integer arguments, and returning an integer.
++ */
++static int dasharo_call(struct dasharo_data *data, const char *method, enum dasharo_feature feat,
++			int channel, const u64 *args, unsigned int n_args, u64 *ret)
+ {
+ 	struct acpi_object_list obj_list;
+-	union acpi_object obj[2];
++	union acpi_object obj[4];
+ 	acpi_handle handle;
+ 	acpi_status status;
+-	u64 val;
++	unsigned int i;
+ 
+ 	if (feat >= ARRAY_SIZE(data->capabilities))
+ 		return -EINVAL;
+@@ -107,20 +112,35 @@ static int dasharo_read_channel(struct dasharo_data *data, char *method, enum da
+ 	if (channel >= data->caps_found[feat])
+ 		return -EINVAL;
+ 
++	if (n_args > ARRAY_SIZE(obj) - 2) // 2 fixed args always at obj[0] and obj[1]
++		return -EINVAL;
 +
-+static int vivo_fullspeed_write(struct asus_wmi *asus)
-+{
-+	u32 result;
-+	int err;
-+
-+	/*
-+	 * Vivobook firmware returns 0 rather than 1, so ignore retval as in
-+	 * throttle_thermal_policy_write() and verify via DSTS read-back.
-+	 */
-+	err = asus_wmi_set_devstate(asus->throttle_thermal_policy_dev,
-+				    ASUS_THROTTLE_THERMAL_POLICY_FULLSPEED_VIVO,
-+				    NULL);
-+	if (err)
-+		return err;
-+
-+	err = asus_wmi_get_devstate(asus, asus->throttle_thermal_policy_dev,
-+				    &result);
-+	if (err)
-+		return err;
-+
-+	if ((result & 0xff) != ASUS_THROTTLE_THERMAL_POLICY_FULLSPEED_VIVO)
-+		return -EIO;
-+
-+	return 0;
+ 	obj[0].type = ACPI_TYPE_INTEGER;
+ 	obj[0].integer.value = data->capabilities[feat][channel].group;
+ 	obj[1].type = ACPI_TYPE_INTEGER;
+ 	obj[1].integer.value = data->capabilities[feat][channel].index;
+-	obj_list.count = 2;
+-	obj_list.pointer = &obj[0];
++	for (i = 0; i < n_args; ++i) {
++		obj[2 + i].type = ACPI_TYPE_INTEGER;
++		obj[2 + i].integer.value = args[i];
++	}
++	obj_list.count = 2 + n_args;
++	obj_list.pointer = obj;
+ 
+ 	handle = ACPI_HANDLE(&data->pdev->dev);
+-	status = acpi_evaluate_integer(handle, method, &obj_list, &val);
+-	if (ACPI_FAILURE(status))
+-		return -ENODEV;
++	status = acpi_evaluate_integer(handle, (acpi_string)method, &obj_list, ret);
++	return ACPI_FAILURE(status) ? -ENODEV : 0;
 +}
-+
- static ssize_t pwm1_enable_store(struct device *dev,
- 						  struct device_attribute *attr,
- 						  const char *buf, size_t count)
-@@ -3173,11 +3202,21 @@ static ssize_t pwm1_enable_store(struct device *dev,
  
- 		ret = asus_wmi_set_devstate(ASUS_WMI_DEVID_CPU_FAN_CTRL,
- 					    value, &retval);
--		if (ret)
--			return ret;
--
--		if (retval != 1)
--			return -EIO;
-+		if (ret == -ENODEV &&
-+		    asus->throttle_thermal_policy_dev ==
-+		    ASUS_WMI_DEVID_THROTTLE_THERMAL_POLICY_VIVO) {
-+			if (state == ASUS_FAN_CTRL_FULLSPEED)
-+				ret = vivo_fullspeed_write(asus);
-+			else
-+				ret = throttle_thermal_policy_write(asus);
-+			if (ret)
-+				return ret;
-+		} else {
-+			if (ret)
-+				return ret;
-+			if (retval != 1)
-+				return -EIO;
-+		}
- 	} else if (asus->fan_type == FAN_TYPE_AGFN) {
- 		switch (state) {
- 		case ASUS_FAN_CTRL_MANUAL:
-@@ -4195,6 +4234,9 @@ static int throttle_thermal_policy_write(struct asus_wmi *asus)
- 	if (asus->mid_fan_curve_available)
- 		asus->custom_fan_curves[FAN_CURVE_DEV_MID].enabled = false;
- 
-+	if (asus->fan_pwm_mode == ASUS_FAN_CTRL_FULLSPEED)
-+		asus->fan_pwm_mode = ASUS_FAN_CTRL_AUTO;
+-	*value = val;
+-	return 0;
++static int dasharo_read_channel(struct dasharo_data *data, const char *method,
++				enum dasharo_feature feat, int channel, long *value)
++{
++	u64 val;
++	int ret;
 +
- 	return 0;
++	ret = dasharo_call(data, method, feat, channel, NULL, 0, &val);
++	if (!ret)
++		*value = val;
++	return ret;
  }
  
-
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261210-asus-wmi-vivo-fullspeed-d8bca9cb9e65
-
-Best regards,
---  
-Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>
-
+ static int dasharo_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+-- 
+2.56.1
 
