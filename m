@@ -1,64 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796927196;
-	b=DrFs5nWmMoiw8H+BRHtwX38R2wGa0TemR3hPmKQh4usc8f2NlDHVnA6oWhCruOqDub4I
-	 B05gTJenVW1qlW6Vy6JHUyfRyEiMF1IjWAkri2jUSfm+nqrclDwWJXquIjflBeLM7qf2l
-	 cFpNn3eVx5JutMNzZul7ikthPuAYjcQNvr4rqfl8+uG30HQA2jcDulCCnXdeISNbFV4Ps
-	 en3942CA5wVRQxIq2h+D4YprVQ+cMLhtKDVPPF3wmD1cnf8sHVP6UYfBNaIX9/JoG0f2h
-	 O0D9Qdo8urGo/Toa//HQdiJppDCvgDKUDsmJA2FkcbKpXu+5SmzeT4roiT0JLl/wapw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927196;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=NW8MRTVIVPz8JrPPNWxKX8JzryZWkXyLdV9etuL1itI=;
-	b=bSST+8nGD7U9+370+wZ4IhswyS/RAhV3+7CEY9OhxZcp/ziOeqaVyj3Q8PVR+oBl2xDv
-	 wHUBnJNuswLbkXasNkFXDKGmRTl+rOtZosFP1vO2A7xx58sOtKUQU8uKb7OfPTmRsZRTP
-	 /UQD5xn2XnFg1XBM6Jim8RpqGuSTf2aWJGH4YoPr0xrkVWr/9CUUFEW5vSGPlQYQK4k05
-	 RL78lvI3ktV8R3WePFURXkv5s58MvtZ45nwy7aAZtAEqE9eNIrqYOM5oVScEi1tMd/cnN
-	 UdwCdELmE08knSlEb3W5PKw5A2ObwaFOhxQDMx96bvIaDVkM8RLknPJS0Cv0Ho/2xhQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=SV7+PJdp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796928377;
+	b=sfF73kRcQ2S4bIPFhQCTSXmIMoUzmAxsLsFx/ojstk/1fa4X+q+Sem4Vxi+fUpUpxKTh
+	 ZY1zjV8qE0SxsGdOpVLK98+D343UcVibmgEO+qKLWBVPfGOSMJCedO1TeZkFBI/erkunm
+	 OucYgirCIiXps41O0OotQubn1kzVyABZ9jYWXWqaFnOnjbbVDa6291UkCyhZyWAXtmOmZ
+	 hRKNfHP5Idp90iaFSvKT/MDb9sMKdFTTosUzmopgcz3pcIyJb6NkudeoffVphVo0IDWUX
+	 OcWkYmzfLJtM3D/OWB4tcPEOUoPFRKdhukuUbn8DyLVqKmlD4icJQfUeRx0tPax/NBw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928377;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Transfer-Encoding;
+	bh=k08mweGlKNrUWbciNX/KZPAmysM695xN2NeNlxaFSv8=;
+	b=QDxYNId2nmP60q9VMCqSGMb1TDc5CoLA/wBEbCqcKMI1E84tRngu4TKKOOQVdc0hzibj
+	 4r7nxZ8g7JweJouImMRsvfuOaTnTpJTJEOQg7qskXsBii76U0vcP6ogzf8VoyjTLfJtsN
+	 yMAIF4BYmH6gzd1qLbs2hhwOCFd6BsAzco1gj6Ka+e7Q4KPSC58RBLeIXmdufV/RBjiNs
+	 9EJPFpNgN1GB7z7E955RzUh43wtV6zJpOhqGplq3iCwh0dhLcsHMVNjdIInGjOT0fiHLD
+	 UUOLpHZOsLdEjd2viU1yV9VM2IBY0LRUmr10uv6wV0FMvDcqrXZi8ViXySfKGpeXABQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=WvCgUdJV;
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B169606A329
-	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 18:26:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B169606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B3E7606A327
+	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 18:46:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B3E7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=SV7+PJdp
-ARC-Seal: i=1; a=rsa-sha256; t=1796927190; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=TM2vk+TbSnJIbh0zyu1GEkTflaURLV4K7/wT/qpiktlX8jHFjzYDuvmhns1X7RcMktLOkQeZUyW5ZnYU8viDPjo2JTj9xijwI2ShYoBLcsoNVktl5de8wOOLit8u60RAal438JvJZTn7sT0V+LdC7/9s7qKH811JJpeKb3zdrRE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796927190; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=NW8MRTVIVPz8JrPPNWxKX8JzryZWkXyLdV9etuL1itI=; 
-	b=nhD0eQLmI9XSzrHdh3hmMVGmFOdBjovtoz4X3fwOXwLdoXxJclBTK5Ju6X2OrukpiVKDBzG0K7//zP3Zz5tf5dA26A/HAkzLb3lhFA3Bb/DrFzaUR7qn5B5bvwgfiN2XV45YQHpofpKUgowGkN+zcluPCTsIY3lyd5FRuT19HOI=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=SV7+PJdpZuU5U/gRI14WQnf4UPLHrhrXSHg/I9i3g70XTzkwchPpcaP5Io0ha79y0S4cjg5qs9gzTqsmZDnmpyVtABfODwax2ba/uM9uDe+x28mPNL7garAUdVJ6Jaak42YyrazR5Q+joNxtkT9TNCRID0KnlO7MHwMo8m7bJVqVB9NnuRJYB1ncQ1flaOPxUzGIZmG8sX4thFrjzTeosX9wbFqcNwmpdasgdGciCpesvbnch99VL9tXWji0m7U6qpQZoMN/ZN6cnz6vOh52tTJ96pYC9iqboT8iez4eSUxW5Xs8Kht8HFugi8Yb60Iu6M+Ce80dkoIJOgObwrzP4w==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=NW8MRTVIVPz8JrPPNWxKX8JzryZWkXyLdV9etuL1itI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796927188570518.6349932302451;
-	Thu, 10 Dec 2026 10:26:28 -0800 (PST)
-Message-ID: <58fc1c5fd0f9163806ac1ddb5e2cffbedb8fb2a6.camel@rong.moe>
-Subject: Re: lenovo-wmi-capdata: capdata00 dropped on IdeaPad Slim 5 14IMH9
- (_WDG over-reports instances)
-From: Rong Zhang <i@rong.moe>
-To: James Reilly <jreilly112@gmail.com>, platform-driver-x86@vger.kernel.org
-Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com
-In-Reply-To: <CAHyRJFxQjGGDqEzS8yXUMMiyDvP4F1atWgEsgdouGBc6PaCJQA@mail.gmail.com>
-References: 
-	<CAHyRJFxQjGGDqEzS8yXUMMiyDvP4F1atWgEsgdouGBc6PaCJQA@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 11 Dec 2026 02:21:23 +0800
+	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=WvCgUdJV
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id BCE49FC439;
+	Thu, 10 Dec 2026 18:46:00 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LhcWCJ6-wenu; Thu, 10 Dec 2026 18:45:58 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net BF37CFCE34
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1796928358;
+	bh=k08mweGlKNrUWbciNX/KZPAmysM695xN2NeNlxaFSv8=;
+	h=From:To:Cc:Subject:Date:From;
+	b=WvCgUdJVixdjVPhLDfYiV7RAZBjQn6nU5dIPU5mtFHvwYSWay4wCN7hOhXORreK+M
+	 Ahef90lFq3NnToMcQmsJveW5hEBLzSlDQd5B302NCtEvWaFXVNJtQt3tySWH8Cd0CJ
+	 geN1TZZpXCULY92CPpHhDCzKtZZprKWzTofRG26y3XRKG2nKRyc5N0lF8C8qogyl++
+	 Haph+nRr24i43BZZqam1+lkok5AWGnKcbb5REMutrs2HS8R4KhtyzWzilxFp8n0cbf
+	 0Q3z0Ls2gcxmEIGUtURx+U/HTphpgaM01XuWuDkrn73z1LlwX6AyP1uZbF3IYDfSIv
+	 qRaQoEAa4JjDA==
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
+Date: Thu, 10 Dec 2026 21:45:44 +0300
+Message-ID: <20261210184549.20798-1-mfthesun@vivaldi.net>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -67,85 +72,38 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
 
-Hi James,
+This series adds support for the HONOR MagicBook Pro 16 (2024, DRA-XX)
+WMI/ACPI features in huawei-wmi:
 
-On Tue, 2026-12-08 at 22:11 -0500, James Reilly wrote:
-> Hi,
->=20
-> On an IdeaPad Slim 5 14IMH9 (83DA, BIOS N7CN35WW 12/16/2025, kernel
-> 7.3.7) lenovo_wmi_capdata fails to register capdata00 at every boot:
->=20
-> ACPI Error: Aborting method \_SB.WMI5.GCD0 due to previous error
-> (AE_AML_PACKAGE_LIMIT) (20260408/psparse-543)
-> ACPI Error: Aborting method \_SB.WMI5.WQB0 due to previous error
-> (AE_AML_PACKAGE_LIMIT) (20260408/psparse-543)
-> lenovo_wmi_capdata 362A3AFE-3D96-4665-8530-96DAD5BB300E-14: failed to
-> register LENOVO_CAPABILITY_DATA_00: -19
->=20
-> and, earlier in boot:
->=20
-> wmi_bus wmi_bus-PNP0C14:05: [Firmware Bug]: WQB1 data block query control
-> method not found
-> wmi_bus wmi_bus-PNP0C14:05: [Firmware Bug]: WQB2 data block query control
-> method not found
->=20
-> The cause is in the firmware. \_SB.WMI5._WDG declares:
->=20
-> 362A3AFE-3D96-4665-8530-96DAD5BB300E "B0" 36 instances
-> 7A8F5407-CB67-4D6E-B547-39B3BE018154 "B1" 55 instances
-> 91433B17-B7B7-4640-BB40-34C67349FBEC "B2" 36 instances
->=20
-> but WMI5 defines only WQB0 (no WQB1/WQB2), and WQB0 is GCD0, which
-> indexes a package that holds just three entries:
->=20
-> Name (CD00, Package (0x03)
-> {
-> Package (0x03) { 0x00020000, 0x07, One },
-> Package (0x03) { 0x001C0001, 0x05, One },
-> Package (0x03) { 0x001C0002, 0x05, One }
-> })
-> Method (GCD0, 1, NotSerialized)
-> {
-> Local0 =3D DerefOf (CD00 [ToInteger (Arg0)])
-> ...
-> }
->=20
-> So instances 0-2 of capdata00 are valid and the query for instance 3
-> aborts with AE_AML_PACKAGE_LIMIT. Reading the current driver
-> (drivers/platform/x86/lenovo/wmi-capdata.c in mainline),
-> __lwmi_cd_cache() treats any error other than -ENODATA from
-> wmidev_query_block() as fatal for the whole block and stubs the device,
-> so the three valid entries are discarded along with the 33 bogus ones.
-> On 7.3.7 this shows up as the -19 above.
->=20
-> Would it be reasonable to keep what was read before the first failing
-> instance, i.e. treat a query failure after at least one valid item like
-> the end of the list (truncate the count) rather than stubbing the whole
-> block? I'm happy to test a patch on this machine.
+1. Map EC touchpad toggle events (0x283 / 0x2a3) to KEY_TOUCHPAD_ON
+   and KEY_TOUCHPAD_OFF.
+2. Register the platform::kbd_backlight LED class device (\GKBM/\SKBM)
+   with hardware-change notifications (0x2b1-0x2b4), suspend/resume
+   handling, and the stop_timeout sysfs attribute (\GKBT/\SKBT) with
+   ABI documentation.
+3. Map Fn+R refresh-rate toggle event (0x2a7) to KEY_REFRESH_RATE_TOGGLE.
+4. Expose read-only hwmon fan speed sensors (fan1_input, fan2_input)
+   via \GFNS (0x0802).
+5. Register platform_profile ("huawei-wmi") via \STUB (0x0E04 / 0x0F04)
+   and handle Fn+P EC events (0x2a0 / 0x2a1) via platform_profile_notify().
 
-I don't think this is a good idea. The three entries look like forgotten
-pieces. After all, such a mismatch of instance count usually came from
-the process when the firmware team tried to stub something. If they
-couldn't stub something properly, it's very likely that the leftover
-things can't work properly, too. Moreover, no driver uses the three
-entries.
+All patches were tested on HONOR MagicBook Pro 16 (2024, DRA-XX) and
+compile-tested against pdx86/for-next.
 
-I believe the current behavior in mainline is the best thing we can do
-for such faulty devices.
+Denis Yakovlev (5):
+  platform/x86: huawei-wmi: add touchpad toggle keys
+  platform/x86: huawei-wmi: add keyboard backlight LED and timeout
+  platform/x86: huawei-wmi: add refresh rate toggle key
+  platform/x86: huawei-wmi: add hwmon fan speed sensors
+  platform/x86: huawei-wmi: add platform_profile support
 
-Thanks,
-Rong
+ .../testing/sysfs-class-led-driver-huawei-wmi |   8 +
+ drivers/platform/x86/Kconfig                  |   2 +
+ drivers/platform/x86/huawei-wmi.c             | 386 ++++++++++++++++++
+ 3 files changed, 396 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
 
->=20
-> The DSDT is available if useful. Everything else Lenovo-specific works
-> here: platform_profile offers low-power/balanced/performance, and
-> ideapad_laptop, lenovo_wmi_other and the hotkey utilities driver bind.
-> I couldn't search lore before sending (the archive refused my client),
-> so apologies if this is already known.
->=20
-> Thanks,
-> James
+-- 
+2.53.0
+
