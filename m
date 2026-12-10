@@ -1,85 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930211;
-	b=p4ntlMOUqBi0+NI5BEY1aE8/9ndZ+h8KvZfH/6RIxzOE6IcOODUiqE5PS7k1s14tNSuX
-	 sP0C5ztontJGFK7Yf/hLuaQ3VuYMXHsYDVGvzwF9nWJBj6u+Q/wIGO1RNOuDuT+g9Mpp5
-	 atymgcegAVA9uLekqfINZY//U0aIHrdDn6Erlpfmqkw+2YpzccMfO0zaKtNQmib2tlwof
-	 MdmUamlzn/NveuSTcZ3MJ1ltxitT1t0Gmwf0XfgSywZwM3ug3883bCJSXnqyRoodle/0A
-	 fJOkuRBhnpLFZfU+JLu9714FKNx9doKtsxXyx1kMW5mvHSYHatgAbnirJiGD6Qp8/0w==
+	t=1796939197;
+	b=B7c7c8bYADCOIEb142BMPiC/7vPI8lUZB/vnPoJMtr3qlGKim9eBaelIAvRoVi1lQ5zz
+	 a5E8QOtPM+Xoj2LifR3wkThb9lL5mQeg0dFHUC8DBgoAIebNRtiLcAWd5BAgw8vqoYVuk
+	 SE2dmiqo68/SWDEtZLr1thxUa3wUaB2ku2hHb8D38LyrG5hYmq6TdL6NDdEIfDK6erT8A
+	 wA//yUo48Eid9AjFsjnXYF++JAsasMiy41z8jhqmXxZllFeow19/qxby6E9Uq4I1exOaK
+	 oVHtCLwudrBioyMoerlEMrbFduO/QCDU7159bXfY1IU9yqvMNm2B5w53BwrrE5od+jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930211;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Message-ID:
-	 To:Cc:Subject;
-	bh=RLQCNfWknxW8jUhx1ytthH/pacNkOBUhQK2MysLWVJ0=;
-	b=BEeK0kO0KX4eJyCkwVSBzMjuZJOSwFWqRj2FRY1Q2X7VJOGSSFijR5QENjh/rV5XIgCA
-	 P3aQjKRIBEbUSNEznpPXvNc6P7Vj6DNosHL9ieWlxEgwW+35JdAGyskbeAex17K2WZlm2
-	 13UyhoZVunn7GWCUviKvGpGACg2LnDckxwZUPZpXH9NIZxP9aXDXDGX9S1s8ePxEpZ51J
-	 J0t8lO3aBZB1TnTCmAlXrx/nMVDU/XmvWQTVsuPCmsN9YAKmTc0x5QZCvBdzbVzX5Urna
-	 fJEbaEDkH433MkhZLeHYwh5U4HpOybjNzdJnmEsyp9Te9PhRgQ0y2dvVbNVIJOXQA6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939197;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=l9vBFE4m2y4tu7r91W4tvQyXUgTFgBAQcus/tLeEwQo=;
+	b=xvhhNWkBAKRzZYZ6Yd/F5dVc20emDXiBFz1v7iq2/Hnq+glUq7jxMzFs+rhTkAfME7SU
+	 igFmxlow70ZNdtiZBGdyZm/JHOB5bKwR4RzBYYaD+PYJyeanJuWX7/h1lp27oUOVwDhDZ
+	 J4vST5Ym49hdZ5vnEp1x2zYq7z67PbkFAGHwa3NLof8blubx/9oEryfdS+CndYzEGzu2S
+	 TOQyoEGzRMBO9tNO4Djj2g3zkd1IDkoTPHEcI+rMaKJayyZWLbWac8YwIOGkcJSponMFx
+	 UEOFMF1DySEkdGi7EFxw46lrB0RnjNDBY6/u6g6kwvJEKPKSpO+KEtX39UyBuh0Gmqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aiWpZzkr;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzhM5gmD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59DDC606A31A
-	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 19:16:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59DDC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19FE606A31D;
+	Thu, 10 Dec 2026 21:46:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aiWpZzkr
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so1131755e9.3
-        for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 11:16:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796930210; x=1797535010; darn=vger.kernel.org;
-        h=subject:cc:to:message-id:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RLQCNfWknxW8jUhx1ytthH/pacNkOBUhQK2MysLWVJ0=;
-        b=aiWpZzkrqQVX4on257bLlbSB+V0NH2fAWPQRrVnlpmjriP0E1eVp1roS2dJoK9hf0l
-         Po4RdOUWmvcYByTL3sFbhG6yqaPhr03oTj1u9vbBeXWMsd7d2ez2uvuu6K7/+0ToO1c5
-         CDgMst8BIJke/4avmE/tBkEB5pos6H1CqbhrMxcJzAH0D2CCxeFsqudTb7K257LltIdY
-         eAV1RlkJhXhQvx4+3eZq9ByuuoMQprp5avK7SfYGWhd6gzghVtsOffrYlOuFYUO1x4yX
-         vh8OIEplDe/ErW6K4qcuYvQiqXvE7meWA3yODunNTEEElhMMyhxSIGjrAQ5H9g2E/arU
-         e9Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930210; x=1797535010;
-        h=subject:cc:to:message-id:date:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RLQCNfWknxW8jUhx1ytthH/pacNkOBUhQK2MysLWVJ0=;
-        b=xLSg9kF00YFkYJ+YdYa6qaYlBLWOx3134n6lYUS9BDqRAXJ85dxgJPzJYRTqJf+/rq
-         o9pNv2fVEecaU3JfCp+OTHhbtEjrgfAQi9OvDYBZ2+fkv4MaM2lbq16ZRruVAtJ+ZdXH
-         oAX3DKRTFoQHldKI726IOxDDW0S69s59n3Q75IAGiMzd9wIwzrqMmjfhiVKqbza2BQJY
-         iPzpwUUKKTkx06nYLDk+8idi6gbLvN0SKEvfRld8SHYp0odk4VVYYswM3VsZeg52m1wh
-         +hZ3231rC262ssJhKYO3nAr3kMGmm+1LxRvcaxY9MGsDk7wciRp+EFuwms3QhV6lt9QO
-         FItg==
-X-Gm-Message-State: APuU4Z8/0MbTTzSohWK3H8ZDlpsxgqwaL8datAo5c1E3jsB+PloPO2xo
-	2L3QFQ23bKPmKSxruzRQnQb83eyedONsX5Lxol0p1R+jzpWESKxOOihw3biY8FpC
-X-Gm-Gg: AZFdTZcsATVJDZbOg6nAJJssXTwVKKh2E0rqfnPwtuPOgz/z/2ouUvArmJwxwsqO7vD
-	k1KY3kINZa5LQULe5YzGSOyo0CtE9WYZ2jU1PjLeYBFeBgrqacPfZ2cEDFAlb64iB0os5k5nLC0
-	FU8RazS1Q5Js8WFtR6ihtSC4/29v6kMuQ/uYnBTwN+et1hAGE18TxhmmPCXAzmVdMFbHxsXXY+G
-	URiyKXK06SuO+TKKiQOqihKasZzxN7L4Uqo2Tnd+JWlu2o/3210C0+wj3KOhn+VkYopqxfq258V
-	2ybaSLbwM7QZEunBmP7TO4Q75rUu4+SkB95DDYmb9jkvja01G5A9VDNfkzhiUXIALvQyWO89idS
-	WqjImdCI5mMYnvtwgrBxVsyzYdtZUJHDCYddPYjX8hzRZP8DIWQWaXU15Igvd7+R12MSkeshB8H
-	IQyhTYiaohk67j1rwg/QpfWTSrdeeRXjNY+WFp8URCROCgzaDet7Xt3phfSrhOO+GqgbQmkQMYt
-	fXd+fNAIgGMAsSFIzwFfVfb32aaMdjS4PHQuwTcoFTH1peQ0GNlCYADnc/mx1SEWyyuR/4FiY3H
-	HP+97+yjMiE/m0si1sVmXgtr
-X-Received: by 2002:a05:600c:6994:b0:4bc:26ab:abc9 with SMTP id 5b1f17b1804b1-4bc27a12ee3mr5372995e9.19.1796930209565;
-        Thu, 10 Dec 2026 11:16:49 -0800 (PST)
-Received: from localhost ([2a0c:5a85:5302:f00:2ddb:3943:d3f6:af13])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc282480b5sm3751575e9.6.2026.12.10.11.16.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:16:49 -0800 (PST)
-From: mqf080@gmail.com
-Date: Thu, 10 Dec 2026 20:16:48 +0100
-Message-ID: <f8889b684bd17ba939427d1b83861850@gmail.com>
-To: linux-input@vger.kernel.org
-Cc: platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org, mqf080@gmail.com
-Subject: [BUG] MECHREVO Yilong15Pro (GM5HG7A): keyboard dead after s2idle
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzhM5gmD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11BD31F0092B;
+	Thu, 10 Dec 2026 21:46:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796939197;
+	bh=l9vBFE4m2y4tu7r91W4tvQyXUgTFgBAQcus/tLeEwQo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kzhM5gmDKW8NKeyBDJ6iJidnVZ8Gu3Fu2P2rC+Rcp4Kid/pTnV2PmqboPqfpiwjNO
+	 qgtxKrYB9cPS+dnzBZWTOtgTyPGQw1fmLWvMbGk20MPfDnzQSdolhyTJmgKZEgbTkS
+	 rd4ncUYxIkvvgL2Ny0vPL0atrWEv4Z8aItZwUjjme3CfZiPZQzoEcSD/wtL3i5j5pS
+	 EUZMCALpxWjDXKx3//1R4rDGeCEiu6C6jqZt7J5AUp6vnF+/A9EGlDC3Z4YZ4QIDTs
+	 1LyXxZQ9xwnBFgDz8DMS1dMjHMCIqVLZALxS4/3JbQq0eNjEFvmJy07SS/AqcwgHYt
+	 BBnAOFxgVkiew==
+Date: Thu, 10 Dec 2026 22:46:34 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Kennedy Cheskaki <kkituyi@hotmail.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/6] i2c: cht-wc: Add Athesi RT80 charger support
+Message-ID: <axsdWBTF57fA8VTU@zenone.zhora.eu>
+References: <PA1P192MB32603328C956769A3F243DB8B74E2@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -88,114 +55,48 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <PA1P192MB32603328C956769A3F243DB8B74E2@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
 
-Summary
--------
-On the MECHREVO Yilong15Pro Series (GM5HG7A), the internal PS/2 keyboard
-is dead after roughly 60% of s2idle resumes (10 of the 16 complete
-cycles in the retained journal).
+Hi Kennedy,
 
-After a failed resume the 8042 KBD port still accepts writes, but nothing
-is ever received back: no ACK, no NAK, no scancode.  atkbd's resume
-reconnect therefore cannot work, and its commands are discarded silently
-because atkbd_connect()/atkbd_reconnect() ignore atkbd_activate()'s
-return value and report success.
+Can you please resend this series so that all the patches are
+properly arranged in a single thread under 0/6? Something went
+wrong and I don't see the rest of the patches.
 
-Re-initialising the controller restores the keyboard within about a
-second: the next byte written is ACKed and atkbd re-binds to the new
-serio port.  So the keyboard hardware is fine; the path between the
-controller and the keyboard is down after S0ix, and the kernel never
-restores it, because i8042_pm_resume() does nothing when
-pm_resume_via_firmware() is false.
+On Mon, Nov 30, 2026 at 01:08:22PM +0300, Kennedy Cheskaki wrote:
+> Instantiate the TI bq24192i charger IC at 0x6b on the Cherry Trail
+> Whiskey Cove PMIC I2C adapter for the Athesi RT80 tablet.
 
-Machine
--------
-    DMI: MECHREVO / Yilong15Pro Series GM5HG7A
-    BIOS: N.1.09MRO19 (11/19/2024), chassis type 10 (Notebook)
-    CPU: AMD Ryzen 7 8845H (Radeon 780M)
-    Kernel: 7.3.7-arch1-1 (Arch/EndeavourOS), mem_sleep = s2idle
-    Keyboard: AT Translated Set 2 keyboard on isa0060, IRQ 1
-    Touchpad: UNIW0001:00 093A:0255 (I2C) - unaffected
+Please leave a blank line here.
 
-Reproduces on a completely stock command line, with no i8042.* or
-atkbd.* parameters (2 of 2 such cycles).  Nothing in
-/sys/power/suspend_stats reports a failure; the resume "succeeds".
+> Signed-off-by: Kennedy Cheskaki <kkituyi@hotmail.com>
+> ---
+>  drivers/i2c/busses/i2c-cht-wc.c | 28 +++++++++++++++++++++++++++-
+>  1 file changed, 27 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/i2c/busses/i2c-cht-wc.c b/drivers/i2c/busses/i2c-cht-wc.c
+> index 0f1701b..22bf83a 100644
+> --- a/drivers/i2c/busses/i2c-cht-wc.c
+> +++ b/drivers/i2c/busses/i2c-cht-wc.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/acpi.h>
+>  #include <linux/completion.h>
+>  #include <linux/delay.h>
+> +#include <linux/dmi.h>
+>  #include <linux/i2c.h>
+>  #include <linux/interrupt.h>
+>  #include <linux/irq.h>
+> @@ -423,6 +424,27 @@ static struct i2c_board_info lenovo_yoga_tab3_board_info = {
+>  	.platform_data = &bq2589x_pdata,
+>  };
+>  
+> +/********** Athesi RT80 charger IC settings **********/
 
-Evidence - the dead window
---------------------------
-i8042.debug=1 i8042.unmask_kbd_data=1, one 92 s suspend:
-
-    f6 -> i8042 (kbd-data)        atkbd_cleanup, just before the sleep
-    fa <- i8042 (interrupt, 0, 1) last byte ever received
-    [ sleep; 92 s wall clock, invisible in dmesg timestamps ]
-    ff -> i8042 (kbd-data)        first command after wake
-    f5 ->   ed ->   f3 ->   f4 -> all unanswered
-    atkbd serio0: keyboard reset failed on isa0060/serio0
-    atkbd serio0: Failed to deactivate keyboard on isa0060/serio0
-    atkbd serio0: Failed to enable keyboard on isa0060/serio0
-
-Seven writes, zero received bytes.  Retrying the reconnect at +3, +6, +9
-and +12 s produces the same silence, so the port does not recover by
-itself.  Every command is a single silent timeout (200 ms; 1000 ms for
-0xFF), matching ps2_do_sendbyte()'s retry-on-NAK-only loop.
-
-Evidence - the recovery
------------------------
-Unbinding and rebinding the i8042 platform driver at +7 s:
-
-    60 -> i8042 (command) 64 -> i8042 (parameter)
-    60 -> i8042 (command) 65 -> i8042 (parameter)
-    aa -> i8042 (command) 55 <- i8042 (return)  self-test OK
-    serio: i8042 KBD port at 0x60,0x64 irq 1
-    fa <- i8042 (interrupt, 0, 1)               <-- ACK
-    ff -> fa <-  f5 -> fa <-  ed -> fa <-  f3 -> fa <-  f4 -> fa <-
-    input: AT Translated Set 2 keyboard as .../serio1/input18
-
-Everything is ACKed immediately after the controller is re-initialised.
-(The re-registered port takes the next serio number; the input node
-stays the same, so userspace sees no device change.)
-
-Why the kernel does not recover by itself
------------------------------------------
-1. i8042_pm_suspend()/i8042_pm_resume() deliberately do nothing when
-   pm_suspend_via_firmware() is false, i.e. for s2idle.  Whatever the
-   firmware left in the controller stays.
-2. atkbd_reconnect() ignores atkbd_activate()'s -1 and returns 0, and
-   atkbd_connect() does the same, so serio sees a successful reconnect
-   and never re-probes.
-3. Even if reconnect returned an error, serio_reconnect_port() would
-   immediately call serio_disconnect_port() + serio_find_driver(), i.e.
-   a fresh atkbd_connect() inside the same broken window.
-
-Proposed fix
-------------
-Restore the KBD port after s2idle resume - re-write CTR (or run the
-controller resume path) - either unconditionally for s2idle, gated on a
-"port does not respond" probe, or behind a DMI quirk for this machine.
-That is exactly what unbinding/rebinding i8042 does by hand today.
-
-I am happy to test patches, including DMI-quirked variants, and to
-provide full traces.
-
-Verified userspace workaround
------------------------------
-A systemd-sleep hook that, after detecting the failed handshake:
-  a) retries an in-place reconnect once (works when the port is alive
-     and atkbd merely raced the resume), then
-  b) unbinds/binds the i8042 platform driver.
-Recovery takes ~5-7 s from wake, with no reboot; verified in KDE Plasma
-on Wayland over several cycles, including two where the firmware left
-the port disabled.
-
-Related observations
---------------------
-* The realtime clock and CLOCK_BOOTTIME are not restored on s2idle
-  resume on this machine either: a 92 s sleep leaves the clock 92 s
-  behind until userspace corrects it.  Probably a separate bug, but it
-  makes dmesg timestamps look compressed across suspend.
-* This model is already in the amd/pmc spurious_8042 list (commit
-  e5f0a698b34e, v6.17) for spurious IRQ1 wakeups; a "Interrupt 1,
-  without any data" line appears at every suspend transition here.
+Please use read the coding style documentation and use the proper
+commenting format.
 
 Thanks,
-Qingfei Meng
+Andi
