@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914596;
-	b=oIMV2BbmKzaKxXf0JZpgbv8ZrM7VoTGnMF0it1mDSuaxTePRf9X+qvPg9it0I/GIq03Z
-	 BfrlK2j3paQglVN1ic3e5niKHLSABZDr6VpU626fde/oLnwKaqPQqODbAlyo9bGvvHjSE
-	 bogIO+FEcLRJavbTW0zXfiEu+IJX9Pd912kKIxNR6kTaR1OhqHyYaszdym4TGgZTbvaxI
-	 oOgT8BM5xJjJsB8dXz3SnDK/ZFvWGUreVn6SxFhm87Pc+CRQILPWKAOCLJpWXd0yO+3tN
-	 zad/DqGurSwt5qSNJxe/5KROMnzunyTh0BzYp1UXphK291+DpcbPyKhNAvG7vxZt1ag==
+	t=1796914605;
+	b=5cyptXksriroRpPLaagaFRV/k70fuYn/BzXCOn4DGr2f8Px++7LG2qfULRr+InNnzCGV
+	 ZfK3k19UekRgNqmkH3SdG17edjKuMQ2QL7/0u1HfagvqBHsAKM3FvuPq1RJyt1iHXUlhR
+	 XyQc9UgXYeXUa8aHefxCxtyITny4iNUhow0FztVGmaCuEX64DDDqZV5zWLk+AJsuy5ovv
+	 U2Oc0xSTZpkrTY9GixzKStbGGrYTgLS8lBu0+dt/XnUT0+vBOtygTOkPByTLREp8GB6/r
+	 jTTjqoDqWXkdnHqMuuj4pAiwIi+/O42xUSd0QRDSdhOcmOD1dWNwmOp052paHvVz0zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914605;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ik+WJTgdeIqqiHyzDgmGSJw8APcvwIsIHIbVBTF3M7U=;
-	b=IqPIeu7hVj+Y3b94up/aJZWD+3CyuLxAptoFiiS9xsVpkezulHeFSNUCMGg2yH2duASr
-	 /QryI1JLS5AfWuSwsPwz6sZplOp5kb9nBi1dfsZMn+s5kXHgcvcq63krQyRWg1P7RLQGQ
-	 BIgh7iX0gIx0dnUckbQqKkw8fnqBGR1msXMUsL+KWDnAkSPADEniaiESdJk+jftsBSorr
-	 ubu3YIDG8AXcCPD/XWcxciij8f5om0p9eCl8waQGOmbOeFnTSM48iex4jwYRH4hbHiuaD
-	 oQSAMzSR9RoPeg83c43Wc5HxtIt68oHUGcZCa42VCuGvyEMQH2sY9KKElAT3OXNRg4Q==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=DkZiVjeXlqM4n0KgrScnEw8BfGgOwHowgs1eW33jI0c=;
+	b=MCNNFpIpmH5kFkGNFpBaqBKcu3SWngFjRzeUKepYH342utbzSQpeyxs8Bt6HHwmlal/i
+	 XQ3tILDtljm+9FFgqS9OX7Gg6B4L38/8WQ6JzCCQwDtbwTLgc/TfPwBQ+/zKoS2BqOMti
+	 d9dzvQxERrlT0yDLOO2P7zvcpxl5jeTRer8Ciroc811RlVC1fhY+7lV1OXLBqKP5Dq8cu
+	 G6+/hJ6UHMFFGt1/dfdFbIYXa/Sdfa+misRh4FVJRIyy0p1Ifq/AHPRL/QiVBJeLFyGKa
+	 RsG3/E7crt/xlEv4OytaEXA+Xj66kmQWh9fx7+I7UbI8dj8Ai4r/rh0kda8Z/cKGaoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="C+Lty/5K";
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qzVMjovB;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D6B606A327
-	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 14:56:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D6B606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6E1606A31A
+	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 14:56:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B6E1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+Lty/5K
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1126910f8f.2
-        for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 06:56:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qzVMjovB
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-49412eb1474so1572349f8f.3
+        for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 06:56:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796914595; x=1797519395; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ik+WJTgdeIqqiHyzDgmGSJw8APcvwIsIHIbVBTF3M7U=;
-        b=C+Lty/5K5xJY9MCGDWeH5Pwq6xwuRnMrSK91LnxUEhEnNssv9Pt+KZtJh7JNvhY7Eh
-         SoEBGrVagOAaCSShO1VqKocK1w+unDzmpKa8Yu7oRCEjAVAKETrHlgs/xThrrLeFQWmh
-         h3dVp+UcoVgJFaFzn2p9drkORSDn3S6r0ub5Og4unDvYkn5cPAgMr4/pnBAFk/S81Ixr
-         81k9EXlllkveytE/7A9rVy66w0tsNiY+d09C5aygrSVr/zPQEfHn+1sMTn65NdcXpZFZ
-         8zH/MWLRSi3d6RwOSHf4VQN/BIOZpUrwJ8gyu37L2yXsuuwRJzCbdD+EdoCiDtp4i7SF
-         UG2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914595; x=1797519395;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796914604; x=1797519404; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ik+WJTgdeIqqiHyzDgmGSJw8APcvwIsIHIbVBTF3M7U=;
-        b=eXV/ZjsE3dXWEpYUEykXtN0V1ToCFxKpCIxWM32xpTADvU2FKtm4WEqcJ8425mmXE1
-         iKb3DO/aR64PWw2xL8jfC8ICMhN1URCQaeq6FSZ2H6EzvYBAYop3kkUNmKfQ9R8NJ87r
-         615EDhTBp+iYPELYIVBOM0kONMNIOmCLztPbkvf/WuB2STurqV6KKkcAZMurxBApFSSx
-         2hqlAGEGLqY0+PgcfT6Lg6tq8jymo38BUvdzIOoAk+aVvpzsO4esytyZ2M+WZO1MVybs
-         /3g54yWWmHRGqu2nHjmODqWvzj/2qHbeheoESgU6q8xIj+thI7cSV5XhM4b7zuUkoSTs
-         O8vQ==
-X-Gm-Message-State: AB4q+uGIExxAzg1KcbPvPCaluAsC5O9WXvYeT6iy3rOhVzqvXaaVp2lC
-	QLar6av3JGgRdNSpxEaB7CEjI/EmVexU+qe+FOT44trpy6jdIBrKCCWZSJsgDlta9jBv+2is
-X-Gm-Gg: AZFdTZdQ0DU11ZDNcyuwi4XveopUGONpXfpuG+T2PgZfROXOqBss68XpjFrpXjQ19Rb
-	mKOeZLczJ7dg/KQnTiThTD/HqCZq3/6rBd47TsaShoIFifRgg1SutqezPBitom7sqjUX8H7HBG/
-	TkyuwYQLvR9m6dTTC9ljNHw+iaGR49pLGgHrUMuhe+rfHUPnWkpej2NR4R1inwSYkxhMWUDkFGQ
-	gxjk6tOefEbIJ8dtIfTARUkh1uCKBNnv7+zeHaRXElpFS+iQfBNdyRp27OtVL8ybqFp25KhTzu2
-	wAqyq9vcGsFbeC/GcFKVh3UuM9dv85uY5pjl5mRO9kWyTULz3P8qQDScs4Tu0dJpn/YUNTuZZUB
-	ahu6sGaLxaLklE0+CGVrhxOy1nGleH0+OgBd6ETJQ1mjSN/AzjufWHzDI1d6FuvYFJ34UjMubSV
-	hp6pphownANFMmSUBcwwmPzdkbvbfg3RFa62kXoPV8SqZYRjhjNh1qSlYjp46p0rBqoFJqEQXpK
-	RTh0Pbiv1eQ9pSvZEgG/02qO/IajlFTUv88UUNBXLJdxVZ4DIPz+NlRhjzYaxAq0xISwi/Av33B
-	DW+4Yw3irqwJQpTJyDBu+Ufb7+WXeA==
-X-Received: by 2002:a05:6000:2c08:b0:4af:e519:ccd1 with SMTP id ffacd0b85a97d-4e047e045camr10787880f8f.49.1796914594625;
-        Thu, 10 Dec 2026 06:56:34 -0800 (PST)
+        bh=DkZiVjeXlqM4n0KgrScnEw8BfGgOwHowgs1eW33jI0c=;
+        b=qzVMjovBWzFNEPRJBGjpYq22iK0nWM9xfStUTeO1FLVlHFB0mpbc0gTWZvPsu1j1et
+         kKsstc45NAlocJ8dxVHYPefgrPHZl1R+1+1QIg6X8MlShIe6XH81TxkULIMQ1HjjUdlE
+         M4hu/3JYbYWaw28pzTtBRqU1WRku5kHH5HY3p+dUA6eDWBJt2/R6dS4C9YNGhis/2ehD
+         xrDY/llRyN84HV3H0Gk5xGnJrVRh+c3vVdoNEf7YggLIirrxrDjZPQ4DsWxMK9qzosqO
+         FaxXHmtVPpDnki0g5N9V9/AMfZpeXXFUkhcMStrPPsE9iEvTFGTsoVduXITfuHljn7sX
+         f1DA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796914604; x=1797519404;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DkZiVjeXlqM4n0KgrScnEw8BfGgOwHowgs1eW33jI0c=;
+        b=cifQRGzWdu1vpz5ORJx3P2XJxIaoNaqqBdObBMS4E9sSjgsRNGurUTwY1HV+xj5qvF
+         afncJrUXds28Q4CA6YW8bxuqrQoUAUX6IowKZhWhgb7b1aszRbpFHbX7eE81Ot4FyRJC
+         6x51NBg9DfHmexRpuWehuE3TYDTqk9tqglvLj+lDUVCqLeFeYkCKM1Uorom7G+xOKUB+
+         IfQfV5ZpOStKSvsPA7OlGqjS+3GfEV/b5q24ySqkdNy9y15bXTvebsJ3QC0c3anseeFk
+         dWkVg0V61ov+s3LbUy1he3yCso7PdNJFyEa+wvL1zH3O0Q1w5yW8l9F324hE5LI8Ouzo
+         cBeA==
+X-Gm-Message-State: AB4q+uEOg2oOlLz2uie+FGSGjUf6EQdM3B+1IPZJUGgNcPcEa1AZq7Ka
+	SDFzuK0aPI+TmK5tGFeCnDopS+iMEb/yEbIYLFGWOg6/CfovyzLxGwKKs8aXzyaNKC6Nlo9P
+X-Gm-Gg: AZFdTZc/+FeoSqPsRQTEJl1si7Td1CJqfjU1eI6L8H6S14ECMu5oNnK9sKFZdMQ9ceh
+	NIAFEB+NGgj2KLtTBaXqtcJW5OpEEjWo/nffuupzO3JBp1OHv4k9+MimFenm888fQXEVEXJv09n
+	KiVEno8LD552XtPKFmjuUE4QBQOF0F5ivTZy5hkpoH9pUGvadC6/JczOBCsZe8Vj3EicHQCHAmQ
+	Ccdz+lSQL32VkE1sbCi50VYcTTkJfVD5CZUqDWKEdsKhOMCEpnqqTh6YPtO+z5dtO3dBNKptpzt
+	jt5QoYHyML9GD6Vda7fg0qwDdslSkCWoU/rbPz+Dg7yy8eeij9Eh4csTAtDF+2Iyh9HAc8cL/2P
+	Of0K22BGb/VBAWZRWX1YqJy6hFGSKOQS9/NK3Hd+mjXWC+jvpEfMpo0xSZxIeolB2qScPYtzise
+	xM2AgB4jMXAYgAaQq4xCkzt9CtffUqiRFmD8eV8xzHKj2EdobcxHGhnmTjzmdHnsSPm/uHgafWN
+	aZN44SfiICernHqgEqQR57ZJul0Wy+nbiTHN03GMETBTkqJNASjxz8amDx1nyT1m/80KoXDniX4
+	7hK2LKu0uP4j/1YZpRmT12+aBHgCWw==
+X-Received: by 2002:a05:6000:420c:b0:492:a72:9303 with SMTP id ffacd0b85a97d-4e04c020ecdmr10555180f8f.22.1796914603775;
+        Thu, 10 Dec 2026 06:56:43 -0800 (PST)
 Received: from archlinux ([83.123.30.227])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a521b70sm14113975f8f.58.2026.12.10.06.56.31
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a521b70sm14113975f8f.58.2026.12.10.06.56.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:56:33 -0800 (PST)
+        Thu, 10 Dec 2026 06:56:43 -0800 (PST)
 From: Martiya Aryan Mehr <martiya.ar@gmail.com>
 X-Google-Original-From: Martiya Aryan Mehr <Martiya.ar@gmail.com>
 To: platform-driver-x86@vger.kernel.org
@@ -85,10 +86,12 @@ Cc: hansg@kernel.org,
 	ilya.gladyshev@linux.dev,
 	bozhenpeng93@gmail.com,
 	Martiya Aryan Mehr <Martiya.ar@gmail.com>
-Subject: [PATCH v2 0/2] platform/x86: bitland-mifs-wmi: add TM2309 charge-limit support
-Date: Thu, 10 Dec 2026 18:25:46 +0330
-Message-ID: <20261210145548.28536-1-Martiya.ar@gmail.com>
+Subject: [PATCH v2 1/2] platform/x86: bitland-mifs-wmi: add feature flags for attributes
+Date: Thu, 10 Dec 2026 18:25:47 +0330
+Message-ID: <20261210145548.28536-2-Martiya.ar@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210145548.28536-1-Martiya.ar@gmail.com>
+References: <20261210145548.28536-1-Martiya.ar@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -100,42 +103,211 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds per-model feature flags to the Bitland MIFS WMI
-driver and exposes the TM2309 battery charge limit through the power
-supply CHARGE_TYPES property.
+Add a feature bitmask to the quirk data to describe which optional
+features are supported by each Bitland model. Use it to control sysfs
+attribute visibility, keyboard brightness notifications and keyboard
+LED registration.
 
-The first patch introduces a supported_features bitmask and uses it
-to control optional sysfs attributes and keyboard LED support. The
-second patch adds the TM2309 battery interface and exposes Standard
-and Long Life charge types on BAT0.
+TM2309 does not support keyboard mode or keyboard LED controls, so
+mark those features unavailable for this model.
 
-Changes in v2:
-- Split the original change into a two-patch series.
-- Use a bitmask-based quirk for optional feature support.
-- Replace battery protocol magic numbers with named macros.
-- Use guard(mutex) and scoped_guard(mutex) for battery locking.
-- Remove the dynamic kb_mode probe and use the TM2309 feature quirk
-  to hide the unsupported attribute.
-- Sort the headers.
+Register the sysfs attribute group after selecting the DMI quirks so
+that the visibility callback uses the model-specific feature set.
 
-Testing:
-- Built the in-tree driver against platform-drivers-x86 for-next.
-- Tested the charge-limit feature on Xiaomi Redmi Book Pro 16 2024
-  (TM2309).
-- Verified Standard and Long Life selection through
-  /sys/class/power_supply/BAT0/charge_types.
-- Confirmed that Long Life enforces the 80% charge limit.
+Signed-off-by: Martiya Aryan Mehr <Martiya.ar@gmail.com>
+---
+ drivers/platform/x86/bitland-mifs-wmi.c | 96 ++++++++++++++++++++-----
+ 1 file changed, 79 insertions(+), 17 deletions(-)
 
-Martiya Aryan Mehr (2):
-  platform/x86: bitland-mifs-wmi: add feature flags for attributes
-  platform/x86: bitland-mifs-wmi: add TM2309 charge limit support
-
- drivers/platform/x86/Kconfig            |   1 +
- drivers/platform/x86/bitland-mifs-wmi.c | 341 ++++++++++++++++++++++--
- 2 files changed, 325 insertions(+), 17 deletions(-)
-
-
-base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
+diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+index e0f7911fa..f6ef193d7 100644
+--- a/drivers/platform/x86/bitland-mifs-wmi.c
++++ b/drivers/platform/x86/bitland-mifs-wmi.c
+@@ -12,9 +12,9 @@
+ #include <linux/bits.h>
+ #include <linux/container_of.h>
+ #include <linux/dev_printk.h>
+-#include <linux/dmi.h>
+ #include <linux/device.h>
+ #include <linux/device/devres.h>
++#include <linux/dmi.h>
+ #include <linux/err.h>
+ #include <linux/hwmon.h>
+ #include <linux/init.h>
+@@ -94,9 +94,22 @@ struct bitland_profile_entry {
+ 	bool battery;	/* Set in place of the AC entry while on battery */
+ };
+ 
++enum bitland_mifs_feature {
++	BITLAND_FEATURE_GPU_MODE		= BIT(0),
++	BITLAND_FEATURE_KBD_MODE		= BIT(1),
++	BITLAND_FEATURE_KBD_LED		= BIT(2),
++	BITLAND_FEATURE_FAN_BOOST		= BIT(3),
++};
++
++#define BITLAND_DEFAULT_FEATURES (BITLAND_FEATURE_GPU_MODE | \
++				  BITLAND_FEATURE_KBD_MODE | \
++				  BITLAND_FEATURE_KBD_LED | \
++				  BITLAND_FEATURE_FAN_BOOST)
++
+ struct bitland_mifs_quirks {
+ 	const struct bitland_profile_entry *profile_entries;
+ 	size_t num_profile_entries;
++	u32 supported_features;
+ 
+ 	bool return_code_at_end;
+ 	bool skip_ac_type_check;
+@@ -110,6 +123,7 @@ static const struct bitland_profile_entry default_profile_entries[] = {
+ };
+ 
+ static const struct bitland_mifs_quirks default_quirks = {
++	.supported_features = BITLAND_DEFAULT_FEATURES,
+ 	.profile_entries = default_profile_entries,
+ 	.num_profile_entries = ARRAY_SIZE(default_profile_entries),
+ };
+@@ -121,6 +135,7 @@ static const struct bitland_profile_entry tm2107_profile_entries[] = {
+ };
+ 
+ static const struct bitland_mifs_quirks tm2107_quirks = {
++	.supported_features = BITLAND_DEFAULT_FEATURES,
+ 	.profile_entries = tm2107_profile_entries,
+ 	.num_profile_entries = ARRAY_SIZE(tm2107_profile_entries),
+ 	.return_code_at_end = true,
+@@ -134,6 +149,7 @@ static const struct bitland_profile_entry tm2135_profile_entries[] = {
+ };
+ 
+ static const struct bitland_mifs_quirks tm2135_quirks = {
++	.supported_features = BITLAND_DEFAULT_FEATURES,
+ 	.profile_entries = tm2135_profile_entries,
+ 	.num_profile_entries = ARRAY_SIZE(tm2135_profile_entries),
+ 	.skip_ac_type_check = true,
+@@ -150,6 +166,9 @@ static const struct bitland_profile_entry tm2309_profile_entries[] = {
+ };
+ 
+ static const struct bitland_mifs_quirks tm2309_quirks = {
++	.supported_features = (BITLAND_DEFAULT_FEATURES &
++			       ~(BITLAND_FEATURE_KBD_MODE |
++				 BITLAND_FEATURE_KBD_LED)),
+ 	.profile_entries = tm2309_profile_entries,
+ 	.num_profile_entries = ARRAY_SIZE(tm2309_profile_entries),
+ 	.skip_ac_type_check = true,
+@@ -164,6 +183,7 @@ static const struct bitland_profile_entry tm2424_profile_entries[] = {
+ };
+ 
+ static const struct bitland_mifs_quirks tm2424_quirks = {
++	.supported_features = BITLAND_DEFAULT_FEATURES,
+ 	.profile_entries = tm2424_profile_entries,
+ 	.num_profile_entries = ARRAY_SIZE(tm2424_profile_entries),
+ 	.skip_ac_type_check = true,
+@@ -853,7 +873,38 @@ static const struct attribute *const laptop_attrs[] = {
+ 	&dev_attr_fan_boost.attr,
+ 	NULL,
+ };
+-ATTRIBUTE_GROUPS(laptop);
++
++static umode_t laptop_attr_is_visible(struct kobject *kobj,
++				      const struct attribute *attr, int n)
++{
++	struct device *dev = kobj_to_dev(kobj);
++	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
++	u32 features;
++
++	if (!data || !data->quirks)
++		return 0;
++
++	features = data->quirks->supported_features;
++
++	if (attr == &dev_attr_gpu_mode.attr &&
++	    !(features & BITLAND_FEATURE_GPU_MODE))
++		return 0;
++
++	if (attr == &dev_attr_kb_mode.attr &&
++	    !(features & BITLAND_FEATURE_KBD_MODE))
++		return 0;
++
++	if (attr == &dev_attr_fan_boost.attr &&
++	    !(features & BITLAND_FEATURE_FAN_BOOST))
++		return 0;
++
++	return attr->mode;
++}
++
++static const struct attribute_group laptop_group = {
++	.is_visible_const = laptop_attr_is_visible,
++	.attrs_const = laptop_attrs,
++};
+ 
+ static const struct key_entry bitland_mifs_wmi_keymap[] = {
+ 	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_OPEN_APP, 1, 0), { KEY_PROG1 } },
+@@ -920,9 +971,12 @@ static int bitland_notifier_callback(struct notifier_block *nb,
+ 
+ 	switch (action) {
+ 	case BITLAND_NOTIFY_KBD_BRIGHTNESS:
+-		brightness = data;
+-		led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
+-							  *brightness);
++		if (data_ctx->quirks->supported_features &
++		    BITLAND_FEATURE_KBD_LED) {
++			brightness = data;
++			led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
++								  *brightness);
++		}
+ 		break;
+ 	case BITLAND_NOTIFY_PLATFORM_PROFILE:
+ 		platform_profile_notify(data_ctx->pp_dev);
+@@ -995,6 +1049,10 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+ 		return input_register_device(drv_data->input_dev);
+ 	}
+ 
++	ret = devm_device_add_group(&wdev->dev, &laptop_group);
++	if (ret)
++		return ret;
++
+ 	/* Register platform profile */
+ 	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
+ 							  &laptop_profile_ops);
+@@ -1023,17 +1081,22 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+ 	if (IS_ERR(drv_data->hwmon_dev))
+ 		return PTR_ERR(drv_data->hwmon_dev);
+ 
+-	/* Register keyboard LED */
+-	drv_data->kbd_led.max_brightness = 3;
+-	drv_data->kbd_led.brightness_set_blocking = laptop_kbd_led_set;
+-	drv_data->kbd_led.brightness_get = laptop_kbd_led_get;
+-	drv_data->kbd_led.brightness = laptop_kbd_led_get(&drv_data->kbd_led);
+-	drv_data->kbd_led.flags = LED_CORE_SUSPENDRESUME |
+-				  LED_BRIGHT_HW_CHANGED |
+-				  LED_REJECT_NAME_CONFLICT;
+-	ret = devm_led_classdev_register_ext(&wdev->dev, &drv_data->kbd_led, &init_data);
+-	if (ret)
+-		return ret;
++	/* Register keyboard LED if supported */
++	if (drv_data->quirks->supported_features & BITLAND_FEATURE_KBD_LED) {
++		drv_data->kbd_led.max_brightness = 3;
++		drv_data->kbd_led.brightness_set_blocking = laptop_kbd_led_set;
++		drv_data->kbd_led.brightness_get = laptop_kbd_led_get;
++		drv_data->kbd_led.brightness =
++			laptop_kbd_led_get(&drv_data->kbd_led);
++		drv_data->kbd_led.flags = LED_CORE_SUSPENDRESUME |
++					  LED_BRIGHT_HW_CHANGED |
++					  LED_REJECT_NAME_CONFLICT;
++		ret = devm_led_classdev_register_ext(&wdev->dev,
++						     &drv_data->kbd_led,
++						     &init_data);
++		if (ret)
++			return ret;
++	}
+ 
+ 	drv_data->notifier.notifier_call = bitland_notifier_callback;
+ 	return devm_blocking_notifier_chain_register(&wdev->dev,
+@@ -1155,7 +1218,6 @@ static struct wmi_driver bitland_mifs_wmi_driver = {
+ 	.no_singleton = true,
+ 	.driver = {
+ 		.name = DRV_NAME,
+-		.dev_groups = laptop_groups,
+ 		.pm = pm_sleep_ptr(&bitland_mifs_wmi_pm_ops),
+ 	},
+ 	.id_table = bitland_mifs_wmi_id_table,
 -- 
 2.56.1
 
