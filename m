@@ -1,78 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861846;
-	b=hslsdOZ2vMKr/fwkI52fk46k9+YGnAxdzEXgaJp1VMXJYNel/kywVrBcM0abZVUdOsNx
-	 4+DB/o+q3lDzQQF7Sl7HuMPlDMu1UrpEOYsZUEwb6Z/x6J0X4Ihy1TbjMXYjKdVnPy5m6
-	 +y6ht/7jv7F2jSesOoJm7voAnafZYQovsARwn5OCJc0RwxQanFiVRLBoExlNnsJnhgca9
-	 xLVyYjy+hkV4pEFZuxAnK0tpk5iVTpYuL5PI76HGVZDN5w+enNkJhlEG4zXySE2HCUaKp
-	 VqBgyjq4g9f78X42+NFnGGzDOOl7ow2wQL29333E4QPZhN8i+7et7JOisRWNfB7oxZg==
+	t=1796862464;
+	b=hILvY2tIXbyv7uRtGsbmExRjmOnBbBwB/+wcZNW6PSgQXOcdqObIEyM+SXOQw89Okxw5
+	 zG5JISB5DGckqntJcKqp9itH5CG+GVTW2VBuAE5kevh4NHRUUqVm8zd+MVQj/LTQF+cW6
+	 xUZbOVH/0mxmON7CII3mSpz5ffQZxyd9RuxcknMiYi5Ez6iuGBlbzfhVkOmwgE5xSAZRY
+	 DSPMp89OOhkNn9HV7Xes96l2Cq3BM8SEsF/vbrPWVG5obthdlsvWPcpxfK63ZAaM2FZRj
+	 FU+uR1MnjIPk2jT9W0h6sMotNDO/UWEZanqTvYoySfyR/VCiBC3WChSwoCovya+rhHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861846;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=Mxg03IrvRHIEOQUNzeqsoMnuosUqW5Ep1S6Uz8QJgk0=;
-	b=0mj4AOCVSCoF89vOXKpn20fJHF1QcZHVfrwWG6k6mS6qf+f5CquhZsiUCnltGBHMPy+k
-	 XB89DDULA76mo4JR29H2j4aNZVjihu1Wa/1rgMhOsBc/iTB3Vk7oTtfFHa9M5zzv5Hh1C
-	 M/l9NmJWY0Dhs64T+RnfI/mKC6QU9vA2/o2q50oejwtoDrvnssbNmiqSLEZh6idZaRbqy
-	 Kk6fa6/3LKtlwTZdbYNXSXDA9G1LWMzc9N0n8vqxVdEER+7uha6avTI81dDaUvhVFTCD7
-	 /lkEMsv++nYIWYoqvcm69LftUyxiXdxhYE38Hv9L68fU01Nc4hwyP1lrk1ZXPlYEHtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862464;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=zVcJGYRTVzxXfa+w+blcgd0zSwr/Sl3/JlYfhA6dOZk=;
+	b=MQFaAf8feakedHwG5ldRaqaTI5HfGiSxsgCRHfLal6ROoWM8eJJDSBKoZybjZ6dpK7wL
+	 nnkcVIBV0vfjZS74/Vl4m4SazVFH1OurYR4w2bMAzzWnP4t802QQmDjG2NufCglDSt3An
+	 nFYL4MMunvROnD2PJAK7IN6BJUGbnld/3f4G5KM61zNr1JDugDF16zYQqYrNmqUxQJ5d2
+	 8ZP0nDwtNDLmtBrld7lYQ0q17b/7qNOKXQovA2BUZQSvVPfZESNLVtNMgDH2C48rwHBAI
+	 jR3+3qTge+9TYCfCY2/PpJWGslM18LtsDXnG/NMyUIr+ZzACuETuYa/iZkMof/E9TMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=aDvfmDPX;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KTE4KvZ0;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE4F606A33A;
-	Thu, 10 Dec 2026 00:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AE4F606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F0A4606A31A;
+	Thu, 10 Dec 2026 00:27:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F0A4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=aDvfmDPX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=Mxg03IrvRHIEOQUNzeqsoMnuosUqW5Ep1S6Uz8QJgk0=; b=aDvfmDPXQHhUBYLHAZe6IExFHm
-	WN/wOn+x+xIu2qi/XBcIMiU72GRadOAMs2AUGPfQk7UcpkrvwSw3289MX0veu1uKAvytFtCeEFwfr
-	jH9K9eheXbdSitywfEWqlWm26J4VpJwIPbYTv7x0BzoGyqfxjgDNnJJ/Afn8T+Zj4/Bh1hfh13Egz
-	X2bQA4VUn/6MQod272g53EQbgfSM7d7dTWD4eaDE685UdNcfpkowLTXOrussmbWccS/2N9n0BrGHs
-	E4xWZUyWat51238DSeDD7h5K43OW90V1xf4EUWp08ZkSruhRnjMhIPpNJnu7m7RmBPpkFp5fP7ClM
-	SdMA8wOQ==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <fourdollars@debian.org>)
-	id 1xbRqY-0008OS-3D;
-	Thu, 10 Dec 2026 00:17:19 +0000
-From: Shih-Yuan Lee <fourdollars@debian.org>
-To: Mark Brown <broonie@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Len Brown <lenb@kernel.org>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Daniel Mack <daniel@zonque.org>,
-	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>,
-	Lukas Wunner <lukas@wunner.de>,
-	linux-spi@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Shih-Yuan Lee <fourdollars@debian.org>
-Subject: [PATCH v18 6/6] spi: pxa2xx-pci: disable DMA and runtime autosuspend for Apple MacBook8,1
-Date: Thu, 10 Dec 2026 08:11:55 +0800
-Message-Id: <20261210001155.12001-7-fourdollars@debian.org>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261210001155.12001-1-fourdollars@debian.org>
-References: <20261210001155.12001-1-fourdollars@debian.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KTE4KvZ0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796862464; x=1828398464;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=zVcJGYRTVzxXfa+w+blcgd0zSwr/Sl3/JlYfhA6dOZk=;
+  b=KTE4KvZ0vDvRJyhI0Q6mX1+SHJeJCMRnf9+9C6vVX/kO+YxjNw/PaIj3
+   ZM+4KRgvBoE4+BbUIzPoNkC2Yn2WsPAt4J/SxV8Hgkq0SFitgPTxvcEdo
+   5tKcbHSJI73c1LRfMXkMeJdFIcOzCbc0dV/9MKDmut5TjtJV2RGXD01wL
+   lWLQzwAkALCKss5KNwuu8ke2ciesDi6xZLhNeE9nAAUUR3xs5fMb35Y1f
+   NGg5E89Sf0VscXuJdoWg6sevGoFeIh2f8W71z4HHv/hXMvRP40hiMgM4A
+   NaYe9Yem6ZZlODpQzeNVYm9GPWnkF43NoZfqpCz9EZOE2KlSssukldTY6
+   w==;
+X-CSE-ConnectionGUID: wlSbDwgrQomXkg/EOFx2eQ==
+X-CSE-MsgGUID: qBJI3xozRaKe/gjeZhft6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5926641"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5926641"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 16:27:43 -0800
+X-CSE-ConnectionGUID: uQVQwFteR62WBnFTNiKVLg==
+X-CSE-MsgGUID: 8o1Q9jMQRgmcpPsahQD/9A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15472422"
+Received: from xpardee-mobl.amr.corp.intel.com (HELO [10.246.169.130]) ([10.246.169.130])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 16:27:42 -0800
+Message-ID: <efceb8dc-befb-4097-ac46-cf6a0b655fcb@linux.intel.com>
+Date: Wed, 9 Dec 2026 16:27:41 -0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -82,192 +72,75 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] platform/x86/intel/pmc: Fix Tiger Lake LTR ignore
+ maximum to 22
+To: Paul Menzel <pmenzel@molgen.mpg.de>,
+ Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
+ Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ "David E. Box" <david.e.box@linux.intel.com>,
+ Gayatri Kammela <gayatri.kammela@intel.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261121090614.677144-1-pmenzel@molgen.mpg.de>
+ <20261121090614.677144-2-pmenzel@molgen.mpg.de>
+Content-Language: en-US
+From: Xi Pardee <xi.pardee@linux.intel.com>
+In-Reply-To: <20261121090614.677144-2-pmenzel@molgen.mpg.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Debian-User: fourdollars
 
-On MacBook8,1 (early 2015 12" MacBook), the LPSS SPI controller at
-00:15.4 (PCI ID 8086:9ce6, PCI_DEVICE_ID_INTEL_LPT1_1) registers and
-allocates DMA channels successfully. However, during actual SPI
-transfers, the DMA handshake synchronization fails.
+Thanks for the fix. I checked the indices in cnp_ltr_show_map[]: THC1 is 
+at 22 and CURRENT_PLATFORM is at 23, so 22 is correct and matches how 
+CNP, ICL, ADL and MTL define their maxima.
 
-This leads to continuous transfer timeouts and locks up the driver
-queue, making the connected keyboard and touchpad completely dead:
+Reviewed-by: Xi Pardee xi.pardee@linux.intel.com
 
-[ 1582.050494] spi_master spi1: failed to transfer one message from queue
-[ 1582.258387] applespi spi-APP000D:00: SPI transfer timed out
-[ 1582.258498] applespi spi-APP000D:00: Error reading from device: -110
-
-Empirical hardware register inspection reveals that the companion LPSS
-DMA controller at 00:15.0 has its reset register (BAR0 + 0x204) left
-strictly at 0x00000000 by the EFI firmware. Even after deasserting this
-reset and overriding ACPI _PRT to assign shared IRQ 21, the DMA
-interrupt counter remains strictly at 0, confirming that DMA completion
-interrupts are not delivered on this platform. Furthermore, the SPI
-controller driver at 00:15.4 cannot safely reach across the PCI bus to
-manipulate private registers of the separate DMAC function at 00:15.0
-without violating driver layering.
-
-Reverse engineering of the official OS drivers on the same hardware
-corroborates that DMA is deliberately bypassed:
-
-  1. On macOS (Big Sur), IOKit registry shows that while the LPSS DMAC
-     driver (AppleIntelLpssDmac) is loaded, the allocated channel count
-     (AppleIntelLpssDmacChannel) is 0 when the SPI device driver
-     (AppleHSSPIHIDDriver) is active.
-  2. On Windows 10 (Boot Camp), dynamic MMIO monitoring shows that
-     keyboard and touchpad transactions are handled strictly via the SSP
-     FIFO data registers in 00:15.4 BAR0 (PIO mode) without enabling DMA
-     transfers.
-  3. Logic board schematics confirm that a dedicated out-of-band GPIO
-     interrupt line (TPAD_SPI_INT_L) is routed directly to the PCH for
-     input events.
-
-Additionally, when operating in PIO mode servicing high-frequency
-keyboard and touchpad input streams at 60-125 Hz, the default 50 ms
-autosuspend delay causes the controller to repeatedly transition
-between D0 and D3hot between bursts of user input. These runtime resume
-transitions introduce latency spikes that drop key presses and cause
-erratic touchpad motion.
-
-Implement the forced PIO mode and runtime autosuspend lockout DMI quirk
-in spi-pxa2xx-pci.c scoped strictly to MacBook8,1:
-1. Include <linux/bits.h> and <linux/dmi.h> in alphabetical order for
-   quirk bit definitions and DMI system matching.
-2. Add a 'quirks' field in struct pxa2xx_spi_pci_config and define
-   PXA2XX_SPI_QUIRK_NO_AUTOSUSPEND.
-3. Add pxa2xx_spi_pci_dmi_table matching Apple MacBook8,1 and query it
-   once in lpss_spi_setup() scoped to PCI_DEVICE_ID_INTEL_LPT1_1
-   (0x9ce6). When matched, log the system ident with pci_info(), set
-   enable_dma = 0 as a workaround, cache PXA2XX_SPI_QUIRK_NO_AUTOSUSPEND
-   in cfg->quirks, and return immediately to skip unused DMA channel
-   setup.
-4. In pxa2xx_spi_pci_probe(), configure autosuspend with a 50 ms delay
-   for all devices, but conditionally skip pm_runtime_allow() when
-   PXA2XX_SPI_QUIRK_NO_AUTOSUSPEND is set. This keeps the controller in
-   D0 by default (as initialized by PCI core pci_pm_init()) while bound,
-   eliminating D3hot resume latency spikes, while ensuring that if
-   userspace explicitly enables autosuspend via sysfs, the safe 50 ms
-   delay is preserved rather than defaulting to 0. Standard system
-   sleep (S3) remains fully operational via pm_runtime_force_suspend().
-
-Signed-off-by: Shih-Yuan Lee <fourdollars@debian.org>
----
- drivers/spi/spi-pxa2xx-pci.c | 62 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 61 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/spi/spi-pxa2xx-pci.c b/drivers/spi/spi-pxa2xx-pci.c
-index 58ea8548c2cd..47aee9a11a9f 100644
---- a/drivers/spi/spi-pxa2xx-pci.c
-+++ b/drivers/spi/spi-pxa2xx-pci.c
-@@ -5,9 +5,11 @@
-  *
-  * Copyright (C) 2016, 2021 Intel Corporation
-  */
-+#include <linux/bits.h>
- #include <linux/clk-provider.h>
- #include <linux/container_of.h>
- #include <linux/device.h>
-+#include <linux/dmi.h>
- #include <linux/err.h>
- #include <linux/module.h>
- #include <linux/pci.h>
-@@ -36,6 +38,8 @@
- #define PCI_DEVICE_ID_INTEL_LPT1_0		0x9ce5
- #define PCI_DEVICE_ID_INTEL_LPT1_1		0x9ce6
- 
-+#define PXA2XX_SPI_QUIRK_NO_AUTOSUSPEND		BIT(0)
-+
- struct pxa_spi_info {
- 	int (*setup)(struct pci_dev *pdev, struct pxa2xx_spi_controller *c);
- };
-@@ -43,6 +47,7 @@ struct pxa_spi_info {
- struct pxa2xx_spi_pci_config {
- 	struct pxa2xx_spi_controller pdata;
- 	u32 lpss_priv_ctx[LPSS_PRV_REG_COUNT];
-+	u8 quirks;
- 	bool is_lpt;
- };
- 
-@@ -102,8 +107,53 @@ static void lpss_dma_put_device(void *dma_dev)
- 	pci_dev_put(dma_dev);
- }
- 
-+/*
-+ * Apple MacBook8,1 (early 2015 12" MacBook):
-+ *
-+ * The LPSS SPI controller at 00:15.4 connects to the internal SPI keyboard
-+ * and touchpad (applespi). When DMA mode is enabled, DMA transfers consistently
-+ * time out (-110) because DMA completion interrupts are never delivered.
-+ *
-+ * Empirical hardware inspection and OS analysis show that:
-+ * 1. Hardware/firmware configuration: EFI leaves companion LPSS DMA (00:15.0)
-+ *    held in reset (BAR0 + 0x204 == 0x0). Even after deasserting the reset
-+ *    and overriding ACPI _PRT to assign shared IRQ 21, the DMA interrupt
-+ *    counter remains strictly 0, confirming that DMA completion interrupts
-+ *    are not delivered on this platform.
-+ * 2. Operating system parity: Both macOS (AppleIntelLpssDmac channel count
-+ *    is 0) and Windows 10 Boot Camp bypass DMA and handle keyboard/touchpad
-+ *    transactions strictly in PIO mode via FIFO registers.
-+ * 3. Layering: The SPI controller driver (00:15.4) cannot safely reconfigure
-+ *    the private registers of the separate DMAC PCI function (00:15.0).
-+ * 4. Runtime autosuspend: In PIO mode servicing 60-125 Hz input events, the
-+ *    default 50 ms autosuspend delay introduces D3hot <-> D0 transition
-+ *    latency spikes that drop key presses and cause erratic touchpad motion.
-+ *
-+ * Therefore, as a workaround, disable DMA channel allocation to force PIO mode
-+ * and keep the device in D0 without enabling runtime autosuspend.
-+ */
-+static const struct dmi_system_id pxa2xx_spi_pci_dmi_table[] = {
-+	{
-+		.ident = "Apple MacBook8,1",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "MacBook8,1"),
-+		},
-+	},
-+	{ }
-+};
-+
-+static const struct dmi_system_id *pxa2xx_spi_pci_get_dmi_id(struct pci_dev *dev)
-+{
-+	if (dev->device == PCI_DEVICE_ID_INTEL_LPT1_1)
-+		return dmi_first_match(pxa2xx_spi_pci_dmi_table);
-+
-+	return NULL;
-+}
-+
- static int lpss_spi_setup(struct pci_dev *dev, struct pxa2xx_spi_controller *c)
- {
-+	const struct dmi_system_id *dmi_id;
- 	struct pxa2xx_spi_pci_config *cfg = container_of(c, struct pxa2xx_spi_pci_config, pdata);
- 	struct ssp_device *ssp = &c->ssp;
- 	struct dw_dma_slave *tx, *rx;
-@@ -161,6 +211,14 @@ static int lpss_spi_setup(struct pci_dev *dev, struct pxa2xx_spi_controller *c)
- 	if (ret)
- 		return ret;
- 
-+	dmi_id = pxa2xx_spi_pci_get_dmi_id(dev);
-+	if (dmi_id) {
-+		pci_info(dev, "%s detected: disabling DMA to force PIO mode\n", dmi_id->ident);
-+		c->enable_dma = 0;
-+		cfg->quirks |= PXA2XX_SPI_QUIRK_NO_AUTOSUSPEND;
-+		return 0;
-+	}
-+
- 	dma_dev = pci_get_slot(dev->bus, PCI_DEVFN(PCI_SLOT(dev->devfn), 0));
- 	ret = devm_add_action_or_reset(&dev->dev, lpss_dma_put_device, dma_dev);
- 	if (ret)
-@@ -425,7 +483,9 @@ static int pxa2xx_spi_pci_probe(struct pci_dev *dev,
- 	pm_runtime_set_autosuspend_delay(&dev->dev, 50);
- 	pm_runtime_use_autosuspend(&dev->dev);
- 	pm_runtime_put_autosuspend(&dev->dev);
--	pm_runtime_allow(&dev->dev);
-+
-+	if (!(cfg->quirks & PXA2XX_SPI_QUIRK_NO_AUTOSUSPEND))
-+		pm_runtime_allow(&dev->dev);
- 
- 	return 0;
- }
--- 
-2.39.5
-
+On 11/21/2026 1:06 AM, Paul Menzel wrote:
+> ltr_ignore_max is the highest index in ltr_show_sts that has a bit in the
+> LTR_IGNORE register: pmc_core_send_ltr_ignore() accepts indices up to and
+> including it, pmc_core_ltr_ignore_all() sets GENMASK(ltr_ignore_max, 0),
+> and pmc_core_ltr_show() reads the LTR_IGNORE column for those rows. Cannon
+> Lake (19, EMMC), Ice Lake (20, WIGIG), Alder Lake and Meteor Lake set it to
+> the index of their last IP.
+>
+> Tiger Lake shares cnp_ltr_show_map[], where THC1 is at index 22 and
+> CURRENT_PLATFORM at index 23, but sets TGL_NUM_IP_IGN_ALLOWED to 23, the
+> number of IPs. So debugfs accepts index 23, which is CURRENT_PLATFORM, a
+> row that “cannot be used for LTR_IGNORE”, and the hardware drops the bit.
+> On a Dell XPS 13 9310:
+>
+>      $ echo 23 | sudo tee /sys/kernel/debug/pmc_core/ltr_ignore
+>      23
+>      $ sudo grep CURRENT_PLATFORM /sys/kernel/debug/pmc_core/ltr_show
+>      23	PMC0:CURRENT_PLATFORM	LTR: RAW: 0x40201	[…]	LTR_IGNORE: 0
+>
+> whereas index 22 (THC1) reads back LTR_IGNORE: 1.
+>
+> Set TGL_NUM_IP_IGN_ALLOWED to 22. Now the write of 23 fails with -EINVAL,
+> like 24 before, and 22 still works.
+>
+> Fixes: 43ef6c226a60 ("platform/x86: intel_pmc_core: Add LTR registers for Tiger Lake")
+> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+> ---
+>
+> Notes:
+>      Claude Code (claude-opus-5-5) helped find the off-by-one, write the
+>      patch, and test it on the Dell XPS 13 9310.
+>
+>   drivers/platform/x86/intel/pmc/core.h | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/platform/x86/intel/pmc/core.h b/drivers/platform/x86/intel/pmc/core.h
+> index e55164e5807fd..3edad5a1f72cd 100644
+> --- a/drivers/platform/x86/intel/pmc/core.h
+> +++ b/drivers/platform/x86/intel/pmc/core.h
+> @@ -214,7 +214,7 @@ enum ppfear_regs {
+>   #define TGL_PMC_SLP_S0_RES_COUNTER_STEP		0x7A
+>   #define TGL_PMC_LTR_THC0			0x1C04
+>   #define TGL_PMC_LTR_THC1			0x1C08
+> -#define TGL_NUM_IP_IGN_ALLOWED			23
+> +#define TGL_NUM_IP_IGN_ALLOWED			22
+>   #define TGL_PMC_LPM_RES_COUNTER_STEP_X2		61	/* 30.5us * 2 */
+>   
+>   #define ADL_PMC_LTR_SPF				0x1C00
