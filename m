@@ -1,137 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864089;
-	b=ROkYyYP7O8YO0j6CeHHb9QUUMWo628PSEwIXiWzBGGWZOLYn4wA0KDTAzyE3mhCgWgyD
-	 twkejZjn1vDibNczeIcNVSQPFkgfW1WoKOQiP5HtCf8DkSV5XLdIeMQ7PEswQyrBULj7z
-	 o4IJxxSBPWLV45qyciGNRr96SaJ42YPbkkYh5s4IkqDiIUFxiVrWLnzbmGAzclP/j8J7o
-	 0eXrhAJhBeZBoNDsuGNgDr2y9z316ESCbed10BL3ry58TkK/YU7Zl+tAcA7OX5hbUzGeg
-	 WjePp/+AtiaKlxKUMwg55WBKAN2UIUQ20vjde4+MeaNyJQv4fqgRQOleVw3rw3v/tcw==
+	t=1796864779;
+	b=0nWhRZ7ovJSS213F4Xq8fr1dRd07WEFHgs5o9vtvrZnOIqbjC8u5mbLT3RZe51/1+kR7
+	 0b20yG5gRlU0SJ75P8BXoc2btCsU6uvEbYekFkuLY993NipJ6XkPKT+urZpsTNgkmqa7P
+	 jvwDf2TseGbJju2TyfZYhppT8rtnHpxMXrC6phF54UQHBnWlLU8GBVP7pV3Dqq3kL2TF9
+	 /U98pThkEMxJ6zt3/4kgBNkL71zS0Uixoq1jWN2VARU4h9lP/xvyiBimR2sxwtinzEsTh
+	 PPqgMxdGUrYlNf9Zf8KDAImCT14mKs4n5nli9IIFuyXeTV3C8jStHzXR3PTpKQi+l3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864089;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=VSxk7fdBsnJKMiIz450ftFQ83JWOxNfZJsc0id+owEI=;
-	b=y46sv1QM82iClKoy0Db1/ftXQAWCfctmoSsEqTsWolWJ/xtAPHvTEoZIsu7uqPNOWEcC
-	 nBUDapONbUdAKeedhHCWQP4ZsMPF4uN/+hee4Kr+oswWZD/5bK1pOJ9V+dxKg1i5/UfnO
-	 RNOffueAfgCWDmVeD9eyktILF4nMCDjadRBsp8F20n7SU7HgA73mMQ3CROVQ0TatXLRZ+
-	 CUO9WADG/nd9WHga5g2KpiK0jZC9593Bwl0Hart2iMPu03l9uH+Z9+xCqyUvKVgKzoegu
-	 eeDGDsl9vECP6wvZFDcJt47njjdrfyTdblQJGsofIwii3K/ZUN52HOi/BXiWUIIPhbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864779;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=hfMC7zZjUg+pYn/Zgw3RVO39ma3RLLoPGwlmjLnp+Eg=;
+	b=qKnCaaX83rKZrWpN3LLLtjw1hv5gEzwbnmfqUeETbfYPcLg+N1Nho2l5mSMXPPxDGjV3
+	 BO2giFM9ydu+uIpWAWcyEO+CdRX+EDNfQ70bSaxWN0llUcfS6m0MN5YhENhrriWr7F5k+
+	 TPvFPixb5UizJNwoHV2SHCRrFK2P37lAxtIaOCojhfbGiS9+CtubtX+ZFJAKrmZszdob+
+	 FlnPJJoCcaVRtPFT7g0SRiiY5iokS12DAKrEWWAdqWIF5LbGRJMftOjxS19HVAJ5jNhrl
+	 Rct2ptAdzTus+uv5DJFlrC8lXehkmCu3GE9KVaMz5YqMgKW3vdWIu79faAVh5VLaV4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hp.com;
-	spf=pass smtp.mailfrom=hp.com;
-	dkim=pass header.d=hp.com header.i=@hp.com header.a=rsa-sha256 header.s=mimecast20250822 header.b=DYZ81b3H;
-	arc=none smtp.remote-ip=170.10.133.162
-Received: from us-smtp-delivery-162.mimecast.com (us-smtp-delivery-162.mimecast.com [170.10.133.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R8ezL8pW;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BC22606A31A
-	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 00:54:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BC22606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7232E606A31A;
+	Thu, 10 Dec 2026 01:06:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7232E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hp.com header.i=@hp.com header.a=rsa-sha256 header.s=mimecast20250822 header.b=DYZ81b3H
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hp.com; s=mimecast20250822;
-	t=1796864088;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=VSxk7fdBsnJKMiIz450ftFQ83JWOxNfZJsc0id+owEI=;
-	b=DYZ81b3Hy89PESqXa3pyu8j398DGvcBRbU6ETsFXunH/PkuuY9TB5eQpj4G+2ucvUpXee7
-	NhRsHFG5pVdpYJy983Sqfd4ZD5ZXGY4H5nAHRYfC2/g585hNIt9DM7jxY/K7FswT98L1Bd
-	+gEGhTdmQtBINcO9AHKnzSTJI3zVLCK08DVqp5dplw6OiGWib37c1d1pQphYizMsIZPZwh
-	mIqtxVMhXdY8/UgVZbhOxrPHz8MgJC0hO7ESrbJRGCNO/Tv6xys4nFcvqYwQRzxEGW55cH
-	tctr1FpYBoq/6R3o3YgixtSbYC9L8yCU2apbWK+wuvwqR0XJGztKWsSmng7Wsw==
-X-MC-Rep: binary re single
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010065.outbound.protection.outlook.com [52.101.56.65])
- by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-486-XB8sBYJBM6yI4K3IRqgSZA-1; Thu,
- 10 Dec 2026 00:54:45 +0000
-X-MC-Unique: XB8sBYJBM6yI4K3IRqgSZA-1
-X-Mimecast-MFC-AGG-ID: XB8sBYJBM6yI4K3IRqgSZA_1796864083
-Received: from LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM (2603:10b6:408:21c::11)
- by CH3PR84MB3521.NAMPRD84.PROD.OUTLOOK.COM (2603:10b6:610:1ce::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
- 2026 00:54:41 +0000
-Received: from LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM
- ([fe80::7f78:4444:3882:1d01]) by LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM
- ([fe80::7f78:4444:3882:1d01%6]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
- 00:54:41 +0000
-From: "Pinheiro, Endrigo" <endrigo.pinheiro@hp.com>
-To: "platform-driver-x86@vger.kernel.org"
-	<platform-driver-x86@vger.kernel.org>, "ilpo.jarvinen@linux.intel.com"
-	<ilpo.jarvinen@linux.intel.com>
-CC: "hansg@kernel.org" <hansg@kernel.org>, "Rodrigues, Filipe"
-	<filipe.rodrigues@hp.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "Pinheiro, Endrigo" <endrigo.pinheiro@hp.com>
-Subject: [PATCH v2 3/3] MAINTAINERS: Update hp-bioscfg maintainers
-Thread-Topic: [PATCH v2 3/3] MAINTAINERS: Update hp-bioscfg maintainers
-Thread-Index: Ad2IQQl+Wln5YVnASqyyfTvlYUqPqQ==
-Date: Thu, 10 Dec 2026 00:54:41 +0000
-Message-ID: <LV3PR84MB34777874C82F583099F9135EF1542@LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM>
-Accept-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: LV3PR84MB3477:EE_|CH3PR84MB3521:EE_
-x-ms-office365-filtering-correlation-id: 47d8c6c9-2b2e-4570-168b-08df56582cc4
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|19092799006|376014|366016|23010399003|1800799024|56012099006|18002099003|10067099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|261021121427099003|261102123227099003|261021123027099003|38070700021
-x-microsoft-antispam-message-info: zZ2KM0EUpJChtgPH0GIXgudyKoNenXctsNrIe6izAtk+iSQITzZdWrbIII6bHsHclaDNxSSI9QvTTURvVYYQ3Nd2W+FDYwraxtzMKUEpjR+GZdtVAXpNfvyeRpQ2H39C52jJrDACYyn+cqe2YLU2Wi1NFdDOGsFDR4O3sJiwgasaLiZnxXYlRw4PibdeIVed2hsmPdaivOZ9/2uevDcduoL6QIyGKMqVmcOGeIgq6z820DGSgrtypUSAEVNFGYaXJRy8E2nRCZJ1dN1GBmbmvY0TdAy5CEWPpNdBhCWnxdl9zMXxOkayBcgJweCuMy12LsVtRt1pmriNppDkvsgI2IA5wLzvBJYvWBQ9ynCiXNlyoJ2yN1lIEhw+pwZekfh5ohmFxpHXfNRKpYAAGR6o6CEu4N3zw7Iy5d+oIRhgDSNxc6IuR0X0M+MLLF1FEpSExVO+Kz/ZH9J1n0uGNC7+dzHWfNrEUgHq3Gcl6QogZgwM6q+W9kQRoBPDiWiccUYhpV130vu+GjrXXK/2CicfE8wC6WF0uMJuD/WGcKoO+1LrXktnYRe1ALK0tRfufvTpJ5YnyrKK3RGwr4A4GB3H79Kw0ES6pQ6YjHbfWscM7M8Ni2mMK+7nuKYJzDJWb4GhND+UV7FWmPlFw/cYofG4uSV2cFj+NK7HlcR+tJlbFsdjzrJHpCiOWWig4aCeLiC/giDqWcpLY51Ts04j9KpegBbJWrbIFvfgY9xMjPiIjww=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(366016)(23010399003)(1800799024)(56012099006)(18002099003)(10067099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(261021121427099003)(261102123227099003)(261021123027099003)(38070700021);DIR:OUT;SFP:1101
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?4/zY/gbJ6XiW6SbwUHPtXfjpyL+1HX6wSxfu7XilSGPVh9ptFSAQBYOvKsN3?=
- =?us-ascii?Q?5KzApOaUTCK9wQ6L4jd7fIatoX122z1HXQnI+5paQq64MDUzgySS4ZttbWiF?=
- =?us-ascii?Q?PyE2miDBR3w3AHP3rTH80+l/YsjNFpeqVYTlaRt5Ly1Xb+yiPYAy05F4tcDq?=
- =?us-ascii?Q?aUqJWavsU05olHm9AXaezPaqypvnHaf79b6QyJw/9iuZNa6Kt5G8Iibcfu9R?=
- =?us-ascii?Q?/Q8hEMCGsg4Oee//+1O3lGsyvs3i6YxiTrss0D3nmJGfXzK22qb8apyxpDyg?=
- =?us-ascii?Q?/wvjbVQWGWl/sfiQbuIafJW3ixkdUfUwYiYSgID0MX877fzBAoieTlIjqc4f?=
- =?us-ascii?Q?mgzS998Gq8Egq9u89vY5UEKp5x1QEG2DcM/LX2I0t3sa2vm1AJm+whKDHlPs?=
- =?us-ascii?Q?6aLEW8nRUhxmbGr2f3XqBpHVaC246pD7K8yfd0QVF4WETI+7+DfStHxh5Qrc?=
- =?us-ascii?Q?7KQv8Udp1iHw5+cQ5GnE/0/NdlasSu9g4uX3kb6SQ3xTBQAPR55M0ekRkhgq?=
- =?us-ascii?Q?wR3xjAiHkVjgjXIHQqQNsKKyBbeHOEVCc3PVeLHW1TJkvi6eeUh8VFqKetOZ?=
- =?us-ascii?Q?lz9Fi44zt8S7gaQS5CIxkLTzJP3fIUFLkt9o7k4mmv9uW6nJ6ZSY9wnW1a6F?=
- =?us-ascii?Q?fQwmxZ9c0ySI+90+n1iVHyEbPHDCHqcerbH7bWsO3lGPSuNsAiF3EuAd/egf?=
- =?us-ascii?Q?jic7CoIDWrkwMI8ldrMRPcXwABgeW9Td6DYA0HnSQG0nAYVhMJKH4qt++TIw?=
- =?us-ascii?Q?/2/ebHFSm4JnCRh7OPUrXe47ErB7Q+WOBJOiraser1w2wdYdnk8iP8twYVPM?=
- =?us-ascii?Q?N6SHXpN7Lon5sMC954T7X0AwAsrtCRW9QsandkzjbXVFHwYQJj5fu9cU5d/0?=
- =?us-ascii?Q?9rIDvUURuRnLgVc97WEy28sLYUZkPkccsq2giTbPEHnbIzXb2yXgFbLxMUb0?=
- =?us-ascii?Q?RRTNVR0Ad87SAUN3JEyC+0mq1XMWJnUllhZn2EZUynjlb0M/9eVoI+yQY7Uh?=
- =?us-ascii?Q?lsN49c9TcdeymRBmLWqNM31FJRV7VRYxIZUBoz93frIOlDPfyC6qzwGjkfyf?=
- =?us-ascii?Q?KcoaXQl/JA72ZiZ+isvBf6614qckBu8m4frBYIvCGY+Bp6tsgqFsjNO4HlCC?=
- =?us-ascii?Q?qalDkDV3wUapNBV2tVLKBZcWLLVyNNVTgxYxqEckH6+HVl7O+fTjpw2GTVku?=
- =?us-ascii?Q?URn43Q1bLeJed1dCki8DKWZiY4MFZ9pXGKp7vgfltZT8XfV1tWCvpJsU/qCS?=
- =?us-ascii?Q?RpthT7Jio39+N6sNlaXbtFNH9nBcbnMWGYr2auDy9RM7RR2YG2b/LT0PN1Y5?=
- =?us-ascii?Q?RuRQY7f1OV96NkmcneS7Nw1QMrcDsOgorURIpGdWR8Lota10P0PZ8T+HcE6w?=
- =?us-ascii?Q?OWSKAHwrEtONSJOBATYNvfAGtx1v+yV2hQK+9jjW/ZtRg3VGvwdxlMm13PF6?=
- =?us-ascii?Q?mtmNPVL+zyNBr+8tOCBsSbSQlRVjK766/krN8HaLrVvqYkh+KCjuSpwtUzdC?=
- =?us-ascii?Q?yPGWlIh8o7NV9FtPTTfy3bJHqqm8Rlzn/JmF1sktEfRzRLsHM0VoP1CmxNDG?=
- =?us-ascii?Q?f3ThOh9OrZTS5BRl5t+PmI+HNtVc6E/6yBI6Iti0pZQR4iZmH3zokXRxI4U4?=
- =?us-ascii?Q?eVx1WBPJS9d8wNA8Gsu95cF0TlELzfg5CjZaIBqHq+pp6lZqDFJGY6yMYVyu?=
- =?us-ascii?Q?FQawAZLI9UubeJcRWCMWPRGSZe3/X3yUd0qZlOGMg54bB/6VQexhla+yIcLw?=
- =?us-ascii?Q?bXpcS5CAtg=3D=3D?=
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R8ezL8pW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796864779; x=1828400779;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=hfMC7zZjUg+pYn/Zgw3RVO39ma3RLLoPGwlmjLnp+Eg=;
+  b=R8ezL8pWxvN1WXF8qYgMjNosb3x0sLcNsfuvcWdlrKzkdnFX3XLG7vdj
+   13ijYdW0lwfPip1l5ak6oFMwntS93Ihyj5LZA6pCsLK5aQroUiaTFUGLQ
+   UJiIKhxvWCWU69z/pHOuOD4P78E6QjY7pOnslBSEL/fRn9UDJ/za7mVM3
+   F/cE/0021WlF9sG9srIHxc10lKGPDSP7z5bSDRDwLGziWosyx73/iavP6
+   XxSYqVA494+Gm59I6x6B7r/jpCgE+v6aZNEpe/LOlB9wripOFjGf00Pzf
+   j3ILtlw6mZ+VACYetCXqgrV41zfecMSWh7S1kvV7QF1LOwkM1jmuzPESz
+   A==;
+X-CSE-ConnectionGUID: N8fz1/uySlyC0PU++VRRXA==
+X-CSE-MsgGUID: LHpsAyyvTOeQCSkXGGe3Zg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5839208"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5839208"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 17:06:18 -0800
+X-CSE-ConnectionGUID: dSzKA8ZQRQWH/iNlIeAE6A==
+X-CSE-MsgGUID: RaZWrE0RS3KzXN6FzGmV4g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="17078994"
+Received: from xpardee-mobl.amr.corp.intel.com (HELO [10.246.169.130]) ([10.246.169.130])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 17:06:18 -0800
+Message-ID: <2c5da8cc-c468-4728-8de2-e3af03e1f194@linux.intel.com>
+Date: Wed, 9 Dec 2026 17:06:17 -0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -141,46 +72,97 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: PMe5oYOwbV6sb37K/7QQY1qqTLrdkfYoU/2mLI3V3VmijkyKxZaOYIkePWRoBRHfbxwZl2Wcnv2TsoVADHTme/z3o+MnSzlX7QMsZSb+Xut5PHoON13rtdDlh/ptSmP895m2OkkKSWTbYTgjKDGMgLVGJf90WjU8ApyMMj9Jq8JWx+Zc9ijRauXxhzP+7Tj/vxyhgdWR65XZgXfT7YQOwHyU4oArP88KKsfgbB+QKeJeBEQyrVhXO5cB+uqbKtJR7OgFZD1kYqYZqY2yxrNcn7zYxG3P6MCjHMsKTzjlUidbkgxxD0IGgMsqYNDhXSEaN+4Kt4TTqmDd7p9nPqS5fA==
-X-OriginatorOrg: hp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 47d8c6c9-2b2e-4570-168b-08df56582cc4
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 00:54:41.7653
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: ca7981a2-785a-463d-b82a-3db87dfc3ce6
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: kvFVsUFVGXGdFWKMBPsbgS5JopOTjpf8BSG0nTw0laSvrtTU60zdvF5+w6D0y8yjBWqlroI+3bQ37VqkDANgqA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR84MB3521
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 2-WZfDaGs1Aq9MVukZFEUlp8b-7Hv-uJ01QqG0KlzWQ_1796864083
-X-Mimecast-Originator: hp.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/5] platform/x86/intel/pmc: Put devices in D3 during
+ suspend
+To: Mario Limonciello <mario.limonciello@amd.com>,
+ Yogesh Gaur <yogesh.gaur@intel.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ platform-driver-x86@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+ Thomas Koch <linrunner@gmx.net>
+Cc: Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
+ "David E . Box" <david.e.box@linux.intel.com>,
+ "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
+References: <20261209053109.981058-1-yogesh.gaur@intel.com>
+ <0d1d7925-419b-4c7c-8e07-657085b16e5b@amd.com>
+ <ab61d621-8e32-4e31-b18b-6ccbc7c3537d@amd.com>
 Content-Language: en-US
-Content-Type: text/plain; charset=WINDOWS-1252
-Content-Transfer-Encoding: quoted-printable
+From: Xi Pardee <xi.pardee@linux.intel.com>
+In-Reply-To: <ab61d621-8e32-4e31-b18b-6ccbc7c3537d@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-From: Endrigo Pinheiro <endrigo.pinheiro@hp.com>
+Hi Mario,
+Thanks for trying the PCI core approach. Since that doesn't work out, 
+I'd take this series as is. These drivers already put the driverless 
+devices in D3hot at init and on resume, so doing it on suspend is 
+consistent, and it covers any tool that forces "on" in power/control, 
+not only TLP.
+Yogesh, for v2 please add the reproduction steps to the cover letter, 
+reconsider Cc: stable on patches 3-5, and use the documented Assisted-by 
+format.
 
-Jorge Lopez is no longer with HP. Endrigo Pinheiro and Filipe
-Rodrigues take over maintenance of the HP BIOSCFG driver.
+Reviewed-by: Xi Pardee xi.pardee@linux.intel.com
 
-Signed-off-by: Endrigo Pinheiro <endrigo.pinheiro@hp.com>
----
- MAINTAINERS | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Xi
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ba7650cb8..f881c32b4 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12249,7 +12249,8 @@ F:=09Documentation/hwmon/honor-fmi.rst
- F:=09drivers/hwmon/honor-fmi.c
-=20
- HP BIOSCFG DRIVER
--M:=09Jorge Lopez <jorge.lopez2@hp.com>
-+M:=09Endrigo Pinheiro <endrigo.pinheiro@hp.com>
-+M:=09Filipe Rodrigues <filipe.rodrigues@hp.com>
- L:=09platform-driver-x86@vger.kernel.org
- S:=09Maintained
- F:=09drivers/platform/x86/hp/hp-bioscfg/
+On 12/9/2026 12:33 PM, Mario Limonciello wrote:
+>
+>
+> On 12/9/26 08:36, Mario Limonciello wrote:
+>> ++ linux-pci and Bjorn (PCI) and Thomas Kock (TLP)
+>>
+>> On 12/8/26 23:31, Yogesh Gaur wrote:
+>>> The MTL, ARL, LNL, NVL and WCL PMC drivers put driverless devices
+>>> (GNA, IPU, NPU/VPU) in D3hot only at init and on resume. A runtime
+>>> resume, for example writing "on" to power/control as TLP does on AC
+>>> power, brings them back to D0, and the PCI core does not lower the 
+>>> power
+>>> state of unbound devices on suspend. The next s2idle cycle then misses
+>>> PC10 and S0ix (Ubuntu LP 2173730 on MTL).
+>>>
+>>> Each patch calls the platform's D3 fixup from the suspend callback too.
+>>>
+>>> Yogesh Gaur (5):
+>>>    platform/x86/intel/pmc/mtl: Put devices in D3 during suspend
+>>>    platform/x86/intel/pmc/arl: Put devices in D3 during suspend
+>>>    platform/x86/intel/pmc/lnl: Put devices in D3 during suspend
+>>>    platform/x86/intel/pmc/nvl: Put the NPU in D3 during suspend
+>>>    platform/x86/intel/pmc/wcl: Put the NPU in D3 during suspend
+>>>
+>>>   drivers/platform/x86/intel/pmc/arl.c | 24 ++++++++++++++++++++++--
+>>>   drivers/platform/x86/intel/pmc/lnl.c | 12 +++++++++++-
+>>>   drivers/platform/x86/intel/pmc/mtl.c | 12 +++++++++++-
+>>>   drivers/platform/x86/intel/pmc/nvl.c | 14 ++++++++++++--
+>>>   drivers/platform/x86/intel/pmc/wcl.c | 12 +++++++++++-
+>>>   5 files changed, 67 insertions(+), 7 deletions(-)
+>>>
+>>>
+>>> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+>>
+>> Isn't this a workaround for userspace making a bad decision?  If 
+>> userspace sets sets to D0 that's basically "user intent" of device 
+>> being in D0.  I genuinely don't understand why userspace would change 
+>> an unbound device to D0 on AC.  It's just going to raise power 
+>> consumption of the hardware and furthermore "lead" to problems like 
+>> this.
+>>
+>> ---
+>>
+>> But ignore that for a moment, why doesn't PCI core clean this up?  I 
+>> would think it makese sense even for unbound devices in D0 to go to 
+>> D3 during the suspend sequence.
+>>
+>> I don't think it should be the responsibility of individual drivers 
+>> to do it.
+>
+> I did go and post a patch [1] that would let PCI core do it, but 
+> Sashiko found some pretty big problems with the design that now that I 
+> think about really are real.
+>
+> Link: 
+> https://lore.kernel.org/linux-pci/20261209-pci-suspend-unbound-d3-v1-1-8a868d59765f@amd.com/ 
+> [1]
+>
+> So I'd say this is back at either take this series as is or fix 
+> userspace not to put devices into D0 willy-nilly.
