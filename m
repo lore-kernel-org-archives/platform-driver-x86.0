@@ -1,76 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905465;
-	b=IUrM6Sc3d+bxfDNvkbG01o0/pIYJ2YWQduxyu30fhA3THtD+tnTNv075JCMypDCbuLwv
-	 py1B1MSS5JBVYuy5nibL2bNp9OPXMo6mk/UrWmyIhRXrtbg7/zaSBW7XMY1xxRKPni2+H
-	 alIW84tBm9w5u2MPsvklIkpEAb19BsavlKyc3x4H7AU6zifc8aeZblTPWdFHO/45wNyy8
-	 v2UtadM1eH0vTu5FJePOtoUArrzOCj2xXJUhVq8OMmI1yelC9AhzsQuiUAfomDYCLYmKl
-	 Eec1d/NDSQvLjBXJyr0wAureCUbEMG9AusJG9P/5gjp3f/At5nmIYLVilcPcO7HncWw==
+	t=1796905619;
+	b=N8MIzwpaxOUkZKAHDzH9XoQACNAv9nsAYp6qAuuyhUB4edWdz4EJeiMF0S9LbKEIjL8I
+	 SVJ8umQHihSWI+tJAbkBUUa7GRoWJriFy4AglRsjmdOlgcW8sn3VOc0GEHGUxTpkP3vk+
+	 HtP5+FHBACaVv7G4VUEnjjiNJ5GTfqiYebW64BRo3M7isgxWn2okaFc2PsojHZUGydkQD
+	 kkpJSOZOh6ywGAXb8kdni3/DsHnmATVkIChNEodkU0uuyTofqS8FJ1fcWBa6VL5g/Dlv7
+	 +3tI2WXXNjC8zaaZwG510d8D2ajnlByL/Qxibuf8LQJ3+zyh68vNxu3ZGASjKoTGdTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905619;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=aT1ukdOc8r5iLpR2x/R2G+t4Go7PKpJkOcanlsq2mFs=;
-	b=O9j6cxLbgV1uV1oiddIyiJ783w9B6N3wxQgLYyUceIL4zsKNLR+fD+SP9FCvtZNkxGBL
-	 NAgXCxoUBh+3xUgA6kbTErexuD2iHQNv7ROsvjpPJSxEzEVdCP0eR3w1GVgUA9hzXr0oe
-	 Yz/uCJ8+9vv18qfK2mjYMgB7+5achHJ2AWC4ptoYIFhiuTuCgfbB8/wJrfHNtdziPqRJf
-	 Ejvs8c2Iu96cWCPU+TJhiF2QjUkPMUHLHp5mfSykJuwErGGYmaqltaaujSbP2BOB66brM
-	 6EpdTAFmbm/J3v5e2EsS56jZZ1H+wZHRJe1xN9S2Tdq5N4oUD0ULO5Ctsz1cB5xufdg==
+	bh=KetcL8fApxxteQP/GdnyEmvC4a4iCnGJDKLwT7c5o4g=;
+	b=eFvL9kODUAbpMUfVExUALz26gBf8audqNvybjt1zACfnI4MeZr6d1V9WADDprklUCqKA
+	 mRuG/ZG16O72NfEJ16EuIltERF8WWPkEkQ5AGvNMebyQLd6De4w7oEpqb8NCj2SbXIAzb
+	 oKU8BQzxZiX9BugUhHAEY5Dq25bilpyzdY40VHbMjKsciB8kopVpfFoqUrk8YR7kTa6i9
+	 36tguoy6MecgaHIDxSRayNC13jN5iEdfu1lb/Lk2X/3dBdUT6DZpqnrGgBv7nA+tDD8se
+	 m8HUEIKPGDyQc1cPxYMIdzGzGvy5/C0WumyQdmWgaiLXCxHJE8fOqoiRoNLvMeiMr2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4p2jQj5;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Odo+7eWF;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 701C0606A32F
-	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 12:24:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 701C0606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F91606A331;
+	Thu, 10 Dec 2026 12:26:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28F91606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4p2jQj5
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Odo+7eWF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796905465; x=1828441465;
+  t=1796905620; x=1828441620;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=aT1ukdOc8r5iLpR2x/R2G+t4Go7PKpJkOcanlsq2mFs=;
-  b=f4p2jQj5DaeA5zZynelJnTP8E4lHZsc7KM0WUcteqx078nuAmsDzd9k0
-   r/C2z/q+2f6Ocmxi1lGp1hhQSD8FLp8etZ/4iNiJDHA509G78XSW4MDVH
-   6ysggsYcoL+ENP1DG1djrnL6nmmSQErK4Q+Te+NKHrFWzRZPbj4FfKait
-   nWd2fxYvxkxNqzPZPJ+jIqM5p4+EhR/Zn4LrdMyB5gwNzkhHDHW9LZ2OV
-   AvzF8ENp7ijhxXIY1u+3TrJc0Xb0s4mj0+KkX3/pqxlldR0KFc/qhHmCu
-   2Bfs2kKtH0lQfo/6zGCNSGEDloai6gtK21foAqj5U9inVAs/+gTMGfIRR
-   Q==;
-X-CSE-ConnectionGUID: XPnwlfU+TIqdgFuHdJ9Olw==
-X-CSE-MsgGUID: NQg6eszHQR+6lGHjDFK4Ng==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5884828"
+  bh=KetcL8fApxxteQP/GdnyEmvC4a4iCnGJDKLwT7c5o4g=;
+  b=Odo+7eWFzkFh/TWXHmwflbWsjnxNO7jeHf+ih6wH3stozwCxPvq725wk
+   Ri+xTEUxsLILYnP+U287mA4OPS57L7vlAFGrJoqA9MiRhSPmme0NN2Lk6
+   4HXq+hYKqAT3oTix9sruq0vUlbOTY/3PVuWGH9J244Q34kTwFeEd6CoGl
+   YQIDzBiFSI1i8tyAew/+cgfTirdqjMcrDOnaQFDs93DEYu9XyGHQ+tKjy
+   dGsBk6bEkcupmACAxWpSGYzajdAL21MNYDYkU878bT6JCXAglTtlhmnzt
+   XNGngmPoVEfrwTnFuLL97GdUzOtmWTA7IM2USgn6wq9eUsBT50ShvA4t0
+   w==;
+X-CSE-ConnectionGUID: 2GCQ9gDZQDqN4hOq/xheUQ==
+X-CSE-MsgGUID: 0A019yQMSmG8aDydqYPNfw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5943803"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5884828"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:24:25 -0800
-X-CSE-ConnectionGUID: Oz+Pv2U2S6+DjI1KGnixZg==
-X-CSE-MsgGUID: lHfgXc3ETEyKMCEAJkPvHw==
+   d="scan'208";a="5943803"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:26:59 -0800
+X-CSE-ConnectionGUID: JYRYZvoMSw6PaFkl3zQc5g==
+X-CSE-MsgGUID: ioYjA0hLQMqZriikroFvuQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15530645"
+   d="scan'208";a="15447222"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:24:23 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:24:15 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: platform-driver-x86@vger.kernel.org
-In-Reply-To: <20261207173255.1102803-2-u.kleine-koenig@baylibre.com>
-References: <20261207173255.1102803-2-u.kleine-koenig@baylibre.com>
-Subject: Re: [PATCH] platform/x86: dell-smo8800: Don't include
- <linux/mod_devicetable.h>
-Message-Id: <179690545802.7055.10289718125852394746.b4-ty@b4>
-Date: Thu, 10 Dec 2026 14:24:18 +0200
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ Mika Westerberg <mika.westerberg@linux.intel.com>, 
+ Andy Shevchenko <andy@kernel.org>, Ian Rogers <irogers@google.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261207202953.1293535-1-irogers@google.com>
+References: <20261207202953.1293535-1-irogers@google.com>
+Subject: Re: [PATCH v2 0/2] platform/x86: Set missing .owner = THIS_MODULE
+ in char device fops
+Message-Id: <179690545004.7055.6433876951167467446.b4-ty@b4>
+Date: Thu, 10 Dec 2026 14:24:10 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -81,18 +83,20 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Mon, 07 Dec 2026 18:32:55 +0100, Uwe Kleine-König wrote:
+On Mon, 07 Dec 2026 12:29:51 -0800, Ian Rogers wrote:
 
-> The consumers of drivers/platform/x86/dell/dell-smo8800-ids.h only need
-> two of the various *_device_id struct provided by
-> <linux/mod_devicetable.h>:
+> Set missing .owner = THIS_MODULE in the character device
+> file_operations for isst_if_common and intel_scu_ipcutil so both modules
+> stay pinned while their device nodes are open.
 > 
-> 	$ git grep -Eo "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|auxiliary_device_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device_id|css_device_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl_mc_device_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_id|i3c_device_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp_device_id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|mhi_device_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_device_id|pci_epf_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?device_id|rio_device_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_device_id|slim_device_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_device_id|tb_service_id|tee_client_device_id|typec_device_id|ulpi_device_id|usb_device_id|vchiq_device_id|vio_device_id|virtio_device_id|wmi_device_id|x86_(cpu|device)_id|zorro_device_id|cpu_feature)\>" $(git grep -l dell-smo8800-ids.h) drivers/platform/x86/dell/dell-smo8800-ids.h | sort -u
-> 	drivers/platform/x86/dell/dell-lis3lv02d.c:dmi_system_id
-> 	drivers/platform/x86/dell/dell-smo8800-ids.h:acpi_device_id
+> Found while auditing .owner fields for the __must_init effort queued in
+> driver-core-next for v7.5-rc1 [1]. An AI coding assistant helped audit
+> call sites and Fixes commits; build-tested as modules with LLVM=1
+> (x86_64 allmodconfig) and checkpatch --strict, not runtime-tested on
+> hardware.
 > 
 > [...]
 
@@ -107,8 +111,10 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/1] platform/x86: dell-smo8800: Don't include <linux/mod_devicetable.h>
-      commit: d840a1181c79ac0b919bdf6565999132583c4695
+[1/2] platform/x86: ISST: Set .owner = THIS_MODULE in isst_if_char_driver_ops
+      commit: bf349d2be0bd6a2626923dc09ba369d7ed3c50ed
+[2/2] platform/x86: intel_scu_ipcutil: Set .owner = THIS_MODULE in scu_ipc_fops
+      commit: 1dff0e80546056ac331d46ec9e065b07aec94ca4
 
 --
  i.
