@@ -1,79 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.250
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925582;
-	b=EHg2SYwc4N5ah1loQZ8gAW0eQz7JW0XSeqhX2g0WRbHnsO1fjFvi07tD8UvEdP5B29KG
-	 XYxDkC2/2r5bO17QrFMuxeH5R2hJHzPsbh+AnlvzS7Fc1MklIRmgxmOJELFIRgTW2bMJC
-	 GtpJrz+i2saLz2WXmW0dmbkDBtVhI17NXxigC4Ac9c2c3D13lCbmHgI/W0YvMD91UHDpX
-	 fNVZht16aV91EMRhRNqll90JgMbUNBQ07dkSblBVyXCAIuEZNr/AoXczwMck05KafDfDJ
-	 dE1vCe3U0tLtGyQu1nL9Je1iQq8GJxUlsDIbwawfQyZPJ5Dbxdj9cbEASo03Y1X2A4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925582;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=R7RDLxT8grDsM5TubaD9FWHaZ3Pb3P72lTBLaa/jDgg=;
-	b=H8DMBbMmvqHon2bWlp7edQXFz+qgNcltY7BePhuF6G/qRUCrTuprwfrb+73fbYTEUsGC
-	 3fyR8nWZEHiNKFdQCKlrCHIdlsLOULFcu6pxp7u9LOuIMPKfm45gxV0ux8sYrIpK5T3q2
-	 hexjMnlt8VVbvWQnqsNREJjVOCR4a+1rblpZf0xyIBiYYzxVC2OIydP9k2QZmzSBTReqa
-	 42hmfpIbqHkQdtVgFXgDi3HH/e1VQR9a7CLI3nNS5Zuzfndak12fG2+qZpXUF4y7K7wBi
-	 +hE/9Ly8R8hLyh5tCZWQsoqXlf9jdeSEYRCVKbapnKRmUmJvkOIJfn8ZO4F2pd8uz6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JUnwSpN6;
-	arc=none smtp.remote-ip=95.215.58.250
-Received: from mta1.migadu.com (out-250.mta1.migadu.com [95.215.58.250])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796927196;
+	b=DrFs5nWmMoiw8H+BRHtwX38R2wGa0TemR3hPmKQh4usc8f2NlDHVnA6oWhCruOqDub4I
+	 B05gTJenVW1qlW6Vy6JHUyfRyEiMF1IjWAkri2jUSfm+nqrclDwWJXquIjflBeLM7qf2l
+	 cFpNn3eVx5JutMNzZul7ikthPuAYjcQNvr4rqfl8+uG30HQA2jcDulCCnXdeISNbFV4Ps
+	 en3942CA5wVRQxIq2h+D4YprVQ+cMLhtKDVPPF3wmD1cnf8sHVP6UYfBNaIX9/JoG0f2h
+	 O0D9Qdo8urGo/Toa//HQdiJppDCvgDKUDsmJA2FkcbKpXu+5SmzeT4roiT0JLl/wapw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927196;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=NW8MRTVIVPz8JrPPNWxKX8JzryZWkXyLdV9etuL1itI=;
+	b=bSST+8nGD7U9+370+wZ4IhswyS/RAhV3+7CEY9OhxZcp/ziOeqaVyj3Q8PVR+oBl2xDv
+	 wHUBnJNuswLbkXasNkFXDKGmRTl+rOtZosFP1vO2A7xx58sOtKUQU8uKb7OfPTmRsZRTP
+	 /UQD5xn2XnFg1XBM6Jim8RpqGuSTf2aWJGH4YoPr0xrkVWr/9CUUFEW5vSGPlQYQK4k05
+	 RL78lvI3ktV8R3WePFURXkv5s58MvtZ45nwy7aAZtAEqE9eNIrqYOM5oVScEi1tMd/cnN
+	 UdwCdELmE08knSlEb3W5PKw5A2ObwaFOhxQDMx96bvIaDVkM8RLknPJS0Cv0Ho/2xhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=SV7+PJdp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFEF760A2622
-	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 17:59:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFEF760A2622
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B169606A329
+	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 18:26:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B169606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JUnwSpN6
-X-Envelope-To: platform-driver-x86@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=20mhnqFcjxuK3aQvbRhaf1lAftJirzg2YJQ2zCAKp9Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796925580; v=1; x=1797530380;
- b=JUnwSpN64LNu2+eFBVWJx5GWHoU5wCobw/dD93o23uwPhEDsP8IOUgAX8O66HKrdHtD+zYhC
- lRsEq2DND7W5KXakHMzykV4itDvxLH8Eo4tY/UuH8ISMdifwLC5tn1kqbgLMHvTX2szrBLMl3tv
- wyy+hZHyaS/TphkuPNR5hrMI=
-X-Envelope-To: platform-driver-x86@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f43996277c309e9f;
-	Thu, 10 Dec 2026 17:59:25 +0000
-X-Mizu-Trace-ID: f43996277c309e9f
-X-Migadu-Flow: FLOW_OUT
-From: Denis Benato <denis.benato@linux.dev>
-To: linux-kernel@vger.kernel.org
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	"Benjamin Tissoires" <bentiss@kernel.org>,
-	"Jiri Kosina" <jikos@kernel.org>,
-	"Luke D . Jones" <luke@ljones.dev>,
-	"Mateusz Schwartz" <matthew.schwartz@linux.dev>,
-	"Denis Benato" <benato.denis96@gmail.com>,
-	"Jonathan LoBue" <jlobue10@gmail.com>,
-	"Khamunetri Clark" <khamunetriclark@gmail.com>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	"Joshua Leivenzon" <hacker1024@users.sourceforge.net>,
-	"Nathan Chancellor" <nathan@kernel.org>,
-	=?UTF-8?q?Rebecca=20Mara=20M=C3=BCller?= <rebecca.mara@posteo.de>,
-	"Ivan Levchenko" <me@livan.pro>,
-	"Corentin Chary" <corentin.chary@gmail.com>,
-	"Hans de Goede" <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v17 19/19] MAINTAINERS: add maintainer for the ASUS HID driver
-Date: Thu, 10 Dec 2026 17:58:58 +0000
-Message-ID: <20261210175858.68422-20-denis.benato@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210175858.68422-1-denis.benato@linux.dev>
-References: <20261210175858.68422-1-denis.benato@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=SV7+PJdp
+ARC-Seal: i=1; a=rsa-sha256; t=1796927190; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=TM2vk+TbSnJIbh0zyu1GEkTflaURLV4K7/wT/qpiktlX8jHFjzYDuvmhns1X7RcMktLOkQeZUyW5ZnYU8viDPjo2JTj9xijwI2ShYoBLcsoNVktl5de8wOOLit8u60RAal438JvJZTn7sT0V+LdC7/9s7qKH811JJpeKb3zdrRE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796927190; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=NW8MRTVIVPz8JrPPNWxKX8JzryZWkXyLdV9etuL1itI=; 
+	b=nhD0eQLmI9XSzrHdh3hmMVGmFOdBjovtoz4X3fwOXwLdoXxJclBTK5Ju6X2OrukpiVKDBzG0K7//zP3Zz5tf5dA26A/HAkzLb3lhFA3Bb/DrFzaUR7qn5B5bvwgfiN2XV45YQHpofpKUgowGkN+zcluPCTsIY3lyd5FRuT19HOI=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=SV7+PJdpZuU5U/gRI14WQnf4UPLHrhrXSHg/I9i3g70XTzkwchPpcaP5Io0ha79y0S4cjg5qs9gzTqsmZDnmpyVtABfODwax2ba/uM9uDe+x28mPNL7garAUdVJ6Jaak42YyrazR5Q+joNxtkT9TNCRID0KnlO7MHwMo8m7bJVqVB9NnuRJYB1ncQ1flaOPxUzGIZmG8sX4thFrjzTeosX9wbFqcNwmpdasgdGciCpesvbnch99VL9tXWji0m7U6qpQZoMN/ZN6cnz6vOh52tTJ96pYC9iqboT8iez4eSUxW5Xs8Kht8HFugi8Yb60Iu6M+Ce80dkoIJOgObwrzP4w==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=NW8MRTVIVPz8JrPPNWxKX8JzryZWkXyLdV9etuL1itI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796927188570518.6349932302451;
+	Thu, 10 Dec 2026 10:26:28 -0800 (PST)
+Message-ID: <58fc1c5fd0f9163806ac1ddb5e2cffbedb8fb2a6.camel@rong.moe>
+Subject: Re: lenovo-wmi-capdata: capdata00 dropped on IdeaPad Slim 5 14IMH9
+ (_WDG over-reports instances)
+From: Rong Zhang <i@rong.moe>
+To: James Reilly <jreilly112@gmail.com>, platform-driver-x86@vger.kernel.org
+Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com
+In-Reply-To: <CAHyRJFxQjGGDqEzS8yXUMMiyDvP4F1atWgEsgdouGBc6PaCJQA@mail.gmail.com>
+References: 
+	<CAHyRJFxQjGGDqEzS8yXUMMiyDvP4F1atWgEsgdouGBc6PaCJQA@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 02:21:23 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,37 +68,84 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-I already maintain the ASUS drivers in platform/x86, know these
-devices well, have contributed in reviewing and bugfixing and have a
-lot more work pending so I volunteer on helping making this driver
-better: give hid-asus.c and its sysfs ABI file a dedicated entry
-and list me as its maintainer.
+Hi James,
 
-Signed-off-by: Denis Benato <denis.benato@linux.dev>
----
- MAINTAINERS | 7 +++++++
- 1 file changed, 7 insertions(+)
+On Tue, 2026-12-08 at 22:11 -0500, James Reilly wrote:
+> Hi,
+>=20
+> On an IdeaPad Slim 5 14IMH9 (83DA, BIOS N7CN35WW 12/16/2025, kernel
+> 7.3.7) lenovo_wmi_capdata fails to register capdata00 at every boot:
+>=20
+> ACPI Error: Aborting method \_SB.WMI5.GCD0 due to previous error
+> (AE_AML_PACKAGE_LIMIT) (20260408/psparse-543)
+> ACPI Error: Aborting method \_SB.WMI5.WQB0 due to previous error
+> (AE_AML_PACKAGE_LIMIT) (20260408/psparse-543)
+> lenovo_wmi_capdata 362A3AFE-3D96-4665-8530-96DAD5BB300E-14: failed to
+> register LENOVO_CAPABILITY_DATA_00: -19
+>=20
+> and, earlier in boot:
+>=20
+> wmi_bus wmi_bus-PNP0C14:05: [Firmware Bug]: WQB1 data block query control
+> method not found
+> wmi_bus wmi_bus-PNP0C14:05: [Firmware Bug]: WQB2 data block query control
+> method not found
+>=20
+> The cause is in the firmware. \_SB.WMI5._WDG declares:
+>=20
+> 362A3AFE-3D96-4665-8530-96DAD5BB300E "B0" 36 instances
+> 7A8F5407-CB67-4D6E-B547-39B3BE018154 "B1" 55 instances
+> 91433B17-B7B7-4640-BB40-34C67349FBEC "B2" 36 instances
+>=20
+> but WMI5 defines only WQB0 (no WQB1/WQB2), and WQB0 is GCD0, which
+> indexes a package that holds just three entries:
+>=20
+> Name (CD00, Package (0x03)
+> {
+> Package (0x03) { 0x00020000, 0x07, One },
+> Package (0x03) { 0x001C0001, 0x05, One },
+> Package (0x03) { 0x001C0002, 0x05, One }
+> })
+> Method (GCD0, 1, NotSerialized)
+> {
+> Local0 =3D DerefOf (CD00 [ToInteger (Arg0)])
+> ...
+> }
+>=20
+> So instances 0-2 of capdata00 are valid and the query for instance 3
+> aborts with AE_AML_PACKAGE_LIMIT. Reading the current driver
+> (drivers/platform/x86/lenovo/wmi-capdata.c in mainline),
+> __lwmi_cd_cache() treats any error other than -ENODATA from
+> wmidev_query_block() as fatal for the whole block and stubs the device,
+> so the three valid entries are discarded along with the 33 bogus ones.
+> On 7.3.7 this shows up as the -19 above.
+>=20
+> Would it be reasonable to keep what was read before the first failing
+> instance, i.e. treat a query failure after at least one valid item like
+> the end of the list (truncate the count) rather than stubbing the whole
+> block? I'm happy to test a patch on this machine.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 8eaabe2747c5..3db68f13f347 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4316,6 +4316,13 @@ L:	linux-hwmon@vger.kernel.org
- S:	Maintained
- F:	drivers/hwmon/asus-ec-sensors.c
- 
-+ASUS HID DRIVER
-+M:	Denis Benato <denis.benato@linux.dev>
-+L:	linux-input@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/ABI/testing/sysfs-driver-hid-asus
-+F:	drivers/hid/hid-asus.c
-+
- ASUS NOTEBOOKS AND EEEPC ACPI/WMI EXTRAS DRIVERS
- M:	Corentin Chary <corentin.chary@gmail.com>
- M:	Luke D. Jones <luke@ljones.dev>
--- 
-2.47.3
+I don't think this is a good idea. The three entries look like forgotten
+pieces. After all, such a mismatch of instance count usually came from
+the process when the firmware team tried to stub something. If they
+couldn't stub something properly, it's very likely that the leftover
+things can't work properly, too. Moreover, no driver uses the three
+entries.
 
+I believe the current behavior in mainline is the best thing we can do
+for such faulty devices.
+
+Thanks,
+Rong
+
+>=20
+> The DSDT is available if useful. Everything else Lenovo-specific works
+> here: platform_profile offers low-power/balanced/performance, and
+> ideapad_laptop, lenovo_wmi_other and the hotkey utilities driver bind.
+> I couldn't search lore before sending (the archive refused my client),
+> so apologies if this is already known.
+>=20
+> Thanks,
+> James
