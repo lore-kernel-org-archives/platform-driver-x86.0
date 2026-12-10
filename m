@@ -1,68 +1,156 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868230;
-	b=YasRmVxjMXFN9s0EB3IVr38gTHQQXcmURpSej2ezYqSBV6nrkv9+eMi91wMJ2eT8vKwE
-	 bIAU4KWnzD5jNx1Uyex3xIqjQWOdIzt6Vn2t4+VIrLkLQ8UnGvc5+3X7lAR/I045Js5Ig
-	 4BzvLCRt34w/mnknttlpUeLwOQ+VNTlxso9Y8IQ9MLf5aFZ6E851X4uOU3cNCbFt0iZX6
-	 P7FWyT9weuTw6yw5ug5o9nkMVAfp1Co03FtBqmiaP+Pr7ocQ3sJyI05L/LYrR9o1Bo2sy
-	 8PQKvwYz8x4CLqO+bNoaJcHhB49qVEXyVc+cekwuMz9MNaXlNMvLX9/uwcDFxSModZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868230;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=BZ2Fkv+qTVgVrUH3M80IEiS3gzQIqzGsbakEsmqzCZ8=;
-	b=5KqLMBLe4MM9punaTP5nPq9euh0eGzczz9I4x6iAAlCJR1q7Vea5hot0Yi9iGig5WU8k
-	 0akU0eTU1ywo3DI7k1cGIydQfDbP3IxwYTdYUUoPfzmL5EHujt4jgrybcV5Z0avY9ydmT
-	 k3rd0QPg6p3J6pBU9F0Vmax73Xegq7nqz9PMk68IBLkk20ev4ifh56bBb+dmZOCPqliPj
-	 Ca7RWA0qXMyOfWZj121bIi+B1dCeXt2H3XJ8A9/Kdm7bmFD1akDHJc3rNd6gte4+JlkKB
-	 L5v42LzMBch9PK4rCoPaJvhY3COlDBzv0L7CjNSMgTJ6S7C4qAI/7sPeJv+Cpo2rO+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nRgsXzYQ;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796868371;
+	b=W3QUq5B5ier0YItkboLEb/KW+/80y4mD2S5JBMLh74Bgh8ko5xpWvosi72jRxj5ZrAJw
+	 TyikgJa6dQSxQ6yJtdfd/+DMQf6gwwsR6v38KgBiKNSHawlF4zdYl2JpFURun+ceV2yL5
+	 69ozZVGuIdzkcDUvUyNH4xrH+OiLyzibPZYcLPcLxUxj3otyoBljrBrb/1kvj2LZ75IZv
+	 IqLqBk8z/WIeTRnitR2QERCaR/1c3DFAhxdsvmNPn7EwyX9rM3coG3pKHf4CEVxLRgqc0
+	 NbfBR7fENxqmWYlNNRxs5UMpFZQBte/EbaPIoV91OMt5kn9lRUt4mstZeAwOEsUNS2w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868371;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6x2SZycUZUmfnSWH3EFocjn3VrynKbKtNrX1CxkNgAg=;
+	b=2CMpwVy/cNngnI6soaKIPJA4p3MA05+YTsjwp4VYKECrLKnJb1Q5/dtXoAVMn+QJqX8v
+	 dCWmm8oILvp4HBxKQURRXezZNADzwTxr7D06T2bBRK6SlY+BkZ7jTq9/2Xlwrs+W8Ptky
+	 7VvGNC17yn7y3m7Eu5794hvHu8leRuhgAiAANoo+pD/7fj1ilnHDVCIGsL9R9MZHK72kx
+	 yMIZdmPyOm4QbPl58essWfy1/uDVLdpuXiSrrmWIEDESrUs+xiMh4k1bl3em6HcsF0VEC
+	 9Qe2G0u7QiywHU/xaQT/Hob+csOoCehWCJ2Hq6N+pH6t65KrQobWYVNVY9vQn+RMMqA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=C5MQ9paU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.51
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010051.outbound.protection.outlook.com [52.101.193.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924B0606A31A;
-	Thu, 10 Dec 2026 02:03:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 924B0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52834606A323;
+	Thu, 10 Dec 2026 02:06:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52834606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nRgsXzYQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796868230; x=1828404230;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=BZ2Fkv+qTVgVrUH3M80IEiS3gzQIqzGsbakEsmqzCZ8=;
-  b=nRgsXzYQOK8E6022bT7BhEwx/2bD5z9dtcY9ZcMIaGvLaad/QEHi//7e
-   f+zzarynA/8MlhS1UbMBzsDy8294/lwKqdwjqjn5WYlcqPTEeLa+/pPLx
-   lXz6XRGk9E0ZBWnDoAJ6bg5PADuOJ8tThayZfyL4n7FpcA4deNZhyQPUD
-   wos81beIBHzfSznNKB40B9bOGnSjxvgKvENuFb2MfMTyf/pDSyRm2ASYL
-   T8+pQd5OTTPGICUGy2P5ZCnnpVfsk5A+a709SP/zgoqq8tm8bxfax4PPK
-   e5cT38ugNyJhh7Yi6VxlZmzBtOwGL8ZQHu7Ca5VTtiJn+Bw6vhubob7QM
-   w==;
-X-CSE-ConnectionGUID: sbWsI96vSGyLNxmEG1JBOw==
-X-CSE-MsgGUID: UwyQ03tQSLKv1YFyyqzrOg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5759045"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5759045"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 18:03:49 -0800
-X-CSE-ConnectionGUID: fPM6STNhTYyDksY+QQLtZw==
-X-CSE-MsgGUID: 5FZmpklvTUyOs/DOa0JMJw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15412954"
-Received: from xpardee-mobl.amr.corp.intel.com (HELO [10.246.157.15]) ([10.246.157.15])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 18:03:48 -0800
-Message-ID: <02eaf71c-129e-413c-ba1d-058af1454233@linux.intel.com>
-Date: Wed, 9 Dec 2026 18:03:47 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=C5MQ9paU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lPlvkEh4xh2FMrhUS7h94zcupvEF/7PbH1b28P/G2tyzt1XpLz5xx4FhOwmXMImaQ9CTc7Ajto6yrbgDssLsf1f9VjGP9sg/4/ydB/k7jTkcQngdGHJm4oR+rm487DYQvVAriQ6jnVLslZu6//TzXdkSC4+9ghslzTKzp597pFgWgvdJRM3GXByl407V392GWBsSc2rKGkP6+Ch/wyeIioe6if8euQzXw899Dj4UHlmNjmkoBoAVYTKrmQHJEByWgHgxEiCp10FmRw2P5SVGt2n/LXkaWA1gcogKZR7iL38y2UsbvoHbcjcO5nuRu2PUIQngQDbrQseX+L8QXLBsPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6x2SZycUZUmfnSWH3EFocjn3VrynKbKtNrX1CxkNgAg=;
+ b=OJlzknWjoX+U0SLhFveYOULYXI2FAtRNAWizqhyjx1PCjdbsG7lANfW+PT2OlzDbeKzHooqoVZ+xcjtdl4SmmlxmKO8+Qqc7MyYtjWYlJNR6O/yZxQ0BlEQQfKexPRAa0y0zAi2T73xsWtv0SgIkmzwRXWjRuYqin8HteWReoq0i/iRl8WcYEDax1wsOnV1scXbRfEPUFMppu2fbSR6nGgZggvaY7Zxqa91G1dxwF7lBYZmsaFK9X5xupasphGSgXkG3OrJ6tG/3+bCxazmbIZCwwOw9SmvxtvfDjYDoxQPxz6gv3xB3t8pys9zrQVXM7rXq7fuMXksPEV41soFSjQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6x2SZycUZUmfnSWH3EFocjn3VrynKbKtNrX1CxkNgAg=;
+ b=C5MQ9paUE/rt012rYL+jK6JaHY6WU5siR7nAUNA+CPfnUOsFrl7pP41TpvtGCgUW6FzYA5mOWEE/tIrTHGdhenPKewN+7E3paWpTor/O39xUJ2iF/Dj30Z2xsYpcIPKvghrtfNGSa5bpbeLhhleFvAJ4CTiiVXk9bFOTJK/8Q63ZkW3Jf6D8hNdQVdKKJRmCx5lRR11KGqJdLmIZRXzNjP/zlJTEteSSyl8G3IdleJd2F5HvCF4ocW56pfweuvLoUp5uCpchcNl4CqeFt5f1LQ8gsw5sm4rvrtssYltDCaB9ng94XGOvCSTM7DkrS7DPBUMX1OXas6S0gvgnCIrHmw==
+Received: from DSVPR12MB664020.namprd12.prod.outlook.com (2603:10b6:8:3e5::8)
+ by CY1PR12MB9699.namprd12.prod.outlook.com (2603:10b6:930:108::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 02:06:07 +0000
+Received: from DSVPR12MB664020.namprd12.prod.outlook.com
+ ([fe80::76b4:63e0:3d27:bacf]) by DSVPR12MB664020.namprd12.prod.outlook.com
+ ([fe80::76b4:63e0:3d27:bacf%4]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
+ 02:06:07 +0000
+From: Daniel Dadap <ddadap@nvidia.com>
+To: Denis Benato <denis.benato@linux.dev>
+CC: Rafael J Wysocki <rafael@kernel.org>, Hans de Goede <hansg@kernel.org>,
+	=?utf-8?B?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>,
+	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
+	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+	Armin Wolf <W_Armin@gmx.de>, Luke D Jones <luke@ljones.dev>,
+	=?utf-8?B?UmljY2FyZG8gWmFuZ2jDrQ==?= <riccardo.z.dev@gmail.com>
+Subject: Re: [PATCH] ACPI: video: Add quirk for improper dynamic backlight
+ source reporting
+Thread-Topic: [PATCH] ACPI: video: Add quirk for improper dynamic backlight
+ source reporting
+Thread-Index: AQHdhtinoqkQxOQpVk2oaJR3XauimrdVWz4AgAAtGgI=
+Date: Thu, 10 Dec 2026 02:06:07 +0000
+Message-ID: <0A921FCD-4CDF-4A9D-A80B-E14F34FE7654@nvidia.com>
+References:
+ <CAMnz_-D1tuK1th52nOUDX0FCF6dpzuXAbaacmVAtviMf5-NhiA@mail.gmail.com>
+ <20261208055336.462758-1-ddadap@nvidia.com>
+ <3cd277a2-1617-44ce-ac37-49f97243b661@linux.dev>
+In-Reply-To: <3cd277a2-1617-44ce-ac37-49f97243b661@linux.dev>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DSVPR12MB664020:EE_|CY1PR12MB9699:EE_
+x-ms-office365-filtering-correlation-id: 61a57890-7b22-4e68-9451-08df5662275b
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|4143699003|11063799006|18002099003|22082099003|10067099003|56012099006|261021123027099003|261026121527099003|261028144727099003|261026140227099003|261022105027099003|38070700021;
+x-microsoft-antispam-message-info:
+ g5Cv4IcstreKUWwpSTFdwCg49kZVhQU9kr/uswBU0pMbQv9rwKfNG2su3k1cJGEcz1+baRfsICpVwDmAt0g+FalC4C2Hb4xnaLvhNJnWTUbVPH96llPnYq9uIByZno/T/2aFNbG152YYthqyhbmZPWqkOB8cvULw03bsTjCRXvZUCcNOWCt1MXZ1PsLAASMpJnGqkbHA7C4DYUl9NNObr0NP1mCtWwD6KTNgQSqugEEsBASWSczamf3mXXUYDNdjxaiGO4iohYWueS53iTlOlQFEsKXYqDcHavcNXoaoH8MEuJnNuCtDiu643sPjTKYzHaiRlyae7+3GcNbgUmp5sHEU/tjwu1+akFI5XC1esCtUMl7qV8s3kMURcO1d7IPIhBvHN41CLGs/qyyQMQBMO9tOtkF/af0iK7EA8SCkdIjF+wKxn2K+4t8NVSIOAkLynV8X6cMurpYWxUJGPV1W8ul1Mlsb2nHpdh+IPmdn1aUmtWZ7nel/AoD/OzUVae2loa1OjkoKYxtabR/wvBcnCNEA4kO/W4cabgf+PUrFo+u9VMAM6itIjYibUjQK5suR6MTJiVBReINQ96YsJJAApJB5sx1VuliN9MXZ8aDvfE9XLpsRgh/eG6cCDTX5pGgY1Lgk8uiLGaBfxnkarcykKKw493zs4N9X2y+4BKkoeLe1fP0DmBmuz7bLuNgi00NuH5+R8QfAE39zfRANKVftY74ABvTTRNCaqPNmXoDiTV0=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DSVPR12MB664020.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(4143699003)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006)(261021123027099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022105027099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?NGdORkd2dVE1RzdEVkV6N1o0b2wvU1k1YUdHdWVTL2FUbVVrS0FueWRoaXAz?=
+ =?utf-8?B?ZWxUQnlVRkNaa2RpTnNoT2JmbVhsRG5KUURPOGlFeHgyd0VMM3FKc25KNTZ1?=
+ =?utf-8?B?YURIWnlZVUNLbFQrYU80eWhVais4MldtK1NjdFMwLzBiclBwRWNkSlNUWXRC?=
+ =?utf-8?B?eHE5Nk0zbDVkUHphbHh6K2ZVem1oNGlNRUhnQWFhYUpOK2ptRURSUjZuUkdi?=
+ =?utf-8?B?OFhFaHdYb3VpdDFxY1lqb1VpQlBVTHdDektEbGl1bXZDcEUxL1psMUNHa1VO?=
+ =?utf-8?B?WnN4SUxNNGE3bTNzNjNodmJhYmxpK0N1Wjl2WjNvYkN3a2FCZmpKRi9WZUR1?=
+ =?utf-8?B?SHdYNDdNcU9NTUhJYXhGbzFjaUhIa0dSM0t6c0I3aldoSUtqQ3NabFpIT0xs?=
+ =?utf-8?B?WE85QTJPbkVYWDJCbG1kSXcxNlVScTVXTVovdWZNK2piTWZ5Z0RWVk5Bamww?=
+ =?utf-8?B?cmxaRjRMYlZ5bENZL2lObjArSjVnckoySXZUcWlReUVMUzYwR21pUGRaWXdQ?=
+ =?utf-8?B?Y25Ib01kaDFXaG55SFBySEVNbnFnMTl5Q1I2a012WUxzS3c2MTRwQXBDWDNY?=
+ =?utf-8?B?VUdYeXdpRW1xTEo0aXZCeThaUE5NVmxuV29BR0ZEbGZFbmt4SWdpRUlhMlpC?=
+ =?utf-8?B?MUo4ZlFPSEtlS2MxUitSb0d5U0lobHVBQmkxTVBNSENOa25xR1FGQzV3NS85?=
+ =?utf-8?B?Y0ROZ25ySFRsWnB3OXVaTVNxcDM2WXR3RktqdzBUSW5uR1pieVp6NGJobXI1?=
+ =?utf-8?B?andxOUQyNk9OZW9ENTFtZlRleHVSM25nLzZ1MUpuWU9BT1dFWUw3TUlub0x3?=
+ =?utf-8?B?WXdVTGI5SS9Fa2YzNUZVMWt3bHgxL1IyNTV2ajVObGZESnlEQ2UrNEdiZ2xq?=
+ =?utf-8?B?NkNkdnZnK2dDb2d3dElEdlFleEVIVFZoVEdPY01wdFFWVzNnNDN1M2FxTWJa?=
+ =?utf-8?B?VmdyN3l3R2YzdTkwVE5oM0xTZjNZemRscFVQV1lmL0syK3BISk5ubi9SRzZ2?=
+ =?utf-8?B?MDQ3QTZtdERnUy8yWXp6RjFLWTliMHBoS1ppTUZqcGZwYVZFSHVzTk9XeWpy?=
+ =?utf-8?B?Z0hjK2dobVBwV1F6blBJb3pzYlFvMUVWeHRMVE9uS3Zac21PZVJJV3VTNCtv?=
+ =?utf-8?B?bWNCNWtZSDF3UEhjZGRabVJRaXZXUFpWNlBVZXg5MmlHQ2xOMGFLRG0zaEc2?=
+ =?utf-8?B?eGRoS0cweUVhNkVFeDdIRC9hZTR2bFFRZEFteGFwZXFBa0paUXVKUWNaaDBV?=
+ =?utf-8?B?MTN5NVNUdU03dGJGZERpVnNRWkNBTVR1bGtTUlgyTlUzYkIxdit2N2o2ZGVy?=
+ =?utf-8?B?L2RUNFdBdW5mNlcvK0MzQ3hUaFd4OVdwSTZhUGp5cFN4TWE2WFFMT0I5VUpH?=
+ =?utf-8?B?L0FROER4RExGZWtiRFZJbHh5dFliWmN3em1jekpDdE81aUp2TGNydkN6N0VK?=
+ =?utf-8?B?NGhnWEZlbS9ESUEySzhXQkU3bS9sM3dSOStER2lKMFB1WXBiL2tVOGlnQnlC?=
+ =?utf-8?B?REl2UDRkK0NvQzZFZytXRmpSWnBqamJIZzJYeDFyN1R3L1NZMnNkVW9QaWNx?=
+ =?utf-8?B?VnVOUXk2MHFYUHRORTdlSDFPSHoxaWpxM05zdnRJWitLcFhsbzdIR0NvYVJF?=
+ =?utf-8?B?STJHZzF0MEVmeTZMSEJQbGxNKzliTGhkc3I1UHFNaDZZdWdONG9XeVVmd3NK?=
+ =?utf-8?B?QUI3ZlFnMWlXcjVmMnN2blY1TUlZc1F1SWlua2M4aG9Gak5NUXV5Z3puZUhi?=
+ =?utf-8?B?b0NFTE5yMkc3UFpvbnVFZWkxSWwrc2NXT1g3Y2tPbm51c1BMRGF0S2pMMFJu?=
+ =?utf-8?B?dzFwM3RYZUpzbW5sWnlla1k1a3N2NlAxWUJaL05aL2E5a29Wb2lFeXJ2bUF5?=
+ =?utf-8?B?Vi9QTzNuQ0x1WFUrbjdrelZpakJaamJxcVpkVWxwS3JzTGgzSHNMcXpZdGw4?=
+ =?utf-8?B?d1RHVEl5YVpOQlVibTZNZ09yZU55T3BMMHlHRFZwOW5yRGxndFN4TUpTN2RM?=
+ =?utf-8?B?MFkvb3p0N05KRXVueXlsWE1DRERTMVNyWmZLN2lnRUJvYnVvdHZndnVOZTVB?=
+ =?utf-8?B?dk5JZGpiSGZkWWI1WHlYYm1iQ1N4WWRwaFN3eHhBWDZYelM2aWZxOTRFei9I?=
+ =?utf-8?B?citPU2pkY09MeTMyK25NZlBEUGc5dHJlRDQwRHQvQWpFWTZrYlpNMnlFNWlY?=
+ =?utf-8?B?OVJOOGJmZm13ZjI5SzZkTnMxajBWM1hoZ1hTNFFzbzFQN2VseTVEaTFwdmZq?=
+ =?utf-8?B?QmVON3pINnVaeGxEckpZVEkrWEIxYXNkcjBscS9ERDNjbzhTRSszUEh1N0FP?=
+ =?utf-8?Q?g56w2iLGxBP0V91esU?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -72,114 +160,32 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] platform/x86/intel/pmc: Add Sunrise Point-H support
-To: Daniel Betz <dnlbtz@gmail.com>,
- Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- Angel Lindo <angellindo@gmail.com>
-References: <20261208213810.562280-1-dnlbtz@gmail.com>
-Content-Language: en-US
-From: Xi Pardee <xi.pardee@linux.intel.com>
-In-Reply-To: <20261208213810.562280-1-dnlbtz@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DSVPR12MB664020.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 61a57890-7b22-4e68-9451-08df5662275b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 02:06:07.6978
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: dWczha6VDURfxu4VJUKZbxexGEhhUxDhPL6FmLW11jk+SyDKsIPorUoD9s3uDUEudgo4WAvv0Ycl9ZbXOZmEoQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY1PR12MB9699
 
-Thanks Daniel and Angel for sorting this out, and for the thorough 
-testing. This addresses my earlier comments.
-
-Reviewed-by: Xi Pardee xi.pardee@linux.intel.com
-
-On 12/8/2026 1:38 PM, Daniel Betz wrote:
-> From: Angel Lindo <angellindo@gmail.com>
->
-> spt_core_init() decides between the Sunrise Point and Cannon Point
-> register maps by looking for the Sunrise Point PMC PCI device, but only
-> the SPT-LP ID (0x9d21) is listed. On Skylake-H/Kaby Lake-H systems with
-> a Sunrise Point-H PCH (PMC 8086:a121), pci_dev_present() fails and the
-> driver takes the Coffee Lake path, using cnp_pmc_dev. That map does not
-> describe this PCH, so the debugfs output is wrong.
->
-> Seen on a MacBookPro14,3 (i7-7820HQ, PCH-H, PMC 8086:a121). With the
-> stock driver, ltr_show lists Cannon Point IP names (SOUTHPORT_A, CNV,
-> EVA, ...) and every entry reads RAW 0xffffffff. I was debugging why
-> the package never goes deeper than PC3 on this machine, and without a
-> working PMC map there is no way to see which PCH IP blocks it.
->
-> Add the SPT-H PMC ID to spt_pmc_pci_id[] so these systems use the
-> Sunrise Point map.
->
-> The PFEAR map is reused from SPT-LP as is. SPT-H has two more PCIe
-> controllers (SPD and SPE) which spt_pfear_map does not cover, so
-> pch_ip_power_gating_status is incomplete for them. Bits 13 and 21 are
-> RSVD in the SPT map but SPD/SPE in the Cannon Point map; without
-> documentation for PCH-H the map is left unchanged.
->
-> Tested on MacBookPro14,3 (Apple firmware 529.140.2.0.0), kernel 7.2.5,
-> with the module built with this ID:
-> - ltr_show lists the Sunrise Point IP names, and the values match a
->    direct read of the PWRMBASE registers through /dev/mem bit for bit.
-> - pch_ip_power_gating_status follows device state: LPSS reads On while
->    the Bluetooth UART (00:1e.0) is bound and turns Off once it is
->    unbound and the UART enters D3hot.
-> - No warnings on load.
-> - slp_s0_residency_usec reads 0 on this machine.
->
-> Also tested on a second MacBookPro14,3, kernel 7.3.6: ltr_show,
-> pch_ip_power_gating_status and slp_s0_residency_usec match the
-> PWRMBASE registers read through /dev/mem; ltr_ignore and ltr_restore
-> set and clear the IP's bit in LTR_IGNORE at 0x30c; after a hibernation
-> the module is still loaded and LTR_IGNORE reads as before it.
->
-> Assisted-by: claude-opus-5-5
-> Signed-off-by: Angel Lindo <angellindo@gmail.com>
-> [Daniel: dropped the Fixes tag, stated that the PFEAR map does not
->   cover SPD and SPE, added the tests on a second machine]
-> Signed-off-by: Daniel Betz <dnlbtz@gmail.com>
-> ---
-> Changes in v2 (Daniel Betz):
-> - Dropped the Fixes tag.
-> - Stated that the PFEAR map does not cover SPD and SPE.
-> - Added the tests on a second MacBookPro14,3.
->
-> I sent a patch for the same bug on 2026-12-05 without having seen
-> Angel's v1, and Xi asked us to coordinate. Since Angel's v1 got its
-> review on 2026-11-16 and no v2 yet, this is his patch with Xi's
-> comments applied, Angel kept as author. This replaces my patch. Its
-> Union Point ID (0xa2a1) is left out until someone can test it on a
-> 200 series system. Angel, if you would rather send v2 yourself, say
-> so and I'll withdraw this one.
->
-> v1 (Angel): https://lore.kernel.org/all/20261005-intel-pmc-spt-h-v1-1-78c98e4f4620@gmail.com/
-> my patch: https://lore.kernel.org/all/CAH5ZuK96PB4dwHxHLKGA8xxL9tT_0Jr3=LuVfjWpVXK+Y_gV2Q@mail.gmail.com/
->
->   drivers/platform/x86/intel/pmc/core.h | 1 +
->   drivers/platform/x86/intel/pmc/spt.c  | 1 +
->   2 files changed, 2 insertions(+)
->
-> diff --git a/drivers/platform/x86/intel/pmc/core.h b/drivers/platform/x86/intel/pmc/core.h
-> index e55164e58..7d3c4318c 100644
-> --- a/drivers/platform/x86/intel/pmc/core.h
-> +++ b/drivers/platform/x86/intel/pmc/core.h
-> @@ -36,6 +36,7 @@ DEFINE_FREE(pmc_acpi_free, void *, if (_T) ACPI_FREE(_T))
->   
->   /* Sunrise Point Power Management Controller PCI Device ID */
->   #define SPT_PMC_PCI_DEVICE_ID			0x9d21
-> +#define SPT_H_PMC_PCI_DEVICE_ID			0xa121
->   #define SPT_PMC_BASE_ADDR_OFFSET		0x48
->   #define SPT_PMC_SLP_S0_RES_COUNTER_OFFSET	0x13c
->   #define SPT_PMC_PM_CFG_OFFSET			0x18
-> diff --git a/drivers/platform/x86/intel/pmc/spt.c b/drivers/platform/x86/intel/pmc/spt.c
-> index b50534aa2..5c4b8d536 100644
-> --- a/drivers/platform/x86/intel/pmc/spt.c
-> +++ b/drivers/platform/x86/intel/pmc/spt.c
-> @@ -138,6 +138,7 @@ static const struct pmc_reg_map spt_reg_map = {
->   
->   static const struct pci_device_id spt_pmc_pci_id[] = {
->   	{ PCI_VDEVICE(INTEL, SPT_PMC_PCI_DEVICE_ID) },
-> +	{ PCI_VDEVICE(INTEL, SPT_H_PMC_PCI_DEVICE_ID) },
->   	{ }
->   };
->   
+DQoNCj4gT24gRGVjIDksIDIwMjYsIGF0IDE3OjI0LCBEZW5pcyBCZW5hdG8gPGRlbmlzLmJlbmF0
+b0BsaW51eC5kZXY+IHdyb3RlOg0KPiBUaGFua3MgZm9yIHRha2luZyBhIGxvb2sgYXQgdGhpcyEN
+Cj4gDQo+IEkgd2lsbCBub3RpZnkgQVNVUyBpbiBhbiBhdHRlbXB0IHRvIGhhdmUgdGhlc2Uga2lu
+ZHMgb2YgaXNzdWVzIGRpc2FwcGVhci4NCg0KVGhhbmtzLCBEZW5pcy4NCg0KTXkgc3VzcGljaW9u
+IGlzIHRoYXQgdGhlIHRlc3QgcGxhbnMgZm9yIHRoaXMgZnVuY3Rpb25hbGl0eSBhcmUgZXhlcmNp
+c2VkIG9uIFdpbmRvd3MsIGFuZCB0aGF0IGRpZmZlcmVuY2VzIGluIE9TIGJlaGF2aW9yIG9ic2N1
+cmUgdGhlIHVuZGVybHlpbmcgZmlybXdhcmUgYnVncy4gSWYgdGhleSBjb3VsZCBmaXggdGhpcyB3
+aXRoIGEgZmlybXdhcmUgdXBkYXRlLCB0aGF0IHdvdWxkIGJlIGlkZWFsLiBJZiBpdOKAmXMgbm90
+IHByYWN0aWNhbCBmb3IgdGhlbSB0byBkbyB0aGlzLCB0aGVuIHBlcmhhcHMgdGhleSBjb3VsZCBw
+cm92aWRlIGF1dGhvcml0YXRpdmUgaW5mb3JtYXRpb24gYWJvdXQgd2hpY2ggbW9kZWxzIHNoYXJl
+IHRoaXMgcGFydGljdWxhciBidWcsIGFuZCB3aGV0aGVyIHRoZXkgYWxsIHVzZSB0aGUgc2FtZSBj
+b252ZW50aW9uIChzYW1lIF9TQi5QQ0kwLlNCUkcuRUMwLkc0MEMgQUNQSSBwYXRoLCBzYW1lIOKA
+nEdQVSBjb250cm9sIGlmIHRydWUsIEVDIGNvbnRyb2wgaWYgZmFsc2XigJ0gcG9sYXJpdHkpLCB0
+aGVuIHRoYXQgd291bGQgYmUgaGVscGZ1bCBmb3IgZmlsbGluZyBvdXQgdGhlIHF1aXJrcyB0YWJs
+ZS4gSWYgdGhlcmUgYXJlIGRpZmZlcmVuY2VzIGluIHRoZSBkZXRhaWxzIHRoYXQgbWF0dGVyIGZv
+ciB0aGUgcXVpcmsgZGF0YSwgaW5mb3JtYXRpb24gYWJvdXQgdGhvc2UgZGlmZmVyZW5jZXMgd291
+bGQgYmUgaGVscGZ1bC4=
