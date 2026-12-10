@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905451;
-	b=XScwyjvmwrZGmNKFA665HcmzwbHOOrkBLU3M3F9tC2hQunjF7JrL59U/WUz6h9O9y7lE
-	 JQpXJvFw8vnn84lBwC88jpKFj4jqxPX8yoVTqEpLXYGdcyJynlSrAUeJYLfJb8zgDqj8x
-	 6t3Sku1KycyGLlQe3dncxnJq4bCgywl7RnZ39DH5NAi91On2SiHi01W1aEq2lStZlsvLL
-	 m0U33VmyRCN6566CmSBWHXy4nFQl3iC47rtqsPrUNh9iBfX//R3jyhg5kV3lPujy06lz+
-	 GsLLGEpdnzNGjR6VfTtD0hl+CbuQ7Mtl0UxiQ9zdlptYVC4NbPbynwhImbzfhA9IdWg==
+	t=1796905465;
+	b=IUrM6Sc3d+bxfDNvkbG01o0/pIYJ2YWQduxyu30fhA3THtD+tnTNv075JCMypDCbuLwv
+	 py1B1MSS5JBVYuy5nibL2bNp9OPXMo6mk/UrWmyIhRXrtbg7/zaSBW7XMY1xxRKPni2+H
+	 alIW84tBm9w5u2MPsvklIkpEAb19BsavlKyc3x4H7AU6zifc8aeZblTPWdFHO/45wNyy8
+	 v2UtadM1eH0vTu5FJePOtoUArrzOCj2xXJUhVq8OMmI1yelC9AhzsQuiUAfomDYCLYmKl
+	 Eec1d/NDSQvLjBXJyr0wAureCUbEMG9AusJG9P/5gjp3f/At5nmIYLVilcPcO7HncWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905465;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=Z0rDrfBZ1nwGAw+0nhklOuJox2Bzt0MFi8djOZXFYls=;
-	b=dgd2yLcR6xCQDM0Zi96i7sNyfNTHtswtDzm1AxBSgH/yGBbehc3i+bVss2Id1NEm7nKu
-	 NWD+uq46dfdmCbD7MeInw6aZ5ALcYgkhNUNDVdYush8kFmvkoSkz/KOXB3ZqRVLzDkV9j
-	 xMIL9NARM/yUma52VDmnbUmPmoRbo5wJ8lUAsMN3LgpSxXRegDn4gF38BVQPZZx9jrYlE
-	 IeLx0T5oEd4PuO1SeM0Fq9UuNoF4+C3aCbmtg3ohQSb8fOeN533ty7pdOYqvNcP6GYx0P
-	 2H+6sWBw8ubpEBLmoDdD9+2JWUrhPm/fnuh86yzkeYTA/8i0JuGbotXglEWUNjG8OBA==
+	bh=aT1ukdOc8r5iLpR2x/R2G+t4Go7PKpJkOcanlsq2mFs=;
+	b=O9j6cxLbgV1uV1oiddIyiJ783w9B6N3wxQgLYyUceIL4zsKNLR+fD+SP9FCvtZNkxGBL
+	 NAgXCxoUBh+3xUgA6kbTErexuD2iHQNv7ROsvjpPJSxEzEVdCP0eR3w1GVgUA9hzXr0oe
+	 Yz/uCJ8+9vv18qfK2mjYMgB7+5achHJ2AWC4ptoYIFhiuTuCgfbB8/wJrfHNtdziPqRJf
+	 Ejvs8c2Iu96cWCPU+TJhiF2QjUkPMUHLHp5mfSykJuwErGGYmaqltaaujSbP2BOB66brM
+	 6EpdTAFmbm/J3v5e2EsS56jZZ1H+wZHRJe1xN9S2Tdq5N4oUD0ULO5Ctsz1cB5xufdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NoO2uV42;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4p2jQj5;
 	arc=none smtp.remote-ip=192.198.163.14
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EECA7606A31A;
-	Thu, 10 Dec 2026 12:24:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EECA7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 701C0606A32F
+	for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 12:24:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 701C0606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NoO2uV42
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4p2jQj5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796905451; x=1828441451;
+  t=1796905465; x=1828441465;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=Z0rDrfBZ1nwGAw+0nhklOuJox2Bzt0MFi8djOZXFYls=;
-  b=NoO2uV42ve5UjOrTPunKSK4LVGuvaqJK9CyJNeJy1JZ1UmVsC5KdeiUZ
-   k+FAo9TwRYJm6ZipmR1nEyzqLQaSgscpJU553ZXHEba/PZzoVX/iNVP8+
-   UglXYcy6cgXSTaNVV13+zkUhq4bAAOZl0KPH63HgDPZvCRaVleuJmGHTx
-   vvT3V510J5I0+tMFCrqpFz4nDnDdbgIjb8IjzogOf2ll9NjDdqHubXggA
-   ERfzsSR8MkuAkr1kNIgA0m/lZumFnJexxCby35ITpWf4Z5iITqrXoBS8K
-   Vc+P1NRNT/OlVDmFRAJIRjHSGTgRmEF3ytXXOaDB/Zo8M0d0hJGmI7sWF
+  bh=aT1ukdOc8r5iLpR2x/R2G+t4Go7PKpJkOcanlsq2mFs=;
+  b=f4p2jQj5DaeA5zZynelJnTP8E4lHZsc7KM0WUcteqx078nuAmsDzd9k0
+   r/C2z/q+2f6Ocmxi1lGp1hhQSD8FLp8etZ/4iNiJDHA509G78XSW4MDVH
+   6ysggsYcoL+ENP1DG1djrnL6nmmSQErK4Q+Te+NKHrFWzRZPbj4FfKait
+   nWd2fxYvxkxNqzPZPJ+jIqM5p4+EhR/Zn4LrdMyB5gwNzkhHDHW9LZ2OV
+   AvzF8ENp7ijhxXIY1u+3TrJc0Xb0s4mj0+KkX3/pqxlldR0KFc/qhHmCu
+   2Bfs2kKtH0lQfo/6zGCNSGEDloai6gtK21foAqj5U9inVAs/+gTMGfIRR
    Q==;
-X-CSE-ConnectionGUID: bPfeaplOSqOcJNA7dnuRZQ==
-X-CSE-MsgGUID: LbKChrBnT6Gd7jdMiJ0N0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5884794"
+X-CSE-ConnectionGUID: XPnwlfU+TIqdgFuHdJ9Olw==
+X-CSE-MsgGUID: NQg6eszHQR+6lGHjDFK4Ng==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5884828"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5884794"
+   d="scan'208";a="5884828"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:24:10 -0800
-X-CSE-ConnectionGUID: njbZ1EDqRwaMXOSBqxEQIA==
-X-CSE-MsgGUID: HVo0y96vQrajTeMxWjxIxw==
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:24:25 -0800
+X-CSE-ConnectionGUID: Oz+Pv2U2S6+DjI1KGnixZg==
+X-CSE-MsgGUID: lHfgXc3ETEyKMCEAJkPvHw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15530529"
+   d="scan'208";a="15530645"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:24:08 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:24:23 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: platform-driver-x86@vger.kernel.org, 
- Muhammad Bilal <meatuni001@gmail.com>
-Cc: jorge.lopez2@hp.com, hansg@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <40741d507b6baae4acc20c39888b1cc1069292fa.1796744766.git.meatuni001@gmail.com>
-References: <40741d507b6baae4acc20c39888b1cc1069292fa.1796744766.git.meatuni001@gmail.com>
-Subject: Re: [PATCH] MAINTAINERS: add myself as reviewer for the HP BIOSCFG
- driver
-Message-Id: <179690544297.7055.11243231384077017497.b4-ty@b4>
-Date: Thu, 10 Dec 2026 14:24:02 +0200
+To: Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: platform-driver-x86@vger.kernel.org
+In-Reply-To: <20261207173255.1102803-2-u.kleine-koenig@baylibre.com>
+References: <20261207173255.1102803-2-u.kleine-koenig@baylibre.com>
+Subject: Re: [PATCH] platform/x86: dell-smo8800: Don't include
+ <linux/mod_devicetable.h>
+Message-Id: <179690545802.7055.10289718125852394746.b4-ty@b4>
+Date: Thu, 10 Dec 2026 14:24:18 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -81,14 +81,20 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.15.2
 
-On Tue, 08 Dec 2026 20:53:55 +0500, Muhammad Bilal wrote:
+On Mon, 07 Dec 2026 18:32:55 +0100, Uwe Kleine-König wrote:
 
-> I have been sending fixes for the hp-bioscfg driver and testing them on
-> an HP EliteBook 840 G2. Add myself as reviewer so that I am Cc'd on new
-> patches and can help review them.
+> The consumers of drivers/platform/x86/dell/dell-smo8800-ids.h only need
+> two of the various *_device_id struct provided by
+> <linux/mod_devicetable.h>:
+> 
+> 	$ git grep -Eo "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|auxiliary_device_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device_id|css_device_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl_mc_device_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_id|i3c_device_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp_device_id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|mhi_device_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_device_id|pci_epf_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?device_id|rio_device_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_device_id|slim_device_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_device_id|tb_service_id|tee_client_device_id|typec_device_id|ulpi_device_id|usb_device_id|vchiq_device_id|vio_device_id|virtio_device_id|wmi_device_id|x86_(cpu|device)_id|zorro_device_id|cpu_feature)\>" $(git grep -l dell-smo8800-ids.h) drivers/platform/x86/dell/dell-smo8800-ids.h | sort -u
+> 	drivers/platform/x86/dell/dell-lis3lv02d.c:dmi_system_id
+> 	drivers/platform/x86/dell/dell-smo8800-ids.h:acpi_device_id
+> 
+> [...]
 
 Thank you for your contribution, it has been applied to my local
 review-ilpo-next branch. Note it will show up in the public
@@ -101,8 +107,8 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/1] MAINTAINERS: add myself as reviewer for the HP BIOSCFG driver
-      commit: fd2c64ebc5dc7e9d2829f768ccc271a3fc6badf8
+[1/1] platform/x86: dell-smo8800: Don't include <linux/mod_devicetable.h>
+      commit: d840a1181c79ac0b919bdf6565999132583c4695
 
 --
  i.
