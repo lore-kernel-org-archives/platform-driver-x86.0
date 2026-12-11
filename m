@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999707;
-	b=v6vaUFBpaYEGVjyH503WvNfeUVs488u2Eb5a43zC8kHMtnNgJIgQGZD7ywWgn2pGwhwB
-	 Eaa2t3w5gOqlWyG0B77oaaoVXfGQSr83AFaPWi/1tgAvKdksKibpcBic2hen92FgKB/CI
-	 R4jI4JnFXXTpDqPm+rmQqAjxzdtjZizYTaY1AmohT1or6VJ+bK/67Rk3/jXvct8nZMG5D
-	 2zxWmnDDP9LQo/8OrvhJEvvQIv0r8s+1SisTTd3yGE1RFZX5Q/s9JgGEM+BmbqBWMnF21
-	 G3KyyPRH3Ari49RmC5o5ja3D2FrSS/fn41iez8rCtvGl3V9ZNqMl8AKiU9M62LbDwTA==
+	t=1797000804;
+	b=Jvxu2Vc4n7EGjWG8OO6oriO8B0aKGkQqDFnrnigkKDklY6fqPYvDQWaQvXhIVDJXceZ6
+	 tef13995rkRymiqFHF4Son3Ycz8uOux6ojO1YKpFtVv9gdyUd6F+gM1D0FkjDGeUL3EqL
+	 l/5a4Yc3eGFr4V0SKhcY8fBa1fm0a8vkK4139AB69OPkAiK/DO3ZDJt17hqmlogUA9Zfp
+	 sY8ckinCkLQfMjHtgDWB1K8hMVe/TgbTg2nGss4ChePNZ4ncVqfMofjemAMkJYQBHW6Ku
+	 TfqiPmvNRIGgpfrAWRMCfF3cO2BZ/bKixbLNYSe/Uk1K8hxS8zFjcL3J6wC8fhgMTaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000804;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
 	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=ApYOojr+SSVwViJ9qwSwJUlvQXo2eEzDd1iV8bVVwYM=;
-	b=x7/hfXBdngugRM1/dlI3ZNPCzJJqhlVbWg5wpZ2ZPGmhZEVmXQJvXApd/7LjfdUKLtWB
-	 r0I8EzhQJWO4hbfmiaGV21c3oOvsjcQc5tVEH832bZaxfi9iy/tH07HEiJKzINzKuW4hx
-	 l183uLJ2egU7D+30TdPKutejVzOsM0ORw0Dn9WXo07Rdt+d0CgszAOtt5rbs/OeQqQMzd
-	 7edLWNcgiSHffzPaBw8jXvdjFKQ4iTQXmyR5Jh3wW+kqvI+ByfvpZQOVQlT4jT1G2vxHP
-	 9dDC8tewi8kQ/3M0O7PxxaJAI0rO5pES906YSYCQIFTciWGRgtu+73antTD6Vp0H1wA==
+	bh=SV9wUE/uLoWIVomVJkBow4G4NOu/KWU8MIxtNyCswDg=;
+	b=o9Ms9jpF8AlueNX6tzboeh6rSUzi0dDtNSMBC9We3rZnet1j5DrLQrfm2dAEbNR0Iqsd
+	 jofXRIO270hOsuJLU1EWAMDnFq1F0lfXKaEcqTXAb+drQVkNBBcoynr0V8GHFnMtjisQ+
+	 1lxSKONT9AiR7uwEtdstWvXaKNQsS5UOqDDW2ce/2xbmOnaLVF2AzxhEUh5W0MV/e8b4F
+	 nZhg716PaE9V4Ua3yHJP/TaszsaDQmp8Ux0gQqn7t0uOsA5c9DOsS9KB5ngEOKWb9ExDF
+	 m7azq+U7X5md8fZYTHpedNeAJfwL90K9aLiTNs+1H6IfAxTyp6lRBQVMB1S4IyS3okw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fxGIsmZ+;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AuWTVQ7n;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E11606A33A
-	for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 14:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17E11606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94472606A698;
+	Fri, 11 Dec 2026 14:53:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94472606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fxGIsmZ+
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AuWTVQ7n
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796999706; x=1828535706;
+  t=1797000804; x=1828536804;
   h=from:date:to:cc:subject:in-reply-to:message-id:
    references:mime-version;
-  bh=ApYOojr+SSVwViJ9qwSwJUlvQXo2eEzDd1iV8bVVwYM=;
-  b=fxGIsmZ+CpVNHToDtj0G1s4ZrtgoUXy8MyD4+0gcoQ/leo6Px9SESLLM
-   ua58h5mAIu5UOTWr5f4zkxLn5ciqP891Zg7A2aqSUYT7HBMge0IYhSua5
-   Ipf3W/jhJd31PlQZRVsBVE/A/LxbS3ei7TIQKd2kH7M8Qj6NtDn+aocz8
-   LIYFHoAbUPMGOL9v/PWNdUoQsUGn/D2ECKGwGpXDcMexFdcUSsS/ohBx5
-   WJeUQJ71eUiEliUuQ0nRBX69pR2uU123m7VmfBQ0eqnSIT4kFtogaU65P
-   VDMsEqEJjGgLBpM2E3dl6lUYPce+mpBlczPLgsMsSj5kkTEkt5PnrSLtX
-   g==;
-X-CSE-ConnectionGUID: TNveX6VrQ9yBxpZD9lvEfQ==
-X-CSE-MsgGUID: 2S+GGQg4SDaKDFcQ/PxwJg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6138995"
+  bh=SV9wUE/uLoWIVomVJkBow4G4NOu/KWU8MIxtNyCswDg=;
+  b=AuWTVQ7npZYCWP7rzE/Ir9Cx50vG+S5DOu+U550LgmzAKAPsaTXovamX
+   LvZpMpAOrTmI3rlYl/C+oGM8GTkyUjdhCZ9LvKQuScN3O7dcn//GzgkdI
+   zgtjs2bkVgwAjLVhiq+OnN7snVRgTqDeHRjEaLVIrrv6sfqGTQ35qt+Po
+   qPCn7YIX23kVmx9pc/cXaaZIt/AnSEZPLFQ/P0I2OUVCvJqrRFv0vmtaH
+   vZ8JWsEJ+CesLnQcKwRnj4ClPaDHdx0evQAtlbOUCr/d3M3x74w1SN6sw
+   3tXohXBiZrzFulz9tP1sSzkhgF+tu07htQO3tqxHhOUV/Elwg0QfkcWMZ
+   Q==;
+X-CSE-ConnectionGUID: l9FDknnCQSGl4XRIMfxskw==
+X-CSE-MsgGUID: s4Y+zbjvSqelGzJHY485qw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5946385"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6138995"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:35:05 -0800
-X-CSE-ConnectionGUID: nB0SPcXBQ4WQrotYtR5ZyQ==
-X-CSE-MsgGUID: RMLr00zESPaSmOhXd9JUuQ==
+   d="scan'208";a="5946385"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:53:23 -0800
+X-CSE-ConnectionGUID: D2dBDQOsTwivowzn2V3fuA==
+X-CSE-MsgGUID: +AtelXCYQ1W3E5+04EkCAw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15922028"
+   d="scan'208";a="16291294"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:35:03 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:53:21 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 11 Dec 2026 16:34:58 +0200 (EET)
-To: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, W_Armin@gmx.de
-cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
-    mario.limonciello@amd.com
-Subject: Re: [PATCH v2 0/3] platform/x86/amd/wmi: Add AMD Overclocking (AOD)
- WMI driver
-In-Reply-To: <20261118153523.3627870-1-Shyam-sundar.S-k@amd.com>
-Message-ID: <4c8805ca-4c98-796a-9b68-db327b2fa104@linux.intel.com>
-References: <20261118153523.3627870-1-Shyam-sundar.S-k@amd.com>
+Date: Fri, 11 Dec 2026 16:53:16 +0200 (EET)
+To: Praneeth Balasubramanian <praneethb2002@gmail.com>
+cc: Hans de Goede <hansg@kernel.org>, Frank Seidel <frank@f-seidel.de>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
+    stable@vger.kernel.org
+Subject: Re: [PATCH] platform/x86: hdaps: Hold hdaps_mtx when changing the
+ axis inversion
+In-Reply-To: <20261204184825.1686301-1-praneethb2002@gmail.com>
+Message-ID: <a4db767f-0df1-afaf-f63e-f5e831634fa6@linux.intel.com>
+References: <20261204184825.1686301-1-praneethb2002@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -81,101 +82,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-Armin,
+On Fri, 4 Dec 2026, Praneeth Balasubramanian wrote:
 
-do you still want to take another look at this?
-
-On Wed, 18 Nov 2026, Shyam Sundar S K wrote:
-
-> AMD Ryzen platforms implement the AMD Overclocking (AOD) interface in the
-> platform firmware and expose it through a WMI device. On Windows, this
-> interface is used by AMD Ryzen Master to change settings like the CPU
-> power and current limits.
+> hdaps_invert_store() sets hdaps_invert and calls hdaps_calibrate()
+> without hdaps_mtx. The comment above hdaps_calibrate() says that callers
+> must hold the mutex, and hdaps_calibrate_store() and
+> hdaps_mousedev_poll() do. hdaps_calibrate() reads the axes with
+> __hdaps_read_pair(), which runs a refresh/read/complete sequence on the
+> embedded controller's I/O ports and then applies hdaps_invert.
 > 
-> This series adds a driver for this WMI device. This is an initial version
-> of the driver that exposes a small set of settings through sysfs:
+> A write to the invert attribute can therefore interleave its port
+> accesses with those of the input poller. The poller can also use
+> rest_x/rest_y while they are being recalibrated, or together with an
+> hdaps_invert value they were not measured with. Both lead to wrong
+> position reports.
 > 
->  - PPT, TDC and EDC limits along with their supported range and step size
->  - SMT enable
->  - current memory clock (read-only)
+> Take hdaps_mtx around the update, as hdaps_calibrate_store() does.
 > 
-> The firmware applies new values on the next reboot and does not report
-> the active PPT, TDC and EDC limits, so these attributes are write-only.
+> The missing lock was found by a static check that turns the locking rule
+> in a function's comment into a Clang context-analysis requirement on its
+> callers.
 > 
-> AOD and HSMP both touch the socket power limit, but at different levels.
-> AOD changes the firmware setup option (the PBO PPT limit), which is stored
-> and applies on the next boot. HSMP changes the runtime limit in the SMU,
-> which takes effect immediately and is lost on reboot. This driver only
-> deals with the former.
-> 
-> The firmware supports many more commands, and the sysfs interface can
-> grow as needed. The raw WMI methods are made available through debugfs
-> for debugging and platform bring-up, this is not a stable ABI.
-> 
-> Patch 1 adds the driver with the sysfs interface, patch 2 adds the
-> debugfs interface and patch 3 documents the WMI interface.
-> 
-> The new drivers/platform/x86/amd/wmi/ directory is meant to collect the
-> AMD WMI drivers over time, along the lines of drivers/platform/x86/lenovo/:
-> 
->  - one driver per WMI GUID, with its own Kconfig symbol
->  - aod.c (this series) is the first driver in this directory
->  - amd_halo_led.c would move here later as a separate series
->  - shared code goes into a common helper file once there is a real user
->    for it
-> 
+> Fixes: 860e1d6b46bd ("[PATCH] updated hdaps driver.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 > ---
-> v2:
->  - Call Init() during probe (Armin)
->  - Add defines for all WMI methods, use an enum for the command IDs
->    (Armin)
->  - Always parse the command names to detect truncated buffers, move this
->    into patch 1 (Armin)
->  - Keep the Getdvalues/GetMinMaxSteppingValues results and the interface
->    version in struct amd_aod_data (Armin)
->  - Drop __packed from struct amd_aod_oid_package (Armin)
->  - Use const attributes with .attrs_const and .is_visible_const (Armin)
->  - Use u64 for the values shown in sysfs (Ilpo)
->  - Use kstrtobool() for smt_enable (Ilpo)
->  - Use __free() in amd_aod_get_object_id() and amd_aod_detect_settings()
->    (Ilpo)
->  - Taint the kernel when run_command is used (Mario)
->  - ABI: update the Date
->  - Doc: add the complete MOF and describe Init()
->  - Rebase on pdx86 for-next
 > 
-> v1: https://lore.kernel.org/all/20261010190543.563161-1-Shyam-sundar.S-k@amd.com/
+> Notes:
+>     This was found by a compiler-based check, part of research at UCSB SecLab.
+>     The locking rule stated in the kernel-doc comment of the called function
+>     was turned into a Clang context-analysis requirement (__must_hold) on that
+>     function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
+>     caller. An LLM was used only to turn the comment into a machine-readable
+>     rule; the report itself comes from the compiler. The patch and changelog
+>     were drafted with Claude Opus 5.5. I reviewed the patch and take
+>     responsibility for it.
+>     
+>     Testing: builds without new warnings with W=1 (x86_64, clang 23,
+>     allmodconfig). Not runtime-tested; I do not have this hardware, and I
+>     have not observed the race myself.
+> 
+>  drivers/platform/x86/hdaps.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/platform/x86/hdaps.c b/drivers/platform/x86/hdaps.c
+> index f11f726d2062..993d9889fbf9 100644
+> --- a/drivers/platform/x86/hdaps.c
+> +++ b/drivers/platform/x86/hdaps.c
+> @@ -435,8 +435,10 @@ static ssize_t hdaps_invert_store(struct device *dev,
+>  	    invert < 0 || invert > HDAPS_BOTH_AXES)
+>  		return -EINVAL;
+>  
+> +	mutex_lock(&hdaps_mtx);
+>  	hdaps_invert = invert;
+>  	hdaps_calibrate();
+> +	mutex_unlock(&hdaps_mtx);
+>  
+>  	return count;
+>  }
+> 
 
-I don't have further comments on this but I'm unsure if Armin still wants 
-to take another look on it because he seemed earlier quite interested in 
-this work.
+Hi,
 
-I'll consider this somewhere next week if we don't hear from Armin.
+Thanks for the patch. I've now applied this to the review-ilpo-next 
+branch.
 
---
+It would be also useful, in addition to this, add lockdep_assert() calls 
+to functions that explain their context only in a comment, so any other 
+violation can be caught by lockdep.
+
+-- 
  i.
 
-
-> Shyam Sundar S K (3):
->   platform/x86/amd/wmi: Add AMD Overclocking (AOD) WMI driver
->   platform/x86/amd/wmi: aod: Add debugfs interface for raw WMI access
->   platform/x86/amd/wmi: aod: Document the WMI interface
-> 
->  .../ABI/testing/sysfs-platform-amd-wmi-aod    |  99 ++
->  Documentation/wmi/devices/amd-wmi-aod.rst     | 412 ++++++++
->  MAINTAINERS                                   |   8 +
->  drivers/platform/x86/amd/Kconfig              |   1 +
->  drivers/platform/x86/amd/Makefile             |   1 +
->  drivers/platform/x86/amd/wmi/Kconfig          |  19 +
->  drivers/platform/x86/amd/wmi/Makefile         |   8 +
->  drivers/platform/x86/amd/wmi/aod.c            | 955 ++++++++++++++++++
->  8 files changed, 1503 insertions(+)
->  create mode 100644 Documentation/ABI/testing/sysfs-platform-amd-wmi-aod
->  create mode 100644 Documentation/wmi/devices/amd-wmi-aod.rst
->  create mode 100644 drivers/platform/x86/amd/wmi/Kconfig
->  create mode 100644 drivers/platform/x86/amd/wmi/Makefile
->  create mode 100644 drivers/platform/x86/amd/wmi/aod.c
-> 
-> 
-> base-commit: c339f4010dea8b0d754f84ace70cd1b089878ef8
-> 
