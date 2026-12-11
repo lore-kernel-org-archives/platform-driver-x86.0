@@ -1,100 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951152;
-	b=yb4ygnXp2PB95VB5d4xkTcn0UyiqhaDiYsyFUNbwwx99CKsUTHa9aDAQmkX/oyIKnes8
-	 8G1NN7gH8F0ZpgBcJQ/xMKDvqtT9nhhfF1rbQhOt2eU3090UYfzKzTdBY4JOUtdAQB2xj
-	 6/DEmtnP1c0XnxRJHZCPHCuKGPYdfX19C8U4RJh1bM66HejW4lGIEsHmV8wx0cRn+vt9m
-	 UiHNOv0SoNTkgWiboo1UBPOP7Pnjgr3EbkJo445pqz2iT6O3oWQwvzScfbWIcyAPYLM+Y
-	 YdIFIu9v1s1//4ifeYmyImrLw6ENqbubOulIt7prCij4PWUuue8tNJpXHWlGfopMQWg==
+	t=1796979580;
+	b=lCfyz51LMApvAhrqQ/BMu+JpwDq/q8ueQTjH6NhZo7yRdH8+Sdp0/3aOJLvO3InZcFWn
+	 f/MucSVOgFs9tFjWCF8Hn0L4CjAb+Fz0b7YMBVDBdpTxpQ//t6/fB6oIeyn4n3D/sL7sP
+	 PYZWo3zrUX/dt/hs1omWPjHvGOVqIjr5kO8QnjijUsmhmPkyPCTP1msn8UFTaFTOIyO0f
+	 XoOxPosmoBI6JxrTPNcev4S6JMhVwcE0HHuubl2cBmfjpETySKOdwaAqk9FNOGnHv4B6b
+	 w0w6FRPl8UERajlf3WtXdxCNvofgNOp7CMaiALfzUNURKGI1OrcvHtuQgqcKt3Nhm8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979580;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=5wZP75OwDhVPjMgBPC22Ixw9p+NfOryijhHPdGXVnNk=;
-	b=uR3simYYMU966vfC+ApeFgJP8y2sNGHlZHYvkIlsp+qQGHVPykPuW91Ly5NsrJTHWwRn
-	 y6SZq2l9++5CI50IcmK6dI746HruZS4T0S9qyqu/lcImODK4WEgs0fieTPVjdUgp/Qy/K
-	 fO4+NldWP//eGw8e039Q8xQwleQ0Re3PVIdg0EoWdZKViwdiICymoqAm+Bcw2f2tdx/e0
-	 dk6VtkfCJEa1KCaFIp+gsbMUOLkdPaFTWW9CzlZoulJXEnkiqdElqY9SL+8txSkJXzQJl
-	 5S+BVC2H4lxqz1cNJm33K4pgA1/FX/AZeHaTAVv1fQynT17b5028Rd4eCZpVD4HZQQA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=X/PanXgjJuZ7by+E4voiHEqYz4XLaRVEWvCn8BSYGNI=;
+	b=4OkmZ7qIKpS5a3zfiIQCt1OL0UmACuxOiQ3xIzCJiJyRNvx4rKm8XbxE/ZsGFf/LjtG4
+	 JgLdrIwuzuFyY9oFwiR2gsKaqSyNvIc+kqzeZnzto9W8MKmNpIteKHjQXV32/q+fXIcv8
+	 aJjOitCvdmbe+QiFrsh836TxhzWcZ9naVifLW15qQh4wW6537CHyLthN1Km6Ys4xsH3Nm
+	 r4Ei5nnSu1CdK7FFU1Tv94egnCKEgCVReluGr9BehrWmsWdb+acwfEs7IH2zqtNHyYAzs
+	 danEAh95+9ummGujuQEm2JVruAs2/zMI4COGdyuXEFbN6eqZjndY7u0/21d7DV8G+jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wkvh4e0n;
-	arc=none smtp.remote-ip=74.125.229.5
-Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AsdDBMjC;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28C3606A31D
-	for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 01:05:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A28C3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC16606A680
+	for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 08:59:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBC16606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wkvh4e0n
-Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38741546de9so108669eec.0
-        for <platform-driver-x86@vger.kernel.org>; Thu, 10 Dec 2026 17:05:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AsdDBMjC
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so294913b3a.1
+        for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 00:59:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796951151; x=1797555951; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5wZP75OwDhVPjMgBPC22Ixw9p+NfOryijhHPdGXVnNk=;
-        b=wkvh4e0nbWV7JuxKlOY4szpH0zHT3yeoDKlyi3otg8zXxsWyH2gd2GQ0bU1DPEqj4D
-         mnwY99g/qAVN+KieejZKuszjzygmvWlfTRgXglFkeiXx/T7dZSVjWe9KcIMTyigqe8w1
-         55RGwBRPMefuC1KGLGss4INgvS94PgOPTVnGHd7ClaLKq80rrvKWTmYKoF3xhxAWqrwf
-         qgTzult5Jh98cnZlWBTl6M9c0FYL3yafpEM38/gNQ4HNDC4nL92Mnbbx03N0Qai4QkoU
-         Qeruo+d18/2zHZTC3282lGgRJRT+mbb1G1zzFzEhKRTaYcjRMCDCQwL8a+gvI5AYNn8W
-         Yedw==
+        d=gmail.com; s=20260707; t=1796979579; x=1797584379; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X/PanXgjJuZ7by+E4voiHEqYz4XLaRVEWvCn8BSYGNI=;
+        b=AsdDBMjC8kJPg6LNF0ahz7lTJbddhFAOFAkzjNJEUOkuiPs6d0k2tzRKv9Mc1kIPZz
+         NsAGgpfINPHOjVUi/EmNkXNbUQ4FkqegpdzlyLwRRyjrXpFy38qs1ldgQG2HJRFlgj6N
+         3K0wuOaYUv5/4DZm0rFvvCjIZCACy/3BxTESf4V4YYCRxa9l9vo/iHAC84MHk/8gHqeU
+         F6FHy2PD86KgVcPpWTJsiFui9wE7AhRYshaWdVxW3tVVS6DO45oYYt03cODpAAifOLxj
+         uCRdUX1cQiy0bYL3lRfFRK6dMfLQKClF3fO+Y2ZLMms2GahoTj6qKE+8iWpapFoRtcsv
+         ZQ6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951151; x=1797555951;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5wZP75OwDhVPjMgBPC22Ixw9p+NfOryijhHPdGXVnNk=;
-        b=R9ZwogTzZujFUvzzUeI/I7HKebpSVXr3eVkXkcQgNRJMgqZTei6x9gRLmsu4cYU4lK
-         HURkefpA1LtY/x7anCA+Gg4mbQ1SzlJxm/qQKN3oOPf0mtX3My1Gxvd3vTQE3Pjp/Wz9
-         cot/P3LdZAyuudh5l9S7hWHtnR7LGq81zCEC7GsVeDBE8fg46NWv6Z/NBOG61U0Qvrjl
-         qmiP2X7546YH6ZJL2EmVu0cxjb7gaasoO5Q+3vXXpzDf/9wo2Nsq00Fs8NzDiyJyYuKp
-         RbUInKSnLR9lKAWqfiCoBlDNSpidbnmwptixumohjme6FnZDuTupxRK5pnIJldAw14yt
-         mWbw==
-X-Forwarded-Encrypted: i=1; AL+hErFWG55PkAAFdPtRjBYjdGkxYzaVZdifU7sMVZ2YJqPnZnmstqBfCLOlItaitDLdAXqgfm0SiICCXOqvnObifLlsjBaF@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrI9V/rBQ4nTUJeIx9HosTX4iWxV4MyME/g/wHz9gYMEFeF0G2
-	pgq5VBMs2Zsge3dqBUoU5+MbjbBRHY9gUZl5HPZIsHXiQ4/Y/NMCXAcrfcAeusWgI1Oeig==
-X-Gm-Gg: AZFdTZduIb6Tc4xcDDgjal1D5+jJIyJ3UoyULVwv0xpUJR5Irdm5yVKs9jnQ75wg8QM
-	1EEcxca3ZwFXNwRLDo82egXtch6mdtSqQUhHB3xwsCdGkN0mGPNj1SfQxlUO9JdphQEuCDsR7kr
-	AStirTu3qzgHemtAXRGFHnRO3kB1874kOxDKpj/f4kqF+YRahBQ6XoYfvawwTCCGM+ekDvRfIDR
-	Ej3VCdjwAu+kEMpNTj+xnFQxhtjVBzLOSDekORBEgvPcZL3MIl8pPJF9KH+x9XP8uWojvVAUY2J
-	hXq9xw2qmKRI+JOQ2qiVEX3CvMjCPiL/QKapx78Vi8s/rBaxVaI3vww7WrQBPm1AL4fcE4Vbmmm
-	XALQLtSk+wcyQrASYvCVWKd/az01wWYLRz6qOL+Ebdf3o60bGATzAgmsHmQDFwOlxpontJ0CUGN
-	z1CI1VQnb5sYg48rJcK9lpy8gKA832bOzsZTa2sCUjB6XAYYmVJE6wCblfeun+ggJu1HrMTzHNw
-	PKw3GyCS3btfqdK1rdTHsZz+7JwaaHAUD2t4ovLFsDeKqqZ1eu4MdApH/XBsYa0YxS92jNJ7qlG
-	LGlM6QG0XgL+Dd+Ip5z7S3W7qoAWNA==
-X-Received: by 2002:a05:7301:e2b:b0:386:b0f2:fb1a with SMTP id 5a478bee46e88-389e36212fbmr971052eec.18.1796951150724;
-        Thu, 10 Dec 2026 17:05:50 -0800 (PST)
-Received: from ThinkPad ([192.220.23.71])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e776d434sm199144eec.13.2026.12.10.17.05.46
+        d=1e100.net; s=20260707; t=1796979579; x=1797584379;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X/PanXgjJuZ7by+E4voiHEqYz4XLaRVEWvCn8BSYGNI=;
+        b=Twr0Xqb+PpPmFbqdEd3/k4LmrZsIFp2ZCUX+p7rb7gRpDApWDRD5X20LEMrmHDYMVN
+         Tcx0u7U8i4S7bVe4+Lw9s6WlPNZ54xvN2RRaZN7V50vu4YqWFlXGsZUDVCjU/bAWg9R3
+         iF5oyylugnPJeUFIi8BLG4iSRrnXjGMF2O0ULShWgv4/iFxzZVhIhBm5muBEsxaQCKNE
+         cRo6ObNnMoZzfQUXerMnf6Spf3XHTHSEorGV/Fl5kZVL7VXNTEUDD5oOTuZEZOWnds2A
+         fqZEqJJbFKYllGJvTHBglmTvd4CgVNS7XEnLrwf/KiIuOqhGm5NrY4wTwSXhffmak8Uv
+         hNpQ==
+X-Gm-Message-State: AB4q+uFx6oWnh7XszaTynTVCCR03FggUtFuIOgJ+GI6Jqvkf95E3zdwS
+	3U5Dk4X9MtCYbAAoVnvE9NIRsrLlIPtCn2GMifEwzmR0743ZP7X1FgLz
+X-Gm-Gg: AZFdTZcE2c2HQffBDWo7pmMKMi/3cBiaveRiYzch1SHi04dXiAbxIuJQ/NfzN4+/JpJ
+	3mO3bW+CXgOOYtRf6Uf+UP/fqthyrBZ/vdMU8/I2Rk+BYznagaVPPPodKdDxdDuZi0OA+Mzq9tc
+	7XUl3hqb4n9cxTiBaMSkn/ZmGz3RcMdzUAJyw6VRqxGggN7veUc9fIUIY/qWjaKl0b0Wm2XEGKI
+	lQo9BJ1lEI99K+AHjYZB67mZnjqH9MZR9nSaeXsDEaeypdrPFEneiU2+QlTwrjl4KQ5z9Osnc9W
+	zGM1s8VyZau4yWkC6auM8krE+CFklrwV3P0cBMJNmlq/5TCrGHZIdn2gZRPLXn5KYcMrS8E5uCU
+	aO6j5hq3zYNDnoTiH6dPxkMsPvqTkwtyAROkGW8xfJlfiFN4go2/nSq5yQk6NLSUdHIIME1gK/l
+	TVd4F7QM3u/0pVIO/yStD/3lTBUzM2KL9K38HtpXaFvqU6O4EwQb28mp63oFhsKI3hlat5y0VnQ
+	XyKwLZM5RSZZcxXpDA5juUFbJ0vlwVq0u99FO/KW8VmXh9cjE9c/9Xl2p+rIloot9ktynlkUA6Z
+	exXQOAFeFz9pCT6fipcGvJiYS6AawknWnuz70Aot+yQP
+X-Received: by 2002:a17:90b:2f8c:b0:3b8:9cbd:355c with SMTP id 98e67ed59e1d1-3b8ba7fed66mr1475719a91.52.1796979579112;
+        Fri, 11 Dec 2026 00:59:39 -0800 (PST)
+Received: from surface-pro-9 ([1.232.94.44])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf53dba0sm2481963a91.16.2026.12.11.00.59.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:05:50 -0800 (PST)
-Date: Fri, 11 Dec 2026 09:05:36 +0800
-From: Qiling Zhu <kmatzkaczor244@gmail.com>
-To: Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
-	"Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, Hans de Goede <hansg@kernel.org>, 
-	Henrique de Moraes Holschuh <hmh@hmh.eng.br>, platform-driver-x86@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>, ibm-acpi-devel@lists.sourceforge.net, Lee Jones <lee@kernel.org>, 
-	Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
-	linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com, 
-	Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: Re: [PATCH v6 0/6] platform/x86: thinkpad_acpi: Add a keyboard
- backlight auto-mode trigger
-Message-ID: <axtLDAoUSROyFOeF@ThinkPad>
-References: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
- <3ece8cf6-46d1-0edf-e10f-f9b11e81d39b@linux.intel.com>
+        Fri, 11 Dec 2026 00:59:38 -0800 (PST)
+From: Joonhoe Kim <26rote@gmail.com>
+To: irenic.rajneesh@gmail.com,
+	xi.pardee@linux.intel.com,
+	hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] platform/x86/intel/pmc: Fix empty substate_requirements on TGL and ADL-L
+Date: Fri, 11 Dec 2026 17:59:22 +0900
+Message-ID: <20261211085922.12014-1-26rote@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -104,126 +95,54 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <3ece8cf6-46d1-0edf-e10f-f9b11e81d39b@linux.intel.com>
 
-Hi Ilpo,
+Since commit a22bc8643889 ("platform/x86:intel/pmc: Show substate
+requirement for S0ix blockers"), the file operations of the
+substate_requirements debugfs file come from the sub_req_show member of
+struct pmc_dev_info. That commit set it for the platforms that read the
+requirements through PMT, but not for tgl_l_pmc_dev and tgl_pmc_dev,
+which read them through the ACPI _DSM. On those platforms the file is
+created without file operations and always reads back empty.
 
-On Thu, Dec 10, 2026 at 12:12:04PM +0200, Ilpo Järvinen wrote: 
-> Please check what sashiko has to say about this series.
-> 
-> --
->  i. 
+Point sub_req_show at pmc_core_substate_req_regs_fops, which the file
+used on these platforms before.
 
-Thanks for the pointer. I went through all six findings and have not
-changed the code for now. The two on 6/6 look like the deferred trigger
-transition that Rong and I discussed earlier. The four on 4/6 are a mix
-of the intended trade-offs and cases I can't verify on my machine; my
-current understanding is below.
+Fixes: a22bc8643889 ("platform/x86:intel/pmc: Show substate requirement for S0ix blockers")
+Signed-off-by: Joonhoe Kim <26rote@gmail.com>
+---
+Tested on a Surface Pro 9 (Core i5-1235U) with next-20261210: the file is
+empty without the patch and lists the requirements with it. Not tested on
+Tiger Lake.
 
-6/6:
+Claude Code helped find the problem and write the patch
+and the changelog.
 
-Both findings are about the deferred transition in the trigger core:
-the worker reads the state flag before taking trigger_lock, and
-->activate() runs after a synchronize_rcu(), so a second key press or
-a sysfs write inside that window can be overtaken by the stale
-transition. Sashiko raised similar races for v1 and v2. Rong and I
-discussed them in the v2 thread, and my understanding of his reply
-was that he would look into a workaround in the trigger core's worker,
-and that this series need not wait for it:
+ drivers/platform/x86/intel/pmc/tgl.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-https://lore.kernel.org/r/c1bfa5151bbe73977725305613842f94616a8dbb.camel@rong.moe/
+diff --git a/drivers/platform/x86/intel/pmc/tgl.c b/drivers/platform/x86/intel/pmc/tgl.c
+index c657ed20e..82dc6f1aa 100644
+--- a/drivers/platform/x86/intel/pmc/tgl.c
++++ b/drivers/platform/x86/intel/pmc/tgl.c
+@@ -298,6 +298,7 @@ static int tgl_core_init(struct pmc_dev *pmcdev, struct pmc_dev_info *pmc_dev_in
+ 
+ struct pmc_dev_info tgl_l_pmc_dev = {
+ 	.map = &tgl_reg_map,
++	.sub_req_show = &pmc_core_substate_req_regs_fops,
+ 	.suspend = cnl_suspend,
+ 	.resume = cnl_resume,
+ 	.init = tgl_core_init,
+@@ -305,6 +306,7 @@ struct pmc_dev_info tgl_l_pmc_dev = {
+ 
+ struct pmc_dev_info tgl_pmc_dev = {
+ 	.map = &tgl_h_reg_map,
++	.sub_req_show = &pmc_core_substate_req_regs_fops,
+ 	.suspend = cnl_suspend,
+ 	.resume = cnl_resume,
+ 	.init = tgl_core_init,
 
-I also don't see a good way to close the window from the driver alone,
-since as far as I can tell the activate callback can't distinguish a
-stale hardware-initiated activation from a user's own trigger write.
-The ideapad-laptop wiring uses the same deferred activation pattern,
-so a fix in the trigger core would cover both drivers.
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+-- 
+2.56.1
 
-4/6:
-
-1. Backlight left on in sleep where the firmware doesn't turn it off.
-
-   This one is a behavior change: the driver no longer writes 0 at
-   suspend. It follows the v3 discussion, as I understood it: v3
-   already left the turn-off to the firmware on machines with the auto
-   mode (Mark reviewed that); Rong then suggested removing
-   led_classdev_{suspend,resume}() on all models, with the driver
-   restoring the level itself, and Mark's reply went along with that:
-
-   https://lore.kernel.org/r/8184c823-eb90-4b71-9892-4e8eeec143fd@app.fastmail.com/
-
-   I still think the trade-off is reasonable, although it relies on
-   firmware behavior that I have verified on a single machine. My
-   reasoning is that the firmware seems to own the backlight already,
-   as Fn+Space works without the driver; with thinkpad_acpi unloaded
-   it turned the backlight off for both s2idle and hibernation on my
-   machine; and when the support was added in 2015, its author
-   reported that the BIOS turns the keyboard backlight off by itself
-   on resume from suspend and hibernation (I can't tell from his
-   wording whether the firmware turns it off on the way into sleep, or
-   just doesn't restore it on the way out):
-
-   https://lore.kernel.org/r/201512281548.14411@pali/
-
-   I was able to test s2idle and S4, as the commit message says.
-   Should an older model turn up whose EC keeps the backlight on in
-   sleep, a quirk for that model or series seems more reasonable to me
-   than keeping the suspend path for the machines that don't need it.
-
-   The above is about keeping the turn-off itself. On my machine a
-   software write that changes the level comes back as the same 0x1012
-   event as Fn+Space, so a suspend callback that writes 0 and still
-   wants the pre-sleep level back would need a second copy of the
-   level and a flag to keep the live one from following that event.
-   That is the bookkeeping I tried to remove.
-
-2. set_brightness_work not flushed.
-
-   A write left pending on leds_wq can run after the EC transactions
-   are blocked for S3 and S4, fail, and be lost; resume then restores
-   the previous cached level. s2idle doesn't block EC transactions, as
-   far as I can tell. That alone didn't seem to me a reason to keep a
-   suspend callback.
-
-   As for an LED_SUSPENDED gate: a check on the flag would have no
-   effect in v6, since I don't see anything that sets it for this LED
-   once kbdlight_suspend() is gone. Using that gate would mean keeping
-   a small suspend/resume callback, and my understanding of Rong's
-   reply was that such a gate may not be needed.
-
-3. Stale cached level written back.
-
-   The cache is updated by every driver write path and by each 0x1012
-   event that reaches its handler, so a change the firmware makes
-   without such an event would leave it behind. I haven't tried the
-   hotkey_source_mask configuration. From the code it looks like the
-   NVRAM poll thread reports the key through the same
-   tpacpi_driver_event() path, so the cache should follow Fn+Space
-   there too; if a change went through neither path, the old read-back
-   at suspend would indeed have kept the level restored at resume in
-   step with the EC.
-
-4. HKEY notification during sleep.
-
-   On my machine 0x1012 seems to come from Fn+Space and from software
-   writes through MLCS; the firmware's own turn-off and restore at
-   sleep doesn't appear to raise it, since after S4 the pre-sleep
-   level is still restored. So I haven't seen this happen. If some EC
-   does report its sleep transitions this way, a separate pre-sleep
-   copy could protect the level used for resume.
-
-By the way, the functional behavior of the series is unchanged since
-v4, and Sashiko's reviews of v4 and v5 came back without findings, so
-its results seem to vary from one run to the next.
-
-If I've misunderstood anything above, corrections are very welcome,
-as would be test results from other models, since my own machine is
-all I could test on. And if any of it should be changed before
-merging, I'd be glad to do a v7. Thank you all for your time and the
-reviews so far.
-
-Regards,
-Qiling
