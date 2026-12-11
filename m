@@ -1,60 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980666;
-	b=i77QWXrCRYVnjGVjKAoABJQxj+LVsi3+5CZiqzZXQELDD2mMEe4m3E9UBwS0udEAATwp
-	 mcmm3JkYzgqGgdTfA+KMcr46/xIA/y9jvE0jpbPkX96qWW/50v+dr4IzY7n3QpxXi+nTn
-	 8X3S/aBeH6pKfqy88TewRiYqvzDRzjlkxQOi7+Wo22Gv420cXu+xy9sS81SNsl7afXkbE
-	 i7sEn90JhD8dlbMIhv0c2X+sU91wXqjSgu43ubwlKavWDIEKkHe2YW4s7qJ26ez0RjNOi
-	 M+zD2kZ4qiXlI+vmlTQx3eIJkDlIfNO6pEti25PMGzYt0k2giNZfQv0wBMY5+b+bpZA==
+	t=1796981635;
+	b=Vn5aoJ4a9OJzUREbt22P91k3YlrbkjdlEa67HZ5Jfu5O2Ssgg380cjCFAoZvl6Gnqnk3
+	 5obt6hQCwTyOpnjj3Ll07KIcwmthqeK5vDnR+KMMzR4fFRQU+L0cqlUukv3K2L5qUMf3o
+	 ZxD/7ksQXIoGat/bXJzcZY1gQ6st+nb8tHhs0CmM8cIoMjCKb/gRo5RhkKsuFgoRs3Ebg
+	 JxmKFpO6/G4Cm1fCTspdQ+/ZWEGidH/IjsZ5zsrcSoT6x11hpYNcqSO35tG5Z7JPrFJWl
+	 ZB7XQ9fgokzNLcjpq6HT3rHwhEu9l4RN299oZXyF+ml0FTR7+kmBolNg64i04WA27TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980666;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vwLMTQ+dXrHU6oMX7i5F4z8v2ZmCPLIgfTAHLH9eTYY=;
-	b=aV1nio+sNYWjbPcVB9z45RGfyDcA1tgWjFesluMnkQgEICV0EP2+4yFrXjUIrNJ32gr5
-	 ZYRwrMX63vt9/VhZtwhjWuQqkHy8D19DA/ot0gYrR9urIrpSzpcS3aCSS0rkfUaa7lkeA
-	 So1TbcOld8dqBGJuLpeIlZG+pZLsh8fVBu5/9VBHsOYfL1p9/rh4OO2ekXk3x1WsNM/wG
-	 3Uq9dNOWATV+5ZFZXxpPqKpOjrNdhQxa5m/JVyMXZ2HaS5oeBIFwoiddx7alBiMqvECNA
-	 61ukCZIvFX40Sl/f8N1WoIs2sCHTerTfF3p+tneIImA6ti5Yuy8vfAVMrxkvmQAXr4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981635;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=M8N36hZviwBC4oKzDbeaVN6qeL3gdgPel0nZdSYcRz4=;
+	b=y+xcjsjFeVeCmD1gQnPRK2bgeuU+Y8sDQctAL74536pk0xQFdlaI6kkLhjxF7CivT/oq
+	 C2/7iFlkag/RxeQDKafGAosftqd/s5bpndQy2E/VwX2Ru3yPGbgIVBKM+TViDVQB57nXE
+	 GNKQvoyMGviAJ36iMB8y8n6pZWCVF8aK3+FtBqrXL7Rbiqscu6KCckXfm6LB5ndNXxPiP
+	 3+auHADCEhhtsjUmfNhaHTEKm4aNq4PZc/1IFLYx/XGiC9OZ2Bo4pB2sFXuoRB5nqbIh8
+	 djTHf/dzARTaR/O7jvV72ySuC7c5PQdVzS+x2hnpUzUY9v5WJl7XZJwc0IPOsHb5rqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cuzRacYO;
-	arc=none smtp.remote-ip=109.224.244.17
-Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=b3gtmW7A;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71D1606A32E;
-	Fri, 11 Dec 2026 09:17:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B71D1606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 855A2606A329;
+	Fri, 11 Dec 2026 09:33:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 855A2606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cuzRacYO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796980663; x=1797239863;
-	bh=vwLMTQ+dXrHU6oMX7i5F4z8v2ZmCPLIgfTAHLH9eTYY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=cuzRacYOhsyNBSqGyT7MEt63mFIKubJWXwT2IrFZMzty42Wf900YavGrQJr9KwR8S
-	 tY4spGN+MIhbO5Xz1O2gPzAu1AGl4uUOGBZ5Rmr7JqOMWV3VkVtASJyZfr1q5VpouQ
-	 6fkQeKPa8HCxj5IStMpibP0LyZMQnGjyJoO/a0X4EKy3+d1mNxYkNckQLZiJUkSuDD
-	 03pVarT1GYULLuyVZIi1k1EoIvRiqxEUXdmoFkZl10tD5MF9TL+3Ur8IQzjkDCDs0p
-	 xkXlCIUh/UcH5r021hbZP/I+unMx4eao4szmRR4p8c9eYRIEnx6nnGDxGHX1u/5rcl
-	 eET5PA63CXGAQ==
-Date: Fri, 11 Dec 2026 09:17:37 +0000
-To: Denis Yakovlev <mfthesun@vivaldi.net>
-From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Cc: Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Ayman Bagabas <ayman.bagabas@gmail.com>, Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, Fuwei Xie <12313607@mail.sustech.edu.cn>
-Subject: Re: [PATCH 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
-Message-ID: <Gu_DmyqhmfnERRuJ2SwNCaHUwZW03BUB62Gn1RizLNuCQgYphLDCkvq82MSnOSpL1IZbPe3uRBqs7DxGE1IfRDO9INw6LbSw6h1vW94V9Fs=@protonmail.com>
-In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
-References: <20261210184549.20798-1-mfthesun@vivaldi.net>
-Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: 7fbd03636d2ee41696934be278b5519bfe14f7fa
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=b3gtmW7A
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7096f7bf2;
+	Fri, 11 Dec 2026 17:33:51 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Vadim Pasternak <vadimp@nvidia.com>,
+	platform-driver-x86@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH] platform/mellanox: mlxreg-io: initialize io_lock before hwmon registration
+Date: Fri, 11 Dec 2026 17:33:49 +0800
+Message-ID: <20261211093350.599985-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -64,41 +55,80 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26473ab0703a1kunm27c20064d15b4
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSUpDVkoeHh8ZQkhKTxkZTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=b3gtmW7ArXzt6w8JvgeXbHEXv8xsjiL1SjDj/jYoQhaDbWd4GomRa6rySqmIluhdHwBpUsjPddLWOPhU5ClbhpcCJ0pnEOUWsEsMNEBgtmh4eACI3jSq1S8nqFf/NVa0Omefv5lBWW4//Hf7NVxBHNN2OYF5D/Tl2DqTiRGnIUU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=M8N36hZviwBC4oKzDbeaVN6qeL3gdgPel0nZdSYcRz4=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Denis,
+mlxreg_io_probe() registers the hwmon device, and with it the sysfs
+attribute files, before initializing priv->io_lock. The attribute
+callbacks take that mutex, so a read or write that arrives while
+probe() is still running calls mutex_lock() on an all-zero mutex.
 
-Two notes on overlap with work that is already on the list, in case
-it was missed. I have added Fuwei Xie to Cc.
+Initialize the mutex and set the platform drvdata before the hwmon
+device is registered.
 
-Patch 5/5 (platform_profile) uses the same firmware interface as
-Fuwei's series, which is now at v5:
+The warning seen when the attribute is read during the window:
 
-  [PATCH v5 0/3] platform/x86: huawei-wmi: expose native firmware
-  power profiles
-  https://lore.kernel.org/all/C155DF63B372E25F+20261201144116.357623-1-1231=
-3607@mail.sustech.edu.cn/
+ WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, CPU#1: cat/87
+ RIP: 0010:__mutex_lock+0xa49/0x1500
+ Call Trace:
+  <TASK>
+  mlxreg_io_attr_show+0xca/0x1b0 [mlxreg_io]
+  dev_attr_show+0x3b/0x90
+  sysfs_kf_seq_show+0x129/0x1b0
+  seq_read_iter+0x2a3/0x7d0
+  copy_splice_read+0x2e5/0x590
+  </TASK>
 
-It uses the same 0x0E04/0x0F04 commands and the same Fn+P events
-0x2a0/0x2a1, and it has been tested on a HONOR MagicBook Pro 14
-(FMB-P) and a HUAWEI MateBook 16 (CREM-WXX9). It would be good to end
-up with one implementation; a test of v5 on the DRA-XX would be useful
-in that thread.
+Fixes: 7964f8fc52b1 ("platform/mellanox: mlxreg-io: Add locking for io operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
 
-Patch 4/5 (hwmon): I have a similar \GFNS patch for huawei-wmi that I
-have not posted yet, tested on a MateBook 16 (CREM-WXX9, BIOS 2.32).
-There, \GFNS returns both EC fan speeds with the same argument layout
-(fan index in byte 2, RPM in bytes 1-2), so the method is not specific
-to HONOR models. My  version probes each fan index at probe time and
-only exposes the ones that \GFNS accepts, which is what the Sashiko
-review of 4/5 asks for. As that review also notes,
-drivers/hwmon/honor-fmi.c already reads \GFNS on the FMI-XX, so it
-would help to hear from Guenter and Ilpo where \GFNS fan reporting
-should live before either version goes further.
+The window was reproduced on v7.3 with KASAN, lockdep and DEBUG_MUTEXES:
+a stub platform device provides platform data with one 0644 attribute,
+a kretprobe delays probe() after
+devm_hwmon_device_register_with_groups(), and a read of the attribute
+from another CPU produced "DEBUG_LOCKS_WARN_ON(lock->magic != lock)"
+in __mutex_lock() with mlxreg_io_attr_show() on the stack, 3 of 3
+runs. With this patch on the same setup the read returns 0 and no
+warning is logged. The same ordering is on v7.4-rc6 (292ac9b693fa) and
+master (b3b75d4f18c4); this patch applies to both. Builds with W=1 and
+default options add no warnings; checkpatch.pl --strict is clean. The
+reproducer can be provided privately.
 
-I can test 4/5 on the MateBook 16 if that is  useful.
+ drivers/platform/mellanox/mlxreg-io.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Thanks,
-Eren
-
+diff --git a/drivers/platform/mellanox/mlxreg-io.c b/drivers/platform/mellanox/mlxreg-io.c
+index 1190861de1f6..4fcaf90db5f6 100644
+--- a/drivers/platform/mellanox/mlxreg-io.c
++++ b/drivers/platform/mellanox/mlxreg-io.c
+@@ -246,6 +246,9 @@ static int mlxreg_io_probe(struct platform_device *pdev)
+ 		return err;
+ 	}
+ 
++	mutex_init(&priv->io_lock);
++	dev_set_drvdata(&pdev->dev, priv);
++
+ 	priv->hwmon = devm_hwmon_device_register_with_groups(&pdev->dev,
+ 							     "mlxreg_io",
+ 							      priv,
+@@ -256,9 +259,6 @@ static int mlxreg_io_probe(struct platform_device *pdev)
+ 		return PTR_ERR(priv->hwmon);
+ 	}
+ 
+-	mutex_init(&priv->io_lock);
+-	dev_set_drvdata(&pdev->dev, priv);
+-
+ 	return 0;
+ }
+ 
