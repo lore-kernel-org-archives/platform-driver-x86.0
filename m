@@ -1,71 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020098;
-	b=04ECNT4t3FdtcSzPSENm/+bP3D63+EP+5QN0SZdaiEq9gBWB8cY0Mnc4I6zsG7LYhr+F
-	 Mj8Q54C9MZnIQ/4RpZXdmJyuicTUXb6eRVweNnltYgx/sWyK1fMaU2qnTdH3eVkwSWGPO
-	 q5UjmCmRXcwHU5AUbETFHcIsbomH9QMSv/X/B051EAix6tE+fnqbVwij9PQUVbqGPlvEe
-	 fURGaMKVuxprwFaDInYHUQWl81rf4TXwK7OPZ3gL46OxyFsDP1XWkfgfRMOl+Op7qRUN+
-	 xZ1BfstQO+GOfWwY30CJtoD8iL0VhJirpdfvlQcDkkhyIUterYLq3AuyzcusRKdEsUA==
+	t=1797020205;
+	b=hrD7GGMjXCAooZ8WI/yRaPe/eICRzMt6yndJGbSYUXvGMHKochM5B+q7/RdEdTW2bvvf
+	 B0/psZjP3wqgWDmJgqwOsZMMHKwYpdXOg+FEh+bC0BZ3OpwVqrRsznyaKpY+OOcFq+5AB
+	 xrwSIRj66FQ0Bzrn8Wn3ZjVe2MmKcDOSrBlu3Jbcz35ZsJWzZdP7ctzrVBV0MOuAJYIAo
+	 TnBjMjF0Rbhnqk4ed8JvWR6qHUEkGTlXs6YES4k0UI6j2QBRCAtKPi+GMWiorpHwLGAFf
+	 jL1Otv1muNGN7SZepb9ZP3fsrvapTkfG462LuO9JK229A/wdkP7AXALbhQafXGeyoHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020098;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Transfer-Encoding;
-	bh=bovaqbYN42hbgcBh8/PAzuMr+LKb1atEWz7Ax28gAPo=;
-	b=j4rnnnqsXqGPr7moGx9jxw12pVCBVIY8tCC5QnNeRHVmp7qRW76jTbgtCrPY4EMGRbo8
-	 yilaSf3SZCZCuFus35Vjfndl7jYAGPpztTfn1J/JxeN0U8T4fSNzUhz/4nRVdeE9KRFET
-	 etwmUb+IXqkIEZNKk2nI2QGmw+PCTrPttFAI35JrJiiN8AqVnNhwiHHWaMKBDjVkdk2qg
-	 O+Vn5p+USIYYObxfxira7dhueqCsgZncFP9LqwQRu/aiornTBNsjeY1NLNmu+WjvH/+3k
-	 tjvtmCZVgTIvTFh3Q/3h/eilHK52uAMj0GOz3FIxE3kX1ZUfoLqwlXPvYt5g1HtuC9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020205;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=95Dbw5xQ9/6A/1CD5uzScXaaSiBUII6axaP5pz/d3cs=;
+	b=yy52GI+gFHPWnXunc7zuSZO8tjGAkQErr0wsBVUrBqhkPzueUuc7md2uwY57VA3wDl55
+	 5rTbkiDEHa0qeWqL0L1/rIhSH6Mia6HT4ZOYecY+l6Izt8oEhpvQtagOvYTXdWknzgewJ
+	 3FyHzfPiN7mJ29/gWkR51+FnYAAJNZpcKY57rQRA0LkWnlpGvk3LuRhvOsGzxdW3dSIOg
+	 vEvDT5LkItcAlrhZViu37UXQTqA+3ignFkL+2eQz9MQTlAtwwMwvoMSYdwQQugjmdXtrX
+	 oXzKWvo6tDxMG7d/utZSeFoiyQDjDc8DlGpQ5WUeop0GvV5hbFA0P/gazNc4sJD8jxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vivaldi.net;
-	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=T03ZA0QH;
-	arc=none smtp.remote-ip=31.209.137.12
-Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F86Njr3r;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE48606A31A
-	for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 20:14:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE48606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51CE1606A31A;
+	Fri, 11 Dec 2026 20:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51CE1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=T03ZA0QH
-Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id E8CAAFC312;
-	Fri, 11 Dec 2026 20:14:41 +0000 (UTC)
-X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
-Received: from smtp.vivaldi.net ([127.0.0.1])
- by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8wcuO5ckmBsO; Fri, 11 Dec 2026 20:14:39 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 14FECFC122
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1797020079;
-	bh=bovaqbYN42hbgcBh8/PAzuMr+LKb1atEWz7Ax28gAPo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=T03ZA0QHT8fi5Vqp40pUtPviQrEdFMCxCY8FP//40epxbfQiY5PTir4HxLxzLONep
-	 iY/2vmxbGo/d4Ik1Q4pUIVumOgNl84Cerqed4XpmtX9eVjhGpp9Io6gsAyQGXdI+Q5
-	 n1U/rOqnSkcWLezVJHNIzhGB3HxfeEqYwQF05x9inCgBlF4ol+o0rs7rUZgdlVolel
-	 53SkkPy6WRuYrln3PInRfuABMEpnGh+vP4uSeOvw2DVD5jcbxgkxT49zD/Td89rFHE
-	 9tPXFbwP8NNnc4pcYPPLhn1P89ULiaNNgDgdhMKsxd+AHlNzHq2fN0kxDYjA9iXyGo
-	 GiarHlO7MnrVg==
-From: Denis Yakovlev <mfthesun@vivaldi.net>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v2 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
-Date: Fri, 11 Dec 2026 23:14:30 +0300
-Message-ID: <20261211201436.79072-1-mfthesun@vivaldi.net>
-In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
-References: <20261210184549.20798-1-mfthesun@vivaldi.net>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F86Njr3r
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797020204; x=1828556204;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=95Dbw5xQ9/6A/1CD5uzScXaaSiBUII6axaP5pz/d3cs=;
+  b=F86Njr3rl2hMQQCotNfYdTtxKeyWT/+n+zmzJT6IbCDDfU/B1TaQsxhi
+   KE1LJ7H0MiWVrPfVtbY0XubE0bAm6ajTWyArsFxvyd/IwPfUe7NVK70oK
+   rLbmXUIOmDZGuToiVkWHlGDpHRR7EocYGSH3XysTk5KcprM3XFC1TuWY1
+   +bK6yd+gfXoOsYqlPPA2KyTYzhDNTtz+IcE2E6NYUwe8efnXKJ4Uv7A2x
+   Qvoi9A/7CiPlLgodQa9AMT1djPaX09IlOFQLsSUNug45DXvrvPUU6YnwS
+   uUkXJUZsS3K65P3ggI6yZw8Qr2Ea2oH/P06VeezaiNjL4vSlz/dUT/nqI
+   w==;
+X-CSE-ConnectionGUID: dJ9bEYNqSvGZykMuEsvBZg==
+X-CSE-MsgGUID: UKCNXDxBS2KW/3SAW/Wwpg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6032601"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="6032601"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 12:16:43 -0800
+X-CSE-ConnectionGUID: ozJr68kDS/SSIDX9popX3w==
+X-CSE-MsgGUID: IzfXlAVeRqStAbWEO/bMOA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="16144224"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 12:16:38 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Hans de Goede <hansg@kernel.org>, 
+ Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
+ Qiling Zhu <kmatzkaczor244@gmail.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ ibm-acpi-devel@lists.sourceforge.net, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+ linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com, 
+ Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
+In-Reply-To: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
+References: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
+Subject: Re: [PATCH v6 0/6] platform/x86: thinkpad_acpi: Add a keyboard
+ backlight auto-mode trigger
+Message-Id: <179702019391.6969.2530938276720607446.b4-ty@b4>
+Date: Fri, 11 Dec 2026 22:16:33 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -74,49 +86,46 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-This series adds support for the HONOR MagicBook Pro 16 (2024, DRA-XX)
-WMI/ACPI features in huawei-wmi:
+On Thu, 03 Dec 2026 20:06:58 +0800, Qiling Zhu wrote:
 
-1. Map EC touchpad toggle events (0x283 / 0x2a3) to KEY_TOUCHPAD_ON
-   and KEY_TOUCHPAD_OFF.
-2. Register the platform::kbd_backlight LED class device (\GKBM/\SKBM)
-   with hardware-change notifications (0x2b1-0x2b4), suspend/resume
-   handling, and the stop_timeout sysfs attribute (\GKBT/\SKBT) with
-   ABI documentation.
-3. Map Fn+R refresh-rate toggle event (0x2a7) to KEY_REFRESH_RATE_TOGGLE.
-4. Expose read-only hwmon fan speed sensors (fan1_input, fan2_input)
-   via \GFNS (0x0802).
-5. Register platform_profile ("huawei-wmi") via \STUB (0x0E04 / 0x0F04)
-   and handle Fn+P EC events (0x2a0 / 0x2a1) via platform_profile_notify().
+> On supported ThinkPads, Fn+Space can select automatic keyboard
+> backlight control.  This series exposes that mode through the private
+> LED trigger "tpacpi-kbd-auto", following the hw control trigger
+> framework and its ideapad-laptop example.  The first patch fixes an
+> out-of-range brightness value that was reported to make UPower stop
+> tracking hotkey changes on a ThinkPad X9-14 Gen 1.
+> 
+> [...]
 
-Changes in v2:
-- Initialize device subsystems before installing WMI notify handlers,
-  unwind handlers on probe errors, and clear kbd/pp state on remove.
-- Protect keyboard LED brightness updates with led_access and preserve
-  the raw EC mode, including AUTO, across suspend/resume.
-- Make stop_timeout compatible with the Dell ABI: decimal input with
-  s/m/h/d suffixes, strict range/syntax checks, and seconds+s output.
-- Restrict fan sensor probing to DRA-XX, probe both channels, and expose
-  only working sensors through fan_mask.
-- Reuse huawei_wmi_pp_get() when probing platform_profile support.
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-The v1 series was tested on HONOR MagicBook Pro 16 (2024, DRA-XX).
-The v2 series has been compile-tested against pdx86/for-next.
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
 
-Denis Yakovlev (5):
-  platform/x86: huawei-wmi: add touchpad toggle keys
-  platform/x86: huawei-wmi: add keyboard backlight LED and timeout
-  platform/x86: huawei-wmi: add refresh rate toggle key
-  platform/x86: huawei-wmi: add hwmon fan speed sensors
-  platform/x86: huawei-wmi: add platform_profile support
+The list of commits applied:
+[1/6] platform/x86: thinkpad_acpi: Report auto keyboard backlight mode as off
+      commit: 7f87a9cf83b3b55e7f3958c973a94354082b7185
+[2/6] platform/x86: thinkpad_acpi: Extract kbdlight notify helpers
+      commit: 52ec4e028225d2544444cceeafadeff32f098ba3
+[3/6] platform/x86: thinkpad_acpi: Don't poke keyboard backlight's LED core brightness
+      commit: fe89dbc415687d4a9446cf47c8ffa8517e329c93
+[4/6] platform/x86: thinkpad_acpi: Restore keyboard backlight level ourselves
+      commit: 56b94d0313408d85089523b51fa78fc9ca3818d3
+[5/6] platform/x86: thinkpad_acpi: Detect auto-mode capability via MLCG
+      commit: 25c1d9f419a40eebe25b5d8a4fd325069ed803ab
+[6/6] platform/x86: thinkpad_acpi: Add a keyboard backlight auto-mode trigger
+      commit: 98cb5733b2254ada642ae2f42d83d790c9625018
 
- .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
- drivers/platform/x86/Kconfig                  |   2 +
- drivers/platform/x86/huawei-wmi.c             | 528 +++++++++++++++++-
- 3 files changed, 534 insertions(+), 8 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-
--- 
-2.53.0
+--
+ i.
 
