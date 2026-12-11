@@ -1,77 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001571;
-	b=T1IJ0WSt6htP/6mSwF31A8JszI5voNMotGjNPhxkLa+CdqNPLlv2YDq7yp+Sl+Ze2I+b
-	 Dsm/g2KtRI3y7xyHtzDTFmRm0TUzfhfIdZ61iaQnbotl6kpPjpfij+n3Js914zlOqG3Uk
-	 3SVjtA7rScG31clP19u2nNLiOLBnZkNutno3sJ8r977TEH8zIDWzSJNjp7Ho9KDDVIMOZ
-	 B9YhAyqAs7dlkzOZobgOBs7EympMeNefKEQCxlx7yVge/9I9zZMScPl7rKqy8wQhx1jd+
-	 ahWmXGCgC97ZfeN3BeOhxQ2G/XWuUy+eoUPyPHWABagO/0f70T0kLBc4UhoiURGtqqw==
+	t=1797002509;
+	b=ckW4yPzKf9vPgKBHV2Sn50upGRSAh0dP6WPxmp4UNorT4s6rvXpkySbDsXe1wLGIlu5r
+	 vmetoENnShC4ESvn9AK46I3IuNiFK0sdBVBMxF++rppAlUx1z+wWxNfTT6zyk4ie7QBDq
+	 IUQKnDKXC/aIkIj0yg6yLeMX+AG9rVHt4ZMAFBku1Kzvy1qdipDcpkhua9RvKhB9AqCfb
+	 NzjzdoBHPjObAHtGxiIR+2VgMHfDj4ipiiIeUOt6KZbUTcaAePqDDje7tJcrrFnrWc5y9
+	 K+ZazShcCnXFPQwxMcL6XnJBr2iPOXGLQghr4QbwBBxkt/Ge+HIhExeCwZVB2ydZcUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001571;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=f4p1XfgE729zSXbSQtWdgySYfBHjs1SuJclg6JLJwe4=;
-	b=olB0ktxCm66bEd41ktfrlxMNFrUdr9QEWUvUkQ1ynOiy+7lhOCkD0zD9YX8BlyiEeK+s
-	 VZXHaqQ9HGMSp0Xe9T0NSZDVwiv1TLm20yF4WRXc3xVM6cz0ZZC8wNvxZaBxuf4dT+/ZC
-	 rZuuChfhMUMxaFcnLWcitxtiws/CW+6Y2XafOBoKmKfYuMtjw0bheRHhmb4ZbNrPi2qJr
-	 Nae8zG6qzWpKVBHjNLRIG6k35ythA7cVT4tjkbgYItLmDvEkvVW/Qdh/s5j8HV6NKpRST
-	 kBoBHJ96+cS/4pAvLC7rF4jGHwQ8ZbnQoU+w6SnTyn4RGl8/JS1zI1T+izvRcXyXYRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002509;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=JHIeHwgHgPSwAsSrXOsP4FqBwCuteMBgWZpMGqWL+7Y=;
+	b=cBM93pkRygIpQLeH5YyiV4mUAyQSinPT98/hJJ9a4kWDUBT23eLpfh6kULYkIzrY2C15
+	 3cUAhgzvSnIEguX9LfcsUFZDr6pdZZcAgJbOx8NqwRyT/VEzdlR4lVy7PGSPWfcadi1k0
+	 irrHNoOZNzusOjO6HdBMUlM3ON8o+M5Dse9wMPLfu65Z5NqFOoh8GNBcGaBYGi91aMDQw
+	 uhSWPmH3b9e3+fzrNwzDsjp68Z/SPxDc7D2YYggfUY5GK6uC16uFLG6/p3CTDMpnK6b1W
+	 tesvF6nradiK1at4qnabYC3jbX9rouQDjS+Q1S3qByXpptDeWyEW2u2SWmvMfG8mPTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jPDouWYi;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hRclKUoM;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F257606A31D;
-	Fri, 11 Dec 2026 15:06:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F257606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49F8606A31A;
+	Fri, 11 Dec 2026 15:21:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D49F8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jPDouWYi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797001571; x=1828537571;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=QVyipKJb1UOCWftAQJjYAZhAkRqjXG2rzHNWcwO/PKE=;
-  b=jPDouWYiw+euAKRPUi7fZjK6FAAGX6AxK805tks1zr1F20EVsIegXCeP
-   1o4opWRxkwMEAlqNyQ2pPfIcHMl56rlOnEwUlqxIZIBhqd8Enk5ehVTN5
-   XwXF/mRVuDfKbFhXEEPEgSVNDrJBViDLVMKnPuaAfA9tCXpsU/xfvrSRr
-   uRivyoJqRwx/I+PIGtGqh5VJYDHOyFh+4iAbB00c4GLWbacuhbVMNiltb
-   tT0fwdsL3jRmxv1X1SMkYVhHelcCl6OxU2aAQd41iXRaVCU+n9/oR+7DC
-   IoTQMEjB0QFrUO6h4y87h2xg+ZwrpvQEDt3OFXpA63V26xVT4o9tMzO97
-   A==;
-X-CSE-ConnectionGUID: MkGimbC+Qpqcn70+WSR/ig==
-X-CSE-MsgGUID: Hth+TerbS02m7B/fd8rgCg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="105241"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="105241"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:06:10 -0800
-X-CSE-ConnectionGUID: M18UHX1fQRyimQzFvysn5A==
-X-CSE-MsgGUID: U3nrJRfVSLSoVjTXyovbYg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="17849246"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:06:06 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 11 Dec 2026 17:06:02 +0200 (EET)
-To: Lee Jones <lee@kernel.org>
-cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
-    Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 08/10] platform/x86: lenovo-yogabook: Request IRQ after
- yogabook_probe()
-In-Reply-To: <20261207175250.1097664-9-lee@kernel.org>
-Message-ID: <febbb75d-5b43-41c2-5697-9783991adaed@linux.intel.com>
-References: <20261207175250.1097664-1-lee@kernel.org> <20261207175250.1097664-9-lee@kernel.org>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hRclKUoM
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709f183a9;
+	Fri, 11 Dec 2026 23:21:44 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: malattia@linux.it
+Cc: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	platform-driver-x86@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] platform/x86: sony-laptop: publish sonypi after cur_ioport is set
+Date: Fri, 11 Dec 2026 23:21:41 +0800
+Message-ID: <20261211152143.1712811-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -81,68 +55,119 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa265b2298603a1kunm5cb8a8f3e3cae
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSExNVk0dTBgeHUweT01IQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=hRclKUoMbn0ZDmbOqs1Zbsd5/ScEmqlzY7xiaDy331hHSeb7KosRZqLinGMZ6Uu3IRlraaHFNq6BtQK3S7+TjLC45iy6OT1uwg9c1LdJnCoqpDWQ2m7smmDtPEr9J0p4mgFwzedhp600XMuU413mrHO4gHYnS5rWWb6SnwTiE0k=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=JHIeHwgHgPSwAsSrXOsP4FqBwCuteMBgWZpMGqWL+7Y=;
+	h=date:mime-version:subject:message-id:from;
 
-On Mon, 7 Dec 2026, Lee Jones wrote:
+sony_pic_probe() calls sonypi_compat_init(), which registers the
+"sonypi" misc device, before spic_dev.cur_ioport is assigned in the
+request_region loop. Once /dev/sonypi exists, an ioctl(SONYPI_IOCSBLUE)
+reaches sonypi_misc_ioctl() -> __sony_pic_set_bluetoothpower() ->
+sony_pic_call2(), which dereferences spic_dev.cur_ioport->io1.minimum
+without a NULL check. During the window between misc_register() and the
+assignment cur_ioport is still NULL (spic_dev is statically zero
+initialized), so the ioctl crashes the kernel with a NULL pointer
+dereference at address 0x3.
 
-> yogabook_pdev_probe() requests data->pen_touch_irq before calling
-> yogabook_probe(), which initialises data->work.  If the interrupt fires
-> before yogabook_probe() runs INIT_WORK(&data->work, ...),
-> yogabook_pen_touch_irq() calls schedule_work() on an uninitialised
-> work_struct.
-> 
-> Call yogabook_probe() before requesting the IRQ and unwind with
-> yogabook_remove() if request_irq() fails.
-> 
-> Fixes: 6df1523fa0b7 ("platform/x86: lenovo-yogabook: Add platform driver support")
-> Closes: https://sashiko.dev/#/bug/linux-6e425505-27f9-4ff2-a77c-95aac646b6f5
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/platform/x86/lenovo/yogabook.c | 16 +++++++---------
->  1 file changed, 7 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/lenovo/yogabook.c b/drivers/platform/x86/lenovo/yogabook.c
-> index 102f078f168d..877cf9c07fce 100644
-> --- a/drivers/platform/x86/lenovo/yogabook.c
-> +++ b/drivers/platform/x86/lenovo/yogabook.c
-> @@ -496,24 +496,22 @@ static int yogabook_pdev_probe(struct platform_device *pdev)
->  	}
->  	data->pen_touch_irq = r;
->  
-> +	data->set_kbd_backlight = yogabook_pdev_set_kbd_backlight;
-> +
-> +	r = yogabook_probe(dev, data, "yogabook::kbd_backlight");
-> +	if (r)
-> +		goto error_put_devs;
-> +
->  	r = request_irq(data->pen_touch_irq, yogabook_pen_touch_irq, IRQF_TRIGGER_FALLING,
->  			"pen_touch_event", data);
->  	if (r) {
->  		dev_err_probe(dev, r, "Requesting pen_touch_event IRQ\n");
-> +		yogabook_remove(data);
+Trace from a v7.3 KASAN test kernel with the unmodified sony-laptop
+module; a kretprobe test module held misc_register() for 1 s so that
+/dev/sonypi existed while cur_ioport was still NULL, and a user-space
+program issued SONYPI_IOCSBLUE in that window:
 
-Should be in the rollback path, not here.
+ BUG: KASAN: null-ptr-deref in sony_pic_call2.isra.0+0x4a/0x1d0 [sony_laptop]
+ Read of size 2 at addr 0000000000000003 by task trigger/80
+ Call Trace:
+  <TASK>
+  sony_pic_call2.isra.0+0x4a/0x1d0 [sony_laptop]
+  sonypi_misc_ioctl+0x43e/0x4a0 [sony_laptop]
+  __x64_sys_ioctl+0xc6/0x110
+  do_syscall_64+0x116/0x5f0
+  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000003
 
->  		goto error_put_devs;
->  	}
->  
-> -	data->set_kbd_backlight = yogabook_pdev_set_kbd_backlight;
-> -
-> -	r = yogabook_probe(dev, data, "yogabook::kbd_backlight");
-> -	if (r)
-> -		goto error_free_irq;
-> -
->  	return 0;
->  
-> -error_free_irq:
-> -	free_irq(data->pen_touch_irq, data);
-> -	cancel_work_sync(&data->work);
->  error_put_devs:
->  	put_device(data->dig_dev);
->  	put_device(data->kbd_dev);
-> 
+0x3 is the offset of io1.minimum in struct sony_pic_ioport (ACPICA
+pack(1)).  On a kernel without KASAN the same read faults and the task
+is killed by the Oops.
 
+Move the sonypi_compat_init() call after the request_region loop and the
+existing !spic_dev.cur_ioport check. Adjust the failure paths: when
+request_region fails, compat has not been registered yet, so jump to
+err_remove_input instead of err_remove_compat; when sonypi_compat_init()
+fails after the regions were requested, release them inline and jump to
+err_remove_input; the now-unused err_remove_compat label is removed and
+err_release_region falls through to sonypi_compat_exit(), which is only
+reached when compat was registered.
+
+Fixes: 015a916fbbf1 ("sony-laptop: call sonypi_compat_init earlier")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/platform/x86/sony-laptop.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+Tested on v7.3 (c03c1a14507d, KASAN + lockdep) in QEMU with an SSDT
+providing a SNY6001 SPIC device and SMBIOS type 1 values naming a Sony
+VGN-B134P (needed to pass the driver's DMI table): with the unmodified
+module the NULL dereference above reproduced in 4/4 loads; with this
+patch applied the same procedure produced no report in 2/2 runs and the
+ioctl returned normally.  The natural window without the kprobe hold
+was not attempted.  Both module builds are warning-free (W=1 and
+default options).  On master b83b037f934e the change was only verified
+with git am and checkpatch --strict.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/platform/x86/sony-laptop.c b/drivers/platform/x86/sony-laptop.c
+index 0bf4d3054e37..206bc5da3b4d 100644
+--- a/drivers/platform/x86/sony-laptop.c
++++ b/drivers/platform/x86/sony-laptop.c
+@@ -4538,10 +4538,6 @@ static int sony_pic_probe(struct platform_device *pdev)
+ 		goto err_free_resources;
+ 	}
+ 
+-	result = sonypi_compat_init();
+-	if (result)
+-		goto err_remove_input;
+-
+ 	/* request io port */
+ 	list_for_each_entry_reverse(io, &spic_dev.ioports, list) {
+ 		if (request_region(io->io1.minimum, io->io1.address_length,
+@@ -4578,7 +4574,17 @@ static int sony_pic_probe(struct platform_device *pdev)
+ 	if (!spic_dev.cur_ioport) {
+ 		pr_err("Failed to request_region\n");
+ 		result = -ENODEV;
+-		goto err_remove_compat;
++		goto err_remove_input;
++	}
++
++	result = sonypi_compat_init();
++	if (result) {
++		release_region(spic_dev.cur_ioport->io1.minimum,
++			       spic_dev.cur_ioport->io1.address_length);
++		if (spic_dev.cur_ioport->io2.minimum)
++			release_region(spic_dev.cur_ioport->io2.minimum,
++				       spic_dev.cur_ioport->io2.address_length);
++		goto err_remove_input;
+ 	}
+ 
+ 	/* request IRQ */
+@@ -4637,7 +4643,6 @@ err_release_region:
+ 		release_region(spic_dev.cur_ioport->io2.minimum,
+ 				spic_dev.cur_ioport->io2.address_length);
+ 
+-err_remove_compat:
+ 	sonypi_compat_exit();
+ 
+ err_remove_input:
 -- 
- i.
+2.43.0
 
