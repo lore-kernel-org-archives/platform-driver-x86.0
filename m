@@ -1,83 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020205;
-	b=hrD7GGMjXCAooZ8WI/yRaPe/eICRzMt6yndJGbSYUXvGMHKochM5B+q7/RdEdTW2bvvf
-	 B0/psZjP3wqgWDmJgqwOsZMMHKwYpdXOg+FEh+bC0BZ3OpwVqrRsznyaKpY+OOcFq+5AB
-	 xrwSIRj66FQ0Bzrn8Wn3ZjVe2MmKcDOSrBlu3Jbcz35ZsJWzZdP7ctzrVBV0MOuAJYIAo
-	 TnBjMjF0Rbhnqk4ed8JvWR6qHUEkGTlXs6YES4k0UI6j2QBRCAtKPi+GMWiorpHwLGAFf
-	 jL1Otv1muNGN7SZepb9ZP3fsrvapTkfG462LuO9JK229A/wdkP7AXALbhQafXGeyoHw==
+	t=1797020275;
+	b=pj5e7SFzJuR6SQ8BpL0Lv/FDloxszzATuaohMTivFp/xbSPcr7JjpaB8N4LVZPIyxsVf
+	 NNTaC14aSK5/sPZfoun1hXT5j4Me95wY5qtqnt3JChfSF8bZzAARkTxcOylS1M0w4E7zJ
+	 YZpBKl/yUK7UW5gVfcAn8ZA9v4nHzi1LqkOYpdjkJOm5gtKXiZZ2haobleYgGC6m0lf17
+	 YoSEL1Q87H4ev7lC66HRrwCtljgvyVb3CaoMFS1JJFq/EOaTVU2LO8Oo0EtRujbucVT0z
+	 sa/VYERC6iLmjX41lTUEN1E0TGREPne5X1L2Z1KB+rueZw+GuE4A8PnwWoAus1O+ATA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020205;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=95Dbw5xQ9/6A/1CD5uzScXaaSiBUII6axaP5pz/d3cs=;
-	b=yy52GI+gFHPWnXunc7zuSZO8tjGAkQErr0wsBVUrBqhkPzueUuc7md2uwY57VA3wDl55
-	 5rTbkiDEHa0qeWqL0L1/rIhSH6Mia6HT4ZOYecY+l6Izt8oEhpvQtagOvYTXdWknzgewJ
-	 3FyHzfPiN7mJ29/gWkR51+FnYAAJNZpcKY57rQRA0LkWnlpGvk3LuRhvOsGzxdW3dSIOg
-	 vEvDT5LkItcAlrhZViu37UXQTqA+3ignFkL+2eQz9MQTlAtwwMwvoMSYdwQQugjmdXtrX
-	 oXzKWvo6tDxMG7d/utZSeFoiyQDjDc8DlGpQ5WUeop0GvV5hbFA0P/gazNc4sJD8jxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020275;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Transfer-Encoding;
+	bh=RPYyXdVqnuBEXJ8wzCvrUPm0wOFI4y+e4Z9AB7mDuLA=;
+	b=JtlJ+JMXRwBeUrZFdzdAOOwK0rn7CwMNzPTMTa9MVHen6fEg8Hj5ufZYhd+FljU963BB
+	 hE9nHtfDH1Sp9GGcqMaRIWvD0e9CjQKp0LX+NF1eJLK/1eAbZBs9+klp0YGYI5pc+aIAa
+	 R4Zr09BKw3xojS/4gJfy17HS5ny51I4MN76xnx71Q3Y3k8G1BNjQNRacgNlk2DeYvhJVO
+	 T9FJj3nG+9SZJLHaDQXAq8usILnIYNcJQ790NkoprC6gOZhQgs8fzeFF4BB3Jo3XHFozA
+	 fWaJUpO0nFk+xykW5lTQHtVnDChAOq47cpEHKHr6eM56rh7JF/1Pw76BKnqenhFM+xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F86Njr3r;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=HXvYlci7;
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51CE1606A31A;
-	Fri, 11 Dec 2026 20:16:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51CE1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43DA6606A329
+	for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 20:17:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43DA6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F86Njr3r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797020204; x=1828556204;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=95Dbw5xQ9/6A/1CD5uzScXaaSiBUII6axaP5pz/d3cs=;
-  b=F86Njr3rl2hMQQCotNfYdTtxKeyWT/+n+zmzJT6IbCDDfU/B1TaQsxhi
-   KE1LJ7H0MiWVrPfVtbY0XubE0bAm6ajTWyArsFxvyd/IwPfUe7NVK70oK
-   rLbmXUIOmDZGuToiVkWHlGDpHRR7EocYGSH3XysTk5KcprM3XFC1TuWY1
-   +bK6yd+gfXoOsYqlPPA2KyTYzhDNTtz+IcE2E6NYUwe8efnXKJ4Uv7A2x
-   Qvoi9A/7CiPlLgodQa9AMT1djPaX09IlOFQLsSUNug45DXvrvPUU6YnwS
-   uUkXJUZsS3K65P3ggI6yZw8Qr2Ea2oH/P06VeezaiNjL4vSlz/dUT/nqI
-   w==;
-X-CSE-ConnectionGUID: dJ9bEYNqSvGZykMuEsvBZg==
-X-CSE-MsgGUID: UKCNXDxBS2KW/3SAW/Wwpg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6032601"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6032601"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 12:16:43 -0800
-X-CSE-ConnectionGUID: ozJr68kDS/SSIDX9popX3w==
-X-CSE-MsgGUID: IzfXlAVeRqStAbWEO/bMOA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16144224"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 12:16:38 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Hans de Goede <hansg@kernel.org>, 
- Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
- Qiling Zhu <kmatzkaczor244@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- ibm-acpi-devel@lists.sourceforge.net, Lee Jones <lee@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
- linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com, 
- Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-In-Reply-To: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
-References: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
-Subject: Re: [PATCH v6 0/6] platform/x86: thinkpad_acpi: Add a keyboard
- backlight auto-mode trigger
-Message-Id: <179702019391.6969.2530938276720607446.b4-ty@b4>
-Date: Fri, 11 Dec 2026 22:16:33 +0200
+	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=HXvYlci7
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id A97F5FC312;
+	Fri, 11 Dec 2026 20:17:45 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9gPrHcIfUgqC; Fri, 11 Dec 2026 20:17:43 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 87FDAFC288
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1797020263;
+	bh=RPYyXdVqnuBEXJ8wzCvrUPm0wOFI4y+e4Z9AB7mDuLA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=HXvYlci7Ls9JgDM1BwHbtNCQQn9ONzf9dpp3SYRIQEmfkOOnP7PvYNY/oOLW71TXn
+	 zkPvqPFvSc5V24AiBr+0AL3k8rcJdWXDK6aZt2cMuo4WRZBEjL9bVZVmHi9tYrfg/6
+	 17E8DHRgRT0uLcpeL7v0XFjvuUCAxx4U8ZKl5UJfVkdo+UwwHhMLXDBLRNe+ap8lg+
+	 rXuYfeBxih/3UiRwnhE8cs0MA/pXQxWpJ+lzn7L6Zahwa1PCDompdgxg2ysYqpoedm
+	 ppkC0LPySuW01xr/vbGi+YQFoXTLx/ILpRUXmwTzCxR6FR+vY/TxLM3ICZl0aOwA9q
+	 akzLr1p1pEV/Q==
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v2 1/5] platform/x86: huawei-wmi: add touchpad toggle keys
+Date: Fri, 11 Dec 2026 23:14:31 +0300
+Message-ID: <20261211201436.79072-2-mfthesun@vivaldi.net>
+In-Reply-To: <20261211201436.79072-1-mfthesun@vivaldi.net>
+References: <20261210184549.20798-1-mfthesun@vivaldi.net>
+ <20261211201436.79072-1-mfthesun@vivaldi.net>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -86,46 +75,43 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
 
-On Thu, 03 Dec 2026 20:06:58 +0800, Qiling Zhu wrote:
+On the HONOR MagicBook Pro 16 (2024, DRA-XX) the touchpad key (F3)
+is handled by the embedded controller: it enables or disables the
+touchpad itself and then reports the new state through the HWMI
+event GUID as 0x2a3 (touchpad off) or 0x283 (touchpad on).
 
-> On supported ThinkPads, Fn+Space can select automatic keyboard
-> backlight control.  This series exposes that mode through the private
-> LED trigger "tpacpi-kbd-auto", following the hw control trigger
-> framework and its ideapad-laptop example.  The first patch fixes an
-> out-of-range brightness value that was reported to make UPower stop
-> tracking hotkey changes on a ThinkPad X9-14 Gen 1.
-> 
-> [...]
+Map them to KEY_TOUCHPAD_ON and KEY_TOUCHPAD_OFF so userspace can
+reflect the touchpad state (e.g. desktop OSD).
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
+Tested on HONOR MagicBook Pro 16 DRA-XX.
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+---
+ drivers/platform/x86/huawei-wmi.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-The list of commits applied:
-[1/6] platform/x86: thinkpad_acpi: Report auto keyboard backlight mode as off
-      commit: 7f87a9cf83b3b55e7f3958c973a94354082b7185
-[2/6] platform/x86: thinkpad_acpi: Extract kbdlight notify helpers
-      commit: 52ec4e028225d2544444cceeafadeff32f098ba3
-[3/6] platform/x86: thinkpad_acpi: Don't poke keyboard backlight's LED core brightness
-      commit: fe89dbc415687d4a9446cf47c8ffa8517e329c93
-[4/6] platform/x86: thinkpad_acpi: Restore keyboard backlight level ourselves
-      commit: 56b94d0313408d85089523b51fa78fc9ca3818d3
-[5/6] platform/x86: thinkpad_acpi: Detect auto-mode capability via MLCG
-      commit: 25c1d9f419a40eebe25b5d8a4fd325069ed803ab
-[6/6] platform/x86: thinkpad_acpi: Add a keyboard backlight auto-mode trigger
-      commit: 98cb5733b2254ada642ae2f42d83d790c9625018
-
---
- i.
+diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+index 96ee9a97c..6671bdca1 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -75,6 +75,7 @@ static struct huawei_wmi *huawei_wmi;
+ static const struct key_entry huawei_wmi_keymap[] = {
+ 	{ KE_KEY,    0x281, { KEY_BRIGHTNESSDOWN } },
+ 	{ KE_KEY,    0x282, { KEY_BRIGHTNESSUP } },
++	{ KE_KEY,    0x283, { KEY_TOUCHPAD_ON } },
+ 	{ KE_KEY,    0x284, { KEY_MUTE } },
+ 	{ KE_KEY,    0x285, { KEY_VOLUMEDOWN } },
+ 	{ KE_KEY,    0x286, { KEY_VOLUMEUP } },
+@@ -91,6 +92,8 @@ static const struct key_entry huawei_wmi_keymap[] = {
+ 	{ KE_IGNORE, 0x293, { KEY_KBDILLUMTOGGLE } },
+ 	{ KE_IGNORE, 0x294, { KEY_KBDILLUMUP } },
+ 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
++	/* Touchpad disabled by the EC, see 0x283 */
++	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
+ 	// Ignore Ambient Light Sensoring
+ 	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
+ 	{ KE_END,	 0 }
+-- 
+2.53.0
 
