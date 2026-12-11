@@ -1,91 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.86.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012737;
-	b=kB+gGXcPR5hAFiPtP7XaA97mtGkbnGoEo/pBjblbQ+FLQ48CrX0goEk4WHJnbzKUN30L
-	 y6qfRLC3tm/GSptywON2HQbiWV06+bv+Br3wnKCKEgWm0ciP5ZOEIApfbjLTPN68IgZwS
-	 y+udy0SPfETdI0uxlkHblUiRp8faq/mpwe3L2o45yC/GH70sJDpXs9HPoRttILrB2kR3t
-	 y/Z8QZcHJq8YnD5TnmrW9uWr4ctrllog2d0Ex1zgG+BkciH3MZeCYPZf8m45gIAwyu1KP
-	 iNVYhzkDTuk/uSgaAMPhQqlFdxiBlo9ur665yzey1mpEm8WgQlNpeQ0dtsdi/yCynQA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012737;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Date:From:To:Message-ID:References:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=IXWjKWvlSqDd98n39Mvr9MvHWPK/+EagZvmcs1hxXY8=;
-	b=HaTB0xqB4TPSq6pxLCEF6+A43CljbOu2TaN6MdQ5quxlMChmv63ChMiZ0LxDmBmjNtwW
-	 W/Zq0OprhRF1XaHzdqoGLefLoCVDEhZ49UQm4icFzvWaMw/lXa8c3N9INlLPrklbxRsJC
-	 naXWg8cUE38MJ6+q3qIsxBgE+24FYfBlX/aWzu6ZzLEdsmoICWQjM39/T2yKvIbF0cu90
-	 akjbnhcQ+xNOi0C58knP8KHPQWrgxB2rGo0ns5Y0vILgo7CDJ8/O2Nsxmi5T92NiIj3A9
-	 Bz1fjZLlxYZtRrshWbnu18986IiU0eXaIenzafchq2xbyV9TGKZq7tCW40mGSDfZZsQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Oloow+5P;
-	arc=none smtp.remote-ip=34.2.86.21
-Received: from sonic.asd.mail.yahoo.com (sonic-euwe4-0022.asd.mail.yahoo.com [34.2.86.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797013519;
+	b=noirobz6DpiSOEXWd04oY9ub7nAxp6G/k/vM49lAKs5hUkqXl+eKwFtHuAR2EqpVrPbb
+	 96qMx73tb+quKxVxIcyyaYJs8SaLz94ANgvZ6KvK2SLXPliDd8KT+wLSvEk8OHEv81+uq
+	 mPgoNTEZdyqo7RDETxl5YMVWoYLYxAkjBbOOLM/Av9krab6WC8kf5jSSlwPk7Fd431eBK
+	 6sAk8O0P4vWuGwYxdJXkRMuC+XNSSr6qm/DODSazzq/+TakUR583Hftt8y3zVOjj14Xzc
+	 yGgqd2G5cuEiV+vzjGCdePsW2zTH4DTnLVw6P6DCUYkXg91uLph2apy0qC+ECHBCcMQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013519;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=hwwaqngRKtpvwJWpbXIE8iK9CC3DdxpXcU2f/Fjtsvo=;
+	b=C+H1jfCkg/mjzp2ZjLKGJsN9gl20B5C5JcnmVZdnITCuINkIj3SeN6V8d125sTh5Omro
+	 49Qt9bLOeHZnXKJ8J9JRGY56Wi1wo8pi7Ct1WBRFxUjUv1gnTPoF0po3FOWfOv7RC7Tx1
+	 ZHgnae0yNsmus6TfDwo+WTDxOjC5DXtvh/rBDrm6ieBRL0DU28ZJA18tSCndN/RvKKTkQ
+	 Jk7SqAb09DMD9VJUkn+CMEdKVzF6qLHyG5SriKEpSVok1E12Fxc7y4iAUuObpKrzpnKQz
+	 HcPeJWlV966GWmkVQ4xN45b0m849XLVZY7ag93MbcXJ6rKV/Dl4dCiX89mHThaVIpcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EGSIfNXg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 109FA606A31A
-	for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 18:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 109FA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2019A606B529;
+	Fri, 11 Dec 2026 18:25:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2019A606B529
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Oloow+5P
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797012735; bh=IXWjKWvlSqDd98n39Mvr9MvHWPK/+EagZvmcs1hxXY8=;
- h=Date:From:To:References:Subject:Content-Type:From:Subject:Reply-To:Content-Type;
- b=Oloow+5P9Ix+D/N9tIY9EkjoilFDALZzW3qTLRbFpD6dDxPnhIvoGXAYVbQkyavXZy8Ih4+Sj0A
- YIeSRZOlviGcrzp3iEZ9CRYyNguABcBOxtKKZmKOtWC2z39BLdhPKr42P9brTylmFIl3h6y3MJK+8
- gvd+QirjDXDjhrPWF/NyLZNQh3RLjmAaq8alj1kLNrCfN1n0UQ6rjMI+tuTdhHvw7jL0J/Jr37vQC
- ss4eB/UwSV4I8etSkZnLHUf/im1kLfHAYMES62ow15UuzZQzRlTT9S1VaeOwnHEUbC20yYMYdc9b8
- 1X9CYSFM3XqS+S/oPzDkhZ8P+Y0J6OJmmfFQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797012735; bh=SJS8Fh3NK9eI8hZ3Cq1GT1yA+TmNmKKWJbOWONKEa9e=;
- h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=VvGx4D0u1y+iWaRIo6FLUpnRPmO
- CdFGWL6+qNvEvhZsffdUyK+swHOpfnjDizSIf4LT9B/AVAO9f0gauom+9JMSoJoEv/d5WZ0fZBCOt
- F9eHhO4EgLVPRQwr/TA85F/UdVRKLVBJcMwEgt7DLjP2NgljDkUUexrjqe9tGrmYL6O4OWvHBnWFi
- DpSlf8n5j6buaFNyBvJIbJHnZ7ABo80yiCJeEN9ZQ0rouU+grF6nbnWWmru5nzrcKQ9Fqrwd2QkPP
- +wpsxmicTFysrDpIyHPXyv22dzyYnwBdoC23jdZ5ThvyzCUZSoqyW0M0o48p/yKYVQA+kdb00QWkF
- 7qRAnTg==
-X-YMail-OSG: vFb_LV8VM1k5QxrKR7L6LMDC1E68jeetI0cIYCGlSWuA3zHwgIwAgmLA1.fm5Lk
- G0WK14ajP77tHh2F2juoZboBJyNbWaAc0TBYYB3gUsADJHVjb9FYTH5OOQZhOUP1lLIJCK6Hxmk1
- M2mAmJT1Vki9bKhIeYzApi8EtI_jPju1N1SzYGHe3Z75wrZNRz5iwaHZKkaiAPnaWej5uLuqtU_X
- ZpA50i86PXAKy1ggnSUZVfH84cAqVOJ4wnwjxhXuMA2xe.qtfqE6_xJknxInc0l9NvfZR6GCmhOU
- nAVUTUKTRtT.J6D4uuVu.ub.ER_l0.OaH7300fj1TXYpDvpMB_A6lWEWUAPfx6yVOwzel_qU7gDp
- sra9oMhqUaIsHhqJUOYsumMxTlS8Xsv5IbgPt7aYWdDBmmalfIlUEVngokLIFw5tpqyN9_LfpgAC
- 88H8Q.gzO5iy.mUjc8cTTp1SGN.KG1XGvtU4FtoPAZbk5evcsEXW_atwjLdUAtWJK71Q3l7T7v_X
- 2FCZT0STXdXKn3QzqZFdcE4l5Tap6FjVr5lzZinEcIrcwa2eflSPtOt3oi9TpBAXtdcZy6vu0se1
- qSlG4gGEE2x.dCz.LFG8RIZKIgU0kgcJafEz.JpSvQU_GlyCGR8P_pXRoJSjtZgQHxFbq7Ve2fp8
- aZB1DmAGR9IfDRt4ITqTNjDl_VzsDO_F3XOsO7Zc7vXSf6vqHYchVZkAomV2.7E2upLthtD1r928
- 0tmEdhEZ4ru9odtkY1cvbIKEOIBKZssfhJagb7j2Oxkr3m0Ym7SeLbc5F91Zw9NwCGT9G7wiZY5d
- 457dpXzOPmIy24Ar3MgGkRTKRCvpe0ThgsOGfAuEYfo30xTZI8CGuQXGgazHgZCJOSzE0AjyQpFT
- HMyTv_d7j3lSPE7ZPh.CI9.n4ZCXMnGy6mb.Az7spovZCg2mWJeL16NK.BhSthZqBEZ7tAVhPsjK
- xQSfFUQPpvPKjdhpal2HZzwxhZKQ473aOACW1Z9IEI1qc5KLkhUOx_s8Pvt3X01qeI90iud9nckH
- OrWff2846AYGSrbCJ46z3pdHGASBUeeueGMMzvJAklabNa2Zf8hVBRwi.z3x73jwsH9J7sZ50gFO
- JsAcwvJbAlFjho1Roty46ZrDqDx1N3enAtP1cd4iPvY6vt_bqfvuRTgv3_TipvRYM6zC6GK_nVFZ
- lZrNrzLs7DrLQtqGdv.BsOnSxj0Yjz3wLSPURzaDW2fVPwLJdJrGYLVxaNKGp0u7tHN0nP9kZf0i
- 79fxIwuQM7okhCFxM8ydxRLbx9aDiKh1BpFznW_pFEhZ8eCGHOgI6hN6cs0blubshtjojrWF4RXV
- xSLFindYh75FyNBAlcFQF5dOY_ztQ11HNB_4MKqfMfKNt05iauIDdTb2ki41T80RrnSHlp1cuIVI
- 9ENAsB83ZKGrJN9FBIpoTpYwM.a.ydNeyk47VFhaD4ljASPp8hGPrU3bkRkcLyhgVnayGVZtGxzf
- zifzUmOpoQIC4IeveTHToTGKFcnwKuy0TpeCbCmE0pvuIAEBGrbN.wy7Y4lmRdzzNVJhs9mw32Jd
- _1AFQD7XFl87ejJC1uMb1_h0_ejBFcek.fzKbsAVqS3O0F686a.5WySFC.ybC0q0zvY.tQycozci
- 6PGJtUKC3o8w7Yq8eEZQ9NKQSKKE9zKKJDBTESvf4bYn2NsNZDK4jWH1zOzHGk0xM6jUgcvlmNQE
- fy5BSzXosxsjGGQRB4q2_Mgk8Hh7_HuPAu2k1oQbX.pI_RHtGtr.op0PDM4PWkI7xwx4rwLgvjMm
- 3xdEA8zHjP0kyMQ0q9IRRNjoRFCaoaEh5afEiFrUyefWy8wy2RenWayBy1sUH8P2Hq8wZOJtxtrn
- TEXViOYT7KsBpkRtLA88LjhJwyUsi4uDiB_5fcH12H1W4AN6H6ttTuLLrQ8cg7c7ngJ9iYHNq80A
- H_aqP0FlAAfIPJGuJju6bBlEFBwWU8SHJmKaJnKQW3GnOrPQ9sS1qlt_MOAU6RDtiZjLhrfrAZ3Y
- 2Bu2JGYM5KmSGFdcuGCptdp.rZLwuau4-
-X-Sonic-MF: <erfan659-github@yahoo.com>
-X-Sonic-ID: f04e5a89-0de1-44ad-b5ab-e7604034c04c
-Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe4-prod-sonicconsumer-svc-103 with HTTP; Fri, 11 Dec 2026 18:12:15 +0000
-Date: Fri, 11 Dec 2026 18:12:10 +0000 (UTC)
-From: erfan659-github@yahoo.com
-To: platform-driver-x86@vger.kernel.org
-Message-ID: <915727986.416542.1797012730568@mail.yahoo.com>
-References: <915727986.416542.1797012730568.ref@mail.yahoo.com>
-Subject: Audio on/off toggled by rfkill
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EGSIfNXg
+ARC-Seal: i=1; a=rsa-sha256; t=1797013490; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=VTnGFshSYQUgrHExuZGTNCuT5B5CS77SgzMxyMSHSmZ8gDzHNR2U2/u2LDaYaovi5+LaosHcAvPCj2QQyPO8I692lixpXlY9CPNcbeqeYcNmhIuFc+Z6Uu/ooybA0FSMRYsnxYL0qMyyX24b61x3727kmJFvf9bwmYwuALZQMJU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797013490; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=hwwaqngRKtpvwJWpbXIE8iK9CC3DdxpXcU2f/Fjtsvo=; 
+	b=FIchkpzuFHLPyRoLNsCeRdFl1yra9xzdcNAS6HZ/W0PTZWFYGcULqIUSWLEYDSSpRiqDSYnHU2XQozMlsTT0JQBQDxFKXt+zL4lFf29GpNPzOLzJm6eB/QrsVw2Qz8Cpv8sfDce987RzZGFo0jZ+s2CU8qYdMLf6t927LNV4C/0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=EGSIfNXgdrVIoZBUQ36YnAPkIxE7KPpzPEWGi0lJVpvXGTr3hy9ABZH+kYv1o4x4UJjLDdQrOc644P8zYoUq30KN37eUFzvd4it0cNe66/KF5SEiUoOwhDY+yLxBwZGf13RuSoZ6zRte2aEp/dAZClRqyxRJ9ZDkoNWKBNJuBDyVZ0Jj5fgRHu2mS4gEDaGOy9uN3N2ZEpBqAhnycSrmAPdU7tmzTzeJ/xZ2q1iPQkFZNt0uRgphGvKHz8OQXy20Yq3+YRFSCENsCea/LP0WHXAyLvJAOu/4RxqPotSw7JnGJrfNAGjCS1VNaaIpSYlhYrrrpEayOLP8/B/xnzX/3Q==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=hwwaqngRKtpvwJWpbXIE8iK9CC3DdxpXcU2f/Fjtsvo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797013482250447.16864950899435;
+	Fri, 11 Dec 2026 10:24:42 -0800 (PST)
+Message-ID: <f65ff1526ca4f026ed28f7f5f5d4468a81f6d858.camel@rong.moe>
+Subject: Re: [PATCH v6 0/6] platform/x86: thinkpad_acpi: Add a keyboard
+ backlight auto-mode trigger
+From: Rong Zhang <i@rong.moe>
+To: Qiling Zhu <kmatzkaczor244@gmail.com>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
+	 <ilpo.jarvinen@linux.intel.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark"	
+ <derekjohn.clark@gmail.com>, Hans de Goede <hansg@kernel.org>, Henrique de
+ Moraes Holschuh	 <hmh@hmh.eng.br>, platform-driver-x86@vger.kernel.org,
+ LKML	 <linux-kernel@vger.kernel.org>, ibm-acpi-devel@lists.sourceforge.net,
+ Lee Jones	 <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman	 <griffin@kroah.com>, linux-leds@vger.kernel.org,
+ vishnuocv@gmail.com, 	vsankar@lenovo.com, Andrea Rabbaglietti
+ <rabbagliettiandrea@gmail.com>
+In-Reply-To: <axtLDAoUSROyFOeF@ThinkPad>
+References: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
+		 <3ece8cf6-46d1-0edf-e10f-f9b11e81d39b@linux.intel.com>
+		 <axtLDAoUSROyFOeF@ThinkPad>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 12 Dec 2026 02:18:36 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -95,33 +77,161 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: WebService/1.1.27227 YMailCLDMini
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-Hello!
+Hi Qiling, Ilpo,
 
-I have a Lenovo laptop, using linux. From the beginning I had a problem wit=
-h sound and I haven't found the source. After a year and a half of nerves a=
-nd last more than two months intensively searching the promlem's source wit=
-h the help of PorteuX team, I have found it. 'ideapad_laptop' kernel module=
-'s rfkill, amazinly, toggles the speakers sound on/off. Running 'rfkill unb=
-lock wifi' or 'rfkill block wifi', one after the other the same command (bl=
-ock or unblock), the speakers turn on and off. Booting without the module t=
-he sound has no problems.
-The link of the comment which describes the discovery is this: https://gith=
-ub.com/porteux/porteux/issues/133#issuecomment-7513502418, and further ther=
-e are some workaround solutions/ideas.
+On Fri, 2026-12-11 at 09:05 +0800, Qiling Zhu wrote:
+> Hi Ilpo,
+>=20
+> On Thu, Dec 10, 2026 at 12:12:04PM +0200, Ilpo J=C3=A4rvinen wrote:=20
+> > Please check what sashiko has to say about this series.
+> >=20
+> > --
+> >  i.=20
+>=20
+> Thanks for the pointer. I went through all six findings and have not
+> changed the code for now. The two on 6/6 look like the deferred trigger
+> transition that Rong and I discussed earlier. The four on 4/6 are a mix
+> of the intended trade-offs and cases I can't verify on my machine; my
+> current understanding is below.
+>=20
+> 6/6:
+>=20
+> Both findings are about the deferred transition in the trigger core:
+> the worker reads the state flag before taking trigger_lock, and
+> ->activate() runs after a synchronize_rcu(), so a second key press or
+> a sysfs write inside that window can be overtaken by the stale
+> transition. Sashiko raised similar races for v1 and v2. Rong and I
+> discussed them in the v2 thread, and my understanding of his reply
+> was that he would look into a workaround in the trigger core's worker,
+> and that this series need not wait for it:
+>=20
+> https://lore.kernel.org/r/c1bfa5151bbe73977725305613842f94616a8dbb.camel@=
+rong.moe/
+>=20
+> I also don't see a good way to close the window from the driver alone,
+> since as far as I can tell the activate callback can't distinguish a
+> stale hardware-initiated activation from a user's own trigger write.
+> The ideapad-laptop wiring uses the same deferred activation pattern,
+> so a fix in the trigger core would cover both drivers.
 
-My laptop's details. More details regarding it's Conexant SN6140 audio are =
-at the beginning of the PorteuX issue.
+Yeah, hardening the trigger core is on my todo list.
 
-Manufacturer: LENOVO
-Product Name: 83J3
-System Version: IdeaPad Slim 5 15ARP10
-Processors: 16 =C3=97 AMD Ryzen 7 7735HS with Radeon Graphics
-Memory: 16 GiB of RAM (12.7 GiB usable)
-Graphics Processor: AMD Radeon 680M
+>=20
+> 4/6:
+>=20
+> 1. Backlight left on in sleep where the firmware doesn't turn it off.
+>=20
+>    This one is a behavior change: the driver no longer writes 0 at
+>    suspend. It follows the v3 discussion, as I understood it: v3
+>    already left the turn-off to the firmware on machines with the auto
+>    mode (Mark reviewed that); Rong then suggested removing
+>    led_classdev_{suspend,resume}() on all models, with the driver
+>    restoring the level itself,=C2=A0and Mark's reply went along with that=
+:
+>=20
+>    https://lore.kernel.org/r/8184c823-eb90-4b71-9892-4e8eeec143fd@app.fas=
+tmail.com/
+>=20
+>    I still think the trade-off is reasonable, although it relies on
+>    firmware behavior that I have verified on a single machine. My
+>    reasoning is that the firmware seems to own the backlight already,
+>    as Fn+Space works without the driver; with thinkpad_acpi unloaded
+>    it turned the backlight off for both s2idle and hibernation on my
+>    machine; and when the support was added in 2015, its author
+>    reported that the BIOS turns the keyboard backlight off by itself
+>    on resume from suspend and hibernation (I can't tell from his
+>    wording whether the firmware turns it off on the way into sleep, or
+>    just doesn't restore it on the way out):
+>=20
+>    https://lore.kernel.org/r/201512281548.14411@pali/
+>=20
+>    I was able to test s2idle and S4, as the commit message says.
+>    Should an older model turn up whose EC keeps the backlight on in
+>    sleep, a quirk for that model or series seems more reasonable to me
+>    than keeping the suspend path for the machines that don't need it.
+>=20
+>    The above is about keeping the turn-off itself. On my machine a
+>    software write that changes the level comes back as the same 0x1012
+>    event as Fn+Space,=C2=A0so a suspend callback that writes 0 and still
+>    wants the pre-sleep level back would need a second copy of the
+>    level and a flag to keep the live one from following that event.
+>    That is the bookkeeping I tried to remove.
 
-Thank you!
-erfan659
+Ouch, the extra events really hurts.
+
+If not disabling the keyboard backlight on suspend were an issue, we
+could fix it afterward. For the time being I believe it'd be better to
+focus on the hardware behavior we've met, or else Sashiko is really good
+at pushing us down rabbit holes of various hypotheses.
+
+>=20
+> 2. set_brightness_work not flushed.
+>=20
+>    A write left pending on leds_wq can run after the EC transactions
+>    are blocked for S3 and S4, fail, and be lost; resume then restores
+>    the previous cached level. s2idle doesn't block EC transactions, as
+>    far as I can tell. That alone didn't seem to me a reason to keep a
+>    suspend callback.
+>=20
+>    As for an LED_SUSPENDED gate: a check on the flag would have no
+>    effect in v6, since I don't see anything that sets it for this LED
+>    once kbdlight_suspend() is gone.=C2=A0
+>=20
+
+IIUC, this situation can only occur if a (software) LED trigger is
+currently active. In this case, the LED core brightness is anyway
+volatile, so we lose nothing significant.
+
+> Using that gate would mean keeping
+>    a small suspend/resume callback, and my understanding of Rong's
+>    reply was that such a gate may not be needed.
+>=20
+> 3. Stale cached level written back.
+>=20
+>    The cache is updated by every driver write path and by each 0x1012
+>    event that reaches its handler, so a change the firmware makes
+>    without such an event would leave it behind. I haven't tried the
+>    hotkey_source_mask configuration. From the code it looks like the
+>    NVRAM poll thread reports the key through the same
+>    tpacpi_driver_event() path, so the cache should follow Fn+Space
+>    there too; if a change went through neither path, the old read-back
+>    at suspend would indeed have kept the level restored at resume in
+>    step with the EC.
+>=20
+> 4. HKEY notification during sleep.
+>=20
+>    On my machine 0x1012 seems to come from Fn+Space and from software
+>    writes through MLCS; the firmware's own turn-off and restore at
+>    sleep doesn't appear to raise it, since after S4 the pre-sleep
+>    level is still restored. So I haven't seen this happen. If some EC
+>    does report its sleep transitions this way, a separate pre-sleep
+>    copy could protect the level used for resume.
+>=20
+> By the way, the functional behavior of the series is unchanged since
+> v4, and Sashiko's reviews of v4 and v5 came back without findings, so
+> its results seem to vary from one run to the next.
+
+That's because sashiko.dev recent switched from Gemini 4 Argon to Gemini
+4 Neon. The latter is really keen to push people down rabbit holes. It
+has pushed me down several rabbit holes elsewhere and made me very tired,
+sigh...
+
+>=20
+> If I've misunderstood anything above, corrections are very welcome,
+> as would be test results from other models, since my own machine is
+> all I could test on. And if any of it should be changed before
+> merging, I'd be glad to do a v7. Thank you all for your time and the
+> reviews so far.
+
+In conclusion, I think the series is good to go. If some models turned
+out to be fragile, we could work around them later.
+
+Thanks,
+Rong
+
+>=20
+> Regards,
+> Qiling
