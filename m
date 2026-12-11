@@ -1,82 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008454;
-	b=cE5QkQEYb1MXrjyoy54djEcsGy5RwdJBfMRN6XwmynLgj51gdvYlX/VNOgiCTJ3EfJmm
-	 rKbI9X+cVvES/g57QeOFwBTrv/6RQFWppSn+Agph6Bagxu3ydOYnf37/jxZo5n7eTfeul
-	 Iv9fyEUsszke6bFSe5wThgTlbpR3nTaCWDTEIznLcQyUes0MeQCQJihlqJtuQ9j+9pwSt
-	 3oidhDxgF8hAYvrTs7C8uAFTsUGHMy33NXYckFOo+sPZ0xr4/n1oMTeoZpmHWD+LrCcf/
-	 wXigw++drBEyuCA0eHrK8mfdZdf/C0peJ3n7cpOh+hOq4UNdZ0+3rbq3uvA9m63TIJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008454;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=k/3VWgnFrhUR3BnrqAwb8ZhZCofVN/YuQnhaZ4jg8EY=;
-	b=fbBWSrU4FDUicsJF7xIGdvTVTzeKoEAvk6itUDPDBhwSrUp3SjxeO5QYtw6SHqHT3kWb
-	 yFzuAICG4a7xAdxEGHBWpzNcZAb/l/gsoIQYKL8ZFgPtjglrWNjEVBWNYkH1Ti2CMO6dU
-	 cpoFfwq7X9LcLRHonK8QGEprdPfU5zI0qzw57qJ5kHBVoYzTZM65xxxbZHFQToN/Il5SQ
-	 GqfGU+UA3oeGFsK9WwYj777sYaQDyltuRP8y+KAU4ipANnq7s35yuhEkICOtJ/38cbg2c
-	 /EOvOTzLYnhbRLTtN+2orePY1xFwqXoIK9zTk2IT6CuMBa3kBGfgYBOor/ExLyVFPKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gB5KQRHK;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797009266;
+	b=jkoY69rRyEY5k9duA7uSXZaoUerVB4WGouKcYY3tqKJf5axGjYqS/WZ9CbpoBt6ZkVs7
+	 zUK7juOMNdl30vVWoADeQoheYesHwM37Nchm2W4TQh8NheszM/LdvidplCFI1ij8V2huX
+	 QG7xdpcJ6g7CbAC8Qa8zgmhWKoo1LRPtnMo8ahr3Se4JVySEPEv6qaLboINAaNQ5ufJT/
+	 4G4g0fEcQfTrRrYRI1rS9rGqICAUy125eXiQ6yunhpZUqAj+B5Stmk2zKkr0Mm2eSL3fV
+	 iRM6IRlMhiXGRH5JiFLTRJrwjVZ4KJdu/vbisXJGBvaj5chcqY4M8aR+Y3RZnrYG7Rw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009266;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=0InRgYU6ZwgBFSJwJ5kgTroa0oHV45Y8Rn3A7gYggxo=;
+	b=Vhu7Qhkt1tioBKIWrF9PV+nSLPfehy2Q5JRfRshgKN8SXzGZLn39sZlj2cGGKl0LpDsI
+	 VDbv6Srsi5i4kx2bjnBS0CuiVacS/OLcMTdZ4cKJnlvGWfV0O/l5+e3G+c5PJoCHozPWr
+	 k+wDPIVqI/p7I7k4wtidfffLgPjRiOXLOuqskZR/6JFX24W56GNHxjf+1cnDwGz/UscPV
+	 Eu77nPbxCdiAeVOQwph/EKowbbjY2uqDp7pQXsgQlwFv94Tvm2w4ptysRykefSrXsue/Z
+	 yBDbeaR1G/1tZgdWlk+efzu0aDPa2xeZcMTgw8DMzSIRQXEvsjdn4RJwxca7pxkWzmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=KiHMeJMA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B74606A31A;
-	Fri, 11 Dec 2026 17:00:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0B74606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69522606A325;
+	Fri, 11 Dec 2026 17:14:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69522606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gB5KQRHK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797008454; x=1828544454;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=k/3VWgnFrhUR3BnrqAwb8ZhZCofVN/YuQnhaZ4jg8EY=;
-  b=gB5KQRHKGOQG6Uxv2nSmrqJVSOqHjfoPDtYj39UhJS0ou34hTrdS+Ww+
-   4jGv8yY4t3cokV2arH4ofVVO0vBUWkOsa4owJYQlTVGOW/MjbK751o2xc
-   z30pYs+tq7q/H52/fem1guCTUysGI4a9ZBGhhaD4822BxXHimGnGFtPmV
-   1+W0sajjTf+DPHzt5/bdIoKxkEYj7GHKn6qunpdyEz9zfnWWaEbDG3RWi
-   l6tRK0dNOZcOAH7n5jWCUkVsXu3v6qIEsvzzZ4CwobqQShvLOGJ9Qmvxy
-   WlcZrljCteJ6yGyrCQyE4B1MlalQbETZJchlIgg9xCghobrYTlCOk6O91
-   A==;
-X-CSE-ConnectionGUID: ako5YXPaTb6k6sb1Qhld0g==
-X-CSE-MsgGUID: 7nmruTQLQKuYBInvhW6DzA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5885071"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5885071"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:00:53 -0800
-X-CSE-ConnectionGUID: sBlpAznBTvOXjU06jdnfxQ==
-X-CSE-MsgGUID: plaZhmMrTMyJlaPyv5BmFw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15871678"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:00:48 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 11 Dec 2026 19:00:45 +0200 (EET)
-To: Qiling Zhu <kmatzkaczor244@gmail.com>
-cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
-    Hans de Goede <hansg@kernel.org>, 
-    Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    ibm-acpi-devel@lists.sourceforge.net, Lee Jones <lee@kernel.org>, 
-    Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
-    linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com, 
-    Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: Re: [PATCH v6 0/6] platform/x86: thinkpad_acpi: Add a keyboard
- backlight auto-mode trigger
-In-Reply-To: <axtLDAoUSROyFOeF@ThinkPad>
-Message-ID: <260a4a90-2017-7a87-a1a3-d32a87d611c6@linux.intel.com>
-References: <20261203120704.41431-1-kmatzkaczor244@gmail.com> <3ece8cf6-46d1-0edf-e10f-f9b11e81d39b@linux.intel.com> <axtLDAoUSROyFOeF@ThinkPad>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=KiHMeJMA
+ARC-Seal: i=1; a=rsa-sha256; t=1797009257; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=KduHzWtln4pM0215csj/6yCBfE6ux28RPfAzP8bMx2f3zPMAz8JnJRzwRP2HyB9zIwEt5FZk+DA1RK/esFN3JsWUI4fYzOlbEOEJZmSSYF6E0fIhPAy/6x4zeYmQZ77HzmwYvTLDppZZ5F1besPR4A6IG9VyqrASwzHpHoK60eE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797009257; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=0InRgYU6ZwgBFSJwJ5kgTroa0oHV45Y8Rn3A7gYggxo=; 
+	b=FDVUmvGn6s9f3IbmTfL+SwkVHpx4g+fM0HZB7mk0bb3TOhMIjPvnBWytV7dwW2Pvg9Jzpn/Q26W/hPCoKPo8RYtoJvr7WbodHSuXVg7x55u9QDwjDCtM5DkszTZfryYAxi6FeyXxLKTED35BqDj6lJv8rs0nGJmSng32Oj83zvY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=KiHMeJMAV7WHgDuX6wQxzVOPpOZ/fLML4or+CrGE9ORNIxTdbWsiL1+ZRykE5BxypBSspNAGHWWFMiwywu5VIX3rgw+cbBOWRsxvBUSFhGrT7jL0pDoRyPuP13aSG0uNcXaaXvX12s/diK4N2sZJBCIYBZXNtJeA1GqNlgJM56ZRMGGJsUK7CP2dw3m0Qr2oHbCXrXkpsya2JzTUUYzhToAlBl+2JwMLHQazFvpHYMNuz/NkMleg92qmRqJXauPwONKYAD17bXBECMa60pGCEI9ibzCB43ZjUx1hFlH1OR6Z9nRaXHax2uhP6odUIhNBKHRmyo0hS1CzPJVbxRx+Lg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=0InRgYU6ZwgBFSJwJ5kgTroa0oHV45Y8Rn3A7gYggxo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17970092554535.248675151312227;
+	Fri, 11 Dec 2026 09:14:15 -0800 (PST)
+Message-ID: <12b1c51a0989bcb4fa0b1ed8e118c82905796fe1.camel@rong.moe>
+Subject: Re: [PATCH] platform/x86: lenovo-wmi-other: Expose fan sensors
+ without Fan Test Data
+From: Rong Zhang <i@rong.moe>
+To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, Hans de Goede
+ <hansg@kernel.org>
+Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>, Mark Pearson
+	 <mpearson-lenovo@squebb.ca>, Armin Wolf <W_Armin@gmx.de>, 
+	platform-driver-x86@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+In-Reply-To: <20261211141553.762523-1-karpenkovladyslav227@gmail.com>
+References: <20261211141553.762523-1-karpenkovladyslav227@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 12 Dec 2026 01:09:08 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -86,149 +72,287 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-932587720-1797008445=:1256"
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Hi Vladyslav,
 
---8323328-932587720-1797008445=:1256
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Thanks for working on this.
 
-On Fri, 11 Dec 2026, Qiling Zhu wrote:
+On Fri, 2026-12-11 at 15:15 +0100, Vladyslav Karpenko wrote:
+> Currently lwmi_om_hwmon_add() hides every fan channel that lacks
+> min_rpm/max_rpm from LENOVO_FAN_TEST_DATA unless expose_all_fans=3D1 is
+> passed. This hides dummy fans on devices that provide Fan Test Data
+> and broken fan entries on devices where GetFeatureValue() fails, but it
+> also hides working read-only fan RPM telemetry on laptops without
+> usable Fan Test Data.
+>=20
+> For example, on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW),
+> LENOVO_CAPABILITY_DATA_00 advertises fan RPM attributes 0x04030001 and
+> 0x04030002 with capability 0x07 (VALID|GET|SET), and GetFeatureValue()
+> returns live RPM values (EC0.FA1S * 100 and EC0.FA2S * 100). However,
+> capdata00 does not advertise Fan Test (0x04050000), the
+> LENOVO_FAN_TEST_DATA GUID is absent, and SetFeatureValue() for those
+> attributes is a no-op returning 0. As a result, fan monitoring is
+> hidden by default and the driver logs:
+>=20
+>   fan reporting/tuning is unsupported on this device
+>=20
+> Track whether a non-empty Fan Test Data list was delivered.=C2=A0
+>=20
 
-> Hi Ilpo,
->=20
-> On Thu, Dec 10, 2026 at 12:12:04PM +0200, Ilpo J=C3=A4rvinen wrote:=20
-> > Please check what sashiko has to say about this series.
-> >=20
-> > --
-> >  i.=20
->=20
-> Thanks for the pointer. I went through all six findings and have not
-> changed the code for now. The two on 6/6 look like the deferred trigger
-> transition that Rong and I discussed earlier. The four on 4/6 are a mix
-> of the intended trade-offs and cases I can't verify on my machine; my
-> current understanding is below.
->=20
-> 6/6:
->=20
-> Both findings are about the deferred transition in the trigger core:
-> the worker reads the state flag before taking trigger_lock, and
-> ->activate() runs after a synchronize_rcu(), so a second key press or
-> a sysfs write inside that window can be overtaken by the stale
-> transition. Sashiko raised similar races for v1 and v2. Rong and I
-> discussed them in the v2 thread, and my understanding of his reply
-> was that he would look into a workaround in the trigger core's worker,
-> and that this series need not wait for it:
->=20
-> https://lore.kernel.org/r/c1bfa5151bbe73977725305613842f94616a8dbb.camel@=
-rong.moe/
->=20
-> I also don't see a good way to close the window from the driver alone,
-> since as far as I can tell the activate callback can't distinguish a
-> stale hardware-initiated activation from a user's own trigger write.
-> The ideapad-laptop wiring uses the same deferred activation pattern,
-> so a fix in the trigger core would cover both drivers.
->=20
-> 4/6:
->=20
-> 1. Backlight left on in sleep where the firmware doesn't turn it off.
->=20
->    This one is a behavior change: the driver no longer writes 0 at
->    suspend. It follows the v3 discussion, as I understood it: v3
->    already left the turn-off to the firmware on machines with the auto
->    mode (Mark reviewed that); Rong then suggested removing
->    led_classdev_{suspend,resume}() on all models, with the driver
->    restoring the level itself, and Mark's reply went along with that:
->=20
->    https://lore.kernel.org/r/8184c823-eb90-4b71-9892-4e8eeec143fd@app.fas=
-tmail.com/
->=20
->    I still think the trade-off is reasonable, although it relies on
->    firmware behavior that I have verified on a single machine. My
->    reasoning is that the firmware seems to own the backlight already,
->    as Fn+Space works without the driver; with thinkpad_acpi unloaded
->    it turned the backlight off for both s2idle and hibernation on my
->    machine; and when the support was added in 2015, its author
->    reported that the BIOS turns the keyboard backlight off by itself
->    on resume from suspend and hibernation (I can't tell from his
->    wording whether the firmware turns it off on the way into sleep, or
->    just doesn't restore it on the way out):
->=20
->    https://lore.kernel.org/r/201512281548.14411@pali/
->=20
->    I was able to test s2idle and S4, as the commit message says.
->    Should an older model turn up whose EC keeps the backlight on in
->    sleep, a quirk for that model or series seems more reasonable to me
->    than keeping the suspend path for the machines that don't need it.
->=20
->    The above is about keeping the turn-off itself. On my machine a
->    software write that changes the level comes back as the same 0x1012
->    event as Fn+Space, so a suspend callback that writes 0 and still
->    wants the pre-sleep level back would need a second copy of the
->    level and a flag to keep the live one from following that event.
->    That is the bookkeeping I tried to remove.
->=20
-> 2. set_brightness_work not flushed.
->=20
->    A write left pending on leds_wq can run after the EC transactions
->    are blocked for S3 and S4, fail, and be lost; resume then restores
->    the previous cached level. s2idle doesn't block EC transactions, as
->    far as I can tell. That alone didn't seem to me a reason to keep a
->    suspend callback.
->=20
->    As for an LED_SUSPENDED gate: a check on the flag would have no
->    effect in v6, since I don't see anything that sets it for this LED
->    once kbdlight_suspend() is gone. Using that gate would mean keeping
->    a small suspend/resume callback, and my understanding of Rong's
->    reply was that such a gate may not be needed.
->=20
-> 3. Stale cached level written back.
->=20
->    The cache is updated by every driver write path and by each 0x1012
->    event that reaches its handler, so a change the firmware makes
->    without such an event would leave it behind. I haven't tried the
->    hotkey_source_mask configuration. From the code it looks like the
->    NVRAM poll thread reports the key through the same
->    tpacpi_driver_event() path, so the cache should follow Fn+Space
->    there too; if a change went through neither path, the old read-back
->    at suspend would indeed have kept the level restored at resume in
->    step with the EC.
->=20
-> 4. HKEY notification during sleep.
->=20
->    On my machine 0x1012 seems to come from Fn+Space and from software
->    writes through MLCS; the firmware's own turn-off and restore at
->    sleep doesn't appear to raise it, since after S4 the pre-sleep
->    level is still restored. So I haven't seen this happen. If some EC
->    does report its sleep transitions this way, a separate pre-sleep
->    copy could protect the level used for resume.
->
-> By the way, the functional behavior of the series is unchanged since
-> v4, and Sashiko's reviews of v4 and v5 came back without findings, so
-> its results seem to vary from one run to the next.
+You are talking about emptiness here but your code checks against
+NULLability. Please rephrase the commit message.
 
-It's LLM, so the results wary from run to another...
+> When it is
+> present, keep hiding channels absent from it so dummy fans remain
+> hidden. When no usable Fan Test Data list is available and
+> expose_all_fans is not set, probe readable channels via
+> GetFeatureValue():
+> - Also treat U32_MAX (0xFFFFFFFF) in lwmi_om_fan_get_set() as -EIO,
+>   since some Lenovo firmware signals unavailable fan RPM with all-ones.
+> - If the probe fails, hide the channel as before.
+> - If the probe succeeds, clear LWMI_SUPP_SET and expose the channel
+>   read-only (fanX_input and fanX_div only). Clearing LWMI_SUPP_SET
+>   preserves the existing module parameter contract so that
+>   relax_fan_constraint=3D1 alone cannot expose an unverified or stubbed
+>   fanX_target without expose_all_fans=3D1.
+>=20
+> Note that the GetFeatureValue() probe only filters WMI/ACPI evaluation
+> errors and U32_MAX sentinel responses; it cannot distinguish a firmware
+> returning 0 as a stub from a legitimately stopped fan, so this relies
+> on capdata00 GET capability when Fan Test Data is unavailable.
+>=20
+> Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+> ---
+> Notes:
+> - Independent of the zero-valued firmware_attributes patch (both apply in
+>   either order on pdx86/review-ilpo-next f5982feac39a; this patch also
+>   applies cleanly to for-next).
+> - Live-tested on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW, capdata00 has
+>   0x04030001/0x04030002 =3D 0x07, no 0x04050000, no FAN_TEST_DATA GUID) w=
+ith
+>   an equivalent v7.3.6 backport across all parameter combinations:
+>     * default: RO fan{1,2}_{div,input} (live 1900->2900 RPM), no warnings
+>     * relax_fan_constraint=3D1: RO only, no fanX_target (only the expecte=
+d
+>       unconditional "fan RPM constraint relaxed" warning)
+>     * expose_all_fans=3D1: RO + "fan tuning disabled due to missing RPM
+>       constraint" warning
+>     * expose_all_fans=3D1 relax_fan_constraint=3D1: fan{1,2}_target (0644=
+)
+>       exposed (note: SetFeatureValue is a no-op returning 0 on this BIOS)
+>     * sysfs unbind/bind cycle of DC2A8805-...-25: clean re-registration
+>   Compile-tested with W=3D1 on review-ilpo-next.
+> - Question for Rong Zhang / Derek J. Clark: are there known models withou=
+t
+>   LENOVO_FAN_TEST_DATA whose capdata00 advertises dummy fan channels that
+>   return 0 on GetFeatureValue()? If so, happy to narrow this fallback
+>   (e.g. DMI allowlist) instead.
 
-=2E..And I do not assume sashiko is always right which is one of the=20
-reasons why it's not sending all its review to pdx86 contributors.
-I also do know it can write entirely bogus claims with convincing
-words so one really has to know the stuff well to discern where it goes=20
-off the rails (e.g., it often states things about HW it doesn't know, but=
-=20
-just extrapolates wildly and talks as if such thing exists like everyday=20
-things).
+I haven't seen such devices.
 
-If you think its findings were not useful(?), it's fine as a conclusion.
+>  .../wmi/devices/lenovo-wmi-other.rst          |  5 ++
+>=20
+>  drivers/platform/x86/lenovo/wmi-other.c       | 69 ++++++++++++++++---
+>  2 files changed, 65 insertions(+), 9 deletions(-)
+>=20
+> diff --git a/Documentation/wmi/devices/lenovo-wmi-other.rst b/Documentati=
+on/wmi/devices/lenovo-wmi-other.rst
+> index 011054d64..d39bfae3d 100644
+> --- a/Documentation/wmi/devices/lenovo-wmi-other.rst
+> +++ b/Documentation/wmi/devices/lenovo-wmi-other.rst
+> @@ -46,6 +46,11 @@ The following HWMON attributes are implemented:
+>   - fanX_input: current RPM
+>   - fanX_target: target RPM (tunable, 0=3Dauto)
+> =20
+> +When LENOVO_FAN_TEST_DATA is unavailable or provides no usable data,
+> +readable fan channels are exposed read-only (fanX_div and fanX_input)
+> +by default; fanX_target remains hidden unless both expose_all_fans and
+> +relax_fan_constraint are set.
+> +
+>  Due to the internal RPM divisor, the current/target RPMs are rounded dow=
+n to
+>  its nearest multiple. The divisor itself is not necessary to be a power =
+of two.
+> =20
+> diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x=
+86/lenovo/wmi-other.c
+> index 60c8a03f6..32562d70a 100644
+> --- a/drivers/platform/x86/lenovo/wmi-other.c
+> +++ b/drivers/platform/x86/lenovo/wmi-other.c
+> @@ -202,6 +202,7 @@ struct lwmi_om_priv {
+>  =09struct {
+>  =09=09bool capdata00_collected : 1;
+>  =09=09bool capdata_fan_collected : 1;
+> +=09=09bool has_fan_test_data : 1;
+>  =09} fan_flags;
+> =20
+>  =09enum power_supply_charge_behaviour charge_behaviour;
+> @@ -211,19 +212,25 @@ struct lwmi_om_priv {
+>  };
+> =20
+>  /*
+> - * Visibility of fan channels:
+> + * Visibility of fan channels (assuming required GET/SET capability bits=
+):
+>   *
+> - * +-------------------+---------+------------------+-------------------=
+----+------------+
+> - * |                   | default | +expose_all_fans | +relax_fan_constra=
+int | +both      |
+> - * +-------------------+---------+------------------+-------------------=
+----+------------+
+> - * | canonical         | RW      | RW               | RW+relaxed        =
+    | RW+relaxed |
+> - * +-------------------+---------+------------------+-------------------=
+----+------------+
+> - * | -capdata_fan[idx] | N       | RO               | N                 =
+    | RW+relaxed |
+> - * +-------------------+---------+------------------+-------------------=
+----+------------+
+> + * +-------------------------+---------+------------------+-------------=
+----------+------------+
+> + * |                         | default | +expose_all_fans | +relax_fan_c=
+onstraint | +both      |
+> + * +-------------------------+---------+------------------+-------------=
+----------+------------+
+> + * | canonical               | RW      | RW               | RW+relaxed  =
+          | RW+relaxed |
+> + * +-------------------------+---------+------------------+-------------=
+----------+------------+
+> + * | -capdata_fan (RO probe) | RO      | RO               | RO          =
+          | RW+relaxed |
 
-> If I've misunderstood anything above, corrections are very welcome,
-> as would be test results from other models, since my own machine is
-> all I could test on. And if any of it should be changed before
-> merging, I'd be glad to do a v7. Thank you all for your time and the
-> reviews so far.
+s/ (RO probe)//
 
---=20
- i.
+> + * +-------------------------+---------+------------------+-------------=
+----------+------------+
+> + * | -capdata_fan[idx] / err | N       | RO               | N           =
+          | RW+relaxed |
+> + * +-------------------------+---------+------------------+-------------=
+----------+------------+
+>   *
+>   * Note:
+>   * 1. LWMI_ATTR_ID_FAN_RPM[idx].supported is always checked before expos=
+ing a channel.
+> - * 2. -capdata_fan implies -capdata_fan[idx].
+> + * 2. When no usable Fan Test Data list is delivered, readable channels =
+that pass a
+> + *    GetFeatureValue() probe are exposed read-only by default (LWMI_SUP=
+P_SET cleared).
+> + * 3. When a Fan Test Data list is delivered, channels absent from it ar=
+e treated as
+> + *    dummy fans and hidden unless expose_all_fans is set.
+> + * 4. expose_all_fans bypasses the GetFeatureValue() probe.
+>   */
+>  static bool expose_all_fans;
+>  module_param(expose_all_fans, bool, 0444);
+> @@ -279,6 +286,8 @@ static int lwmi_om_fan_get_set(struct lwmi_om_priv *p=
+riv, int channel, u32 *val,
+>  =09=09return err;
+> =20
+>  =09if (!set) {
+> +=09=09if (retval =3D=3D U32_MAX)
+> +=09=09=09return -EIO;
 
---8323328-932587720-1797008445=:1256--
+This needs a dedicated patch beforehand. Please submit a series in the
+next revision.
+
+>  =09=09*val =3D retval;
+>  =09=09return 0;
+>  =09}
+> @@ -488,6 +497,39 @@ static const struct hwmon_chip_info lwmi_om_hwmon_ch=
+ip_info =3D {
+>  =09.info =3D lwmi_om_hwmon_info,
+>  };
+> =20
+> +/**
+> + * lwmi_om_fan_probe_ro() - Probe a fan channel for read-only reporting
+> + * @priv: Driver private data
+> + * @channel: Fan channel index (0-based)
+> + *
+> + * When no usable Fan Test Data list is available, verify that reading t=
+he
+> + * channel via GetFeatureValue() succeeds before exposing it read-only.
+> + * Note that this filters WMI/ACPI evaluation errors and U32_MAX sentine=
+l
+> + * values, but cannot distinguish a firmware returning 0 as a stub from =
+a
+> + * stopped fan.
+> + *
+> + * Return: true if the channel can be exposed read-only, false otherwise=
+.
+> + */
+> +static bool lwmi_om_fan_probe_ro(struct lwmi_om_priv *priv, int channel)
+> +{
+> +=09u32 rpm;
+> +=09int err;
+> +
+> +=09if (!(priv->fan_info[channel].supported & LWMI_SUPP_GET))
+> +=09=09return false;
+> +
+> +=09err =3D lwmi_om_fan_get_set(priv, channel, &rpm, false);
+> +=09if (err) {
+> +=09=09dev_dbg(&priv->wdev->dev, "fan%d read probe failed (%d)\n",
+
+"fan%d read probe failed: %d\n"
+
+With these fixed:
+
+Reviewed-by: Rong Zhang <i@rong.moe>
+
+Thanks,
+Rong
+
+> +=09=09=09LWMI_FAN_ID(channel), err);
+> +=09=09return false;
+> +=09}
+> +
+> +=09dev_dbg(&priv->wdev->dev, "fan%d read probe succeeded (%u RPM), expos=
+ing read-only\n",
+> +=09=09LWMI_FAN_ID(channel), rpm);
+> +=09return true;
+> +}
+> +
+>  /**
+>   * lwmi_om_hwmon_add() - Register HWMON device if all info is collected
+>   * @priv: Driver private data
+> @@ -521,6 +563,12 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *p=
+riv)
+> =20
+>  =09=09if (!expose_all_fans &&
+>  =09=09    (priv->fan_info[i].min_rpm < 0 || priv->fan_info[i].max_rpm < =
+0)) {
+> +=09=09=09if (!priv->fan_flags.has_fan_test_data &&
+> +=09=09=09    lwmi_om_fan_probe_ro(priv, i)) {
+> +=09=09=09=09priv->fan_info[i].supported &=3D ~LWMI_SUPP_SET;
+> +=09=09=09=09continue;
+> +=09=09=09}
+> +
+>  =09=09=09dev_dbg(&priv->wdev->dev, "missing RPM constraint for fan%d, hi=
+ding\n",
+>  =09=09=09=09LWMI_FAN_ID(i));
+>  =09=09=09priv->fan_info[i].supported =3D 0;
+> @@ -592,6 +640,7 @@ static void lwmi_om_fan_info_init(struct lwmi_om_priv=
+ *priv)
+> =20
+>  =09priv->fan_flags.capdata00_collected =3D false;
+>  =09priv->fan_flags.capdata_fan_collected =3D false;
+> +=09priv->fan_flags.has_fan_test_data =3D false;
+>  }
+> =20
+>  /**
+> @@ -630,6 +679,8 @@ static void lwmi_om_fan_info_collect_cd_fan(struct de=
+vice *dev, struct cd_list *
+>  =09if (!cd_fan_list)
+>  =09=09goto out;
+> =20
+> +=09priv->fan_flags.has_fan_test_data =3D true;
+> +
+>  =09for (i =3D 0; i < LWMI_FAN_NR; i++) {
+>  =09=09err =3D lwmi_cd_fan_get_data(cd_fan_list, LWMI_FAN_ID(i), &capdata=
+_fan);
+>  =09=09if (err)
+>=20
+> base-commit: f5982feac39a9181dfacf83bd3ee93b6ec79c14c
