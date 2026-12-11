@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001229;
-	b=I1CnXJiNDRIfjdl55mGiYoujme8F3Ubd/c9b2k5V12ihNcIUX7hda7oJgnKPoczOyMq6
-	 8pU0RqjgV9wefGoSmdrmY3O0vrWWOnCFOaV2+UQCzofS4BRNowZ1tUcD+icXK5xqN2dbB
-	 IoGRehtFF+29pQ+615rz5KL8pwk7l2FPzEYFWCuHImcDB+LkzDWDyu+voPhnuYwwtWX/g
-	 KNkXxFoOhXZpWWl6vWwIpA2vTrojS5U+IkCvuVO0cAWXgZ4rh1KO5GpOXWOm030pejRA3
-	 kkEucYq5jqNXi8e5lpdILGG16ZVYc5LnVh8LFfke5ZKVu/rnolBrRVPuoCdeYk/Btog==
+	t=1797001571;
+	b=T1IJ0WSt6htP/6mSwF31A8JszI5voNMotGjNPhxkLa+CdqNPLlv2YDq7yp+Sl+Ze2I+b
+	 Dsm/g2KtRI3y7xyHtzDTFmRm0TUzfhfIdZ61iaQnbotl6kpPjpfij+n3Js914zlOqG3Uk
+	 3SVjtA7rScG31clP19u2nNLiOLBnZkNutno3sJ8r977TEH8zIDWzSJNjp7Ho9KDDVIMOZ
+	 B9YhAyqAs7dlkzOZobgOBs7EympMeNefKEQCxlx7yVge/9I9zZMScPl7rKqy8wQhx1jd+
+	 ahWmXGCgC97ZfeN3BeOhxQ2G/XWuUy+eoUPyPHWABagO/0f70T0kLBc4UhoiURGtqqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001571;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
 	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=uTF4aARMAfRCov2wAobHzrF/tjX6cikaPwv0VQbYh84=;
-	b=vq23B9RM4Py8mRRwwN53pVQeVGKn7NOQW8QjbrReix/cV5oCP+6f6Zm8oHQs34pfGdnr
-	 KVpI8q+Sc2YDXN7oODzjOhM9zM7C5rjJgyO3UyEh/5f9AYlynzeYezrMNudG4NaZR0rhj
-	 suw8Z+r1329ov2UudQaXGva0q3NNyuQfCQZYu4oxrZqzcmko0kIF5mZ5QI08Bw4j5AoE0
-	 3sM+ZxZslnmN4IL/h8S1+x6JKs/OGp0OoGX81FWhrVx+XQPBb76bzMBnOM2y04wMEbtbi
-	 O3Prm27W6Qyy7DJ2N3rouzjwdslZ632DvRAMbGgo/U/ZJVBxt0YBPKLlMCPuUfjoZsw==
+	bh=f4p1XfgE729zSXbSQtWdgySYfBHjs1SuJclg6JLJwe4=;
+	b=olB0ktxCm66bEd41ktfrlxMNFrUdr9QEWUvUkQ1ynOiy+7lhOCkD0zD9YX8BlyiEeK+s
+	 VZXHaqQ9HGMSp0Xe9T0NSZDVwiv1TLm20yF4WRXc3xVM6cz0ZZC8wNvxZaBxuf4dT+/ZC
+	 rZuuChfhMUMxaFcnLWcitxtiws/CW+6Y2XafOBoKmKfYuMtjw0bheRHhmb4ZbNrPi2qJr
+	 Nae8zG6qzWpKVBHjNLRIG6k35ythA7cVT4tjkbgYItLmDvEkvVW/Qdh/s5j8HV6NKpRST
+	 kBoBHJ96+cS/4pAvLC7rF4jGHwQ8ZbnQoU+w6SnTyn4RGl8/JS1zI1T+izvRcXyXYRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="XBZ8Tas/";
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jPDouWYi;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E37B606A31D;
-	Fri, 11 Dec 2026 15:00:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E37B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F257606A31D;
+	Fri, 11 Dec 2026 15:06:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F257606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XBZ8Tas/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jPDouWYi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797001229; x=1828537229;
+  t=1797001571; x=1828537571;
   h=from:date:to:cc:subject:in-reply-to:message-id:
    references:mime-version;
-  bh=uTF4aARMAfRCov2wAobHzrF/tjX6cikaPwv0VQbYh84=;
-  b=XBZ8Tas/YQkImJDu1vVQvRHFALYdqkrNEqSKRGdFnCKbA9pj83zXs/U9
-   Zn33CjvY3HMyK1Qw2QQ+lFrnfFRApEGuj1GJAoWgEds6EZs3c0UFCpmkW
-   JDsGCQT2r955H/75D9ciAL6f7oRNC8UJDvIH/okAZiSvSZaQ0+1iOraGj
-   s3VtMcsxwpenj3RnoHGNFMlV7VYRjgjcdv+6KMXYxgCs7MsNW3Z67n1vF
-   3yYIo2XFjdDn6KfFuZ0HxYLWNrMsLbjiE1U0+Rh7S3vBBBZRROWGNHpZ4
-   4H171Pl8TaHFQfaNZIINvukqU64PJhptbHJG8b3pr0Mox5KR5rrHoIKqW
-   g==;
-X-CSE-ConnectionGUID: 9fAL5uKUQVaS2pDTXneqiQ==
-X-CSE-MsgGUID: 9unIqC+bSXWZ62E3ejrC3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6040519"
+  bh=QVyipKJb1UOCWftAQJjYAZhAkRqjXG2rzHNWcwO/PKE=;
+  b=jPDouWYiw+euAKRPUi7fZjK6FAAGX6AxK805tks1zr1F20EVsIegXCeP
+   1o4opWRxkwMEAlqNyQ2pPfIcHMl56rlOnEwUlqxIZIBhqd8Enk5ehVTN5
+   XwXF/mRVuDfKbFhXEEPEgSVNDrJBViDLVMKnPuaAfA9tCXpsU/xfvrSRr
+   uRivyoJqRwx/I+PIGtGqh5VJYDHOyFh+4iAbB00c4GLWbacuhbVMNiltb
+   tT0fwdsL3jRmxv1X1SMkYVhHelcCl6OxU2aAQd41iXRaVCU+n9/oR+7DC
+   IoTQMEjB0QFrUO6h4y87h2xg+ZwrpvQEDt3OFXpA63V26xVT4o9tMzO97
+   A==;
+X-CSE-ConnectionGUID: MkGimbC+Qpqcn70+WSR/ig==
+X-CSE-MsgGUID: Hth+TerbS02m7B/fd8rgCg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="105241"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6040519"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:00:28 -0800
-X-CSE-ConnectionGUID: 2Vkglx8ISiaCCe09mSmYQQ==
-X-CSE-MsgGUID: Q7X8eHgGTVeNsQKNISexnw==
+   d="scan'208";a="105241"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:06:10 -0800
+X-CSE-ConnectionGUID: M18UHX1fQRyimQzFvysn5A==
+X-CSE-MsgGUID: U3nrJRfVSLSoVjTXyovbYg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16003436"
+   d="scan'208";a="17849246"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:00:19 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:06:06 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 11 Dec 2026 17:00:13 +0200 (EET)
+Date: Fri, 11 Dec 2026 17:06:02 +0200 (EET)
 To: Lee Jones <lee@kernel.org>
-cc: Jorge Lopez <jorge.lopez2@hp.com>, Hans de Goede <hansg@kernel.org>, 
-    Mario Limonciello <mario.limonciello@amd.com>, 
-    Muhammad Bilal <meatuni001@gmail.com>, 
-    =?ISO-8859-15?Q?Thomas_Wei=DFschuh?= <linux@weissschuh.net>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    stable@vger.kernel.org
-Subject: Re: [PATCH 03/10] platform/x86: hp-bioscfg: Propagate negative
- instance ID on attribute store
-In-Reply-To: <20261207175250.1097664-4-lee@kernel.org>
-Message-ID: <87be3a70-ef9d-bf95-407c-d15fa08ce367@linux.intel.com>
-References: <20261207175250.1097664-1-lee@kernel.org> <20261207175250.1097664-4-lee@kernel.org>
+cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+    "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+    Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 08/10] platform/x86: lenovo-yogabook: Request IRQ after
+ yogabook_probe()
+In-Reply-To: <20261207175250.1097664-9-lee@kernel.org>
+Message-ID: <febbb75d-5b43-41c2-5697-9783991adaed@linux.intel.com>
+References: <20261207175250.1097664-1-lee@kernel.org> <20261207175250.1097664-9-lee@kernel.org>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -87,60 +85,62 @@ Content-Type: text/plain; charset=US-ASCII
 
 On Mon, 7 Dec 2026, Lee Jones wrote:
 
-> Both ATTRIBUTE_PROPERTY_STORE() and store_password_instance()
-> call get_*_instance_id(kobj) and skip validation when the returned index
-> is negative while leaving ret == 0.  Subsequent code then indexes
-> bioscfg_drv.<type>_data[i] or bioscfg_drv.password_data[id] with a
-> negative error code, causing an out-of-bounds memory access.
+> yogabook_pdev_probe() requests data->pen_touch_irq before calling
+> yogabook_probe(), which initialises data->work.  If the interrupt fires
+> before yogabook_probe() runs INIT_WORK(&data->work, ...),
+> yogabook_pen_touch_irq() calls schedule_work() on an uninitialised
+> work_struct.
 > 
-> Propagate the negative instance ID into ret so the error path is taken.
+> Call yogabook_probe() before requesting the IRQ and unwind with
+> yogabook_remove() if request_irq() fails.
 > 
-> Fixes: 5f94f181ca25 ("platform/x86: hp-bioscfg: bioscfg-h")
-> Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
-> Closes: https://sashiko.dev/#/bug/linux-a0630072-c3ab-4ff3-990c-00e48d8d73e2
+> Fixes: 6df1523fa0b7 ("platform/x86: lenovo-yogabook: Add platform driver support")
+> Closes: https://sashiko.dev/#/bug/linux-6e425505-27f9-4ff2-a77c-95aac646b6f5
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Lee Jones <lee@kernel.org>
 > ---
->  drivers/platform/x86/hp/hp-bioscfg/bioscfg.h              | 2 ++
->  drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c | 2 ++
->  2 files changed, 4 insertions(+)
+>  drivers/platform/x86/lenovo/yogabook.c | 16 +++++++---------
+>  1 file changed, 7 insertions(+), 9 deletions(-)
 > 
-> diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-> index 94619c034187..1aec8a356e35 100644
-> --- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-> +++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-> @@ -335,6 +335,8 @@ enum hp_wmi_data_elements {
->  			i = get_##type##_instance_id(kobj);		\
->  			if (i >= 0)					\
->  				ret = validate_##type##_input(i, attr_value); \
-> +			else						\
-> +				ret = i;				\
-
-Could this do the normal goto based error handling instead of this?
-
-The entire macro is super ugly chain of delayed error handling.
-
->  		}							\
->  		if (!ret)						\
->  			ret = hp_set_attribute(kobj->name, attr_value);	\
-> diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-> index e7921d9295e0..e58b1a457347 100644
-> --- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-> +++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-> @@ -103,6 +103,8 @@ static int store_password_instance(struct kobject *kobj, const char *buf,
+> diff --git a/drivers/platform/x86/lenovo/yogabook.c b/drivers/platform/x86/lenovo/yogabook.c
+> index 102f078f168d..877cf9c07fce 100644
+> --- a/drivers/platform/x86/lenovo/yogabook.c
+> +++ b/drivers/platform/x86/lenovo/yogabook.c
+> @@ -496,24 +496,22 @@ static int yogabook_pdev_probe(struct platform_device *pdev)
+>  	}
+>  	data->pen_touch_irq = r;
 >  
->  		if (id >= 0)
->  			ret = validate_password_input(id, buf_cp, is_current);
-> +		else
-> +			ret = id;
+> +	data->set_kbd_backlight = yogabook_pdev_set_kbd_backlight;
+> +
+> +	r = yogabook_probe(dev, data, "yogabook::kbd_backlight");
+> +	if (r)
+> +		goto error_put_devs;
+> +
+>  	r = request_irq(data->pen_touch_irq, yogabook_pen_touch_irq, IRQF_TRIGGER_FALLING,
+>  			"pen_touch_event", data);
+>  	if (r) {
+>  		dev_err_probe(dev, r, "Requesting pen_touch_event IRQ\n");
+> +		yogabook_remove(data);
 
-Ugh, what I'd like to see here is a direct return on error.
+Should be in the rollback path, not here.
 
-That will require using __free() for buf_cp.
-
+>  		goto error_put_devs;
 >  	}
 >  
->  	if (!ret) {
+> -	data->set_kbd_backlight = yogabook_pdev_set_kbd_backlight;
+> -
+> -	r = yogabook_probe(dev, data, "yogabook::kbd_backlight");
+> -	if (r)
+> -		goto error_free_irq;
+> -
+>  	return 0;
+>  
+> -error_free_irq:
+> -	free_irq(data->pen_touch_irq, data);
+> -	cancel_work_sync(&data->work);
+>  error_put_devs:
+>  	put_device(data->dig_dev);
+>  	put_device(data->kbd_dev);
 > 
 
 -- 
