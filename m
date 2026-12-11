@@ -1,76 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797026227;
-	b=5sK1UaDfVQ65N5gNQf76EFZJE2zuuAHcVvv/pDFYHeiL3ghE3awWwLpGYmMJ0/jCgo1G
-	 ru6Vb8ZqXOiFF5uoBIH0+YG5drb0IzVjpPnnptr4C91t7LiRgv6p5GaCPvQMNRDW97oQx
-	 WwzXOdqUoxURUt05OJBXzpn1NSS+cCglmup0Jlk14Wqy32IPN7o7YoNuAikcleWN3vjCL
-	 GDFhkupjRMG5KGpTFYe5QDL9Z0gv37yu8oGzjH5YF56RfsASno7cEIXurxvJcL/SkYstY
-	 7yRjXrfUyWrPrINC7XfS29PGKnH3MA/HFiutyLDUc1UiW5oSCo/vtqURKIF1k6Vq4gw==
+	t=1797027582;
+	b=y+zZ0F9pmPprIodmDNXkKyO6CxerrHdDbooAt7bcp4hhXcCh0oENYoXmsm4tmiGKhmxU
+	 KONUgXx9R5eaMPp9DHWpnK+RL9imNGIKo9b59rE+Bcl6jHdVAd3Q8ZDy7tbvBlmZaIhYN
+	 YWYxys8KI2aDK7kcJSI/TvfAuJ/KZLnjRHVHRzcH8t3eWfoqhgVtp2sYVi/cm37Ln/7VC
+	 mjVrUKrC7cPGvRdtmuJ5Mg+Q7lX4r4ExYps9npFoM125jKfnTlWusP5URCom1KzwRlnH0
+	 dPJsYInAQv7sFMxO2Qx2Sd0RPQ3lkEhDbWltYJ0xUbG4mduFWrCOBN4TR13HAwmsBZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026227;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XJyXaUPO53eoTTZ5e39NTExoScaWTK/g1IpbUsqX2Yg=;
-	b=fIlb88kVEANNZd0w4X9UgF8pyKyeghoU/lpVY9akaOl6qdJqzp89HSEy28N6cfyncVje
-	 K6HjgsYsERaA5JneOTDUU8JsikeIAdX7Tzykax/PEELHrVyIcM0cmoKHbb1+6BHjFSi+k
-	 FkKCaQlEj5fjiJ6hf4DsD78dv7gV/tmQHjNrT0HsTrBKgj+g6yknx2XLDu5Z4GVPWZtu3
-	 O/E9IQ4NI25bAMCdRyJBRMjeIM8A7wHCwEzHup/cctNhImWv6y6xyHFWVEoVz1hPUuxYh
-	 PfGjfapE3EthEUhoH7ul3LX4kPYTwTCAt3siZD/veigZnXjtZoWPNbx8egHC9mIs1Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027582;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding;
+	bh=V2jRHtVXQw3/kOwtFABFZ5mE9Yy6RitUBNncAQueA6A=;
+	b=is3dnnKY9eFdjBjBokmWbDoM6DZAv59BAlu2Z1DPebkTGQCtS9Nh8HhaIbNIrj1Ghtla
+	 UQrAKP1QB4IClGw5ySkMQ2PZRpMuCwIy7i/cjBxLi/m4umoqWalkrNcFhL7klj2qLzRpl
+	 IKsRJbM8av5422+w/coV897aUH6Xcva2/BF5ZHZ/vKMHM9F4hJZz9tw+K4MW8oe3pJPD4
+	 v8Kfxw3LW5xI3OP0u0dbeOW3ylxJYDB4Q2ACMNbHIZE7ybs/rfFhOu0mqIY5N1AtdkKjr
+	 f6ulEWMHIGytfCuuYMWcUoFwkiYMVklxW/iFMutHCgZAgTtQaY+Q24Z31/Sb6+bsygw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4vjAb5i;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b="kMBH/WYE";
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A445606A31A;
-	Fri, 11 Dec 2026 21:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A445606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C06606A31A
+	for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 22:19:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0C06606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4vjAb5i
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797026226; x=1828562226;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=XJyXaUPO53eoTTZ5e39NTExoScaWTK/g1IpbUsqX2Yg=;
-  b=f4vjAb5ilixntxfJojOkTpfGUo+7jFvN/iyCYjgC7M11BRF0WFx6RNeZ
-   ike6HWsuEYGoqa3nk/aTcv8WPvnA5kOB8SPjkGX7KXnh+bgQNHdIkixhV
-   Tf9SsTQfLhTUBmCviJb92+olX9Z6RhuVi1cbAIyy5OMWXlNKskctaTXuc
-   WlmYUFlPMhz6CMgLJG77kRNUReA39M+yEdjoVlMmf+BOl/A3BqRggvJra
-   2h9BcDugVuuWMdOFdzWLAEYRvU4E739YfRXykBghLD3N1mh7k5FYXq46J
-   T35MVHBOlcdbQQl8nSiynfWyBfZoKScjdmonPoBJC5Vk4sMNX7Kv40GwZ
-   Q==;
-X-CSE-ConnectionGUID: hegJ+EVpT+S68vJlrDsOzA==
-X-CSE-MsgGUID: Rxg4bWLSSLCRY9thwIoiaQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6062010"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6062010"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:57:06 -0800
-X-CSE-ConnectionGUID: etvL2/rYTNqheS8eX9jcZQ==
-X-CSE-MsgGUID: oeJWdaKzToy6/Dg/SD8Cwg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15982077"
-Received: from spandruv-desk.jf.intel.com ([10.54.55.20])
-  by orviesa007.jf.intel.com with ESMTP; 11 Dec 2026 13:57:06 -0800
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: lsanche@lyndeno.ca,
-	hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Subject: [PATCH] platform/x86: dell-pc: Add hidden choices for missing thermal modes
-Date: Fri, 11 Dec 2026 13:56:53 -0800
-Message-ID: <20261211215653.1341689-1-srinivas.pandruvada@linux.intel.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=kMBH/WYE
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id 66A94FC2C8;
+	Fri, 11 Dec 2026 22:19:32 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 5Q5UBsGgc2Pl; Fri, 11 Dec 2026 22:19:30 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 43517FC227
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1797027570;
+	bh=V2jRHtVXQw3/kOwtFABFZ5mE9Yy6RitUBNncAQueA6A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=kMBH/WYE4t96d2+pGwzj8e6EXSpwB2LxVqZKinF3/ZZepICQt6H2JBbkmIR1IdxFz
+	 naMUE0Us7nzif/zE6Ek6RbCDJfYOe+MTmeB1/zt659616fG1XH712lOg8cSFFKG2zY
+	 y1T1u0jA1+pmd3mHr5qW3g4IYZ7JVGyP0FdWjV9fea6zNMINtu3J/zzUSiK791u3Bz
+	 H/bB5qGxD6YBj1FVO/X7h9T69I34ny9J3/1ZLcuLFH1MHgcSzZgLHGPpGtzsrol5r5
+	 EUlCUE13YkqCYh5zMnreCyK6Mu6I8Zir/+d4fxJZS9uY1LWWIt6srr2aDqejXJ+wbB
+	 1EeAzMK1AqdBg==
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+To: =?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>
+Cc: Denis Yakovlev <mfthesun@vivaldi.net>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
+Date: Sat, 12 Dec 2026 01:19:27 +0300
+Message-ID: <20261211221927.111452-1-mfthesun@vivaldi.net>
+In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
+References: <20261210184549.20798-1-mfthesun@vivaldi.net> <20261211201436.79072-1-mfthesun@vivaldi.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -79,163 +77,53 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The USTT firmware interface on some Dell systems supports only a subset
-of thermal modes, for example only quiet and balanced. When dell-pc is
-registered alongside another platform profile handler, such as the
-Intel SoC power slider (low-power, balanced and performance), the legacy
-platform_profile_choices only lists the choices common to all handlers.
-In this example that is just "balanced", so power-profiles-daemon can't
-switch to power-saver or performance.
+Hi Eren,
 
-Commit 44e94fece517 ("platform/x86/amd: pmf: Add 'quiet' to hidden
-choices") solved the same problem for amd-pmf with asus-wmi by adding a
-hidden choice. Do the same for dell-pc, mapping each hidden choice to
-the closest supported USTT mode:
+Thank you again for pointing out the overlap and for adding Fuwei.
 
- - low-power is handled as quiet, if quiet is supported
- - balanced is handled as performance, if balanced is not supported but
-   performance is
- - performance is handled as balanced, if performance is not supported
-   but balanced is
+I have read and tested Fuwei's v5 series on DRA-XX. The test module used
+only compatibility adjustments for the older Ubuntu 7.0 WMI length APIs;
+the profile implementation was unchanged for these tests:
 
-Hidden choices are not listed in the dell-pc choices attribute, so the
-firmware-supported modes are still the only advertised choices.
+- GTUB/STUB registration succeeded with balanced and performance choices;
+- balanced and performance reads/writes worked;
+- battery, Fn Lock, and Huawei WMI input worked;
+- Fn+P switched balanced -> performance -> balanced;
+- performance was preserved across s2idle suspend/resume.
 
-When a hidden choice is set, remember it and report it from
-profile_get while the firmware remains in the mapped mode. Otherwise
-the legacy platform_profile would read back "custom", because the
-handlers report different profiles.
+Fuwei, I also found one robustness issue. With a separate instrumented
+test module I forced firmware mode 3. The DRA-XX EC accepted it and a
+subsequent read returned 3. After reloading the module, v5's initial
+profile read failed with -ENODATA and platform_profile was not
+registered.
 
-Tested on a system whose firmware supports only quiet and balanced,
-with the Intel SoC power slider. With this change,
-platform_profile_choices lists "low-power balanced performance" and
-power-profiles-daemon can switch between all three profiles.
+This is a non-NVIDIA model, so the test does not show that mode 3 is used
+during normal Fn+P operation. Nevertheless, accepting 3 as performance,
+or otherwise handling it without losing profile registration, would make
+the implementation more robust.
 
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
----
- drivers/platform/x86/dell/dell-pc.c | 80 +++++++++++++++++++++++++++++
- 1 file changed, 80 insertions(+)
+I have now dropped my patch 5 from the upcoming v3. If your series lands
+first, I will rebase my remaining patches onto its WMI bus and reply
+interface changes.
 
-diff --git a/drivers/platform/x86/dell/dell-pc.c b/drivers/platform/x86/dell/dell-pc.c
-index becdd9aaef29..ffa6127b2282 100644
---- a/drivers/platform/x86/dell/dell-pc.c
-+++ b/drivers/platform/x86/dell/dell-pc.c
-@@ -27,6 +27,13 @@
- static struct faux_device *dell_pc_fdev;
- static int supported_modes;
- 
-+/*
-+ * Profile last requested through a hidden choice, or PLATFORM_PROFILE_LAST
-+ * if the last request was for a choice the firmware supports directly.
-+ * Protected by the platform_profile core's profile_lock.
-+ */
-+static enum platform_profile_option hidden_profile = PLATFORM_PROFILE_LAST;
-+
- static const struct dmi_system_id dell_device_table[] __initconst = {
- 	{
- 		.ident = "Dell Inc.",
-@@ -180,9 +187,58 @@ static int thermal_set_mode(enum thermal_mode_bits state)
- 	return dell_send_request(&buffer, CLASS_INFO, SELECT_THERMAL_MANAGEMENT);
- }
- 
-+/*
-+ * Map a hidden choice to the USTT mode that implements it, so that this
-+ * driver can follow the other platform profile handlers (e.g. the SoC power
-+ * slider) when the firmware lacks a matching mode:
-+ *  - balanced is handled as performance if the firmware lacks balanced
-+ *  - performance is handled as balanced if the firmware lacks performance
-+ *  - low-power is handled as quiet
-+ */
-+static int thermal_hidden_profile_to_mode(enum platform_profile_option profile)
-+{
-+	switch (profile) {
-+	case PLATFORM_PROFILE_BALANCED:
-+		return DELL_PERFORMANCE;
-+	case PLATFORM_PROFILE_PERFORMANCE:
-+		return DELL_BALANCED;
-+	case PLATFORM_PROFILE_LOW_POWER:
-+		return DELL_QUIET;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
-+
-+static bool thermal_profile_is_hidden(enum platform_profile_option profile)
-+{
-+	switch (profile) {
-+	case PLATFORM_PROFILE_BALANCED:
-+		return !(supported_modes & DELL_BALANCED) &&
-+		       (supported_modes & DELL_PERFORMANCE);
-+	case PLATFORM_PROFILE_PERFORMANCE:
-+		return !(supported_modes & DELL_PERFORMANCE) &&
-+		       (supported_modes & DELL_BALANCED);
-+	case PLATFORM_PROFILE_LOW_POWER:
-+		return supported_modes & DELL_QUIET;
-+	default:
-+		return false;
-+	}
-+}
-+
- static int thermal_platform_profile_set(struct device *dev,
- 					enum platform_profile_option profile)
- {
-+	int ret;
-+
-+	if (thermal_profile_is_hidden(profile)) {
-+		ret = thermal_set_mode(thermal_hidden_profile_to_mode(profile));
-+		if (!ret)
-+			hidden_profile = profile;
-+		return ret;
-+	}
-+
-+	hidden_profile = PLATFORM_PROFILE_LAST;
-+
- 	switch (profile) {
- 	case PLATFORM_PROFILE_BALANCED:
- 		return thermal_set_mode(DELL_BALANCED);
-@@ -206,6 +262,16 @@ static int thermal_platform_profile_get(struct device *dev,
- 	if (ret < 0)
- 		return ret;
- 
-+	/*
-+	 * Report the hidden choice that was requested as long as the firmware
-+	 * is still in the mode it was mapped to.
-+	 */
-+	if (hidden_profile != PLATFORM_PROFILE_LAST &&
-+	    thermal_hidden_profile_to_mode(hidden_profile) == ret) {
-+		*profile = hidden_profile;
-+		return 0;
-+	}
-+
- 	switch (ret) {
- 	case DELL_BALANCED:
- 		*profile = PLATFORM_PROFILE_BALANCED;
-@@ -249,8 +315,22 @@ static int thermal_platform_profile_probe(void *drvdata, unsigned long *choices)
- 	return 0;
- }
- 
-+static int thermal_platform_profile_hidden_choices(void *drvdata,
-+						   unsigned long *choices)
-+{
-+	if (thermal_profile_is_hidden(PLATFORM_PROFILE_LOW_POWER))
-+		__set_bit(PLATFORM_PROFILE_LOW_POWER, choices);
-+	if (thermal_profile_is_hidden(PLATFORM_PROFILE_BALANCED))
-+		__set_bit(PLATFORM_PROFILE_BALANCED, choices);
-+	if (thermal_profile_is_hidden(PLATFORM_PROFILE_PERFORMANCE))
-+		__set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
-+
-+	return 0;
-+}
-+
- static const struct platform_profile_ops dell_pc_platform_profile_ops = {
- 	.probe = thermal_platform_profile_probe,
-+	.hidden_choices = thermal_platform_profile_hidden_choices,
- 	.profile_get = thermal_platform_profile_get,
- 	.profile_set = thermal_platform_profile_set,
- };
--- 
-2.56.0
+Regarding \GFNS, the DRA-XX restriction in my patch is intended only to
+avoid overlapping with honor-fmi on FMI-XX; it is not meant to imply
+that the interface is HONOR-specific. Your MateBook 16 result is useful
+in that regard.
 
+I have also fixed the Sashiko finding where a transient -EAGAIN during
+probing could permanently hide a working fan channel. The channel now
+remains registered when probing returns -EAGAIN, allowing later reads to
+succeed.
+
+The current patch remains DRA-XX-only to avoid the FMI-XX conflict, but
+I agree that the final location should be settled with Guenter and Ilpo
+so that we can consolidate the implementations. Guidance on whether it
+should stay in huawei-wmi or move to drivers/hwmon/ or honor-fmi would be
+welcome.
+
+A MateBook 16 test would be very useful; thank you for offering.
+
+Thanks,
+Denis
