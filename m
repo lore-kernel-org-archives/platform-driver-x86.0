@@ -1,77 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005837;
-	b=xacup8gxcarUrpTLWTQ4BadR+acvPh+LtL6kIaN/P0FS29qJ05/3s/AwGTlw7ehAmXti
-	 FKjyn93XrEvKwSRBfCzLqjkkNiuDXnlsFP+Ab0vqDDnzWkAFxoWe7m/WODcrlY2PaAGLI
-	 SZX1a9SrbzbjDZQsxbdA01a1eYAF0JAT63XeB5cnCAZ0CfShk+GdT2WXfJ6hQ+EmHf3yr
-	 6ByDUxj/BOrKdLO3qwWF6HwXo2lh9JD9iRhTUVEDt/D6vfUaxKQtWfbJgEOUUIcAyn2Pf
-	 /usb0Ks9wkfNs7XW+KrhR7h1o4TuZfd0pSNimUjAo62cPC7Xn92SB12VT5KmxTGR//g==
+	t=1797005844;
+	b=L5Xx4Nu70Rw9RDcwQR+K140LUpEGzt0l6X8DeNRsFZ48lFYzlE3Itr1J7ltRjPHcA8DW
+	 B290Zoj/cmM9UtgwNh2KaEsvegEEHd78+Rw+i55AiIwv3qNgk7StESDtHhGVyi3K9XlV2
+	 Q1gALS7UKbhibkZQbBhcF83W5SolJvXTNhrxPi6RSArowD6n+mw+PQZ4yZqVOPJrTveFx
+	 dflf76MPtXqqD6bdTDunb5bFq1FAwzwgzEhD2jv9orTxGb0zmttvyy6IrTursB+oOsV1B
+	 1QGVJnYRVsHzKwoaMGnm0d7w+GUJLQjJAPAqkS9T3TvbX1Yw9JmkooEe8CqhKtuedfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005844;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=vc0+WOsELofyGwkNFm1kWz3d9cB/jc09RpcOJndS6Dc=;
-	b=t94coHZsVLvjqcuwMnBZpgMdPWATj6beiemNywHogqB5F6fNGPPwJUmt99BdL3xbg7fJ
-	 CJy3LxNDjpE5VaJo1ksLkZ93OvtJ8srwtRh2ukZzAV68pEW+UhQi5HoYlqi4u+Gfz3Y1S
-	 KN3rZHq+n8vxRHwBavkfwT4UtUnH0L2cpwOw4AFS5ukLQaVr6SK2vyDhLwzXnKNpzJk5e
-	 tuBTCkWhHttBVaZxHjfki63J8ywOvGRH3vwuG6bEBURC8B5wElqX2P6vS1KVCJIGLFXwA
-	 GlFnFHYBeFxeyf5fq5NOJ7U1Oq+ZZ70YWwVtZo2YR5ftZOPIJvqRvRMxi9xzbGlMRRA==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=D50fcrB3Ca6MMttshNeIIETm3d+AtApzF9m/wHK8yyA=;
+	b=tLEMqDpHdLGSeIk2Gywl7q9Ds/DPInEPlvsAY4VJrADMiZoa7kiyk561cn2aVphCgDdc
+	 Cbm9JUqn+Ctf2DL5i5uNc25uvb/BOEgUJVAGVzquYcByeC0o50ZTXEjkkxJs/lLrvVRfE
+	 6fcVDunc06Tja2VmtRPqav19WZzQGM53h2lMK4xD+uo2Kqwj4t3rzl/fqPEy7lSJkc2e9
+	 EIttdn2UHPc3cnUehwWWDqoKbJNu9SR8r4yRl6KThumt8bYDZ5xWP5+SPGUZNPs7d0r1S
+	 l/uYyCcgdruteQk16ny0gNFWCpKzMLx+l1cwY7ZCMZPlJik4yNrKZYBSpRz0sUX005w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EoqVlTEF;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aaZpWnJS;
 	arc=none smtp.remote-ip=192.198.163.8
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76681606A68B;
-	Fri, 11 Dec 2026 16:17:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76681606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACB02606A686
+	for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 16:17:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACB02606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EoqVlTEF
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aaZpWnJS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797005837; x=1828541837;
-  h=from:to:in-reply-to:references:subject:message-id:date:
-   mime-version:content-transfer-encoding;
-  bh=vc0+WOsELofyGwkNFm1kWz3d9cB/jc09RpcOJndS6Dc=;
-  b=EoqVlTEFJ6AYmvcGwIoMCJnL67HSwOBKXakOUlYuOzv4h4hF2rKZhI7T
-   wlI/x68maodGVeJzvEhvr9Ee/vGwvqO+WERXRL9vkfO1wYtqVbR9EZ5He
-   91slDvQSq8kjkM9TWxewlBXHjqrQT58LNbP5dyxFztUGOZKYmEiVDGKSQ
-   Dws9NniY7lBeFMGx1wc7ZjtYnKr+AH8BA6iyo1nhJDh4uOq6kS3SCGlrm
-   Q1U337hnFL+obNdG3cJ8huODHc8QUmBjFTg7QHpG1FRYaWAifhuf3klSz
-   iW/GOszr7sOks5BY1EQtitjE7SDqP09VWE2qKwpadbQ5OxLqnbwC9E8Ny
-   g==;
-X-CSE-ConnectionGUID: CUXtnqleS4STEU3PAYKwCw==
-X-CSE-MsgGUID: 8QsQjEP1R1OhfiPqz/3ozg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5908880"
+  t=1797005844; x=1828541844;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=D50fcrB3Ca6MMttshNeIIETm3d+AtApzF9m/wHK8yyA=;
+  b=aaZpWnJStUJ2NT4jh1UEweE1+muCFINs2OIljGpSxg102bVAm5SU7f3M
+   j9WtcNhpYMGF1W3o2FlLi5TfD6bmhiaihdtNzlVBIqL4FxOqIFkwaEApA
+   So1W4xs0z5lkfhQFNaamgyhR2oUT64XHA8B8gvNoBc2SE/SGSpR1QKjXf
+   9eeG2F4+hgzePu9s6bteeaanbfR93q0yRFMKFdaRzYnILSe1X/86Iy2NC
+   XeMn3nxK8JfEdrGSC9Kve7vbpVJ/FGYfGSbL0beNb9DDEhvcGaf0wFv/f
+   +ULkS26p3FlA3lJAJKOeBD2PoIlHCR8fKk64+OzHhlj2TNAxaJv2MzI/e
+   A==;
+X-CSE-ConnectionGUID: pV44dISYSvGROpb1TacraA==
+X-CSE-MsgGUID: 2jPonJ1PRBGL/ig9bc+Djw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5908897"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5908880"
+   d="scan'208";a="5908897"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:17:16 -0800
-X-CSE-ConnectionGUID: NgJvh+GXSyu+kmlVctnQOQ==
-X-CSE-MsgGUID: AQTowKMYRQiT5R4C6svIFg==
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:17:23 -0800
+X-CSE-ConnectionGUID: crl+jnTDT0GquiRBOkti1Q==
+X-CSE-MsgGUID: P5Nf9LKMQqCZ+YempbPwug==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="17601983"
+   d="scan'208";a="17602034"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:17:13 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:17:21 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
- rodrigo.vivi@intel.com, michael.j.ruhl@intel.com, ayaz.siddiqui@intel.com, 
- syed.abdul.muqthyar.ahmed@intel.com, intel-xe@lists.freedesktop.org, 
- hansg@kernel.org, "David E. Box" <david.e.box@linux.intel.com>
-In-Reply-To: <3caea6f79f46dad364f6c4c1d91298e3a0f9d97e.1796164100.git.david.e.box@linux.intel.com>
-References: <3caea6f79f46dad364f6c4c1d91298e3a0f9d97e.1796164100.git.david.e.box@linux.intel.com>
-Subject: Re: [PATCH v4 1/1] platform/x86/intel/pmt: Notify userspace when
- crashlogs complete
-Message-Id: <179700582746.4007.17665405859226652965.b4-ty@b4>
-Date: Fri, 11 Dec 2026 18:17:07 +0200
+To: hansg@kernel.org, Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Cc: platform-driver-x86@vger.kernel.org, Patil.Reddy@amd.com, 
+ mario.limonciello@amd.com
+In-Reply-To: <20261203045835.2332883-1-Shyam-sundar.S-k@amd.com>
+References: <20261203045835.2332883-1-Shyam-sundar.S-k@amd.com>
+Subject: Re: [PATCH v6 00/13] platform/x86/amd/pmf: Add 1AH_M80H support
+Message-Id: <179700583597.4007.8350307749619631284.b4-ty@b4>
+Date: Fri, 11 Dec 2026 18:17:15 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -85,14 +83,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Tue, 01 Dec 2026 16:03:49 -0800, David E. Box wrote:
+On Thu, 03 Dec 2026 10:28:22 +0530, Shyam Sundar S K wrote:
 
-> A crashlog may already be complete when the driver binds, or it may
-> complete asynchronously after a manual trigger. Userspace currently has to
-> poll the status attributes to find out when data is ready.
+> This series enables the PMF driver features on the 1AH_M80H platform.
 > 
-> Emit a KOBJ_CHANGE uevent on the crashlog<x> device carrying
-> INTEL_PMT_CRASHLOG_COMPLETE:
+> Patch 1 fixes the clamping of the Q10 accumulator values.
+> Patch 2 stops sending the legacy DRAM address commands on 1AH_M80H.
+> Patches 3-4 move the static slider handling to per version ops and add
+> the 1AH_M80H static slider support as per APMF 2.03.
+> Patches 5-6 add per-platform TA ops and the signature size handling for
+> RSA4K and alternatively signed policy binaries.
+> Patch 7 uses the system state enum in the TA policy action code.
+> Patch 8 adds the Smart PC builder support for the new TA.
+> Patch 9 remaps the metrics table on resume.
+> Patch 10 passes the custom BIOS inputs to the TA on 1AH_M80H.
+> Patch 11 shares the TA policy apply code between the TA versions.
+> Patch 12 extends the custom BIOS inputs to 20 on 1AH_M80H (APMF 2.03).
+> Patch 13 reports the custom BIOS inputs 11-20 through the util interface.
 > 
 > [...]
 
@@ -107,8 +114,32 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/1] platform/x86/intel/pmt: Notify userspace when crashlogs complete
-      commit: 9fad29f35b5362213345bf0deadd0dce8ecd3318
+[01/13] platform/x86/amd/pmf: Fix clamping of Q10 accumulator values
+        commit: eef830a62f47acd6edaf3ed39b7db82a8530ad25
+[02/13] platform/x86/amd/pmf: Skip legacy DRAM address commands on 1AH_M80H
+        commit: a8b7f847137928884b359c01d9e644b259ef9810
+[03/13] platform/x86/amd/pmf: Abstract static slider handling through sps_ops
+        commit: e8f3da0bb69bb70ae8c122a3f3a66108a7768488
+[04/13] platform/x86/amd/pmf: Add 1AH_M80H static slider support
+        commit: 899afe60335421fae23075a0c5b95c03f85edc8e
+[05/13] platform/x86/amd/pmf: Abstract TA dispatch through ta_ops table
+        commit: fcad3e4e718cc325c4ab42cf6d870706b104357a
+[06/13] platform/x86/amd/pmf: Get policy binary signature size from PSP header
+        commit: 197f2af5d4040f4d132d86a9d5d40140d7625503
+[07/13] platform/x86/amd/pmf: Use enum system_state for the TA system state action
+        commit: bed72e24b2fdf207ea3f599d23459312ebc68f82
+[08/13] platform/x86/amd/pmf: Add Smart PC builder support for 1AH_M80H
+        commit: 3e26949c5eb197488d85b9464ae2e40e8c45bfe4
+[09/13] platform/x86/amd/pmf: Remap metrics table on resume for 1AH_M80H
+        commit: 507ee361edd31c1c80f2d11bb6e4b1ce4e5bcc68
+[10/13] platform/x86/amd/pmf: Add custom BIOS input support for 1AH_M80H
+        commit: 2fdcf26c21d038bd1b03fa3759f6cbcadde1df4c
+[11/13] platform/x86/amd/pmf: Share TA policy apply code between TA versions
+        commit: f506744f6cd8ce39bf89fd81e7f5b26b2f25d6cd
+[12/13] platform/x86/amd/pmf: Add extended custom BIOS inputs for 1AH_M80H
+        commit: 7a14f08fe97b7e9456105f600a247f0bf6811d25
+[13/13] platform/x86/amd/pmf: Report extended custom BIOS inputs to userspace
+        commit: 570e19320666dd93ce4756ab2827849b788fa661
 
 --
  i.
