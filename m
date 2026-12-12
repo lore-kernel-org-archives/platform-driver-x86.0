@@ -1,85 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032132;
-	b=fmwE9Bl/HGQwjg7swie+k7m1Ruy1OpCDFTloP4QCnTj/yUYWz6E+lon3cBiwA9UfRKLc
-	 MmA2xInT1+nuF6VK12p3MdWekUAlxAgMyRwBA7zxT4shrI42I5srKSMMe3/mRvp2fyGAG
-	 Hz2izKWPpjE+ub3GkqU34BQ36XXJ+Wdyw5dubkD+pOvhwCsfsEtDRAKIm2hLufmymmQ+n
-	 C1gWX51PU/X3frMkUShkeHjPhPWClEEyBv8tv70NWBKP6M7hLHO3x4v0bUv0wj4xGJsno
-	 9/zAQ6GojYHZmpFkn1U22nBGt9FLF1TYFkUtNxhHyywBmsq60vuxp/XflH/PDS3EqMQ==
+	t=1797042006;
+	b=N96+ukqNbbUQW7nd5+jcU1jXDHFlhWCQhyoFLo9ZnOKbACTgpaXk3pcbct+/P7QzE0OR
+	 y4DN4et12O4ABz2qkOwYezRCN+F976rjTsUSF1dA6lMnCuMsA9HMa1KRh0o6zrQBnF+nx
+	 YZQ59/fgM7e/QSW6QvskgbOHcZf/zAuNK98cu0Ryvj0noG03S9h8Wb4VGP6y5QygjntKn
+	 l5KEeMv7r+PGiTdrGqxWuyHja/Yo0vLdalWlKJ73uCbn3aDFbYvrt49jiVNSEni3dgFa6
+	 XCYKBH+HzabUmFjzpSS58lIA14fn31kAo3dibmzhaFI/yRvHMhE9Q+mvysAp6TgxpQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032132;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=QWr9e7xwwzOIjycyXAYmQElox3Ri7OadYWSSx5O7eCw=;
-	b=zErOqi9aitQXzaIKCsZHxJvm8Jy5ss62xx57/mk7I8lsVI/QRSZT6oxxyJ19pDI4w2Yc
-	 iK/2Xp2qQ2XfceQc/zMTqYA9/MpUu3tBdaCGJoxB233GgIDvUfplOfANSlEPWsozmlImI
-	 zbYRKX/rWUVEa3l1ey5zSgTW1pGWpTQ0zZNiZh7mW1jz97OXMC5JL88ho1tOsXU/x6/5/
-	 KEBS/+xVZmCO2zkICJlCNeUf2h1jDjxZ2P9CMmWMGVAdr5LImuaFTxxz0KCHDNXHhij3T
-	 QMwzR10jvxFWj2fa8EwPTU4kdFD9JBa45KUxTj9lJk6o5AwIV2i1obj4/vWrcyB7thw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797042006;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LWuxG0s64Mm7nK4h23VubBNyNwKFNfZ923xtdqRhNi4=;
+	b=BH+9CnVA4GbelTvseAD7L6DYCZguyARAd5Cgej9m2r+UEEFRpX7WEx3oShiOxJEth7Od
+	 yWnn54yzO1rbcfOvTYRtc7+IAhvYsziM0z9xNawvL2FOjnqXLP68QMz/SprV3PzD9+4Gu
+	 2j0TSrgbPlEQb4j6E+zO3j8GqarcqUOvOluiT1j/WmLyxXxEvhIiWOw+h9wrtvGptS4Ro
+	 Tci0+Mgh93BdicjVMaxPTWngj5AbTlEegX1JVRvtEfH+GAwkFLJuYRTf9kSuQY7ynDhSJ
+	 8IAjlowfkt6yvtMRREZkcsa3tiS9vxgLGvIaNCBGsM/jbuolTeutzw3lpIWCXKJiL1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=cXRrALaX;
-	arc=none smtp.remote-ip=212.227.17.20
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JkTAFF9h;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E202606A334
-	for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 23:35:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E202606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19510606A31A
+	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 02:20:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19510606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=cXRrALaX
-DKIM2-Signature:  i=1; m=1; t=1797032129;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PHBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnPg==;
- d=gmx.de;
- s=s31663417:rsa-sha256:qq9SYhD9TB7IJhhfXpaBlzvHJQ/k
-   PDOU0FEV5huDZzGeLNSXMGIra2nkJDL8iYlnATYUSYX/BwUbzaCVLKB6+pebmXm3/ALcpsXNw1G
-   ph5Z1p4Fu/IBjdUv/QCdnGJMhQyhb8p+/tme4cDs/yU+nwg2vLr8EAY6Hb7nGCDeblZ7X6ERqyP
-   xpMpAPoOxeDtRfEsMUWKDugBg5SK4rWIdsPjAXjQFHuCWrNKyT69o0IoGIbV0bqK2ocqwu1PpMt
-   8fw1IEq6+GBAIta6OWeZ7+cXpif4MASqESzmFTN+lgWvrE3+R9VgPBWu3LmNLb4UMW7eTP3OTW+
-   ssn0ILeW2TjxHw==;
-Message-Instance:  m=1;
- h=sha256:
-   kGGgmJeD2uBFU94heZip1FS4Mv7pcYRGJ2m1uQZwSRw=:
-   pNNNm+4ks2MQkvYQCnl8xkCMjyQbMmQ83V33sR5UGGY=,
-  sha512:
-   ru1CtZy0HDnytYsIW763JsGTN2lWKre6t1o70X0Rp299NnDV8PH5EADe1gqttOHriM7+0cLN+JGFIfg3YxQbRA==:
-   agGEZs7LBOgGhZPEP5qme7XLP0ri7W/A8Q/y4/h7Ma85+51e8vaa+W6qwTZFY0Udxeaoz6GCVuzMwNjGAYBL9A==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1797032122; x=1797636922; i=w_armin@gmx.de;
-	bh=QWr9e7xwwzOIjycyXAYmQElox3Ri7OadYWSSx5O7eCw=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=cXRrALaX9/HrvgGoYadsljZm41odmlVlKyu+FTxcIGqRAwON4EQlFJoQOBZpa+AO
-	 QUgr7PfjE+kf5eevCgqJrKs22UloQYMUlkXz46ChYklOHGXNcnWVYl7gXF3X6aaSn
-	 W2S3n9GA6tO+IQ37NWQ0dC4YTOTrLiQL56Q3cfqKCj+yDioZb+LLorRpmYhulkioS
-	 e4KEyYOzPKz6XAqyd7DdAIlUXbm8NGryVQhP0GXAw9oM9SFPBwnE9JSeGyHlFbYIq
-	 JsCIu5OtTH9yJZAlIDYE5AhArGi3Xa8sk6cLx2vajv9LI8Wsk20j2pzO12pQbq59D
-	 1EpiB4RtXb3agnXy2g==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1M6Udt-1xVqc42Bb7-006ssD; Sat, 12
- Dec 2026 00:35:21 +0100
-From: Armin Wolf <W_Armin@gmx.de>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: teolyub@gmail.com,
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JkTAFF9h
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so12082465e9.0
+        for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 18:20:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797042004; x=1797646804; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LWuxG0s64Mm7nK4h23VubBNyNwKFNfZ923xtdqRhNi4=;
+        b=JkTAFF9hrY6ioS5OpZTAf0xxEWFyBcuzmsmhdkWNmHBi8Ok0MGuI70Cf59X80lZq3I
+         wxB9DnCLknReyhmmZf5GEcicWFYVlkz4Ly2tWj9GjWRKlhsAT8Wawqt7vIvkJH3R8t9c
+         FFgdX/CdfctJRf5vhVyFGjQIZh/0fbYiZ0vK9jap8chixAF4kuc8q2qrOeNBJAgJJCAq
+         HbemveRIRmhX+8C5lgJqZdYUOU/gcXde0greFHAPugk2QmQfqLy0epF0o9GGo7HG22d/
+         k7WH9JAY1FrwuDze8Pcqu5tcSDWqa0iovSaiOCF2B96/wFxTKzi4VkXY4WyIYtddQtbX
+         tzug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797042004; x=1797646804;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LWuxG0s64Mm7nK4h23VubBNyNwKFNfZ923xtdqRhNi4=;
+        b=w+8WEc4x6AguT/p6fHPBMjL8IctMDfGUNGxXfFexkY2u0V1oepiz6+iTO1p8tMiqfM
+         V99RQZFwA4ebjnw98PnLJJtxakKxJT2O5Ri4dmYluKVULQ9mOgNELzM6eJUdViTl06TG
+         LbchqSUq58qMp2n0BNo6ecb/YJm1zFNHmxsbedmoTSEIcYtGWBUm2/MkuYw8X+kzmuLm
+         sn6pjFJCQYkMI75zluL6QZiEDwgOB0p+wWSCgsG9NylJLtG12qQE4fPnN5KGpAACoiDS
+         2U/MoKcC3RJmUaTseUmxt0Ks+6Bv8h63fr9iFaWKrXEzYuPld5O2tlq4evGjyXD7pLUq
+         sRCA==
+X-Forwarded-Encrypted: i=1; AL+hErFV5qvS09XUiacrphL+jBgrRD1Uk68olc+XPykx8CUtvo/v0Rsg+18JSaqVaRQzFX58TYbpch0W5m9+T+umbTPEXh42@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PHRJCtPWF42nmUwW9Z1//l/8NuuwF1r9bSflm88O8nx3Mdn9d
+	0nuvSVcsQh8XbzPAm8EW6YoEh+D43gTrEfuj7GhA35q3RczU00LYUJen
+X-Gm-Gg: AZFdTZc4fD3wzVGgCF2WV1mjHCIl4JNfXAEGe8hf0v1eZhAbNUKwnRGmEWt5zxgeHNJ
+	ha3SCnYC7YMshJxa3Gp57Vl5cNcBSpuzRfyOl38zb9oOJrVAtU+eksXls8UpopsDTv6FUl7U61m
+	z8/59a4wCcEusmhdgt+Rox/O17C32x+9Q6OQqC4guPCvpnGRCT8zmadbi3+JxWbkCCS4Eqop1am
+	11x0Hvnoct3TBzldwzXluySSMeixRfA5vrfA2f9S9Gvj8qCbPzPgAvq6mlirXUwb+nN75cC3n1B
+	H6QNaLCjG+zfMUBTcBWsQkNBppVP5iDm5J5OaUTUr886aeAB2RjlAEExltn/oSuduayys0fudEj
+	VGUyxQYjV38hDXELHptcpn4Pqz9MpJ1rXDQVEZwr2GpOw+LWpm89fz50FCc+F1XprvYVDFu3ryr
+	YTJ1H1Niwlq8M5I+F8/sGKmT56iu+q0r1AQUSnnWzu5vVXsG/hoYaC/+eoW1CWeKIB3Yi4ajZjb
+	MvMp37e4zPUcsdX4TMg20cMYSN8BLbNGl1MkJ+sdB33dlet3gz88n3OhfL5ch5j50jFK0xa0sHz
+	BMQ83lqiXiomDEEdsJilt20z4RJlo37w9cgZyL0w50xu7hpjVQ==
+X-Received: by 2002:a05:600c:5307:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bc34d695a7mr2937735e9.33.1797042004255;
+        Fri, 11 Dec 2026 18:20:04 -0800 (PST)
+Received: from asusbook.tailf73661.ts.net ([103.167.163.172])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm9856657f8f.49.2026.12.11.18.20.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 18:20:03 -0800 (PST)
+From: Abdullah Aamir <abu378072@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Corentin Chary <corentin.chary@gmail.com>,
+	"Luke D . Jones" <luke@ljones.dev>,
+	Denis Benato <denis.benato@linux.dev>,
 	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] platform/x86: dell-wmi-aio: Ignore HDMI Input event
-Date: Sat, 12 Dec 2026 00:33:28 +0100
-Message-ID: <20261211233511.988410-2-W_Armin@gmx.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211233511.988410-1-W_Armin@gmx.de>
-References: <20261211233511.988410-1-W_Armin@gmx.de>
+	linux-kernel@vger.kernel.org,
+	Abdullah Aamir <abu378072@gmail.com>
+Subject: [RFC PATCH] platform/x86: asus-wmi: Support 256-level EC PWM kbd backlight on P5440FA
+Date: Sat, 12 Dec 2026 07:19:50 +0500
+Message-ID: <20261212021950.54526-1-abu378072@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -89,139 +99,335 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:fgW16mOT00T7lI4/RCmYoPbF1uyNE8Va/id0/n6IhHEXa/6VQeL
- e8VKDPOG3M2FgnvYiKGhtkc3aseXZkBihEbagAeiVb4uZa74eXZMqw8I31sqGpkXgDjXOL6
- L6+VZydxZAB2jbsuhq0x+TSfulsWRpuSeIl6q069GBKlP7z/9L0FGoQKxT9eWOPOEyjKDO/
- YQEWVs/fptkSp63d8vwhQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:1J5FeggtxWk=;0SoDxjG1DpIHJNLxjpEumtzhzDl
- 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
+Content-Transfer-Encoding: 8bit
 
-Event 0xDDF2 is used to signal that the HDMI input was enabled.
-Ignore this event since the feature seems to work fine without
-any userspace interaction required.
+On the ASUS ExpertBook P5440FA (BIOS P5440FA.317), the WMI keyboard
+backlight method (0x00050021 -> \_SB.PCI0.LPCB.EC0.SLKB) indexes a
+4-byte lookup table (PWKB = {0x00, 0x55, 0xAA, 0xFF}) before writing
+the resulting 8-bit duty cycle to the Embedded Controller:
 
-Signed-off-by: Armin Wolf <W_Armin@gmx.de>
-=2D--
- drivers/platform/x86/dell/dell-wmi-aio.c | 1 +
- 1 file changed, 1 insertion(+)
+    Method (SLKB, 1, NotSerialized) {
+        KBLV = (Arg0 & 0x7F)
+        If ((Arg0 & 0x80)) { Local0 = DerefOf (PWKB [KBLV]) }
+        Else { Local0 = Zero }
+        ST9E (0x1F, 0xFF, Local0)
+        Return (One)
+    }
 
-diff --git a/drivers/platform/x86/dell/dell-wmi-aio.c b/drivers/platform/x=
-86/dell/dell-wmi-aio.c
-index cea50ccac7ea..277fccb0acca 100644
-=2D-- a/drivers/platform/x86/dell/dell-wmi-aio.c
-+++ b/drivers/platform/x86/dell/dell-wmi-aio.c
-@@ -53,6 +53,7 @@ static const struct key_entry dell_wmi_aio_keymap[] =3D =
-{
- 	{ KE_KEY, 0xe006, { KEY_BRIGHTNESSUP } },
- 	{ KE_KEY, 0xe005, { KEY_BRIGHTNESSDOWN } },
- 	{ KE_KEY, 0xe00b, { KEY_SWITCHVIDEOMODE } },
-+	{ KE_IGNORE, 0xddf2, { KEY_UNKNOWN } }, /* HDMI Input enabled */
- 	{ KE_END, 0 }
+The EC also exposes \_SB.PCI0.LPCB.EC0.ST8E(0x1F, 0x00) (used by _Q80
+on lid close/open) to read back the exact 0..255 PWM duty cycle.
+
+Because PWKB[1] is already 0x55 (33% duty cycle), the dimmest WMI
+level is overly bright in dark environments and userspace cannot use
+the full 8-bit PWM range supported by the hardware.
+
+Add a kbd_led_ec_pwm quirk flag in struct quirk_entry and enable it
+for the ASUS ExpertBook P5440FA in asus-nb-wmi. When standard WMI
+keyboard backlight presence is detected and both ST9E/ST8E methods
+resolve and read cleanly:
+- Expose max_brightness = 255 on asus::kbd_backlight.
+- Read/write EC PWM directly via ST8E/ST9E serialized under
+  asus_wmi_eval_lock.
+- Clamp brightness writes to asus->kbd_led.max_brightness instead of
+  the fixed 3-level ASUS_EV_MAX_BRIGHTNESS.
+- Step Fn+F3 / Fn+F4 along a 16-level perceptual curve (gamma ~1.8):
+  because asus-wmi handles keyboard brightness hotkeys in-kernel
+  rather than emitting KEY_KBDILLUM* events, stepping by +/-1 over
+  0..255 would require 255 presses to span the range.
+
+Tested on ASUS ExpertBook P5440FA (BIOS P5440FA.317): verified sysfs
+0..255 read/write, Fn+F3/Fn+F4 hotkey stepping, and
+brightness_hw_changed notifications (backported to the running 7.3
+kernel; compile-tested against pdx86/for-next).
+
+Signed-off-by: Abdullah Aamir <abu378072@gmail.com>
+---
+ drivers/platform/asus/asus-nb-wmi.c |  15 +++
+ drivers/platform/asus/asus-wmi.c    | 165 ++++++++++++++++++++++++++--
+ drivers/platform/asus/asus-wmi.h    |   1 +
+ 3 files changed, 171 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/platform/asus/asus-nb-wmi.c b/drivers/platform/asus/asus-nb-wmi.c
+index ef8d6bca5..cfc731cd6 100644
+--- a/drivers/platform/asus/asus-nb-wmi.c
++++ b/drivers/platform/asus/asus-nb-wmi.c
+@@ -103,6 +103,12 @@ static struct quirk_entry quirk_asus_b9406caa = {
+ 	.kbd_led_no_readback = true,
  };
-=20
-=2D-=20
-2.56.1
+ 
++/* P5440FA: EC supports 256-level keyboard backlight PWM via ST9E/ST8E */
++static struct quirk_entry quirk_asus_p5440fa = {
++	.wmi_backlight_set_devstate = true,
++	.kbd_led_ec_pwm = true,
++};
++
+ static struct quirk_entry quirk_asus_q500a = {
+ 	.filter_i8042_e1_extended_codes = true,
+ 	.wmi_backlight_set_devstate = true,
+@@ -195,6 +201,15 @@ static const struct dmi_system_id asus_quirks[] = {
+ 		},
+ 		.driver_data = &quirk_asus_b9406caa,
+ 	},
++	{
++		.callback = dmi_matched,
++		.ident = "ASUS ExpertBook P5440FA",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
++			DMI_MATCH(DMI_BOARD_NAME, "P5440FA"),
++		},
++		.driver_data = &quirk_asus_p5440fa,
++	},
+ 	{
+ 		.callback = dmi_matched,
+ 		.ident = "ASUSTeK COMPUTER INC. Q500A",
+diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
+index 552080ff5..f3c386de5 100644
+--- a/drivers/platform/asus/asus-wmi.c
++++ b/drivers/platform/asus/asus-wmi.c
+@@ -150,6 +150,12 @@ module_param(fnlock_default, bool, 0444);
+ #define ASUS_USB0_PWR_EC0_CSEE_OFF	0xB7
+ #define ASUS_USB0_PWR_EC0_CSEE_ON	0xB8
+ 
++#define ASUS_KBD_PWM_MAX_BRIGHTNESS	255
++#define ASUS_EC_METHOD_SET_PWM		"\\_SB.PCI0.LPCB.EC0.ST9E"
++#define ASUS_EC_METHOD_GET_PWM		"\\_SB.PCI0.LPCB.EC0.ST8E"
++#define ASUS_EC_REG_KBD_PWM		0x1F
++#define ASUS_EC_KBD_PWM_MASK		0xFF
++
+ static const char * const ashs_ids[] = { "ATK4001", "ATK4002", NULL };
+ 
+ static int throttle_thermal_policy_write(struct asus_wmi *);
+@@ -259,7 +265,10 @@ struct asus_wmi {
+ 	int kbd_led_wk;
+ 	bool kbd_led_notify;
+ 	bool kbd_led_avail;
++	bool kbd_led_pwm;
+ 	bool kbd_led_registered;
++	acpi_handle kbd_pwm_set_handle;
++	acpi_handle kbd_pwm_get_handle;
+ 	struct led_classdev lightbar_led;
+ 	int lightbar_led_wk;
+ 	struct led_classdev micmute_led;
+@@ -1894,19 +1903,141 @@ static enum led_brightness tpd_led_get(struct led_classdev *led_cdev)
+ 	return read_tpd_led_state(asus);
+ }
+ 
++/* Perceptual 16-step curve (gamma ~1.8) for EC PWM hotkey stepping */
++static const u8 asus_kbd_pwm_steps[] = {
++	0, 6, 10, 16, 25, 36, 49, 63, 76, 94, 113, 134, 156, 179, 204, 229, 255
++};
++
++static void asus_kbd_pwm_set(struct asus_wmi *asus, int value)
++{
++	u8 pwm = clamp_val(value, 0, ASUS_KBD_PWM_MAX_BRIGHTNESS);
++	union acpi_object args[3] = {
++		{ .integer = { .type = ACPI_TYPE_INTEGER,
++			       .value = ASUS_EC_REG_KBD_PWM } },
++		{ .integer = { .type = ACPI_TYPE_INTEGER,
++			       .value = ASUS_EC_KBD_PWM_MASK } },
++		{ .integer = { .type = ACPI_TYPE_INTEGER,
++			       .value = pwm } },
++	};
++	struct acpi_object_list arg_list = {
++		.count = ARRAY_SIZE(args),
++		.pointer = args,
++	};
++	acpi_status status;
++
++	guard(mutex)(&asus_wmi_eval_lock);
++	status = acpi_evaluate_object(asus->kbd_pwm_set_handle, NULL,
++				      &arg_list, NULL);
++	if (ACPI_FAILURE(status))
++		dev_dbg(&asus->platform_device->dev,
++			"Failed to set keyboard backlight PWM: %#x\n", status);
++}
++
++static int asus_kbd_pwm_get(struct asus_wmi *asus, int *level)
++{
++	union acpi_object args[2] = {
++		{ .integer = { .type = ACPI_TYPE_INTEGER,
++			       .value = ASUS_EC_REG_KBD_PWM } },
++		{ .integer = { .type = ACPI_TYPE_INTEGER,
++			       .value = 0x00 } },
++	};
++	struct acpi_object_list arg_list = {
++		.count = ARRAY_SIZE(args),
++		.pointer = args,
++	};
++	unsigned long long res;
++	acpi_status status;
++
++	scoped_guard(mutex, &asus_wmi_eval_lock)
++		status = acpi_evaluate_integer(asus->kbd_pwm_get_handle, NULL,
++					       &arg_list, &res);
++	if (ACPI_FAILURE(status))
++		return -EIO;
++
++	if (level)
++		*level = min_t(unsigned long long, res,
++			       ASUS_KBD_PWM_MAX_BRIGHTNESS);
++	return 0;
++}
++
++static int asus_kbd_pwm_step_up(int current_val)
++{
++	size_t i;
++
++	for (i = 0; i < ARRAY_SIZE(asus_kbd_pwm_steps); i++) {
++		if (asus_kbd_pwm_steps[i] > current_val)
++			return asus_kbd_pwm_steps[i];
++	}
++	return ASUS_KBD_PWM_MAX_BRIGHTNESS;
++}
++
++static int asus_kbd_pwm_step_down(int current_val)
++{
++	int i;
++
++	for (i = ARRAY_SIZE(asus_kbd_pwm_steps) - 1; i >= 0; i--) {
++		if (asus_kbd_pwm_steps[i] < current_val)
++			return asus_kbd_pwm_steps[i];
++	}
++	return 0;
++}
++
++static void asus_kbd_pwm_init(struct asus_wmi *asus, int *led_val)
++{
++	acpi_handle set_handle, get_handle;
++	int val;
++
++	if (!asus->kbd_led_avail || !asus->driver->quirks->kbd_led_ec_pwm)
++		return;
++
++	if (!acpi_has_method(NULL, ASUS_EC_METHOD_SET_PWM) ||
++	    ACPI_FAILURE(acpi_get_handle(NULL, ASUS_EC_METHOD_SET_PWM,
++					 &set_handle)) ||
++	    ACPI_FAILURE(acpi_get_handle(NULL, ASUS_EC_METHOD_GET_PWM,
++					 &get_handle)))
++		return;
++
++	asus->kbd_pwm_set_handle = set_handle;
++	asus->kbd_pwm_get_handle = get_handle;
++	if (asus_kbd_pwm_get(asus, &val)) {
++		asus->kbd_pwm_set_handle = NULL;
++		asus->kbd_pwm_get_handle = NULL;
++		return;
++	}
++
++	asus->kbd_led_pwm = true;
++	asus->kbd_led.max_brightness = ASUS_KBD_PWM_MAX_BRIGHTNESS;
++	*led_val = val;
++	dev_dbg(&asus->platform_device->dev,
++		"Using 256-level EC PWM keyboard backlight control\n");
++}
++
+ static void kbd_led_update(struct asus_wmi *asus)
+ {
+-	int ctrl_param = 0;
++	int value;
+ 
+ 	scoped_guard(spinlock_irqsave, &asus_ref.lock)
+-		ctrl_param = 0x80 | (asus->kbd_led_wk & 0x7F);
+-	asus_wmi_set_devstate(ASUS_WMI_DEVID_KBD_BACKLIGHT, ctrl_param, NULL);
++		value = asus->kbd_led_wk;
++
++	if (asus->kbd_led_pwm) {
++		asus_kbd_pwm_set(asus, value);
++		return;
++	}
++
++	asus_wmi_set_devstate(ASUS_WMI_DEVID_KBD_BACKLIGHT,
++			      0x80 | (value & 0x7F), NULL);
+ }
+ 
+ static int kbd_led_read(struct asus_wmi *asus, int *level, int *env)
+ {
+ 	int retval;
+ 
++	if (asus->kbd_led_pwm) {
++		if (env)
++			*env = 0;
++		return asus_kbd_pwm_get(asus, level);
++	}
++
+ 	/*
+ 	 * bits 0-2: level
+ 	 * bit 7: light on/off
+@@ -1938,7 +2069,8 @@ static void do_kbd_led_set(struct led_classdev *led_cdev, int value)
+ 	asus = container_of(led_cdev, struct asus_wmi, kbd_led);
+ 
+ 	scoped_guard(spinlock_irqsave, &asus_ref.lock)
+-		asus->kbd_led_wk = clamp_val(value, 0, ASUS_EV_MAX_BRIGHTNESS);
++		asus->kbd_led_wk = clamp_val(value, 0,
++					     asus->kbd_led.max_brightness);
+ 
+ 	if (asus->kbd_led_avail)
+ 		kbd_led_update(asus);
+@@ -1962,7 +2094,8 @@ static int kbd_led_set(struct led_classdev *led_cdev, enum led_brightness value)
+ static void kbd_led_set_by_kbd(struct asus_wmi *asus, int value)
+ {
+ 	scoped_guard(spinlock_irqsave, &asus_ref.lock) {
+-		asus->kbd_led_wk = clamp_val(value, 0, ASUS_EV_MAX_BRIGHTNESS);
++		asus->kbd_led_wk = clamp_val(value, 0,
++					     asus->kbd_led.max_brightness);
+ 		asus->kbd_led_notify = true;
+ 	}
+ 	queue_work(asus->led_workqueue, &asus->kbd_led_work);
+@@ -2188,6 +2321,7 @@ static int asus_wmi_led_init(struct asus_wmi *asus)
+ 	asus->kbd_led.max_brightness = ASUS_EV_MAX_BRIGHTNESS;
+ 	asus->kbd_led_avail = !asus->driver->quirks->kbd_led_no_wmi &&
+ 			      !kbd_led_read(asus, &led_val, NULL);
++	asus_kbd_pwm_init(asus, &led_val);
+ 	INIT_WORK(&asus->kbd_led_work, kbd_led_update_all);
+ 
+ 	if (asus->kbd_led_avail) {
+@@ -4737,18 +4871,29 @@ static void asus_wmi_handle_event_code(int code, struct asus_wmi *asus)
+ 		led_value = asus->kbd_led_wk;
+ 
+ 	if (code == NOTIFY_KBD_BRTUP) {
+-		kbd_led_set_by_kbd(asus, led_value + 1);
++		int next = asus->kbd_led_pwm ?
++			   asus_kbd_pwm_step_up(led_value) : led_value + 1;
++
++		kbd_led_set_by_kbd(asus, next);
+ 		return;
+ 	}
+ 	if (code == NOTIFY_KBD_BRTDWN) {
+-		kbd_led_set_by_kbd(asus, led_value - 1);
++		int next = asus->kbd_led_pwm ?
++			   asus_kbd_pwm_step_down(led_value) : led_value - 1;
++
++		kbd_led_set_by_kbd(asus, next);
+ 		return;
+ 	}
+ 	if (code == NOTIFY_KBD_BRTTOGGLE) {
+-		if (led_value >= ASUS_EV_MAX_BRIGHTNESS)
+-			kbd_led_set_by_kbd(asus, 0);
++		int next;
++
++		if (led_value >= (int)asus->kbd_led.max_brightness)
++			next = 0;
++		else if (asus->kbd_led_pwm)
++			next = asus_kbd_pwm_step_up(led_value);
+ 		else
+-			kbd_led_set_by_kbd(asus, led_value + 1);
++			next = led_value + 1;
++		kbd_led_set_by_kbd(asus, next);
+ 		return;
+ 	}
+ 
+diff --git a/drivers/platform/asus/asus-wmi.h b/drivers/platform/asus/asus-wmi.h
+index 14f2c6c8b..ea84733dc 100644
+--- a/drivers/platform/asus/asus-wmi.h
++++ b/drivers/platform/asus/asus-wmi.h
+@@ -42,6 +42,7 @@ struct quirk_entry {
+ 	bool wmi_ignore_fan;
+ 	bool filter_i8042_e1_extended_codes;
+ 	bool kbd_led_no_wmi;
++	bool kbd_led_ec_pwm;
+ 	int key_wlan_event;
+ 	enum asus_wmi_tablet_switch_mode tablet_switch_mode;
+ 	int wapf;
+-- 
+2.55.0
 
