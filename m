@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.88
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797102376;
-	b=NSIGnAw/PtEWVh91pmLBohtKqn8CGSJgxsq174QEnP3yXsYILV3po6Y9fFwsRFhbCl7V
-	 ijnMmTLkrsiF60/9v2YEwIvQ2p1pFI6w2f8x5f7JDxqDTUD+1w6q4UAe5p2qGXOmPUm0A
-	 F4VncUJWE3/MCjvaeswvbnlvtmPOD7EZJH3o8llEw7ApklOGn1FjpS92NdPjCcQEf0kOS
-	 yhIjYLfH28kuGq+JC+IfVJPuBGkRttX+ZpCOOF0mgp3JE7dQOKy/WL611pw5FBDiZCw05
-	 vwBbwazrifRJsD66edi5Ur+wpDAyd4ePO0xCUhfIeHdXGWOSsAxg7yVrwaBgSjMF4BA==
+	t=1797102557;
+	b=DaycG/ll93hMaWSQ2rAka0vlzVSvIxVo+fMnIE9dv+aRDUc2sTmxW4At/uVRpG+E0bak
+	 SBmjkORtIslYSFBBF3hI+3u7/OAZWidNJogAOrCz2Js7tMcEm0tnwJM7uF+mYRPaf4lHd
+	 1zN8dm4L9Qdwu/+1UdoW1/XA5B3ST67CPYi6WTWFzXQW5awj+SiB1+GzkR0BcJ0TjKIE3
+	 sxSR9P1vmXcvPYSvHK+m3f+TrzD76vhEAov8SgjWdLxwBMfot1VsTg0/ml2ifTKPvqSFt
+	 u3A49J3WrzfvWQkJ2HQLHqZM86kDj32FFjvCnhUk4YRO2maluomcB613OmXIMMnIreA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797102376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797102557;
 	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0dH76Wf0bWSmQNLBH234yv3xKkGDmMYogOQRyhk3iIk=;
-	b=GZTr6e8RzkvJXZyGArTz5WHg2O0xanhNODGqxgl+b52ZJZqLjBuicPw2xYByd3Ziy62g
-	 EakLSSScCEM8FKH7JAhmLH/bAH2Sat3MKL9U3Jsp70/0gJfskcX15r5Z2kFVa7JMJsfVn
-	 6wRyYzbvT3w9nXokIgfPoHWaSYMQDWqDw6t9obaOFWbyws3ihN3HFGUjY0Ee41x7i/ZF2
-	 /YLP2ux0m/KRRtOUflx73MbrkCHTan+QqcvJn/chJNy+jpK+Ojh5zvtEfYgcj+sZUS4/c
-	 KecUx5GA1FPTzuNRaEmsWXcdmrS/zT1lxlouvgSuNyVSD+N3uiCIv28BUAUbP21Rq7A==
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uxUHEK7/kLPn2Lkz1SoAg9fIC9XSflK0jowsovGCAQw=;
+	b=QxXleKEMZeSAgYd61wacZQ8KxRoZe5Es37XikdD8yrNPn9BLw/eaoT95MZvgn9ctxXVO
+	 h/y09WaC06UQHR+6eYxebgEl43k5roKZ1D/1lOFYpaoNaYnIwSkyucOGZLCnJlIZan8Ek
+	 2ebafS3V4HkxZWOHb20fWXX9dMnz76IxG4XYBDnwNvM95t97vJgV7KNYvvaklbSofRIgY
+	 0OSSJEm7XzKU2Iha5Jep1ERYDmfxR+vzZA+gVeLUYpTJEKcCLqVjtPMvf605+e0VAWv2V
+	 r+DgFr8bJINp0lOghXnrArzHbyTwV6Vzsqx58SMnnfxFVJ7TYhxqBMg7+KHlJrB2Gcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mfthesun.ru;
 	spf=pass smtp.mailfrom=mfthesun.ru;
-	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=fAbC76xI;
-	arc=none smtp.remote-ip=51.250.60.161
-Received: from forward101d.mail.yandex.net (forward101d.mail.yandex.net [51.250.60.161])
+	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=n+pFvgDp;
+	arc=none smtp.remote-ip=93.77.172.88
+Received: from forward503e.mail.yandex.net (forward503e.mail.yandex.net [93.77.172.88])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E01AA606A31A;
-	Sat, 12 Dec 2026 19:06:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E01AA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D054606A31A;
+	Sat, 12 Dec 2026 19:09:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D054606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=fAbC76xI
-Received: from mail-nwsmtp-smtp-production-main-78 (mail-nwsmtp-smtp-production-main-78.yp-c.yandex.net)
-	by forward101d.mail.yandex.net (postfix) with ESMTPS id 97E6CC00DF;
-	Sat, 12 Dec 2026 22:06:03 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-78 with ESMTPSA id 06bikZcXwiE0-6VzYwo4d;
-	Sat, 12 Dec 2026 22:06:02 +0300
+	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=n+pFvgDp
+Received: from mail-nwsmtp-smtp-production-main-27 (mail-nwsmtp-smtp-production-main-27.yp-c.yandex.net)
+	by forward503e.mail.yandex.net (postfix) with ESMTPS id 0F7EFC02E7;
+	Sat, 12 Dec 2026 22:09:08 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-27 with ESMTPSA id 39b5fxcbFiE0-338fEi25;
+	Sat, 12 Dec 2026 22:09:07 +0300
 X-Yandex-Fwd: 1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
-	t=1797102363; bh=0dH76Wf0bWSmQNLBH234yv3xKkGDmMYogOQRyhk3iIk=;
-	h=Message-ID:Date:Cc:Subject:To:From;
-	b=fAbC76xIxn0661FKU1jyTZk2N9Awjc5nb9eFABf9ETcZbPewds8Pj5zyFHrApRp/s
-	 e5ZaNpM8h+VCE79KM/UJk8+Qi9Nd2UPNc6ecZEDn0COATshsJ+uu7bSvt6Zydrb05D
-	 PLd8E1nSja6qv3ycKfZeZ5RQBGcVPu/KvzVoTx5w=
-Authentication-Results: mail-nwsmtp-smtp-production-main-78; dkim=pass header.i=@mfthesun.ru
+	t=1797102547; bh=uxUHEK7/kLPn2Lkz1SoAg9fIC9XSflK0jowsovGCAQw=;
+	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
+	b=n+pFvgDpwOkK7V0NL0jME6v9oacGQsle+W9xaEDw3sNO+pt3ADnfWu+x5W/Uy8NMq
+	 9NpFs098Cm5o+LPYWeHKJA8furdHBGJM8yIIBlRhzM+uJz/7GohWkQ0bfwLWAOPpNx
+	 4xG03IKW+Yu8cZg7vjS6Tnsi/f83dNECNLpdiIbw=
+Authentication-Results: mail-nwsmtp-smtp-production-main-27; dkim=pass header.i=@mfthesun.ru
 From: Denis Yakovlev <denis@mfthesun.ru>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
@@ -58,10 +58,12 @@ Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
 	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v8 0/4] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
-Date: Sat, 12 Dec 2026 22:05:56 +0300
-Message-ID: <20261212190600.370177-1-denis@mfthesun.ru>
+Subject: [PATCH v8 1/4] platform/x86: huawei-wmi: add touchpad toggle keys
+Date: Sat, 12 Dec 2026 22:05:57 +0300
+Message-ID: <20261212190600.370177-2-denis@mfthesun.ru>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212190600.370177-1-denis@mfthesun.ru>
+References: <20261212190600.370177-1-denis@mfthesun.ru>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -75,71 +77,42 @@ Content-Transfer-Encoding: 8bit
 
 From: Denis Yakovlev <mfthesun@vivaldi.net>
 
-This series adds support for the HONOR MagicBook Pro 16 (2024, DRA-XX)
-WMI/ACPI features in huawei-wmi and honor-fmi:
+On the HONOR MagicBook Pro 16 (2024, DRA-XX) the touchpad key (F3)
+is handled by the embedded controller: it enables or disables the
+touchpad itself and then reports the new state through the HWMI
+event GUID as 0x2a3 (touchpad off) or 0x283 (touchpad on).
 
-1. Map EC touchpad toggle events (0x283 / 0x2a3) to KEY_TOUCHPAD_ON
-   and KEY_TOUCHPAD_OFF.
-2. Register the platform::kbd_backlight LED class device (\GKBM/\SKBM)
-   with hardware-change notifications (0x2b1-0x2b4) and the stop_timeout
-   sysfs attribute (\GKBT/\SKBT) with ABI documentation.
-3. Map Fn+R refresh-rate toggle event (0x2a7) to KEY_REFRESH_RATE_TOGGLE.
-4. Add DRA-XX to the existing drivers/hwmon/honor-fmi.c driver, using
-   the direct ACPI \GFNS interface shared with FMI-XX.
+Map them to KEY_TOUCHPAD_ON and KEY_TOUCHPAD_OFF so userspace can
+reflect the touchpad state (e.g. desktop OSD).
 
-Changes in v8:
-- Drop LED_CORE_SUSPENDRESUME and leave the keyboard EC state untouched
-  during suspend/resume. Testing showed that the firmware itself preserves
-  HIGH, OFF and the raw AUTO mode across s2idle.
-- Update the patch 2 commit message accordingly: no driver PM callbacks
-  or raw mode replay remain.
+Tested on HONOR MagicBook Pro 16 DRA-XX.
 
-Changes in v7:
-- Set LED_CORE_SUSPENDRESUME and let LED core manage the complete
-  suspend/resume sequence, including deferred brightness work and timers.
-- Remove the driver-owned PM state and raw EC mode replay. The AUTO/ALS
-  interface is outside this upstream series.
-- Do not touch led_access or the cached kbd_cdev.brightness from the WMI
-  notification handler; emit only the hardware-change notification.
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+---
+ drivers/platform/x86/huawei-wmi.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Changes in v6:
-- Use the public led_classdev_suspend() and led_classdev_resume() helpers
-  instead of direct workqueue access.
-- Preserve the raw EC mode through the LED brightness callback.
-
-Changes in v5:
-- Add DRA-XX to Documentation/hwmon/honor-fmi.rst.
-- Add Nikita Dubrovskih, the honor-fmi maintainer, to Cc.
-- Replace the malformed standalone Webmail messages with a complete series
-  sent using git send-email.
-
-Changes in v4:
-- Move GFNS fan support to the existing drivers/hwmon/honor-fmi.c and
-  preserve the honor_fmi chip name, avoiding a competing hwmon ABI.
-
-The platform_profile patch remains separate from this series in favor of
-Fuwei Xie's v5 implementation, which has been tested on DRA-XX.
-
-The v8 series has been compile-tested against pdx86/for-next and tested on
-DRA-XX: basic brightness and timeout operations, queued brightness writes
-before suspend, and preserving HIGH, OFF and raw AUTO across suspend/resume.
-
-Link: https://lore.kernel.org/all/20261212180843.352993-1-denis@mfthesun.ru/
-
-Denis Yakovlev (4):
-  platform/x86: huawei-wmi: add touchpad toggle keys
-  platform/x86: huawei-wmi: add keyboard backlight LED and timeout
-  platform/x86: huawei-wmi: add refresh rate toggle key
-  hwmon: honor-fmi: add DRA-XX fan support
-
- .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
- Documentation/hwmon/honor-fmi.rst             |   3 +-
- drivers/hwmon/Kconfig                         |   4 +-
- drivers/hwmon/honor-fmi.c                     |  10 +-
- drivers/platform/x86/huawei-wmi.c             | 284 +++++++++++++++++-
- 5 files changed, 300 insertions(+), 13 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-
+diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+index 96ee9a97c..6671bdca1 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -75,6 +75,7 @@ static struct huawei_wmi *huawei_wmi;
+ static const struct key_entry huawei_wmi_keymap[] = {
+ 	{ KE_KEY,    0x281, { KEY_BRIGHTNESSDOWN } },
+ 	{ KE_KEY,    0x282, { KEY_BRIGHTNESSUP } },
++	{ KE_KEY,    0x283, { KEY_TOUCHPAD_ON } },
+ 	{ KE_KEY,    0x284, { KEY_MUTE } },
+ 	{ KE_KEY,    0x285, { KEY_VOLUMEDOWN } },
+ 	{ KE_KEY,    0x286, { KEY_VOLUMEUP } },
+@@ -91,6 +92,8 @@ static const struct key_entry huawei_wmi_keymap[] = {
+ 	{ KE_IGNORE, 0x293, { KEY_KBDILLUMTOGGLE } },
+ 	{ KE_IGNORE, 0x294, { KEY_KBDILLUMUP } },
+ 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
++	/* Touchpad disabled by the EC, see 0x283 */
++	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
+ 	// Ignore Ambient Light Sensoring
+ 	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
+ 	{ KE_END,	 0 }
 -- 
 2.53.0
 
