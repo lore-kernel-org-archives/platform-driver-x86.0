@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.88
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797102918;
-	b=KXzdhzDydVfXpaAegsyOPecg0dmtcetLTFt38KUAiVxi3+UCHNzi/1TjVCHefYpczuBE
-	 RIyEO57hSB8m9nVZgfuOSWpuvjhsccOaxS7ymNae4VR5dyS3+QbOfEVkjbKC9kTzfy68C
-	 SCdvr8Lub1G1SmXAL8+duCBcATTofcmT5EFBsls4frL2ABui7XGaYEULB4mD36zXM4kOn
-	 2B2IhGdmgO6hy8WmfIvOHmcckm4o2MU0iBAHnVEsxHhBr7xHl5/bOa4qHEbqTmHZ004la
-	 0OhFGZIyu3tdJIyhSBYRHTkxhY3KmhVWH2nvFrupS4RsqK3i+SW0qY6YgP/fyiauD8Q==
+	t=1797103101;
+	b=r6Lsr43Lo2826pZpih/C0f1id6F1u2V0msfWcV6m2FtpWHJX6vc5HHHS8gTpao1OoWpi
+	 auP8NLvRnrRTxjQ2ID+BMilGFtuQ0dbE0kiRR/w6mEejxZ77nMVEnWDRTJuGApk3ovfqW
+	 rHHdWnwU49mu0np65f0w399iMR0jauIlqrsp+GqwAsiOGs9yNlUAAtJeqiQlB5tC0gMEu
+	 2ocNydTt4vqldXDWQMLxKAgGuR4LjIztHSQdD9K+WWvoN5qQOmtJVOyR4zYXhTxJEpUb6
+	 MKuCqTaMBdbgI8kOC4INPrEZ66veUlGe+KKxuX2FqQKsItD57ZRmbAlTks4I7Jw/YZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797102918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797103101;
 	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
 	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Hby0FAxb+mFQjOGbSyM8MLNWhxvhRCAWO9FL+HBnRWw=;
-	b=V93n9eO1Eq7cJEq3r2ssXHpau264qVZuQ2taQXvz+sEt18okimFdbSTAGXaDqjb9EEg5
-	 L4QrMEtlOVS7rbS90SnGmO/8ITdXBqtf6Z/W7g6tAq9STJbsQxw8OZB1UawFG8QIp88y0
-	 R8qC9rM9dWuSvgWKSO7GT33JhxZ2uzild1eiVu0q+MhlGHARAIM+2r4Lc0Hgg5x5E7OMm
-	 862Ue0tgl+sCVjGrGEEePwSPQnuUHRX5EUqFf38Ud8AyOQNLkclYVi5OrVqNuLpfaRjmT
-	 FnHRna749Lh+T0AHrkDqiQuGgQQ5lgqp5/kn7qW4RG6GqbqQXqQuGcwdaYRZt17Tygw==
+	bh=70G847+upNyqVvPYEA//gXWHZghrfrxx85OPzX8cUb4=;
+	b=K6qwyk250mvKHfzoFC4rorUaEPBuW3WElugrdv4e83K+L+S+qIEzQmNkROxXID45zc0D
+	 QzJqYQNqRT6DHLmR+Dz6wMg3r3RoSigZTVo67I06yW1co3/hDBFwoauUNuIPcuTIzQdmP
+	 ymlUz2iod3QzjKlWLFnnM4nkHQWb4ty5XQCU/HI1Fg7g/Lx/rPkGQWhB2EaWIYqmQEz8Q
+	 xHSwto3YNd9RPdKT6MJn062NsE4K4IMCRx2TrJTtbjOMODSA81/VPpYHmESZPTFxCfY9a
+	 eja4bowhrfxv29OeiCpnllPYPp8+Tsw4HGlJTD8Z4Lfqfrk0r+HYWyu9FmqJ7G0ENfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mfthesun.ru;
 	spf=pass smtp.mailfrom=mfthesun.ru;
-	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=RlhSzZzz;
-	arc=none smtp.remote-ip=93.77.172.88
-Received: from forward503e.mail.yandex.net (forward503e.mail.yandex.net [93.77.172.88])
+	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b="s/P6OXcd";
+	arc=none smtp.remote-ip=93.77.172.86
+Received: from forward501e.mail.yandex.net (forward501e.mail.yandex.net [93.77.172.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D8C606A325;
-	Sat, 12 Dec 2026 19:15:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56D8C606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D670606A31A;
+	Sat, 12 Dec 2026 19:18:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D670606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=RlhSzZzz
-Received: from mail-nwsmtp-smtp-production-main-84 (mail-nwsmtp-smtp-production-main-84.yp-c.yandex.net)
-	by forward503e.mail.yandex.net (postfix) with ESMTPS id 600A3C0322;
-	Sat, 12 Dec 2026 22:15:15 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-84 with ESMTPSA id BFbIHkcYW8c0-1MRuxLmQ;
-	Sat, 12 Dec 2026 22:15:14 +0300
+	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=s/P6OXcd
+Received: from mail-nwsmtp-smtp-production-main-38 (mail-nwsmtp-smtp-production-main-38.yp-c.yandex.net)
+	by forward501e.mail.yandex.net (postfix) with ESMTPS id 7B849C0111;
+	Sat, 12 Dec 2026 22:18:18 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-38 with ESMTPSA id FIbvetbaMeA0-tVScLvss;
+	Sat, 12 Dec 2026 22:18:17 +0300
 X-Yandex-Fwd: 1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
-	t=1797102914; bh=Hby0FAxb+mFQjOGbSyM8MLNWhxvhRCAWO9FL+HBnRWw=;
+	t=1797103097; bh=70G847+upNyqVvPYEA//gXWHZghrfrxx85OPzX8cUb4=;
 	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=RlhSzZzzA8kzE++9ZJE5a7K7D5Dj56qJKeKrwBmcGEfL5tZffLx6x8AjUS1BD3CNV
-	 BrF5fclRDQ/Wyn8NALqCjm4JPnxHzq2phJqBtoWCxMVxZ3qgG4Uy/s9dcT9LXlN8gv
-	 0Ob+5BlOgp+OWZzMreKWTlq6RcqJKZNV2Vt1AOkE=
-Authentication-Results: mail-nwsmtp-smtp-production-main-84; dkim=pass header.i=@mfthesun.ru
+	b=s/P6OXcdGZffZaX19NZ6E/saJUq/H5zgeDUtGl2lWcXE4xsj12ASZRmMU1dwadR0F
+	 Ua+9t3XwJXFv/kSk4lQJGncn+OfI0AfYJIDau59Fdpew8N0S4/5j67Pkrtt+H92Bdh
+	 79iQ55SDLDB4CD3vVSnq30YUPt/F+mbfc9ASJE24=
+Authentication-Results: mail-nwsmtp-smtp-production-main-38; dkim=pass header.i=@mfthesun.ru
 From: Denis Yakovlev <denis@mfthesun.ru>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
@@ -58,9 +58,9 @@ Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
 	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v8 3/4] platform/x86: huawei-wmi: add refresh rate toggle key
-Date: Sat, 12 Dec 2026 22:05:59 +0300
-Message-ID: <20261212190600.370177-4-denis@mfthesun.ru>
+Subject: [PATCH v8 4/4] hwmon: honor-fmi: add DRA-XX fan support
+Date: Sat, 12 Dec 2026 22:06:00 +0300
+Message-ID: <20261212190600.370177-5-denis@mfthesun.ru>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212190600.370177-1-denis@mfthesun.ru>
 References: <20261212190600.370177-1-denis@mfthesun.ru>
@@ -77,31 +77,94 @@ Content-Transfer-Encoding: 8bit
 
 From: Denis Yakovlev <mfthesun@vivaldi.net>
 
-On the HONOR MagicBook Pro 16 (2024, DRA-XX) pressing Fn+R emits
-HWMI event 0x2a7 to toggle the display refresh rate.
+The HONOR MagicBook Pro 16 (DRA-XX) provides the same direct ACPI \GFNS
+interface as the FMI-XX. Fan index is passed in byte 2 and RPM is returned
+as a little-endian 16-bit value.
 
-Map 0x2a7 to KEY_REFRESH_RATE_TOGGLE so userspace can switch
-panel refresh rates.
+Extend the existing honor-fmi driver and its DMI table instead of adding
+a second hwmon implementation to drivers/platform/x86/huawei-wmi.c. This
+keeps fan monitoring in drivers/hwmon/ and preserves the honor_fmi chip
+name without introducing a competing userspace ABI.
 
-Tested on HONOR MagicBook Pro 16 DRA-XX.
+Tested on HONOR MagicBook Pro 16 DRA-XX (fan1_input and fan2_input).
 
 Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
 ---
- drivers/platform/x86/huawei-wmi.c | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/hwmon/honor-fmi.rst |  3 ++-
+ drivers/hwmon/Kconfig             |  4 ++--
+ drivers/hwmon/honor-fmi.c         | 10 ++++++++--
+ 3 files changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 13c820b41..ddc539c29 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -100,6 +100,7 @@ static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
- 	/* Touchpad disabled by the EC, see 0x283 */
- 	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
-+	{ KE_KEY,    0x2a7, { KEY_REFRESH_RATE_TOGGLE } },
- 	/* Keyboard backlight mode changed by the EC (Fn+Space) */
- 	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
- 	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
+diff --git a/Documentation/hwmon/honor-fmi.rst b/Documentation/hwmon/honor-fmi.rst
+index a42a1dd53..ca4f5b355 100644
+--- a/Documentation/hwmon/honor-fmi.rst
++++ b/Documentation/hwmon/honor-fmi.rst
+@@ -6,13 +6,14 @@ Kernel driver honor-fmi
+ Supported systems:
+ 
+   * HONOR FMI-XX
++  * HONOR DRA-XX
+ 
+ Author: Nikita Dubrovskih <testname142@gmail.com>
+ 
+ Description
+ -----------
+ 
+-The driver provides read-only monitoring of the fan speed on the HONOR FMI-XX.
++The driver provides read-only monitoring of the fan speed on the HONOR FMI-XX and DRA-XX.
+ The system firmware implements a ``GFNS`` ACPI method which returns the speed
+ of one of two firmware fan channels in RPM. Embedded Controller access and
+ serialization are handled by the firmware method.
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 18c682e1a..f437673a5 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -2867,11 +2867,11 @@ config SENSORS_ASUS_EC
+ 	  will be called asus_ec_sensors.
+ 
+ config SENSORS_HONOR_FMI
+-	tristate "HONOR FMI-XX fan monitor"
++	tristate "HONOR FMI-XX/DRA-XX fan monitor"
+ 	depends on X86 && ACPI
+ 	help
+ 	  If you say yes here, you get support for fan speed monitoring on
+-	  the HONOR FMI-XX laptop through its firmware ACPI method.
++	  HONOR FMI-XX and DRA-XX laptops through the firmware ACPI method.
+ 
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called honor-fmi.
+diff --git a/drivers/hwmon/honor-fmi.c b/drivers/hwmon/honor-fmi.c
+index c43a736b9..0f596cb18 100644
+--- a/drivers/hwmon/honor-fmi.c
++++ b/drivers/hwmon/honor-fmi.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+- * Read-only fan monitoring for the HONOR FMI-XX.
++ * Read-only fan monitoring for the HONOR FMI-XX and DRA-XX.
+  *
+  * The firmware-provided \GFNS ACPI method accepts a three-byte buffer.
+  * Byte 2 selects fan 0 or 1. It returns a status byte followed by a
+@@ -29,6 +29,12 @@ static const struct dmi_system_id honor_fmi_dmi_table[] = {
+ 			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "FMI-XX"),
+ 		},
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "DRA-XX"),
++		},
++	},
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(dmi, honor_fmi_dmi_table);
+@@ -174,5 +180,5 @@ module_init(honor_fmi_init);
+ module_exit(honor_fmi_exit);
+ 
+ MODULE_AUTHOR("Nikita Dubrovskih <testname142@gmail.com>");
+-MODULE_DESCRIPTION("HONOR FMI-XX fan speed monitor");
++MODULE_DESCRIPTION("HONOR FMI-XX/DRA-XX fan speed monitor");
+ MODULE_LICENSE("GPL");
 -- 
 2.53.0
 
