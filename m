@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050540;
-	b=VOtucXihZKs7Jp5IA5YdZW2DcLWLrjYi0CBgV5rHXQwTUPSAzOxqIrcsMI0X4ZoOqyAR
-	 UXqK7tskhf7IRe119t9emwF4Ws9ohvjNGZpTH9+FASh1p81F1klTPouDpOU6006b8/z2/
-	 0XuaCEKwajVa/cAX0QSdr6aNRG7ewq1UclkdlT2J7o+pwplsSid4L9P33cCOuOmIVF3DD
-	 5qgL+6+kYgfbVW0dGZAi6mdT93fyTqFoSnBYZQBcxVywOZn4gjKhkStlv/hRML1koH9tG
-	 oaKXwEwWega2W2EqP+/K9mJlTPu8lpsmoPeigurqg4NgLcFMEJy1n7sB4vUJxVcIb4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050540;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797060498;
+	b=goV8Jmp7afZxk7u3F9+g2GXTSJALvKblLUqt3ZubnRn1B4shYIPLgUBEYksW29u56WRk
+	 ohjyr+lDebEjpaDfUNUlEEtFXlaRZWxNPkyeR/NowjFKkfv3/GQAcMFiEYxEBN6rgTimU
+	 lD7mUdsy294g3joAhbH/pN67+d4h/NL1Z6JfZX5jFLnP+v6js+QVBg6bvd7KYmkP2KTuX
+	 u1x7WKyo1OjxRsicMxu1zsJ3lMLjl1d2T/Qky5VORRAgtstPbXNeXEBi+d/pOl6hZ4BNA
+	 k033Vdys2c08kXJefXKroWv3I10UNPUp9WQ4peru02E6K41LgofH546lsUgK/saMJBw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797060498;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=N9D3BwTfSqPHDCpS60RtGlpeQ+N60GUL1QMh691OdBM=;
-	b=a74kEwp/Lxl1sEuokTwobCwA0Chgjwg3GuHVdkHPDuSTdWqb2fwsWp0kb5y87A9j0pVa
-	 1gSv+8/TpCJgicpZXqztjAKnlPV3jM/EsEqvIQ4Yl8fLPIp9/zLQG6se+BZdpyMnOp2Z9
-	 OocCpl1ktgqp/faacsX3jsjlKSaROPyStUzyKOZ6SvgwRP3qq8NVY609I6r7dGF79cAN8
-	 l7HKKyv+Kh7oTvBC3xFy2h37FdqWAKWtHBT1tGyecsyl4KjMOjVdb9FFi2Tim5tHvPa4J
-	 mZVnel9Fa0GUxeBSSuBpsUB+JpPSLdIuKrfic+/y0Yv2SlIRaNsFnya3tPvTGhfX8lA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=e3YbR3wDfnma7gyD2eTlDfn15/J73l0/TEM5R0vqfd8=;
+	b=vrmCLnWLsZ7yCY0a0jnofMnOk0yY+kHxc9xZrqsJEfWL2kdKhXIzg72cX08csEgCLqSD
+	 4+bOa4C26PD00a821WArpUKJ8C6ud8QesY7Zx7tVIeGI8PdsxzjHx/4h/UYvqDe5RLmHV
+	 HNFR8bn+uxt9Bry2pVeR+O01TdDCRcs7EUr/OmGzMboD2wk3PgNd9R9f6C7PwaHivmYhz
+	 6A3aLrEBLFirQZomAvk9NclS2J0tW4SnPagmBOCF+GM04svncuVUKXQXG0eQBiylgL3pP
+	 /q8v0+wNRiTG2IUpwcee7cOyXc+IzIpsdULgFn8EHbYgY5a+mH8sxkYkHB6pFZNfOiw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgT34iL4;
-	arc=none smtp.remote-ip=209.85.210.44
-Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tyQ2Ruxp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C56606A325
-	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 04:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C56606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D33606A325
+	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 07:28:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22D33606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgT34iL4
-Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-8479f46ecd8so783479a34.0
-        for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 20:42:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tyQ2Ruxp
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso1190816e87.3
+        for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 23:28:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797060496; cv=none;
+        d=google.com; s=arc-20260327;
+        b=d0aNOZaUP/u1EI7QZK1pa/6Tt13zmn1V66Ig0Lg4718TQSzAmoZqxl30w/L1RhAIAx
+         q4qVy61x5p4UQmFCLS4QEjDzPup3OfUtcqVepxsuS34qklrbb4yV3TPqhjqk8+11s5HI
+         ytENfrvZACSZ9QQW2/VO9YXKKnp6D3fsvOsgDjAlIcxwlfMjkgZnRf7fXGp8JG0CnkS4
+         cfEl7/YmmrMHZ/7bEdVXvo1NvP/Ex6Erb7Db+25wmMfsp9Q6I83WKB7NRsnqbt3Qwt1P
+         RchKz6UoqJ9k+p2McMON5ggfjBWor8MY8mDndaijUi9dLjUlsIxfX79Pxsp7swjnD+k3
+         I/uA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=e3YbR3wDfnma7gyD2eTlDfn15/J73l0/TEM5R0vqfd8=;
+        fh=LAtpHtVR30q6rinFeyskR7Ff9QyURHB8q3bpp5R7hcA=;
+        b=ohgUGk+QeYRRpAF/ARi1I1SU2K4Cv9shti5UZlT3pP1ewOXl1Tt70Gy9B7IFa5FuI1
+         RJDGo5qZ8c9sA650hWlroQVfWCR4d5jqNjghUIPiHgpD291k9PWlIFOWk31zV8hwBVci
+         /QRrOutfNYd+U6y538BvNFMzRpr0lViOk75zGudD8G1F3b1mj3yboRCsqCe7UmLysJgQ
+         sAxSiGb9YGm6oCEBi8gGTdYM+BSDmxk5tltOdU8uE+UpEcNJ900djjPKGPqiac2ohwii
+         /G1EQxlYAJNCr+23HKonVdQpsKsf5ldYsvj4igF5/aaYoHoBSrBItGH2ViIMcX0iXedx
+         Kv7Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797050539; x=1797655339; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N9D3BwTfSqPHDCpS60RtGlpeQ+N60GUL1QMh691OdBM=;
-        b=zgT34iL4OKKPR/DgbQo4sW4lstMhk2D1u1ZMiJCFv2XD5uY99xWN9J5HJfggul49MT
-         6lSj+ofLAM07EgGVSP3D97lh0mHjf+oT4mIb327U9ALAQDLafbjWDtMEBrvKyPs4B/01
-         VBLe0zROUyQa1PXTgN6aFyJfMXu/3nPSGZXtiYX/D8zqxAfqoVyrqIBw8ODoGs4weWw2
-         V8Ciq9jWS9u7hCsa7iAhUlKsO0fAdnBdRil/YZAoXGk5rAiA9f++XhRcQhiV3Bpr4wfK
-         8EBh4nEJmpd4kwBRPlT5McqiGkBLWhcEmlE4DbQT3mW2u6FdHHdRRjG2G+u70j4LowdM
-         hiVQ==
+        d=gmail.com; s=20260707; t=1797060496; x=1797665296; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=e3YbR3wDfnma7gyD2eTlDfn15/J73l0/TEM5R0vqfd8=;
+        b=tyQ2RuxpD4b9a1oswvX76nPVBZD5jgsQR60y5BKF8ZMZ7VHSBUUrTyZKHx4WN1/ekl
+         prvnULgws7y9IFki8J5Anz59K8IMhGxUy94zkqEtU4elgMo4IIIeLpWBzhDeBIUWPABm
+         tkPBnHOUqFx/WzxUQKQeLsKl/b6ZtUu8m80OfIf06KmK1jgPyWazznCwMcJVtxK5GZom
+         0VM3iX25Fw7bokU1qgKDOKq/lFKFuZaK/lVJCICYHPfrIOH7QKjg4+JfuGlfEU5gCXxa
+         NSGg9QMWLmgjAZjJ27JaBbpvVF6Q6ucgsslcWFpb3q1mK/j6QB3Lfm/Un/QYA+HQxia2
+         a2EA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797050539; x=1797655339;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=N9D3BwTfSqPHDCpS60RtGlpeQ+N60GUL1QMh691OdBM=;
-        b=Fwng+gG9DPCLyy860Nr1iJ+UdfmSg+fb0poIkSryGbbvFVALhKdWBKAcR1PxzK2cxq
-         orEjjBcItSoX+M6cTOEWETSHireG3/cBdinjcWPS8Bfg/sKIvaN/d/u78AYGEyIV0OiH
-         fxv41IWwF5aI4fmY9L35wMz5ImWOifg1ewPt3aKwRkPQBEL4ItwGLnJ460W1CdDNOfCZ
-         Kewb43GlFdB99ewNvhBtXVkSQnSZwxtidDy3PY5GgPcQlRuMdCB0NIStt7A/uPAz1pJN
-         u2cx7Lx+/EN/AcrSWq6PjDrlOZiY1M8ydhcElk55dQk6b+C+Ix5TvvwXjoXuCPUNX92y
-         /VFQ==
-X-Gm-Message-State: APuU4Z+ITXShbg1MhHkCW8HBQ4nHu/a8OxCQ49z0/Shb63aFBh7iF4fD
-	XWqQ1qrHAsNYDtmYaRTU9B4dM8M1JvTe7SLRlgsTKpQ+nPSb3wfs1NVssgk65+1n
-X-Gm-Gg: AZFdTZe0REzytJO1OwkfPWVwpLoS4LukAk6nuPXJb0KCOVOKTv4vtu9vuIdzxRf8MRF
-	59tPweM9G2O/qot1ipEuHS473gbv/xi1soJkdJX0wN2hiUs77UqZDzn8gx7oCHamTlM0SbyBqAJ
-	WzBudReWJrvKCaqxyjymqxd+IIDAkfAkJhxDF+9NPFFyseEv94nYLOFQJ97IJaN0+XOlleunVeF
-	m/GQN+vxJZCjsUsX5d4bR0IXRgR3HyCMMg5qWma8pRDaTG+j5DKVYy6DidSmAnKWlOuUFJOQrD8
-	b86pDqg96tFOA3+lZRpOyLmkguotF9JuNLqAMgYF8896YpYXVC6uylca8bJtNKrVJuPSYx90L4V
-	edCbE9jev9bzLX3g1CbXjA1KLmy46KTWv4A/zZxlT2TVHXzst9R2+a9qQUIHl0m5yrF9nYgxeXI
-	KBhu/CGd4g6UM4/ZCfMSWazr5eZYZpdkR9uXUoznn3kM/XzmyHT9zNrpIyNkIE9stEsOlv4Z2lg
-	UQGRVxx2NoE5dhTzFkVnoZrGQAqBIq72GDGwnmQGDAliv3iwXpOS0Mb8weYj3TGP826BaOQAxJ0
-	QWrkaAEc+cdqv2kphP6wcoKYx4gxhnDttAFsjIYbdiB+4eS+TdDXQFUkYpnPCaYIl8rwfdSFLEJ
-	emJM/QvsPUAt8kWUE7mw=
-X-Received: by 2002:a05:6830:2b13:b0:862:b2c2:9abb with SMTP id 46e09a7af769-8645bf4266dmr4983828a34.15.1797050538643;
-        Fri, 11 Dec 2026 20:42:18 -0800 (PST)
-Received: from brand8arry55-ThinkPad-X1-Tablet-3rd ([2806:2f0:74e1:feb4:64ea:c9c1:5b92:5b70])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd3cc2dsm546311a34.13.2026.12.11.20.42.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 20:42:18 -0800 (PST)
-From: Brandon C Roque <fiestasymaswilly@gmail.com>
-To: platform-driver-x86@vger.kernel.org,
-	hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: dan.scally@ideasonboard.com,
-	sakari.ailus@linux.intel.com,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Brandon C Roque <fiestasymaswilly@gmail.com>
-Subject: [PATCH] platform/x86: int3472: Add board data for ThinkPad X1 Tablet Gen 3
-Date: Fri, 11 Dec 2026 22:41:51 -0600
-Message-ID: <20261212044151.20540-1-fiestasymaswilly@gmail.com>
-X-Mailer: git-send-email 2.55.0
+        d=1e100.net; s=20260707; t=1797060496; x=1797665296;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e3YbR3wDfnma7gyD2eTlDfn15/J73l0/TEM5R0vqfd8=;
+        b=QX2ovBQf5WKq0lmpJg1OL+qzkYADMN2PfAnfPvVkKeGKOR55YnZZ9tI9PLhWjJky9S
+         +CsSTslvA4ougjRim58u4IItkK8G8AcfZAdN+2M9BedNdLFOwz/DQB1eY4iy9HNVb1L4
+         +v/r6YqjE/GrxRTBBY47D18LpawASF2EX5pEUXa4pZ99DFFuNVI6lvx5fx3niupwwPwV
+         aLZ/eggveylBqNWP9GPZTZYMC3xNKZWiQ7s8o/YTOeJ0QkXT2SMoZ33zOmPaWqyvYllU
+         o4Gujvs+NSXMnjS7n+mFnjDAjQljYb0kQF90RnxygyPWrZ1YQvYGwlt5g1E/hcgtrnb/
+         BiAg==
+X-Gm-Message-State: AB4q+uFid9hwZqnkpqdIpzr5fyu5lW7ttn8U97SzR1w9AC01clICt7fI
+	1y08Y8TKjL1rHLfo4PVmCIfoo7wLAD3/7bGYquWJbobgNLCnuauKP01VCa1s8nllAu5aSnti8iz
+	y9Ibv7LnNxaFLoxTl8ULr3aa2x5jvQYFnCZSDj4xxkw==
+X-Gm-Gg: AZFdTZdI/tAJpXPrNOrvrjzTU61eqQnKfHzNQoSdamQVZE6MNOfY6m/WjeTz9wYbZpi
+	Ee+PmJn/ZETci0woC6KP2q+SH27ILBBGdNvj5KR2oHO5Y1eCtT6v9K0O5QnzMTkZqCN0ZpeTOtb
+	x8mDzx14AFijZqw/G1YNQud13M8t+DbMPIi54pHsahGs95ZIQVQc5EvcugSOQj7//YgMCnZPd0k
+	bVu0Wuo6HU0NwjINsI5oSvw6tmBgt7K/fUHqEil+N3fcd4WyeHJzes4XOYVDZ0cX1Dp4in39Ezo
+	pgtJotmCylAqJReTur6QnXzTGEFOMEIIr2KnWLa7OsNJhEsqt/WpuJnYk6WvhImr9++HusTEQ1j
+	QuwiCVChGKlxLWsqDI3/aIUGC8ltGcQ0344kiKBdYjDalpx7fdlhxrG16zgY=
+X-Received: by 2002:a05:6512:2507:b0:5c1:5c55:2d38 with SMTP id
+ 2adb3069b0e04-5c51891f69fmr66571e87.25.1797060496137; Fri, 11 Dec 2026
+ 23:28:16 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -98,152 +99,60 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: =?UTF-8?B?0JDQu9C10LrRgdC10Lk=?= <korn3r@gmail.com>
+Date: Sat, 12 Dec 2026 10:28:05 +0300
+X-Gm-Features: Aa3M54q_HqV5rrYxfxeqYbv067EnYcQIhRSH1Zy0_N-SZjiMHOFc51yf9zAwXuE
+Message-ID: <CADnoEWT9myZ2Jexn_EZbApYnJSmCWJ2etnXPUxOSwq9BZPFNjw@mail.gmail.com>
+Subject: [PATCH] platform/x86: intel/pmc: Set substate requirements fops for TGL
+To: platform-driver-x86@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The Lenovo ThinkPad X1 Tablet Gen 3 (20KKS0S901) has an OV8858 rear
-camera (ACPI HID INT3477) with a DW9714 VCM, powered by a TPS68470 PMIC
-(INT3472:05) whose CLDB is of the "Windows" control_logic_type. Without
-board data the PMIC driver fails with -ENODEV ("No board-data found for
-this model") and the rear camera never probes.
+Greetings.
 
-The wiring is the same as the one already used for the Dell Latitude
-5285: CORE feeds dvdd, ANA feeds avdd, VSIO feeds dovdd, GPIO9 is the
-sensor reset and GPIO7 the powerdown line, both active low. In addition,
-the VCM regulator supplies the "vcc" input of the DW9714 focus
-actuator, which is needed to avoid I2C errors when the lens driver
-probes.
+While trying to do research related to acpi on my laptop, i found out
+that for some reason /sys/kernel/debug/pmc_core/substate_residencies
+is empty despite everything else related to low-power modes seemed to
+be fine.
+Im not an expert in anything, so im not able to actually check if its
+a mistake, or there was a specific reason not no enable this in tgl.c
+My cpu is actually rpl-u, but it uses tgl.c
 
-No static clock consumers are added: _DEP on the sensor works on this
-model, so the sensor clock is provided through the regular path.
+i actually dont know what im doing, but after applying this patch
+substate_requirements is not empty anymore.
+Everything below this line is absolute AI slop.
 
-The OV8858 sensor and INT3477 are already handled by ov8858 and
-ipu-bridge, so only the board data is missing.
+The TGL PMC device definitions do not initialize the sub_req_show
+callback, although tgl_core_init() retrieves the low-power mode
+requirement registers through ACPI _DSM.
 
-Tested on real hardware with kernel 7.3: ipu3-cio2 finds the sensor,
-ov8858 detects revision 0xb2, the dw9714 probes without errors, and
-libcamera captures frames from the "Internal back camera".
+As a result, debugfs creates the substate_requirements file with
+NULL file operations, making it appear empty.
 
-Signed-off-by: Brandon C Roque <fiestasymaswilly@gmail.com>
+Assign the existing pmc_core_substate_req_regs_fops handler to
+both TGL PMC device definitions.
+
+Signed-off-by: Local ACPI research
+
 ---
- .../x86/intel/int3472/tps68470_board_data.c   | 98 +++++++++++++++++++
- 1 file changed, 98 insertions(+)
+ drivers/platform/x86/intel/pmc/tgl.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/platform/x86/intel/int3472/tps68470_board_data.c b/drivers/platform/x86/intel/int3472/tps68470_board_data.c
-index 90094732e..7ee5227a1 100644
---- a/drivers/platform/x86/intel/int3472/tps68470_board_data.c
-+++ b/drivers/platform/x86/intel/int3472/tps68470_board_data.c
-@@ -617,6 +617,97 @@ static const struct int3472_tps68470_board_data dell_5285_tps68470_board_data =
- 	},
+diff --git a/drivers/platform/x86/intel/pmc/tgl.c
+b/drivers/platform/x86/intel/pmc/tgl.c
+--- a/drivers/platform/x86/intel/pmc/tgl.c
++++ b/drivers/platform/x86/intel/pmc/tgl.c
+@@ -300,12 +300,14 @@ struct pmc_dev_info tgl_l_pmc_dev = {
+  .map = &tgl_reg_map,
++ .sub_req_show = &pmc_core_substate_req_regs_fops,
+  .suspend = cnl_suspend,
+  .resume = cnl_resume,
+  .init = tgl_core_init,
  };
- 
-+/* Settings for Lenovo ThinkPad X1 Tablet Gen 3 */
-+
-+static struct regulator_consumer_supply lenovo_x1_tablet3_ana_consumer_supplies[] = {
-+	REGULATOR_SUPPLY("avdd", "i2c-INT3477:00"),
-+};
-+
-+static struct regulator_consumer_supply lenovo_x1_tablet3_core_consumer_supplies[] = {
-+	REGULATOR_SUPPLY("dvdd", "i2c-INT3477:00"),
-+};
-+
-+static struct regulator_consumer_supply lenovo_x1_tablet3_vcm_consumer_supplies[] = {
-+	REGULATOR_SUPPLY("vcc", "i2c-INT3477:00-VCM"),
-+};
-+
-+static struct regulator_consumer_supply lenovo_x1_tablet3_vsio_consumer_supplies[] = {
-+	REGULATOR_SUPPLY("dovdd", "i2c-INT3477:00"),
-+};
-+
-+static const struct regulator_init_data lenovo_x1_tablet3_tps68470_core_reg_init_data = {
-+	.constraints = {
-+		.min_uV = 1200000,
-+		.max_uV = 1200000,
-+		.apply_uV = 1,
-+		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
-+	},
-+	.num_consumer_supplies = ARRAY_SIZE(lenovo_x1_tablet3_core_consumer_supplies),
-+	.consumer_supplies = lenovo_x1_tablet3_core_consumer_supplies,
-+};
-+
-+static const struct regulator_init_data lenovo_x1_tablet3_tps68470_ana_reg_init_data = {
-+	.constraints = {
-+		.min_uV = 2815200,
-+		.max_uV = 2815200,
-+		.apply_uV = 1,
-+		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
-+	},
-+	.num_consumer_supplies = ARRAY_SIZE(lenovo_x1_tablet3_ana_consumer_supplies),
-+	.consumer_supplies = lenovo_x1_tablet3_ana_consumer_supplies,
-+};
-+
-+static const struct regulator_init_data lenovo_x1_tablet3_tps68470_vcm_reg_init_data = {
-+	.constraints = {
-+		.min_uV = 2815200,
-+		.max_uV = 2815200,
-+		.apply_uV = 1,
-+		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
-+	},
-+	.num_consumer_supplies = ARRAY_SIZE(lenovo_x1_tablet3_vcm_consumer_supplies),
-+	.consumer_supplies = lenovo_x1_tablet3_vcm_consumer_supplies,
-+};
-+
-+static const struct regulator_init_data lenovo_x1_tablet3_tps68470_vsio_reg_init_data = {
-+	.constraints = {
-+		.min_uV = 1800600,
-+		.max_uV = 1800600,
-+		.apply_uV = 1,
-+		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
-+	},
-+	.num_consumer_supplies = ARRAY_SIZE(lenovo_x1_tablet3_vsio_consumer_supplies),
-+	.consumer_supplies = lenovo_x1_tablet3_vsio_consumer_supplies,
-+};
-+
-+static const struct tps68470_regulator_platform_data lenovo_x1_tablet3_tps68470_pdata = {
-+	.reg_init_data = {
-+		[TPS68470_CORE] = &lenovo_x1_tablet3_tps68470_core_reg_init_data,
-+		[TPS68470_ANA] = &lenovo_x1_tablet3_tps68470_ana_reg_init_data,
-+		[TPS68470_VCM] = &lenovo_x1_tablet3_tps68470_vcm_reg_init_data,
-+		[TPS68470_VIO] = &common_tps68470_vio_reg_init_data,
-+		[TPS68470_VSIO] = &lenovo_x1_tablet3_tps68470_vsio_reg_init_data,
-+	},
-+};
-+
-+static struct gpiod_lookup_table lenovo_x1_tablet3_int3477_gpios = {
-+	.dev_id = "i2c-INT3477:00",
-+	.table = {
-+		/* Same secondary-camera GPIOs as the Dell Latitude 5285 */
-+		GPIO_LOOKUP("tps68470-gpio", 9, "reset", GPIO_ACTIVE_LOW),
-+		GPIO_LOOKUP("tps68470-gpio", 7, "powerdown", GPIO_ACTIVE_LOW),
-+		{ }
-+	}
-+};
-+
-+static const struct int3472_tps68470_board_data lenovo_x1_tablet3_tps68470_board_data = {
-+	.dev_name = "i2c-INT3472:05",
-+	.tps68470_regulator_pdata = &lenovo_x1_tablet3_tps68470_pdata,
-+	.n_gpiod_lookups = 1,
-+	.tps68470_gpio_lookup_tables = {
-+		&lenovo_x1_tablet3_int3477_gpios,
-+	},
-+};
-+
- static const struct dmi_system_id int3472_tps68470_board_data_table[] = {
- 	{
- 		.matches = {
-@@ -684,6 +775,13 @@ static const struct dmi_system_id int3472_tps68470_board_data_table[] = {
- 		},
- 		.driver_data = (void *)&dell_5285_tps68470_board_data,
- 	},
-+	{
-+		.matches = {
-+			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_VERSION, "ThinkPad X1 Tablet 3rd"),
-+		},
-+		.driver_data = (void *)&lenovo_x1_tablet3_tps68470_board_data,
-+	},
- 	{ }
- };
- 
--- 
-2.55.0
 
+ struct pmc_dev_info tgl_pmc_dev = {
+  .map = &tgl_h_reg_map,
++ .sub_req_show = &pmc_core_substate_req_regs_fops,
+  .suspend = cnl_suspend,
+  .resume = cnl_resume,
+  .init = tgl_core_init,
+ };
