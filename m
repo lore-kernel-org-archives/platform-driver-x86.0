@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097771;
-	b=D1Gq8k0qTGi5wxPJTfYW9m/RhQrU20NELeEQcKOIO2Wqh3h6BPVg5h6MOs/nIIT4da8K
-	 hv266chbqKaPtedDm5RRCOE4Gzpt840+LjyRWH3jbkhVOPmv8ezG9Jlw8jgCMJ0sxIpVi
-	 v037J9b2whlFgI0GHYos6t5EyOFvuAr2MH5VFkKxeCI6ZA0jjBHZF9lmkdH0p9Jeshisg
-	 lzv/sEvu0DBzM65W6FOkkN6Ys75cRhykzGBQzmgjQhfBFS7xXQcwnCKxUORQhUcaDtzLJ
-	 2OKLZgoVDDlJaj+erZpOtHIG/3+XNyerHZfHn4+o9P30avE85jDRo3NJsXdlCFZsRyg==
+	t=1797097774;
+	b=WEKywIP89YmIk4riE5nzBcKvfqQIJtLUDzcm8/XD27FAQiAJAVdhEfP/xilWXomI9lAD
+	 3Nscrjb1sz3d1zjBIxyRIZ6tIEb9fiFQEsxG+VQOEUuhd7nA3Q/SD16zm6osKhKKh26nH
+	 2fzkrnzJN/MTCcJHFbESjvMKT2Ll9jYd/6wDwWYE+MPrLia3OFq5Bkydd+fFys+Stx9hc
+	 pP00mNtpo8STB0QyAt7glYJAwaO5YOQxsOIdBW2axpBGl5tW8xz27laW6Ht7EnstmK+dj
+	 0r/kxOSeSTD3BapRNI10jWVA6dzwwIE49C85VYbf34kxdKJ9dyMDHDWGMlU28zN6Edw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097774;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VpNT1kQpnisvUYPJb3QHGC1maaT6D+s6csp1i3KLvkg=;
-	b=3ez41SZoH31CCr+BK9SRk+iM9beqhVoQr2lG5tjYIg7HZ5V92SpC4e2JwLb1t1WmxrZZ
-	 1ZgIFyB/MvfRzz5s0deDLgfoRNYGunpzKctR2DpY9z1QrGQBmeIN6bi8/2qkl2nLkq7dd
-	 I77fk1pRm06Mei2QxdPJ6rrrD8m4H5Rixc0dx/3oZj4VgGHzo9RdeP8GWaOveFe2cu/tq
-	 3aI3bdjiJtUkuvlxQsvtJ3HuhVkspMy/CVzjo6i8zIYW5f7bxXOUMxMmoUtIIkkcLfk6L
-	 Dknmx+Gk4NE7QuJ33YrAIBQHCg8o4gy/QyTLPmlBBuS0PQjzpTKIWC1bgdrwSBBTb9w==
+	bh=YoDYmNLvs0v/3P9eXa4uxNzZOxDwtSv9HloxCfqSWkw=;
+	b=QpQMCA5Y1EnBmR0+4JDvZtotaW7/fpuhQTpaU2Sdnr+WWj4Zljci6POXTWF2QCXzGcdW
+	 XhzCgjupIpQlp72ERap2VAuB0dPywKE4kim60fNBJSI+MoJHEXGXn6yU3c4n4w0hWpSg+
+	 dGmhbHG+RxMpuVVFfgcFOuxuB/uDO46rj+VaQjdzKsjgUGpt4y+WXIyhlheM2oIPLX627
+	 0lBkbajgNRohSkmwJpkYsFoXtQYXGfbQVvw1ajll56uN2GB5LVhhfuDtU+TB4NMPwiFX5
+	 E4ebbH+Do7TK+gXjiTy/ACkFqyimfHERHi8w1eNb3tO11ooR8hfJdOa2Pu+4SCAtzRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J79bgtNP;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kxw1f/sW";
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6608E606A327
-	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 17:49:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6608E606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F4A1606A327
+	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 17:49:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F4A1606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J79bgtNP
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386c336eab8so1743145eec.0
-        for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 09:49:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxw1f/sW
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33fb4680717so4914097eec.1
+        for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 09:49:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797097770; x=1797702570; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797097773; x=1797702573; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VpNT1kQpnisvUYPJb3QHGC1maaT6D+s6csp1i3KLvkg=;
-        b=J79bgtNP69JvLP78hOuB23g5hjk3pfLzrsSqimMqA5cUSlKu2+RTcYB7jeXrcIeMma
-         +xJ83A9o11Jccq76PifnMApub9VL0F2rXE3VOjRHh4w6/H43+viO7b8025sI4sOtMQok
-         q72ntLtysy2chQyfTAhlUoutD5XAVB/jj+aRHM1jROSWXAInEWGYT2MpwCo599n7a9hw
-         RF4wH5GYgZ3iEhNmf6+ZzrrsBNj/GG+rnJ3xRy8Q4Ymz8r9JdFFptrN3h2qo4XxMkYrG
-         3ZC5F22iiITlXZkwdNJb5Sh24Sy4ElySLl/5iVyWmI5gcNQlM2q/JewVtg9V3xT+9De4
-         5CKQ==
+        bh=YoDYmNLvs0v/3P9eXa4uxNzZOxDwtSv9HloxCfqSWkw=;
+        b=kxw1f/sWdOxdA4dYmfE1c1fxRpCiARja77h6WbWvCLk2BMvUVaWBNMAKPfxAOW/lmo
+         zXEup12eBdIiOsI8F6hweNoMSZAkIhURo0ZmnmtQp4DsrukkKLNC42aOvRMWKNBJOSDQ
+         2gWLqREvWPiaPPmcrybouhJu/PrM8hFGx+KBRo9yTZwRHXeQO7bbjUmE5RczG3QlfXzP
+         OiI2hfLabxX+6gZ0g9lSSq2YAMvdRUCzuyxITFJBU9IeLRUiiX+95GdDfJNZrKdu249I
+         qOtzOd6CVfLtLiugOg73PWKGb0Lg2CZT7fb0WRi8v6HhUaqcHE5gpOF4p7Ah8t+K5F0L
+         XMog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797097770; x=1797702570;
+        d=1e100.net; s=20260707; t=1797097773; x=1797702573;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VpNT1kQpnisvUYPJb3QHGC1maaT6D+s6csp1i3KLvkg=;
-        b=GBZgbB83/0PkHmmDYyfCag7VyH+jQkdQWseQzyA9upLz8KUqgN4g8j4QmSw6/UhLlq
-         ze727z8s1n42sn5fVo9FVF1era69/w68grhKihe3UzqjU2yXu+qzWlMtCz2EeQTwqWel
-         TLW0IDofmdTtq4Op2pJvcNuxbVfo7b9oz9mSsHL7Z5PZhUcD9B6+dwh6nqhpgs8P4hIs
-         BlPy7bKaNCvbNWMeFaDo5WG+fpebZEg0R8/hcbfC+wJagZIlQnkh83ffkvHge2RSjtg6
-         GE+7ixzfrNZcke3n/Ej9BBU2L+13hRF+x5QOnnXLGDyyVKPR2HmsmcyJAb5/Rzf13Q2P
-         H1iQ==
-X-Forwarded-Encrypted: i=1; AL+hErFix+Dm1tJ/vdMda8cL+9c3ptIZPxWNH8olohpicW/qGjl3mkV/pw0YCb+AgkYnkMi7ReYPtq9BlTxM4aQrJgVg4Xf/@vger.kernel.org
-X-Gm-Message-State: APuU4Z//yl4MZp6S3L1CSDx23DF4NONJW3NnR00sTS4ImdkQoFynElGz
-	Pa0FVaHeBnfQquIK+uXOkZFhIsEGTewGCsODyYemZ1qS9dzn1VRNIKWR
-X-Gm-Gg: AZFdTZeJn644XfgzL4bE4ZLwzWRMzFVCMfwKlrwidR+pgd3whK7kROb2RbjxO+M0dvq
-	9NhpXplLFCPXc4jJGbNDUvChwRfg0fxZ6ndlyqkYE8pCm510P707m1s2B9UExheY5fvzrr/eivj
-	WHNgNDhhx62V06HnTNG1s/41TaOJwMJTsVVl3vBehFri64XpV1Ee723LTuKZqxMfK2XhjrLWMpu
-	CSwxJLp7W1sX8bOtSkhyNztI3eEaWfQFj4fWX0Y52fmrP9qLQ4xOCnn170ayCnNjoXhhtigyuTr
-	vGkZYjjb3pFk18cXvClQJV4NjqDrnH4yINyP5S/xnvZCtqu+7Qzn0c8d8ZIZ1Ntm692pb5y7Og4
-	mUIqp34n00bYxvrrlcRjcxcJ/jMhRph3bAt8O/5wB1PkXu101CrCUZCoTMroxLgMfLjtKR4t/r1
-	8OsoWtdsClSFiDoWWnSgNJlwJxlswciQxcrIFUtTShbzytVuJGpnVucGGr/w1H5ybBvgfHZoKD+
-	MAV4cPhcmWxOWYW51eZRTJQI7RDXMi8rDSTeKqEJUExbJKpYTx8laxAzjeMCvjz6F4/6FaIzpO5
-	FNTorTCULAeyw7+r8EEfNRffeY3J/in71wRHMXPd864adNU0Dy7o6BO7zruCqLJ+Iky8E9n4lo0
-	=
-X-Received: by 2002:a05:7300:ce85:b0:386:d466:51f1 with SMTP id 5a478bee46e88-389f4879f1bmr2205675eec.4.1797097769603;
-        Sat, 12 Dec 2026 09:49:29 -0800 (PST)
+        bh=YoDYmNLvs0v/3P9eXa4uxNzZOxDwtSv9HloxCfqSWkw=;
+        b=24yCuiakhxIBlbgXahc//pjd9orvlVgHAUrfJutD3qHR7t2AxC/NqsABKCOErjn0RW
+         jxta3eQntoAX/BideAgFEj80NPV8GHuv7qJSzMn+t0qWnweJmh0WmxIfXqaYKBR12GKj
+         EKKuQRIztUO5vmU0lSvkkGmaZgRL2aO0dZPAJPQ2NTGfJQNnz4/V0ti1t+xbEhVFPhK/
+         lELi0jL/zQTIZHa/9dvwf7BuWedkjtBDhAfjTCaNTzEQJiYnmDrV6pu41DoYitgfi1Zu
+         rxGT8lprmdOGsTXGPnB0NicbWQ7wzIblvK+wzgCHZSGAQ4IZqW+3un87quUoc8zjT1lc
+         9yAg==
+X-Forwarded-Encrypted: i=1; AL+hErGv1Kevt6E/oW/R4RAwUw4TgHfEGA8mbGn9AnV7/ZansVPOEF4dDmdX7v5rfrnAhal/YOms8qrFT7sHSSGFIRktmUUB@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZEIxd1Yt72qt0BsN/CYNICEAmixASSIpgq5HV7X/LocFg17HC
+	+ROxvrmZ9SmAlkG1PVA5JIIEdgqIjnC3IGYUVzd3g2MUIiiMEF9A5+uH
+X-Gm-Gg: AZFdTZe3fwRWpvt/dYWIYmTxyG5C/A9AWf1T3Oq/a7kxjKHxdTx4f8r+r9Ig1VbqrbT
+	tcqsmf8Km8cqM7jYLMCKpFEB3IkK6WRA+z9hfRWTcOvWJxVQqZGbOdOWrqpraiXc1kUOPJlx7Ap
+	xeGxHF9cCJFg3BIu+TcEsqxExDJqjKlW0BqjHw3ev1RWd5yuwY+ThZRXsjJyMAYGrLVW6ICr4uF
+	62/GgiFce3rK8aENeKcGZkCcr2ZWRASS1sDAsZhUtv1Jxm8K2pQvx4QWcQYxq0qjyygyKW0ccP+
+	PLSlimUZM9mgLKrK8LKEv1lq1Ea1tRtvBgWHyBRDObMklMdQ/XgNYRoLt2WMLpZaBUtyhfVSt9g
+	/bxPXMag+cPwoBqKmpS+un89dUk2HI7y38+WBma2/qz1RWU9aSdYefEkkTf5I8ETwDkqSu5dfyP
+	GjUIpBxeavmMX3PajctkPoZQEuxseXk1zZFi/kU6JM7zXU0QEJBY1Q9/btStzRyVEYEXgvAvF48
+	SJmPOVpjUMOdbk+5b4ltAFz6kBar3bHM2w4lqVaSUMjIY8QtvF4N61yB2XF8foX+V7E6pMZ8xFI
+	9rqYtOFJwqjC1jp4hg2kHKJHolST1UCXj11EjsKgcLxWqFx2nR2Y
+X-Received: by 2002:a05:7300:be14:b0:386:8bd2:da2c with SMTP id 5a478bee46e88-389fc7ffa3cmr1465125eec.2.1797097773413;
+        Sat, 12 Dec 2026 09:49:33 -0800 (PST)
 Received: from localhost.localdomain ([2409:40e2:1a0:f106:d368:4364:49b5:6015])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm10400264eec.26.2026.12.12.09.49.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm10400264eec.26.2026.12.12.09.49.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 09:49:29 -0800 (PST)
+        Sat, 12 Dec 2026 09:49:32 -0800 (PST)
 From: Sourav Nayak <nonameblank007@gmail.com>
 To: ilpo.jarvinen@linux.intel.com
 Cc: linux-kernel@vger.kernel.org,
@@ -86,9 +85,9 @@ Cc: linux-kernel@vger.kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	Alessandro Sangiuliano <alex22_7@hotmail.com>,
 	Radhey Kalra <radheykalra901@gmail.com>
-Subject: [PATCH v5 3/4] platform/x86: hp-wmi: fix boot initialization order for Victus 15-fb0xxx (8A3D)
-Date: Sat, 12 Dec 2026 23:18:02 +0530
-Message-ID: <20261212174803.19785-4-nonameblank007@gmail.com>
+Subject: [PATCH v5 4/4] platform/x86: hp-wmi: handle active platform profile in s2idle on Victus 15-fb0xxx (8A3D)
+Date: Sat, 12 Dec 2026 23:18:03 +0530
+Message-ID: <20261212174803.19785-5-nonameblank007@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212174803.19785-1-nonameblank007@gmail.com>
 References: <20261123152917.14260-3-nonameblank007@gmail.com>
@@ -104,45 +103,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Victus 15-fb0xxx (8A3D), hp_wmi_hwmon_init() runs before
-thermal_profile_setup(), active_platform_profile is still 0 when
-PWM__MODE_AUTO runs on load, It writes 0x3 (PLATFORM_PROFILE_LOW_POWER)
-to 0x95 EC offset before thermal_profile_setup() read back causing to
-boot as low-power mode.
+Victus 15-fb00xxx (8A3D) model when put in s2idle state, It dosn't
+handle restoration of pre-suspend active platform profile readback on
+resume.
 
-- fix this regression by reordering thermal_profile_setup() to start
-  before hp_wmi_hwmon_init()
+The EC offset: 0x95 reads back 0x00 (balanced) while platform_profile
+reports pre-suspended state, e.g., 0x01 (performance)
 
-commit expects zero regression to other boards.
+This breaks platform_profile to unregister by -ENVAL via
+platform_profile_victus_s_get_ec() being called by thermal_profile() in
+state of 0x00 readback of EC offset 0x95 when GPU CTGP/PPAB values are
+mismatched for pre-suspended profile.
+
+Fix this by flag in thermal_profile_params, set true for affected board
+params (victus_s_ec_thermal_params) and in hp_wmi_resume_handler() call
+helper with !IS_ERR_OR_NULL(platform_profile_device) for safer check to
+not run on error or stale value by thermal_profile_setup() failing early
+and leaves active_platform_profile uninitialized and reactivate profile
+via platform_profile_victus_s_set_ec().
 
 Reported-by: Alessandro Sangiuliano <alex22_7@hotmail.com>
-Closes: https://lore.kernel.org/all/GVXPR03MB11525569FC01F3EC3F6C4C885B7562@GVXPR03MB11525.eurprd03.prod.outlook.com/
-Tested-by: Alessandro Sangiuliano <alex22_7@hotmail.com>
+Closes: https://lore.kernel.org/all/GVXPR03MB11525E27F42103778B0DA822CB7562@GVXPR03MB11525.eurprd03.prod.outlook.com/
 Tested-by: Radhey Kalra <radheykalra901@gmail.com>
+Tested-by: Alessandro Sangiuliano <alex22_7@hotmail.com>
 Signed-off-by: Sourav Nayak <nonameblank007@gmail.com>
 ---
- drivers/platform/x86/hp/hp-wmi.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/platform/x86/hp/hp-wmi.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index 117ed0d33250..73da6a1a37c2 100644
+index 73da6a1a37c2..7777e9ddbb7e 100644
 --- a/drivers/platform/x86/hp/hp-wmi.c
 +++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -2852,6 +2852,8 @@ static int __init hp_wmi_bios_setup(struct platform_device *device)
- 			hp_wmi_rfkill2_setup(device);
- 	}
+@@ -116,6 +116,7 @@ struct thermal_profile_params {
+ 	u8 balanced;
+ 	u8 low_power;
+ 	u8 ec_tp_offset;
++	bool restore_on_resume;
+ };
  
-+	thermal_profile_setup(device);
+ static const struct thermal_profile_params victus_s_thermal_params = {
+@@ -130,6 +131,7 @@ static const struct thermal_profile_params victus_s_ec_thermal_params = {
+ 	.balanced	= HP_VICTUS_THERMAL_PROFILE_DEFAULT,
+ 	.low_power	= HP_VICTUS_THERMAL_PROFILE_QUIET,
+ 	.ec_tp_offset	= HP_OMEN_EC_THERMAL_PROFILE_OFFSET,
++	.restore_on_resume = true,
+ };
+ 
+ static const struct thermal_profile_params omen_v1_thermal_params = {
+@@ -212,6 +214,13 @@ static const struct thermal_profile_params *hp_wmi_thermal_profile(void)
+ 	return active_board_params->thermal_profile;
+ }
+ 
++static bool hp_wmi_thermal_profile_restore_on_resume(void)
++{
++	const struct thermal_profile_params *params = hp_wmi_thermal_profile();
 +
- 	err = hp_wmi_hwmon_init();
++	return params && params->restore_on_resume;
++}
++
+ /* DMI board names of devices that should use the omen specific path for
+  * thermal profiles.
+  * This was obtained by taking a look in the windows omen command center
+@@ -2923,6 +2932,16 @@ static int hp_wmi_resume_handler(struct device *device)
+ 				  hp_wmi_get_sw_state(HPWMI_WWAN),
+ 				  hp_wmi_get_hw_state(HPWMI_WWAN));
  
- 	if (err < 0)
-@@ -2861,8 +2863,6 @@ static int __init hp_wmi_bios_setup(struct platform_device *device)
- 	if (err)
- 		return err;
- 
--	thermal_profile_setup(device);
--
++	if (!IS_ERR_OR_NULL(platform_profile_device) &&
++	    hp_wmi_thermal_profile_restore_on_resume()) {
++		int err;
++
++		guard(mutex)(&active_platform_profile_lock);
++		err = platform_profile_victus_s_set_ec(active_platform_profile);
++		if (err < 0)
++			dev_warn(device, "Failed to restore platform profile (%d)\n", err);
++	}
++
  	return 0;
  }
  
