@@ -1,53 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067906;
-	b=OtPw+L48X4sRnUXFipJN/S1kzib8YeCiRdy5DGonNigLSHgGe32jWXUcic3nj6gziMQx
-	 1E3mzIffSKeT4Q3Ah2/nPHJZsTDxfEj9R2jPsaMyFF9yGE7G+D//K/uQfKShSaHMgndmZ
-	 TTAdl3ocxgM1y5cijnGayJLD64ZnP4aBJfEwS2RdFn6dNRDZlgtjESZ1w2RMxPtmpRFRa
-	 cffycMqQpoeC4wI2pN5taV3ZDrmpbvS6HGqP8Q6tg9d3RXrKHkNnWneGCv/Fq/uDh/rup
-	 0ir1njTjhiT2keyGkLlssJFRjJl1YwicDEdTcG55NgqzihuL7zz/ORP/IZDJumHQVcw==
+	t=1797068461;
+	b=UpTmWhXr3PpJEHAA0YYmCUI5u5sMWiHF99PME26tc0Ac2hjbZKBEQF5VYjEz5Qvli8NR
+	 8BkwZ6CgVmHgACPqT13y/t2tBoMuIby3RDjONFP53NS4iMb2Twd8eWiHnKBR1Uc64YgYd
+	 2aSdn+2wItEGLr3h9J3LIz3mIl8UDEGr68V0CFNAh5HY+kNPiR+S/SglsNOX/uRXzpZUT
+	 ++/UV5BnkX/7JmiqW4DPo7lEtRaFZysCruY0D0OtqxTQnxjsh9VigMwdskxNwnU2Rlquh
+	 O9QP1SUNqHA/ke9vQOyej53UN5g4+OomouLGMjBnlLF/Zx7z2gIZJVdeCcfaRpPrZ1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067906;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=EKmylOdZuh7ai9ZvSamrzpHKa5JOWe5+ptMrnumOQwI=;
-	b=MOn75r9YwpbqYXAhUMlIpZxxg5Ly18NH3ZSTwmhZivhjuzDVCbUnIYq67RpUNe0tnbFd
-	 E15HoHyy1LIMWgGxyNfxv6YUxF0b/3Hlb4qgMlORoagTxRntJtUabAWPx38hxCjnxQLE5
-	 vw2axxHxC/63hMWS2t9rpMcuNfZ0YhXskaDuxnAiz5Jsf7j8dGFm4YzZlTFnvWpkDNapx
-	 nZWkfaOkMNN3mnljlKUL89hIkr2uc6i48IU5Vo8QAQBd/gO7VLFEug0zIIv7orLHGSGQ8
-	 2eFcMRziDWvRRZ02GMni5AWDLg5oR38ai7J2muzjV1V86rb+6G+RGG7Eeyf80oxAP4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797068461;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=xa7vujKxQwKd+RikwKkb5C+dms316rBA2exXLl6sXdU=;
+	b=kb3OohJ2jro6pZZsrv6f9F8yEOHKZ/AbI9tIjEYBFovBjFIq9DbadmMc7U60iG3oaLsN
+	 08GHwBSjgcSYfLggOUwNgvnq6h/0pfWBYr666He1326RRd16ETr0j6XQqe4CQAsX93un2
+	 RQ3x5SWboq258gfAu4H0R8EL9BGEE+cpuaVLO+qUetGF5UdKShgN3j6LPO9a2wgHljMxG
+	 1kU8mPmOBpyfZV3o77dwyew/sBR75KxeJeD7x3IT8pA+f6aFsbpqsaIXr8SakVTb7C9jK
+	 Ym4Tjd1jQ+o/bHuCusZ88P/rwrBKPH0AW0fOiCQSsjnrDTo9eGg92VB2NdR91FOOxxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SggPkpR7;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b="uEleeT/p";
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A445606A31D;
-	Sat, 12 Dec 2026 09:31:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A445606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5137606A31A;
+	Sat, 12 Dec 2026 09:41:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5137606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SggPkpR7
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad99f9e;
-	Sat, 12 Dec 2026 17:31:42 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Stuart Hayes <stuart.w.hayes@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=uEleeT/p
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=xa7vujKxQwKd+RikwKkb5C+dms316rBA2exXLl6sXdU=; b=uEleeT/peTEgsU5rK6rJ+en3y0
+	DO6SfZUekFSp7Cf5y013EnUiIeSG/ZoyTDtGUUW1Xlu1Q8AMiK5PTmLwlIxaCoHDVy7+wpQ+9EWRg
+	sYS7OlfovbAYh1SFgFRRFDgoV+sQ6+gAIXLMuXsz6VRVbLdhrXkoe0IeSYjTXZPJfkUt3HUE22q+z
+	FschWv6spCh4h5J4ZKP4TVz7RFRGl0NbO9QqbwFQRFMyYbOghnPXObAROc/ccuK5tCTVxXQj/WqcM
+	yHyWhm33rWijpWA4h//KlRrz9UZQZOE4VXEe+Af2HaZd3P8CxeyLP0l5006j+i93pzfy6BOlxx6K4
+	L+eXAVkw==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xcJb6-0020as-2a;
+	Sat, 12 Dec 2026 09:40:57 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Maximilian Luz <luzmaximilian@gmail.com>,
+	Sebastian Reichel <sre@kernel.org>
+Cc: linux-pm@vger.kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] platform/x86: dcdbas: free SMI buffer in dcdbas_remove()
-Date: Sat, 12 Dec 2026 17:31:41 +0800
-Message-Id: <20261212093141.2754741-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+Subject: [PATCH] power: supply: surface_battery: report the UEFI battery limit
+Date: Sat, 12 Dec 2026 17:38:09 +0800
+Message-ID: <20261212093809.505987-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -58,97 +69,159 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa269980c4103a1kunma68a990811136e
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZS0hKVhlOQx1ISkwfTB8dGVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=SggPkpR7/Kh1dTei9p7jOkvc+Id/6dWDjSUeTYe2WqaeqC8fO0nbkxoqSgx/GLEEf1WLYL0ICzr46gm74Y0Ovyc11fz0Z3RdqRtLr1ofnyJ4XvmJTpbicssZXwivCalASU+iJ7UwJqDuc8VKIcpsUM4vdB72kEDnSfo5o7OOaU0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=EKmylOdZuh7ai9ZvSamrzpHKa5JOWe5+ptMrnumOQwI=;
-	h=date:mime-version:subject:message-id:from;
+X-Debian-User: emfox
 
-dcdbas_exit() frees the SMI data buffer with smi_data_buf_free() before
-platform_device_unregister() removes the driver's sysfs attributes.  The
-sysfs store callbacks can still be running at that point, so a write to
-"smi_request" that is in flight while the module is being removed keeps
-using the freed SMI data buffer.  smi_request_store() takes smi_buf.virt
-and then reads smi_cmd->magic from it through dcdbas_smi_request(), which
-is a use-after-free read of the coherent buffer.
+The Surface UEFI battery limit is a firmware setting: when it is enabled
+the EC stops charging at 50%, when it is disabled it charges to 100%.  The
+setting can only be changed in UEFI setup; the OS cannot change it.
 
-The window is small (the pointer load and the magic read are a few
-instructions apart), but it is reachable.  The report was reproduced on
-Linux 7.4-rc6 (292ac9b693fa) with the unmodified dcdbas module, and the
-same report appears on current mainline (07aa4b02beee), where dcdbas.c
-is unchanged.  A KASAN report in smi_request_store() is included below.
+Report the state as a fixed charge type: Long Life when the limit is
+enabled and Standard when it is disabled, with both types advertised.  The
+properties are read-only and refresh when the battery protection event
+fires.
 
-Free the SMI data buffer from dcdbas_remove() instead, right after
-sysfs_remove_group().  sysfs_remove_group() drains the in-flight sysfs
-callbacks before it returns and the platform device is still alive
-there, so the buffer can be released safely.  The comment in
-dcdbas_exit() that claims the buffer can only be freed from the module
-exit function is therefore obsolete: sysfs_remove_group() now waits
-for running callbacks and removes the attributes before the buffer is
-released.  dcdbas_exit() no longer frees the buffer and no longer
-dereferences dcdbas_pdev after platform_device_unregister().
+Tested on a Surface Pro 8: with the UEFI battery limit disabled the
+properties report Standard, and with it enabled they report Long Life while
+the EC discharges to the 50% limit.
 
-Fixes: 435a80f610b2 ("[PATCH] dcdbas: dcdbas_pdev referenced after platform_device_unregister on exit")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+Signed-off-by: Emfox Zhou <emfox@debian.org>
 ---
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
-CONFIG_KASAN_GENERIC=y, CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.
-With the unmodified module an in-flight write to smi_request reports the
-use-after-free below in 5 of 5 runs (one without the window widened by a
-probe module); with the patch applied the same write in the same window
-reports no use-after-free and no warning in 4 of 4 runs.  A reproducer is
-available privately on request.
+ drivers/power/supply/Kconfig           |  1 +
+ drivers/power/supply/surface_battery.c | 61 ++++++++++++++++++++++++--
+ 2 files changed, 58 insertions(+), 4 deletions(-)
 
-[    9.938655] BUG: KASAN: use-after-free in smi_request_store+0xa1/0x120 [dcdbas]
-[    9.938663] Read of size 4 at addr ffff88800c880000 by task sh/94
-[    9.938672] CPU: 1 UID: 0 PID: 94 Comm: sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-[    9.938682] Call Trace:
-[    9.938684]  <TASK>
-[    9.938733]  kasan_check_range+0x39/0x1c0
-[    9.938738]  smi_request_store+0xa1/0x120 [dcdbas]
-[    9.938744]  kernfs_fop_write_iter+0x1ee/0x2a0
-[    9.938753]  vfs_write+0x5f8/0x7c0
-[    9.938768]  ksys_write+0xc4/0x160
-[    9.938789]  do_syscall_64+0x11a/0x610
-[    9.938795]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-[    9.938826] The buggy address belongs to the physical page:
-[    9.938828] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0xc880
-
- drivers/platform/x86/dell/dcdbas.c |   10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
-diff --git a/drivers/platform/x86/dell/dcdbas.c b/drivers/platform/x86/dell/dcdbas.c
-index 678f44252..c712fd05e 100644
---- a/drivers/platform/x86/dell/dcdbas.c
-+++ b/drivers/platform/x86/dell/dcdbas.c
-@@ -703,6 +703,8 @@ static void dcdbas_remove(struct platform_device *dev)
- {
- 	unregister_reboot_notifier(&dcdbas_reboot_nb);
- 	sysfs_remove_group(&dev->dev.kobj, &dcdbas_attr_group);
+diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
+index ee7dc5f26..49b34e118 100644
+--- a/drivers/power/supply/Kconfig
++++ b/drivers/power/supply/Kconfig
+@@ -1117,6 +1117,7 @@ config BATTERY_ACER_A500
+ config BATTERY_SURFACE
+ 	tristate "Battery driver for 7th-generation Microsoft Surface devices"
+ 	depends on SURFACE_AGGREGATOR_REGISTRY
++	depends on EFI
+ 	help
+ 	  Driver for battery devices connected via/managed by the Surface System
+ 	  Aggregator Module (SSAM).
+diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
+index dac19932c..71aa097bb 100644
+--- a/drivers/power/supply/surface_battery.c
++++ b/drivers/power/supply/surface_battery.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include <linux/unaligned.h>
++#include <linux/efi.h>
+ #include <linux/jiffies.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+@@ -18,6 +19,8 @@
+ 
+ #include <linux/surface_aggregator/device.h>
+ 
++MODULE_IMPORT_NS("EFIVAR");
 +
-+	smi_data_buf_free();
+ 
+ /* -- SAM interface. -------------------------------------------------------- */
+ 
+@@ -108,6 +111,40 @@ SSAM_DEFINE_SYNC_REQUEST_CL_W(ssam_bat_set_btp, __le32, {
+ 	.command_id      = 0x04,
+ });
+ 
++/*
++ * The Surface UEFI battery limit is a UEFI variable, not an SSAM request: the
++ * EC only implements the policy and exposes the resulting state through the
++ * protection event.  The variable holds a single enable flag; the limit itself
++ * is fixed at 50% by the firmware.
++ */
++#define SPWR_BATTERY_LIMIT_GUID \
++	EFI_GUID(0x41d9f172, 0xa9e9, 0x4f9f, 0x81, 0xa9, 0x13, 0x3e, 0x2d, \
++		 0x59, 0x02, 0xd4)
++#define SPWR_BATTERY_LIMIT_NAME	u"BatteryLimitEnable"
++
++static int spwr_battery_get_uefi_limit(bool *enabled)
++{
++	efi_guid_t guid = SPWR_BATTERY_LIMIT_GUID;
++	efi_char16_t name[] = SPWR_BATTERY_LIMIT_NAME;
++	unsigned long size = 16;
++	u32 attr;
++	u8 data[16];
++	efi_status_t status;
++
++	if (efivar_lock())
++		return -EBUSY;
++	status = efivar_get_variable(name, &guid, &attr, &size, data);
++	efivar_unlock();
++
++	if (status == EFI_NOT_FOUND)
++		return -ENODATA;
++	if (status != EFI_SUCCESS || size < sizeof(u64))
++		return -EIO;
++
++	*enabled = get_unaligned_le64(data);
++	return 0;
++}
++
+ 
+ /* -- Device structures. ---------------------------------------------------- */
+ 
+@@ -368,10 +405,7 @@ static u32 spwr_notify_bat(struct ssam_event_notifier *nf, const struct ssam_eve
+ 		break;
+ 
+ 	case SAM_EVENT_CID_BAT_PROT:
+-		/*
+-		 * TODO: Implement support for battery protection status change
+-		 *       event.
+-		 */
++		power_supply_changed(bat->psy);
+ 		status = 0;
+ 		break;
+ 
+@@ -438,6 +472,8 @@ static const enum power_supply_property spwr_battery_props_chg[] = {
+ 	POWER_SUPPLY_PROP_CHARGE_NOW,
+ 	POWER_SUPPLY_PROP_CAPACITY,
+ 	POWER_SUPPLY_PROP_CAPACITY_LEVEL,
++	POWER_SUPPLY_PROP_CHARGE_TYPE,
++	POWER_SUPPLY_PROP_CHARGE_TYPES,
+ 	POWER_SUPPLY_PROP_MODEL_NAME,
+ 	POWER_SUPPLY_PROP_MANUFACTURER,
+ 	POWER_SUPPLY_PROP_SERIAL_NUMBER,
+@@ -456,6 +492,8 @@ static const enum power_supply_property spwr_battery_props_eng[] = {
+ 	POWER_SUPPLY_PROP_ENERGY_NOW,
+ 	POWER_SUPPLY_PROP_CAPACITY,
+ 	POWER_SUPPLY_PROP_CAPACITY_LEVEL,
++	POWER_SUPPLY_PROP_CHARGE_TYPE,
++	POWER_SUPPLY_PROP_CHARGE_TYPES,
+ 	POWER_SUPPLY_PROP_MODEL_NAME,
+ 	POWER_SUPPLY_PROP_MANUFACTURER,
+ 	POWER_SUPPLY_PROP_SERIAL_NUMBER,
+@@ -549,6 +587,19 @@ static int spwr_battery_get_property(struct power_supply *psy, enum power_supply
+ 
+ 	mutex_lock(&bat->lock);
+ 
++	if (psp == POWER_SUPPLY_PROP_CHARGE_TYPE ||
++	    psp == POWER_SUPPLY_PROP_CHARGE_TYPES) {
++		bool enabled;
++
++		status = spwr_battery_get_uefi_limit(&enabled);
++		if (status)
++			goto out;
++
++		val->intval = enabled ? POWER_SUPPLY_CHARGE_TYPE_LONGLIFE
++				      : POWER_SUPPLY_CHARGE_TYPE_STANDARD;
++		goto out;
++	}
++
+ 	status = spwr_battery_update_bst_unlocked(bat, true);
+ 	if (status)
+ 		goto out;
+@@ -737,6 +788,8 @@ static void spwr_battery_init(struct spwr_battery_device *bat, struct ssam_devic
+ 	bat->psy_desc.name = bat->name;
+ 	bat->psy_desc.type = POWER_SUPPLY_TYPE_BATTERY;
+ 	bat->psy_desc.get_property = spwr_battery_get_property;
++	bat->psy_desc.charge_types = BIT(POWER_SUPPLY_CHARGE_TYPE_STANDARD) |
++				     BIT(POWER_SUPPLY_CHARGE_TYPE_LONGLIFE);
+ 
+ 	INIT_DELAYED_WORK(&bat->update_work, spwr_battery_update_bst_workfn);
  }
- 
- static struct platform_driver dcdbas_driver = {
-@@ -756,14 +758,6 @@ static void __exit dcdbas_exit(void)
- 	 */
- 	unregister_reboot_notifier(&dcdbas_reboot_nb);
- 
--	/*
--	 * We have to free the buffer here instead of dcdbas_remove
--	 * because only in module exit function we can be sure that
--	 * all sysfs attributes belonging to this module have been
--	 * released.
--	 */
--	if (dcdbas_pdev)
--		smi_data_buf_free();
- 	if (bios_buffer)
- 		memunmap(bios_buffer);
- 	platform_device_unregister(dcdbas_pdev_reg);
--- 
-2.43.0
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
