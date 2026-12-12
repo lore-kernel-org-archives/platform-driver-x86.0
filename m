@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097763;
-	b=TCSsI+kzS39RFDQ3CJK1vJFgs/6qjEP4qJ+u7GaZREZ4sjyNqfPA4WpwUepnSLP/ZKKb
-	 57BUEji5dQZJR07dGUf5xTkkzG8dQ77P9gm3OHqX1yfTNpQe7NKcg3K19CboOnj69KgQQ
-	 gxA7NVPnL/Rq7b5/7KfwI8B6P7b8CRxDvQjA5CqXZBwMYOpPDW3nAur3RXpexVRnerQ6y
-	 ukW0Hps+xK9JIHZdxe73YAT6ri1ULo4DER4ZI4l6JquP7a+56+a5YmdWNqEM9gXnO8y4x
-	 EANdTf76/TN1Wf0InRyEyU/KcEWr6l+U4FVeCwEsgsLXtZs+U2IQ1X/ovAtQvnu49vQ==
+	t=1797097766;
+	b=lzrQBy8eeG2I6s38jKv1GXxLQYoMjJKEiy4MgEuDPf2Vl7BayB2M9Rra+zPipRgYZnxi
+	 3dEm8UzpafyrgxlSobGgz8/WLTCWm6dDHvnixlcSyzwwJ7ICe/bZrXVA5pRU24UjMjCTa
+	 frB8K//gOvWPp4aYYOEkyKf4/HlmQcnClLlM8QhCdLka0MovT3GTi0MLBGj62QZiqQxNO
+	 4Qj7fZYXjUlmy2R18TBO1hUV1WYhEaeVMTl29kLvyNUQPxE77vHLX8sSub8zcBSEpXgTN
+	 XsCNeya8BoQEeBOdPg5Y3b8ePn2UViDTlJQNkkqTLUaRpU+gBKgYtsVP1ptUIE5HKew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097766;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dJungioqbsbbYC+CKKWaGBFaoS0+RKflN7+J3xSIPoA=;
-	b=MwMYas8kL1FgD8/8A8tI14YqX9fSofwJmB3y0ThXPxb36ZAEOPJhK06HvWllEJndmPxR
-	 Byyxdx6lP7MYhhUTR9vLi1QSSdzi/c8iNSIKdd9HyYbBaI2saSGIcbdCHc6Z8vj/fedKJ
-	 OMxQqznWrD+0n1fCWAFIPyeJTSzzM16b3luRvh8Jn8PEe1oquJHdoULh7cyylmQqIsHbR
-	 WNvJpkHcyuYeh6MjkktiT4aPKnvuD7wXs7BlkNccQik4FooFZHWB4/Y7FGWPBwr7ZgxR+
-	 zdI1+5PvR0l4VWAD3vDxHGolPVoCiGV/qaHDBn/8jYgRnnt3TETz2zlckp5TBHOQKAg==
+	bh=YhAzA8wgAJ7V5FfhnVtTgFqBYGi9ZoGKO4zFuadZAxM=;
+	b=J5MHQHehbINHYSt6wPNixouDX01yAhWjOztFju+bm6sN1AlydQXjJ5dRQgQRMlTvQm/B
+	 i5vUXsDBKKfcEoyZr4Mttyie+DLzGMaxVmJIQUOfhCmFWkSy/+r7rpbaETygbJ6Y1Jqp7
+	 23NASLyC83updHSrXuMjJN89SvOkSdfHl/RMBfMqxr2WRqNn/jQMV6kK1aY/j9Qrx/+Ef
+	 8MjdFJb+5XLTosoCxq3LyjKBbdg8sIUR5RLS8/sKTqIp0D2Uojay8rDbTzcbi5UKu/5c5
+	 rMBZyt9pGQ1DzMOXN681pJ/12ahVE2qNaXw2U4oeZKllzS7xWsxY2XIIPphWU2cSZDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XVDzR0Ie;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ba2rulwr;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309A6606A33F
-	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 17:49:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 309A6606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741C0606A339
+	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 17:49:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 741C0606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XVDzR0Ie
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3869f03af6aso1992665eec.1
-        for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 09:49:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ba2rulwr
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3874cf7625cso2091471eec.0
+        for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 09:49:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797097762; x=1797702562; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797097766; x=1797702566; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dJungioqbsbbYC+CKKWaGBFaoS0+RKflN7+J3xSIPoA=;
-        b=XVDzR0Ie4bCdDytQOzDpd7/Ew6tC3L9TmBcmwdg3Hhgut702H1W7QTBOJ7V3/xpp44
-         y/XQ2i4aneFeu9t5JpRtkeTlh6q97C3qqXAsFW2fcaEhywtEbS7kDcR3ALL/YcQY+T85
-         QKVCB5IKL6/Ex6Zkp1rz7EMNZnM91NuTmudPNQjucCbDFCIZHeHf5c0antDBBXSuaqCD
-         jrFPwX2cYj4EYxdtgdO49ZgwpT9pAsTcl9w31zkBep5Fy9BkuK4JKasJysRzvarM2uwv
-         ydLm8auaQAhBXeqUl4TVj9mrAKLwF123oXKXA8TZ0QFgzUYSZ9oI0XKPIQrRgqbuphj0
-         tmRw==
+        bh=YhAzA8wgAJ7V5FfhnVtTgFqBYGi9ZoGKO4zFuadZAxM=;
+        b=Ba2rulwrry1Yr+t3CghY69ag5aP+DtJ5YhWwwFyJwxsVLvXdlpkYB900UG7b+CUQnm
+         ddocKVr2ReLLoDOEZmLBQ3Zne6GKUGOPbTgK2FPZwT6GqjXwavonrsgsR3rIpp1hdLzR
+         t52rTgu7BbF+C4fz4dphMNVr2LlZN9J4zgkRfdmtVVPI2lcvZGdUAd/D7LS3ZGiYRCfl
+         IJUmfSuuEHR4k9MgIz/G9IkYBW3vLwefql0BgJ0AAhjYjWvbKEVehPLbTc1ZU6LDFrp2
+         2zctYIkixsh2j1kb+al2M5usXzJstfibeEbRt3cl94NAeoA81gm5GjYjJQw0TRZWNtVa
+         LyMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797097762; x=1797702562;
+        d=1e100.net; s=20260707; t=1797097766; x=1797702566;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dJungioqbsbbYC+CKKWaGBFaoS0+RKflN7+J3xSIPoA=;
-        b=s0EFGliS46jNhjiV6q+m20g24m5WcLVPMQwW6pqoXG6Ghhp5lerr6LfkQQzoD3V1d/
-         PplwBk4FNeHKyEy2dq5BSN9ERVRuXxQvd9hEmAi1MPid9xF8xaDgmaTpdQiW/xmuhLxD
-         h3GjIeZwDFPJkk3cnIV2skuHFHVSVXDUdX7PboEEJvrJbnF7mdXXrsTD2v8HtWWavy7k
-         G4V9B1Yqb5paEGshQUbRM3AeP3R4U83ZIzb9PWnKYSzYRQbYqoI0Ir6oFxg5aYkdM4PL
-         s6GTxKBppsbGUBmVR0NLnOMWt34zu/xnEoe9hNFxAp2T36kckWiFDecqsSxBXGjq8Cw4
-         NcAw==
-X-Forwarded-Encrypted: i=1; AL+hErHL1jJwPW7Sp0nHGwAZR55S4zoNWEt1l9s/yIQwlScEPuG2g0AizOR/O0BIhEg5IZUwktJLZ3T+fC0dVptoHNluT3ze@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeKzCApbpKf3zy+k06VH2WNXtEKMPtaB8DohXsiHDz3XA9CEy7
-	Ixp+P83LAcXGTD7JY7r391f8a5xmxlYwPOpejvGhk+4LRGTMyC80gWmB
-X-Gm-Gg: AZFdTZd2xM3ziuMKqBxsR65DDIC1FPdSMlMAVM2kfVJ/JQV+DMfxJmFwLWdJ7QwiWOJ
-	b40/9ofTEOTytZPSybleMhf52L9B5LWWLRFQFnJwe+A7CySjTtYAJOv+fdiQbchmB+glOgl/I60
-	9R4h+YYcc4eiyU8SUnsGUDRW7wcdgbJwBwBqxxhJ/faNBcBbkPxldrZN2U3CG0afJZVwgdBYdUV
-	rmoLEgE480KMS+Ta+Z9B6XurqjNdBx5dNz3cvTu3Aca2UIbyIpPxif4G3QXYAXnX6NziPV+sH7u
-	gmDTnucPZlkiBEwewhQ1/XrCZy2FhIgweIr2B1xu+8y0KPX1745ZNHIppS/s6SoBpzqjHMBkVCG
-	Yix1SIaRYvEbc7Nac9t0sCu5knhnjDjhqoBa9wxnOGxOScFgMwtn+1HJhtrwfFGNGe59P6J5uDP
-	eQJKCV+lGA3SevNDVsX1b8qltEbdAKo21S/L1imiKZPahNiiDrspFBO19LO5Zw1AVHbzCqRrElR
-	qzjwPibBsb5Ctp85LefyLBf1G3oAwZxuqCMB7//zUxi8frHAnwEVf45lqpGzs6IrFgI9trsxJVS
-	LAwGTgEFj1TSa4Rhzjdyfirtb6Yl8d9kmLJ7qP6kBwq5CJmp+jsI
-X-Received: by 2002:a05:7300:c00c:10b0:385:2ea8:aac7 with SMTP id 5a478bee46e88-389f4945d3cmr2224466eec.23.1797097762245;
-        Sat, 12 Dec 2026 09:49:22 -0800 (PST)
+        bh=YhAzA8wgAJ7V5FfhnVtTgFqBYGi9ZoGKO4zFuadZAxM=;
+        b=OaPX/qabSCnJo30i5jL3z6A92bI8bC/EvMWnx4ogmIA8EgzXPI0YLQZ1atIXglmHJE
+         lZqOiI5+wmOrqqt9inVHZbauu0HgiWOI9g9nsyFvutQoAv9Vz418BtmLD1icNbyJkv28
+         xJjcMh9CUKpZxJiFnzE/wcZOOn5zwk12yvhgV4ckgIiusvYa97rM0R36qXPDTTJitwAI
+         B2OCWnIh9bixDwklLVqeZulo/2D/keGRBPJSGjWECZx3vp0jmcO8PVSNOjpLtQbnfIWY
+         Na5pB3cP8n5317NQ5/aB3hStCzc+So2pOLdgCBvqPuHZXiQ50gnMFETrwDlBsLpLn9AX
+         hImw==
+X-Forwarded-Encrypted: i=1; AL+hErG0w8+9Mf78MvJgW8/BLccEvpczY11IkQU2tjmaGOKBBitRvY8vkQPlAlAtHh6Suyg1RfSp7/uy+vM4wA6by+viNqnP@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+7dLJBm4EjiTa8q0GHWuOEcLGcWuFG5JLhj6daLNeAYYcPkZg
+	mSuWEdV6D7k9AWLIFF+5sJshuh1DDylQHReaWd/pTwpUqVN9k1OWBHi1
+X-Gm-Gg: AZFdTZdgSrP9ZOsJ68FfQ3c99XyHu5DfkKzNs1qyl++R2qQyAI1Q0OU/1YPMdjzPBSI
+	GtwuyZTs/Ho+9Fksd2dnc64NwV8bafpeO9PcayLAIKR4OtslO1DVtnRiwWt5z8BGLtK6f4R5FUm
+	dT/yATSI8WxS2eME/aOgU+ipqluP1y5hUv/NWkRqL+1zE3gVuEWvYdKwOcPp18IdeeJVKZ6ATvQ
+	CljnTQzE6QxXBSyNbXR5Cju+lRsSwlBXzXYrMavVTvP8Rz+Zsc5NaihTHmM2vHqurHQra+VDVvD
+	Yul0Kd4m6at1DZCh1kBz19+R5F9gcuwl97pkU4ckAGfMvrJMVCbE/IjgKZGLe156+DRyCJEh7Pz
+	CI5ouxr3b10o+0THD7Ik49jF4EFjD8KdX7ny7G8okzy0Vu6PvebqogXRVTnNJrvrSJEoLe9h+Oz
+	lGjqs3IGA2iIkFPbq1J8G7Dt7zEgM2va4FzXtGhPvjF2Pa0TjFL1hZTdkTWDiWaNk/HJ9YcEOIk
+	d7loVbKPs2DjA9HjtGV3UDxq/zs7jx2Lca203VHb4UE6UrhzFCR2l1LtrSufPvQ7yPMH7dlDg7t
+	OrpFEwckrI00MC3ovn+aEWIvRrpiwmPiR6HIoFQ3f3OJXKxEJw/s
+X-Received: by 2002:a05:7300:72cf:b0:385:fa10:ee3d with SMTP id 5a478bee46e88-389fc9450eamr1504168eec.19.1797097765545;
+        Sat, 12 Dec 2026 09:49:25 -0800 (PST)
 Received: from localhost.localdomain ([2409:40e2:1a0:f106:d368:4364:49b5:6015])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm10400264eec.26.2026.12.12.09.49.19
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm10400264eec.26.2026.12.12.09.49.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 09:49:21 -0800 (PST)
+        Sat, 12 Dec 2026 09:49:25 -0800 (PST)
 From: Sourav Nayak <nonameblank007@gmail.com>
 To: ilpo.jarvinen@linux.intel.com
 Cc: linux-kernel@vger.kernel.org,
 	nonameblank007@gmail.com,
 	platform-driver-x86@vger.kernel.org
-Subject: [PATCH v5 1/4] platform/x86: hp-wmi: fix platform profile values for Victus 15-fb0xxx (8A3D)
-Date: Sat, 12 Dec 2026 23:18:00 +0530
-Message-ID: <20261212174803.19785-2-nonameblank007@gmail.com>
+Subject: [PATCH v5 2/4] platform/x86: hp-wmi: fix fan freeze during load for Victus 15-fb0xxx (8A3D)
+Date: Sat, 12 Dec 2026 23:18:01 +0530
+Message-ID: <20261212174803.19785-3-nonameblank007@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212174803.19785-1-nonameblank007@gmail.com>
 References: <20261123152917.14260-3-nonameblank007@gmail.com>
@@ -101,91 +101,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Currently Victus 15-fb0xxx (8A3D) takes victus_s_thermal_params,
-which causes it to register as incorrect EC layout while cold boot.
+On Victus 15-fb0xxx (8A3D) model, Calling hp_wmi_fan_speed_max_reset()
+causes fans to freeze during loads at 0RPM in auto mode,
 
-- On other hand windows Omen Gaming Hub registers EC offset as 0x95,
-- which is set in driver as HP_OMEN_EC_THERMAL_PROFILE_OFFSET.
-- So, address it by adding victus_s_ec_thermal_params.
+So, fix this regression by a flag to struct hp_wmi_fan_profile_params
+and enable it for 8A3D in victus_s_ec_fan_profile_params.
 
-- Also perfcontrol modes as performance (0x01), default (0x00), quiet
-(0x03) registers.
+When fan_speed_auto_reapply() is called, It disables maximum fan speed
+via hp_wmi_fan_speed_max_set(0), and passes to active platform profile
+to reactive curves via platform_profile_victus_s_set_ec().
 
-For boards like 8A3D not sharing balanced and low-power as 0x00 in GPU
-CTGP/PPAB states they can -ENVAL for boot and module loads at incorrect
-state, So check for params low_power != balanced to not regress boards
-with same readbacks in cold boot or module loads. e.g., 8C78 (0x00/0x01)
+Also, active_platform_profile_lock prevents concurrent profile chanage
+to be overwritten via hp_wmi_apply_fan_settings() with stale value.
 
-Fixes: dcabd63cd12c11 ("platform/x86: hp-wmi: Add Victus 15-fb0xxx support")
+Test data:
+
+auto/max:
+hp-isa-0000
+Adapter: ISA adapter
+fan1: 5400 RPM
+fan2: 5200 RPM
+
+mannual[255]:
+hp-isa-0000
+Adapter: ISA adapter
+fan1: 5800 RPM
+fan2: 5800 RPM
+
 Signed-off-by: Sourav Nayak <nonameblank007@gmail.com>
 ---
- drivers/platform/x86/hp/hp-wmi.c | 32 +++++++++++++++++++++++++++++++-
- 1 file changed, 31 insertions(+), 1 deletion(-)
+ drivers/platform/x86/hp/hp-wmi.c | 31 +++++++++++++++++++++++++++++--
+ 1 file changed, 29 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index 0069af86800e..4586129a898a 100644
+index 4586129a898a..117ed0d33250 100644
 --- a/drivers/platform/x86/hp/hp-wmi.c
 +++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -125,6 +125,13 @@ static const struct thermal_profile_params victus_s_thermal_params = {
- 	.ec_tp_offset	= HP_EC_OFFSET_UNKNOWN,
+@@ -155,6 +155,7 @@ static const struct thermal_profile_params omen_v1_no_ec_thermal_params = {
+ 
+ struct hp_wmi_fan_profile_params {
+ 	int (*get_fan_speed)(int fan);
++	bool fan_speed_auto_reapply;
+ 	bool fan_table;
  };
  
-+static const struct thermal_profile_params victus_s_ec_thermal_params = {
-+	.performance	= HP_VICTUS_THERMAL_PROFILE_PERFORMANCE,
-+	.balanced	= HP_VICTUS_THERMAL_PROFILE_DEFAULT,
-+	.low_power	= HP_VICTUS_THERMAL_PROFILE_QUIET,
-+	.ec_tp_offset	= HP_OMEN_EC_THERMAL_PROFILE_OFFSET,
+@@ -170,6 +171,12 @@ static const struct hp_wmi_fan_profile_params victus_s_fan_profile_params = {
+ 	.fan_table	= true,
+ };
+ 
++static const struct hp_wmi_fan_profile_params victus_s_ec_fan_profile_params = {
++	.get_fan_speed	= hp_wmi_get_fan_speed_victus_s,
++	.fan_speed_auto_reapply = true,
++	.fan_table	= true,
 +};
 +
- static const struct thermal_profile_params omen_v1_thermal_params = {
- 	.performance	= HP_OMEN_V1_THERMAL_PROFILE_PERFORMANCE,
- 	.balanced	= HP_OMEN_V1_THERMAL_PROFILE_DEFAULT,
-@@ -168,6 +175,11 @@ static const struct hp_wmi_board_params victus_s_board_params = {
+ static const struct hp_wmi_board_params victus_s_board_params = {
+ 	.thermal_profile	= &victus_s_thermal_params,
  	.fan_profile		= &victus_s_fan_profile_params,
+@@ -177,7 +184,7 @@ static const struct hp_wmi_board_params victus_s_board_params = {
+ 
+ static const struct hp_wmi_board_params victus_s_ec_board_params = {
+ 	.thermal_profile	= &victus_s_ec_thermal_params,
+-	.fan_profile		= &victus_s_fan_profile_params,
++	.fan_profile		= &victus_s_ec_fan_profile_params,
  };
  
-+static const struct hp_wmi_board_params victus_s_ec_board_params = {
-+	.thermal_profile	= &victus_s_ec_thermal_params,
-+	.fan_profile		= &victus_s_fan_profile_params,
-+};
-+
  static const struct hp_wmi_board_params omen_v1_board_params = {
- 	.thermal_profile	= &omen_v1_thermal_params,
- 	.fan_profile		= &victus_s_fan_profile_params,
-@@ -251,7 +263,7 @@ static const struct dmi_system_id hp_wmi_feature_boards[] __initconst = {
- 	},
- 	{
- 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8A3D") },
--		.driver_data = (void *)&victus_s_board_params,
-+		.driver_data = (void *)&victus_s_ec_board_params,
- 	},
- 	{
- 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8A44") },
-@@ -2390,6 +2402,24 @@ static int platform_profile_victus_s_get_ec(enum platform_profile_option *profil
- 	if (ret)
- 		return ret;
+@@ -2286,6 +2293,13 @@ static bool hp_wmi_fan_control_supported(void)
+ 	return params && params->get_fan_speed;
+ }
  
-+	/*
-+	 * Boards like 8A3D, Uses distinct EC thermal profile values
-+	 * (0x00, 0x01, 0x03) without sharing balanced/low-power
-+	 * via GPU CTGP/PPAB states don't need comparison on them.
-+	 */
-+	if (params->low_power != params->balanced) {
-+		if (tp == params->performance)
-+			*profile = PLATFORM_PROFILE_PERFORMANCE;
-+		else if (tp == params->balanced)
-+			*profile = PLATFORM_PROFILE_BALANCED;
-+		else if (tp == params->low_power)
-+			*profile = PLATFORM_PROFILE_LOW_POWER;
-+		else
-+			return -EINVAL;
++static bool hp_wmi_fan_speed_auto_reapply(void)
++{
++	const struct hp_wmi_fan_profile_params *params = hp_wmi_fan_profile();
 +
-+		return 0;
-+	}
++	return params && params->fan_speed_auto_reapply;
++}
 +
- 	/*
- 	 * Boards like 8C78 have tp == 0x0 || tp == 0x1 after cold boot,
- 	 * but logically it should have tp == 0x30 || tp == 0x31, as
+ static bool hp_wmi_fan_table_supported(void)
+ {
+ 	const struct hp_wmi_fan_profile_params *params = hp_wmi_fan_profile();
+@@ -2959,7 +2973,20 @@ static int hp_wmi_apply_fan_settings(struct hp_wmi_hwmon_priv *priv)
+ 				 secs_to_jiffies(KEEP_ALIVE_DELAY_SECS));
+ 		return 0;
+ 	case PWM_MODE_AUTO:
+-		if (hp_wmi_fan_control_supported()) {
++		/*
++		 * Victus models like 8A3D, calling
++		 * hp_wmi_fan_speed_max_reset() freezes fans at 0 RPM
++		 * under load. Instead, disable max fans and re-apply
++		 * the active platform profile, so the EC firmware
++		 * thermal curves regain control.
++		 */
++		if (hp_wmi_fan_speed_auto_reapply()) {
++			ret = hp_wmi_fan_speed_max_set(0);
++			if (ret < 0)
++				return ret;
++			guard(mutex)(&active_platform_profile_lock);
++			ret = platform_profile_victus_s_set_ec(active_platform_profile);
++		} else if (hp_wmi_fan_control_supported()) {
+ 			ret = hp_wmi_get_fan_count_userdefine_trigger();
+ 			if (ret < 0)
+ 				return ret;
 -- 
 2.56.1
 
