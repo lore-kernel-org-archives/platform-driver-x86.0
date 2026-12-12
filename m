@@ -1,72 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.44.14.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099393;
-	b=aVb6QsU91jwpo2tjWFZyBaxZUouZdib2Co1NGtbzr+Xe0wu10M+mIhhP95E4uR74wZKo
-	 8rZpEkuYUUW1c09Scblb62zFqGsCpTPECwJ4ofFOn0E1z/EUmsl9opxhKUNVHdJ9DbXOx
-	 y24czjBUhsEjZq/WIxerY4wdVettk4AsgHNpQ55NS2jCj7vbNv3drE3oemn+LbwbjUgJd
-	 SxQkZFNBkDRAZ53FD9O7lpn8XOI9PuSFSqAVzGn2N/blfLrbCqFokk1cQjWcRU1JyA0OI
-	 xerVvf0moCH6efvF0N+R4xe83+RzRNGDze8CFGWNzCnNwL+QIIhZ5LJtbfTceRr403g==
+	t=1797099490;
+	b=z/vvAqA2RPBaNVqf3VOxPRlh7++ZUrOJFBf3QOflt5CT5EYPELtzaC9eXtZdJZwanc8I
+	 DayjLuGKardumumEwlJ4pA7SmjpS5zKfIayV/AtyyXsb9SVJKpxxh/q4HNIfsw8e2eKd0
+	 j7TO4BY6yYrj7mclwTKjAgdYTQ+3Uj6xSxT7DXeHSMAHUz6OsSdYtEi0ci+M5vGjfXog2
+	 8C+EK6IDgikFMM4nIqVqF3F6TyBiH8Q35YZEQEa5lwTl8yCiR+kfTcHHwYpaCsHSdiWWj
+	 Q+c1+qw9KlQ71klnop9g97YnVbt9Ph2HG0pGbUTbF6dV9k4Um2nhHrWPQfQGvHvI67w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099393;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=pyCoWY3SripcPHMib6JRjmjn/WEK2amNVDEgiyeDq7k=;
-	b=0wzEva1A7qe4aDujtegCu+KLl3gt3Wt2YAqFWPhztTVedLdWfDT+hkaA/YASf02w4TTT
-	 XIPT/Vh//Qzm4zY3bXGZNhgOcT06nCjTokQw431WiJVpZSOCZ4uZCUSOYRAwOmQMgcU0t
-	 X+nCkoBIMksfodztxt4XWjqFGJJJsJNTwnhelf7VtkdzKweAJ21V06igKiOcNysC51i4b
-	 eG/T1JOkkgca+ncIA/e8Jj4XfNlNMoLk9ENKiShcukRNg6oC1DftuiUeFSEmdT05U3TEA
-	 YIE9rNK9BLBOYa0qirsmOC8M5rGJhh2oosd9ujwFlG7ynzc5VZMQx+EHfqcSrJF2aBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099490;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=e3Zy9g63FXzywN6+c7kFlOSdThtVC5c8Je3RMX7IBaI=;
+	b=C/ojNN7LxGdWJwICF6RYznxpjkATvcaD6CN8mqvR1dRjS59Hi3cmS9/aguJlUQBT6Uqs
+	 Y45Yn3R0FiftLf3DBT3+uuZwhZKVJ6hmNTOvJBtdWWHOkeAmnZ3c38ESBmd9BBxwPA7dg
+	 ZI2zrGYnypPBU9exSknrLqigs59aK6NRjRdlCbRwAdJg2rDjalvuRym/m2Jd8RktMEVQi
+	 hFktF1pdWgYB3WbUMKMpzxb2z/nVWuNLmem0GYQD11jE2NUXYwkFQPtoG0zF+MKkFhCjK
+	 8POWnnAH3Qivss4T0rQfTxjEXvIyRj5W7cbjDEmSkzdpcmzML09nzBwnsEVSXyD1KnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=O41iuMMY;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=mfthesun.ru;
+	spf=pass smtp.mailfrom=mfthesun.ru;
+	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=W5Tzn2vl;
+	arc=none smtp.remote-ip=31.44.14.20
+Received: from forward504d.mail.yandex.net (forward504d.mail.yandex.net [31.44.14.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D8F606A31A
-	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 18:16:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89D8F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CEE1606A31D;
+	Sat, 12 Dec 2026 18:18:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CEE1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=O41iuMMY
-Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
-	by cmsmtp with ESMTPS
-	id cOjSxxOTnAR1icRe5xDsR8; Sat, 12 Dec 2026 18:16:33 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cRe4x3dHiXduOcRe4xmdLm; Sat, 12 Dec 2026 18:16:32 +0000
-X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b1d8f80
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=wcMQMrKKAAAA:8
- a=_jlGtV7tAAAA:8 a=RxmT2v4-Q7kXlxXSbQoA:9 a=QEXdDO2ut3YA:10
- a=ruBZECXodCprBXHM8TkG:22 a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=pyCoWY3SripcPHMib6JRjmjn/WEK2amNVDEgiyeDq7k=; b=O41iuMMYsdL+
-	p3af6Y7X3lZwiNJV1AfjUEHTwTA14YfEMqZxmuzypuzDBZ2/LMGq2jqQ/NW1Fpzon0Esd0+Q94gcz
-	tNhpzM4EBe29WUBjd9zSLDwde/SurnKfA9uBn2xiJsIDdUvpcgPtFO5NjLgNNgHQ9lh2P8LhvwoU5
-	1SAqo7ajNEyj9l74Kh3FFN1BHW7H7qEcRwKMN52qIReCvFMv4rpMDyouMDDtuhX2vsKDSNfBlugAb
-	eECTHdqWO4C04VjpEA+NsWo2gQYnV5vAs/ckXj7aLPQdQO08oVdpBNIs8gmeWXXYvMiVU84ByYwQM
-	8yhHQAUlfl88ll1964N5gQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:50572)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcRe4-00000001f73-141O;
-	Sat, 12 Dec 2026 23:46:32 +0530
-Message-ID: <6b7724cf-c30a-4c65-8478-78118da5a2fc@roeck-us.net>
-Date: Sat, 12 Dec 2026 10:16:31 -0800
+	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=W5Tzn2vl
+Received: from mail-nwsmtp-smtp-production-main-93 (mail-nwsmtp-smtp-production-main-93.yp-c.yandex.net)
+	by forward504d.mail.yandex.net (postfix) with ESMTPS id 9ED661003AE;
+	Sat, 12 Dec 2026 21:18:07 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-93 with ESMTPSA id 4IaODege4Gk0-jQVWIywk;
+	Sat, 12 Dec 2026 21:18:07 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
+	t=1797099487; bh=e3Zy9g63FXzywN6+c7kFlOSdThtVC5c8Je3RMX7IBaI=;
+	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
+	b=W5Tzn2vlbSNXpjWKnGhD7BemJnQJ/m1FopYBlO7iNnPmMtF+694AL1MyaqT6sXmKO
+	 WT9KYAl3tWgypgls5fqNoAf23URArXaCluOxOUHwJdfpVWgfipxFU1lYUzIARS+dTO
+	 gLA66ItTp4iZIgwQjercWI2XZnCJVy1J7pDp8q6A=
+Authentication-Results: mail-nwsmtp-smtp-production-main-93; dkim=pass header.i=@mfthesun.ru
+From: Denis Yakovlev <denis@mfthesun.ru>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Nikita Dubrovskih <testname142@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v7 3/4] platform/x86: huawei-wmi: add refresh rate toggle key
+Date: Sat, 12 Dec 2026 21:08:42 +0300
+Message-ID: <20261212180843.352993-4-denis@mfthesun.ru>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212180843.352993-1-denis@mfthesun.ru>
+References: <20261212180843.352993-1-denis@mfthesun.ru>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -76,109 +73,35 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 4/4] hwmon: honor-fmi: add DRA-XX fan support
-To: Denis Yakovlev <denis@mfthesun.ru>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
- =?UTF-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>,
- Fuwei Xie <12313607@mail.sustech.edu.cn>,
- Nikita Dubrovskih <testname142@gmail.com>,
- platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
- linux-kernel@vger.kernel.org, Denis Yakovlev <mfthesun@vivaldi.net>
-References: <20261212170447.339840-1-denis@mfthesun.ru>
- <20261212170447.339840-5-denis@mfthesun.ru>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261212170447.339840-5-denis@mfthesun.ru>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcRe4-00000001f73-141O
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:50572
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 20
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfCY1RCTi1/nXo7zSulPkpCIAR6U3gsT7tbs1vN84/X7etFMnhuewl2GCCjWvyNXQbn97xIU4jU49VJziQNvb+nFKtLPkP6GgPVqIN9gifnin442zl6vx
- 3oD80cHGZ9v5qU60Z7Nez2L3Y1wFce4rVfmT19/mfQH7GsQYrBCFuRSEv7AuaROHNU41W+fPGAk+k4UB0sdgivQmVJfytsYPTfcqYx4Bt+ZRn6URcJZUZmAG
+Content-Transfer-Encoding: 8bit
 
-On 12/12/26 09:04, Denis Yakovlev wrote:
-> From: Denis Yakovlev <mfthesun@vivaldi.net>
-> 
-> The HONOR MagicBook Pro 16 (DRA-XX) provides the same direct ACPI \GFNS
-> interface as the FMI-XX. Fan index is passed in byte 2 and RPM is returned
-> as a little-endian 16-bit value.
-> 
-> Extend the existing honor-fmi driver and its DMI table instead of adding
-> a second hwmon implementation to drivers/platform/x86/huawei-wmi.c. This
-> keeps fan monitoring in drivers/hwmon/ and preserves the honor_fmi chip
-> name without introducing a competing userspace ABI.
-> 
-> Tested on HONOR MagicBook Pro 16 DRA-XX (fan1_input and fan2_input).
-> 
-> Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+From: Denis Yakovlev <mfthesun@vivaldi.net>
 
-Since this was sent as part of a platform patch series and not
-separately, I assume you want to have it applied together with
-that series and not as part of a hwmon subsystem patch. There are no
-other patches pending for that driver, so that is ok with me.
+On the HONOR MagicBook Pro 16 (2024, DRA-XX) pressing Fn+R emits
+HWMI event 0x2a7 to toggle the display refresh rate.
 
-Acked-by: Guenter Roeck <linux@roeck-us.net>
+Map 0x2a7 to KEY_REFRESH_RATE_TOGGLE so userspace can switch
+panel refresh rates.
 
-Guenter
+Tested on HONOR MagicBook Pro 16 DRA-XX.
+
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+---
+ drivers/platform/x86/huawei-wmi.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+index 2305d8b5a..39caf50c2 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -100,6 +100,7 @@ static const struct key_entry huawei_wmi_keymap[] = {
+ 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
+ 	/* Touchpad disabled by the EC, see 0x283 */
+ 	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
++	{ KE_KEY,    0x2a7, { KEY_REFRESH_RATE_TOGGLE } },
+ 	/* Keyboard backlight mode changed by the EC (Fn+Space) */
+ 	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
+ 	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
+-- 
+2.53.0
 
