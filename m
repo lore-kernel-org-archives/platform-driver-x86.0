@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797090085;
-	b=ypJYzdzvRgPVy7lTQ+WOxELRBzebGFAnHB4SraY5Bw77IRQMF5H/fF98LTigt2LgAZFw
-	 UNPYjITfN0e3ELhMOc55aOzOrdfsPpOg66ZV9L+vTvRQh5d5sCQZtlCve4+seJRqdBHbV
-	 bR3XsXQ5PtBH/RtvHci8rdC6e3PlFB97nwGytjhcCxYmfKBnJ0TVk4wAHZJQV33zeNakH
-	 qARxFQu0Oj5WwCCO40VAtHnjk0o46orctAO1JTo3OKyzvDqkGE5t0gNR0Bxi6aZ8MdKUN
-	 PhVOh1Vm63MwYofM3iytRReXbKmelDlzZzNWG1PHnsvYudlsYLQa1kdqRFR1VYv39NQ==
+	t=1797090086;
+	b=EhlV0tVbVz1dR74FP1BbXgMKYSXPX8u97fCHXPGyjpXGE81Ylb5Buz5FYewnVCFLiE9f
+	 Qv6lpHr/YyFjCAzBxPTxETiif3Wy9LA2DyfhA1Zfn/5S002R4KMUxkUGs08KgFLmzDY1a
+	 apfkTOYLpgAo1DGN7Rb4fHoQftpAW2L+5i6LZU69y49Mr4ablUgfe1n7W4sL/VLM95ctu
+	 ZLLtK2yt0dIES1nhJilx7+EuN2zDFDPMAshXCAsufC+hiQI+8Dnz6bsqM8XiGh1WPOc5z
+	 lnNt5oZB0tuoEF+HN31r+7sovN8RMyXoWa5zUAi0JZ0bAchJNJgWmMO2+M7jgV4YdNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797090085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797090086;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=G3VtjAPHn+GRAKK2tNPlKhuiYTgjbS+rl6KynqPGo9U=;
-	b=qVlXQc8C0b4Js2MS9GgB9g6hcait947yLR7pXn5j8hsJ+BYGP5rBSRNn3O8g6gotSudg
-	 AQnGemeaAmszkhDkiJ10MKW/5TfcoRy5T0c2JQUZ5JT/vJirHK6kLx31V7LZ+bQ67+4TG
-	 vR7EquICoOIYaDCUDXvAGbyzxBBkL1UzTh57K13IZwCFV+PnXFWQzP/xdu1xeUn6hn1tE
-	 1OSnk1JMOxC2+4nCuQ/iBi8dOwP15Ltskg7S9bzfe1PTiIg6Lrv+UDMpdkRIt4ZpnuUmB
-	 +66rJUxeWsJ0Gb7JZzXtZHNhHw3y+DD+AcWeQuY2/aNCPdPPjgCZYGPe9HFUO+RWW0Q==
+	bh=+4GvEf3cjvx7IXGJ1ywXfd4iYRY1y7V+5z1ddc2E2tM=;
+	b=XCprbWbDuaYc9120T9nz395tktn9nxlVfsvko93EPYdb4IBy65K2RcudM7hzQeVxDSgA
+	 D23QsFuQ2tCJbttSc1Jp6dfLdg7CD9Ue9JexdHyNuxuVcL1fxEGpD3nLK67hXaz3hSYi1
+	 99cfaD4lzBs+APZ+XZ13TmKMYgHu6l3NsIcqTmcQpkafoSg9DwwFK9hDFxQSdXRSew4WN
+	 3cqEJNSvdypD7I3fcCV9gOi0XsLcdUBGe49M2RRk0ef8l5jRuhWngxIHYP4hVP5pqZQdO
+	 VKMBKvDD6p2a8bAhdoJ4Wy6QQ/PPhz5zWJzGtG630KtMs3s2I7gK9FUdQggUYuyl9vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00kyxeqR;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vDs+bLYW;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B2F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07B05606A330
 	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 15:41:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36B2F606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07B05606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00kyxeqR
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so14583855e9.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vDs+bLYW
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso1961755e9.3
         for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 07:41:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797090084; x=1797694884; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=G3VtjAPHn+GRAKK2tNPlKhuiYTgjbS+rl6KynqPGo9U=;
-        b=00kyxeqRKxsqCG2QslhwNG4zICaA8rVkp4GLFG7Npxvu6arejwmtPxcZGd55SN9kge
-         CUTjmwnl2jIuSatcTfl/CS5G7UgdLUlu/aTkVD06JMKv2gTJWPJT7RoDkOwwrOezz5d2
-         W/f8jY0NM0fbAxDFRbnZLyBvTILNCyIUZr5QoEh/NlLqmXni+Pikv7Khln01gN1aeoJT
-         H6S6IVJBoDYGo0+/g9cS7Zupm9NZpGcmXJy4uJSbkn5SLHLDQ5nppbH6qpE6nu7rNcXC
-         QdGFIkGZHpJ7/OBIHSmi28ek5FR9IoHuEEgnhhntgcrl1uwEteLwFa3ci6uwhceP+gNx
-         OV1g==
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+4GvEf3cjvx7IXGJ1ywXfd4iYRY1y7V+5z1ddc2E2tM=;
+        b=vDs+bLYWc5dUvJ6bki2APunlkyCDQy0XAH0BKQ6lBG1DdVYRtYPBg/yF6sHF//t/q9
+         DI23LdVND2uJR5AeBxPwsp1jPH8HGFt40wWz4Ml64oXeorWpu7+OfRgwaSpV2PKCRFAX
+         cbSEowOgW6g9yq++fMTWjiOMCfgtkNpBsc5mCdKxOKcpUciFjUhOQZRZLf3tSfVve5Hh
+         jpKCBwMykVe2JFQWG0v3oKS2+0oYhbudoD1H/BBO3aNOouE6Fai0eQgyoMR4pz4V8Hl2
+         0S8dSFwj/FKg5MJlM2b/ebF1qhzJxN/CKdt91T+lFQhvXKtlAkjwggKwD3WxLItHTkX4
+         4DDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797090084; x=1797694884;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=G3VtjAPHn+GRAKK2tNPlKhuiYTgjbS+rl6KynqPGo9U=;
-        b=bx4sZypvOGg8f+elqX+ECMsGZpceB4DPBTSBa+OP/2QlL4YlDto9IBtLsMffOfKnI4
-         t+6+KpLqpWioQAnci+vHKCM25t/TuiPwbSV6WV+L9kxO7raU9TmLVpEhwrJGbwX+nxlP
-         IM4TAG9Nhbb8NkXZXc8M2SvecgzMnoUF5khyO3N4FoMuxWWnG4OvSxhZcnlXUyNxtcU/
-         smO+gZLyNdSnaO4hrZarQkXi2Jqk9NXg3gE7bn4Hmv09g7s7lljDImJZogodFxT+9Dwc
-         sy1e/TORH8O8rl6nzEk9HODYB78MdfgoPLqsj13vHPOgl0jGMTmTV7lzABblpm1mA0gc
-         lhlw==
-X-Forwarded-Encrypted: i=1; AL+hErG1Nm0EMlDv+5bVdLQlxgOfbq7ROqK8eXoHNckHW9DZL+ETbGr1vZJSl3FSQ323fHZwIm/wKl4LEiiuPXGJgubSAGVt@vger.kernel.org
-X-Gm-Message-State: APuU4Z/LRUKUSjKEF/sMQnbEI6N5tuE7lfWj/wq/hhUd9iuLQokeLIwh
-	Db3bRvE6+rvEbzgVHMPdcl8y0+vRgV3hYV6UEk9vdVBSr0vq+O6c5a7c
-X-Gm-Gg: AZFdTZc1JzZ2/wuw40mueBIzeaPaRuG4k5DpyqCr7V1lutgrSi1jYQeVZUkzVA5aGMz
-	1drMgz5ua7pSE2IJdD2mcWG7VT2uDZxiIE3FynA0v7CuOj5dQqEF3IXzzeXXavAECtcIbhPQuLo
-	wTXaSr/udpaec1XRSlBKuNP7L8+h/NWfzXx2GJqAoWCm42kfPUPNSKcj2vbNOOoDQ040h1RgJcT
-	jykQhfgEk6Tj2CQ8xBdJYVzmHmyTSTkeDNx8GAPqqUC755hG7+FunxJM8M6E0Xk0lHQmLM2WHxh
-	HiCC6UDLdWwrEweWZbUetFIXA0XXpSBI+7LXA/fQr0oPYbrc6FPIH2j3izAZfSYAsR9yVw+rPRo
-	FHGVaYqG9HsPqgbqvEdb4gcAuoQ+HQ7Q66hbaIwoOwln/PgVnqV4KP20OErJXeClM9gw3PyFezL
-	A0VJJMUlgDB8uK8H7EX6T5/5EauTNi8owjKZoiMf6eDUftafXKg9ukTgaJJN1UDCTeKqvofMgPx
-	jaNjmVJez5PirHwDnIgoPobKMgLJ3y42kJs8n0BXgmxquzPZ/nJMTmcNrtC/oqTeO/zIXt9WxZA
-	ru9QYPoGOgafBVpxMGGk/Wa+xB762SepNADIvmAEdTXHb9++SvEYkIYp1ZFZL8ei84/VVsow+qe
-	KTvdiZlhHRu3rN+GshO7yEMhxYP+htKogbCrRWNHcTxEl0c4wVGIRtA==
-X-Received: by 2002:a05:600c:c4a6:b0:4a1:f720:74cd with SMTP id 5b1f17b1804b1-4bc368aa081mr28259435e9.24.1797090083671;
-        Sat, 12 Dec 2026 07:41:23 -0800 (PST)
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+4GvEf3cjvx7IXGJ1ywXfd4iYRY1y7V+5z1ddc2E2tM=;
+        b=WtSWwjhOmyeKHUNOpCu5HyClk/QFc22nsFOCnxyEM4z9QBcoifhv4JLpz+SkDLx+W6
+         M5dOUNw7K8XHbTp6tWK1CzC+Jw+JS4enHGWm29j4Y62eWPB+2dk4TSmhvo+fff+UIVQ4
+         0Ic9Ko+EeUzU5EXL8U+AJ4isXc8oQchjZXwAp+Oz51+Az8oNG8glxae6LBS5u0hoLV4Y
+         IdBmecwSfCJPn4ZhoA7D3yBOB4idggnZZlzq3wzu30eqi4sJeFlwGk1j/UkMg437rAlr
+         lz7jkcKL+4PBSHPEF8dTk4GDfAYRwW0RIbRjZa01C7N28yLjYaIZ4CeSPCYXIQ/qgJob
+         VhSQ==
+X-Forwarded-Encrypted: i=1; AL+hErHYE99TIaEG+3BLhQqp12Qwnr+PE+QqJmFNQjf4d+Qmn48EXOiFQcJZWVHIlVuUz/npGBc4UKlCemN8x4zzqE+zpCVC@vger.kernel.org
+X-Gm-Message-State: APuU4Z+64jzZyXBGf5+R1g1Vh3w79twwuIp9n4XXloD8n2GSGJkyWihM
+	PFSc6P1SkzlpIXoNiTeKxTQtY+HMdMBj3F/OR0fxSlbOIaFYXzaIY6js
+X-Gm-Gg: AZFdTZdErM6m7xDT+Uyi888T9MEAk0FmVfovCoO2JoqX3C/OOgzt7V5kVZgUzTceGC0
+	+DXXCTK5Njk3xH5WlQLbatI5yFEXNElEY0clG9+U3kp7cFhj+Gf5Ma4B/zyFk2MHHTz4ky6KqEy
+	MZR8q9wzwlpA+VdszoMF0y/OI6Nkp1aYzH7YRQzRvibkOCi80t4gXL0lmBl2MGlC3krAPjyzwte
+	VqAXmc8M6PKeHY2VdFoA628hHycG4/MFiVUQesUe0AN3dpd5+GPZ1Qk2cRRV6sgtvSOBbGPnt4s
+	q/9lvp/lyA2N2sd2sv2bCtz/AC7EJa4CkA6s8qgZiLUux/cSir5H5qjola2wdTNYbWE8RfiTJ0O
+	gbnJIE/YvUEdUFu0GvvXajkM09jYAmJ62WxYWzJpLHTMqymQGjwUt+m4AQ4RFt5/FcC4w6t36x2
+	9crjTWHFZVlDSbJvMfcb3Zdz8G5Da1QopsKHMUh+HJB668RgDvy4ENeky3ofjM1I0KSCg9icXv7
+	HaQkeXd1ChIZmuVKc4J8RINjg70t4HWbLabGItl6Zqt7WYhPO0nt4nFLXFdYwkQzvkcho4eUk9V
+	Fyhu7dbSGNZU1WfJWSP8avoo75Grcf5qvr8CMl/9hMGOUbz09crSTmDjk9L5I6dWAIASozHCkNa
+	tVyyd6AHvKHiFw2z9lrYD437a8LDlXRlUAXbCCzZ4GkdJKEYByKJC8nyV/2QriNLRiNmURPZFXz
+	8=
+X-Received: by 2002:a05:600c:3e0e:b0:4a2:1a:a116 with SMTP id 5b1f17b1804b1-4bc3477cb23mr38883725e9.0.1797090084476;
+        Sat, 12 Dec 2026 07:41:24 -0800 (PST)
 Received: from [192.168.31.84] ([158.47.184.26])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27beed39sm170466585e9.1.2026.12.12.07.41.22
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27beed39sm170466585e9.1.2026.12.12.07.41.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 07:41:23 -0800 (PST)
+        Sat, 12 Dec 2026 07:41:24 -0800 (PST)
 From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-Subject: [PATCH v2 0/2] platform/x86: lenovo-wmi-other: Expose fan sensors
- without Fan Test Data
-Date: Sat, 12 Dec 2026 16:41:22 +0100
-Message-Id: <20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99106e414897@gmail.com>
+Date: Sat, 12 Dec 2026 16:41:23 +0100
+Subject: [PATCH v2 1/2] platform/x86: lenovo-wmi-other: Return -EIO on
+ invalid fan RPM
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -96,11 +97,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2N0Q6CIBRAf8Xx3HWBodlT/9F8QLwqieDAKOf89
- 9C2Hs92ds5KPDqFntySlTgMyitrIrBTQmQvTIegmsiEnVlOGaXQqg9oNDZYeI8K7NyjA2ehFcY
- DrWVZZiJvxZWTmJgcRv/IP6of+1f9RDnvzd3olZ+tW45/oLv3X9EL5TxLi5xxlgGFQbgJzWCDF
- s3itQiMFfduFEqn0o6k2rbtCzU+LDTPAAAA
-X-Change-ID: 20261211-fix-lenovo-wmi-other-ro-fans-1bc993a6fa85
+Message-Id: <20261212-fix-lenovo-wmi-other-ro-fans-v2-1-99106e414897@gmail.com>
+References: <20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99106e414897@gmail.com>
+In-Reply-To: <20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99106e414897@gmail.com>
 To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
  "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
  Hans de Goede <hansg@kernel.org>, 
@@ -110,60 +109,51 @@ Cc: Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>,
  linux-kernel@vger.kernel.org, 
  Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797090082; l=2202;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797090082; l=1375;
  i=karpenkovladyslav227@gmail.com; h=from:subject:message-id;
- bh=4Kat7SoZT/9v8AoxU/Yrmd/hCnWXF9Q9mv9f7zcdUuU=;
- b=x9+uLFUbzDjniXejdYIjji2oDem8l9cz6cw4F9n8YAfI/I0HhiJSACQDvqJFGKtRe3hICPpXB
- pB7gOZyNpwaD3owPzxExNiLm5Q7kghUYLSY+1LnTyvDmf6wqOLD2YXa
+ bh=PpJ79z3p9msUTrGsJIrxjAh+YYbJBWVrYmmnvyc3Tmc=;
+ b=3LUo6PdqH+K7AqFwkmyCSYW8IvZYpVXG/A0ybXkFK57udipM7G/6GHu65EKjx+SDU5c1ngADn
+ B14xpMaK6gOBM/pBWY1jpltA/W1i2/Td6rUX5jm7zAyqAoU//BSbBl/
 X-Developer-Key: i=karpenkovladyslav227@gmail.com; a=ed25519;
  pk=w7IGqmD9QlFJxWxRLOSj23do9QEIuVMCQHSHtzenNJI=
 
-This series enables read-only fan RPM monitoring by default on Lenovo
-laptops whose firmware advertises fan channels in CAPABILITY_DATA_00
-but does not provide LENOVO_FAN_TEST_DATA (such as Lenovo LOQ 16IRH8,
-82XW, BIOS LZCN45WW):
+Some Lenovo firmware returns U32_MAX (0xffffffff) from GetFeatureValue()
+to signal an unavailable or invalid fan RPM reading. Currently
+lwmi_om_fan_get_set() passes that value straight through, so fanX_input
+reports 4294967295 RPM instead of failing.
 
-1. Define LWMI_FAN_RPM_INVALID (U32_MAX) and return -EIO in
-   lwmi_om_fan_get_set() when a fan RPM read returns it.
-2. When cd_fan_list is NULL and expose_all_fans is not set, probe
-   readable fan channels with GetFeatureValue() and expose working
-   channels read-only (clearing LWMI_SUPP_SET so relax_fan_constraint=1
-   alone cannot expose unverified fanX_target attributes).
+Define LWMI_FAN_RPM_INVALID (U32_MAX) and return -EIO from
+lwmi_om_fan_get_set() when a fan RPM read returns it. This rejects
+invalid readings both at runtime and during probe-time checks.
 
-Based on pdx86/review-ilpo-next (f5982feac39a).
-
-Tested on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) with an equivalent
-v7.3.6 backport across default, relax_fan_constraint=1,
-expose_all_fans=1, both parameters together, and sysfs unbind/bind, and
-compile-tested with W=1 on review-ilpo-next.
-
+Reviewed-by: Rong Zhang <i@rong.moe>
 Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
 ---
-Changes in v2:
-- Split the U32_MAX -> -EIO check into a separate preceding patch and
-  label it with LWMI_FAN_RPM_INVALID (Rong Zhang)
-- Rephrase commit message to describe cd_fan_list NULLability instead of
-  emptiness, tighten the intro, and drop internal EC register names
-  (Rong Zhang)
-- Drop " (RO probe)" from the visibility table row label (Rong Zhang)
-- Change dev_dbg() failure format to "fan%d read probe failed: %d\n"
-  and trim lwmi_om_fan_probe_ro() kernel-doc (Rong Zhang)
-- Pick up Reviewed-by from Rong Zhang
-- Link to v1: https://patch.msgid.link/20261211141553.762523-1-karpenkovladyslav227@gmail.com
+ drivers/platform/x86/lenovo/wmi-other.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-Vladyslav Karpenko (2):
-      platform/x86: lenovo-wmi-other: Return -EIO on invalid fan RPM
-      platform/x86: lenovo-wmi-other: Expose fan sensors without Fan Test Data
+diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
+index 60c8a03f6..612b13e16 100644
+--- a/drivers/platform/x86/lenovo/wmi-other.c
++++ b/drivers/platform/x86/lenovo/wmi-other.c
+@@ -96,6 +96,7 @@ enum lwmi_feature_id_psu {
+ #define LWMI_FAN_ID(x) ((x) + LWMI_FAN_ID_BASE)
+ 
+ #define LWMI_FAN_DIV 100
++#define LWMI_FAN_RPM_INVALID U32_MAX
+ 
+ #define LWMI_CHARGE_BEHAVIOR_DISCHARGE	0x00
+ #define LWMI_CHARGE_BEHAVIOR_AUTO	0x01
+@@ -279,6 +280,8 @@ static int lwmi_om_fan_get_set(struct lwmi_om_priv *priv, int channel, u32 *val,
+ 		return err;
+ 
+ 	if (!set) {
++		if (retval == LWMI_FAN_RPM_INVALID)
++			return -EIO;
+ 		*val = retval;
+ 		return 0;
+ 	}
 
- Documentation/wmi/devices/lenovo-wmi-other.rst |  5 ++
- drivers/platform/x86/lenovo/wmi-other.c        | 67 ++++++++++++++++++++++----
- 2 files changed, 63 insertions(+), 9 deletions(-)
----
-base-commit: f5982feac39a9181dfacf83bd3ee93b6ec79c14c
-change-id: 20261211-fix-lenovo-wmi-other-ro-fans-1bc993a6fa85
-
-Best regards,
---  
-Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+-- 
+2.56.1
 
