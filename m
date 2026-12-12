@@ -1,69 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797089610;
-	b=LlMmsj+ZhY0PIRTSNHW2BO80b7K+ewWp1GDs+NShqDwRwfaL1O58nH3d9ydDm/pTaZXP
-	 Vviei2jvDOcFYDTcDmCHivo+lwirj3hdk04UcJAyMDWyUYUyWZZkWa8salrIRxKcES4k7
-	 YKJyGLzI1wzmPcqC90OJJHh7iMZS0XLXY1gNPhXGeynnzTjGbUiZSi/UKUD0V4jnaKI9V
-	 BuozCwkPgSVx4WwtIhBLpakcOPgnZxkUGTOwGVA5TYd3ROern+iAoOyUEOHw8wz9uTxiJ
-	 13HPBv9PSD9krCV5iR2kzzs8jUeT1k6dLUXj0u/BWV+4ccrbn/eTw160nsbz6/T6kWQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089610;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=Zt7RrRWrZaxNW+tGtSRG8QOUV7c0QrTAFVuvZU2gG7Q=;
-	b=O8L7GpXMYxUkE3fcGtKL6oCXlBMibKy5/N1W60GxKPXx9F+DvZEaOeSwukev6Zaztb0S
-	 RUrxJHWIBoL7+lXKNdMsj/M/MdhuyH3GWwYaZPDTSOEf1P0B0AuLZ6pYLvAmM7neqKO2B
-	 LJXqUodNHmkNxgfJDk10iuccE6A/G9UmJB8ks+r+MkgaGcmv98QuwHv3PvHYIIpW3ufhn
-	 Atm2Dh4CsnnX1fCwHktO6ADLRGQeeK7DKaQKcKBOk4rBXslskGzJiTd/qBT2ZAGxXPzjo
-	 2Z6fCgL/MBDIw/gptejsnBy9vDLB2xLwCoUvC7tKFTBJPgs1RDqarBK1h7lYh3Q9uSQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=BTa9sM9Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.87
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797089708;
+	b=jJDMHsaRUKUbfh/lT++jj3vSxCiA+nwxmODZTDIMqLWVHE5mo/O4IFJhyPNQJJmA2XlA
+	 UXsLtIxDbPxhxaAOhTms3ong6aePXa1RQClV16jvEFUEnlbLMybLRQgYMejAXXH7y2QtI
+	 ZgK+Br9QjMyfytmtBoFPjJ+Up3zhoHgkPfMFMSvQWqW3bQDkGkiHFRl4H7z9hBRmH91gw
+	 m2OfZCKbFUT6UiB5iDjK2aurMwJtJfSaY2DMZvGFDhwBdE/17+qxRB92oKM0pMTjUY7QD
+	 vypQX++Od8eIAz8nPtZI98THJrPFcKSkYDiRTKQrHwTIrg0i93i9yF6IeK6q7oCC5UA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089708;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bxzBaT5J1ybstZfsESqJ4otZcWv0oEgeaKrmTac+R8U=;
+	b=LO0kV1ZzTTH9BEHxa3kqitDqcRhYiAJc95CGAzItYV2nzmvDDUz2qqzF1ZoWacqh/OIR
+	 PPZchul5hCeSphxfXcMtFbvPUK6UpCaL7VgOeif27vuVu2GYVBnq8a29yU321p07t3WdP
+	 nTCKgESV6wOP8td6Ma49aHqZZS6vA/IWKzKq50DJU7sviGXbvJQjg54wBtn/rhc/68YB0
+	 53JLaknzrFvEiBMxOYKN7tLsL6NedNMSS8X4aV/QJiiFTJnu2UWFc7OI5FfXjrbuPtDnu
+	 MvIjCyPak4bp/uWoulWix6vpccx6Yz3xN7cHHjHGcosz0++hedvvPy0+o+m8nft7M2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mfthesun.ru;
+	spf=pass smtp.mailfrom=mfthesun.ru;
+	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=CpwnWMO5;
+	arc=none smtp.remote-ip=93.77.172.87
+Received: from forward502e.mail.yandex.net (forward502e.mail.yandex.net [93.77.172.87])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5476F606A31D;
-	Sat, 12 Dec 2026 15:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5476F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C9F606A329;
+	Sat, 12 Dec 2026 15:35:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4C9F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=BTa9sM9Z
-ARC-Seal: i=1; a=rsa-sha256; t=1797089601; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=GqwympZ/Og51qgGroCwFMGXvAIPlBomQ0W3HXpBLihnkdhHGs5CqD0CdfvaRQm62/CGHZIoB1sfAdo35OWLgOrEwyTIXxl5Po2VDJDeulplzNku24UNunJSuCzXRk8CUtKWyNp+LOfFVH4MUX7UMdru02oU5iP9kmetE/3hkABI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797089601; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Zt7RrRWrZaxNW+tGtSRG8QOUV7c0QrTAFVuvZU2gG7Q=; 
-	b=QO8kZoWLoP1mqoQqhsYrOmbGeNBuLzxQ/cNIyVtDzf83RT5joaBjSnCL2x5puB5Wpm2LOFXzLqP5U3rsQC2DG6rv6v8nunHduWVmXD15KocXDfp8tpya7k/nUs56GYGQUvGt//abElfHaUHp+jMepcbjKKmN/W/K8l/ddU27rXA=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=BTa9sM9ZtAYCCFJCsJU6kHthCxVGgdS6Wjc+sLa6UJRTuhruWUnPjKrF1M6OcosUrRgtdkytkdGdrf0WuIPYnVSCvlsHO7oRvmAAxjJdxrl9v2kGmFLd9JG46wFJIVQgiLXRFR5Zbvpd8ubSp/DP35Kqk1g4sJEpWYedE+O7NWkD5Sd+plcpT88e858VLX2/NSkLdyqiPrH/I/cmMcG8cKfTwo88/Ca2cyqIbUeIDGZoxb54s9gX/Npl7SX1Ws8cPtd8zrS5kAnZRGVwspKgpCMzcqisnGAt97rvh60CpA9sWv3JzR8GapWOVogpVawP/xGjEUqQEU5ZaPkFyafU7w==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=Zt7RrRWrZaxNW+tGtSRG8QOUV7c0QrTAFVuvZU2gG7Q=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797089599297954.2017373165498;
-	Sat, 12 Dec 2026 07:33:19 -0800 (PST)
-Message-ID: <b3fa51502c3a784ddba580142fd0d07ad2d4cd5f.camel@rong.moe>
-Subject: Re: [PATCH] platform/x86: lenovo-wmi-other: Don't hide zero-valued
- attributes
-From: Rong Zhang <i@rong.moe>
-To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-Cc: Ilpo =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, Hans
- de Goede <hansg@kernel.org>, "Derek J. Clark" <derekjohn.clark@gmail.com>,
- Mark Pearson	 <mpearson-lenovo@squebb.ca>, Kurt Borja <kuurtb@gmail.com>, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261212152502.2137333-1-karpenkovladyslav227@gmail.com>
-References: <20261211141448.761440-1-karpenkovladyslav227@gmail.com>
-	 <33b2845f1d3179b041402e8c17c471013e9c4fcd.camel@rong.moe>
-	 <1e59239389b5280e1b413b2d51fcc209e1b789e7.camel@rong.moe>
-	 <20261212152502.2137333-1-karpenkovladyslav227@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 12 Dec 2026 23:28:10 +0800
+	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=CpwnWMO5
+Received: from mail-nwsmtp-smtp-production-main-67 (unknown)
+	by forward502e.mail.yandex.net (postfix) with ESMTPS id 9946910008B;
+	Sat, 12 Dec 2026 18:34:59 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-67 with ESMTPSA id uYXEJ4aaseA0-iZ6p6bTb;
+	Sat, 12 Dec 2026 18:34:58 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
+	t=1797089698; bh=bxzBaT5J1ybstZfsESqJ4otZcWv0oEgeaKrmTac+R8U=;
+	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
+	b=CpwnWMO5id95pt+XMULWbdgIRuRJVszQnZg4jMnAXhrBt4kUT7G0Ao3k9RzLAagEE
+	 QzGqeHpa67p/xhCS+LQ+QV1W7GHmNaGe5B+rcVWOhGcc1drnis/4VHk4mrfhy/nivi
+	 T9l+TKJfdlT+xNMY1SlVGswkWX6SaaWgfkAQedOA=
+Authentication-Results: mail-nwsmtp-smtp-production-main-67; dkim=pass header.i=@mfthesun.ru
+From: Denis Yakovlev <denis@mfthesun.ru>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Nikita Dubrovskih <testname142@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v5 3/4] platform/x86: huawei-wmi: add refresh rate toggle key
+Date: Sat, 12 Dec 2026 18:25:41 +0300
+Message-ID: <20261212152542.309865-4-denis@mfthesun.ru>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212152542.309865-1-denis@mfthesun.ru>
+References: <20261212080021.182584-1-mfthesun@vivaldi.net>
+ <20261212152542.309865-1-denis@mfthesun.ru>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -73,30 +74,35 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 
-Hi Vladyslav,
+From: Denis Yakovlev <mfthesun@vivaldi.net>
 
-On Sat, 2026-12-12 at 16:25 +0100, Vladyslav Karpenko wrote:
-> On Sat, 2026-12-12 at 19:27 +0800, Rong Zhang wrote:
-> > I am working on solving
-> > https://bugzilla.kernel.org/show_bug.cgi?id=3D221347
-> >=20
-> > Thus, I will integrate your patches (this and the RO probe one) into my
-> > series with my proposed fix.
->=20
-> Sounds good, thanks for the reviews and for picking both patches up.
-> I'll hold off on sending separate v2s (I already have both updated
-> locally, including the separate U32_MAX patch, if you'd like them).
+On the HONOR MagicBook Pro 16 (2024, DRA-XX) pressing Fn+R emits
+HWMI event 0x2a7 to toggle the display refresh rate.
 
-Since you've updated them, please send them to me on-list or off-list, in
-whatever way you like.
+Map 0x2a7 to KEY_REFRESH_RATE_TOGGLE so userspace can switch
+panel refresh rates.
 
-Thanks,
-Rong
+Tested on HONOR MagicBook Pro 16 DRA-XX.
 
-> Happy to test your series on my LOQ 16IRH8 (82XW) once you post it.
->=20
-> Thanks,
-> Vladyslav
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+---
+ drivers/platform/x86/huawei-wmi.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+index 19c3bcbf3..2793dd541 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -104,6 +104,7 @@ static const struct key_entry huawei_wmi_keymap[] = {
+ 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
+ 	/* Touchpad disabled by the EC, see 0x283 */
+ 	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
++	{ KE_KEY,    0x2a7, { KEY_REFRESH_RATE_TOGGLE } },
+ 	/* Keyboard backlight mode changed by the EC (Fn+Space) */
+ 	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
+ 	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
+-- 
+2.53.0
+
