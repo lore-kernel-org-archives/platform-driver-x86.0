@@ -1,95 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797060498;
-	b=goV8Jmp7afZxk7u3F9+g2GXTSJALvKblLUqt3ZubnRn1B4shYIPLgUBEYksW29u56WRk
-	 ohjyr+lDebEjpaDfUNUlEEtFXlaRZWxNPkyeR/NowjFKkfv3/GQAcMFiEYxEBN6rgTimU
-	 lD7mUdsy294g3joAhbH/pN67+d4h/NL1Z6JfZX5jFLnP+v6js+QVBg6bvd7KYmkP2KTuX
-	 u1x7WKyo1OjxRsicMxu1zsJ3lMLjl1d2T/Qky5VORRAgtstPbXNeXEBi+d/pOl6hZ4BNA
-	 k033Vdys2c08kXJefXKroWv3I10UNPUp9WQ4peru02E6K41LgofH546lsUgK/saMJBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797060498;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=e3YbR3wDfnma7gyD2eTlDfn15/J73l0/TEM5R0vqfd8=;
-	b=vrmCLnWLsZ7yCY0a0jnofMnOk0yY+kHxc9xZrqsJEfWL2kdKhXIzg72cX08csEgCLqSD
-	 4+bOa4C26PD00a821WArpUKJ8C6ud8QesY7Zx7tVIeGI8PdsxzjHx/4h/UYvqDe5RLmHV
-	 HNFR8bn+uxt9Bry2pVeR+O01TdDCRcs7EUr/OmGzMboD2wk3PgNd9R9f6C7PwaHivmYhz
-	 6A3aLrEBLFirQZomAvk9NclS2J0tW4SnPagmBOCF+GM04svncuVUKXQXG0eQBiylgL3pP
-	 /q8v0+wNRiTG2IUpwcee7cOyXc+IzIpsdULgFn8EHbYgY5a+mH8sxkYkHB6pFZNfOiw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tyQ2Ruxp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
-Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797061209;
+	b=EdEwf4PpYTNYVW65fpLuIVJfOo9G2sVtrIQ6CghDjPh5N7/NNheNQd6OnLlVCY+1Vk92
+	 XKiA6UPyVO1x4soTPpscQBf0NhPx5/jhPifNBjaci5va73Q2hYCEZucQWKwQY0z7ObhIn
+	 e8UfGyCWCO0svWKSuIuDdVNhR9XD5Ua33OadGBs03kCocawFcrJyXikz8aMfO0kTZ4DmV
+	 mVbEHsp9qQxshPuKmyQgYaIAAFs3Uqn9cFMhGL5ehXsj0izdgCgr7+ACmT13wRgu1bFCE
+	 mzHM3ft1S3fEi8HCxKpCbj8jYE8557RqhCYz41k5fs8fM9kRUEA3woxUd6uVopUwGKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061209;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=cqYBKpIhgMqzrQTlcvqCsm4J6KzIQu+U1vTw0NFjNYk=;
+	b=k+bqujRR/6AdtrsdBuNyKOb5ygTCOuNoHtBk7fnUfa08vnE1g01Ar8y8/fNtoQNxTiTX
+	 ioWB+OlDgLQdOmANFGIYrN7lzHmV+DyLdEEpw8S0WheRUKlZn85HekhSUQUH8pp1ce/wP
+	 fsfvKmsXFGaJZ0L+PP9vpu9YGZ6do/MOqQk1KhHUIE17Kc30ai6pIoxjfuuKwZBNx2uIN
+	 V0OGnupgHIlUNpCjy9gICpzhLMmBK9mVzIAwnWcxKT7v6s/1rTholfrZqky+FhXzIEzv/
+	 0ZbZkmGOC8c9smBn8wrmdNzkTeZiqGH5NUf2HieNcj2ef/yaKu7aTyp1UrETbKpq5yA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="SUWS/AEg";
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D33606A325
-	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 07:28:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22D33606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFF0606A31A;
+	Sat, 12 Dec 2026 07:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CFF0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tyQ2Ruxp
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso1190816e87.3
-        for <platform-driver-x86@vger.kernel.org>; Fri, 11 Dec 2026 23:28:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797060496; cv=none;
-        d=google.com; s=arc-20260327;
-        b=d0aNOZaUP/u1EI7QZK1pa/6Tt13zmn1V66Ig0Lg4718TQSzAmoZqxl30w/L1RhAIAx
-         q4qVy61x5p4UQmFCLS4QEjDzPup3OfUtcqVepxsuS34qklrbb4yV3TPqhjqk8+11s5HI
-         ytENfrvZACSZ9QQW2/VO9YXKKnp6D3fsvOsgDjAlIcxwlfMjkgZnRf7fXGp8JG0CnkS4
-         cfEl7/YmmrMHZ/7bEdVXvo1NvP/Ex6Erb7Db+25wmMfsp9Q6I83WKB7NRsnqbt3Qwt1P
-         RchKz6UoqJ9k+p2McMON5ggfjBWor8MY8mDndaijUi9dLjUlsIxfX79Pxsp7swjnD+k3
-         I/uA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=e3YbR3wDfnma7gyD2eTlDfn15/J73l0/TEM5R0vqfd8=;
-        fh=LAtpHtVR30q6rinFeyskR7Ff9QyURHB8q3bpp5R7hcA=;
-        b=ohgUGk+QeYRRpAF/ARi1I1SU2K4Cv9shti5UZlT3pP1ewOXl1Tt70Gy9B7IFa5FuI1
-         RJDGo5qZ8c9sA650hWlroQVfWCR4d5jqNjghUIPiHgpD291k9PWlIFOWk31zV8hwBVci
-         /QRrOutfNYd+U6y538BvNFMzRpr0lViOk75zGudD8G1F3b1mj3yboRCsqCe7UmLysJgQ
-         sAxSiGb9YGm6oCEBi8gGTdYM+BSDmxk5tltOdU8uE+UpEcNJ900djjPKGPqiac2ohwii
-         /G1EQxlYAJNCr+23HKonVdQpsKsf5ldYsvj4igF5/aaYoHoBSrBItGH2ViIMcX0iXedx
-         Kv7Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797060496; x=1797665296; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=e3YbR3wDfnma7gyD2eTlDfn15/J73l0/TEM5R0vqfd8=;
-        b=tyQ2RuxpD4b9a1oswvX76nPVBZD5jgsQR60y5BKF8ZMZ7VHSBUUrTyZKHx4WN1/ekl
-         prvnULgws7y9IFki8J5Anz59K8IMhGxUy94zkqEtU4elgMo4IIIeLpWBzhDeBIUWPABm
-         tkPBnHOUqFx/WzxUQKQeLsKl/b6ZtUu8m80OfIf06KmK1jgPyWazznCwMcJVtxK5GZom
-         0VM3iX25Fw7bokU1qgKDOKq/lFKFuZaK/lVJCICYHPfrIOH7QKjg4+JfuGlfEU5gCXxa
-         NSGg9QMWLmgjAZjJ27JaBbpvVF6Q6ucgsslcWFpb3q1mK/j6QB3Lfm/Un/QYA+HQxia2
-         a2EA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797060496; x=1797665296;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e3YbR3wDfnma7gyD2eTlDfn15/J73l0/TEM5R0vqfd8=;
-        b=QX2ovBQf5WKq0lmpJg1OL+qzkYADMN2PfAnfPvVkKeGKOR55YnZZ9tI9PLhWjJky9S
-         +CsSTslvA4ougjRim58u4IItkK8G8AcfZAdN+2M9BedNdLFOwz/DQB1eY4iy9HNVb1L4
-         +v/r6YqjE/GrxRTBBY47D18LpawASF2EX5pEUXa4pZ99DFFuNVI6lvx5fx3niupwwPwV
-         aLZ/eggveylBqNWP9GPZTZYMC3xNKZWiQ7s8o/YTOeJ0QkXT2SMoZ33zOmPaWqyvYllU
-         o4Gujvs+NSXMnjS7n+mFnjDAjQljYb0kQF90RnxygyPWrZ1YQvYGwlt5g1E/hcgtrnb/
-         BiAg==
-X-Gm-Message-State: AB4q+uFid9hwZqnkpqdIpzr5fyu5lW7ttn8U97SzR1w9AC01clICt7fI
-	1y08Y8TKjL1rHLfo4PVmCIfoo7wLAD3/7bGYquWJbobgNLCnuauKP01VCa1s8nllAu5aSnti8iz
-	y9Ibv7LnNxaFLoxTl8ULr3aa2x5jvQYFnCZSDj4xxkw==
-X-Gm-Gg: AZFdTZdI/tAJpXPrNOrvrjzTU61eqQnKfHzNQoSdamQVZE6MNOfY6m/WjeTz9wYbZpi
-	Ee+PmJn/ZETci0woC6KP2q+SH27ILBBGdNvj5KR2oHO5Y1eCtT6v9K0O5QnzMTkZqCN0ZpeTOtb
-	x8mDzx14AFijZqw/G1YNQud13M8t+DbMPIi54pHsahGs95ZIQVQc5EvcugSOQj7//YgMCnZPd0k
-	bVu0Wuo6HU0NwjINsI5oSvw6tmBgt7K/fUHqEil+N3fcd4WyeHJzes4XOYVDZ0cX1Dp4in39Ezo
-	pgtJotmCylAqJReTur6QnXzTGEFOMEIIr2KnWLa7OsNJhEsqt/WpuJnYk6WvhImr9++HusTEQ1j
-	QuwiCVChGKlxLWsqDI3/aIUGC8ltGcQ0344kiKBdYjDalpx7fdlhxrG16zgY=
-X-Received: by 2002:a05:6512:2507:b0:5c1:5c55:2d38 with SMTP id
- 2adb3069b0e04-5c51891f69fmr66571e87.25.1797060496137; Fri, 11 Dec 2026
- 23:28:16 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SUWS/AEg
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ac48fd7;
+	Sat, 12 Dec 2026 15:40:04 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: jorge.lopez2@hp.com
+Cc: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	linux@weissschuh.net,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] platform/x86: hp-bioscfg: allocate password data before publishing
+Date: Sat, 12 Dec 2026 15:40:02 +0800
+Message-ID: <20261212074003.3136197-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -99,60 +57,130 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?0JDQu9C10LrRgdC10Lk=?= <korn3r@gmail.com>
-Date: Sat, 12 Dec 2026 10:28:05 +0300
-X-Gm-Features: Aa3M54q_HqV5rrYxfxeqYbv067EnYcQIhRSH1Zy0_N-SZjiMHOFc51yf9zAwXuE
-Message-ID: <CADnoEWT9myZ2Jexn_EZbApYnJSmCWJ2etnXPUxOSwq9BZPFNjw@mail.gmail.com>
-Subject: [PATCH] platform/x86: intel/pmc: Set substate requirements fops for TGL
-To: platform-driver-x86@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26931d9dd03a1kunmc066940510bd22
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSE1CVk1CGh5NHhoZS0wZH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=SUWS/AEg3qWyEeD2JNDnZSofho33ReQM4WLRTEn47m0Wh0Aiis2RUolrSnbcGGmOb/h3Bk1coCoo0PCPs4SETUDDLkFq5lRLAKxIVHjTst6rLJniOe5ppUkegmBG76bbiiyxi7w7eL0irI7mux0PLMuCTB+JlSyxKp0exvfZZNk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=cqYBKpIhgMqzrQTlcvqCsm4J6KzIQu+U1vTw0NFjNYk=;
+	h=date:mime-version:subject:message-id:from;
 
-Greetings.
+hp_init() publishes the string, integer, enumeration and ordered-list
+attributes to sysfs before the password attributes are populated.  The
+current_value store callback of a published attribute calls
+hp_set_attribute(), which dereferences bioscfg_drv.password_data in
+hp_get_password_instance_for_type(); the same store callback then calls
+hp_clear_all_credentials(), which dereferences the same pointer.
 
-While trying to do research related to acpi on my laptop, i found out
-that for some reason /sys/kernel/debug/pmc_core/substate_residencies
-is empty despite everything else related to low-power modes seemed to
-be fine.
-Im not an expert in anything, so im not able to actually check if its
-a mistake, or there was a specific reason not no enable this in tgl.c
-My cpu is actually rpl-u, but it uses tgl.c
+hp_alloc_password_data() runs after the other attribute types, outside
+the mutex taken by hp_init_bios_attributes(), and sets
+bioscfg_drv.password_instances_count before assigning
+bioscfg_drv.password_data.  A write that lands between the two
+assignments iterates over a non-zero instance count with a NULL
+password_data pointer and crashes in strcmp():
 
-i actually dont know what im doing, but after applying this patch
-substate_requirements is not empty anymore.
-Everything below this line is absolute AI slop.
+  BUG: KASAN: null-ptr-deref in strcmp+0x21/0x60
+  Read of size 1 at addr 0000000000000000 by task sh/77
 
-The TGL PMC device definitions do not initialize the sub_req_show
-callback, although tgl_core_init() retrieves the low-power mode
-requirement registers through ACPI _DSM.
+  Call Trace:
+   <TASK>
+   strcmp+0x21/0x60
+   hp_get_password_instance_for_type+0x5d/0x90 [hp_bioscfg]
+   hp_set_attribute+0x32/0x140 [hp_bioscfg]
+   current_value_store+0xfc/0x1c0 [hp_bioscfg]
+   kernfs_fop_write_iter+0x1d7/0x280
+   vfs_write+0x602/0x7d0
+   ksys_write+0xc9/0x160
+   do_syscall_64+0x116/0x5f0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
 
-As a result, debugfs creates the substate_requirements file with
-NULL file operations, making it appear empty.
+On a kernel without KASAN the same access is a NULL pointer dereference
+oops.
 
-Assign the existing pmc_core_substate_req_regs_fops handler to
-both TGL PMC device definitions.
+Allocate the password data before the first hp_init_bios_attributes()
+call and drop the HPWMI_PASSWORD_TYPE case from
+hp_alloc_attributes_data() so the data is not allocated twice.  On
+allocation failure, unwind through the existing
+err_release_attributes_data path.
 
-Signed-off-by: Local ACPI research
+That path calls hp_exit_sure_start_attributes(), which passed
+bioscfg_drv.sure_start_attr_kobj to sysfs_remove_group() without a NULL
+check.  At that point the kobject is still NULL and sysfs_remove_group()
+dereferences kobj->sd.  Guard it the way
+hp_exit_secure_platform_attributes() already does; this also covers the
+pre-existing error path taken when kset_create_and_add("authentication")
+fails.
 
+Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
+Fixes: 63e8f906e94e ("platform/x86: hp-bioscfg: surestart-attributes")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/platform/x86/intel/pmc/tgl.c | 2 ++
- 1 file changed, 2 insertions(+)
+Tested on Linux v7.3 (KASAN + LOCKDEP) as an out-of-tree build of the
+v7.3 sources, verbatim.  The natural race window is a single kzalloc()
+inside hp_alloc_password_data(); the runs below widen it, using a kprobe
+module that stalls inside that allocation, and an ACPI table providing
+the HP WMI GUIDs so that module load reaches the point where attributes
+are published.  With the unpatched driver, a concurrent write to a
+published current_value attribute during module load crashed the kernel
+in strcmp() via hp_get_password_instance_for_type() on every run (3/3);
+with this patch applied, the same setup runs clean (no KASAN report, no
+oops).  On torvalds/master e844957d87c0 the patch applies with git am
+and passes checkpatch --strict; it was not runtime-tested there (the
+runtime evidence was gathered on v7.3, c03c1a14507d; b83b037f934e and
+e844957d87c0 carry identical blobs for the touched files).  A
+reproducer is available privately on request.
 
-diff --git a/drivers/platform/x86/intel/pmc/tgl.c
-b/drivers/platform/x86/intel/pmc/tgl.c
---- a/drivers/platform/x86/intel/pmc/tgl.c
-+++ b/drivers/platform/x86/intel/pmc/tgl.c
-@@ -300,12 +300,14 @@ struct pmc_dev_info tgl_l_pmc_dev = {
-  .map = &tgl_reg_map,
-+ .sub_req_show = &pmc_core_substate_req_regs_fops,
-  .suspend = cnl_suspend,
-  .resume = cnl_resume,
-  .init = tgl_core_init,
- };
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.c              | 7 ++++---
+ drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c | 5 +++--
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
- struct pmc_dev_info tgl_pmc_dev = {
-  .map = &tgl_h_reg_map,
-+ .sub_req_show = &pmc_core_substate_req_regs_fops,
-  .suspend = cnl_suspend,
-  .resume = cnl_resume,
-  .init = tgl_core_init,
- };
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
+index 8b24e52653d0..268abf0e3d75 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
+@@ -389,9 +389,6 @@ static int hp_alloc_attributes_data(int attr_type)
+ 	case HPWMI_ORDERED_LIST_TYPE:
+ 		return hp_alloc_ordered_list_data();
+ 
+-	case HPWMI_PASSWORD_TYPE:
+-		return hp_alloc_password_data();
+-
+ 	default:
+ 		return 0;
+ 	}
+@@ -1088,6 +1085,10 @@ static int __init hp_init(void)
+ 	if (ret)
+ 		pr_debug("Failed to create sysfs level attributes\n");
+ 
++	ret = hp_alloc_password_data();
++	if (ret)
++		goto err_release_attributes_data;
++
+ 	ret = hp_init_bios_attributes(HPWMI_STRING_TYPE, HP_WMI_BIOS_STRING_GUID);
+ 	if (ret)
+ 		pr_debug("Failed to populate string type attributes\n");
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
+index d689ee844be2..b944c85e46d4 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
+@@ -119,8 +119,9 @@ static const struct attribute_group sure_start_attr_group = {
+ 
+ void hp_exit_sure_start_attributes(void)
+ {
+-	sysfs_remove_group(bioscfg_drv.sure_start_attr_kobj,
+-			   &sure_start_attr_group);
++	if (bioscfg_drv.sure_start_attr_kobj)
++		sysfs_remove_group(bioscfg_drv.sure_start_attr_kobj,
++				   &sure_start_attr_group);
+ }
+ 
+ int hp_populate_sure_start_data(struct kobject *attr_name_kobj)
+-- 
+2.43.0
+
