@@ -1,53 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061209;
-	b=EdEwf4PpYTNYVW65fpLuIVJfOo9G2sVtrIQ6CghDjPh5N7/NNheNQd6OnLlVCY+1Vk92
-	 XKiA6UPyVO1x4soTPpscQBf0NhPx5/jhPifNBjaci5va73Q2hYCEZucQWKwQY0z7ObhIn
-	 e8UfGyCWCO0svWKSuIuDdVNhR9XD5Ua33OadGBs03kCocawFcrJyXikz8aMfO0kTZ4DmV
-	 mVbEHsp9qQxshPuKmyQgYaIAAFs3Uqn9cFMhGL5ehXsj0izdgCgr7+ACmT13wRgu1bFCE
-	 mzHM3ft1S3fEi8HCxKpCbj8jYE8557RqhCYz41k5fs8fM9kRUEA3woxUd6uVopUwGKg==
+	t=1797061408;
+	b=4xmpNCf8GnJQ3fJITZ1bLsD3OYNnoXOh9YtanQJO20qJHT9Op88RvldNWuYLYR4Nn7XI
+	 pRRJfiWQbtvjG547t+jR/jp/mhaBMd3P5jEaCCSg59u7etDQ1/AqKbj0Wf47JU25kOsuf
+	 F9DloVM676GNScd0nE5PNW+SFpZaQK1HxNDd6Ay/JJR8KTP7cr+wv9yi7HBDTrNNG5FEi
+	 bm8WbOZ2oj4uvFTsGbEFAB4z2KQKGTj2HKQKbiJX4mJmSEMtK51yysPi7M6Z68fcPO8Zf
+	 AkL33/PNgV4+wbZJN8hfStKFPhuPl/MqZjZgk97P5flOH+6XxYdkyrseql4eMqLRo+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061209;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=cqYBKpIhgMqzrQTlcvqCsm4J6KzIQu+U1vTw0NFjNYk=;
-	b=k+bqujRR/6AdtrsdBuNyKOb5ygTCOuNoHtBk7fnUfa08vnE1g01Ar8y8/fNtoQNxTiTX
-	 ioWB+OlDgLQdOmANFGIYrN7lzHmV+DyLdEEpw8S0WheRUKlZn85HekhSUQUH8pp1ce/wP
-	 fsfvKmsXFGaJZ0L+PP9vpu9YGZ6do/MOqQk1KhHUIE17Kc30ai6pIoxjfuuKwZBNx2uIN
-	 V0OGnupgHIlUNpCjy9gICpzhLMmBK9mVzIAwnWcxKT7v6s/1rTholfrZqky+FhXzIEzv/
-	 0ZbZkmGOC8c9smBn8wrmdNzkTeZiqGH5NUf2HieNcj2ef/yaKu7aTyp1UrETbKpq5yA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061408;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding;
+	bh=nXGaCb0ImEhXqev27KPHtDnm4wjzGzFtyjntB0uZsWY=;
+	b=rNYfhbP+9ZTODt50ypXiB4a0hXlQbmK8k11wAul9X9PJuiDLkFObRk/XeV/0x5ev+2KL
+	 JmaM8Xg+qo16atYVrf21ZsHLt0QhuMqQY1xm5IKuGwtEjnXg0MAviqMArtrdz7FvrV83I
+	 +YmMkcfBfWAJBVDTjD3AI4dykJTfGOyFP8659Mrslu+17uMGZMrvWBFMswO+a5FOjAL59
+	 h9jCudz31mLdXe9oVgH+K1MA5C4i8gKwrylUMlx08IrzDmECNGgGxqhrr+TxymzNno/i4
+	 fIfo5uJdCRt54I4/07EGQayxbOOjmFMYx04NUrHcZKf2/K+afFp3xnQzN1PuEyGuVYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="SUWS/AEg";
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=oLV5GCDa;
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFF0606A31A;
-	Sat, 12 Dec 2026 07:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CFF0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 546FF606A31D
+	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 07:43:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 546FF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SUWS/AEg
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ac48fd7;
-	Sat, 12 Dec 2026 15:40:04 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: jorge.lopez2@hp.com
-Cc: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	linux@weissschuh.net,
+	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=oLV5GCDa
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id 319DFFC309;
+	Sat, 12 Dec 2026 07:43:18 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id psfNezJ3sKQs; Sat, 12 Dec 2026 07:43:16 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 0F042FC123
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1797061396;
+	bh=nXGaCb0ImEhXqev27KPHtDnm4wjzGzFtyjntB0uZsWY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=oLV5GCDaMSr39H56dEvUBVJ5/ZlaTPCIpigc+MZ3A0cE9YviiU4x8xJMSHuntSbDR
+	 lFt5w24hNikYWMddvYJ0QviSC+/hr7BYIAXGu2mUPw/4cFEennEQiBiUvKjtBr9hWd
+	 WGHjCJ36CjFyDEXwYVMSMdT4haW6n6B0vV6jfnak3h3hSZovm1qrgVZRli5CwdwUIH
+	 dAPLHNjtfbAEx8QoUNZxrU6A1c9yfGjA7T3zW+DgZtS4K7RBNgTCAkUhPixvJaGhP2
+	 POu2iH7lGR3uh55nkCz3YUeQXkzcgOA4X3UjEJQXTTbjfTBerSfEI3XKY0ylJLkiep
+	 iI3VdA7G4/pqg==
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+To: =?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>
+Cc: Denis Yakovlev <mfthesun@vivaldi.net>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] platform/x86: hp-bioscfg: allocate password data before publishing
-Date: Sat, 12 Dec 2026 15:40:02 +0800
-Message-ID: <20261212074003.3136197-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
+Date: Sat, 12 Dec 2026 10:43:13 +0300
+Message-ID: <20261212074313.173820-1-mfthesun@vivaldi.net>
+In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
+References: <20261210184549.20798-1-mfthesun@vivaldi.net> <20261211201436.79072-1-mfthesun@vivaldi.net> <20261211223404.113450-1-mfthesun@vivaldi.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -56,131 +77,23 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26931d9dd03a1kunmc066940510bd22
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSE1CVk1CGh5NHhoZS0wZH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=SUWS/AEg3qWyEeD2JNDnZSofho33ReQM4WLRTEn47m0Wh0Aiis2RUolrSnbcGGmOb/h3Bk1coCoo0PCPs4SETUDDLkFq5lRLAKxIVHjTst6rLJniOe5ppUkegmBG76bbiiyxi7w7eL0irI7mux0PLMuCTB+JlSyxKp0exvfZZNk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=cqYBKpIhgMqzrQTlcvqCsm4J6KzIQu+U1vTw0NFjNYk=;
-	h=date:mime-version:subject:message-id:from;
 
-hp_init() publishes the string, integer, enumeration and ordered-list
-attributes to sysfs before the password attributes are populated.  The
-current_value store callback of a published attribute calls
-hp_set_attribute(), which dereferences bioscfg_drv.password_data in
-hp_get_password_instance_for_type(); the same store callback then calls
-hp_clear_all_credentials(), which dereferences the same pointer.
+Hi Eren,
 
-hp_alloc_password_data() runs after the other attribute types, outside
-the mutex taken by hp_init_bios_attributes(), and sets
-bioscfg_drv.password_instances_count before assigning
-bioscfg_drv.password_data.  A write that lands between the two
-assignments iterates over a non-zero instance count with a NULL
-password_data pointer and crashes in strcmp():
+A short update on the \GFNS placement.
 
-  BUG: KASAN: null-ptr-deref in strcmp+0x21/0x60
-  Read of size 1 at addr 0000000000000000 by task sh/77
+I tested the direct ACPI \GFNS interface on DRA-XX using the existing
+honor-fmi driver, changing only the DMI match for the test. Both channels
+worked: fan1_input reported 1560 RPM and fan2_input 1320 RPM.
 
-  Call Trace:
-   <TASK>
-   strcmp+0x21/0x60
-   hp_get_password_instance_for_type+0x5d/0x90 [hp_bioscfg]
-   hp_set_attribute+0x32/0x140 [hp_bioscfg]
-   current_value_store+0xfc/0x1c0 [hp_bioscfg]
-   kernfs_fop_write_iter+0x1d7/0x280
-   vfs_write+0x602/0x7d0
-   ksys_write+0xc9/0x160
-   do_syscall_64+0x116/0x5f0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+I have therefore moved my fan patch for the upcoming v4 to
+drivers/hwmon/honor-fmi.c. It now adds DRA-XX to the existing DMI table
+and preserves the honor_fmi chip name. No HWMI wrapper and no competing
+huawei_wmi hwmon device are introduced. This also removes the temporary
+channel-mask probing issue from my previous implementation.
 
-On a kernel without KASAN the same access is a NULL pointer dereference
-oops.
+Your MateBook 16 result suggests that additional models can be added to
+the same driver after testing. A test there would still be very useful.
 
-Allocate the password data before the first hp_init_bios_attributes()
-call and drop the HPWMI_PASSWORD_TYPE case from
-hp_alloc_attributes_data() so the data is not allocated twice.  On
-allocation failure, unwind through the existing
-err_release_attributes_data path.
-
-That path calls hp_exit_sure_start_attributes(), which passed
-bioscfg_drv.sure_start_attr_kobj to sysfs_remove_group() without a NULL
-check.  At that point the kobject is still NULL and sysfs_remove_group()
-dereferences kobj->sd.  Guard it the way
-hp_exit_secure_platform_attributes() already does; this also covers the
-pre-existing error path taken when kset_create_and_add("authentication")
-fails.
-
-Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
-Fixes: 63e8f906e94e ("platform/x86: hp-bioscfg: surestart-attributes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on Linux v7.3 (KASAN + LOCKDEP) as an out-of-tree build of the
-v7.3 sources, verbatim.  The natural race window is a single kzalloc()
-inside hp_alloc_password_data(); the runs below widen it, using a kprobe
-module that stalls inside that allocation, and an ACPI table providing
-the HP WMI GUIDs so that module load reaches the point where attributes
-are published.  With the unpatched driver, a concurrent write to a
-published current_value attribute during module load crashed the kernel
-in strcmp() via hp_get_password_instance_for_type() on every run (3/3);
-with this patch applied, the same setup runs clean (no KASAN report, no
-oops).  On torvalds/master e844957d87c0 the patch applies with git am
-and passes checkpatch --strict; it was not runtime-tested there (the
-runtime evidence was gathered on v7.3, c03c1a14507d; b83b037f934e and
-e844957d87c0 carry identical blobs for the touched files).  A
-reproducer is available privately on request.
-
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.c              | 7 ++++---
- drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c | 5 +++--
- 2 files changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-index 8b24e52653d0..268abf0e3d75 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-@@ -389,9 +389,6 @@ static int hp_alloc_attributes_data(int attr_type)
- 	case HPWMI_ORDERED_LIST_TYPE:
- 		return hp_alloc_ordered_list_data();
- 
--	case HPWMI_PASSWORD_TYPE:
--		return hp_alloc_password_data();
--
- 	default:
- 		return 0;
- 	}
-@@ -1088,6 +1085,10 @@ static int __init hp_init(void)
- 	if (ret)
- 		pr_debug("Failed to create sysfs level attributes\n");
- 
-+	ret = hp_alloc_password_data();
-+	if (ret)
-+		goto err_release_attributes_data;
-+
- 	ret = hp_init_bios_attributes(HPWMI_STRING_TYPE, HP_WMI_BIOS_STRING_GUID);
- 	if (ret)
- 		pr_debug("Failed to populate string type attributes\n");
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
-index d689ee844be2..b944c85e46d4 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
-@@ -119,8 +119,9 @@ static const struct attribute_group sure_start_attr_group = {
- 
- void hp_exit_sure_start_attributes(void)
- {
--	sysfs_remove_group(bioscfg_drv.sure_start_attr_kobj,
--			   &sure_start_attr_group);
-+	if (bioscfg_drv.sure_start_attr_kobj)
-+		sysfs_remove_group(bioscfg_drv.sure_start_attr_kobj,
-+				   &sure_start_attr_group);
- }
- 
- int hp_populate_sure_start_data(struct kobject *attr_name_kobj)
--- 
-2.43.0
-
+Thanks,
+Denis
