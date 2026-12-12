@@ -1,69 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.44.14.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099314;
-	b=egmo4cA5l6Np2IbWRxoplbOFHWsyegesJrct+GLbwyKPGsBGS6vtSS+e+6SQSeyyH7c/
-	 OB+Xx/w3tQeDiivsy6xjYm4JwXyWSXF8pDtnfCg9ZzIkRpBi8Yeh6TnHrIxhWMcJsuCQP
-	 a34FlLMdvfT7XL/A7cYvlcHsmb16Jc+HzZyKsRV+5PnZ1es/ZrOyjtydjUaRit8AUSIAr
-	 wK+DAXQ7RbXe1wJWn5g2acOTOh3HdjEtZRcDyxEdCQ58ybZ3Tih1kc8025I0+aGcWb3rG
-	 vblMBbZkdDNOinh1SD2N6JHXuRzITwdvTUvOYq0GjxxoaH/PZwdrZ8aYHYdcysmZr7A==
+	t=1797099393;
+	b=aVb6QsU91jwpo2tjWFZyBaxZUouZdib2Co1NGtbzr+Xe0wu10M+mIhhP95E4uR74wZKo
+	 8rZpEkuYUUW1c09Scblb62zFqGsCpTPECwJ4ofFOn0E1z/EUmsl9opxhKUNVHdJ9DbXOx
+	 y24czjBUhsEjZq/WIxerY4wdVettk4AsgHNpQ55NS2jCj7vbNv3drE3oemn+LbwbjUgJd
+	 SxQkZFNBkDRAZ53FD9O7lpn8XOI9PuSFSqAVzGn2N/blfLrbCqFokk1cQjWcRU1JyA0OI
+	 xerVvf0moCH6efvF0N+R4xe83+RzRNGDze8CFGWNzCnNwL+QIIhZ5LJtbfTceRr403g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099314;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zSSCJw+kYraMZ1eIcWnUi8Dm1qPn432CiPXw2SuYAwA=;
-	b=g/oIREFoCnhvEVb7M3/DKF+1Awls9mJH8FcB8iUOkjLXgERTX/ZobpFAjPYJNMwXxJtz
-	 Ut7cLtgF5LcXeNiJ40q0a6MNv1eUy8MYIMyuJDAV7Y8I8OoezkKzgv+ruU+kvb/FtRSRQ
-	 xrq6bkTRWVPf/j7IoCt1kU2US7jFSGDpp5VDSC4zas6RTaAz15SROdpTFPzrHWPLvyuhO
-	 exkcdgasxpvmK5kmFs3BuA63cDPiqqfaKLOGoKQgYywwNkiLP/scIOAk8tCNF56dG3cqG
-	 taFSnAioXP6nslag68n5WzTL/sdjrCyGOOLbmGZUO3JF52Z2EdUBVYLn+/PKfQaXALw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099393;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=pyCoWY3SripcPHMib6JRjmjn/WEK2amNVDEgiyeDq7k=;
+	b=0wzEva1A7qe4aDujtegCu+KLl3gt3Wt2YAqFWPhztTVedLdWfDT+hkaA/YASf02w4TTT
+	 XIPT/Vh//Qzm4zY3bXGZNhgOcT06nCjTokQw431WiJVpZSOCZ4uZCUSOYRAwOmQMgcU0t
+	 X+nCkoBIMksfodztxt4XWjqFGJJJsJNTwnhelf7VtkdzKweAJ21V06igKiOcNysC51i4b
+	 eG/T1JOkkgca+ncIA/e8Jj4XfNlNMoLk9ENKiShcukRNg6oC1DftuiUeFSEmdT05U3TEA
+	 YIE9rNK9BLBOYa0qirsmOC8M5rGJhh2oosd9ujwFlG7ynzc5VZMQx+EHfqcSrJF2aBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mfthesun.ru;
-	spf=pass smtp.mailfrom=mfthesun.ru;
-	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=arensGtk;
-	arc=none smtp.remote-ip=31.44.14.20
-Received: from forward504d.mail.yandex.net (forward504d.mail.yandex.net [31.44.14.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=O41iuMMY;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D51606A31A;
-	Sat, 12 Dec 2026 18:15:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59D51606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D8F606A31A
+	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 18:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89D8F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=arensGtk
-Received: from mail-nwsmtp-smtp-production-main-94 (mail-nwsmtp-smtp-production-main-94.yp-c.yandex.net)
-	by forward504d.mail.yandex.net (postfix) with ESMTPS id 943C31003AE;
-	Sat, 12 Dec 2026 21:15:03 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-94 with ESMTPSA id 0FarG8br68c0-5rqyaDbC;
-	Sat, 12 Dec 2026 21:15:02 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
-	t=1797099302; bh=zSSCJw+kYraMZ1eIcWnUi8Dm1qPn432CiPXw2SuYAwA=;
-	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=arensGtkMZiMa8Qzr3l98XpVlfy8i05tztaPJvFrJsVy3TqD8HTQxTiOiazAmrmvi
-	 WWr0m9qW+bVgPNHQ0sXSsLxpGmRHtoqFEUqgo/GZ270e1sK44LwgYeETQfqKpiQhrD
-	 vNyZWiqraQHbHk9ACBjHSzwjO/g0/eLpGB2Jdzy0=
-Authentication-Results: mail-nwsmtp-smtp-production-main-94; dkim=pass header.i=@mfthesun.ru
-From: Denis Yakovlev <denis@mfthesun.ru>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	Nikita Dubrovskih <testname142@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v7 2/4] platform/x86: huawei-wmi: add keyboard backlight LED and timeout
-Date: Sat, 12 Dec 2026 21:08:41 +0300
-Message-ID: <20261212180843.352993-3-denis@mfthesun.ru>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212180843.352993-1-denis@mfthesun.ru>
-References: <20261212180843.352993-1-denis@mfthesun.ru>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=O41iuMMY
+Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
+	by cmsmtp with ESMTPS
+	id cOjSxxOTnAR1icRe5xDsR8; Sat, 12 Dec 2026 18:16:33 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cRe4x3dHiXduOcRe4xmdLm; Sat, 12 Dec 2026 18:16:32 +0000
+X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b1d8f80
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=wcMQMrKKAAAA:8
+ a=_jlGtV7tAAAA:8 a=RxmT2v4-Q7kXlxXSbQoA:9 a=QEXdDO2ut3YA:10
+ a=ruBZECXodCprBXHM8TkG:22 a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=pyCoWY3SripcPHMib6JRjmjn/WEK2amNVDEgiyeDq7k=; b=O41iuMMYsdL+
+	p3af6Y7X3lZwiNJV1AfjUEHTwTA14YfEMqZxmuzypuzDBZ2/LMGq2jqQ/NW1Fpzon0Esd0+Q94gcz
+	tNhpzM4EBe29WUBjd9zSLDwde/SurnKfA9uBn2xiJsIDdUvpcgPtFO5NjLgNNgHQ9lh2P8LhvwoU5
+	1SAqo7ajNEyj9l74Kh3FFN1BHW7H7qEcRwKMN52qIReCvFMv4rpMDyouMDDtuhX2vsKDSNfBlugAb
+	eECTHdqWO4C04VjpEA+NsWo2gQYnV5vAs/ckXj7aLPQdQO08oVdpBNIs8gmeWXXYvMiVU84ByYwQM
+	8yhHQAUlfl88ll1964N5gQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:50572)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcRe4-00000001f73-141O;
+	Sat, 12 Dec 2026 23:46:32 +0530
+Message-ID: <6b7724cf-c30a-4c65-8478-78118da5a2fc@roeck-us.net>
+Date: Sat, 12 Dec 2026 10:16:31 -0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -73,398 +76,109 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 4/4] hwmon: honor-fmi: add DRA-XX fan support
+To: Denis Yakovlev <denis@mfthesun.ru>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+ =?UTF-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>,
+ Fuwei Xie <12313607@mail.sustech.edu.cn>,
+ Nikita Dubrovskih <testname142@gmail.com>,
+ platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Denis Yakovlev <mfthesun@vivaldi.net>
+References: <20261212170447.339840-1-denis@mfthesun.ru>
+ <20261212170447.339840-5-denis@mfthesun.ru>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261212170447.339840-5-denis@mfthesun.ru>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcRe4-00000001f73-141O
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:50572
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 20
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfCY1RCTi1/nXo7zSulPkpCIAR6U3gsT7tbs1vN84/X7etFMnhuewl2GCCjWvyNXQbn97xIU4jU49VJziQNvb+nFKtLPkP6GgPVqIN9gifnin442zl6vx
+ 3oD80cHGZ9v5qU60Z7Nez2L3Y1wFce4rVfmT19/mfQH7GsQYrBCFuRSEv7AuaROHNU41W+fPGAk+k4UB0sdgivQmVJfytsYPTfcqYx4Bt+ZRn6URcJZUZmAG
 
-From: Denis Yakovlev <mfthesun@vivaldi.net>
+On 12/12/26 09:04, Denis Yakovlev wrote:
+> From: Denis Yakovlev <mfthesun@vivaldi.net>
+> 
+> The HONOR MagicBook Pro 16 (DRA-XX) provides the same direct ACPI \GFNS
+> interface as the FMI-XX. Fan index is passed in byte 2 and RPM is returned
+> as a little-endian 16-bit value.
+> 
+> Extend the existing honor-fmi driver and its DMI table instead of adding
+> a second hwmon implementation to drivers/platform/x86/huawei-wmi.c. This
+> keeps fan monitoring in drivers/hwmon/ and preserves the honor_fmi chip
+> name without introducing a competing userspace ABI.
+> 
+> Tested on HONOR MagicBook Pro 16 DRA-XX (fan1_input and fan2_input).
+> 
+> Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
 
-HONOR MagicBook laptops such as the MagicBook Pro 16 (2024, DRA-XX)
-control keyboard backlight via the HWMI methods \GKBM (0x1306), \SKBM
-(0x1406), \GKBT (0x1206) and \SKBT (0x1106), and emit WMI events
-0x2b1-0x2b4 when Fn+Space cycles modes (off, low, high, auto).
+Since this was sent as part of a platform patch series and not
+separately, I assume you want to have it applied together with
+that series and not as part of a hwmon subsystem patch. There are no
+other patches pending for that driver, so that is ok with me.
 
-Register a platform::kbd_backlight LED class device with max_brightness=2
-(0=off, 1=low, 2=high) using LED_BRIGHT_HW_CHANGED when \GKBM/\SKBM
-are present and report a known mode, and expose stop_timeout when
-\GKBT/\SKBT are present.
+Acked-by: Guenter Roeck <linux@roeck-us.net>
 
-Raw EC modes, including AUTO, are preserved across suspend/resume using
-driver PM callbacks. The stop_timeout ABI accepts decimal values with
-s/m/h/d suffixes and reads back in seconds with an s suffix.
-
-Tested on HONOR MagicBook Pro 16 DRA-XX.
-
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
----
- .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
- drivers/platform/x86/huawei-wmi.c             | 280 +++++++++++++++++-
- 2 files changed, 284 insertions(+), 8 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-
-diff --git a/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-new file mode 100644
-index 000000000..11757daa7
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-@@ -0,0 +1,12 @@
-+What:		/sys/class/leds/platform::kbd_backlight/stop_timeout
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	platform-driver-x86@vger.kernel.org
-+Description:
-+		Read/write keyboard backlight auto-off timeout, provided by
-+		the huawei-wmi driver. Accepted values are 0..65535 seconds,
-+		with an optional suffix: 's' (seconds), 'm' (minutes),
-+		'h' (hours), or 'd' (days). Values are parsed in decimal.
-+		Writing 0 or 0s disables automatic turn-off. Reading returns
-+		the timeout in seconds followed by 's' (for example, "30s").
-+		Exposed only when the ACPI \GKBT and \SKBT methods are present.
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 6671bdca1..2305d8b5a 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -39,6 +39,10 @@ enum {
- 	FN_LOCK_GET			= 0x00000604, /* \GFRS */
- 	FN_LOCK_SET			= 0x00000704, /* \SFRS */
- 	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
-+	KBDLIGHT_TIMEOUT_SET		= 0x00001106, /* \SKBT */
-+	KBDLIGHT_TIMEOUT_GET		= 0x00001206, /* \GKBT */
-+	KBDLIGHT_MODE_GET		= 0x00001306, /* \GKBM */
-+	KBDLIGHT_MODE_SET		= 0x00001406, /* \SKBM */
- };
- 
- union hwmi_arg {
-@@ -65,6 +69,8 @@ struct huawei_wmi {
- 
- 	struct huawei_wmi_debug debug;
- 	struct led_classdev cdev;
-+	struct led_classdev kbd_cdev;
-+	bool kbd_available;
- 	struct device *dev;
- 
- 	struct mutex wmi_lock;
-@@ -94,6 +100,11 @@ static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
- 	/* Touchpad disabled by the EC, see 0x283 */
- 	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
-+	/* Keyboard backlight mode changed by the EC (Fn+Space) */
-+	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
-+	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
-+	{ KE_IGNORE, 0x2b3, { KEY_KBDILLUMTOGGLE } },
-+	{ KE_IGNORE, 0x2b4, { KEY_KBDILLUMTOGGLE } },
- 	// Ignore Ambient Light Sensoring
- 	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
- 	{ KE_END,	 0 }
-@@ -311,6 +322,236 @@ static int huawei_wmi_micmute_led_set(struct led_classdev *led_cdev,
- 	}
- }
- 
-+#define HWMI_KBD_MODE_OFF	0x02
-+#define HWMI_KBD_MODE_LOW	0x03
-+#define HWMI_KBD_MODE_HIGH	0x04
-+#define HWMI_KBD_MODE_AUTO	0x10
-+
-+static int huawei_wmi_kbd_mode_to_brightness(u8 mode)
-+{
-+	switch (mode) {
-+	case HWMI_KBD_MODE_OFF:
-+		return 0;
-+	case HWMI_KBD_MODE_LOW:
-+	case HWMI_KBD_MODE_AUTO:
-+		return 1;
-+	case HWMI_KBD_MODE_HIGH:
-+		return 2;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int huawei_wmi_kbd_mode_get(u8 *mode)
-+{
-+	u8 ret[0x100] = { 0 };
-+	int err;
-+
-+	err = huawei_wmi_cmd(KBDLIGHT_MODE_GET, ret, sizeof(ret));
-+	if (err)
-+		return err;
-+
-+	*mode = ret[1];
-+	return 0;
-+}
-+
-+static int huawei_wmi_kbd_mode_set(u8 mode)
-+{
-+	union hwmi_arg arg;
-+
-+	arg.cmd = KBDLIGHT_MODE_SET;
-+	arg.args[2] = mode;
-+	return huawei_wmi_cmd(arg.cmd, NULL, 0);
-+}
-+
-+static enum led_brightness huawei_wmi_kbd_led_get(struct led_classdev *led_cdev)
-+{
-+	u8 mode;
-+	int b;
-+
-+	if (huawei_wmi_kbd_mode_get(&mode))
-+		return 0;
-+
-+	b = huawei_wmi_kbd_mode_to_brightness(mode);
-+	return b < 0 ? 0 : b;
-+}
-+
-+static int huawei_wmi_kbd_led_set(struct led_classdev *led_cdev,
-+				  enum led_brightness brightness)
-+{
-+	static const u8 modes[] = {
-+		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW, HWMI_KBD_MODE_HIGH,
-+	};
-+
-+	if (brightness >= ARRAY_SIZE(modes))
-+		return -EINVAL;
-+
-+	return huawei_wmi_kbd_mode_set(modes[brightness]);
-+}
-+
-+static int huawei_wmi_kbd_timeout_get(u16 *seconds)
-+{
-+	u8 ret[0x100] = { 0 };
-+	int err;
-+
-+	err = huawei_wmi_cmd(KBDLIGHT_TIMEOUT_GET, ret, sizeof(ret));
-+	if (err)
-+		return err;
-+
-+	*seconds = ret[1] | (ret[2] << 8);
-+	return 0;
-+}
-+
-+static int huawei_wmi_kbd_timeout_set(u16 seconds)
-+{
-+	union hwmi_arg arg;
-+
-+	arg.cmd = KBDLIGHT_TIMEOUT_SET;
-+	arg.args[2] = seconds & 0xff;
-+	arg.args[3] = (seconds >> 8) & 0xff;
-+	return huawei_wmi_cmd(arg.cmd, NULL, 0);
-+}
-+
-+static ssize_t stop_timeout_show(struct device *dev,
-+				 struct device_attribute *attr, char *buf)
-+{
-+	u16 seconds = 0;
-+	int err;
-+
-+	err = huawei_wmi_kbd_timeout_get(&seconds);
-+	if (err)
-+		return err;
-+
-+	return sysfs_emit(buf, "%us\n", seconds);
-+}
-+
-+static ssize_t stop_timeout_store(struct device *dev,
-+				  struct device_attribute *attr,
-+				  const char *buf, size_t count)
-+{
-+	u32 multiplier = 1;
-+	u32 seconds = 0;
-+	size_t len = count;
-+	u32 max;
-+	int err;
-+	size_t i;
-+
-+	if (len && buf[len - 1] == '\n')
-+		len--;
-+
-+	if (len) {
-+		switch (buf[len - 1]) {
-+		case 's':
-+			len--;
-+			break;
-+		case 'm':
-+			multiplier = 60;
-+			len--;
-+			break;
-+		case 'h':
-+			multiplier = 3600;
-+			len--;
-+			break;
-+		case 'd':
-+			multiplier = 86400;
-+			len--;
-+			break;
-+		}
-+	}
-+
-+	if (!len)
-+		return -EINVAL;
-+
-+	max = U16_MAX / multiplier;
-+	for (i = 0; i < len; i++) {
-+		u32 digit;
-+
-+		if (buf[i] < '0' || buf[i] > '9')
-+			return -EINVAL;
-+
-+		digit = buf[i] - '0';
-+		if (seconds > max / 10 ||
-+		    (seconds == max / 10 && digit > max % 10))
-+			return -ERANGE;
-+		seconds = seconds * 10 + digit;
-+	}
-+
-+	err = huawei_wmi_kbd_timeout_set(seconds * multiplier);
-+	if (err)
-+		return err;
-+
-+	return count;
-+}
-+
-+static DEVICE_ATTR_RW(stop_timeout);
-+
-+static umode_t huawei_wmi_kbd_attr_is_visible(struct kobject *kobj,
-+					      struct attribute *attr, int n)
-+{
-+	if (!acpi_has_method(NULL, "\\GKBT") || !acpi_has_method(NULL, "\\SKBT"))
-+		return 0;
-+
-+	return attr->mode;
-+}
-+
-+static struct attribute *huawei_wmi_kbd_attrs[] = {
-+	&dev_attr_stop_timeout.attr,
-+	NULL
-+};
-+
-+static const struct attribute_group huawei_wmi_kbd_group = {
-+	.is_visible = huawei_wmi_kbd_attr_is_visible,
-+	.attrs = huawei_wmi_kbd_attrs,
-+};
-+
-+static const struct attribute_group *huawei_wmi_kbd_groups[] = {
-+	&huawei_wmi_kbd_group,
-+	NULL
-+};
-+
-+static void huawei_wmi_kbd_led_setup(struct device *dev)
-+{
-+	struct huawei_wmi *huawei = dev_get_drvdata(dev);
-+	u8 mode = 0;
-+	int err;
-+
-+	huawei->kbd_available = false;
-+
-+	if (!acpi_has_method(NULL, "\\GKBM") || !acpi_has_method(NULL, "\\SKBM"))
-+		return;
-+
-+	err = huawei_wmi_kbd_mode_get(&mode);
-+	if (err || huawei_wmi_kbd_mode_to_brightness(mode) < 0)
-+		return;
-+	huawei->kbd_cdev.name = "platform::kbd_backlight";
-+	huawei->kbd_cdev.max_brightness = 2;
-+	huawei->kbd_cdev.brightness_set_blocking = huawei_wmi_kbd_led_set;
-+	huawei->kbd_cdev.brightness_get = huawei_wmi_kbd_led_get;
-+	huawei->kbd_cdev.flags = LED_BRIGHT_HW_CHANGED | LED_CORE_SUSPENDRESUME;
-+	huawei->kbd_cdev.groups = huawei_wmi_kbd_groups;
-+
-+	if (!devm_led_classdev_register(dev, &huawei->kbd_cdev))
-+		huawei->kbd_available = true;
-+}
-+
-+static void huawei_wmi_kbd_led_notify(int code)
-+{
-+	static const u8 modes[] = {
-+		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW,
-+		HWMI_KBD_MODE_HIGH, HWMI_KBD_MODE_AUTO,
-+	};
-+	int b;
-+
-+	if (!huawei_wmi || !huawei_wmi->kbd_available)
-+		return;
-+
-+	b = huawei_wmi_kbd_mode_to_brightness(modes[code - 0x2b1]);
-+	if (b < 0)
-+		return;
-+
-+	led_classdev_notify_brightness_hw_changed(&huawei_wmi->kbd_cdev, b);
-+}
-+
- static void huawei_wmi_leds_setup(struct device *dev)
- {
- 	struct huawei_wmi *huawei = dev_get_drvdata(dev);
-@@ -827,6 +1068,9 @@ static void huawei_wmi_process_key(struct input_dev *idev, int code)
- 		kfree(response.pointer);
- 	}
- 
-+	if (code >= 0x2b1 && code <= 0x2b4)
-+		huawei_wmi_kbd_led_notify(code);
-+
- 	key = sparse_keymap_entry_from_scancode(idev, code);
- 	if (!key) {
- 		dev_info(&idev->dev, "Unknown key pressed, code: 0x%04x\n", code);
-@@ -902,28 +1146,46 @@ static int huawei_wmi_probe(struct platform_device *pdev)
- 	platform_set_drvdata(pdev, huawei_wmi);
- 	huawei_wmi->dev = &pdev->dev;
- 
-+	if (wmi_has_guid(HWMI_METHOD_GUID)) {
-+		mutex_init(&huawei_wmi->wmi_lock);
-+
-+		huawei_wmi_leds_setup(&pdev->dev);
-+		huawei_wmi_kbd_led_setup(&pdev->dev);
-+		huawei_wmi_fn_lock_setup(&pdev->dev);
-+		huawei_wmi_battery_setup(&pdev->dev);
-+		huawei_wmi_debugfs_setup(&pdev->dev);
-+	}
-+
- 	while (*guid->guid_string) {
- 		if (wmi_has_guid(guid->guid_string)) {
- 			err = huawei_wmi_input_setup(&pdev->dev, guid->guid_string);
- 			if (err) {
- 				dev_err(&pdev->dev, "Failed to setup input on %s\n", guid->guid_string);
--				return err;
-+				goto err_input;
- 			}
- 		}
- 
- 		guid++;
- 	}
- 
--	if (wmi_has_guid(HWMI_METHOD_GUID)) {
--		mutex_init(&huawei_wmi->wmi_lock);
-+	return 0;
- 
--		huawei_wmi_leds_setup(&pdev->dev);
--		huawei_wmi_fn_lock_setup(&pdev->dev);
--		huawei_wmi_battery_setup(&pdev->dev);
--		huawei_wmi_debugfs_setup(&pdev->dev);
-+err_input:
-+	while (guid > huawei_wmi_events_id_table) {
-+		guid--;
-+		if (wmi_has_guid(guid->guid_string))
-+			huawei_wmi_input_exit(&pdev->dev, guid->guid_string);
- 	}
- 
--	return 0;
-+	huawei_wmi->kbd_available = false;
-+
-+	if (wmi_has_guid(HWMI_METHOD_GUID)) {
-+		huawei_wmi_debugfs_exit(&pdev->dev);
-+		huawei_wmi_battery_exit(&pdev->dev);
-+		huawei_wmi_fn_lock_exit(&pdev->dev);
-+	}
-+
-+	return err;
- }
- 
- static void huawei_wmi_remove(struct platform_device *pdev)
-@@ -937,6 +1199,8 @@ static void huawei_wmi_remove(struct platform_device *pdev)
- 		guid++;
- 	}
- 
-+	huawei_wmi->kbd_available = false;
-+
- 	if (wmi_has_guid(HWMI_METHOD_GUID)) {
- 		huawei_wmi_debugfs_exit(&pdev->dev);
- 		huawei_wmi_battery_exit(&pdev->dev);
--- 
-2.53.0
+Guenter
 
