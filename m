@@ -1,64 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797100042;
-	b=SVkAR7OGezN3Gpgg6eUdtmUoljr79pICy+/MHQ0v8PnLojibALwwmhxR4yWEOSQOmy23
-	 MIvtnMpuhgXBtEZ4WWChrcSF9xVsVfhCCZn0mCgPhDK05+lfoxYFSme9ybIgU+k0A13q+
-	 VSjguvno5zvPNAJRSwA2v1L0y774ByW4uAcnWH3HnzNWRJztHHTwtYinDj8b7AqsXWEvd
-	 STw/afbE3NAUVJT47VV6i2F2P7dfQUl3rzUzja8I62ItKy33FNli56FWBgNpeUh5x0gvX
-	 lG0XWlqKx9VdJZl5AbFsQLJConmAfQ7lIfsoYkhhiAE7qNn00dcWrPMpL3GnnEiZZJw==
+	t=1797101817;
+	b=rxfJ92OcyT3b08Nc2ZlVaQtxEiGylgBa9K2m43mirSgRbhY8joGcWG46GJeL5PbHWh27
+	 N4HMe0zcrhFxW3nIIyF5idvTsUQ9+o/pMCURMFfet1MerXioJb5qkZRT9L6UOcmdc0Z9T
+	 L9WzcNkLhg50W2sJ61TM3jwUoq1MPBDXeJAG0OJEEVDSWUuaG67HhFNFrH2J6Pbh3nDdN
+	 zpRC/3DSNAVaRGwYcNETVt54U6idDzmrEF+9GFEOkBOIlcnTQouhnz9J7c+PNmKlHnBpf
+	 Ju1ezdfU8NEtvF0Rxs0jvZ9K3m3adud74tQllsy6NHOH+92HMb1mqpy7TfHa1uVyp9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797100042;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Message-ID:In-Reply-To:
-	 References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Correlation-ID;
-	bh=7v0CilhftzdqQhBTBuKRar+qx9Oz0NYf7OpdO+PlTnI=;
-	b=gDZ8u1kk/agBHye16JAzi/MZecF+hCmENvS1CRSwuD34fwGq/pNLrtOELOEv+1FXz7bx
-	 tAouGUtjR+1YpnsOUMwIAaWQ0wqHteg7pC+VE1Q0LwAPlpEVRitmoQYACxe7vpj2Il1BE
-	 V8lcDhprOoKqxrKNk32rdApNYuNGBc+MlkIAK0OZ7+b+W7+nlyzbH4ZPFA1jGjBZe0QjF
-	 6NBrJWze7nxIWfuYN3mUfi/+xjhjMk2Fag05EGawsro1Y1Dhe2HIiPkC5keHhDXy8ZYF2
-	 lx1scmuLx9INNXQyLjrPkzxE3n6YyycEAdpomKpG6MIZQRIY+k+F9lPrnYicSGvHxIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797101817;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7w1r3pESGTxN+D3RpQfQrRiaq1jnEeJ4IAj1TMzC23Y=;
+	b=LG9lg9jokERg1nOED7IwwCcI9nQGKEYVquC/BZ2XyTz+HIkAJ4PBsC9pv+vcJO2OiLcY
+	 1ZaBAF4EZaniB8r5FJtNfpUfRDTRfuGd0FiYWlY6o/YIHEL3sktuXoCZ17b9bqJWZOfvc
+	 U7gDbgcvhuBcrvUo/C/aFMuZlfW0S3WZldGFUXfNFzgatKYljcDymiHsvyL4jmZ0Aj1kA
+	 Sw38IWjRYGG6VmTwrRK3bRPMeHIWzvJqkjKabOrddz7AIuWQuPxnuDLNnBloXU7JscF5l
+	 gdP6CakDiN60owZCKXao3E/MQrNATSlCI4+o9q+G/ZhHKpQGbrPiKa8oxQJ8tMFCRiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BSzeVPeU;
-	arc=none smtp.remote-ip=95.215.58.134
-Received: from mta1.migadu.com (out-134.mta1.migadu.com [95.215.58.134])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mTIT6Hea;
+	arc=none smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD915606A31A
-	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 18:27:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD915606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A994606A31A
+	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 18:56:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A994606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BSzeVPeU
-X-Envelope-To: platform-driver-x86@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7v0CilhftzdqQhBTBuKRar+qx9Oz0NYf7OpdO+PlTnI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797100038; v=1; x=1797704838;
- b=BSzeVPeUS5EjTyQcaDp/R8EGPO5cgExxvcOjs+Fi+uGEn/LHekrXK54OYcYxOfObF2dZc++p
- KgHPlQlPQFr2tH0rZEjrLlCisAnuOU53ORirKM4zWROKm3dyfDIQ3ymIrYkz0jNDd/dNYKN44Ut
- REHjOg0rBRC7/Xm32h25zQQQ=
-X-Envelope-To: platform-driver-x86@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b5c872f744ca9bbd;
-	Sat, 12 Dec 2026 18:27:18 +0000
-X-Mizu-Trace-ID: b5c872f744ca9bbd
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 12 Dec 2026 19:27:18 +0100
-From: Denis Benato <denis.benato@linux.dev>
-To: Fedor Rodichev <fedorrodicev@gmail.com>
-Cc: Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D . Jones" <luke@ljones.dev>, Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-ID: <b0df2b82-581f-4943-8c4a-360ffbc6e54b@linux.dev>
-In-Reply-To: <20261212182323.894024-1-fedorrodicev@gmail.com>
-References: <20261212182323.894024-1-fedorrodicev@gmail.com>
-Subject: Re: [PATCH] platform/asus: asus-armoury: add power limits quirk for
- FX707VV
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mTIT6Hea
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c39cf38c31so1301830e87.3
+        for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 10:56:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797101816; x=1797706616; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7w1r3pESGTxN+D3RpQfQrRiaq1jnEeJ4IAj1TMzC23Y=;
+        b=mTIT6Hea6FHrkF9g1RL+nQGvwbFTIHrnpo6d/o1odk12jnKDEPvPt/r3nkwyfLKQLi
+         bYYArJVlj5KvVMaKFdy24Gxy6Q+2fb/Luy9iGohYOm0NVxOjwvsPs8+00qekpKKa6Vds
+         69C8CQmH6vaXOHXXrKlQmWGmx3o96ObOO1EpeCDA1SO7V4NnykBDcFnScjTqnbna64D7
+         XB7J397i8bcQoG/iEwcvhXTXcQrch0xCA4nUSCLwbrULpAshZuWJLe24dqhWAOkm1wd7
+         2Yz4WswzY4uP2DdN5OXXdoyVEvBvWxyTA3zV9BzKXIocAGFPMlJsVbi54hF9g7qplaUG
+         90hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797101816; x=1797706616;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7w1r3pESGTxN+D3RpQfQrRiaq1jnEeJ4IAj1TMzC23Y=;
+        b=zRNX4j5e8R5Vj88prOcI+FazAytfPGKwBPwRAP0n8goCGE2HcQUID6tm5QgBc3HeRO
+         9n0X8iux3B/qoKhvqoFWcr1BGVbBeZ5gbJ4laKrEbme9qB3iFayLfW1uDyGGONviYojw
+         xXSIMIZJNb6RhssUnVtyMqIuqcnrZF4yWFeT7QOQtuX7JeqQvB0snneJ22e6Ks0GjUDD
+         Jg+pRzMyYj6qgG2mL5OB83QRyygaH0iJbHgKXf3pc/nsTlwLeS6DzUkGf6zcDrtjWrS1
+         Jy/q7yXgZX/DfecYWJUx9YOuIEbOCFpPx/tfba3UZRDmawvdgAuaxmpKi8QUkU8F3YMi
+         VmxA==
+X-Gm-Message-State: AB4q+uFEJTkkxgGnY6SS7lpf3PFhYvQfc2ykxQm4VxsJZUWguMAlKtX1
+	ZDA/YhunLb74gRdf3B0RvY+Wn/mATWUgixKQTdteTtaevAKwu2LwwsXM
+X-Gm-Gg: AZFdTZcE3mFabB1hNnVfG6rnj5YCExeRrjISLFddU8medA0I3GCRnxeUJxZJCI9ejAV
+	4cBp0QANzlGfqa0EoE5whsyp5a+QPuULZn9Xw4Dwte//bD1B1kxMe5dGBdV17RaLioQIpH+oXdq
+	auntINJQ/NuEKNBmmy6QjoQpag7qEor37Zb63m7mHt1bG0V9e5DE5+PnQwxVH0eA+oO2yK8IEPF
+	sZ/aK/vd3GdW0IFZwDdNPoCX4S4sHQd51zrdXvjJhGjs0fA+eE3wfOGlj+fE6uO/bAyAziytsdw
+	zz9XWbXJL8JPUQApRRGogp1t1mrDV0Ss442joHhvQKfz1K0TVFN/UnYjQ3O2drhjBDmLg9+u8g/
+	8ZGh8Ow699VkJaNmEHfH2hIVCAxy60Iy7NYQzwF8zh0O9Dt7GEos8ZWHesGPpc/WPoLKlTJi/I6
+	wdWGqFfJlayjUWMYET99FlD3RfdCPqH5rtterTtIqRVzZh885tZ0G+w9obsTtIdafhfw3Ih6LR6
+	y0SwHAeIW0ecqwIuQNXrL5dXiIg2IoCAWYWUsPNgy3tUBxgXS2McU6uK7GWqGS4ABAn0X3WJxiR
+	oYDj2hhAcHZiNXm71AUO98HA0Dc=
+X-Received: by 2002:a05:6512:3e1c:b0:5c3:a37d:8d8a with SMTP id 2adb3069b0e04-5c5160fbbe0mr493512e87.60.1797101815370;
+        Sat, 12 Dec 2026 10:56:55 -0800 (PST)
+Received: from omarchy ([85.143.146.216])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51b012e79sm235718e87.84.2026.12.12.10.56.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 10:56:54 -0800 (PST)
+From: Fedor Rodichev <fedorrodicev@gmail.com>
+To: Daniel Dadap <ddadap@nvidia.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Fedor Rodichev <fedorrodicev@gmail.com>
+Subject: [PATCH] platform/x86: nvidia-wmi-ec-backlight: Restore brightness on resume
+Date: Sat, 12 Dec 2026 21:56:35 +0300
+Message-ID: <20261212185635.909590-1-fedorrodicev@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -68,99 +95,79 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Correlation-ID: <b0df2b82-581f-4943-8c4a-360ffbc6e54b@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-12 dic 2026 19:23:33 Fedor Rodichev <fedorrodicev@gmail.com>:
+On systems using nvidia-wmi-ec-backlight, the Embedded Controller can
+reset the panel backlight level across hibernation (S4) or suspend.
+For example, on an ASUS TUF Gaming F17 FX707VV (BIOS FX707VV.332),
+resuming from hibernation leaves the EC backlight reset to 35 while
+the backlight device still reports the pre-hibernation cached brightness
+(e.g. 90) in sysfs.
 
-> Add a power limits quirk entry for the ASUS TUF Gaming F17 FX707VV
-> (Intel Core i7-13620H, NVIDIA GeForce RTX 4060 Laptop GPU).
->
-> Without this entry the driver logs "No matching power limits found for
-> this system" and reading the PPT and NVIDIA power attributes returns
-> -ENODEV.
->
-> Limits and defaults were read from the ASUS Armoury Crate configuration
-> (ThrottleGear_FX707VV.xml, v1.0.3):
-> - AC: PL1 28-135 W (default 115 W), PL2 28-135 W, NVIDIA Dynamic Boost
-> =C2=A0 5-25 W, NVIDIA Thermal Target 75-87 C
-> - DC: PL1 25-45 W, PL2 35-60 W, NVIDIA Thermal Target 75-87 C
->
-> The issue was diagnosed and this patch was drafted with the help of an
-> AI coding assistant (Gemini); I reviewed and tested the result on
-> hardware (BIOS FX707VV.332, 2025-10-01).
->
+Store the backlight_device pointer in driver data and implement a PM
+resume callback via DEFINE_SIMPLE_DEV_PM_OPS() that calls
+backlight_update_status() to re-apply the cached brightness level to
+the EC on resume/restore.
 
-Reviewed-by: Denis Benato <denis.benato@linux.dev>
+Tested on an ASUS TUF Gaming F17 FX707VV across hibernation (S4): the
+EC backlight is restored from 35 back to the pre-hibernation level (90)
+automatically on resume.
 
-> Signed-off-by: Fedor Rodichev <fedorrodicev@gmail.com>
-> ---
-> drivers/platform/asus/asus-armoury.h | 27 +++++++++++++++++++++++++++
-> 1 file changed, 27 insertions(+)
->
-> diff --git a/drivers/platform/asus/asus-armoury.h b/drivers/platform/asus=
-/asus-armoury.h
-> index 8a14c1a30..12297a647 100644
-> --- a/drivers/platform/asus/asus-armoury.h
-> +++ b/drivers/platform/asus/asus-armoury.h
-> @@ -1227,6 +1227,33 @@ static const struct dmi_system_id power_limits[] =
-=3D {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .requi=
-res_fan_curve =3D true,
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 },
-> =C2=A0=C2=A0=C2=A0 },
-> +=C2=A0=C2=A0 {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .matches =3D {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 DMI_MATCH(D=
-MI_BOARD_NAME, "FX707VV"),
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 },
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .driver_data =3D &(struct power_dat=
-a) {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .ac_data =
-=3D &(struct power_limits) {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl1_spl_min =3D 28,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl1_spl_def =3D 115,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl1_spl_max =3D 135,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl2_sppt_min =3D 28,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl2_sppt_max =3D 135,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .nv_dynamic_boost_min =3D 5,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .nv_dynamic_boost_max =3D 25,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .nv_temp_target_min =3D 75,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .nv_temp_target_max =3D 87,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 },
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .dc_data =
-=3D &(struct power_limits) {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl1_spl_min =3D 25,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl1_spl_max =3D 45,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl2_sppt_min =3D 35,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .ppt_pl2_sppt_max =3D 60,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .nv_temp_target_min =3D 75,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 .nv_temp_target_max =3D 87,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 },
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .requires_f=
-an_curve =3D true,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 },
-> +=C2=A0=C2=A0 },
-> =C2=A0=C2=A0=C2=A0 {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 .matches =3D {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 DMI_MA=
-TCH(DMI_BOARD_NAME, "FX707ZC4"),
-> --
-> 2.56.1
+The issue was diagnosed and this patch was drafted with the help of an
+AI coding assistant (Gemini); I reviewed and tested the result on
+hardware.
+
+Signed-off-by: Fedor Rodichev <fedorrodicev@gmail.com>
+---
+ .../platform/x86/nvidia-wmi-ec-backlight.c    | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/platform/x86/nvidia-wmi-ec-backlight.c b/drivers/platform/x86/nvidia-wmi-ec-backlight.c
+index 674839657..66b5a23fa 100644
+--- a/drivers/platform/x86/nvidia-wmi-ec-backlight.c
++++ b/drivers/platform/x86/nvidia-wmi-ec-backlight.c
+@@ -8,6 +8,7 @@
+ #include <linux/limits.h>
+ #include <linux/module.h>
+ #include <linux/platform_data/x86/nvidia-wmi-ec-backlight.h>
++#include <linux/pm.h>
+ #include <linux/types.h>
+ #include <linux/wmi.h>
+ #include <acpi/video.h>
+@@ -136,9 +137,24 @@ static int nvidia_wmi_ec_backlight_probe(struct wmi_device *wdev, const void *ct
+ 					      &wdev->dev, wdev,
+ 					      &nvidia_wmi_ec_backlight_ops,
+ 					      &props);
+-	return PTR_ERR_OR_ZERO(bdev);
++	if (IS_ERR(bdev))
++		return PTR_ERR(bdev);
++
++	dev_set_drvdata(&wdev->dev, bdev);
++
++	return 0;
+ }
+ 
++static int nvidia_wmi_ec_backlight_resume(struct device *dev)
++{
++	struct backlight_device *bdev = dev_get_drvdata(dev);
++
++	return backlight_update_status(bdev);
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(nvidia_wmi_ec_backlight_pm_ops,
++				NULL, nvidia_wmi_ec_backlight_resume);
++
+ static const struct wmi_device_id nvidia_wmi_ec_backlight_id_table[] = {
+ 	{ .guid_string = WMI_BRIGHTNESS_GUID },
+ 	{ }
+@@ -148,6 +164,7 @@ MODULE_DEVICE_TABLE(wmi, nvidia_wmi_ec_backlight_id_table);
+ static struct wmi_driver nvidia_wmi_ec_backlight_driver = {
+ 	.driver = {
+ 		.name = "nvidia-wmi-ec-backlight",
++		.pm = pm_sleep_ptr(&nvidia_wmi_ec_backlight_pm_ops),
+ 	},
+ 	.probe = nvidia_wmi_ec_backlight_probe,
+ 	.id_table = nvidia_wmi_ec_backlight_id_table,
+-- 
+2.56.1
 
