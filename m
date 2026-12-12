@@ -1,69 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.105.129.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797082466;
-	b=KK9s/U1FKxcq+S355vmPu9catOsZDgvL8NGOxAo84TPhl1wQI72Kj2qSaOneYxvikB8w
-	 V6sEVvVG7wPaFc2a3SVaDyPI0/h00nbTcjgK8hxdTwg+vAIbZUOFA7nutzq8DARdG3rF3
-	 RkEFpNlSmgXEZ+jz/34dl3cAEW9GJpYI0NiYUBPEuaFrUKq8HU6N2IxNggcVaa9iS5GW2
-	 R4M9bhNoaYVc+XStDoRPfhPK3WkXa6JTw4i/K/lKCORFOrHGvZrtOGQ1i5RfFtDH1uyoM
-	 MZ+cglL4ZkqvNSlYgle9SBx+Mayh0ld67AqP1hwFdHwlB8wrhvPcxqE8pzBU0KCD4bw==
+	t=1797082790;
+	b=O1lSa4RoJYGVeF9Y9RLF3hX1iMez76uhz3T9IRnM60jrdjdb+lxievmwM7uYzp+GZCMM
+	 cnkap5O0byhoDTOZ2z4Rp1sSKaYRYgwagkC72jwiaYpR6vg4Kcnoe4Qlz/kN8GQg7TLss
+	 7gfVS/Mgf/HQUWF1p8tH1UtlQtdoke8JoB6obk8T0SsrcKr7wJSPuPKYejKytBskdhEGp
+	 gw3wMrHLa7Cvv/FwU3i6Y4iDsnYeZIjRE/x8XtkvpDvZP3E3MfJFRcApJaLT4LkSPHA0E
+	 r+UxWavUoHOLceorG2aXjRnBsztS73UZJbcVVdHMkf38F1SlwwK085pB/828G1HK6Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082466;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:
-	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-CM-DELIVERINFO:X-Coremail-Antispam;
-	bh=z22KNDD3CUv73Jk9i/58fup9Ppbva1kyDJfxpxXjVUk=;
-	b=TYbJKJ5f6bExdn3WXUcUd0AyXDLVxH6xujeRDXIgbwnI7H5TZImb1kyNFrC8oybpkn6c
-	 06fKGOAON9TLRXC8E56aM9Zw3mWTJ8sDPNjDoti3gwffn5N2QsEde4YvqP8XKJjEGy89u
-	 6qMJc/ZkhnAi/WPfKBhQGQ0Er1Xv4WtEBslkuhFdekFgtztG+MPXvifGsbbsFof+D10ZS
-	 zEKt1Otkaji2/u0Z/8y+z3Bl0j3babZiJsQb5OHj0iB4VLERTO+4IocHcl4wybZuPPZXJ
-	 t7fuDfiBwgoonK4awq1xCw4fiLA6FpGWsYZIA5FrIwB878VCGa6kkEDb1v+yoERIrxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082790;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cIO50mgMv2YhChkOF4q+ml7HSaXF88KdaeeIGQFE6fI=;
+	b=gQr+dt6+TM5SU3dRX9HP/f39p4r/KkA2/tHuRcQNTMGR7COkDH7L+4FbVx+e2PLG1FF5
+	 D0BdAv6w8ocqE04t4r4QxsjeFQmCQHa0bRa3hf0FeZWAoMQG4MKfucPpFIwySv7CGvSaW
+	 vGteiUtNCiZkSKydwEDtpHpC3/6gZ7hxChlOYCEvfARWXMS5TIdacdB2YT/4rSxpGthgq
+	 MxtWET9pCtvl0dL4sLJDMkzdop/VLFEpnxU7HjssdT0Fr5+fHXCjX1/tttZa+XVP8NAvq
+	 MgaGMEm9bDw0DxTyWrr7QHMb7RXg59oOuMZGt3bPnc2OX1cKmZuphvNzde6KRyanukw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pku.edu.cn;
-	spf=pass smtp.mailfrom=pku.edu.cn;
-	dkim=pass header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=hnRlKBfL;
-	arc=none smtp.remote-ip=162.105.129.180
-Received: from pku.edu.cn (mx17.pku.edu.cn [162.105.129.180])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wwAiSz9z;
+	arc=none smtp.remote-ip=91.218.175.235
+Received: from mta0.migadu.com (out-235.mta0.migadu.com [91.218.175.235])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978AE606A31A;
-	Sat, 12 Dec 2026 13:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 978AE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309BF606A31A
+	for <platform-driver-x86@vger.kernel.org>; Sat, 12 Dec 2026 13:39:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 309BF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=hnRlKBfL
-Received: from pku.edu.cn (unknown [120.244.216.120])
-	by mtasvr (Coremail) with SMTP id _____7DwNN5YTR1rYd4CAA--.4296S3;
-	Sat, 12 Dec 2026 21:34:17 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=pku.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
-	bh=z22KNDD3CUv73Jk9i/58fup9Ppbva1kyDJfxpxXjVUk=; b=hnRlKBfLJ5YHf
-	xmSh63ZP+a6+pcZarbOOWzptexLH+S0c35h8eTxbelllbUsB67ao9N1j3tKSnIHx
-	+Rw9RmFr/6jxbiNQkqYs0ZUvxV9XkohTtRiI3DDSMwBNql/Z2injfE7sEnH+psZd
-	lNBwyq6cVYKD/8VE0uANpMPx2tQcV8=
-Received: from xywang2018$pku.edu.cn ( [120.244.216.120] ) by
- ajax-webmail-front01 (Coremail) ; Sat, 12 Dec 2026 21:32:50 +0800
- (GMT+08:00)
-Date: Sat, 12 Dec 2026 21:32:50 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: "Xinyu Wang" <xywang2018@pku.edu.cn>
-To: "Hans de Goede" <hansg@kernel.org>,
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	yuanfuxie@stu.pku.edu.cn
-Subject: [PATCH] platform/olpc: cancel the EC worker before freeing EC data
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2026.1-cmXT5 build
- 20260918(16c4a0c3) Copyright (c) 2002-2026 www.mailtech.cn
- mispb-1ea67e80-64e4-49d5-bd9f-3beeae24b9f2-pku.edu.cn
-X-CM-CTRLMSGS: =?B?4JLprDiH6nJ5xwDR7hwMki1N8jM=
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wwAiSz9z
+X-Envelope-To: platform-driver-x86@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=MCHSYCKZu5doMnFd1Hw40VWfjhFAXro4AdFWk6UFzpM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797082787; v=1; x=1797687587;
+ b=wwAiSz9zOw4hY4Z8IVFumjxhE6wC+ciDd6Z3uvWTod4mV2KW34DAPJXR7jsIdTdcm0EahsEv
+ pJLqhNLiC1kYa2uH6s1yS48Qw6DYze7z0vPlyXqioJwAbn8OUuvsmZZeZ91wFzffAXlpxChhwe+
+ oVaLOoHrCdM1zE3KrwVdBeso=
+X-Envelope-To: platform-driver-x86@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3e6a5daf2e064c51;
+	Sat, 12 Dec 2026 13:39:47 +0000
+X-Mizu-Trace-ID: 3e6a5daf2e064c51
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e11cd350-960c-4cd1-a545-e23b4e88c8ba@linux.dev>
+Date: Sat, 12 Dec 2026 14:39:45 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -73,76 +58,396 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <33bed47.412ea.1a26a74d292.Coremail.xywang2018@pku.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:5oFpogDnJy0CTR1rxIJwAQ--.18379W
-X-CM-SenderInfo: ystqiiirqxkio6sn3hxhgxhubq/1tbiAgETEmsdBioBigAIsb
-X-CM-DELIVERINFO: =?B?dpkuxaaAH6dYjNjDbLdWX9VB7tuq1FdBLAfzgqlswLboOekkiQzWkXxQs/ykEse+A/
-	76NGDB1V+/qPNYJIXrEi074szd1c1DPQjkKEJ8R5oaKX+Po8mdUa8xZu3DfRfNAx9l+mS2
-	1Z+aOYeDCpTXyN3bgq5BQMqVsL/Fl1JCaq9AspIwYMhRCL5DI3I3i/wuhDzKdA==
-X-Coremail-Antispam: 1Uk129KBj93XoWxuF4DCr47AFyfCr4DJrW5Arc_yoW5Xr48pF
-	Z3Kr98Aw4rKFy0qr47ZF18ZFyIkrZrtry7Kr1fJwn8u398Xr1UAasYyF95WFWvvwn5tw1a
-	yFsrW34ayFZ8ZFcCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_Xr7v73VFW2AG
-	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOO7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2
-	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl
-	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7
-	IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vE
-	x4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij2
-	8IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2Wl
-	Yx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbV
-	WUJVW8JwACjcxG0xvY0x0EwIxGrwACY4xI67k04243AVAKzVAKj4xxM4xvF2IEb7IF0Fy2
-	6I8I3I1lc2xSY4AK67AK6ry8MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
-	4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
-	67AKxVWUAVWUtwCI42IY6xIIjxv20xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267
-	AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j
-	6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwCE64xvF2IEb7IF0Fy7YxBIdaVFxh
-	VjvjDU0xZFpf9x07jodgZUUUUU=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH] platform/x86: asus-wmi: Support 256-level EC PWM kbd
+ backlight on P5440FA
+To: Abdullah Aamir <abu378072@gmail.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Corentin Chary <corentin.chary@gmail.com>,
+ "Luke D . Jones" <luke@ljones.dev>, platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261212021950.54526-1-abu378072@gmail.com>
+Content-Language: en-US
+From: Denis Benato <denis.benato@linux.dev>
+In-Reply-To: <20261212021950.54526-1-abu378072@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-b2xwY19lY19wcm9iZSgpIGZyZWVzIHRoZSBwcml2YXRlIGRhdGEgd2hlbiB0aGUgZmlybXdhcmUt
-cmV2aXNpb24gY29tbWFuZApmYWlscy4gIFRoYXQgY29tbWFuZCBpcyBleGVjdXRlZCBieSBvbHBj
-X2VjX3dvcmtlcigpLCB3aGljaCBjYWxscwpjb21wbGV0ZSgpIGFuZCB0aGVuIHVuY29uZGl0aW9u
-YWxseSByZS1xdWV1ZXMgaXRzZWxmIHdpdGgKc2NoZWR1bGVfd29yaygmZWMtPndvcmtlcikgdG8g
-cGljayB1cCBmdXJ0aGVyIGNvbW1hbmRzLiAgVGhlIHByb2JlIHRocmVhZApjYW4gdGhlcmVmb3Jl
-IHdha2UgdXAgZnJvbSB3YWl0X2Zvcl9jb21wbGV0aW9uKCkgYW5kIGtmcmVlKGVjKSBiZWZvcmUg
-dGhlCndvcmtlciByZWFjaGVzIHRoZSByZS1xdWV1ZSwgb3Igd2hpbGUgdGhlIHJlLXF1ZXVlZCB3
-b3JrIGl0ZW0gaXMgc3RpbGwKcGVuZGluZy4gIFRoZSB3b3JrIGl0ZW0gdGhlbiBwb2ludHMgaW50
-byBmcmVlZCBtZW1vcnksIGFuZCB0aGUgbmV4dApwcm9jZXNzX29uZV93b3JrKCkgcnVuIHdyaXRl
-cyB0byBpdC4KCktBU0FOIHJlcG9ydHMgYSBzbGFiLXVzZS1hZnRlci1mcmVlIGluIHF1ZXVlX3dv
-cmtfb24oKSBmcm9tIHRoZSB3b3JrZXIncwpzZWxmLXJlc2NoZWR1bGUsIHdpdGggdGhlIG9iamVj
-dCBhbGxvY2F0ZWQgYW5kIGZyZWVkIGJ5IG9scGNfZWNfcHJvYmUoKToKCiAgQlVHOiBLQVNBTjog
-c2xhYi11c2UtYWZ0ZXItZnJlZSBpbiBxdWV1ZV93b3JrX29uKzB4MjQvMHg3MAogIFdyaXRlIG9m
-IHNpemUgOCBhdCBhZGRyIGZmZmY4ODgwMDllMTAwMTAgYnkgdGFzayBrd29ya2VyLzA6Mi82MQog
-IFdvcmtxdWV1ZTogZXZlbnRzIG9scGNfZWNfd29ya2VyIFtvbHBjX2VjX21vZF0KICBDYWxsIFRy
-YWNlOgogICA8VEFTSz4KICAgcXVldWVfd29ya19vbisweDI0LzB4NzAKICAgcHJvY2Vzc19vbmVf
-d29yaysweDhkZi8weDE5MjAKICAgPyBfX3BmeF9vbHBjX2VjX3dvcmtlcisweDEwLzB4MTAgW29s
-cGNfZWNfbW9kXQogICB3b3JrZXJfdGhyZWFkKzB4NGVlLzB4ZTcwCiAgIGt0aHJlYWQrMHgyY2Uv
-MHgzYjAKICBBbGxvY2F0ZWQgYnkgdGFzayA3NzoKICAgb2xwY19lY19wcm9iZSsweGI4LzB4NDkw
-IFtvbHBjX2VjX21vZF0KICBGcmVlZCBieSB0YXNrIDc3OgogICBrZnJlZSsweDJkOS8weDUwMAog
-ICBvbHBjX2VjX3Byb2JlKzB4MjliLzB4NDkwIFtvbHBjX2VjX21vZF0KCkNhbmNlbCB0aGUgd29y
-a2VyIGJlZm9yZSBkcm9wcGluZyB0aGUgcG9pbnRlciBhbmQgZnJlZWluZyB0aGUgb2JqZWN0Lgpj
-YW5jZWxfd29ya19zeW5jKCkgYWxzbyB3YWl0cyBmb3IgYSBjdXJyZW50bHkgcnVubmluZyBzZWxm
-LXJlcXVldWUgdG8Kc2V0dGxlLCBzbyBubyB3b3JrIGl0ZW0gcmVtYWlucyBxdWV1ZWQgYWdhaW5z
-dCB0aGUgZnJlZWQgZGF0YS4KCkZpeGVzOiBjZWM1NTFlYTBkNDEgKCJQbGF0Zm9ybTogT0xQQzog
-Rml4IHByb2JlIGVycm9yIGhhbmRsaW5nIikKQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcKUmVw
-b3J0ZWQtYnk6IFl1YW5mdSBYaWUgPHl1YW5mdXhpZUBzdHUucGt1LmVkdS5jbj4KU2lnbmVkLW9m
-Zi1ieTogWGlueXUgV2FuZyA8eHl3YW5nMjAxOEBwa3UuZWR1LmNuPgotLS0KIGRyaXZlcnMvcGxh
-dGZvcm0vb2xwYy9vbHBjLWVjLmMgfCAgICAxICsKIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlv
-bigrKQoKVGVzdGVkIG9uIHY3LjQtcmM2IHdpdGggQ09ORklHX0tBU0FOPXksIENPTkZJR19ERUJV
-R19PQkpFQ1RTPXkgYW5kCkNPTkZJR19ERUJVR19TSElSUT15IGluIFFFTVUuICBBIHRlc3QgbW9k
-dWxlIHJlZ2lzdGVycyBhbiBvbHBjX2VjX2RyaXZlcgp3aG9zZSBlY19jbWQgcmV0dXJucyAtRUlP
-IGFuZCBhIHBsYXRmb3JtIGRldmljZSBuYW1lZCAib2xwYy1lYyI7IGEga3Byb2JlCm9uIHF1ZXVl
-X3dvcmtfb24oKSBkZWxheXMgdGhlIHdvcmtlcidzIHNlbGYtcmVzY2hlZHVsZSBzbyB0aGF0IHRo
-ZSBwcm9iZQplcnJvciBwYXRoIGZyZWVzIHRoZSBkYXRhIGZpcnN0LiAgV2l0aG91dCB0aGlzIHBh
-dGNoIHRoZSBLQVNBTiByZXBvcnQKYWJvdmUgYXBwZWFycyBpbiAzIG9mIDMgcnVuczsgd2l0aCBp
-dCBhcHBsaWVkIHRoZSBzYW1lIHRyaWdnZXIgcHJvZHVjZXMgbm8KcmVwb3J0ICgxIHJ1bikuICBU
-aGUgZHJpdmVyIGl0c2VsZiBpcyB1bm1vZGlmaWVkLiAgVGhlIHRlc3QgbW9kdWxlIGFuZCB0aGUK
-cmVwcm9kdWNlciBjYW4gYmUgcHJvdmlkZWQgcHJpdmF0ZWx5LiAgQnVpbGQgYW5kIGNoZWNrcGF0
-Y2gucGwgLS1zdHJpY3QKYXJlIGNsZWFuLgoKZGlmZiAtLWdpdCBhL2RyaXZlcnMvcGxhdGZvcm0v
-b2xwYy9vbHBjLWVjLmMgYi9kcml2ZXJzL3BsYXRmb3JtL29scGMvb2xwYy1lYy5jCi0tLSBhL2Ry
-aXZlcnMvcGxhdGZvcm0vb2xwYy9vbHBjLWVjLmMKKysrIGIvZHJpdmVycy9wbGF0Zm9ybS9vbHBj
-L29scGMtZWMuYwpAQCAtNDQyLDYgKzQ0Miw3IEBAIHN0YXRpYyBpbnQgb2xwY19lY19wcm9iZShz
-dHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2KQogCXJldHVybiAwOwogCiBlcnJvcjoKKwljYW5j
-ZWxfd29ya19zeW5jKCZlYy0+d29ya2VyKTsKIAllY19wcml2ID0gTlVMTDsKIAlrZnJlZShlYyk7
-CiAJcmV0dXJuIGVycjsKCg==
 
+On 12/12/26 03:19, Abdullah Aamir wrote:
+> On the ASUS ExpertBook P5440FA (BIOS P5440FA.317), the WMI keyboard
+> backlight method (0x00050021 -> \_SB.PCI0.LPCB.EC0.SLKB) indexes a
+> 4-byte lookup table (PWKB = {0x00, 0x55, 0xAA, 0xFF}) before writing
+> the resulting 8-bit duty cycle to the Embedded Controller:
+>
+>     Method (SLKB, 1, NotSerialized) {
+>         KBLV = (Arg0 & 0x7F)
+>         If ((Arg0 & 0x80)) { Local0 = DerefOf (PWKB [KBLV]) }
+>         Else { Local0 = Zero }
+>         ST9E (0x1F, 0xFF, Local0)
+>         Return (One)
+>     }
+>
+> The EC also exposes \_SB.PCI0.LPCB.EC0.ST8E(0x1F, 0x00) (used by _Q80
+> on lid close/open) to read back the exact 0..255 PWM duty cycle.
+>
+> Because PWKB[1] is already 0x55 (33% duty cycle), the dimmest WMI
+> level is overly bright in dark environments and userspace cannot use
+> the full 8-bit PWM range supported by the hardware.
+>
+> Add a kbd_led_ec_pwm quirk flag in struct quirk_entry and enable it
+> for the ASUS ExpertBook P5440FA in asus-nb-wmi. When standard WMI
+> keyboard backlight presence is detected and both ST9E/ST8E methods
+> resolve and read cleanly:
+> - Expose max_brightness = 255 on asus::kbd_backlight.
+> - Read/write EC PWM directly via ST8E/ST9E serialized under
+>   asus_wmi_eval_lock.
+> - Clamp brightness writes to asus->kbd_led.max_brightness instead of
+>   the fixed 3-level ASUS_EV_MAX_BRIGHTNESS.
+> - Step Fn+F3 / Fn+F4 along a 16-level perceptual curve (gamma ~1.8):
+>   because asus-wmi handles keyboard brightness hotkeys in-kernel
+>   rather than emitting KEY_KBDILLUM* events, stepping by +/-1 over
+>   0..255 would require 255 presses to span the range.
+>
+> Tested on ASUS ExpertBook P5440FA (BIOS P5440FA.317): verified sysfs
+> 0..255 read/write, Fn+F3/Fn+F4 hotkey stepping, and
+> brightness_hw_changed notifications (backported to the running 7.3
+> kernel; compile-tested against pdx86/for-next).
+
+Hi, thanks for looking into this!
+
+I am reviewing your patches and I am finding none apply cleanly and I can't even
+easily figure out why or what I'm missing.
+
+Please do the following:
+1. use pdx86/for-next or review-for-ilpo as a base
+2. collect them into a patch serie so that it's easy to understand what needs to be
+    applied in what order
+
+Since I can't verify the context my review will only be about syntax/code/rules.
+
+> Signed-off-by: Abdullah Aamir <abu378072@gmail.com>
+> ---
+>  drivers/platform/asus/asus-nb-wmi.c |  15 +++
+>  drivers/platform/asus/asus-wmi.c    | 165 ++++++++++++++++++++++++++--
+>  drivers/platform/asus/asus-wmi.h    |   1 +
+>  3 files changed, 171 insertions(+), 10 deletions(-)
+>
+> diff --git a/drivers/platform/asus/asus-nb-wmi.c b/drivers/platform/asus/asus-nb-wmi.c
+> index ef8d6bca5..cfc731cd6 100644
+> --- a/drivers/platform/asus/asus-nb-wmi.c
+> +++ b/drivers/platform/asus/asus-nb-wmi.c
+> @@ -103,6 +103,12 @@ static struct quirk_entry quirk_asus_b9406caa = {
+>  	.kbd_led_no_readback = true,
+>  };
+>  
+> +/* P5440FA: EC supports 256-level keyboard backlight PWM via ST9E/ST8E */
+> +static struct quirk_entry quirk_asus_p5440fa = {
+> +	.wmi_backlight_set_devstate = true,
+> +	.kbd_led_ec_pwm = true,
+> +};
+> +
+>  static struct quirk_entry quirk_asus_q500a = {
+>  	.filter_i8042_e1_extended_codes = true,
+>  	.wmi_backlight_set_devstate = true,
+> @@ -195,6 +201,15 @@ static const struct dmi_system_id asus_quirks[] = {
+>  		},
+>  		.driver_data = &quirk_asus_b9406caa,
+>  	},
+> +	{
+> +		.callback = dmi_matched,
+> +		.ident = "ASUS ExpertBook P5440FA",
+> +		.matches = {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
+> +			DMI_MATCH(DMI_BOARD_NAME, "P5440FA"),
+> +		},
+> +		.driver_data = &quirk_asus_p5440fa,
+> +	},
+>  	{
+>  		.callback = dmi_matched,
+>  		.ident = "ASUSTeK COMPUTER INC. Q500A",
+> diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
+> index 552080ff5..f3c386de5 100644
+> --- a/drivers/platform/asus/asus-wmi.c
+> +++ b/drivers/platform/asus/asus-wmi.c
+> @@ -150,6 +150,12 @@ module_param(fnlock_default, bool, 0444);
+>  #define ASUS_USB0_PWR_EC0_CSEE_OFF	0xB7
+>  #define ASUS_USB0_PWR_EC0_CSEE_ON	0xB8
+>  
+> +#define ASUS_KBD_PWM_MAX_BRIGHTNESS	255
+> +#define ASUS_EC_METHOD_SET_PWM		"\\_SB.PCI0.LPCB.EC0.ST9E"
+> +#define ASUS_EC_METHOD_GET_PWM		"\\_SB.PCI0.LPCB.EC0.ST8E"
+> +#define ASUS_EC_REG_KBD_PWM		0x1F
+> +#define ASUS_EC_KBD_PWM_MASK		0xFF
+> +
+>  static const char * const ashs_ids[] = { "ATK4001", "ATK4002", NULL };
+>  
+>  static int throttle_thermal_policy_write(struct asus_wmi *);
+> @@ -259,7 +265,10 @@ struct asus_wmi {
+>  	int kbd_led_wk;
+>  	bool kbd_led_notify;
+>  	bool kbd_led_avail;
+> +	bool kbd_led_pwm;
+>  	bool kbd_led_registered;
+> +	acpi_handle kbd_pwm_set_handle;
+> +	acpi_handle kbd_pwm_get_handle;
+>  	struct led_classdev lightbar_led;
+>  	int lightbar_led_wk;
+>  	struct led_classdev micmute_led;
+> @@ -1894,19 +1903,141 @@ static enum led_brightness tpd_led_get(struct led_classdev *led_cdev)
+>  	return read_tpd_led_state(asus);
+>  }
+>  
+> +/* Perceptual 16-step curve (gamma ~1.8) for EC PWM hotkey stepping */
+> +static const u8 asus_kbd_pwm_steps[] = {
+> +	0, 6, 10, 16, 25, 36, 49, 63, 76, 94, 113, 134, 156, 179, 204, 229, 255
+> +};
+> +
+> +static void asus_kbd_pwm_set(struct asus_wmi *asus, int value)
+> +{
+> +	u8 pwm = clamp_val(value, 0, ASUS_KBD_PWM_MAX_BRIGHTNESS);
+
+I don't see where pwm is changed... If it's not changed make it const.
+
+> +	union acpi_object args[3] = {
+> +		{ .integer = { .type = ACPI_TYPE_INTEGER,
+> +			       .value = ASUS_EC_REG_KBD_PWM } },
+> +		{ .integer = { .type = ACPI_TYPE_INTEGER,
+> +			       .value = ASUS_EC_KBD_PWM_MASK } },
+> +		{ .integer = { .type = ACPI_TYPE_INTEGER,
+> +			       .value = pwm } },
+> +	};
+
+why [3]? There shouldn't be a reason to specify that.
+
+> +	struct acpi_object_list arg_list = {
+> +		.count = ARRAY_SIZE(args),
+> +		.pointer = args,
+> +	};
+> +	acpi_status status;
+> +
+> +	guard(mutex)(&asus_wmi_eval_lock);
+
+Here you use guard to protext acpi_evaluate_method including the dbg_print,
+below you use scoped_guard: pick one.
+
+> +	status = acpi_evaluate_object(asus->kbd_pwm_set_handle, NULL,
+> +				      &arg_list, NULL);
+> +	if (ACPI_FAILURE(status))
+> +		dev_dbg(&asus->platform_device->dev,
+> +			"Failed to set keyboard backlight PWM: %#x\n", status);
+> +}
+> +
+> +static int asus_kbd_pwm_get(struct asus_wmi *asus, int *level)
+> +{
+> +	union acpi_object args[2] = {
+> +		{ .integer = { .type = ACPI_TYPE_INTEGER,
+> +			       .value = ASUS_EC_REG_KBD_PWM } },
+> +		{ .integer = { .type = ACPI_TYPE_INTEGER,
+> +			       .value = 0x00 } },
+> +	};
+
+As before: [2]
+
+> +	struct acpi_object_list arg_list = {
+> +		.count = ARRAY_SIZE(args),
+> +		.pointer = args,
+> +	};
+> +	unsigned long long res;
+> +	acpi_status status;
+> +
+> +	scoped_guard(mutex, &asus_wmi_eval_lock)
+> +		status = acpi_evaluate_integer(asus->kbd_pwm_get_handle, NULL,
+> +					       &arg_list, &res);
+
+guard vs scoped_guard.
+
+> +	if (ACPI_FAILURE(status))
+> +		return -EIO;
+> +
+> +	if (level)
+> +		*level = min_t(unsigned long long, res,
+> +			       ASUS_KBD_PWM_MAX_BRIGHTNESS);
+
+Empty line please
+
+> +	return 0;
+> +}
+> +
+> +static int asus_kbd_pwm_step_up(int current_val)
+> +{
+> +	size_t i;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(asus_kbd_pwm_steps); i++) {
+> +		if (asus_kbd_pwm_steps[i] > current_val)
+> +			return asus_kbd_pwm_steps[i];
+> +	}
+
+Empty line
+
+> +	return ASUS_KBD_PWM_MAX_BRIGHTNESS;
+> +}
+> +
+> +static int asus_kbd_pwm_step_down(int current_val)
+> +{
+> +	int i;
+> +
+> +	for (i = ARRAY_SIZE(asus_kbd_pwm_steps) - 1; i >= 0; i--) {
+> +		if (asus_kbd_pwm_steps[i] < current_val)
+> +			return asus_kbd_pwm_steps[i];
+> +	}
+
+Empty line
+
+> +	return 0;
+> +}
+> +
+> +static void asus_kbd_pwm_init(struct asus_wmi *asus, int *led_val)
+> +{
+> +	acpi_handle set_handle, get_handle;
+> +	int val;
+> +
+> +	if (!asus->kbd_led_avail || !asus->driver->quirks->kbd_led_ec_pwm)
+> +		return;
+> +
+> +	if (!acpi_has_method(NULL, ASUS_EC_METHOD_SET_PWM) ||
+> +	    ACPI_FAILURE(acpi_get_handle(NULL, ASUS_EC_METHOD_SET_PWM,
+> +					 &set_handle)) ||
+> +	    ACPI_FAILURE(acpi_get_handle(NULL, ASUS_EC_METHOD_GET_PWM,
+> +					 &get_handle)))
+> +		return;
+> +
+> +	asus->kbd_pwm_set_handle = set_handle;
+> +	asus->kbd_pwm_get_handle = get_handle;
+> +	if (asus_kbd_pwm_get(asus, &val)) {
+> +		asus->kbd_pwm_set_handle = NULL;
+> +		asus->kbd_pwm_get_handle = NULL;
+> +		return;
+> +	}
+> +
+> +	asus->kbd_led_pwm = true;
+> +	asus->kbd_led.max_brightness = ASUS_KBD_PWM_MAX_BRIGHTNESS;
+> +	*led_val = val;
+> +	dev_dbg(&asus->platform_device->dev,
+> +		"Using 256-level EC PWM keyboard backlight control\n");
+> +}
+> +
+>  static void kbd_led_update(struct asus_wmi *asus)
+>  {
+> -	int ctrl_param = 0;
+> +	int value;
+>  
+>  	scoped_guard(spinlock_irqsave, &asus_ref.lock)
+> -		ctrl_param = 0x80 | (asus->kbd_led_wk & 0x7F);
+> -	asus_wmi_set_devstate(ASUS_WMI_DEVID_KBD_BACKLIGHT, ctrl_param, NULL);
+> +		value = asus->kbd_led_wk;
+> +
+> +	if (asus->kbd_led_pwm) {
+> +		asus_kbd_pwm_set(asus, value);
+> +		return;
+> +	}
+> +
+> +	asus_wmi_set_devstate(ASUS_WMI_DEVID_KBD_BACKLIGHT,
+> +			      0x80 | (value & 0x7F), NULL);
+>  }
+>  
+>  static int kbd_led_read(struct asus_wmi *asus, int *level, int *env)
+>  {
+>  	int retval;
+>  
+> +	if (asus->kbd_led_pwm) {
+> +		if (env)
+> +			*env = 0;
+> +		return asus_kbd_pwm_get(asus, level);
+> +	}
+> +
+>  	/*
+>  	 * bits 0-2: level
+>  	 * bit 7: light on/off
+> @@ -1938,7 +2069,8 @@ static void do_kbd_led_set(struct led_classdev *led_cdev, int value)
+>  	asus = container_of(led_cdev, struct asus_wmi, kbd_led);
+>  
+>  	scoped_guard(spinlock_irqsave, &asus_ref.lock)
+> -		asus->kbd_led_wk = clamp_val(value, 0, ASUS_EV_MAX_BRIGHTNESS);
+> +		asus->kbd_led_wk = clamp_val(value, 0,
+> +					     asus->kbd_led.max_brightness);
+>  
+>  	if (asus->kbd_led_avail)
+>  		kbd_led_update(asus);
+> @@ -1962,7 +2094,8 @@ static int kbd_led_set(struct led_classdev *led_cdev, enum led_brightness value)
+>  static void kbd_led_set_by_kbd(struct asus_wmi *asus, int value)
+>  {
+>  	scoped_guard(spinlock_irqsave, &asus_ref.lock) {
+> -		asus->kbd_led_wk = clamp_val(value, 0, ASUS_EV_MAX_BRIGHTNESS);
+> +		asus->kbd_led_wk = clamp_val(value, 0,
+> +					     asus->kbd_led.max_brightness);
+
+I don't think anyone will get mad for not splitting this line. Make it one line please.
+
+>  		asus->kbd_led_notify = true;
+>  	}
+>  	queue_work(asus->led_workqueue, &asus->kbd_led_work);
+> @@ -2188,6 +2321,7 @@ static int asus_wmi_led_init(struct asus_wmi *asus)
+>  	asus->kbd_led.max_brightness = ASUS_EV_MAX_BRIGHTNESS;
+>  	asus->kbd_led_avail = !asus->driver->quirks->kbd_led_no_wmi &&
+>  			      !kbd_led_read(asus, &led_val, NULL);
+> +	asus_kbd_pwm_init(asus, &led_val);
+>  	INIT_WORK(&asus->kbd_led_work, kbd_led_update_all);
+>  
+>  	if (asus->kbd_led_avail) {
+> @@ -4737,18 +4871,29 @@ static void asus_wmi_handle_event_code(int code, struct asus_wmi *asus)
+>  		led_value = asus->kbd_led_wk;
+>  
+>  	if (code == NOTIFY_KBD_BRTUP) {
+> -		kbd_led_set_by_kbd(asus, led_value + 1);
+> +		int next = asus->kbd_led_pwm ?
+> +			   asus_kbd_pwm_step_up(led_value) : led_value + 1;
+> +
+
+variable declarations goes on top of the function.
+
+> +		kbd_led_set_by_kbd(asus, next);
+>  		return;
+>  	}
+>  	if (code == NOTIFY_KBD_BRTDWN) {
+> -		kbd_led_set_by_kbd(asus, led_value - 1);
+> +		int next = asus->kbd_led_pwm ?
+> +			   asus_kbd_pwm_step_down(led_value) : led_value - 1;
+> +
+
+Same here.
+
+> +		kbd_led_set_by_kbd(asus, next);
+>  		return;
+>  	}
+>  	if (code == NOTIFY_KBD_BRTTOGGLE) {
+> -		if (led_value >= ASUS_EV_MAX_BRIGHTNESS)
+> -			kbd_led_set_by_kbd(asus, 0);
+> +		int next;
+> +
+
+Same here.
+
+> +		if (led_value >= (int)asus->kbd_led.max_brightness)
+> +			next = 0;
+> +		else if (asus->kbd_led_pwm)
+> +			next = asus_kbd_pwm_step_up(led_value);
+>  		else
+> -			kbd_led_set_by_kbd(asus, led_value + 1);
+> +			next = led_value + 1;
+> +		kbd_led_set_by_kbd(asus, next);
+>  		return;
+>  	}
+>  
+> diff --git a/drivers/platform/asus/asus-wmi.h b/drivers/platform/asus/asus-wmi.h
+> index 14f2c6c8b..ea84733dc 100644
+> --- a/drivers/platform/asus/asus-wmi.h
+> +++ b/drivers/platform/asus/asus-wmi.h
+> @@ -42,6 +42,7 @@ struct quirk_entry {
+>  	bool wmi_ignore_fan;
+>  	bool filter_i8042_e1_extended_codes;
+>  	bool kbd_led_no_wmi;
+> +	bool kbd_led_ec_pwm;
+>  	int key_wlan_event;
+>  	enum asus_wmi_tablet_switch_mode tablet_switch_mode;
+>  	int wapf;
