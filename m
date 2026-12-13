@@ -1,58 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178510;
-	b=OTBMG2iIsCKwGyZO3RWgbfbO/Rxnfho+MDH1Ffd83uRC8z3sK5T18IYtiQBwtki+N53w
-	 ppsfCz29t8j2NL46K6ndIueg7tghom15kJZO7I9S8bRAO5O+xRmRqAnNt8k1kxfk29m4w
-	 Rpw3AFgG5UGykvDbe6uyYS0u8V4Y/xIqsjwMYd6H+Xi9ExcMpMAtroK8jZwEFSEnMMUpw
-	 7blTd2m58daIE28SYZsDhI47kLPWMo7tFfQ4R+6c7tG3YPUk6MszvJriNPb2CB8mSRWca
-	 LyVLJ9T/FbBfxW1fo/D4q+9+FUDbARJ4V3OPQtb0paBTMFoDA/IpjqwodoV9NNM4FBw==
+	t=1797178517;
+	b=a+9yKFddKqx1UXTN7tw61/u5MnrPYL6sTGOTg7F7DthDvXZDR3S0JFG+5zwo+Gm8CypU
+	 z0XW1Bbqwv2Hol2vHGxADqDAgbq+jBiip+UsCE1mBd+fbbPeYm7U2bUgMtuXaPvzGZUp7
+	 hRWjqiJvtf+uhHZoskrIIqcYW8YXkQxhxpoBjYrs2p7l6HJXHBOyMSoBI+nEShpXjii/9
+	 +WQ1BeT7kQqkdAhRU0/rCC/Q26iRw/1NIG1aXsN2LAP0ersErvpS9s/UzamcvpdptX23J
+	 OADaXGEN2/m8B9+jUmpu9/lUYRs00w6Od9SU0AuiQYTtEReB+ksKcWxQMSHYHRvBsYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178517;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DrQprGWILwCUQV8IAWKN/eww5S+Ku7ss0RTZFomPATE=;
-	b=BsoODINW2P2q9qQpwNzSzL1q7NzKrXcZZSzuSJPuG2kw/nKMxV1vHPXdKxAkJZ9wFohB
-	 ufBKXmQ3F9A6/FqE6FQksXKh1Us6LUiTgFR08W96uUrvNY4BpJD0JYAyVEWxyHdUBUDDH
-	 DRrXancGQ6rTLtE7MOxTwuqvuEK7XQzDpwbTw1o8/cnHzyPr5nNblmjoyHe6/q+qwlUht
-	 ns+MLtd/i8QoRstdA/kgS0HUuBsWdvbWmtfx9l5Lz1lvD/Gzb5XLe/QBV9BrHS7V3+6Nz
-	 C/MPam0ITbTOSTW+IBMGNPpKOChDnXJA/aPCzTeu4RNEcCALB1b/wqFBggOH2TloLPw==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PecQ6L4SKzchw/a7jTomEir43qiCooS8frEB4dMZA0M=;
+	b=ntxxH///MPtdRIUHisO9T/wbNcnzDYHCcOqJ96KOQJYTc0o1rbJhIb9D5Y7iqPVhsQ86
+	 +7c7+HD5H89ki0fJBK2qB8NvvFNdti+8+Kjn0d+/xtit1qujlmJW9ik9Tmn14Tnbn0oi5
+	 FZusWQ9G1nudmMst9KAzLWF3/HhSdMsX5TQIVonNn0IjhenFCcitiXvz4F7yR6ii8dCb6
+	 yYFQE0a0y+YYAjH5uoJ4PPNSINbfaisaiJ5/PPRftR4n0W8BxLUXXcFhb/pmqWRv1Dk5o
+	 ZbxTZDqmOQv/9QCoXxedZ5lM6DLQpoCXMlG/lW22N9ZCYT7l3rj/7VxPURs5UJbx2MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgC80BpU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FirWj2eC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C39E60A2603;
-	Sun, 13 Dec 2026 16:15:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B875D606A69A;
+	Sun, 13 Dec 2026 16:15:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgC80BpU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042841F01809;
-	Sun, 13 Dec 2026 16:15:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FirWj2eC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BB4B1F00936;
+	Sun, 13 Dec 2026 16:15:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178510;
-	bh=DrQprGWILwCUQV8IAWKN/eww5S+Ku7ss0RTZFomPATE=;
+	s=k20260515; t=1797178517;
+	bh=PecQ6L4SKzchw/a7jTomEir43qiCooS8frEB4dMZA0M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DgC80BpUoKYi64Gl+FB/rXvz29IEaXDl0Lxm8UJDroPd7ry+cH3bIKl9SXou2rCDt
-	 3znEJ0sbcXq23qIeN4nd+SxM2WrNKDVpMWHghx00d5PUgKW4dlqcy3IZgiZbBkpdD9
-	 9OV5wyacNJuULnDpjn14576J559E6SiUQgo2M6VEh3TBuYpEdxBfs03Po0Tl9cZW0l
-	 2tbg42E5pCAYgn6a3mz4luA0RdSCK1qWt7SmxxMEN0gJZq7j6U9uhwEzbia0juFmEC
-	 JNAzX4CmDy7S414neEncuc1MLwtqkPaqbS9o4+cF7pqznIzpatS22SxeoQ9gZKaPfV
-	 XiJdbvzEYDe1Q==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	b=FirWj2eCMR9UvJGXmaqWdmEXaDPhX4tKLfEe2b6tmgg4naQZ221M6WL72KAUnkGgI
+	 HfMcmsiKP4A4pbv5l3BkEO5UapQnSZ2kGMjl+KogGc7yv2ZpAzlwQ8zaByiKuxdjPj
+	 v8VsjBREm81OFV5kXsAaaUgzUKBe5pMJ3USiI/+8zSCzbsGH2Tb6JjHp9zre7vY1HP
+	 YBcWcFEd6/4jIup/XD87wUnQLqEDIpvILoReFLR5QC/x5bgXZ0PqE42180tBRyWUUG
+	 ByB87bMT/QzeDHrjGnhnqhxnrLYifAOECLr5Bh8OPVQid/rhTYqWScsXBM1nz8LAFR
+	 L9gQlpkIfYVSA==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 02/10] platform/x86/amd: pmc: Check SMU command errors when fetching DRAM address
-Date: Sun, 13 Dec 2026 16:13:20 +0000
-Message-ID: <20261213161447.3225155-3-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213161447.3225155-1-lee@kernel.org>
-References: <20261213161447.3225155-1-lee@kernel.org>
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Oleg Keri <okerixx@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org
+Subject: Re: (subset) [PATCH v6 0/3] platform/arm64: Lenovo Yoga Slim 7x Gen 11 embedded controller
+Date: Sun, 13 Dec 2026 10:14:48 -0600
+Message-ID: <179717849253.1234987.16791333777683901825.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261014132315.4659-1-okerixx@gmail.com>
+References: <20261014132315.4659-1-okerixx@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -62,52 +71,27 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-amd_pmc_setup_smu_logging() ignores the return values of
-amd_pmc_send_cmd() when querying SMU_MSG_LOG_GETDRAM_ADDR_LO and
-SMU_MSG_LOG_GETDRAM_ADDR_HI.  If either command fails, phys_addr_low or
-phys_addr_hi remains uninitialised stack data, causing devm_ioremap()
-and memset_io() to zero arbitrary physical memory.
 
-Check the return value of both amd_pmc_send_cmd() calls and abort on
-error.
+On Wed, 14 Oct 2026 15:23:12 +0200, Oleg Keri wrote:
+> The Lenovo Yoga Slim 7x Gen 11 is a Qualcomm Snapdragon X2 Elite (glymur)
+> laptop. It carries a Compal EF06 embedded controller on I2C at address
+> 0x70, which is the only source on this machine for the board thermistors,
+> the fan tachometer, the keyboard backlight, Fn-lock, and the mic-mute
+> and airplane-mode keys.
+> 
+> Patch 1 documents the binding, patch 2 adds the driver, patch 3 adds the
+> node to the board.
+> 
+> [...]
 
-Fixes: 766205674962 ("platform/x86: amd-pmc: Add support for logging SMU metrics")
-Closes: https://sashiko.dev/#/bug/linux-cfe7dea0-bc1a-433c-82ef-375312d66622
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Applied, thanks!
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+[3/3] arm64: dts: qcom: glymur-lenovo-yoga-slim7x: add the embedded controller
+      commit: b58098d4bf1f69d40452113c1c4743d7b23676e6
 
- drivers/platform/x86/amd/pmc/pmc.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
-index 67731cd7c02b..de1256fa5db6 100644
---- a/drivers/platform/x86/amd/pmc/pmc.c
-+++ b/drivers/platform/x86/amd/pmc/pmc.c
-@@ -275,9 +275,16 @@ static int amd_pmc_setup_smu_logging(struct amd_pmc_dev *dev)
- 	if (!dev->smu_virt_addr) {
- 		u32 phys_addr_low, phys_addr_hi;
- 		u64 smu_phys_addr;
-+		int rc;
-+
-+		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
-+		if (rc)
-+			return rc;
-+
-+		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
-+		if (rc)
-+			return rc;
- 
--		amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
--		amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
- 		smu_phys_addr = ((u64)phys_addr_hi << 32 | phys_addr_low);
- 
- 		dev->smu_virt_addr = devm_ioremap(dev->dev, smu_phys_addr,
+Best regards,
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Bjorn Andersson <andersson@kernel.org>
