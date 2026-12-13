@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797172173;
-	b=vNUJM4IW8jAlV8H+9eA3q+aVEOsGhSZTJXBr0gjPdo6WET30jBHnaAcGe59nyHpDhHTG
-	 iTO66BFv4uPkTOVlsy9VKQUdFe4KMK2V5gYtSi/yNjuBchvhAjPUw7FcolBgAlzruysSO
-	 gLx357O1Pga7dRfI+DmUuw1/HgSTduW+iZDMWxnFTUM5up44/0qQUElMdeBxTyuLPJeO0
-	 lVdXgMeSc3x0eN3dNLB/Fq+2xJDgKecYlnOEaaA+QHKuSRm2V4MhwVIbpRz9FBzsogOR2
-	 wy5Q/RMix7S0/pcTrk2yJAsR7pRCNtHs9ty+CGbE7QPCAKqgzpdT29zO5n5OOmi8hGA==
+	t=1797173864;
+	b=tJy22kB6hehZSkn7Q7TUMCBeFSI3j14KiJuV7rbLG2JIyAnIT7b4BQOaK4Vwb11aWl+3
+	 oSjkBTRB+nwn9SuL8FZPSX7QyOEI7tVH2b0708brapEtJ+fAv2YlC0OArWMNFJnNlA/Vt
+	 OZQXzb+IOxKCk4qUcKkWrNTaCQp5Yjm/mRYMTS5c7hilDIaGYJMrsXNokpCMSH8d5yfxz
+	 +IG0OJHxJC1xy+iUeKGG/YvZIjwZEPgb/l9gr4MyCRdemyoAFRviXICe1qYMJ5Bb7GTAa
+	 YZJp4kN1aD+CSQfHr2BtxAB4VDRd+8nuuChf6TQsbWiPlJ0v5TdWNCkKk054kuAaGhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797172173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797173864;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=U+pb+Nx8dCD5pecyyBqrMW+ftuyEMAI08HUe65XVDac=;
-	b=Ifo4Q432IX0AJlejELtv+UjS/e8sHCtBtJdNgX4nMUbigJ15nSaXX9kp3IYddEGxS9TC
-	 V00O+6pevOxSHQ8r6b1icG+oZDNVswHnVxJqfnLRsGY/Lm67RUxKeiZelbq13b9u/DW09
-	 TuJExVORFFg3J0DzWdSsjwdTf2TG3RRf23+vsm0lQb9smCKHnxDwl01TjRNrJjoPD8m6K
-	 C/2n3uKH1qeR1apXGPXe3N3gLEvPWrwyQ6jw62caaNjrHr9L/w0R5JutZOzxxQJqmXl4c
-	 7xhZDPRHiBnq/IoLqK0tY2qUrGlT+j79usqLbbNkcU+XF91E/PQ0aFsBolFokzHXYUw==
+	bh=JqUmeOlURvh/aMgm7MtNmp+gyGpHd9AHB/GNX09W3ts=;
+	b=ggVqydb6MsSRzdkgjwLgNtrAvmJKlPA4p/Glfe2TvPvFh60oywNy4tN7/QjWN4L7O0Fa
+	 0p4XWRnbAxPvIHrWJbXZQFywDGWzM3lzAKYyDU6hDHhJWVEuWELrLl0hDq1Ib6NzRu6v/
+	 JrGzgpGlPp3HrjWGxzcl9auTqdJmh68jn+kVcNk6kYNdtRQmd3tr9LN2tkTDiV3ieeowe
+	 C0idDtsY74TnDFNuT4gq5MeJXUijIiAxT7gY6RVbjL15y8nzWVnSBl7F76nwh+4SHazIQ
+	 hdDegP4ZZpkgeEv4lDmQr/GTgug1SZ6Romo/Mvza0v8Dxh0Oujq0Sy0fHubtrzhPo9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oiZSy8Ki;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f+3IBlfZ;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC1F606A32C
-	for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 14:29:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FC1F606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30CB606A329
+	for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 14:57:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B30CB606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oiZSy8Ki
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386d1859e1cso1997888eec.0
-        for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 06:29:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f+3IBlfZ
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a18d15c4cso131166eec.1
+        for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 06:57:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797172171; x=1797776971; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797173863; x=1797778663; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=U+pb+Nx8dCD5pecyyBqrMW+ftuyEMAI08HUe65XVDac=;
-        b=oiZSy8Kiokls4YZH3QXkU9ANjiGcwh9sfWTh/effDISNFmyH4hoyd4CWx4OJVvGfGI
-         p7JKlyKSKQgz1YMXZZ9xpjI+imF5h0Klv4/3p1No1Val3w2aBZU5dwHKRPVNBBeq/AdB
-         hC17a13XohTcY8kWPrfu+dD0KktjY8uzXlzIQYjAxHKTm/EX185JLXZmIoXDcClDjGEs
-         M4WhJ8UUJnxiYMASBQMuRhN/VzABq2312CYFOEKtsdlKVKJKJ8FpQhAqlJlOUZfpr8Yt
-         0kiqJ7899CFOYtUJTtpmIpFFCs9G0jAskkTCMP6kiObiJXCxJ6vzWudpArzB4XoKD04b
-         n6DA==
+        bh=JqUmeOlURvh/aMgm7MtNmp+gyGpHd9AHB/GNX09W3ts=;
+        b=f+3IBlfZzi8Q+mWwm+4FTsOANV7SbtMrKhdmCqL3M8I7aOnWu6ZbxW0/mtV+PNulqn
+         QoKJmUcQEiuOm+B4P1hAaQPtjqQM74fENhRjKkEPhICbGt+fZaCKIjbrL97OY/yp/Sup
+         QYsyIWZYQ4s4WZ9XGYr1cFl1K/qPUvdtRfmtMkzDMk1EUepXMMFiRa5e4ecrcaI1BOlY
+         tw0wXpOvyQ68bTBeBv5v6Y039NapJxyTub6GrdJvzBFA+Blxs8HvNajJH/Mgj+EOjcqI
+         c4w3t3D8/I0QMSktGeSaafYQH/Slufs7e6dnwOGxuGVqSz69clKwCNFmmGh8Zv4t/Lox
+         6uUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797172171; x=1797776971;
+        d=1e100.net; s=20260707; t=1797173863; x=1797778663;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=U+pb+Nx8dCD5pecyyBqrMW+ftuyEMAI08HUe65XVDac=;
-        b=s7rOTnsVM9+9SCmMnCOTKh6bto/cjuWn7xHAkDCyKBzSf/onqv8oT0/pqSj+DkKq/x
-         P/a0MHWcmVUILRzNrBQXVYxNhvPYqMrLH6n4hyfUdlXVMly1n5rAKIfi+vLXpy2PejHl
-         +v+DF9D4KtKKxeltNrX4ubldHhcKN5XBntEuH3Mfl292ZA1jVw38VFhBoICjzm1w0Rsx
-         VHKrEUfMckMQ4NUpZvhPPJ+JqA7ZnmxrjMDCAidWWcYMwoLJ8mr45/xZMEnp124ZL9be
-         LMq0NI6ttc4VjvWtUjjhML6Qqzq58Znf/bmeJBJtCHtDR+uR4yM9p80hXpYyzh2jAJZ5
-         bMgw==
-X-Forwarded-Encrypted: i=1; AL+hErH2yUq+NNYZP3SGPyDgA8+GeH9KvQqZ4upZgFJOeZOZjZMvI1zmQmUZ55AqjNRg7IeE0QpqOua28gZsSyTu8WXhP8eP@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6TOGRWGWGXyZ7IsetHRWSKCxHBeBh/1+RcDcZZu4JNbHn+KBV
-	hQnpEW7Qt6SNx6Wv5PlfLqmZL2H4mbq7hv0f5fEArj2u+uSY4RUsSvpe
-X-Gm-Gg: AZFdTZcaNyA6bBr5mWMPAL14F4hH4sS0f6aFQ09V1jtL/mLMNbpixZMJx/9C2KcMTzb
-	xe3P/9E7y4mbY6I8WggN5pK/I8hz/E62Dn29sEdj6ofEBB2Ollrgvuc59txl9pzcHlEYB5ajtMd
-	+AOpjm2VBjQVgOu/4J+Zg2A9XcYezcTcwv99cLBlTvqO/EFL3qGdEmCp02C80yr5dAurdUzegcw
-	HxrlJ7F8s1E+kAILsdNmGIzIUAAD+SZk8mp+YjK2NLWb/BYwtU1sb84xw92wnYxmDzavdJTxtHE
-	3xz5EUMAzQQ0uDUmiyK/VnlLKAzITubSwGocnlcW++y3TlzxOb7wFJEpAFRzo6eMERHFXdLDX1l
-	YxNn8fhXTyp9mHgxZgIgthpYQqIvYV2JU5fTDr8fH6CEHnp1HldJj9fWeOTe7VCbdsoxfBBuiO+
-	PG6b4qOAHxs50Aok8/83IlCmkXrwO/UtAKW2hLyq/8eqOT/c29pmjQEavnUJotFg64k5sPaAAgn
-	Y0acxa+1rnrI1ffz/B60zcQ6ZI49K0XDTR8jKwneqwkSxal82mk75VSQyXGPR99Uy5138dHwr8t
-	MWLYbm1RJnV/MY1S0WneUhFxM8r3gIn0v3pc1Ba/NiQlYqDClcYb7Cp54IVSHljAmWayGzthIOU
-	ifuN3z0yzogxBBdOvC2ArOmNKkauCtAfwTzy8c/rEI31Cczn5x2GdhpZKw+JtzoPvHcpwVvp0Ww
-	6Zqu7HaQ==
-X-Received: by 2002:a05:693c:2a18:b0:389:e08c:d4db with SMTP id 5a478bee46e88-389f493c297mr3871915eec.22.1797172170739;
-        Sun, 13 Dec 2026 06:29:30 -0800 (PST)
+        bh=JqUmeOlURvh/aMgm7MtNmp+gyGpHd9AHB/GNX09W3ts=;
+        b=ewUdkX5XA7/aKrmrhQMcrjqEQ8XOjaWn4aT2ToTBJi7vBfzdqpbjMQ1u+Ty5NDfusL
+         mSHu6tddomKuHeCHi/uP96yuPvSfpI0tvbLd55T/sr82Pyo8GEys1qrdi8fi07VA9XaA
+         P3bcIk+x9AQsYNV+1RGJs7DbKAGVqDwwB4XQ8vuOEbO6nKG7W6T7Utab3tepmJ4jVbND
+         bPDYVIt8k72oMXwv/cXeOmgqzMoSoQRqEDxQbSIHtTXF+ExNg9U24LK8uX0fqh5vrIlp
+         1tPt7x5oag1QrLCMKdRtIXGPQIvMgJRvo0Rb8Bv8q3f2Pt+0nfzq1OrZ82EZv1pAU0UY
+         E1rQ==
+X-Forwarded-Encrypted: i=1; AL+hErGeJ0FrkoOZsC1fMMQyasOREBBzB92VF102up3kXkVFolyv5ltk3Cy3ucU/0Xa8n4oPB81FO6zZ+38SOKnvQF1NklOA@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2aCRtJgAvSMon1FjWx8bifWs6ob2KEaTiFbdahu/JxrZ7pl5N
+	cVWCvYxqzOBMBcSGY0y2wCzN6tiEubRT0X4P0Gjqm1Oh85LyNNQfO3y5
+X-Gm-Gg: AZFdTZdA7PnlP2HVdzMO5CvEvduxeYnM241KhntPuhjPDc+EZ9TYWS/X65KCUd+A3RA
+	qXvYjG9XlSCq26vQxU1H+RMsKGbSDY0yTAp6pFeO6P4cfjV88s+gdfbwomog4ZD4SQ10ycdH94i
+	PmHKt0kwmT7jwQaJt/6t28m1bI+1AorVrKvgOF7m/CfAkmFwdKZm5Hmj7mlHsHUfa9Gc+/1IjEz
+	F2aue6eLKH+z5Gtn+JMbTacN4giHiYGesN0crbEtIoDCiDANaji9KK3gR+6ZhwbAQ193n9jcC0A
+	td8ZX95tZ9Frztxk96sR2Clu/BtkJntX1VTf5zTQ5wORCmKpVipbAhCO/A3fgV9cYEpck9tgvJ0
+	INdiBofH3e2hgGTKEJbMd7DKw6wZAPdnfplxhEUlLofh6jLKI2urJGcJ/udnxgASX8/zU4Mnd9w
+	UPDgQAhNu8h9bfd5/3r5Yc+tkXa65d5az3HOMW+SGQ5dt4Bw2+nXrFSI43GIAJ60pAVrWHktYsq
+	J6Txps0Tvpvu3nURJj/fNH3bCRIZN+b2FR1kc+WuW2MCkYBfS8ZiJImdKEA4jIn5tmkIqEnrEJo
+	qogKdB8JqAw6Cn3Dk1qlFSu8WeiNKPp7chN9TzhO4OVApSMR0o7Q4Rm+7rrvZZqpo+6KZWTh0LG
+	RCZuG02fvZ8PNoIY2bCkjhzPEJLkt1NVXqAVSqVHQGobFhuw8zX1IxvN934UlCdcbuQjKwbj/Y/
+	uOUnyz2g==
+X-Received: by 2002:a05:7300:2152:b0:372:14fb:2573 with SMTP id 5a478bee46e88-389f63ef317mr6316378eec.20.1797173862581;
+        Sun, 13 Dec 2026 06:57:42 -0800 (PST)
 Received: from lenovo (r186-48-169-199.dialup.adsl.anteldata.net.uy. [186.48.169.199])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm20535596eec.3.2026.12.13.06.29.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7736b59sm20096096eec.29.2026.12.13.06.57.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 06:29:29 -0800 (PST)
+        Sun, 13 Dec 2026 06:57:41 -0800 (PST)
 From: =?UTF-8?q?Luis=20Felipe=20Dom=C3=ADnguez=20Vega?= <ldominguezvega@gmail.com>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
@@ -92,12 +92,12 @@ Cc: Guenter Roeck <linux@roeck-us.net>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] platform/x86: bitland-ec: Add driver for Lenovo ThinkBook 16p Gen 2
-Date: Sun, 13 Dec 2026 11:29:24 -0300
-Message-ID: <20261213142924.1736593-1-ldominguezvega@gmail.com>
+Subject: [PATCH v3] platform/x86: bitland-ec: Add driver for Lenovo ThinkBook 16p Gen 2
+Date: Sun, 13 Dec 2026 11:57:30 -0300
+Message-ID: <20261213145730.1770845-1-ldominguezvega@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213014233.901273-1-ldominguezvega@gmail.com>
-References: <20261213014233.901273-1-ldominguezvega@gmail.com>
+In-Reply-To: <20261213142924.1736593-1-ldominguezvega@gmail.com>
+References: <20261213142924.1736593-1-ldominguezvega@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -170,12 +170,22 @@ poll, an unverified mailbox status, an unlocked threshold read-modify-
 write, threshold ABI range handling, missing suspend and shutdown
 handling, the EC firmware release match and the probe check) are
 addressed in this version, as are the valid findings of the Sashiko AI
-review of v1.
+reviews of v1 and v2.
 
 Signed-off-by: Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
 ---
 
 Notes:
+    Changes in v3:
+    - Reject an out-of-range end threshold read back from the EC before
+      deriving a new start threshold from it, instead of writing a limit
+      based on it (Sashiko review of v2)
+    
+    Not changed: the hwmon device stays in this driver, as in ayaneo-ec,
+    msi-ec and oxpec; happy to split it if the hwmon maintainers prefer.
+    
+    v2: https://lore.kernel.org/all/20261213142924.1736593-1-ldominguezvega@gmail.com/
+    
     Changes in v2:
     - Clear the mailbox status byte before each command and verify the limit
       flags as well as the thresholds after setting a limit (Sashiko)
@@ -200,8 +210,8 @@ Notes:
  MAINTAINERS                                   |   7 +
  drivers/platform/x86/Kconfig                  |  16 +
  drivers/platform/x86/Makefile                 |   3 +
- drivers/platform/x86/bitland-ec.c             | 656 ++++++++++++++++++
- 6 files changed, 749 insertions(+)
+ drivers/platform/x86/bitland-ec.c             | 659 ++++++++++++++++++
+ 6 files changed, 752 insertions(+)
  create mode 100644 Documentation/admin-guide/laptops/bitland-ec.rst
  create mode 100644 drivers/platform/x86/bitland-ec.c
 
@@ -350,10 +360,10 @@ index 405e487a4..4ebbf581f 100644
  
 diff --git a/drivers/platform/x86/bitland-ec.c b/drivers/platform/x86/bitland-ec.c
 new file mode 100644
-index 000000000..5e475ea8f
+index 000000000..926514bb3
 --- /dev/null
 +++ b/drivers/platform/x86/bitland-ec.c
-@@ -0,0 +1,656 @@
+@@ -0,0 +1,659 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Bitland embedded controller driver for the Lenovo ThinkBook 16p Gen 2
@@ -812,6 +822,9 @@ index 000000000..5e475ea8f
 +	case POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD:
 +		if (end == 100)
 +			return 0;	/* no active limit: nothing to adjust */
++		/* end was read back from the EC: do not build on a bad value. */
++		if (end < BITLAND_EC_CHARGE_END_MIN || end > 99)
++			return -EIO;
 +		start = val->intval;
 +		break;
 +	case POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD:
