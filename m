@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797166053;
-	b=CtV5yko2VrwyL2h4B68mAC9Vqm1ciWPyihhaLrYx4/PyABPmWsznxzgpIRiZq142/vTC
-	 KGU0jjgYq2G3a3UH3LNqfWq7eY/QxPwhoPXb4yJ04OstUsmZfQjioSGfJA4/DShwIlSO5
-	 lmvGjSDx1K/u4d29WJcTFJUPyaOKB9NiPn2selhCVejcHBbdvmm8KxzTYvH+40uCap95n
-	 J36lSDZDRLqwh958MdNWD6uSuqDNr6fJkRgPNp0kS2ms/T1K1gYamwUmEquglAzdFgNLS
-	 tnQVas5iOO5twcVwLlBr+g7fjXZt9hz0wmsttPwioCfXu3w0k8wZaQ09xyuL0gbrn5A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797166053;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797166749;
+	b=obfQuQBExJeJiSwUFWdqyyaQZvpr9YyTX1qV1FZbYZgfY1VqJqFWZKwoMfvUDOGOfFnc
+	 P1tQNwGD548e8g4ULAIB1dkJCH5nP2EAsOd1M2yjTGMFI7IKhZ/8tlEOmozHf47xWmi/R
+	 l1sqXp366PygJwd6RcB7LPQC4CpEDGzS5kMXsxCz2dXzJOirZ+cAw8rBLT0BqJBjiyNkj
+	 9R8ISuDdMb9GQNDeTHhb70eU4FYj5/LRkno0gz5eOXT4kZVoMR/sX2R1RcWR84vaPqvFB
+	 OIN4qy6QZdFaqrQeJ90IvOkUtRvZbDgE4eYrklVIc8E4c45JiyzNUO5R7Z+AvfHgcmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797166749;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=ThoMQ2oL7QsFn5QdxsBvvSr29FMQMajifPq2nn2xB7g=;
-	b=t/vRXLKs4iV4R2RF0ydyFfXm34+KxZD9Rr6RqpbIexTZXdMXNDLhnfw5wWzTrPp65+RI
-	 8NsImzzZdPk8AcUm82ttlC9gNI9lxrK9OWcvIfGBon1rIqm1X19KcFcWIF76I+FOn2qo3
-	 4dctQeuYoEOML5FMEgTIjFlVAKH0Kd4YclDGTo+yHSY9d4nxAUZixqyBn+TQ2VXT5h3tH
-	 ot1p0CAxFjWAJqQhdIl4+vSmitzNWaWRz1J79wYGOGrQW31xXwIEfdo+fngmeP12PT06x
-	 AtjsMTOtNgn7LUKEn+lgKQH6G/3A7NXzRp88ee2gMhzFNj8vziwr6Sd6nzwS2fomPiQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dJV48wxQTPrsWfgZMS0ckkMKzYBpOz5jyERgkipiSWM=;
+	b=UWXM/Aox1OVgkw8KRfmseKiY6fL3LZQ8grGGBVIV89VBdPGXjRl++f84AMSvWC5bBd8Z
+	 O5vw+8uOVQgL8RRlRJNZgRjmxt16k+FJbOAPfjRRT/Hv5R73y+Sju9szEXNg1xOTgR0XC
+	 WkmDIfr2pp5fiAAOLYoT4Mkc88FFT9K/Skdb3fg1qcnwO1laQTl3qF27EVmEWzfVq+646
+	 1LvlSZCkmNwPmdof2PNOCuNPRWCMyPDG1Om/xoyXoGJ0d80XC5Y8HsFZ8w+N65lgYPOCx
+	 vHTYBsNr+cmz3ZBayqGQsVJJuZDyskHpDkyiiUhqSUxrK917cqgP4sF2UE3hwzAdWaw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BrMAyP1S;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dDx6Fh0m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5A7606A33F
-	for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 12:47:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B5A7606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC67606A329
+	for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 12:59:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AC67606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BrMAyP1S
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-386c336eab8so2192837eec.0
-        for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 04:47:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dDx6Fh0m
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55d2b4a99d4so26090361cf.1
+        for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 04:59:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797166747; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PwsajSaE8LddqrGKKljUnw2Qx94fzEpn/cDdE5wpsbUd1dhnqf8rJtdLHsSE6YlF9f
+         VUZ1E0nZd7Xr/fKOA+gdvc3s/sOOVBoxmo+dbQUImceSZc+Uw5R+KvtKJ0iYPoSR597A
+         fDrjdgo7dPzMRAHmp6SIKXflZvBidJQBRzNfquv+T0Qnic0QZCRpLI7yngoV2VcgTupF
+         S8ThDX0xt6G8irevkRgmmkn7hAkgFr7lldgR5rYw8JCZBaVEYA3G3d+Vw14NxDh6SZMq
+         r/QECXNHBT3UOiJ5TQEHEXfSvwcX3znpSE1YEcAo4Ez6nM0nDn/iL+JugqoJbf/G/erq
+         Hz8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dJV48wxQTPrsWfgZMS0ckkMKzYBpOz5jyERgkipiSWM=;
+        fh=uLZE/OepDg+Ccg0y9kV9hIMMSG4P17knx819PPHfvfE=;
+        b=YRi3BfI9GpHVj5dxke36hu9LN/ZNFWwYhf1iE1l6gZII9qXgmbjmS/mVsErWKRT8fn
+         UJ95lSW2Lr2xyrNl0X4qxm8PE52Zf73a3OPHE9CZhCX2DaykuH6Or7CbNVskbSYjUEjj
+         Ao8PNdGYs75MJFVZYOmNVUBTl9GnGbxszvmaPR3USsALS2d5YaWXco7ankFMkwhAQ7PD
+         vWATXpRQbXw1SEacWC1WjsoI7G3MXuN0zM3OOF4w9xWc0smFHOWQuxRW+N8qcmMV7+7l
+         oyB8G/4q2CMASmfkK9axXV0Z4pH34pttgqpLpJYaZz+zbYM64IMy1XdPDTMcfvKDbWEL
+         ObtA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797166052; x=1797770852; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797166747; x=1797771547; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ThoMQ2oL7QsFn5QdxsBvvSr29FMQMajifPq2nn2xB7g=;
-        b=BrMAyP1SXRVtaHfUYVBf0zBp/4emfPjy9TvPXs0dH6QrFJXEohKbl7U1fgELFApf/K
-         l7ktqLXs+2FEJQjVcwwRQNNvKve1uvRhIUA1YhM6z4yBFlvK5L9oMiIh5d1xF3HN1H3Z
-         PPJSebyZ4p0bqT+FheTkFbi0UYyML34XBM0xcmXpvAIyQCw+Hw7C7rS9BAFC+p4fUUoo
-         WxtZLB/LPB1V5RunnJhR+rhnDUcP+xnsjckfU6Vsfkwap/UknaM0DSkPW92fsxV5QvHi
-         OS5J6TeJGLzRDKAEHtgtqwUMlSob8BsV2t56G85NMyu1sXry2FZ8PGOwsc4azudYccpn
-         A5dQ==
+        bh=dJV48wxQTPrsWfgZMS0ckkMKzYBpOz5jyERgkipiSWM=;
+        b=dDx6Fh0m0ptmkmimNe2MR8CuVflyCPtT0YUxV//LUOeP6q5/Wt0x7Nrx28dCXDoPtB
+         HFb1oUilcvnJHBQWECRcjgnPDVfLMj66PqUsLsQXSZj0cmLygEx+3jCMtDeKtWYb/xqE
+         YvyIQvyn2gsrz1xAl13orQ5Y4yAPQtpWsGwJ/DYGsiQT0iD/5zdV1523Y/+jqZ0XC2KC
+         1TKpKdCpJGjtfLmhT05dzaYEfI+qanRCGXX/1y23zwsZg7gWs1OQzEZ5xuCp2qE+rJ3B
+         wdr2AQc2lKOA30dfq1Pg5QBUASk5z1sZb+unRfCzlop1jVx3SiwQ6T88mZyppVnZdYAT
+         wnbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797166052; x=1797770852;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797166747; x=1797771547;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ThoMQ2oL7QsFn5QdxsBvvSr29FMQMajifPq2nn2xB7g=;
-        b=rsC5UaLzdzcJMp/C6GgqCRZhwdEsCBP9xCfaH6PVHf1g2xzIVY1ac9urZ9VnrazgSg
-         /iPCpezsTHneFAHRsNSrG9QhGJ2AOvw84iKhOJmgm+CW2YUxSQDNMdKg7uDt68pd4rM7
-         wpzbi5D7DYX0aFHinCqhDcqOu8B7S6S8fcgZ8RA2hWJ5mx8tmbEvdCAydjOSynMmJIMO
-         h0HpCv7HsYeMZKkVPlm0O+lF+AP3qpran8feFHdiDBCZOvyPV7QRy5MQWTGb5Dt2qma9
-         BdhvbS4XbwJ+3zZzsYQiBSlfsK5X5NVala6KEQ1UpA8RiOmYmVU+Z05lnjh3Srp5VZvw
-         EG0g==
-X-Forwarded-Encrypted: i=1; AL+hErFyVErw2ZBrbBHcYQBBJjhIa9Xf8lDgaI4CBS82WgS54DqDOd2f696IJSqV/nJIjgxtxIBbd09+ZW67VnGJ+z2t2B+p@vger.kernel.org
-X-Gm-Message-State: APuU4Z8sfvyCzUtOCW/b+wOUSw9XBMKgjbXiKP32qBHi2FCJrCTQB3g2
-	3dCwEHpEArAYDgzEw5loToJ5emEQ8TMmwpUFjrne8hR63HaiP+7AKLkB
-X-Gm-Gg: AZFdTZf3DaKs+4dP/PCMvJQzv1BeDTzMTtW/ErxojAu/a/Eit8FN44TZY3QuZ2rx7/6
-	fLmW9U2mhKBc7tXLltoHinofMbSD7ac6vrDkyYB1mGfHt3toZ62twz+QuPT6tvokt81zkdenDe4
-	K4G/O58+zMIbiVLGJqv/aLJ4he4ulEjJV9CuH9vs483c1Qnl2LRaNhr2lZmwChfYfQaIBNbrVK6
-	EfnDqS56ftl5zgLA2URsEmooPeNKwV7kI9unNM4URJKtEABGEYXKvT210jfudUztga9EqSVwweb
-	+LKdViqNkRF7zOrbDlb9X1pcWIF0Mcxmyr6EPNCwaidchcm7dMfUP30vKXy+vkS396/nN9nCkAg
-	klf2p1dkklhG2qum/SEhjUiBVzub61DTKtyEEmT8JFxAk+UDS+qxinIXK5XDd+fKhDD4G85byuj
-	2aJ8knYtp38R1glEtJjiHCzI1tnu0/gcK+XFs4CpDmmS5E1dYlSFZbwUVo5Xl55s9Nh0OaC1Shm
-	feIvcjEkkGpBS0b+XPlAjfWJnYpfbJutzSb4XErUVraJN3U3ky4N7mP09y192M5S9poY5ELYfaO
-	BPQCm5NZCNEm/83nxHw9aBvdQQhOatVTbV0egGQXx1ydowFosmipv/XgZxIYApPMRr/wYerlAOI
-	ql8s0UZsXdBjvetC8DsX8+S+HQ3QvM59vmdY=
-X-Received: by 2002:a05:701a:698d:20b0:1b5:4d7b:9ea8 with SMTP id a92af1059eb24-1b6216c00f8mr3530883c88.20.1797166052087;
-        Sun, 13 Dec 2026 04:47:32 -0800 (PST)
-Received: from [192.168.0.254] (KD059138194111.ppp-bb.dion.ne.jp. [59.138.194.111])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b62f33632fsm5585036c88.4.2026.12.13.04.47.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:47:31 -0800 (PST)
-From: Lee Youngjoon <getfeus@gmail.com>
-To: Pengyu Luo <mitltlatltl@gmail.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans de Goede <hansg@kernel.org>,
- Ilpo =?utf-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, platform-driver-x86@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v5 3/3] usb: typec: ucsi: gaokun: Defer missing USB events per connector
-Date: Sun, 13 Dec 2026 21:47:00 +0900
-Message-ID: <179716602067.49732.13724476436304219675@gmail.com>
-In-Reply-To: <179708174101.96393.7071592579081158475.b4-review@b4>
-References: <20261205002923.1370-1-getfeus@gmail.com> <20261205002923.1370-4-getfeus@gmail.com>
- <179708174101.96393.7071592579081158475.b4-review@b4>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+        bh=dJV48wxQTPrsWfgZMS0ckkMKzYBpOz5jyERgkipiSWM=;
+        b=wjFB1LzG5tnChObCBkKYK++1U7WMYinscMp6SwnXfduC/qXi2+MGKwRFb3VuexQf7k
+         pfUvy5ohK9KffZ37+84K811oCSA8hOAzp2FI8LCfRlBhIhFcS29EZJ4KWHEgMAV81JCb
+         59in6oEL5w3oVT+9aoI8vaWvSRnPOhz8swR+nYfzzIjG+wNLem11Hi8kmkH3QzkBDWSR
+         rPde2Hp0y67RaEQX+35FGazBCC38tUPcjfoaalMzXR1yeHZZcYhbWUqPgTMIlh3F5NY8
+         MNGvkKxkyKh+SmI1Su5Rl86wFD/a4dbOuiUoAnS4Ri2HhCkPWDybMkLvLx4wzn4fcdXE
+         oQMA==
+X-Forwarded-Encrypted: i=1; AL+hErH8mboroiMoWd0zGT/fTaXUYdvMzFk8It2b1xdCFOes0giWEhZlvlw6pDNdZEO4Azi4ea2hPs6F6uO03uHfo/+cXBhB@vger.kernel.org
+X-Gm-Message-State: APuU4Z+z+b2/bT4bfIvYkaLeLUs0hfjloVfzNBTdFYh/KlxGdaVGaYDT
+	A0X1Nk3DEoiLnVOCRoY0XygNuYHTB42Qoqj4td7YpKLuFUaZyOE1pTI/ETCJFPLRTT5TAPrrtwz
+	c24+NBAaf2wQvaNuFEF92Y7pKU4pCESg=
+X-Gm-Gg: AZFdTZfJrvlw6lJi8XH3+O21o76/Z3FYc16qwgotWqsEtN6VbWh3uC/vxmgm8DFKve1
+	7eYcY+meL39ZnMbsOhhyhJm/z+7R2s3wsJ6LNgc4HcvkKup3VJp9mx7Uwec6Yjzn7Pt7ErVbv3d
+	qu3dwewrQ3XlZO1qqUYYsott9QSaKCc6ELNfJsK5+rNuBwoL64wHXUM+FfHxWPiqMxM1gsbqqHF
+	ZF6u1VBOAI2l8OIZOkIwHcvfzMR3lLMU1Bka1CSuglSoDZ7WFly7q9yWFQ+G47YWucRUvry5nEW
+	yF4RWgLizUzQsESk0vd0C0DL4sRWqDNoyzSIpd0RmMRNdxNL/32OK8ICdXcwUOUINRNvsfq4w2i
+	RLO5bHLqX/yZxI+kYLCdXUoerMlgIsFHyuIpMqMKiMTgMq+mj5DQy
+X-Received: by 2002:a05:622a:14cd:b0:55b:a8ca:b468 with SMTP id
+ d75a77b69052e-55ea9dfbe7amr74623581cf.52.1797166746986; Sun, 13 Dec 2026
+ 04:59:06 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -104,40 +104,262 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
+ <20261213-huaqin-hqwi-tm2127-v1-1-1b315d8dd4db@gmail.com> <ax6LQPkMqt4zK7uH@qby-laptop>
+In-Reply-To: <ax6LQPkMqt4zK7uH@qby-laptop>
+From: =?UTF-8?B?44OE44OQ44Kt?= <tsubakui39@gmail.com>
+Date: Sun, 13 Dec 2026 20:58:56 +0800
+X-Gm-Features: Aa3M54oLsM9VuILmyUmdc4VmYI-oz7GeXGv6WSWKqld42QVv-JPOqsBbQOkMack
+Message-ID: <CAA=we4_rDALH4BcPLq3N+puH3FYHKiPxn3jVpdzm-GiGfbPTwQ@mail.gmail.com>
+Subject: Re: [PATCH 1/4] platform/x86: bitland-mifs-wmi: Skip platform profile
+ on echoed GET
+To: Mingyou Chen <qby140326@gmail.com>
+Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Pengyu,
+Hi Mingyou,
 
-Thanks for explaining how the first USB event was used to confirm
-that PAN notifications were enabled.
+Thanks for the review. I've seen others contribute without using their
+real names, and "tsubaki39" is what I go by publicly. Does that work,
+or would you still prefer a real name in v2?
 
-> We need one usb event only, then the fallback is
-> retired.
-
-I went back to a November 24 trace from a pre-v5 test kernel on my
-MateBook E Go. With a USB-C to HDMI cable, I saw this sequence on the
-same right-hand port in one boot (seconds since boot, hex bytes).
-
-  426.140  USB event 0x22
-  426.144  0xd3 read    port_updt=02  port data=09/19  HPD high
-  455.891  connector change (0x21), unplug
-  457.919  fallback     port_updt=02  port data=02/00  HPD low
-  508.789  connector change (0x21), replug
-  510.815  fallback     port_updt=02  port data=09/19  HPD high
-
-The driver saw no further 0x22 in that interval. I can't tell where
-the notifications went missing. Retiring the fallback after the first
-0x22 would have skipped both reads. That's why I'd keep it available
-for later connector changes and cancel only the pending check for the
-port handled by a USB event. I agree this deserves a short comment.
-
-> If the port is already in queue, should we refresh/stack the ddl for
-> the same port?
-
-v5 keeps one work item per port. A new change on that port moves the
-deadline to two seconds after the latest change, to give its USB event
-time to arrive. Repeated changes could keep postponing the read.
-The trace above doesn't settle whether we should extend the deadline.
-Would you prefer to keep the first deadline when a check is pending?
-
-Best regards,
-Lee Youngjoon
+Mingyou Chen <qby140326@gmail.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=8813=E6=
+=97=A5=E5=91=A8=E6=97=A5 20:14=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On 26/12/13 07:30PM, tsubaki39 via B4 Relay wrote:
+> > From: tsubaki39 <tsubakui39@gmail.com>
+> >
+> > On some laptops exposing the Bitland MIFS control GUID, such as the
+> > TIMI A29R (TM2127), GET for WMI_FN_SYSTEM_PER_MODE (0x0800) is not
+> > implemented and WMAA returns the 32-byte request buffer untouched.
+> > Because bitland-mifs-wmi registers a platform_profile handler anyway,
+> > reading the profile returns -EIO and gets in the way of another driver
+> > providing platform profiles.
+> >
+> > Factor out bitland_mifs_wmi_invoke() and check at probe time whether
+> > GET 0x0800 is echoed back verbatim. If so, skip registering the
+> > platform_profile device and AC notifier, and guard the profile
+> > notifier callbacks when pp_dev is NULL. Also return NOTIFY_DONE from
+> > bitland_notifier_callback() for events it does not handle.
+> >
+> > Signed-off-by: tsubaki39 <tsubakui39@gmail.com>
+> > ---
+> >  drivers/platform/x86/bitland-mifs-wmi.c | 102 ++++++++++++++++++++++--=
+--------
+> >  1 file changed, 72 insertions(+), 30 deletions(-)
+> >
+> > diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform=
+/x86/bitland-mifs-wmi.c
+> > index e0f7911faad..a7d79925741 100644
+> > --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> > +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> > @@ -10,6 +10,7 @@
+> >  #include <linux/acpi.h>
+> >  #include <linux/array_size.h>
+> >  #include <linux/bits.h>
+> > +#include <linux/cleanup.h>
+> >  #include <linux/container_of.h>
+> >  #include <linux/dev_printk.h>
+> >  #include <linux/dmi.h>
+> > @@ -24,10 +25,12 @@
+> >  #include <linux/kernel.h>
+> >  #include <linux/leds.h>
+> >  #include <linux/module.h>
+> > +#include <linux/mutex.h>
+> >  #include <linux/notifier.h>
+> >  #include <linux/platform_profile.h>
+> >  #include <linux/pm.h>
+> >  #include <linux/power_supply.h>
+> > +#include <linux/slab.h>
+> >  #include <linux/stddef.h>
+> >  #include <linux/string.h>
+> >  #include <linux/sysfs.h>
+> > @@ -305,21 +308,28 @@ struct bitland_mifs_wmi_data {
+> >       bool profile_saved;
+> >  };
+> >
+> > +static int bitland_mifs_wmi_invoke(struct bitland_mifs_wmi_data *data,
+> > +                                const struct bitland_mifs_input *input=
+,
+> > +                                struct wmi_buffer *out)
+> > +{
+> > +     struct wmi_buffer in_buf =3D { .length =3D sizeof(*input), .data =
+=3D (void *)input };
+> > +
+> > +     guard(mutex)(&data->lock);
+> > +     return wmidev_invoke_method(data->wdev, 0, 1, &in_buf, out,
+> > +                                 sizeof(union bitland_mifs_output_buf)=
+);
+> > +}
+> > +
+> >  static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
+> >                                const struct bitland_mifs_input *input,
+> >                                struct bitland_mifs_output_head_rc *outp=
+ut)
+> >  {
+> > -     struct wmi_buffer in_buf =3D { .length =3D sizeof(*input), .data =
+=3D (void *)input };
+> > -     struct wmi_buffer out_buf =3D { 0 };
+> > +     struct wmi_buffer out_buf;
+> >       const u8 *payload_data;
+> >       __le16 return_code;
+> >       __le16 function;
+> >       int ret;
+> >
+> > -     guard(mutex)(&data->lock);
+> > -
+> > -     ret =3D wmidev_invoke_method(data->wdev, 0, 1, &in_buf, &out_buf,
+> > -                                sizeof(union bitland_mifs_output_buf))=
+;
+> > +     ret =3D bitland_mifs_wmi_invoke(data, input, &out_buf);
+> >       if (ret)
+> >               return ret;
+> >
+> > @@ -361,6 +371,24 @@ static int bitland_mifs_wmi_call(struct bitland_mi=
+fs_wmi_data *data,
+> >       return 0;
+> >  }
+> >
+> > +/* Some firmware leaves the request buffer unchanged for unsupported q=
+ueries. */
+> > +static bool bitland_mifs_query_echoed(struct bitland_mifs_wmi_data *da=
+ta,
+> > +                                   enum bitland_mifs_function function=
+)
+> > +{
+> > +     struct bitland_mifs_input input =3D {
+> > +             .operation =3D cpu_to_le16(WMI_METHOD_GET),
+> > +             .function =3D cpu_to_le16(function),
+> > +     };
+> > +     struct wmi_buffer out;
+> > +
+> > +     if (bitland_mifs_wmi_invoke(data, &input, &out))
+> > +             return false;
+> > +
+> > +     void *reply __free(kfree) =3D out.data;
+> > +
+> > +     return out.length =3D=3D sizeof(input) && !memcmp(reply, &input, =
+sizeof(input));
+> > +}
+> > +
+> >  static int laptop_profile_get(struct device *dev,
+> >                             enum platform_profile_option *profile)
+> >  {
+> > @@ -923,23 +951,51 @@ static int bitland_notifier_callback(struct notif=
+ier_block *nb,
+> >               brightness =3D data;
+> >               led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_=
+led,
+> >                                                         *brightness);
+> > -             break;
+> > +             return NOTIFY_OK;
+> >       case BITLAND_NOTIFY_PLATFORM_PROFILE:
+> > +             if (!data_ctx->pp_dev)
+> > +                     return NOTIFY_DONE;
+> > +
+> >               platform_profile_notify(data_ctx->pp_dev);
+> > -             break;
+> > +             return NOTIFY_OK;
+> >       case BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE:
+> > -             if (data_ctx->pp_dev)
+> > -                     platform_profile_cycle();
+> > -             break;
+> > +             if (!data_ctx->pp_dev)
+> > +                     return NOTIFY_DONE;
+> > +
+> > +             platform_profile_cycle();
+> > +             return NOTIFY_OK;
+> >       case BITLAND_NOTIFY_HWMON:
+> >               fan_info =3D data;
+> >
+> >               hwmon_notify_event(data_ctx->hwmon_dev, hwmon_fan,
+> >                                  hwmon_fan_input, fan_info->channel);
+> > -             break;
+> > +             return NOTIFY_OK;
+> > +     default:
+> > +             return NOTIFY_DONE;
+> >       }
+> > +}
+> > +
+> > +static int bitland_mifs_register_profile(struct bitland_mifs_wmi_data =
+*data)
+> > +{
+> > +     struct device *dev =3D &data->wdev->dev;
+> > +     int ret;
+> > +
+> > +     if (bitland_mifs_query_echoed(data, WMI_FN_SYSTEM_PER_MODE))
+> > +             return 0;
+> > +
+> > +     data->pp_dev =3D devm_platform_profile_register(dev, DRV_NAME, da=
+ta, &laptop_profile_ops);
+> > +     if (IS_ERR(data->pp_dev))
+> > +             return PTR_ERR(data->pp_dev);
+> > +
+> > +     if (!bitland_has_battery_entries(data->quirks))
+> > +             return 0;
+> >
+> > -     return NOTIFY_OK;
+> > +     data->ac_notifier.notifier_call =3D bitland_ac_notify;
+> > +     ret =3D register_acpi_notifier(&data->ac_notifier);
+> > +     if (ret)
+> > +             return ret;
+> > +
+> > +     return devm_add_action_or_reset(dev, bitland_ac_notifier_unregist=
+er, &data->ac_notifier);
+> >  }
+> >
+> >  static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void =
+*context)
+> > @@ -996,23 +1052,9 @@ static int bitland_mifs_wmi_probe(struct wmi_devi=
+ce *wdev, const void *context)
+> >       }
+> >
+> >       /* Register platform profile */
+> > -     drv_data->pp_dev =3D devm_platform_profile_register(&wdev->dev, D=
+RV_NAME, drv_data,
+> > -                                                       &laptop_profile=
+_ops);
+> > -     if (IS_ERR(drv_data->pp_dev))
+> > -             return PTR_ERR(drv_data->pp_dev);
+> > -
+> > -     if (bitland_has_battery_entries(drv_data->quirks)) {
+> > -             drv_data->ac_notifier.notifier_call =3D bitland_ac_notify=
+;
+> > -             ret =3D register_acpi_notifier(&drv_data->ac_notifier);
+> > -             if (ret)
+> > -                     return ret;
+> > -
+> > -             ret =3D devm_add_action_or_reset(&wdev->dev,
+> > -                                            bitland_ac_notifier_unregi=
+ster,
+> > -                                            &drv_data->ac_notifier);
+> > -             if (ret)
+> > -                     return ret;
+> > -     }
+> > +     ret =3D bitland_mifs_register_profile(drv_data);
+> > +     if (ret)
+> > +             return ret;
+> >
+> >       /* Register hwmon */
+> >       drv_data->hwmon_dev =3D devm_hwmon_device_register_with_info(&wde=
+v->dev,
+> >
+> > --
+> > 2.56.1
+> >
+> >
+> Hi, the code looks good overall.
+> Just one problem: Please use your known identity for your contribution
+> https://docs.kernel.org/process/submitting-patches.html#sign-your-work-th=
+e-developer-s-certificate-of-origin
+>
+> With that updated in v2, feel free to include the tag:
+>
+> Reviewed-by: Mingyou Chen <qby140326@gmail.com>
