@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797197377;
-	b=bcL9q/j/cK+2iWqTN4PTPt6+zAXIzMP0X/3lNaSp+VPnVN7oZZJheRHUUpWJsgVa0YbC
-	 55K3VDz9miRRQsbflHQtndhWY62wZuErDoTqJqMS6wtMBpE4hbwhZkhNchlOBREH/PTB0
-	 UZ6tJgiZBQ4Ovpjhzzq24kIIxooEN8pFnGgx0RMK8KigC8Dd5f8sPttDcZwV/khVwEMPF
-	 JQJBESXwckAPC1J1/99xh8Y/4r4usV7P5tMg6EE25FriIO/J9F1ggeI+55cSlERKSIYib
-	 LB6xeqXmXUrWR3Eydg+U9GiSeVEPrYSoEvOp630atO+YWnC0IbhMmSlhD5vJiGAEkAQ==
+	b=gW9uSUnP5HRLLFmMjmNTK9XhpTmskEQugGKW9BM/aH2nwyPNQu9erpVRgbbWfKJBPOYO
+	 IQkkFjhikqbHu/PK6yaWiNgShnDzIl+VUgM6/ILok8/cvP/tlKpZTUZn4XDfKBZcEtRZ9
+	 hgUvKAIZES5qd6ymS0q4SH57yZAV5jI0ihzaSNQqJtkJc2FJ12racp92qXXlvH0Aifbho
+	 XZnbk0BPQ/BPx5TCUGkTQ2aeTWEsOI66fSlsIPi/KE0J3OEiuUN7nq9Q5+m2MJkyIy0/C
+	 Jxcdf13Dx01BFih4LaEk+K0owKjQlc+w8cUZ8XFND0GwszGSpyr1FEmGyjUsIkWMl7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797197377;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Bxjnu0DvkfTNtamo3xCPoFP+cJlrBGWyGkKHu7fGJdg=;
-	b=jjc6p9mezk4TJnraaVw/xB2V2l5tBSRprCroDd8scmgg075RnSHRvtb8ySxYRtlGWGPQ
-	 6n43IXqUqVdeH2ib35Az8XVNhMz4K3MZQtvwgfOhu3iY8mWu88OuX66BYNOXn3U2sn01t
-	 gSS7cCskS0hupdbC0WvWf34bhAnpKs2lbdOi/P/NThit5tapsafSWZGiNP/ZR7o5Gvc+d
-	 l5rS+LmtXcZqnMTLJ9GAHGg0efNTMUG9mTCldc/cHpkeGTDfjFdQv8vDnD0Pb3aWUEcHv
-	 nA3eCMzhSEUIKqb4YeWh+wrS6ohVqoFresyBB7oRuNtwInbvTCDQs/yMt9OOcG+6G0w==
+	bh=EDXCZWIBY4AsE2LCvUFDFi9d9QYLOzyKrQx68AmkSIs=;
+	b=CfEGFzUU4dTW2EF3mZUZOR8VOpfGdvnv+ydNW/nR8LZ2glHv18cZbq79s6wDVUobAOgp
+	 wxhOhrORmhgAsPhizrTCj7T4XdtdRSAmLcAxY1hoU1lLs1pBELHvs8M8k/Gen9DaMG9O8
+	 j8XOWm9yVN8SFJG0He6338MORU5CzXSvJLDrJBK6Yx5bS1lPA1hpZPvjIuTetIunn1U1w
+	 ncGmyttWXaoHSvqw7JpNJkquxYi8CRS+cvPHliu8wPFwXPaGpXP3eh6pXpqZtAgRalals
+	 rc2ELTKN9uAT4l5/6FqpuFslhDgqvMvxhycAdyCaZDwmJcUbE1/3bzcihrjGxa435JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="g6S/QNGK";
-	arc=none smtp.remote-ip=91.218.175.52
-Received: from mta0.migadu.com (out-52.mta0.migadu.com [91.218.175.52])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AXy5TTJN;
+	arc=none smtp.remote-ip=95.215.58.9
+Received: from mta1.migadu.com (out-9.mta1.migadu.com [95.215.58.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8267A606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4895606A33B
 	for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 21:29:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8267A606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4895606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g6S/QNGK
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AXy5TTJN
 X-Envelope-To: platform-driver-x86@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cJbN3OjVRaZZu3wUQFZUySwdKheEQXDB5pk+UkJLTvM=;
+DKIM-Signature: a=rsa-sha256; bh=Xr4uePFi1kh0MREjbRhvARkOZPdBmg/tuoc/tkCGElA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797197373; v=1; x=1797802173;
- b=g6S/QNGKJrMBHU3AN5rGjuJswfIyRDajq54FAoAgRv6oMTlu4fuhc4ozGZDKDx+4cPOF1VA5
- 432d+C86RvwJX5O8CryzPYGEuTz/NJ2RJ3s8347+Gw2GA7mnxAoO/Sw9dBwAcWtqFtFnzbI4QE9
- WwZF+8cujZGMECIsyP83+jVM=
+ t=1797197375; v=1; x=1797802175;
+ b=AXy5TTJNpi5n9U1QS9nO86ozxNAeC5AAT0o0Gs+TYCNsmh9F61YtUpt/DHbLT/TwaH02bLDr
+ H5DD9cnV+hDM87/u6wdgnydHl4jT8p/o436vSvexnkalRXD6aJ+Voj7Tc46FwoUU/H2rA2E3WzR
+ hrjZAte4X54PuLZYmCLeaMKQ=
 X-Envelope-To: platform-driver-x86@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bbd723d75c734b06;
-	Sun, 13 Dec 2026 21:29:33 +0000
-X-Mizu-Trace-ID: bbd723d75c734b06
+Received: by smtp.migadu.com with ESMTPS id 00740bfe596b4b5f;
+	Sun, 13 Dec 2026 21:29:35 +0000
+X-Mizu-Trace-ID: 00740bfe596b4b5f
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v18 01/20] HID: asus: fix stale CONFIG_ACPI_PLATFORM_PROFILE reference
-Date: Sun, 13 Dec 2026 21:29:03 +0000
-Message-ID: <20261213212922.68817-2-denis.benato@linux.dev>
+Subject: [PATCH v18 02/20] HID: asus: size feature reports from the HID report descriptor
+Date: Sun, 13 Dec 2026 21:29:04 +0000
+Message-ID: <20261213212922.68817-3-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261213212922.68817-1-denis.benato@linux.dev>
 References: <20261213212922.68817-1-denis.benato@linux.dev>
@@ -83,44 +83,401 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 699041135f75b ("platform profile: Extract the core from ACPI")
-replaced CONFIG_ACPI_PLATFORM_PROFILE with the firmware-independent
-CONFIG_PLATFORM_PROFILE but missed hid-asus.c. With the old symbol
-undefined, the IS_REACHABLE() guards always evaluate to false, so the
-Zenbook Duo Fn+F platform-profile cycling silently regressed.
+The ASUS vendor protocol uses the same feature report IDs across very
+different devices: on N-KEY keyboards and ROG Ally report 0x5A/0x5E are
+64-byte reports, while on XG Mobile stations report 0x5E is a 300-byte
+report. The driver currently hardcodes transfer lengths (16 bytes for
+the handshake, FEATURE_KBD_REPORT_SIZE for reads, ROG_XGM_REPORT_SIZE
+for the XG Mobile LED, ROG_ALLY_REPORT_SIZE for the MCU version read),
+which mismatches what the hardware expects and would break if a new
+device used yet another size for the same report ID.
 
-Use the correct config name fixing the regression.
+Derive the transfer length of every feature report from the HID report
+descriptor of the device at hand:
 
-Fixes: 699041135f75b13af046e6d847d98f28a3311aae ("platform profile: Extract the core from ACPI")
+- add asus_report_len(), which resolves a report ID to its struct
+  hid_report and returns hid_report_len();
+- asus_kbd_set_report() now zero-pads short payloads to the exact
+  report size and rejects payloads that do not fit the report;
+- add asus_kbd_get_report() and use it from asus_kbd_init() and
+  asus_kbd_get_functions() so reads are sized per report as well;
+- asus_xgm_led_set() sends a minimal payload and checks the transfer
+  result against the descriptor length instead of the hardcoded
+  ROG_XGM_REPORT_SIZE, which is removed along with the fixed-size
+  buffers in asus_kbd_set_fn_lock() and asus_kbd_set_brightness();
+- mcu_request_version() sizes the 0x0d response from the descriptor
+  and names the keyboard feature report FEATURE_KBD_REPORT_ID.
+  ROG_ALLY_REPORT_SIZE has no remaining user and is removed.
+
+Captured USB traffic of the same commands issued by Windows shows they
+are always written at the full report length, which this change now
+matches.
+
+Tested-by: Rebecca Mara Müller <rebecca.mara@posteo.de> # UX8407AA
 Signed-off-by: Denis Benato <denis.benato@linux.dev>
 ---
- drivers/hid/hid-asus.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/hid/hid-asus.c | 195 ++++++++++++++++++++++++++++++-----------
+ 1 file changed, 144 insertions(+), 51 deletions(-)
 
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index ec08b3908465..e41874df5400 100644
+index e41874df5400..3d425d619cb6 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
-@@ -438,7 +438,7 @@ static int asus_platform_profile_cycle(struct asus_drvdata *drvdata)
- 	struct asus_worker *worker = drvdata->worker;
- 	struct asus_work_action *action, *pending;
+@@ -22,6 +22,7 @@
  
--	if (!IS_REACHABLE(CONFIG_ACPI_PLATFORM_PROFILE))
-+	if (!IS_REACHABLE(CONFIG_PLATFORM_PROFILE))
- 		return 0;
+ #include <linux/acpi.h>
+ #include <linux/cleanup.h>
++#include <linux/container_of.h>
+ #include <linux/dmi.h>
+ #include <linux/hid.h>
+ #include <linux/module.h>
+@@ -31,6 +32,7 @@
+ #include <linux/power_supply.h>
+ #include <linux/platform_profile.h>
+ #include <linux/leds.h>
++#include <linux/types.h>
  
- 	guard(spinlock_irqsave)(&worker->lock);
-@@ -870,7 +870,7 @@ static void asus_work(struct work_struct *work)
- 		asus_kbd_wmi_fan(worker->hdev, &action->data.fan_hid_data);
- 		break;
- 	case PLATFORM_PROFILE_CYCLE:
--		if (!IS_REACHABLE(CONFIG_ACPI_PLATFORM_PROFILE))
-+		if (!IS_REACHABLE(CONFIG_PLATFORM_PROFILE))
- 			break;
- 		ret = platform_profile_cycle();
- 		if (ret)
+ #include "hid-ids.h"
+ 
+@@ -52,9 +54,6 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+ #define FEATURE_KBD_LED_REPORT_ID1 0x5d
+ #define FEATURE_KBD_LED_REPORT_ID2 0x5e
+ 
+-#define ROG_XGM_REPORT_SIZE 300
+-
+-#define ROG_ALLY_REPORT_SIZE 64
+ #define ROG_ALLY_X_MIN_MCU 313
+ #define ROG_ALLY_MIN_MCU 319
+ 
+@@ -629,41 +628,124 @@ static int asus_raw_event(struct hid_device *hdev,
+ 	return 0;
+ }
+ 
++/**
++ * asus_find_report() - Find a report of the given type by its ID
++ * @hdev: HID device
++ * @type: report type (HID_INPUT_REPORT, HID_OUTPUT_REPORT or
++ * HID_FEATURE_REPORT)
++ * @report_id: report ID to look for
++ *
++ * Return: the report with the given ID, or NULL if the device does not
++ * declare such a report.
++ */
++static struct hid_report *asus_find_report(struct hid_device *hdev,
++					   unsigned int type, u8 report_id)
++{
++	return hdev->report_enum[type].report_id_hash[report_id];
++}
++
++/**
++ * asus_report_len() - Length of a feature report for the device
++ * @hdev: HID device
++ * @report_id: report ID of the feature report
++ *
++ * The same ASUS report ID can have different sizes depending on the device:
++ * report 0x5E is a 64-byte report on laptops but a 300-byte report on XG
++ * Mobile stations. Always size transfers from the report descriptor of the
++ * device at hand instead of hardcoding lengths.
++ *
++ * Return: the length of the feature report in bytes, or 0 if the device
++ * does not declare the report.
++ */
++static size_t asus_report_len(struct hid_device *hdev, u8 report_id)
++{
++	struct hid_report *report;
++
++	report = asus_find_report(hdev, HID_FEATURE_REPORT, report_id);
++
++	return report ? hid_report_len(report) : 0;
++}
++
+ static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
+ {
++	size_t hw_len;
+ 	int ret;
+-	struct hid_report *report;
++
++	if (!buf || !buf_size)
++		return -EINVAL;
++
++	hw_len = asus_report_len(hdev, buf[0]);
++
++	/* The payload (including the report ID) must fit the device report. */
++	if (!hw_len || buf_size > hw_len)
++		return -EINVAL;
+ 
+ 	/*
+-	 * Do not send more than the declared size of the report, report ID
++	 * Send a number of bytes exactly the declared size of the report, report ID
+ 	 * included. Sizes differ between devices: most ROG keyboards declare
+ 	 * 64 bytes and the XG Mobile 300, while the Zenbook Duo keyboards, like
+ 	 * the touchpads, declare 16 for report 0x5a, the size of the handshake,
+ 	 * and do not answer the 64 byte writes sized for the ROG keyboards.
+ 	 */
+-	report = hdev->report_enum[HID_FEATURE_REPORT].report_id_hash[buf[0]];
+-	if (report)
+-		buf_size = min_t(size_t, buf_size, hid_report_len(report));
+-
+-	u8 *dmabuf __free(kfree) = kmemdup(buf, buf_size, GFP_KERNEL);
++	u8 *dmabuf __free(kfree) = kzalloc(hw_len, GFP_KERNEL);
+ 	if (!dmabuf)
+ 		return -ENOMEM;
+ 
++	memcpy(dmabuf, buf, buf_size);
++
+ 	/* The device may be runtime suspended, e.g. for a deferred backlight change */
+ 	ret = hid_hw_power(hdev, PM_HINT_FULLON);
+ 	if (ret < 0)
+ 		return ret;
+ 
+ 	/*
+-	 * The report ID should be set from the incoming buffer due to LED and key
+-	 * interfaces having different pages
++	 * The report ID should be set from the incoming buffer due to LED and
++	 * key interfaces having different pages. Short payloads are zero-padded
++	 * to the exact report size the hardware expects for this report ID.
+ 	 */
+-	ret = hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_REPORT,
++	ret = hid_hw_raw_request(hdev, buf[0], dmabuf, hw_len, HID_FEATURE_REPORT,
+ 				 HID_REQ_SET_REPORT);
+ 	hid_hw_power(hdev, PM_HINT_NORMAL);
+ 	return ret;
+ }
+ 
++/**
++ * asus_kbd_get_report() - Read a report sized from the descriptor
++ * @hdev: HID device
++ * @report_id: report ID to read
++ * @buf: buffer to store the report in
++ * @buf_size: size of @buf
++ *
++ * The transfer is performed at the exact report size the device declares
++ * for @report_id. The device may answer with a short read, and only the
++ * bytes that fit in @buf are copied into it.
++ *
++ * Return: 0 on success, negative errno on failure.
++ */
++static int asus_kbd_get_report(struct hid_device *hdev, u8 report_id,
++			       u8 *buf, size_t buf_size)
++{
++	size_t hw_len = asus_report_len(hdev, report_id);
++	int ret;
++
++	if (!hw_len)
++		return -EINVAL;
++
++	u8 *dmabuf __free(kfree) = kzalloc(hw_len, GFP_KERNEL);
++	if (!dmabuf)
++		return -ENOMEM;
++
++	ret = hid_hw_raw_request(hdev, report_id, dmabuf, hw_len,
++				 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
++	if (ret < 0)
++		return ret;
++
++	/* The device may return less than requested (short read). */
++	memcpy(buf, dmabuf, min(buf_size, hw_len));
++
++	return 0;
++}
++
+ static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
+ {
+ 	/*
+@@ -672,8 +754,13 @@ static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
+ 	 */
+ 	const u8 buf[] = { report_id, 0x41, 0x53, 0x55, 0x53, 0x20, 0x54,
+ 		     0x65, 0x63, 0x68, 0x2e, 0x49, 0x6e, 0x63, 0x2e, 0x00 };
++	size_t hw_len = asus_report_len(hdev, report_id);
++	size_t cmp_len;
+ 	int ret;
+ 
++	if (!hw_len)
++		return -EINVAL;
++
+ 	ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
+ 	if (ret < 0) {
+ 		hid_err(hdev, "Asus handshake %02x failed to send: %d\n",
+@@ -681,19 +768,20 @@ static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
+ 		return ret;
+ 	}
+ 
+-	u8 *readbuf __free(kfree) = kzalloc(FEATURE_KBD_REPORT_SIZE, GFP_KERNEL);
++	u8 *readbuf __free(kfree) = kzalloc(hw_len, GFP_KERNEL);
+ 	if (!readbuf)
+ 		return -ENOMEM;
+ 
+-	ret = hid_hw_raw_request(hdev, report_id, readbuf,
+-				 FEATURE_KBD_REPORT_SIZE, HID_FEATURE_REPORT,
+-				 HID_REQ_GET_REPORT);
++	ret = asus_kbd_get_report(hdev, report_id, readbuf, hw_len);
+ 	if (ret < 0) {
+ 		hid_warn(hdev, "Asus handshake %02x failed to receive ack: %d\n",
+ 			 report_id, ret);
+-	} else if (memcmp(readbuf, buf, sizeof(buf)) != 0) {
+-		hid_warn(hdev, "Asus handshake %02x returned invalid response: %*ph\n",
+-			 report_id, FEATURE_KBD_REPORT_SIZE, readbuf);
++	} else {
++		cmp_len = min_t(size_t, sizeof(buf), hw_len);
++		if (memcmp(readbuf, buf, cmp_len) != 0) {
++			hid_warn(hdev, "Asus handshake %02x returned invalid response: %*ph\n",
++				 report_id, (int)cmp_len, readbuf);
++		}
+ 	}
+ 
+ 	/*
+@@ -708,31 +796,34 @@ static int asus_kbd_get_functions(struct hid_device *hdev,
+ 				  u8 report_id)
+ {
+ 	const u8 buf[] = { report_id, 0x05, 0x20, 0x31, 0x00, 0x08 };
+-	u8 *readbuf;
++	size_t hw_len = asus_report_len(hdev, report_id);
+ 	int ret;
+ 
++	/*
++	 * Function flags are at byte 6. A shorter report does not
++	 * contain that byte.
++	 */
++	if (hw_len < 7)
++		return -EINVAL;
++
+ 	ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
+ 	if (ret < 0) {
+ 		hid_err(hdev, "Asus failed to send configuration command: %d\n", ret);
+ 		return ret;
+ 	}
+ 
+-	readbuf = kzalloc(FEATURE_KBD_REPORT_SIZE, GFP_KERNEL);
++	u8 *readbuf __free(kfree) = kzalloc(hw_len, GFP_KERNEL);
+ 	if (!readbuf)
+ 		return -ENOMEM;
+ 
+-	ret = hid_hw_raw_request(hdev, report_id, readbuf,
+-				 FEATURE_KBD_REPORT_SIZE, HID_FEATURE_REPORT,
+-				 HID_REQ_GET_REPORT);
++	ret = asus_kbd_get_report(hdev, report_id, readbuf, hw_len);
+ 	if (ret < 0) {
+ 		hid_err(hdev, "Asus failed to request functions: %d\n", ret);
+-		kfree(readbuf);
+ 		return ret;
+ 	}
+ 
+ 	*kbd_func = readbuf[6];
+ 
+-	kfree(readbuf);
+ 	return ret;
+ }
+ 
+@@ -758,7 +849,7 @@ static int asus_kbd_disable_oobe(struct hid_device *hdev)
+ 
+ static void asus_kbd_set_fn_lock(struct hid_device *hdev, bool enabled)
+ {
+-	const u8 buf[FEATURE_KBD_REPORT_SIZE] = { FEATURE_KBD_REPORT_ID, 0xd0, 0x4e, !!enabled };
++	const u8 buf[] = { FEATURE_KBD_REPORT_ID, 0xd0, 0x4e, !!enabled };
+ 	int ret;
+ 
+ 	ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
+@@ -768,7 +859,7 @@ static void asus_kbd_set_fn_lock(struct hid_device *hdev, bool enabled)
+ 
+ static void asus_kbd_set_brightness(struct hid_device *hdev, u8 brightness)
+ {
+-	const u8 buf[FEATURE_KBD_REPORT_SIZE] = {
++	const u8 buf[] = {
+ 		FEATURE_KBD_REPORT_ID, 0xba, 0xc5, 0xc4, brightness
+ 	};
+ 	int ret;
+@@ -976,10 +1067,15 @@ static int mcu_parse_version_string(const u8 *response, size_t response_size)
+ 
+ static int mcu_request_version(struct hid_device *hdev)
+ {
+-	u8 *response __free(kfree) = kzalloc(ROG_ALLY_REPORT_SIZE, GFP_KERNEL);
+-	const u8 request[] = { 0x5a, 0x05, 0x03, 0x31, 0x00, 0x20 };
++	size_t hw_len = asus_report_len(hdev, FEATURE_KBD_REPORT_ID);
++	const u8 request[] = { FEATURE_KBD_REPORT_ID, 0x05, 0x03, 0x31, 0x00, 0x20 };
+ 	int ret;
+ 
++	if (!hw_len)
++		return -EINVAL;
++
++	u8 *response __free(kfree) = kzalloc(hw_len, GFP_KERNEL);
++
+ 	if (!response)
+ 		return -ENOMEM;
+ 
+@@ -987,17 +1083,21 @@ static int mcu_request_version(struct hid_device *hdev)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	ret = hid_hw_raw_request(hdev, FEATURE_REPORT_ID, response,
+-				ROG_ALLY_REPORT_SIZE, HID_FEATURE_REPORT,
+-				HID_REQ_GET_REPORT);
++	/*
++	 * The ROG Ally MCU reuses the same buffer length for all
++	 * feature reports, moreover attempting to read the length
++	 * of FEATURE_REPORT_ID is unreliable.
++	 */
++	ret = hid_hw_raw_request(hdev, FEATURE_REPORT_ID, response, hw_len,
++				 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	ret = mcu_parse_version_string(response, ROG_ALLY_REPORT_SIZE);
++	ret = mcu_parse_version_string(response, hw_len);
+ 	if (ret < 0) {
+ 		pr_err("Failed to parse MCU version: %d\n", ret);
+ 		print_hex_dump(KERN_ERR, "MCU: ", DUMP_PREFIX_NONE,
+-			      16, 1, response, ROG_ALLY_REPORT_SIZE, false);
++			       16, 1, response, hw_len, false);
+ 	}
+ 
+ 	return ret;
+@@ -1034,17 +1134,12 @@ static void validate_mcu_fw_version(struct hid_device *hdev, int idProduct)
+ 
+ static bool asus_has_report_id(struct hid_device *hdev, u16 report_id)
+ {
+-	struct hid_report *report;
+-	int t;
++	if (report_id >= HID_MAX_IDS)
++		return false;
+ 
+-	for (t = HID_INPUT_REPORT; t <= HID_FEATURE_REPORT; t++) {
+-		list_for_each_entry(report, &hdev->report_enum[t].report_list, list) {
+-			if (report->id == report_id)
+-				return true;
+-		}
+-	}
+-
+-	return false;
++	return asus_find_report(hdev, HID_INPUT_REPORT, report_id) ||
++	       asus_find_report(hdev, HID_OUTPUT_REPORT, report_id) ||
++	       asus_find_report(hdev, HID_FEATURE_REPORT, report_id);
+ }
+ 
+ static int asus_kbd_register_leds(struct hid_device *hdev)
+@@ -1247,17 +1342,15 @@ static int asus_battery_probe(struct hid_device *hdev)
+ 
+ static int asus_xgm_led_set(struct led_classdev *led_cdev, enum led_brightness value)
+ {
+-	const u8 buf[ROG_XGM_REPORT_SIZE] = {
+-		FEATURE_KBD_LED_REPORT_ID2, 0xC5, (value) ? 0x50 : 0x00
+-	};
++	const u8 buf[] = { FEATURE_KBD_LED_REPORT_ID2, 0xC5, (value) ? 0x50 : 0x00 };
+ 	struct asus_xgm_led *xgm = container_of(led_cdev, struct asus_xgm_led, cdev);
+ 	int ret;
+ 
+-	ret = asus_kbd_set_report(xgm->hdev, buf, ROG_XGM_REPORT_SIZE);
++	ret = asus_kbd_set_report(xgm->hdev, buf, sizeof(buf));
+ 	if (ret < 0) {
+ 		hid_err(xgm->hdev, "Unable to set XG mobile led state: %d\n", ret);
+ 		return ret;
+-	} else if (ret != ROG_XGM_REPORT_SIZE) {
++	} else if (ret != (int)asus_report_len(xgm->hdev, FEATURE_KBD_LED_REPORT_ID2)) {
+ 		hid_err(xgm->hdev, "Unexpected partial transfer to XG mobile: %d\n", ret);
+ 		return -EIO;
+ 	}
 -- 
 2.47.3
 
