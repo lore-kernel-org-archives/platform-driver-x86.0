@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178502;
-	b=P8kCjdLDwLU5yT15sjWmoxMZWr0dgiI4P9D/Km/JT3yLs/V24c622Sw1dK6ZEDiZ1+m1
-	 alodt5BEViR/AfoSElRsxTgMys0lyrpEiLw5eWvrxunpEWaigDkJuyTA9J3FP90PYPtYa
-	 IZfP11UTgE542vZubT9egOLkc7Pk24Fx/Ge7CeFq5mIeJVmM1ppgyVMYlPPtsxcSYPhn4
-	 eRNdU/QGgLXsxDfXCV34EZezNeRCJh15M6e+MH5Y1XNHnSgVzPToWJmdiW7U9Yhtjvrwv
-	 l48ZEejlrOFZBzcUDpatPza5nub8lQtqodQ3DI9PvOb/L/4uLCXVz7FrBEz934+TBAQ==
+	t=1797178510;
+	b=OTBMG2iIsCKwGyZO3RWgbfbO/Rxnfho+MDH1Ffd83uRC8z3sK5T18IYtiQBwtki+N53w
+	 ppsfCz29t8j2NL46K6ndIueg7tghom15kJZO7I9S8bRAO5O+xRmRqAnNt8k1kxfk29m4w
+	 Rpw3AFgG5UGykvDbe6uyYS0u8V4Y/xIqsjwMYd6H+Xi9ExcMpMAtroK8jZwEFSEnMMUpw
+	 7blTd2m58daIE28SYZsDhI47kLPWMo7tFfQ4R+6c7tG3YPUk6MszvJriNPb2CB8mSRWca
+	 LyVLJ9T/FbBfxW1fo/D4q+9+FUDbARJ4V3OPQtb0paBTMFoDA/IpjqwodoV9NNM4FBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178510;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=H2koVNrLZhtzMX2IylXQJkSQgMhkorNTOkTWtz+wxWo=;
-	b=VmFHIsLJU+4Jw/brh/U5tBj1HJs/6tE1YvUNceJhbrK6AxzHI3YcFjQd2yigpPSjI16w
-	 g20jtRgI/Bw6mqNbTlpgXR7mANxAr5QAu1hzkR7vZvAiNfUuXCv8kvEjrBckzkrW/A6fw
-	 dGhpidXsGCp/K6WJJ2bQDTOJKju+yF3xLtpxwh7hnFkBmu3VIvjJ/5v7uISG6Kxtssh4S
-	 6plVhpFL3kbKASTLzzN9Bs6mZnwKjyWLzWjz0f5Q8QdBCp6SGGRkxdm/HoodNLmEWm5FB
-	 rHyWEdPnbkHsSL4Kksa9ARiw8VDX3OYSjs3hffHmiIQA5JaBVaVyL+UekSWtmfKSl5A==
+	bh=DrQprGWILwCUQV8IAWKN/eww5S+Ku7ss0RTZFomPATE=;
+	b=BsoODINW2P2q9qQpwNzSzL1q7NzKrXcZZSzuSJPuG2kw/nKMxV1vHPXdKxAkJZ9wFohB
+	 ufBKXmQ3F9A6/FqE6FQksXKh1Us6LUiTgFR08W96uUrvNY4BpJD0JYAyVEWxyHdUBUDDH
+	 DRrXancGQ6rTLtE7MOxTwuqvuEK7XQzDpwbTw1o8/cnHzyPr5nNblmjoyHe6/q+qwlUht
+	 ns+MLtd/i8QoRstdA/kgS0HUuBsWdvbWmtfx9l5Lz1lvD/Gzb5XLe/QBV9BrHS7V3+6Nz
+	 C/MPam0ITbTOSTW+IBMGNPpKOChDnXJA/aPCzTeu4RNEcCALB1b/wqFBggOH2TloLPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8ZNdzaT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgC80BpU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A69D606A68A;
-	Sun, 13 Dec 2026 16:15:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C39E60A2603;
+	Sun, 13 Dec 2026 16:15:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8ZNdzaT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9095E1F01562;
-	Sun, 13 Dec 2026 16:15:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgC80BpU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042841F01809;
+	Sun, 13 Dec 2026 16:15:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178502;
-	bh=H2koVNrLZhtzMX2IylXQJkSQgMhkorNTOkTWtz+wxWo=;
+	s=k20260515; t=1797178510;
+	bh=DrQprGWILwCUQV8IAWKN/eww5S+Ku7ss0RTZFomPATE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P8ZNdzaTLLdQ4IFbLOoO2N16NM3eSE0OdNm1irdh1UcxZnvNS4UW+emwOMo25iX3I
-	 YgyllIEnWKGQpVmjKo4j0Z3BeYyD1qyTfWsOw9WLl4GDZsgap/t5lwwHkiOBy42UFj
-	 PJBA6SEUihd7zKAGq0xWu4fq4winp522Zvy5YtuFd4BO5UGjQzcC04McY/QIeQCWi+
-	 rWX2ml12UzBVqmjV5BV22+5GwkYfGJV9NZOzFKe13REPXnbFYEukfbahRja+9wLCHk
-	 7aDVZc0npu1tp5KxP+I9hdjdciYkCaZIaPeF2lSCTq87tm4oEV1JEWYalikfNoDrFK
-	 jqFj/QP3hzMaQ==
+	b=DgC80BpUoKYi64Gl+FB/rXvz29IEaXDl0Lxm8UJDroPd7ry+cH3bIKl9SXou2rCDt
+	 3znEJ0sbcXq23qIeN4nd+SxM2WrNKDVpMWHghx00d5PUgKW4dlqcy3IZgiZbBkpdD9
+	 9OV5wyacNJuULnDpjn14576J559E6SiUQgo2M6VEh3TBuYpEdxBfs03Po0Tl9cZW0l
+	 2tbg42E5pCAYgn6a3mz4luA0RdSCK1qWt7SmxxMEN0gJZq7j6U9uhwEzbia0juFmEC
+	 JNAzX4CmDy7S414neEncuc1MLwtqkPaqbS9o4+cF7pqznIzpatS22SxeoQ9gZKaPfV
+	 XiJdbvzEYDe1Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
 	Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
 	platform-driver-x86@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 01/10] platform/x86/amd: pmc: Release devres group before pci_dev_put()
-Date: Sun, 13 Dec 2026 16:13:19 +0000
-Message-ID: <20261213161447.3225155-2-lee@kernel.org>
+Subject: [PATCH v2 02/10] platform/x86/amd: pmc: Check SMU command errors when fetching DRAM address
+Date: Sun, 13 Dec 2026 16:13:20 +0000
+Message-ID: <20261213161447.3225155-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213161447.3225155-1-lee@kernel.org>
 References: <20261213161447.3225155-1-lee@kernel.org>
@@ -67,15 +64,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-amd_mp2_stb_deinit() drops its reference on pdev with pci_dev_put(pdev)
-before calling devres_release_group(&pdev->dev, mp2->devres_gid).  If
-that put releases the last reference on pdev, devres_release_group()
-operates on a freed struct device.
+amd_pmc_setup_smu_logging() ignores the return values of
+amd_pmc_send_cmd() when querying SMU_MSG_LOG_GETDRAM_ADDR_LO and
+SMU_MSG_LOG_GETDRAM_ADDR_HI.  If either command fails, phys_addr_low or
+phys_addr_hi remains uninitialised stack data, causing devm_ioremap()
+and memset_io() to zero arbitrary physical memory.
 
-Release the devres group before calling pci_dev_put(pdev).
+Check the return value of both amd_pmc_send_cmd() calls and abort on
+error.
 
-Fixes: 2dc77993cb5e ("platform/x86/amd/pmc: Add AMD MP2 STB functionality")
-Closes: https://sashiko.dev/#/bug/linux-65ffb871-dbdb-47e2-bb32-23c9d818b68a
+Fixes: 766205674962 ("platform/x86: amd-pmc: Add support for logging SMU metrics")
+Closes: https://sashiko.dev/#/bug/linux-cfe7dea0-bc1a-433c-82ef-375312d66622
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -83,27 +82,32 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v1 => v2:
  - Rebase onto latest linux-next (no functional change)
 
- drivers/platform/x86/amd/pmc/mp2_stb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/platform/x86/amd/pmc/pmc.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/platform/x86/amd/pmc/mp2_stb.c b/drivers/platform/x86/amd/pmc/mp2_stb.c
-index 293cb4602fef..dd8283183717 100644
---- a/drivers/platform/x86/amd/pmc/mp2_stb.c
-+++ b/drivers/platform/x86/amd/pmc/mp2_stb.c
-@@ -213,11 +213,11 @@ void amd_mp2_stb_deinit(struct amd_pmc_dev *dev)
- 		if (mp2->mmio)
- 			pci_clear_master(pdev);
- 
--		pci_dev_put(pdev);
--
- 		if (mp2->devres_gid)
- 			devres_release_group(&pdev->dev, mp2->devres_gid);
- 
-+		pci_dev_put(pdev);
+diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
+index 67731cd7c02b..de1256fa5db6 100644
+--- a/drivers/platform/x86/amd/pmc/pmc.c
++++ b/drivers/platform/x86/amd/pmc/pmc.c
+@@ -275,9 +275,16 @@ static int amd_pmc_setup_smu_logging(struct amd_pmc_dev *dev)
+ 	if (!dev->smu_virt_addr) {
+ 		u32 phys_addr_low, phys_addr_hi;
+ 		u64 smu_phys_addr;
++		int rc;
 +
- 		dev->mp2 = NULL;
- 	}
- }
++		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
++		if (rc)
++			return rc;
++
++		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
++		if (rc)
++			return rc;
+ 
+-		amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
+-		amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
+ 		smu_phys_addr = ((u64)phys_addr_hi << 32 | phys_addr_low);
+ 
+ 		dev->smu_virt_addr = devm_ioremap(dev->dev, smu_phys_addr,
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
