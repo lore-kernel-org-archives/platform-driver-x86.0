@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797161466;
-	b=aVwc2kK/vBaUiWdHJm1K+wD98P0E6qdNCSqKDmzDlSPeNvJQwPP+ILvU53T1GlNhTtEx
-	 B/dfDU3rNkElvm6YWr+wyNwY6/br0Z5skh6tpVnWno6Sy9yHbUUR/lXcHu8aOs9Syck7S
-	 b4c5MPnhWKECiVnUeKjAZUIYPW3CS4H9npMFIxvtykiZZ6fI5DO0k5ObqYIi5r1Mcb8zi
-	 ToT/jIhGrRF7dKxeMs/iwX2EpBo5GbjAjbiYywYDzepQxqk92tlSkYrUOzTibyFDea7uc
-	 K/U/ye5TpL79GPkTunYnCtvcdISGvp1GPKkOW1CvyAEMTcqm7+bMYkZDbCh7644WhdA==
+	t=1797161467;
+	b=5A4ZXBBKqYLyt0SW5UJ8h6Z88UFg1hVvOo7t/ZyV0Bo8/Q6j3wGfGpn9fx9AurWAZCZ+
+	 PYOS8uNAE2v9THORAAsKIT6Kz4yOrfgXzQ1ThK0aV2cWNqFNoagBFgaHi+kQeaDNP66PB
+	 eKnv6a1Eo/wUeb9NpcF2WfnYl81duCbcOgpivLf3XKS8YTN/kgYQ1ubkJjDLHK3RM7Mmo
+	 B3vlEHeb3+hLaA20N9dr7vgPcWBwwvnnLDo0p5e3uTODdCWcZuonFMrDt6TczV3CPZTVZ
+	 aoXBIVpD7mvm9AkrZK1kj8JQqOgZHxvbMNV6SpuRlffitx+AlGJThRgLsggxHk/FvoA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161467;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cEF1wb/pEJeELfZzl8pr9dULONamNWkXmldM9jbDRqQ=;
-	b=b9JdehOyzA8lBLtZA5aunpDgcxoWPX+ZI8sQB9ZkjzIU0dzufl9fw3ihQpm6L7qStU8b
-	 IPcS0KYKMPFP/s/GlErWcPui+/9BbzwX8mONKZU9U8svqNtqz/ojXJ2CxFPikByswzfzc
-	 SYcT9IYSaxf3I5RWhk9NszosauVeIAnkvV9yRVCPXK9zWKqM0bLt+H8JcnAV4bzb+fxdO
-	 O9TWqovwxU5GlVu8yMDAIRQf1IjeqIuej3FQYakR1ymrp/u7bh4RqC+uUG+UHuwsrgqaz
-	 OxRVmo8y+BvVkP/55fA2KItTYsTj8oz6fOwIr+mzAF4j/0hYG4TDCr5qCHsqN0p1KTQ==
+	bh=1tlj7GV7DFN90TwqxWgL+nADA/LRY88065D7um1oyfs=;
+	b=y02RFWqFg8GsavID7xWqavIjY/Vn1vgUydrh/ihUykkslZXku2GRUD9b2m/zU8HADgPR
+	 3zJs97d2CjgFm9oNP+/SLxut8XhTbRsc711RFCoexhMoCt25lqBXLDVJYR9ZF6/lvUZY8
+	 wzKShAP7bdTvLnniHeHZg8l9NbkxPTcrFfUYnG8Rz8+j8uSCbvXKEKaH9UKpHGkFQH2vp
+	 pWAYn0YjFuTc1MNQ5n2v+2z2F2KwKHvFD+ypm37IGjzKEbUXajVyLh5/ejzBrRjmuhbA0
+	 UTtarI9DCwH++g42znJHBx5Kr3tHpqXVRUavwr/GlNHAgyFinBME5mWGseq2x3Qmorw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WX4dPwdl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYTKbD25;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74ECF606A327;
-	Sun, 13 Dec 2026 11:31:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D26CE606A68B;
+	Sun, 13 Dec 2026 11:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WX4dPwdl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYTKbD25
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797161466;
-	b=WI/qavJcFJaPaLUDxgVlHMTiiRjYRgQJ3dSBsal4iic6FBffauvo6eQy5QDf44QwADSj
-	 zO0snE3Ed6pGrKNj6AbWFFgnchu9rHEtZwRtUVw/EZl4D7vaxQKRFU/31roFrvL7lUcPt
-	 sM9cBaAcgObNkk2K2Gmorw3rU2wxwBlzWptvLci5x/b5/OYszzI03JV2fD+aIUtmn0kKd
-	 lbl6qU5d2Avp8t3rcuJLK203pwUI03leq/AOR39VLP7OQOtCbQtDKS1c8cwhG0IxkC1hH
-	 pIM2E42a9s9g/wLLHcDI7yboxm9ik/FtHB+1UA0jMGp4Sc/UMwK1bLWFmeOK/gNsd9w==
+	t=1797161467;
+	b=sboG/Ks7VswFie8DnHlVdrXfi64p0iwgTJAIat7J+EUIg1pku3v90wrP+F4qNM5zQZPv
+	 bQdKxn1YFTRsuW5NZ571AvdHZayvkfgFOUZbgtaogksQfT8yIiGmgwlkEuq2NMNeSMt2H
+	 WwBSM1ABrrlxm/E3CEBCjitBKaSkp7XN4VQdc74Z9epKyMLedltJF2ZfJfK8jvWaX0p/k
+	 Pwhg3zCizlW1zxNzBjPkCWFCPSu35UmQskGBrwnWDtw8oKwcTjkf5SNyGMkGY+NBaGGut
+	 0Zxe/S3b2WiP6T/IPhz8xP7StaRZX8vRd/jG9N8VMmU2eEHg9WTaaNuTcQQms+vOL6A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797161466;
+	c=relaxed/relaxed; t=1797161467;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cEF1wb/pEJeELfZzl8pr9dULONamNWkXmldM9jbDRqQ=;
-	b=vqgymnrPDmv6UtiSBIgThVHBdwdBNO/3ZbVLQt9A7FBbmZ3lxzeP1ayuFKCLEaN02HQK
-	 d8i2YNNFjd8qHlS7a9mS+7T+rzo6kjXKnlIjlif532VwH6CKsMk4KauHK34XmHnVbrg7M
-	 XpfenpE7Ix1MqRFZ5IaO5xpgN4EokLauSKylQ7Mo9PnIzZcEjPiPAFlWG5kQfdk9E9jXy
-	 mtGyRjrkpK19kRK3QebtCLf5rfEWlLZOtJhU0DT9YWyWz5k7LTmdcOcIQewtOCP0nSohj
-	 Pp2egC8y4XCvF0Og/PHE/vTfy2QD3QYLrvMHsPBC/PyBR8e1zI/5S3DVHNA2iLGl3og==
+	bh=1tlj7GV7DFN90TwqxWgL+nADA/LRY88065D7um1oyfs=;
+	b=yvmjaMdTwQw+5zJmSPbgYH6nkMHnfmzxM1cM3IAMFhim5PMAuRBQObEPVhi1WylNU45e
+	 jRHWc+hYlgM5BmF3HIqdyVTtWnjHVEESOs2pblpuVgYsHm4nOtZcY5B6Sc9dff6QJ0eZL
+	 74M9k6B67iV3T0iOwUwPDYcaxsYIBclutLoyVqBcIDZ0V5It6L6AF3mc20qU2/1nikw1X
+	 g3u7YgQSbcLe1HnEWRunGNth0WxsDwARVcJRqBl6N77yo7vksgElhfAXcdu+nhr+++KnD
+	 Z5CY6AoXRZGNbix8o1UXFRtOk1QCGfmAsowaVFdeB1oDBDe7425YCoynxAcW+Ovu+Eg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8EA121F00936;
-	Sun, 13 Dec 2026 11:31:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 349281F01566;
+	Sun, 13 Dec 2026 11:31:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797161466;
-	bh=cEF1wb/pEJeELfZzl8pr9dULONamNWkXmldM9jbDRqQ=;
+	s=k20260515; t=1797161467;
+	bh=1tlj7GV7DFN90TwqxWgL+nADA/LRY88065D7um1oyfs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WX4dPwdlz00jbc4f2svGA5QI/ngZkjIIaMlxGITVnbZea6NnWqlsjiic+a8aXLaqr
-	 k4gkHewApSEBqh6oSaoKY6/GY3u7sPzBFBfDjcxIaHNrry7nbvmyglLgTked5jl2L2
-	 Ad/XGAASz2fFM6Y4atk3OpR4V80yNT6aeMQ28tHzRmLyabIn/2QHrFVhTie2NOjQRV
-	 eq9S5yGUYcONWDDue2IiRAnhV3awi3gEEXH+7mMo0u+X6VZe8UIfNYgQ+ZUNXUz7f+
-	 Dz6Cu2KwCsaorbWeInGYBEX6NlU7FHJQMM1GUWw0JdOfP37Gk7pTel/oqO+iFy/1Re
-	 OR6xh9kJidkfw==
+	b=SYTKbD25KIw9OsSI7h6diIcWT1Iz4FOG4R36KRhyT4ukFXBGyZCReW6zhZV7TebPt
+	 YR2hpzw8CyyofpMEN9JBKBZWTYUHzMoMQ5Hf/KOTDxHt/d72UkiLRdbqthpZZjzGtY
+	 Q6Puvjk9oLcgyX5budCXZDJmCjsiUmdkIFXnFOq34kWQ07OXegnFpCb2jsanQJXH8p
+	 BSMWwDm5ad9kZ5iY6CfQbSJUnK5y1SPNj4rMdOTFjSb0s0tcFGuMceBfBk0qvqhOz2
+	 lGqB5fpkHoc2lqVHMBwooAGIoIH4XaKRVan/4o7COm2wIA5Gjn5PVI3EZeVDbyCxqk
+	 K8XcSVFUrr05g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1B1B453453;
+	by lkml.kernel.org (Postfix) with ESMTP id B518A5346A;
 	Sun, 13 Dec 2026 11:31:05 +0000 (UTC)
 From: tsubaki39 via B4 Relay <devnull+tsubakui39.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 19:30:37 +0800
-Subject: [PATCH 1/4] platform/x86: bitland-mifs-wmi: Skip platform profile
- on echoed GET
+Date: Sun, 13 Dec 2026 19:30:40 +0800
+Subject: [PATCH 4/4] platform/x86: Add Huaqin HQWI platform profile driver
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-huaqin-hqwi-tm2127-v1-1-1b315d8dd4db@gmail.com>
+Message-Id: <20261213-huaqin-hqwi-tm2127-v1-4-1b315d8dd4db@gmail.com>
 References: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
 In-Reply-To: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
 To: Mingyou Chen <qby140326@gmail.com>, 
@@ -97,11 +96,11 @@ Cc: Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, 
  linux-doc@vger.kernel.org, tsubaki39 <tsubakui39@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797161464; l=6200;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797161464; l=13249;
  i=tsubakui39@gmail.com; s=20261212; h=from:subject:message-id;
- bh=R9o6HxxgKHnc9Hc/+krIjuqpLSQCbRVQuZnaq73mWjI=;
- b=/sPHqffPSgAlLmNHNH9z2Kcm9hLAWF0QUUkPXgGGTtvlBb/pXA129pPUTRqHSDM9tJBZ2HeVz
- Mzi0amSKX4QAR14sM4dYHXdVPsagQXe1eRb34H95FTF8Hza4XGX9sFF
+ bh=dWWiGxJ7h7SsYarNT0XFNXsVNz3iRwb9GqjIJXRAtYo=;
+ b=UIBE0J+ESPD9cdEDgDxfeg3M2KxHwuNgtEdryPZE28b2fbdltoqaSeLiq3E6R1Gj5ikwLYq7i
+ DpFCdtSt1ZVAu4w2DJeui+5rg47cwRQfpcb+WoBFhHrYoMW8VfW42xo
 X-Developer-Key: i=tsubakui39@gmail.com; a=ed25519;
  pk=7zM5m4NvzHr0rwn6qxLwkStlbQSHVjPH3QS34kFPSQ4=
 X-Endpoint-Received: by B4 Relay for tsubakui39@gmail.com/20261212 with
@@ -112,195 +111,384 @@ Content-Transfer-Encoding: 7bit
 
 From: tsubaki39 <tsubakui39@gmail.com>
 
-On some laptops exposing the Bitland MIFS control GUID, such as the
-TIMI A29R (TM2127), GET for WMI_FN_SYSTEM_PER_MODE (0x0800) is not
-implemented and WMAA returns the 32-byte request buffer untouched.
-Because bitland-mifs-wmi registers a platform_profile handler anyway,
-reading the profile returns -EIO and gets in the way of another driver
-providing platform profiles.
+On the TIMI A29R (TM2127, BIOS RMATG5B2P0606), platform profiles are
+controlled through the Huaqin HQWI WMI interface
+(657B6048-310C-4A90-A211-10A17922A0AF) instead of Bitland MIFS.
+Method 9 (SetPerformanceMode) accepts an ASCII digit string ("0" for
+performance, "1" for balanced, "2" for low-power), writes STNM in the
+EC, and calls NTDP. There is no WMI getter, so the current mode is
+read via EC method FUNR(0x16), and Fn+K changes arrive on the shared
+MIFS WMI event GUID (event ID 0x16).
 
-Factor out bitland_mifs_wmi_invoke() and check at probe time whether
-GET 0x0800 is echoed back verbatim. If so, skip registering the
-platform_profile device and AC notifier, and guard the profile
-notifier callbacks when pp_dev is NULL. Also return NOTIFY_DONE from
-bitland_notifier_callback() for events it does not handle.
+Add a platform_profile driver for this interface along with WMI device
+documentation, gated on a DMI match and the presence of EC methods
+ECRD, ECWT, FUNR, and NTDP since the HQWI GUID alone does not identify
+method 9 or mode values. Read back FUNR(0x16) after setting a mode
+because WM01 returns the same success string even when it skips the EC
+write, and subscribe to MIFS_WMI_PROFILE_CHANGED via mifs-wmi-events
+for Fn+K notifications.
 
 Signed-off-by: tsubaki39 <tsubakui39@gmail.com>
 ---
- drivers/platform/x86/bitland-mifs-wmi.c | 102 ++++++++++++++++++++++----------
- 1 file changed, 72 insertions(+), 30 deletions(-)
+ Documentation/wmi/devices/huaqin-hqwi-wmi.rst |  76 ++++++++++
+ MAINTAINERS                                   |   7 +
+ drivers/platform/x86/Kconfig                  |  15 ++
+ drivers/platform/x86/Makefile                 |   1 +
+ drivers/platform/x86/huaqin-hqwi-wmi.c        | 208 ++++++++++++++++++++++++++
+ 5 files changed, 307 insertions(+)
 
-diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-index e0f7911faad..a7d79925741 100644
---- a/drivers/platform/x86/bitland-mifs-wmi.c
-+++ b/drivers/platform/x86/bitland-mifs-wmi.c
-@@ -10,6 +10,7 @@
- #include <linux/acpi.h>
- #include <linux/array_size.h>
- #include <linux/bits.h>
-+#include <linux/cleanup.h>
- #include <linux/container_of.h>
- #include <linux/dev_printk.h>
- #include <linux/dmi.h>
-@@ -24,10 +25,12 @@
- #include <linux/kernel.h>
- #include <linux/leds.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/notifier.h>
- #include <linux/platform_profile.h>
- #include <linux/pm.h>
- #include <linux/power_supply.h>
+diff --git a/Documentation/wmi/devices/huaqin-hqwi-wmi.rst b/Documentation/wmi/devices/huaqin-hqwi-wmi.rst
+new file mode 100644
+index 00000000000..a46928cc422
+--- /dev/null
++++ b/Documentation/wmi/devices/huaqin-hqwi-wmi.rst
+@@ -0,0 +1,76 @@
++.. SPDX-License-Identifier: GPL-2.0-or-later
++
++=====================================================
++Huaqin HQWI platform profile driver (huaqin-hqwi-wmi)
++=====================================================
++
++Introduction
++============
++
++Some Huaqin-built laptops (such as the TIMI A29R / TM2127) control
++platform profiles through the Huaqin HQWI WMI interface together with EC
++control methods. Because the HQWI GUID does not indicate which methods
++or mode encodings a model supports, the driver matches supported systems
++via DMI.
++
++WMI interface description
++=========================
++
++The WMI interface description can be decoded from the embedded binary MOF (bmof)
++data using the `bmfdec <https://github.com/pali/bmfdec>`_ utility:
++
++::
++
++  [WMI, Dynamic, Provider("WmiProv"), Locale("MS\\0x409"), Description("Class used to send HQ wmi request"), guid("657B6048-310C-4a90-A211-10A17922A0AF")]
++  class HQWmiCommonInterface {
++    [key, read] string InstanceName;
++    [read] boolean Active;
++
++    [WmiMethodId(1), Implemented, Description("Method used to send HQ wmi request")] void ChangeBootOption([in] string req, [out] string ret);
++    [WmiMethodId(2), Implemented, Description("Method used to send HQ wmi request")] void LoadDefault([in] string req, [out] string ret);
++    [WmiMethodId(3), Implemented, Description("Method used to send HQ wmi request")] void S5RTCWakeEnable([in] string req, [out] string ret);
++    [WmiMethodId(4), Implemented, Description("Method used to send HQ wmi request")] void EnablePXEBoot([in] string req, [out] string ret);
++    [WmiMethodId(5), Implemented, Description("Method used to send HQ wmi request")] void LoadDefaultKey([in] string req, [out] string ret);
++    [WmiMethodId(6), Implemented, Description("Method used to send HQ wmi request")] void ClearKey([in] string req, [out] string ret);
++    [WmiMethodId(7), Implemented, Description("Method used to send HQ wmi request")] void SetOOBTestMode([in] string req, [out] string ret);
++    [WmiMethodId(8), Implemented, Description("Method used to send HQ wmi request")] void ClearOOBTestMode([in] string req, [out] string ret);
++    [WmiMethodId(9), Implemented, Description("Method used to set performance mode")] void SetPerformanceMode([in] string req, [out] string ret);
++    [WmiMethodId(10), Implemented, Description("Method used to set wifi country code")] void WifiCountryCode([in] string req, [out] string ret);
++    [WmiMethodId(11), Implemented, Description("Method used to set shipping country code")] void ShippingCountryCode([in] string req, [out] string ret);
++  };
++
++WMI method SetPerformanceMode()
++-------------------------------
++
++Takes an ASCII digit string for the target profile, writes ``STNM`` in
++the EC via ``ECWT``, and calls ``NTDP``:
++
+++-------+------------------+
++| Input | Platform profile |
+++=======+==================+
++| ``0`` | ``performance``  |
+++-------+------------------+
++| ``1`` | ``balanced``     |
+++-------+------------------+
++| ``2`` | ``low-power``    |
+++-------+------------------+
++
++The method returns the same success string even if it skips the EC
++write, so callers must read back the EC state to verify the change.
++
++EC state and notifications
++==========================
++
++HQWI provides no getter; the active mode is read from EC method
++``FUNR(0x16)`` (which reads ``STNM`` via ``ECRD``). Profile changes made
++with ``Fn+K`` are reported through ``mifs-wmi-events`` (``HID_EVENT20``,
++event ID ``0x16``).
++
++Reverse-Engineering
++===================
++
++.. warning:: Invoking undocumented HQWI or EC methods may modify BIOS
++             settings or cause unwanted side effects.
++
++Method behavior, EC dependencies, and mode values were determined by
++disassembling the ACPI DSDT and SSDT tables with ACPICA (``iasl``).
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 4aa6e8e2114..5bfc782656e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -12349,6 +12349,13 @@ L:	linux-hwmon@vger.kernel.org
+ S:	Maintained
+ F:	drivers/hwmon/htu31.c
+ 
++HUAQIN HQWI PLATFORM PROFILE DRIVER
++M:	tsubaki39 <tsubakui39@gmail.com>
++L:	platform-driver-x86@vger.kernel.org
++S:	Maintained
++F:	Documentation/wmi/devices/huaqin-hqwi-wmi.rst
++F:	drivers/platform/x86/huaqin-hqwi-wmi.c
++
+ HUAWEI ETHERNET DRIVER
+ M:	Cai Huoqing <cai.huoqing@linux.dev>
+ L:	netdev@vger.kernel.org
+diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
+index c65f7f448b1..b5e5dc00c95 100644
+--- a/drivers/platform/x86/Kconfig
++++ b/drivers/platform/x86/Kconfig
+@@ -135,6 +135,21 @@ config BITLAND_MIFS_WMI
+ 	  To compile this driver as a module, choose M here: the module will
+           be called bitland-mifs-wmi.
+ 
++config HUAQIN_HQWI_WMI
++	tristate "Huaqin HQWI platform profile driver"
++	depends on ACPI_EC
++	depends on ACPI_WMI
++	depends on DMI
++	depends on INPUT
++	select ACPI_PLATFORM_PROFILE
++	select MIFS_WMI_EVENTS
++	help
++	  Say Y here to control the platform profile on supported laptops
++	  with the Huaqin HQWI interface and report changes made with Fn+K.
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called huaqin-hqwi-wmi.
++
+ config ACERHDF
+ 	tristate "Acer Aspire One temperature and fan driver"
+ 	depends on ACPI_EC && THERMAL
+diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
+index 072a35c55e0..77db691ea8a 100644
+--- a/drivers/platform/x86/Makefile
++++ b/drivers/platform/x86/Makefile
+@@ -13,6 +13,7 @@ obj-$(CONFIG_XIAOMI_WMI_KEYS)		+= xiaomi-wmi-keys.o
+ obj-$(CONFIG_GIGABYTE_WMI)		+= gigabyte-wmi.o
+ obj-$(CONFIG_MIFS_WMI_EVENTS)		+= mifs-wmi-events.o
+ obj-$(CONFIG_BITLAND_MIFS_WMI)		+= bitland-mifs-wmi.o
++obj-$(CONFIG_HUAQIN_HQWI_WMI)		+= huaqin-hqwi-wmi.o
+ 
+ # Acer
+ obj-$(CONFIG_ACERHDF)		+= acerhdf.o
+diff --git a/drivers/platform/x86/huaqin-hqwi-wmi.c b/drivers/platform/x86/huaqin-hqwi-wmi.c
+new file mode 100644
+index 00000000000..ffcf89d0d11
+--- /dev/null
++++ b/drivers/platform/x86/huaqin-hqwi-wmi.c
+@@ -0,0 +1,208 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Huaqin HQWI platform profile driver
++ *
++ * Copyright (C) 2026 tsubaki39 <tsubakui39@gmail.com>
++ */
++
++#include <linux/acpi.h>
++#include <linux/array_size.h>
++#include <linux/bitops.h>
++#include <linux/container_of.h>
++#include <linux/device.h>
++#include <linux/device/devres.h>
++#include <linux/dmi.h>
++#include <linux/err.h>
++#include <linux/errno.h>
++#include <linux/module.h>
++#include <linux/notifier.h>
++#include <linux/overflow.h>
++#include <linux/platform_profile.h>
 +#include <linux/slab.h>
- #include <linux/stddef.h>
- #include <linux/string.h>
- #include <linux/sysfs.h>
-@@ -305,21 +308,28 @@ struct bitland_mifs_wmi_data {
- 	bool profile_saved;
- };
- 
-+static int bitland_mifs_wmi_invoke(struct bitland_mifs_wmi_data *data,
-+				   const struct bitland_mifs_input *input,
-+				   struct wmi_buffer *out)
-+{
-+	struct wmi_buffer in_buf = { .length = sizeof(*input), .data = (void *)input };
++#include <linux/types.h>
++#include <linux/wmi.h>
 +
-+	guard(mutex)(&data->lock);
-+	return wmidev_invoke_method(data->wdev, 0, 1, &in_buf, out,
-+				    sizeof(union bitland_mifs_output_buf));
-+}
++#include "mifs-wmi-events.h"
 +
- static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
- 				 const struct bitland_mifs_input *input,
- 				 struct bitland_mifs_output_head_rc *output)
- {
--	struct wmi_buffer in_buf = { .length = sizeof(*input), .data = (void *)input };
--	struct wmi_buffer out_buf = { 0 };
-+	struct wmi_buffer out_buf;
- 	const u8 *payload_data;
- 	__le16 return_code;
- 	__le16 function;
- 	int ret;
- 
--	guard(mutex)(&data->lock);
--
--	ret = wmidev_invoke_method(data->wdev, 0, 1, &in_buf, &out_buf,
--				   sizeof(union bitland_mifs_output_buf));
-+	ret = bitland_mifs_wmi_invoke(data, input, &out_buf);
- 	if (ret)
- 		return ret;
- 
-@@ -361,6 +371,24 @@ static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
- 	return 0;
- }
- 
-+/* Some firmware leaves the request buffer unchanged for unsupported queries. */
-+static bool bitland_mifs_query_echoed(struct bitland_mifs_wmi_data *data,
-+				      enum bitland_mifs_function function)
++#define DRV_NAME			"huaqin-hqwi-wmi"
++#define HQWI_GUID			"657B6048-310C-4A90-A211-10A17922A0AF"
++#define HQWI_SET_PERFORMANCE_MODE	0x09
++#define EC_FUNR_PERFORMANCE_MODE	0x16
++
++struct hqwi_data {
++	struct wmi_device *wdev;
++	acpi_handle ec;
++	struct device *pp_dev;
++	struct notifier_block notifier;
++};
++
++/* The HQWI GUID alone does not identify the supported methods or mode values. */
++static const struct dmi_system_id hqwi_dmi_table[] = {
++	{
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "TIMI"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "A29R"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "TM2127"),
++		},
++	},
++	{}
++};
++
++static const enum platform_profile_option hqwi_profiles[] = {
++	PLATFORM_PROFILE_PERFORMANCE,
++	PLATFORM_PROFILE_BALANCED,
++	PLATFORM_PROFILE_LOW_POWER,
++};
++
++/*
++ * HQWI has no getter. Read the mode from the EC as the Fn+K handler does.
++ * The event reports performance as 3, but the EC stores it as 0.
++ */
++static int hqwi_get_mode(struct hqwi_data *data)
 +{
-+	struct bitland_mifs_input input = {
-+		.operation = cpu_to_le16(WMI_METHOD_GET),
-+		.function = cpu_to_le16(function),
++	union acpi_object arg = {
++		.integer.type = ACPI_TYPE_INTEGER,
++		.integer.value = EC_FUNR_PERFORMANCE_MODE,
 +	};
-+	struct wmi_buffer out;
++	struct acpi_object_list args = { .count = 1, .pointer = &arg };
++	unsigned long long mode;
++	acpi_status status;
 +
-+	if (bitland_mifs_wmi_invoke(data, &input, &out))
-+		return false;
++	status = acpi_evaluate_integer(data->ec, "FUNR", &args, &mode);
++	if (ACPI_FAILURE(status))
++		return -EIO;
++	if (mode >= ARRAY_SIZE(hqwi_profiles))
++		return -EPROTO;
 +
-+	void *reply __free(kfree) = out.data;
-+
-+	return out.length == sizeof(input) && !memcmp(reply, &input, sizeof(input));
++	return mode;
 +}
 +
- static int laptop_profile_get(struct device *dev,
- 			      enum platform_profile_option *profile)
- {
-@@ -923,23 +951,51 @@ static int bitland_notifier_callback(struct notifier_block *nb,
- 		brightness = data;
- 		led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
- 							  *brightness);
--		break;
-+		return NOTIFY_OK;
- 	case BITLAND_NOTIFY_PLATFORM_PROFILE:
-+		if (!data_ctx->pp_dev)
-+			return NOTIFY_DONE;
-+
- 		platform_profile_notify(data_ctx->pp_dev);
--		break;
-+		return NOTIFY_OK;
- 	case BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE:
--		if (data_ctx->pp_dev)
--			platform_profile_cycle();
--		break;
-+		if (!data_ctx->pp_dev)
-+			return NOTIFY_DONE;
-+
-+		platform_profile_cycle();
-+		return NOTIFY_OK;
- 	case BITLAND_NOTIFY_HWMON:
- 		fan_info = data;
- 
- 		hwmon_notify_event(data_ctx->hwmon_dev, hwmon_fan,
- 				   hwmon_fan_input, fan_info->channel);
--		break;
-+		return NOTIFY_OK;
-+	default:
-+		return NOTIFY_DONE;
- 	}
-+}
-+
-+static int bitland_mifs_register_profile(struct bitland_mifs_wmi_data *data)
++static int hqwi_set_mode(struct hqwi_data *data, int mode)
 +{
-+	struct device *dev = &data->wdev->dev;
++	DEFINE_RAW_FLEX(struct wmi_string, str, chars, 2);
++	struct wmi_buffer in = { .data = str, .length = __struct_size(str) };
++	struct wmi_buffer out;
++	u8 digit = '0' + mode;
 +	int ret;
 +
-+	if (bitland_mifs_query_echoed(data, WMI_FN_SYSTEM_PER_MODE))
-+		return 0;
++	ret = wmi_string_from_utf8s(str, 2, &digit, 1);
++	if (ret < 0)
++		return ret;
 +
-+	data->pp_dev = devm_platform_profile_register(dev, DRV_NAME, data, &laptop_profile_ops);
++	ret = wmidev_invoke_method(data->wdev, 0, HQWI_SET_PERFORMANCE_MODE,
++				   &in, &out, sizeof(struct wmi_string));
++	if (ret)
++		return ret;
++	kfree(out.data);
++
++	/* WM01 returns the same success string even if it skips the EC write. */
++	ret = hqwi_get_mode(data);
++	if (ret < 0)
++		return ret;
++
++	return ret == mode ? 0 : -EIO;
++}
++
++static int hqwi_profile_get(struct device *dev, enum platform_profile_option *profile)
++{
++	int mode = hqwi_get_mode(dev_get_drvdata(dev));
++
++	if (mode < 0)
++		return mode;
++
++	*profile = hqwi_profiles[mode];
++	return 0;
++}
++
++static int hqwi_profile_set(struct device *dev, enum platform_profile_option profile)
++{
++	int mode;
++
++	for (mode = 0; mode < ARRAY_SIZE(hqwi_profiles); mode++) {
++		if (hqwi_profiles[mode] == profile)
++			return hqwi_set_mode(dev_get_drvdata(dev), mode);
++	}
++
++	return -EOPNOTSUPP;
++}
++
++static int hqwi_profile_probe(void *drvdata, unsigned long *choices)
++{
++	int i, ret;
++
++	ret = hqwi_get_mode(drvdata);
++	if (ret < 0)
++		return ret;
++
++	for (i = 0; i < ARRAY_SIZE(hqwi_profiles); i++)
++		set_bit(hqwi_profiles[i], choices);
++
++	return 0;
++}
++
++static const struct platform_profile_ops hqwi_profile_ops = {
++	.probe = hqwi_profile_probe,
++	.profile_get = hqwi_profile_get,
++	.profile_set = hqwi_profile_set,
++};
++
++static int hqwi_profile_notify(struct notifier_block *nb, unsigned long action, void *unused)
++{
++	struct hqwi_data *data = container_of(nb, struct hqwi_data, notifier);
++
++	if (action != MIFS_WMI_PROFILE_CHANGED)
++		return NOTIFY_DONE;
++
++	platform_profile_notify(data->pp_dev);
++	return NOTIFY_OK;
++}
++
++static int hqwi_probe(struct wmi_device *wdev, const void *context)
++{
++	struct device *dev = &wdev->dev;
++	struct hqwi_data *data;
++	acpi_handle ec;
++
++	if (!dmi_first_match(hqwi_dmi_table))
++		return -ENODEV;
++
++	ec = ec_get_handle();
++	if (!ec || !acpi_has_method(ec, "ECRD") || !acpi_has_method(ec, "ECWT") ||
++	    !acpi_has_method(ec, "FUNR") || !acpi_has_method(ec, "NTDP"))
++		return -ENODEV;
++
++	data = devm_kzalloc_obj(dev, *data);
++	if (!data)
++		return -ENOMEM;
++
++	data->wdev = wdev;
++	data->ec = ec;
++	data->pp_dev = devm_platform_profile_register(dev, DRV_NAME, data, &hqwi_profile_ops);
 +	if (IS_ERR(data->pp_dev))
 +		return PTR_ERR(data->pp_dev);
 +
-+	if (!bitland_has_battery_entries(data->quirks))
-+		return 0;
- 
--	return NOTIFY_OK;
-+	data->ac_notifier.notifier_call = bitland_ac_notify;
-+	ret = register_acpi_notifier(&data->ac_notifier);
-+	if (ret)
-+		return ret;
++	data->notifier.notifier_call = hqwi_profile_notify;
++	return devm_mifs_wmi_register_notifier(dev, &data->notifier);
++}
 +
-+	return devm_add_action_or_reset(dev, bitland_ac_notifier_unregister, &data->ac_notifier);
- }
- 
- static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
-@@ -996,23 +1052,9 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
- 	}
- 
- 	/* Register platform profile */
--	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
--							  &laptop_profile_ops);
--	if (IS_ERR(drv_data->pp_dev))
--		return PTR_ERR(drv_data->pp_dev);
--
--	if (bitland_has_battery_entries(drv_data->quirks)) {
--		drv_data->ac_notifier.notifier_call = bitland_ac_notify;
--		ret = register_acpi_notifier(&drv_data->ac_notifier);
--		if (ret)
--			return ret;
--
--		ret = devm_add_action_or_reset(&wdev->dev,
--					       bitland_ac_notifier_unregister,
--					       &drv_data->ac_notifier);
--		if (ret)
--			return ret;
--	}
-+	ret = bitland_mifs_register_profile(drv_data);
-+	if (ret)
-+		return ret;
- 
- 	/* Register hwmon */
- 	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
++static const struct wmi_device_id hqwi_id_table[] = {
++	{ HQWI_GUID },
++	{}
++};
++MODULE_DEVICE_TABLE(wmi, hqwi_id_table);
++
++static struct wmi_driver hqwi_driver = {
++	.no_singleton = true,
++	.driver = {
++		.name = DRV_NAME,
++		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
++	},
++	.id_table = hqwi_id_table,
++	.probe = hqwi_probe,
++};
++module_wmi_driver(hqwi_driver);
++
++MODULE_AUTHOR("tsubaki39 <tsubakui39@gmail.com>");
++MODULE_DESCRIPTION("Huaqin HQWI platform profile driver");
++MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("MIFS_WMI_EVENTS");
 
 -- 
 2.56.1
