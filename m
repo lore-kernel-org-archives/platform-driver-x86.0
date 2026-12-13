@@ -1,100 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797188804;
-	b=uAD3x2xXLXMC0f3Y7+JXKeLOKXGF8rdY8d1lS6be9LeGjwspDf503lNiOVwZ1KusA83V
-	 eFrgMOWIUZx5/GLSCNMxSg6lAfbcxkfEEyb2AcOdTPthyh6Jg+IpRizZCUiMbP/AAy2Lr
-	 VKIHnpTgHv3FrXOoFylho88f6ConXQ7BnmuNfnKqTiI4VUQ6P0mBA2fQYVJxxLKp7X5rc
-	 OWVxV7mUVEd4VexFepb575QissMtY9yb3kEdoMpvGrkcb3+qJVrrJXUiy4enxiaXy4/X9
-	 uMfNu4SdW95tiYJ+rqh4MbNDgDxxv1dK1hE/zg72xBcY4wGtCza1wBGAg0+mx6QBXag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797188804;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797191148;
+	b=rEodZ+4efgXo6hc7xeXKDhgETsJNSweDQp1WfjB/9jXajpdiTKUzIjZol99SXIgSs++n
+	 kspOOSYP6SVdNdnQqLL1zudLr+9in7aFQ4dqWk4rWUV3VLNGJUOgaFMxu+zJeHkSgYj6L
+	 vt/XXqeqVBxmDZ9j0cgUW5w8rNLgt/WBkwYR1TG4kk+7xoH1QIoFbbmABGU8MxSoEDVnF
+	 da7l/svC2DvG1Fq8UYiWNeYkV3lezBkPZN1AwlpPUkgfuUp6llk3wX4dBRldUIBRpqtJP
+	 Cgy74EV3tXlzTLHejdwkmvBx5bc/pautbiyYZIZbwSW/dRHAesCbQjtMuovagSkGFdQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191148;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=qchQnVCJZcDLbSMB/I0VJ3XEyoQ59cdcnuQ/chtQIIA=;
-	b=mtnPwHtNOjXtD5dTCIyc4Acw4auqmtfo39y+wTi4brmF7IrO4zQ82o9mDPuw+R94yMMu
-	 5uyIHa0UUtuCbgxPT9vKgnhhRCCawCuOF/8cf86c1AY8YeDzuK0Dlr3njKwJDTGAD6YKG
-	 8uaqgS2Q5RrveuMRG/GJ1PhdIVigUnaqDpMkO3rfdHYCl5xor03bJ+JH9EipGzNdvwOLH
-	 KZIpm0O6x2yw30LpUuPQJp/WNP0hS4cpzZCAKb90nQk9An+439SCrjdTi9nEu8uxTfnVL
-	 dLk4IotOkd3Xro73wCFzPQbT00qaVcsGZt5Q5rFyJvCQ4DzHJ7BufwZiDU8FRhW9r6Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PQlA5Bo2Cx4zwKMOPpBrHB+3ASCaJXcAM5bUkjQzQAI=;
+	b=fgna24DkaYPZIw+1klKgVYbXuwKXQJrfX4moAntk/4wRqdAKPBeJWGdnTe1ShY338Tlr
+	 orWi0JaNbZYyzxVr49za7SGKQQRSsPvL/tVYNVC53ER6gMRL3X2m11posXxq7uxKLUhqn
+	 8s0/EjVX6zdnp6Qdh6wUeJVoG06gVOF8zLjYn2h7JGxml0hXPhNWuUUU0Lln0pbCFjHOD
+	 P+nnEtniqNB7DflWxA1w1DsRuMZeyCteodxW4ydkp4Lc2ZUfyoceEo5PUSLbxYmb9npZB
+	 gD2nrURaaCeO+lvnxlmet4/i34xwBwE10GMN5h+xU106IEDDgZ/sfRtS1IZUGdVD7hg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z1cSuWuG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="E9/jHHON";
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 742E9606A329
-	for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 19:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 742E9606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B603606A329
+	for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 19:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B603606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z1cSuWuG
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so3684748a12.1
-        for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 11:06:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797188802; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cIi22cxALANU2e9htDYmylCHuwGX841O2anhP5ORoz8iInCS3lS6ka6lyfknaoDedt
-         vVkxiPMMu6qlmLPbK9dS+vpVP2vrarX9iK5xz1dHTWj03H/hrGqjFUvBg/BXQfO5VxTg
-         mY9F9C+Q7qqvFyIae+Ibp/x8bo82vVAizUmVjcRDBh8BC+o41MHkpWHbjurcSlpBVqpr
-         JdNaNY1yAI6cT23FEkw15if14ujyjDgmBDl5RjBNm7cIy7H17AUo5qDl6x4CPx2zvkdO
-         /poCKjiUBHtZhfS7C1tgfPOlvy54/T4h78NA0EJpc7tAnS8PPwiMx4229EuBbcOKRf8L
-         rlGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=qchQnVCJZcDLbSMB/I0VJ3XEyoQ59cdcnuQ/chtQIIA=;
-        fh=H7b8zhoBs0V2GNsZKI409Vpv1rzRxb5j9r02K2m6jLs=;
-        b=PDU2um7h2yneVnLDdB3gy3xq2WrQxO5WWP2NXl4H+TEV6grTUsnZB4ZwFgbiTZIkiP
-         05HeIMwlWT0jAKNcVGRkccUkL27kAnKJhOs1/uPwpa6ymjfNlfLkiJCBG6K0XVoMUi3p
-         hVsnxFCIA4/ikvWQoc+JWvgx37pIce90xb23/eXcQrlqT7bx3CdkkiFulmWI85iDrG0u
-         AIHtY2rKg0Ac0tMvW5Fq4aAbjX45I1EtiilyJ942KbLeGeQT1ZrAYP71ReTOgdwX2XxK
-         7tNlTyVhJ2ZcdbcuRt5ijdt5+0wO7PgDfRzwk7NTadW8RkUVqyVmSGSFkEMwHW7uT6q+
-         6GEg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E9/jHHON
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-920fed989b2so23931806d6.2
+        for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 11:45:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797188802; x=1797793602; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797191147; x=1797795947; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qchQnVCJZcDLbSMB/I0VJ3XEyoQ59cdcnuQ/chtQIIA=;
-        b=z1cSuWuGw+ymt75MeB3RPS1FFHGtTW6nmyZqB44ow+EaOCgsJESaTMLLL3W4GLR5gW
-         hRZXTNJ0t+Qbv3pXHD3ZpFJjEqbTgXOZqcERpRSSBaFLHyJjqd1N8L4EggERzq0G3KQf
-         MZh2sHMyFRKRXc6QjSegpPzG189PUCvoXmkSfFDll8/bxPh43vJhSStpEgWZJjtez9/L
-         IM2ZmTbl5tsPm0lQZida9Z/rR8rPRDe1SF7d+nX4OhxyItmw6suCehq6n+o+n/Kx5rLp
-         Fg6kH7p4nPOX3JVdQ54if/GXKJIB5t537HDBtErfRUnLLFzpCwpekIaCZNVRFPoGBUbp
-         aEbg==
+        bh=PQlA5Bo2Cx4zwKMOPpBrHB+3ASCaJXcAM5bUkjQzQAI=;
+        b=E9/jHHONo49dXxlUztvhbwmRyvMZIJtWGC1HA5eBdLrc1f+RhAdduy5huz7+TTfV+m
+         Q5hb5YuFiEiJsEfNIn3Knbu2pvs6kFkGHaLCTxeDO5RSXdxbjdytv7zKA4Zq2CFpgS/F
+         j216CqqXiQSxfBM7U3UhM0r9zkHcaFzvaedXsdOyZ8dRqb6j6vZBP8wiiesnDRcQy+y7
+         VftMQTbTaVIl/MP3pvQChANM43BYP5MmtKAZTy/o86Q3qvnXcmi6EtaLxmQODSF0Grid
+         8TM4w4Imu6gfnWDq8K0MYuGhff0BNaZkBPgXGJwhUWm42X2MwP9A2VqbHetY0PB4V/82
+         y27g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797188802; x=1797793602;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qchQnVCJZcDLbSMB/I0VJ3XEyoQ59cdcnuQ/chtQIIA=;
-        b=QisN/miyW+UKm5l20f9FrAUPnwBoSzjVALQPl4KG83TwxWOtHnMG9ATHgHYb0D50cK
-         NpMRqOWq+ukYII3YZ4tbno0vfMLHoaTOl/vPL3tOxW0OMkiDUwGkspFBkfuBJUmPbWEQ
-         hGMhbX9AdAx1PuJ2mk2N9mRb9MjfSLwHvyCYAvUUXYPB9JPuZqAL+tNEdPB0CqQlBIeq
-         VMiRVVOibj6nGq6hoBnczLFqgA/68qDu5QhWqVnR6qdd3BUUWDqREsxPGjPhC227zeYZ
-         VXqHh11jPnvgQRzky/8B72ph53OLyBABxpr/hpg8tHpu3ZlkBHuREM+ovn3cqHNZSED7
-         dQOA==
-X-Forwarded-Encrypted: i=1; AL+hErHyGdZW/3xVLUBK63MW9tYhpYfohvWqYk9Thvp8nzuJmjYKOnmOZeOvM8N7fFhq5KGeRCgTS+accFGZJITuj024iViS@vger.kernel.org
-X-Gm-Message-State: AB4q+uGO3rFSx0X7W9CtBJZQM10CDfp57FYFRjb2ywQx325IUhzwljCr
-	SO4cxV3oeUl/3i6fdhosCABM4POD9UMJuCZK2zEVE+uqJvWE9hGr10GXaRCU0889aesOmx4HxaZ
-	nUapmDA1KYSNE6yRzEHwPM/Wh/FWdWTs=
-X-Gm-Gg: AZFdTZfn5xRH4CUItJM5OPTeft0ykeegXXOMmxvvvq9asfNeFSw2EmY8QqsGY5S+lLD
-	qDYjPpmqKtRscdp3kbUZngRzG3bdYfUQX0kNTEXgGVfg8y//xOq0iUkQZNU3lEHX9RGS1z7hUpa
-	CSVZFbfcfVg9xXdflrb5YGee1P+3CDlWLrLUhpzDelQpRFAZzU6l0nqKyNUrJvLI5CFOOkBV1uQ
-	DW3itHjhH4sV0Qn1ojjOXjPCDel4HzsqOx07Em10vknOJpQGagaumiuXdxqADt/2strgb7feyqu
-	c6wZZobADispDxEuwPX/zpMC6CCg3CaI6woMYpjkfr1ceJ7iG8ZOnyA2dX1p0+SeDe4v8KFhY9a
-	9FJXAzRZjxfUPGfvCPo/WWZaauQ35eJ2KuKbJt6FdmoBomnUx91g2IUu8cyv0Tr5UZAeu3emcxQ
-	J4QZjmYfWAdkqqa2lrFLCI
-X-Received: by 2002:a05:6402:c217:b0:6bd:73e8:e040 with SMTP id
- 4fb4d7f45d1cf-6c30825636bmr1968481a12.20.1797188802401; Sun, 13 Dec 2026
- 11:06:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797191147; x=1797795947;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PQlA5Bo2Cx4zwKMOPpBrHB+3ASCaJXcAM5bUkjQzQAI=;
+        b=yA8dqgj1C/Z6NCFOgx74uH98s+5o2MXt8tD89gppNnXp534tpE2ASrZcxSC8xXMRaE
+         WOtypTwSJy0EkKlkRzwRfums65Lr7ivgkDd9Z+i35R01dhlze3M+3/UIVu0efpY5ExGg
+         ch+3zN6c1gFKect4n4+Ku0b4CVNMKiMRoERIeHSI+9hZmI5d3iP6xPma5qn2uE/XUFQZ
+         iH1INjzgrgWpcKQ9dmnGsuE8N9JfON/jQ0Q8hf3xI/trXLE1xxXTEqgwxQnPTXT8/LvV
+         U+pvmSkGrSREKMa3p+QTWbo8MCFdyfGrV5ANGVDPC017Ym7l5x2dGqd2UHkoK+6y3okL
+         8LjA==
+X-Forwarded-Encrypted: i=1; AL+hErGU1WhEGmDMV2T07IkB1FWTPcOqrak7kCy9BHkSu7Oyb+XJw/YLagNudj3Flu51y1PTkJvDSYk7JWu5VZ4HsTScLg6/@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjEyElqNroFIQWFQC/e+Pkb27S8NbyI3kHOe536UoptE6uPXXB
+	TbMZrVs8rieLO+NO9WbaehGs7+G0gpl409453InMJfJd6uPCw4+mCzLq
+X-Gm-Gg: AZFdTZfMLIuLI86bW3g4P4I5bKIDEonNn4s11ms9kb16fcvatGJFb9JvcAYTAGibn9m
+	+LiqXtJSxqotS9Hk/f09qa83HrynS+s5MnDSGZHMyaZHlaKn42e+et89D951iKX2cCiVZvKKcGp
+	Fg+p+dXDxZNYlPReHorAh+aDBBJbrC7B+tk9zl3H24KZ4sJ0D3QMx+/FjiysU4kG9f5Y95FsrC3
+	+d09BIvo+Y7HmbWpk7FN39Rg4aTfU2kmCRnDpMc/xonxocTv4/bF/9Pp5OIGhOBxVKyCM6JQjVV
+	Hv0xuCbfJWfhRxQDLhnX9sfpC7yYhIMs0C49E5Vg/44kIPQtD0LU3hzBl/vdhuqEe9y+Lgr/69r
+	inzKWjHtpTD90L08OfXRmxN5TzvEQ+yts3l+EBKpT6Wx1HLJNFDs5aJmIFqij8V8UPsWejHDTLU
+	aZq0zgY5WZAOpmDvugZNWERjSa06FVQUbkrrOPZCuwTqXza1zfcJVhoMyKOnHXJYwvFO4MzNL/L
+	kGwkkCeIAMD5/pkdPpKQEiY3bZ9tMWVTFVFAdHTPL4Zf9MomfukBHRhafbv31WEvza1hnZ0Zh72
+	uu//RG0zyBfOohCZyiYo4WRm9jhuynFvNvRwx5LD843p+aX+pjKLL8qmFczkYlBRpPcGD+tl9e3
+	WbEjimf/Uo8nSbs66nXWmcFwo+/VziyLWXIrXAF+7Fysu7Z6WEWrxkCoE5f/dUNIiiNUowcdLEr
+	gpZIvYcKFTJZZoFYBtINQ=
+X-Received: by 2002:a05:6214:5f07:b0:917:bfa7:2598 with SMTP id 6a1803df08f44-923f5e0516amr103079726d6.18.1797191146972;
+        Sun, 13 Dec 2026 11:45:46 -0800 (PST)
+Received: from [10.110.1.132] (pool-108-26-173-186.bstnma.fios.verizon.net. [108.26.173.186])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92407c6a392sm19141246d6.37.2026.12.13.11.45.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 11:45:45 -0800 (PST)
+Message-ID: <642130c9-d5b1-4840-8b14-f3b8842580a3@gmail.com>
+Date: Sun, 13 Dec 2026 14:45:44 -0500
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -104,27 +94,89 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213161447.3225155-1-lee@kernel.org> <ad5d19e59c99d0f3d1a4abeb26535a11e9692b49.camel@rong.moe>
-In-Reply-To: <ad5d19e59c99d0f3d1a4abeb26535a11e9692b49.camel@rong.moe>
-From: Muhammad Bilal <meatuni001@gmail.com>
-Date: Mon, 14 Dec 2026 00:06:29 +0500
-X-Gm-Features: Aa3M54qfSop9USjLG3yZebsCiXQzx46LXmiQJuSUWSvuQmcfEolx-ZcMYwtAbTE
-Message-ID: <CADqcGBmLJFj-Gd_icgHbE8oUNtO2gvN3iBGaGKJNRLEL4afGNw@mail.gmail.com>
-Subject: Re: [PATCH v2 00/10] platform/x86: Fix lifetime, bounds, overflow,
- and IRQ ordering bugs
-To: Rong Zhang <i@rong.moe>
-Cc: Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org, 
-	"Derek J. Clark" <derekjohn.clark@gmail.com>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	=?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Basavaraj Natikar <Basavaraj.Natikar@amd.com>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Hans de Goede <hansg@kernel.org>, Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>, 
-	Jorge Lopez <jorge.lopez2@hp.com>, Kees Cook <kees+treewide@kernel.org>, 
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, 
-	Linus Walleij <linusw@kernel.org>, Mario Limonciello <mario.limonciello@amd.com>, 
-	Mark Pearson <mpearson-lenovo@squebb.ca>, platform-driver-x86@vger.kernel.org, 
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] power: supply: surface_battery: report the UEFI battery
+ limit
+To: Emfox Zhou <emfox@debian.org>, Maximilian Luz <luzmaximilian@gmail.com>,
+ Sebastian Reichel <sre@kernel.org>
+Cc: linux-pm@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261212093809.505987-1-emfox@debian.org>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <20261212093809.505987-1-emfox@debian.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
+Hi Emfox,
+
+On 12/12/26 4:38 AM, Emfox Zhou wrote:
+> The Surface UEFI battery limit is a firmware setting: when it is enabled
+> the EC stops charging at 50%, when it is disabled it charges to 100%.  The
+> setting can only be changed in UEFI setup; the OS cannot change it.
+
+I gave this a test on the Surface Pro 11 (Snapdragon, X1P-64) as I was
+curious if it would work on the ARM Surfaces as well. Seems like it 
+does, the same variable is present with the same GUID and layout as
+your SP8.
+
+On the SP11 Snapdragon the read goes through qcom_qseecom_uefisecapp
+and not UEFI runtime services. The patch works without issue on my
+device:
+
+  limit disabled: charge_type = Standard,  charge_types = [Standard] Long_Life
+  limit enabled:  charge_type = Long Life, charge_types = Standard [Long_Life]
+
+[...]
+
+> Tested on a Surface Pro 8: with the UEFI battery limit disabled the
+> properties report Standard, and with it enabled they report Long Life while
+> the EC discharges to the 50% limit.
+
+When plugged-in with the limit enabled in UEFI the battery reports 
+Discharging as you described.
+
+A few comments below.
+
+[...]
+
+> +	if (status == EFI_NOT_FOUND)
+> +		return -ENODATA;
+> +	if (status != EFI_SUCCESS || size < sizeof(u64))
+> +		return -EIO;
+
+Looking at power_supply_sysfs.c::add_prop_uevent() it only tolerates
+-ENODEV, -ENODATA, -EINVAL. Returning -EIO (or -EBUSY) here would? fail
+the whole battery uevent, would this stop userspace from seeing changes
+in capacity/status and not just the two new properties?
+
+[...]
+
+>  
+> +	if (psp == POWER_SUPPLY_PROP_CHARGE_TYPE ||
+> +	    psp == POWER_SUPPLY_PROP_CHARGE_TYPES) {
+> +		bool enabled;
+> +
+> +		status = spwr_battery_get_uefi_limit(&enabled);
+
+Would it be simpler to read once at probe since the setting has to be
+changed by rebooting into UEFI?
+
+The driver could then only advertise the two properties only when it
+actually exists (not sure if there's models that don't have it...)
+
+[...]
+
+
+> +	bat->psy_desc.charge_types = BIT(POWER_SUPPLY_CHARGE_TYPE_STANDARD) |
+> +				     BIT(POWER_SUPPLY_CHARGE_TYPE_LONGLIFE);
+[...]
+
+Not sure if userspace UPower might treat this as charge-threshold-supported
+https://gitlab.freedesktop.org/upower/upower/-/blob/v1.91.5/src/linux/up-device-supply-battery.c#L468
+
+if there is another way to implement this without charge_types so it doesn't
+trip up userspace.
+
+Thanks,
+Haipeng
