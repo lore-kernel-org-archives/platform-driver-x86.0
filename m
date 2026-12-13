@@ -1,103 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797173864;
-	b=tJy22kB6hehZSkn7Q7TUMCBeFSI3j14KiJuV7rbLG2JIyAnIT7b4BQOaK4Vwb11aWl+3
-	 oSjkBTRB+nwn9SuL8FZPSX7QyOEI7tVH2b0708brapEtJ+fAv2YlC0OArWMNFJnNlA/Vt
-	 OZQXzb+IOxKCk4qUcKkWrNTaCQp5Yjm/mRYMTS5c7hilDIaGYJMrsXNokpCMSH8d5yfxz
-	 +IG0OJHxJC1xy+iUeKGG/YvZIjwZEPgb/l9gr4MyCRdemyoAFRviXICe1qYMJ5Bb7GTAa
-	 YZJp4kN1aD+CSQfHr2BtxAB4VDRd+8nuuChf6TQsbWiPlJ0v5TdWNCkKk054kuAaGhw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173864;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JqUmeOlURvh/aMgm7MtNmp+gyGpHd9AHB/GNX09W3ts=;
-	b=ggVqydb6MsSRzdkgjwLgNtrAvmJKlPA4p/Glfe2TvPvFh60oywNy4tN7/QjWN4L7O0Fa
-	 0p4XWRnbAxPvIHrWJbXZQFywDGWzM3lzAKYyDU6hDHhJWVEuWELrLl0hDq1Ib6NzRu6v/
-	 JrGzgpGlPp3HrjWGxzcl9auTqdJmh68jn+kVcNk6kYNdtRQmd3tr9LN2tkTDiV3ieeowe
-	 C0idDtsY74TnDFNuT4gq5MeJXUijIiAxT7gY6RVbjL15y8nzWVnSBl7F76nwh+4SHazIQ
-	 hdDegP4ZZpkgeEv4lDmQr/GTgug1SZ6Romo/Mvza0v8Dxh0Oujq0Sy0fHubtrzhPo9w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f+3IBlfZ;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797176104;
+	b=Z6PDxhjzh3kyDJRUNwq8uyPzvdJgIY8MSw0t99ytiPsl0A56dHYL0FrxuSIhDtE2XRcj
+	 ap0nHv6jk4xTsPdLfq1hFq3KKZg9zMVIJ1O49qQqam5w+mFDZhvHMVDHJ/VMCGvMcEsmr
+	 fGIu4rIBQreBBE7Iq8wr042fSbrwZ9sr4MrsDjVhneCSV4y6ADLe+HFxFsaeMzFktjTBO
+	 0KeV/09v9OoB2+fia3DPj/d/YO+NNBahvb5ehpQk9dXm5evsX6ArXa5ixkH+beWtsSSnQ
+	 VbWpsIeaXHAoNnMr34nBqizI7t0NkM0Dw8PYFuVvonddqrRsW5zcqVEbl+7oBOCVVWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797176104;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1nyukCKFHu96ScPH6Oq1ZmN3AlRTH5pVVMtwTOt2u7E=;
+	b=egVN3sSR/mPZS7ImfPEdqtC21N9XzXdjfwTqifxUbz8UyBafVm5MATdFbxGe5sOwCTnL
+	 BQUlqE2xdwCRBtzm/4/jeIISl1FQz7B3VKr2AGFXKKx3GVAJwgWrMopIbNNO3Nx/e9yzY
+	 2We5whqjqyUVjU72YKMXp4mOFIr9xp2DGHQoSbUQ6P2bwAcP4sh51MQ1S7DhiwJboXYoD
+	 KKjo7kD10aTS5xwxPXveUmDY1iJpfbUy4iHzUe1dZkLUS/9MiiVZPdnh9lCaF6lueC7Ds
+	 hlsD8aSAZBiyg0htCp8NnH3y3xMVgCA/kh9X5u8AbjRZFqdkF5rZObg/hkqIZ7XjdyA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="tP/M0MRI";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.8
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013008.outbound.protection.outlook.com [40.93.201.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30CB606A329
-	for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 14:57:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B30CB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E2D3606A31D
+	for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 15:35:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E2D3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f+3IBlfZ
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a18d15c4cso131166eec.1
-        for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 06:57:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797173863; x=1797778663; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JqUmeOlURvh/aMgm7MtNmp+gyGpHd9AHB/GNX09W3ts=;
-        b=f+3IBlfZzi8Q+mWwm+4FTsOANV7SbtMrKhdmCqL3M8I7aOnWu6ZbxW0/mtV+PNulqn
-         QoKJmUcQEiuOm+B4P1hAaQPtjqQM74fENhRjKkEPhICbGt+fZaCKIjbrL97OY/yp/Sup
-         QYsyIWZYQ4s4WZ9XGYr1cFl1K/qPUvdtRfmtMkzDMk1EUepXMMFiRa5e4ecrcaI1BOlY
-         tw0wXpOvyQ68bTBeBv5v6Y039NapJxyTub6GrdJvzBFA+Blxs8HvNajJH/Mgj+EOjcqI
-         c4w3t3D8/I0QMSktGeSaafYQH/Slufs7e6dnwOGxuGVqSz69clKwCNFmmGh8Zv4t/Lox
-         6uUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797173863; x=1797778663;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JqUmeOlURvh/aMgm7MtNmp+gyGpHd9AHB/GNX09W3ts=;
-        b=ewUdkX5XA7/aKrmrhQMcrjqEQ8XOjaWn4aT2ToTBJi7vBfzdqpbjMQ1u+Ty5NDfusL
-         mSHu6tddomKuHeCHi/uP96yuPvSfpI0tvbLd55T/sr82Pyo8GEys1qrdi8fi07VA9XaA
-         P3bcIk+x9AQsYNV+1RGJs7DbKAGVqDwwB4XQ8vuOEbO6nKG7W6T7Utab3tepmJ4jVbND
-         bPDYVIt8k72oMXwv/cXeOmgqzMoSoQRqEDxQbSIHtTXF+ExNg9U24LK8uX0fqh5vrIlp
-         1tPt7x5oag1QrLCMKdRtIXGPQIvMgJRvo0Rb8Bv8q3f2Pt+0nfzq1OrZ82EZv1pAU0UY
-         E1rQ==
-X-Forwarded-Encrypted: i=1; AL+hErGeJ0FrkoOZsC1fMMQyasOREBBzB92VF102up3kXkVFolyv5ltk3Cy3ucU/0Xa8n4oPB81FO6zZ+38SOKnvQF1NklOA@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2aCRtJgAvSMon1FjWx8bifWs6ob2KEaTiFbdahu/JxrZ7pl5N
-	cVWCvYxqzOBMBcSGY0y2wCzN6tiEubRT0X4P0Gjqm1Oh85LyNNQfO3y5
-X-Gm-Gg: AZFdTZdA7PnlP2HVdzMO5CvEvduxeYnM241KhntPuhjPDc+EZ9TYWS/X65KCUd+A3RA
-	qXvYjG9XlSCq26vQxU1H+RMsKGbSDY0yTAp6pFeO6P4cfjV88s+gdfbwomog4ZD4SQ10ycdH94i
-	PmHKt0kwmT7jwQaJt/6t28m1bI+1AorVrKvgOF7m/CfAkmFwdKZm5Hmj7mlHsHUfa9Gc+/1IjEz
-	F2aue6eLKH+z5Gtn+JMbTacN4giHiYGesN0crbEtIoDCiDANaji9KK3gR+6ZhwbAQ193n9jcC0A
-	td8ZX95tZ9Frztxk96sR2Clu/BtkJntX1VTf5zTQ5wORCmKpVipbAhCO/A3fgV9cYEpck9tgvJ0
-	INdiBofH3e2hgGTKEJbMd7DKw6wZAPdnfplxhEUlLofh6jLKI2urJGcJ/udnxgASX8/zU4Mnd9w
-	UPDgQAhNu8h9bfd5/3r5Yc+tkXa65d5az3HOMW+SGQ5dt4Bw2+nXrFSI43GIAJ60pAVrWHktYsq
-	J6Txps0Tvpvu3nURJj/fNH3bCRIZN+b2FR1kc+WuW2MCkYBfS8ZiJImdKEA4jIn5tmkIqEnrEJo
-	qogKdB8JqAw6Cn3Dk1qlFSu8WeiNKPp7chN9TzhO4OVApSMR0o7Q4Rm+7rrvZZqpo+6KZWTh0LG
-	RCZuG02fvZ8PNoIY2bCkjhzPEJLkt1NVXqAVSqVHQGobFhuw8zX1IxvN934UlCdcbuQjKwbj/Y/
-	uOUnyz2g==
-X-Received: by 2002:a05:7300:2152:b0:372:14fb:2573 with SMTP id 5a478bee46e88-389f63ef317mr6316378eec.20.1797173862581;
-        Sun, 13 Dec 2026 06:57:42 -0800 (PST)
-Received: from lenovo (r186-48-169-199.dialup.adsl.anteldata.net.uy. [186.48.169.199])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7736b59sm20096096eec.29.2026.12.13.06.57.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 06:57:41 -0800 (PST)
-From: =?UTF-8?q?Luis=20Felipe=20Dom=C3=ADnguez=20Vega?= <ldominguezvega@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: Guenter Roeck <linux@roeck-us.net>,
-	linux-hwmon@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] platform/x86: bitland-ec: Add driver for Lenovo ThinkBook 16p Gen 2
-Date: Sun, 13 Dec 2026 11:57:30 -0300
-Message-ID: <20261213145730.1770845-1-ldominguezvega@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213142924.1736593-1-ldominguezvega@gmail.com>
-References: <20261213142924.1736593-1-ldominguezvega@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tP/M0MRI
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZkgJsDQ7yzy5Gj/UekB7MWm5bV0zbfG3L6BeQ/37el9WRpuZEfuXSA/+21cN+1fFr9BXgF3sMqropEv6iW1JaalrrSdN+bm+Qu1KJLUkRsfltaJY8HDPXXc9KeX9szJRjYbk1jCJ6/BequPx8jVhW6FTXFkhxvD4/T/JFbejxT7OYR/VWijvDxREgydKkOa/0l+uFAq4nCgVtmJSqyWSUZXHJ7NRj1xv0saDXTPIRWjz1FjvbCu4Lk9h5kUGMT3MUdfW6ZE0OBHYp7eInA+UoXZUx7qjlp0dJ71vcyanqjwCQZux1CJmSOWMQ2xywx39o/sHOfucNYucjRNXMizHow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1nyukCKFHu96ScPH6Oq1ZmN3AlRTH5pVVMtwTOt2u7E=;
+ b=OAlUqw2Y5tX3JjR+DFKEwpaEee2lJtI9KURLSeiCRCkQAV6txd+l1qgsH31pk998Ub+JpEgUBgOnfSZsAYZtMxh7GkpT5xHJVzOYNvVgJ48uA0MGaBrAK1sPjVuZrJCGntUGwxxZRsu0s1dlia6I8mKYVqFk7SGjlYVE1WXPvHlvhPV4y4d/C2P651eL/VQbuHaOZFIQJnynCLHc+DSrmn46Sf0A3Yc0NuRV4UcgbCAacNGnkUJQAXM5YLWPqCYwXhOq3t1NxCCrEZfu7H+5hyGLb92oa9rgR986VP9LIXZ7T9m4bdv1GtQ5b9OkkkqCAfcGV7XjUiaQzIc0wdeX6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=linux.intel.com smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1nyukCKFHu96ScPH6Oq1ZmN3AlRTH5pVVMtwTOt2u7E=;
+ b=tP/M0MRIIPLVX/0z6daFGpDnq0f0R4k5nEVRp3bJ6QAk0D5Zi1WpCO44pc0HPLIJ/F5HiUIBapx1h2HSA6TVdXyZTLH4knPxUys6kmRNuAPhv8uG965ft2VQZa4gHWLJNuRh1uQGhK3vxAMCfF8/7gES2f1xZiWkRaKQVYjIlkg7zn+snMEwdyec+j+AvCRy8WGl/njSsKitle8oI/EzYcnwHgjvDNpSdIkafJgehmvUHY0fhOTiFksmMFHcbY4qpyPMiji5r2QunKOuliBR2fPAHX1NNDqj9s6Q0+O5BWIy2/7pdUp0J1LSAgS13t/DzLDaUFr4gMpwAc63j063rg==
+Received: from PH1PEPF000132F4.NAMP220.PROD.OUTLOOK.COM (2603:10b6:518:1::39)
+ by PH9PR12MB731475.namprd12.prod.outlook.com (2603:10b6:510:414::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 13 Dec
+ 2026 15:34:58 +0000
+Received: from BY1PEPF000264AF.namprd02.prod.outlook.com
+ (2a01:111:f403:f800::) by PH1PEPF000132F4.outlook.office365.com
+ (2603:1036:903:47::3) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Sun,
+ 13 Dec 2026 15:34:58 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ BY1PEPF000264AF.mail.protection.outlook.com (10.167.242.116) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Sun, 13 Dec 2026 15:34:57 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 13 Dec
+ 2026 07:34:43 -0800
+Received: from r-build-bsp-06.mtr.labs.mlnx (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Sun, 13 Dec 2026 07:34:42 -0800
+From: Felix Radensky <fradensky@nvidia.com>
+To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, "Hans de
+ Goede" <hansg@kernel.org>, Vadim Pasternak <vadimp@nvidia.com>
+CC: Felix Radensky <fradensky@nvidia.com>,
+	<platform-driver-x86@vger.kernel.org>
+Subject: [PATCH platform-next v5 0/3] platform/mellanox: Add nvsw core and SPC6 host driver
+Date: Sun, 13 Dec 2026 17:33:52 +0200
+Message-ID: <20261213153355.2406352-1-fradensky@nvidia.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -107,922 +110,426 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BY1PEPF000264AF:EE_|PH9PR12MB731475:EE_
+X-MS-Office365-Filtering-Correlation-Id: 73794206-2f08-4734-dd37-08df592ea4b3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|36860700016|376014|30052699003|82310400026|18002099003|10067099003|56012099006|261028144727099003|261102130727099003|261102123227099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261009223027099003|6133799003|5023799004|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	92LBOoKMwommBP2m7ZhPKnkQBFZ6jm0s0jJtBlfxNfB3LoHi1oG182IpM9BwVJZ89mm61M/HZyXYhVnsNj/K5K0y2RWM6BQiUpXF7qdNgp1FQrBbubQSMY1fhz7AXp7paq9OahNDGnI0nHamiJYZBPm6MBUs//EFqR7Oz7KMnmmHvYGD9kntkZn6OLjUD//1HzP1fAUlTAiqqF00tFlTRIKLSGk4pzthW1HVTWWq0LAonT0EJEGAaJ/mQN1UnTrXpK4Rcob7UPIj9faMXsq4Je/f8cXDnlk8UDRXKt/4khRJ+GrZxKt7kau3seF9CySOVmwCE7pGuj+1KUG/VwfFPox1+bPO+hxar8WVJT5i41SCOZKWZAhVFHgg4QilswtFJXvSdukWh8UM7huiyqmGxCHyjCQ8tajUCLxer/ukgtEzrovTuMgd06o8qZC2XkSHPzBoNC/aWkPsBWx1yhMQ/LipMmQFWKvdr4gXnh4BU0wHqcI1AKxv58BCribp+MuJ4jfhkxeKGEsKAGvF+hqRbuPmLQVU06ukWzQ/CCIYIHzJogaiegyVe8awyeF3YbMQJbSxOpAvtFoATLw04lwUUNggIS7YFbW2Ye4DSm+ApoFx2fTmXLN0mY9m0eusdqojz1ix5H2Fa8kPdksqUEhfyW4547M+/eYsQV/j5PkcgMitIWDArIfpqcpT++6CU3ZRPIjbpSO1X8t4CJ4Iedcidw==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(376014)(30052699003)(82310400026)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102130727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261009223027099003)(6133799003)(5023799004)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	djJa/jWCWquVrcc0fNhIoVncCR+EIuIF0tJt70qU5MDHm/DAlBk0q/wyCuF+BZXUxFvt49VPqldDrnGhKYxGpJY+xYArCHBGx8ecM444YoH5VdcseXskJrlwLq56imEdwCMOq6WQsjg9xi1ECII45OadwUe0LfJgjQGP8sRGf0qsDW2inSN1g9/3Hfwalz4CEURp3OJI7Gb2H1U+1tEQwzfzFm58MInxA5m7tVTfjJSKRTcS1oQdRV49PJGUooc/3AVxuUmnLW1k1XlPOvbTMcOF8zz2VY6GPZc16iuCb+CaOsw4l8tMMKUE8lsn0IiqhVSC4rpHvVPR2wnf2xs+L956SI0x9qi82dFa+4JmdNJ2p/eRY3DDOxIs+ytWxfE7+hSIKF6ye+diGSRCqDR7Zq2PdX9qCp7BfK73Nug/2leTTITP+aERG4qxzmEdQZaO
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 15:34:57.6160
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 73794206-2f08-4734-dd37-08df592ea4b3
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BY1PEPF000264AF.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR12MB731475
 
-The Lenovo ThinkBook 16p Gen 2 (AMD) uses an ITE embedded controller
-running Bitland firmware. Its fan and battery charge control state lives
-in EC RAM outside the ACPI EC address space: ACPI only exposes a fixed
-60/55 conservation mode (through ideapad-laptop) and the platform
-profile, with no fan speed reporting and no way to choose a charge
-limit.
+This series adds support for system control and monitoring on Nvidia
+SPC6 based switches, through the CPLD/FPGA devices attached to the host
+CPU.
 
-The EC firmware implements two vendor commands on the ACPI EC ports
-that read (0x92) and write (0x93) a byte of EC RAM. Use them, through
-ec_transaction(), to provide:
+Patch 1 adds nvsw-core, which implements the register map setup, the I2C
+mux topology and the creation of the mlxreg-* platform devices shared by
+all Nvidia switch board drivers. Patch 2 adds nvsw-host-spc6, the first
+user of that core, covering the liquid cooled systems, along with
+documentation for the register access attributes it exposes. Patch 3
+adds the air cooled SPC6 systems, which unlike the liquid cooled ones
+carry their own power supplies and fan drawers.
 
- - hwmon fan[1-2]_input (RPM) and pwm[1-2] (current duty),
- - hwmon pwm[1-2]_enable to switch each fan between the EC fan curve (2)
-   and full speed (0). A lower manual duty is deliberately not offered:
-   once the duty override is set, the EC firmware has no thermal
-   fallback and only sleep or power-off clears it. Suspend, shutdown and
-   unloading the driver return both fans to the EC curve.
- - the power supply charge_control_{start,end}_threshold properties on
-   the ACPI battery, through the EC command mailbox (group 0x10;
-   sub-command 0x0D sets a limit, 0x0F clears it), which the firmware
-   also uses for its own charge limit presets. Values are rounded into
-   what the EC supports (end 50-100, start 40 to end - 5, the gap the
-   firmware presets use); end 100 removes the limit. A limit set this
-   way takes precedence over the conservation mode while it is set, and
-   stays in the EC after the driver is unloaded. The driver clears the
-   mailbox status byte before each command and confirms the result by
-   reading back the stored thresholds and the limit flags.
+The functionality covered is component resets and reset cause
+reporting, mux selection for hardware components, general purpose
+registers, LED control, watchdog control, and fan control on the
+systems that have fans. The core also creates an mlxreg-hotplug device
+for boards that describe one; no SPC6 system does, and that path comes
+into use with the BMC driver mentioned below.
 
-No ACPI table accesses the mailbox: AML reaches EC RAM only through the
-0xFE00D400 and 0xFE00DA00 memory windows (EC RAM 0x8400 and 0x8A00
-onwards), while the mailbox is at 0x8150-0x8154. SMM code was not
-analysed.
+Why a new core instead of extending mlx-platform
+================================================
 
-The EC RAM addresses and the mailbox protocol were found by static
-analysis of the EC firmware contained in Lenovo's BIOS update GXCN50WW
-(the final BIOS release for this machine) and checked on hardware. The
-driver binds only to that BIOS and EC firmware release, and at probe
-checks read-only that the EC answers and reports plausible fan state.
+The obvious question is why this does not go into mlx-platform.c, which
+already serves the existing Mellanox switch generations. There are two
+reasons.
 
-Tested on a ThinkBook 16p G2 ACH (20YM) with BIOS GXCN50WW: switching a
-fan to full speed raises its duty to 255 and its reading to the
-firmware's 4000 RPM cap, and switching back returns it to the EC curve;
-an 80/75 limit starts charging from 60% and stops at 80%; threshold
-writes round into range, out-of-range values are rejected, and end 100
-clears the limit, after which conservation mode applies its 60/55
-again; unloading restores the EC fan curve. The suspend and shutdown
-fan reset was not tested on hardware. Built with W=1 and checked with
-sparse and checkpatch --strict.
+The first is that mlx-platform.c cannot reach this hardware. It is
+built around a single memory mapped LPC window: it calls
+devm_ioport_map() once, hands the resulting base to devm_regmap_init()
+with its own ioread8()/iowrite8() callbacks, and every system it
+supports is described in terms of offsets into that window. On SPC6 the
+CPLD is not on the LPC bus at all, it is an I2C device, and the driver
+reaches it with devm_regmap_init_i2c() through a client on the host I2C
+tree. Supporting SPC6 in mlx-platform.c would mean giving it a second,
+parallel register access path and making its register map setup
+conditional, which is a larger and more invasive change than adding a
+separate driver.
 
-Tool use: the EC firmware analysis (radare2 disassembly of the 8051 EC
-image, cross-checked against the DSDT), the driver and this changelog
-were produced by an AI coding assistant, Claude Opus 5.5 through Claude
-Code, working interactively with the submitter, who directed the work,
-ran every hardware test above, reviewed the code and is responsible for
-it. The patch was then reviewed for correctness and for security by
-Claude Fable 5.2; its findings (a swallowed EC error in the mailbox
-poll, an unverified mailbox status, an unlocked threshold read-modify-
-write, threshold ABI range handling, missing suspend and shutdown
-handling, the EC firmware release match and the probe check) are
-addressed in this version, as are the valid findings of the Sashiko AI
-reviews of v1 and v2.
+The same applies beyond SPC6. The identical CPLD register layout is
+also managed from an ARM Baseboard Management Controller, where the
+device is reached over I2C in the same way but is described in device
+tree rather than discovered through DMI. nvsw-core holds only the parts
+that do not depend on how the board was found, so the register
+definitions and the mlxreg-* device descriptions are shared, and each
+board driver supplies its own instantiation. mlx-platform.c is
+inherently x86 and DMI bound and cannot serve the BMC side.
 
-Signed-off-by: Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
----
+The second reason is structural. mlx-platform.c has grown to roughly
+8600 lines covering 49 DMI matches, with the per-system description
+data and the device creation logic interleaved in a single translation
+unit. Adding another switch generation to it makes the file harder to
+review and makes it impossible to build support for one system without
+carrying the tables for all the others. nvsw splits the two concerns:
+the core holds the logic (428 lines) and each board driver holds only
+its own description data, so a kernel can be built with just the boards
+it needs.
 
-Notes:
-    Changes in v3:
-    - Reject an out-of-range end threshold read back from the EC before
-      deriving a new start threshold from it, instead of writing a limit
-      based on it (Sashiko review of v2)
-    
-    Not changed: the hwmon device stays in this driver, as in ayaneo-ec,
-    msi-ec and oxpec; happy to split it if the hwmon maintainers prefer.
-    
-    v2: https://lore.kernel.org/all/20261213142924.1736593-1-ldominguezvega@gmail.com/
-    
-    Changes in v2:
-    - Clear the mailbox status byte before each command and verify the limit
-      flags as well as the thresholds after setting a limit (Sashiko)
-    - Only clear a user limit, and verify the clear; writing only the start
-      threshold without an active limit no longer touches the EC (Sashiko)
-    - Clamp the end threshold to 50 before deriving the start threshold, so
-      end=49 gives 45/50 instead of 44/50 (Sashiko)
-    - Block pwm_enable writes from shutdown onwards under the hwmon lock, so
-      a racing write cannot leave a fan at full speed across a reboot (Sashiko)
-    - Move the Makefile entry out of the WMI drivers section (Sashiko)
-    
-    Not changed: devm_battery_hook_register() exists in
-    include/acpi/battery.h (pdx86 for-next) and is used by ayaneo-ec.c; the
-    v1 build was clean. The hwmon device stays in this driver, as in
-    ayaneo-ec, msi-ec and oxpec; happy to split it if the hwmon maintainers
-    prefer.
-    
-    v1: https://lore.kernel.org/all/20261213014233.901273-1-ldominguezvega@gmail.com/
+The core is not speculative generality. The SPC6 host driver in this
+series is its first user, and we intend to submit a BMC driver and an
+NVL7 host driver on top of it once the core has been reviewed.
 
- .../admin-guide/laptops/bitland-ec.rst        |  66 ++
- Documentation/admin-guide/laptops/index.rst   |   1 +
- MAINTAINERS                                   |   7 +
- drivers/platform/x86/Kconfig                  |  16 +
- drivers/platform/x86/Makefile                 |   3 +
- drivers/platform/x86/bitland-ec.c             | 659 ++++++++++++++++++
- 6 files changed, 752 insertions(+)
- create mode 100644 Documentation/admin-guide/laptops/bitland-ec.rst
- create mode 100644 drivers/platform/x86/bitland-ec.c
+Why the SPC6 driver is split over two patches
+=============================================
 
-diff --git a/Documentation/admin-guide/laptops/bitland-ec.rst b/Documentation/admin-guide/laptops/bitland-ec.rst
-new file mode 100644
-index 000000000..2b2510877
---- /dev/null
-+++ b/Documentation/admin-guide/laptops/bitland-ec.rst
-@@ -0,0 +1,66 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+Bitland embedded controller on the Lenovo ThinkBook 16p Gen 2
-+=============================================================
-+
-+The Lenovo ThinkBook 16p Gen 2 (AMD, "ThinkBook 16p G2 ACH") uses an
-+embedded controller running Bitland firmware. Its fan and charge control
-+state lives outside the ACPI EC address space, so neither ACPI nor the
-+``ideapad-laptop`` driver exposes it. The ``bitland-ec`` driver reaches it
-+through two vendor EC commands that read and write the controller's RAM.
-+
-+Module loading
-+--------------
-+
-+The driver loads automatically through a DMI table. It only binds to BIOS
-+version GXCN50WW (EC firmware release 1.50), the final BIOS release for
-+this machine, whose EC firmware was analysed. The EC firmware ships inside
-+the BIOS update and other BIOS versions were not analysed. At load the
-+driver also checks, read-only, that the EC answers and reports plausible
-+fan state, and refuses to bind otherwise.
-+
-+Fans
-+----
-+
-+The driver registers a hwmon device named ``bitland_ec`` with two fans:
-+
-+``fan[1-2]_input``
-+  Fan speed in RPM. The EC firmware clamps the reading at 4000 RPM, so
-+  any higher speed reads as 4000.
-+
-+``pwm[1-2]``
-+  Current PWM duty, 0-255 (read only).
-+
-+``pwm[1-2]_enable``
-+  ``2`` lets the EC fan curve drive the fan (default), ``0`` runs the fan
-+  at full speed. No other value is accepted: once a manual duty is set the
-+  EC has no thermal fallback, so a lower manual speed is deliberately not
-+  supported. After switching back to ``2`` the EC lowers the duty one step
-+  at a time, which takes about 40 seconds. Suspend, shutdown and unloading
-+  the driver return both fans to the EC curve; set ``0`` again after resume
-+  if needed.
-+
-+Battery charge limit
-+--------------------
-+
-+The driver adds the standard ``charge_control_start_threshold`` and
-+``charge_control_end_threshold`` attributes to the ACPI battery. The EC
-+stops charging at the end threshold and resumes below the start
-+threshold. Both attributes accept 0-100 and round into what the EC
-+supports: the end threshold to 50-100, the start threshold to 40 up to
-+end - 5. Writing only the end threshold keeps the current start threshold
-+when that leaves a 5 point gap, otherwise it sets start to end - 5. When
-+raising both, write the end threshold first.
-+
-+Writing 100 to the end threshold removes the limit. Without an active
-+limit the attributes read 0 and 100, and writing only the start threshold
-+changes nothing.
-+
-+A limit set here takes precedence over the conservation mode exposed by
-+``ideapad-laptop`` (the ``Long_Life`` charge type, a fixed 60/55 limit):
-+while it is set, conservation mode neither overrides nor clears it. After
-+removing the limit, conservation mode applies again if it is enabled, and
-+the attributes then show its 60/55 limit.
-+
-+The limit stays in the EC when the driver is unloaded. The EC may lose it
-+when it loses power completely, so userspace should set it at every boot.
-diff --git a/Documentation/admin-guide/laptops/index.rst b/Documentation/admin-guide/laptops/index.rst
-index c0b911d05..e6324db71 100644
---- a/Documentation/admin-guide/laptops/index.rst
-+++ b/Documentation/admin-guide/laptops/index.rst
-@@ -9,6 +9,7 @@ Laptop Drivers
- 
-    alienware-wmi
-    asus-laptop
-+   bitland-ec
-    disk-shock-protection
-    lg-laptop
-    samsung-galaxybook
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ba7650cb8..6f11876ba 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4781,6 +4781,13 @@ S:	Odd Fixes
- F:	Documentation/block/bfq-iosched.rst
- F:	block/bfq-*
- 
-+BITLAND EC DRIVER
-+M:	Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
-+L:	platform-driver-x86@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/admin-guide/laptops/bitland-ec.rst
-+F:	drivers/platform/x86/bitland-ec.c
-+
- BITMAP API
- M:	Yury Norov <yury.norov@gmail.com>
- R:	Rasmus Villemoes <linux@rasmusvillemoes.dk>
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 78e39cafe..6c68c3d2e 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -129,6 +129,22 @@ config BITLAND_MIFS_WMI
- 	  To compile this driver as a module, choose M here: the module will
-           be called bitland-mifs-wmi.
- 
-+config BITLAND_EC
-+	tristate "Bitland EC driver for Lenovo ThinkBook 16p Gen 2"
-+	depends on DMI
-+	depends on ACPI_EC
-+	depends on ACPI_BATTERY
-+	depends on HWMON
-+	help
-+	  This driver supports the Bitland embedded controller of the
-+	  Lenovo ThinkBook 16p Gen 2 (AMD). It reports the speed and duty
-+	  of both fans and allows switching each fan between full speed
-+	  and the EC fan curve via hwmon, and sets the battery charge
-+	  thresholds via the power supply class.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called bitland-ec.
-+
- config ACERHDF
- 	tristate "Acer Aspire One temperature and fan driver"
- 	depends on ACPI_EC && THERMAL
-diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
-index 405e487a4..4ebbf581f 100644
---- a/drivers/platform/x86/Makefile
-+++ b/drivers/platform/x86/Makefile
-@@ -31,6 +31,9 @@ obj-$(CONFIG_APPLE_GMUX)	+= apple-gmux.o
- # Ayaneo
- obj-$(CONFIG_AYANEO_EC)		+= ayaneo-ec.o
- 
-+# Bitland
-+obj-$(CONFIG_BITLAND_EC)		+= bitland-ec.o
-+
- # Cisco/Meraki
- obj-$(CONFIG_MERAKI_MX100)	+= meraki-mx100.o
- 
-diff --git a/drivers/platform/x86/bitland-ec.c b/drivers/platform/x86/bitland-ec.c
-new file mode 100644
-index 000000000..926514bb3
---- /dev/null
-+++ b/drivers/platform/x86/bitland-ec.c
-@@ -0,0 +1,659 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Bitland embedded controller driver for the Lenovo ThinkBook 16p Gen 2
-+ *
-+ * The embedded controller (ITE, Bitland firmware) keeps its fan and charge
-+ * control state in internal RAM outside the ACPI EC address space. Its
-+ * ports 0x62/0x66 command handler implements two vendor commands:
-+ *
-+ *   0x92 hi lo       -> returns the EC RAM byte at hi:lo
-+ *   0x93 hi lo data  -> writes data to EC RAM hi:lo
-+ *
-+ * Fans:
-+ *   0x8830-31 / 0x8832-33  fan 1 / fan 2 speed in RPM, big-endian. The
-+ *                          firmware clamps the reading at 4000.
-+ *   0x883E / 0x883F        fan 1 / fan 2 duty override. 0 selects the EC
-+ *                          fan curve; any other value makes the EC drive
-+ *                          the PWM at min(value, cycle).
-+ *   0x1805 / 0x1804        fan 1 / fan 2 PWM duty, 0x1841 PWM cycle.
-+ *
-+ * Only full speed (0xFF) or the EC curve (0x00) is ever written to the
-+ * overrides. A lower manual duty is deliberately not supported: once an
-+ * override is set the EC firmware has no thermal fallback, and only sleep
-+ * or power-off clears it.
-+ *
-+ * Battery charge thresholds go through a command mailbox polled by the EC
-+ * main loop: group 0x8150, sub-command 0x8151, status 0x8152 (0x55 = done),
-+ * arguments 0x8153-0x8154. Group 0x10 sub-command 0x0D stores stop/start
-+ * percentages at 0x83A9/0x83AB and sets the "limit active" (0x83C0 bit 3)
-+ * and "user limit" (bit 6) flags; sub-command 0x0F clears the flags. While
-+ * the user limit flag is set, the fixed 60/55 Lenovo conservation mode does
-+ * not override it. No ACPI table accesses the mailbox: AML reaches EC RAM
-+ * only through the 0xFE00D400 and 0xFE00DA00 memory windows (EC RAM 0x8400
-+ * and 0x8A00 onwards).
-+ *
-+ * The addresses were found by static analysis of the EC firmware contained
-+ * in Lenovo's BIOS update GXCN50WW, the last release for this machine, and
-+ * verified on hardware. The driver only binds to that BIOS version.
-+ */
-+
-+#include <acpi/battery.h>
-+#include <linux/acpi.h>
-+#include <linux/array_size.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/container_of.h>
-+#include <linux/device.h>
-+#include <linux/dmi.h>
-+#include <linux/err.h>
-+#include <linux/errno.h>
-+#include <linux/hwmon.h>
-+#include <linux/init.h>
-+#include <linux/iopoll.h>
-+#include <linux/lockdep.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/power_supply.h>
-+#include <linux/types.h>
-+
-+#define BITLAND_EC_CMD_RAM_READ		0x92
-+#define BITLAND_EC_CMD_RAM_WRITE	0x93
-+
-+#define BITLAND_EC_FAN_OVERRIDE_FULL	0xFF
-+#define BITLAND_EC_FAN_OVERRIDE_AUTO	0x00
-+#define BITLAND_EC_PWM_ENABLE_FULL	0
-+#define BITLAND_EC_PWM_ENABLE_AUTO	2
-+#define BITLAND_EC_PWM_CYCLE		0x1841
-+
-+#define BITLAND_EC_MB_GROUP		0x8150
-+#define BITLAND_EC_MB_SUB		0x8151
-+#define BITLAND_EC_MB_STATUS		0x8152
-+#define BITLAND_EC_MB_ARG0		0x8153
-+#define BITLAND_EC_MB_ARG1		0x8154
-+#define BITLAND_EC_MB_GROUP_BATTERY	0x10
-+#define BITLAND_EC_MB_SUB_SET_LIMIT	0x0D
-+#define BITLAND_EC_MB_SUB_CLEAR_LIMIT	0x0F
-+#define BITLAND_EC_MB_STATUS_OK		0x55
-+#define BITLAND_EC_MB_POLL_US		20000
-+#define BITLAND_EC_MB_TIMEOUT_US	2000000
-+
-+#define BITLAND_EC_LIMIT_FLAGS		0x83C0
-+#define BITLAND_EC_LIMIT_ACTIVE		BIT(3)
-+#define BITLAND_EC_LIMIT_USER		BIT(6)
-+#define BITLAND_EC_LIMIT_STOP		0x83A9
-+#define BITLAND_EC_LIMIT_START		0x83AB
-+
-+#define BITLAND_EC_CHARGE_END_MIN	50
-+#define BITLAND_EC_CHARGE_START_MIN	40
-+#define BITLAND_EC_CHARGE_HYSTERESIS	5	/* as in the firmware's own presets */
-+
-+#define BITLAND_EC_RPM_MAX		4000
-+
-+static const u16 bitland_ec_fan_rpm[] = { 0x8830, 0x8832 };
-+static const u16 bitland_ec_fan_override[] = { 0x883E, 0x883F };
-+static const u16 bitland_ec_fan_duty[] = { 0x1805, 0x1804 };
-+
-+struct bitland_ec {
-+	struct device *dev;
-+	struct device *hwmon;
-+	bool shutdown;		/* set under the hwmon lock; no more fan writes */
-+	struct mutex mb_lock;	/* serializes the EC command mailbox */
-+	struct acpi_battery_hook hook;
-+};
-+
-+static int bitland_ec_read(u16 addr, u8 *val)
-+{
-+	const u8 wdata[] = { addr >> 8, addr & 0xff };
-+
-+	return ec_transaction(BITLAND_EC_CMD_RAM_READ, wdata, sizeof(wdata), val, 1);
-+}
-+
-+static int bitland_ec_write(u16 addr, u8 val)
-+{
-+	const u8 wdata[] = { addr >> 8, addr & 0xff, val };
-+
-+	return ec_transaction(BITLAND_EC_CMD_RAM_WRITE, wdata, sizeof(wdata), NULL, 0);
-+}
-+
-+static int bitland_ec_set_fan_override(int channel, u8 val)
-+{
-+	u16 addr = bitland_ec_fan_override[channel];
-+	u8 back;
-+	int ret;
-+
-+	ret = bitland_ec_write(addr, val);
-+	if (ret)
-+		return ret;
-+
-+	ret = bitland_ec_read(addr, &back);
-+	if (ret)
-+		return ret;
-+
-+	return back == val ? 0 : -EIO;
-+}
-+
-+/* The EC updates the two bytes separately; re-read until the high byte is stable. */
-+static int bitland_ec_read_rpm(int channel, long *val)
-+{
-+	u16 addr = bitland_ec_fan_rpm[channel];
-+	unsigned int tries = 3;
-+	u8 hi, lo, hi2;
-+	int ret;
-+
-+	do {
-+		ret = bitland_ec_read(addr, &hi);
-+		if (ret)
-+			return ret;
-+		ret = bitland_ec_read(addr + 1, &lo);
-+		if (ret)
-+			return ret;
-+		ret = bitland_ec_read(addr, &hi2);
-+		if (ret)
-+			return ret;
-+	} while (hi != hi2 && --tries);
-+
-+	if (hi != hi2)
-+		return -EIO;
-+
-+	*val = (hi2 << 8) | lo;
-+	return 0;
-+}
-+
-+/* Current PWM duty scaled to the hwmon 0-255 range. */
-+static int bitland_ec_read_pwm(int channel, long *val)
-+{
-+	u8 duty, cycle;
-+	int ret;
-+
-+	ret = bitland_ec_read(bitland_ec_fan_duty[channel], &duty);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_PWM_CYCLE, &cycle);
-+	if (ret)
-+		return ret;
-+
-+	*val = cycle ? min(255, duty * 255 / cycle) : 0;
-+	return 0;
-+}
-+
-+static umode_t bitland_ec_hwmon_is_visible(const void *drvdata,
-+					   enum hwmon_sensor_types type,
-+					   u32 attr, int channel)
-+{
-+	switch (type) {
-+	case hwmon_fan:
-+		return attr == hwmon_fan_input ? 0444 : 0;
-+	case hwmon_pwm:
-+		if (attr == hwmon_pwm_input)
-+			return 0444;
-+		if (attr == hwmon_pwm_enable)
-+			return 0644;
-+		return 0;
-+	default:
-+		return 0;
-+	}
-+}
-+
-+static int bitland_ec_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
-+				 u32 attr, int channel, long *val)
-+{
-+	u8 override;
-+	int ret;
-+
-+	switch (type) {
-+	case hwmon_fan:
-+		if (attr == hwmon_fan_input)
-+			return bitland_ec_read_rpm(channel, val);
-+		break;
-+	case hwmon_pwm:
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+			return bitland_ec_read_pwm(channel, val);
-+		case hwmon_pwm_enable:
-+			/* Report the EC state: resume clears the override. */
-+			ret = bitland_ec_read(bitland_ec_fan_override[channel], &override);
-+			if (ret)
-+				return ret;
-+			*val = override ? BITLAND_EC_PWM_ENABLE_FULL : BITLAND_EC_PWM_ENABLE_AUTO;
-+			return 0;
-+		default:
-+			break;
-+		}
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static int bitland_ec_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
-+				  u32 attr, int channel, long val)
-+{
-+	struct bitland_ec *ec = dev_get_drvdata(dev);
-+
-+	if (type != hwmon_pwm || attr != hwmon_pwm_enable)
-+		return -EOPNOTSUPP;
-+
-+	/* The hwmon core holds the hwmon lock, which shutdown also takes. */
-+	if (ec->shutdown)
-+		return -ESHUTDOWN;
-+
-+	switch (val) {
-+	case BITLAND_EC_PWM_ENABLE_FULL:
-+		return bitland_ec_set_fan_override(channel, BITLAND_EC_FAN_OVERRIDE_FULL);
-+	case BITLAND_EC_PWM_ENABLE_AUTO:
-+		return bitland_ec_set_fan_override(channel, BITLAND_EC_FAN_OVERRIDE_AUTO);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static const struct hwmon_ops bitland_ec_hwmon_ops = {
-+	.is_visible = bitland_ec_hwmon_is_visible,
-+	.read = bitland_ec_hwmon_read,
-+	.write = bitland_ec_hwmon_write,
-+};
-+
-+static const struct hwmon_channel_info *const bitland_ec_hwmon_info[] = {
-+	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT, HWMON_F_INPUT),
-+	HWMON_CHANNEL_INFO(pwm,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
-+	NULL
-+};
-+
-+static const struct hwmon_chip_info bitland_ec_chip_info = {
-+	.ops = &bitland_ec_hwmon_ops,
-+	.info = bitland_ec_hwmon_info,
-+};
-+
-+/* Run one EC mailbox command. Caller holds mb_lock. */
-+static int bitland_ec_mb_command(struct bitland_ec *ec, u8 sub, u8 arg0, u8 arg1)
-+{
-+	int ret, err;
-+	u8 val;
-+
-+	lockdep_assert_held(&ec->mb_lock);
-+
-+	ret = bitland_ec_read(BITLAND_EC_MB_GROUP, &val);
-+	if (ret)
-+		return ret;
-+	if (val)
-+		return -EBUSY;
-+
-+	/* The EC sets the status on completion; clear any earlier result. */
-+	ret = bitland_ec_write(BITLAND_EC_MB_STATUS, 0);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_write(BITLAND_EC_MB_SUB, sub);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_write(BITLAND_EC_MB_ARG0, arg0);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_write(BITLAND_EC_MB_ARG1, arg1);
-+	if (ret)
-+		return ret;
-+	/* Written last: the EC acts on a non-zero group. */
-+	ret = bitland_ec_write(BITLAND_EC_MB_GROUP, BITLAND_EC_MB_GROUP_BATTERY);
-+	if (ret)
-+		return ret;
-+
-+	err = read_poll_timeout(bitland_ec_read, ret, ret || !val,
-+				BITLAND_EC_MB_POLL_US, BITLAND_EC_MB_TIMEOUT_US,
-+				true, BITLAND_EC_MB_GROUP, &val);
-+	if (ret)
-+		return ret;
-+	if (err) {
-+		dev_warn(ec->dev, "EC mailbox command %#x timed out\n", sub);
-+		return err;
-+	}
-+
-+	ret = bitland_ec_read(BITLAND_EC_MB_STATUS, &val);
-+	if (ret)
-+		return ret;
-+
-+	return val == BITLAND_EC_MB_STATUS_OK ? 0 : -EIO;
-+}
-+
-+/* Without an active limit the battery charges to 100%, reported as 0/100. */
-+static int bitland_ec_get_charge_limit(u8 *flags, int *start, int *end)
-+{
-+	u8 stop, resume;
-+	int ret;
-+
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_FLAGS, flags);
-+	if (ret)
-+		return ret;
-+	if (!(*flags & BITLAND_EC_LIMIT_ACTIVE)) {
-+		*start = 0;
-+		*end = 100;
-+		return 0;
-+	}
-+
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_START, &resume);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_STOP, &stop);
-+	if (ret)
-+		return ret;
-+
-+	*start = resume;
-+	*end = stop;
-+	return 0;
-+}
-+
-+/* Caller holds mb_lock and passes a validated pair. */
-+static int bitland_ec_set_charge_limit(struct bitland_ec *ec, int start, int end)
-+{
-+	const u8 want = BITLAND_EC_LIMIT_ACTIVE | BITLAND_EC_LIMIT_USER;
-+	u8 flags, stop, resume;
-+	int ret;
-+
-+	ret = bitland_ec_mb_command(ec, BITLAND_EC_MB_SUB_SET_LIMIT, end, start);
-+	if (ret)
-+		return ret;
-+
-+	/* Confirm the EC stored the pair and enabled the limit. */
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_FLAGS, &flags);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_STOP, &stop);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_START, &resume);
-+	if (ret)
-+		return ret;
-+
-+	if ((flags & want) != want || stop != end || resume != start)
-+		return -EIO;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Caller holds mb_lock. Only a user limit is cleared; conservation mode,
-+ * when enabled, re-applies its own limit afterwards.
-+ */
-+static int bitland_ec_clear_charge_limit(struct bitland_ec *ec, u8 flags)
-+{
-+	int ret;
-+
-+	if (!(flags & BITLAND_EC_LIMIT_USER))
-+		return 0;
-+
-+	ret = bitland_ec_mb_command(ec, BITLAND_EC_MB_SUB_CLEAR_LIMIT, 0, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_FLAGS, &flags);
-+	if (ret)
-+		return ret;
-+
-+	return flags & BITLAND_EC_LIMIT_USER ? -EIO : 0;
-+}
-+
-+static const enum power_supply_property bitland_ec_battery_props[] = {
-+	POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD,
-+	POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD,
-+};
-+
-+static int bitland_ec_battery_get(struct power_supply *psy,
-+				  const struct power_supply_ext *ext,
-+				  void *data, enum power_supply_property psp,
-+				  union power_supply_propval *val)
-+{
-+	struct bitland_ec *ec = data;
-+	int start, end, ret;
-+	u8 flags;
-+
-+	guard(mutex)(&ec->mb_lock);
-+
-+	ret = bitland_ec_get_charge_limit(&flags, &start, &end);
-+	if (ret)
-+		return ret;
-+
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD:
-+		val->intval = start;
-+		return 0;
-+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD:
-+		val->intval = end;
-+		return 0;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+/*
-+ * The EC takes both thresholds at once, so the other one is kept. Values are
-+ * rounded into what the EC supports: end 50-100, start 40 to end - 5. End 100
-+ * removes the limit; while no limit is active, start alone changes nothing.
-+ */
-+static int bitland_ec_battery_set(struct power_supply *psy,
-+				  const struct power_supply_ext *ext,
-+				  void *data, enum power_supply_property psp,
-+				  const union power_supply_propval *val)
-+{
-+	struct bitland_ec *ec = data;
-+	int start, end, ret;
-+	u8 flags;
-+
-+	if (val->intval < 0 || val->intval > 100)
-+		return -EINVAL;
-+
-+	guard(mutex)(&ec->mb_lock);
-+
-+	ret = bitland_ec_get_charge_limit(&flags, &start, &end);
-+	if (ret)
-+		return ret;
-+
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD:
-+		if (end == 100)
-+			return 0;	/* no active limit: nothing to adjust */
-+		/* end was read back from the EC: do not build on a bad value. */
-+		if (end < BITLAND_EC_CHARGE_END_MIN || end > 99)
-+			return -EIO;
-+		start = val->intval;
-+		break;
-+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD:
-+		if (val->intval == 100)
-+			return bitland_ec_clear_charge_limit(ec, flags);
-+		end = max(val->intval, BITLAND_EC_CHARGE_END_MIN);
-+		if (!start || start > end - BITLAND_EC_CHARGE_HYSTERESIS)
-+			start = end - BITLAND_EC_CHARGE_HYSTERESIS;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	start = clamp(start, BITLAND_EC_CHARGE_START_MIN,
-+		      end - BITLAND_EC_CHARGE_HYSTERESIS);
-+
-+	return bitland_ec_set_charge_limit(ec, start, end);
-+}
-+
-+static int bitland_ec_battery_writeable(struct power_supply *psy,
-+					const struct power_supply_ext *ext,
-+					void *data, enum power_supply_property psp)
-+{
-+	return true;
-+}
-+
-+static const struct power_supply_ext bitland_ec_battery_ext = {
-+	.name = "bitland_ec",
-+	.properties = bitland_ec_battery_props,
-+	.num_properties = ARRAY_SIZE(bitland_ec_battery_props),
-+	.get_property = bitland_ec_battery_get,
-+	.set_property = bitland_ec_battery_set,
-+	.property_is_writeable = bitland_ec_battery_writeable,
-+};
-+
-+static int bitland_ec_battery_add(struct power_supply *battery,
-+				  struct acpi_battery_hook *hook)
-+{
-+	struct bitland_ec *ec = container_of(hook, struct bitland_ec, hook);
-+
-+	return power_supply_register_extension(battery, &bitland_ec_battery_ext,
-+					       ec->dev, ec);
-+}
-+
-+static int bitland_ec_battery_remove(struct power_supply *battery,
-+				     struct acpi_battery_hook *hook)
-+{
-+	power_supply_unregister_extension(battery, &bitland_ec_battery_ext);
-+	return 0;
-+}
-+
-+static void bitland_ec_fans_auto(struct device *dev)
-+{
-+	unsigned int ch;
-+
-+	for (ch = 0; ch < ARRAY_SIZE(bitland_ec_fan_override); ch++)
-+		if (bitland_ec_set_fan_override(ch, BITLAND_EC_FAN_OVERRIDE_AUTO))
-+			dev_warn(dev, "fan %u left at full speed\n", ch + 1);
-+}
-+
-+static void bitland_ec_fans_auto_action(void *data)
-+{
-+	bitland_ec_fans_auto(data);
-+}
-+
-+/* Read-only check that the EC answers and its fan state looks as expected. */
-+static int __init bitland_ec_check(void)
-+{
-+	unsigned int ch;
-+	long rpm;
-+	u8 val;
-+	int ret;
-+
-+	ret = bitland_ec_read(BITLAND_EC_PWM_CYCLE, &val);
-+	if (ret)
-+		return ret;
-+	if (!val)
-+		return -ENODEV;
-+
-+	for (ch = 0; ch < ARRAY_SIZE(bitland_ec_fan_rpm); ch++) {
-+		ret = bitland_ec_read_rpm(ch, &rpm);
-+		if (ret)
-+			return ret;
-+		if (rpm > BITLAND_EC_RPM_MAX)
-+			return -ENODEV;
-+	}
-+
-+	return 0;
-+}
-+
-+static int __init bitland_ec_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct device *hwmon;
-+	struct bitland_ec *ec;
-+	int ret;
-+
-+	ret = bitland_ec_check();
-+	if (ret)
-+		return dev_err_probe(dev, ret, "unexpected EC state\n");
-+
-+	ec = devm_kzalloc_obj(dev, *ec);
-+	if (!ec)
-+		return -ENOMEM;
-+
-+	ec->dev = dev;
-+	ret = devm_mutex_init(dev, &ec->mb_lock);
-+	if (ret)
-+		return ret;
-+
-+	/* Registered first so it runs after the hwmon device is gone. */
-+	ret = devm_add_action_or_reset(dev, bitland_ec_fans_auto_action, dev);
-+	if (ret)
-+		return ret;
-+
-+	hwmon = devm_hwmon_device_register_with_info(dev, "bitland_ec", ec,
-+						     &bitland_ec_chip_info, NULL);
-+	if (IS_ERR(hwmon))
-+		return PTR_ERR(hwmon);
-+	ec->hwmon = hwmon;
-+	platform_set_drvdata(pdev, ec);
-+
-+	ec->hook.name = "bitland_ec";
-+	ec->hook.add_battery = bitland_ec_battery_add;
-+	ec->hook.remove_battery = bitland_ec_battery_remove;
-+
-+	return devm_battery_hook_register(dev, &ec->hook);
-+}
-+
-+/* The firmware clears the overrides on S3; do it for every sleep state. */
-+static int bitland_ec_suspend(struct device *dev)
-+{
-+	bitland_ec_fans_auto(dev);
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(bitland_ec_pm_ops, bitland_ec_suspend, NULL);
-+
-+/* Block further fan writes, then restore the EC curve, under the hwmon lock. */
-+static void bitland_ec_shutdown(struct platform_device *pdev)
-+{
-+	struct bitland_ec *ec = platform_get_drvdata(pdev);
-+
-+	guard(hwmon_lock)(ec->hwmon);
-+	ec->shutdown = true;
-+	bitland_ec_fans_auto(&pdev->dev);
-+}
-+
-+/*
-+ * Only the firmware whose EC was analysed; GXCN50WW is the final release.
-+ * The EC firmware ships inside the BIOS update and SMBIOS reports its
-+ * release separately.
-+ */
-+static const struct dmi_system_id bitland_ec_dmi_table[] __initconst = {
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, "ThinkBook 16p G2 ACH"),
-+			DMI_EXACT_MATCH(DMI_BIOS_VERSION, "GXCN50WW"),
-+			DMI_EXACT_MATCH(DMI_EC_FIRMWARE_RELEASE, "1.50"),
-+		},
-+	},
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(dmi, bitland_ec_dmi_table);
-+
-+static struct platform_driver bitland_ec_driver = {
-+	.driver = {
-+		.name = "bitland_ec",
-+		.pm = pm_sleep_ptr(&bitland_ec_pm_ops),
-+	},
-+	.shutdown = bitland_ec_shutdown,
-+};
-+
-+static struct platform_device *bitland_ec_pdev;
-+
-+static int __init bitland_ec_init(void)
-+{
-+	if (!dmi_check_system(bitland_ec_dmi_table))
-+		return -ENODEV;
-+
-+	bitland_ec_pdev = platform_create_bundle(&bitland_ec_driver, bitland_ec_probe,
-+						 NULL, 0, NULL, 0);
-+
-+	return PTR_ERR_OR_ZERO(bitland_ec_pdev);
-+}
-+module_init(bitland_ec_init);
-+
-+static void __exit bitland_ec_exit(void)
-+{
-+	platform_device_unregister(bitland_ec_pdev);
-+	platform_driver_unregister(&bitland_ec_driver);
-+}
-+module_exit(bitland_ec_exit);
-+
-+MODULE_AUTHOR("Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>");
-+MODULE_DESCRIPTION("Bitland EC driver for the Lenovo ThinkBook 16p Gen 2");
-+MODULE_LICENSE("GPL");
+Patches 2 and 3 add a single driver, split along a hardware line
+rather than chopped into arbitrary pieces. Patch 2 is complete and
+useful on its own: it covers the liquid cooled SPC6 systems, which
+shipped first. Patch 3 adds the air cooled systems, which arrived
+later and expose a different set of CPLD attributes because they carry
+their own power supplies and fan drawers.
+
+Most of both patches is register description data, and the two sets
+are largely disjoint. Folding them together would give a single patch
+of roughly 1700 lines in which two unrelated board descriptions are
+interleaved, with nothing in the diff to indicate which attribute
+belongs to which system.
+
+Patch 3 is purely additive: it does not modify or remove a single line
+introduced by patch 2. The per SKU description struct and the
+driver_data based DMI dispatch are introduced in patch 2, so patch 3
+adds only the new register definitions, the new board description and
+the DMI entry that selects it.
+
+On the shared "mlxplat" platform device name
+============================================
+
+nvsw-host-spc6 registers its platform device as "mlxplat", the same
+name used by mlx-platform.c. This is deliberate. The mlxreg-io
+attributes are a long standing userspace ABI documented in
+Documentation/ABI/stable/sysfs-driver-mlxreg-io, and the management
+software reads them from
+/sys/devices/platform/mlxplat/mlxreg-io/hwmon/hwmon*/. Keeping the name
+keeps those paths stable across switch generations, so existing tooling
+works unchanged on SPC6.
+
+The two drivers cannot collide at runtime: each matches DMI and returns
+-ENODEV before registering anything, and their DMI tables are disjoint,
+so on any given system exactly one of them instantiates.
+If you would still rather the new driver used a distinct name, we can
+change it, but it would mean a new sysfs path and a userspace ABI break
+for the affected systems.
+
+Symbol namespace
+================
+
+The two symbols the core exports to its board drivers are exported as
+EXPORT_SYMBOL_NS_GPL() in the NVSW namespace. They are still global
+exported symbols, but a module can only use them after importing the
+namespace with MODULE_IMPORT_NS(), which modpost and the module loader
+enforce, so the dependency is explicit in each consumer.
+
+Testing
+=======
+
+Built on x86_64 against pdx86/for-next with gcc W=1 and with clang 17
+W=1 plus CONFIG_WERROR, both warning free, at every patch in the
+series. Checked with sparse v0.6.5-rc1, smatch and the coccinelle
+report mode scripts, all clean. checkpatch --strict reports
+no errors and no checks. Module linkage and the namespace import were
+verified with modpost and modinfo.
+
+Open question from the v4 review
+================================
+
+Ilpo suggested sharing one register access table between the liquid
+cooled single and four ASIC systems, with a smaller counter for the
+single ASIC ones. v5 keeps two separate tables instead, as the tables
+now differ at both ends. The reasons are in my reply to the v4 review:
+https://lore.kernel.org/platform-driver-x86/20261126160707.846923-1-fradensky@nvidia.com/
+If the shared table is still preferred, I will switch to it in v6.
+
+v4->v5
+Comments pointed out by Ilpo:
+- Make the board descriptions const. nvsw-core wrote the register map
+  into the board's platform data before registering each device, and
+  now registers each device with a local copy that carries it, so the
+  mux data and the register access, LED, fan and watchdog platform
+  data of nvsw-host-spc6 are const, as are the platform data pointers
+  in struct nvsw_core and struct nvsw_host_spc6_cfg. The tables of
+  mlxreg_core_data entries and the mux channel table stay writable, as
+  the mlxreg and mlxcpld platform data structures point to them
+  through non-const pointers, and leds-mlxreg updates its entries at
+  probe.
+- Drop the copy of the liquid cooled register access table. The
+  single and the four ASIC systems each get a static table of their
+  own instead of sharing one with a smaller counter: sizing the shared
+  part needed a multi-line macro that checkpatch reports as an error,
+  and with the numbered ASIC attributes the tables no longer differ
+  only by their last entries. The entries both systems have are
+  listed in both tables, with a comment asking to keep them in sync.
+Issues reported by a local sashiko review:
+- Copy the hotplug items and their data in nvsw-core along with the
+  hotplug platform data, as mlxreg-dpu does, since mlxreg-hotplug
+  updates them in place and a rebind would otherwise start from the
+  state of the previous instance.
+- Drop the NULL check of the I2C client before hotplug is added.
+  nvsw_core_regmap_init() already fails without a client, before the
+  devices are added, so only the interrupt of the client is checked.
+- Drop the mux device array, its size NVSW_MUX_MAX and the mux count
+  from struct nvsw_core. The core never used them; only the board's
+  mux_init and mux_exit callbacks did, so the board now keeps the mux
+  devices in its own data, and the kernel-doc of mux_init says so.
+- Start the multi-line comments of nvsw-core and of the air cooled
+  register default callbacks with /* on a line of its own, and keep
+  the SPDX tag of nvsw.h on a line of its own, as in nvsw-core.c.
+- Simplify the ABI entries of the new ASIC reset and health files to
+  say that asicN_reset resets ASIC N and asicN_health shows its health.
+- Leave the asic_reset and asic2_reset ABI entry as it was. The update
+  said that every system without asic1_reset has asic2_reset.
+- Keep asic_reset and asic_health, the existing ABI names for the same
+  bits on the other Nvidia switches, on the single ASIC systems, next
+  to asic1_reset and asic1_health.
+Additional fixes added by Felix:
+- Number the ASICs from one on all the SPC6 systems: the single ASIC
+  systems provide asic1_reset and asic1_health as well, and the four
+  ASIC system resets all its ASICs at once through the new
+  asic_reset_all instead of asic_reset.
+- Rebase onto the current pdx86/for-next, and update the ABI Date and
+  KernelVersion in patches 2 and 3 to December 2026 and 7.6, as 7.5 is
+  about to close.
+
+v3->v4
+Comments pointed out by Ilpo:
+- Stop fanning the matched board description out into module scope.
+  The per SKU data is held in struct nvsw_host_spc6_cfg and reached
+  through the driver_data of the DMI entry, so nvsw_host_init() now
+  matches with dmi_first_match(), hands that description to the
+  platform device as its platform data, and the probe path reads it
+  back from there. A single pointer is carried over instead of ten
+  copies, and the DMI match callback is gone with them.
+- Keep the mux parent adapter and the mux client out of module scope
+  too. The client lives in struct nvsw_core, which is already the
+  drvdata, and the adapter is reached through client->adapter where
+  it has to be released. Together with the above this removes every
+  module scope pointer in nvsw-host-spc6 except the platform device
+  itself, and with them the NULL stores on the error paths that the
+  v2 review had already flagged. The board tables remain static.
+- Update the ABI Date and KernelVersion in patches 2 and 3, as 7.4
+  was missed. They now read November 2026 and 7.5.
+Issues reported by a local sashiko review:
+- Correct the patch 1 commit message, which said the core implements
+  the I2C mux topology. The core only runs the board's mux_init and
+  mux_exit callbacks, and the message and kernel-doc now say so.
+- Stop calling set_reg_default from nvsw_core_exit(). It only wrote
+  the probe-time defaults again, so the callback now runs once, from
+  nvsw_core_init().
+- Drop the nvsw.h definitions that no driver in the series uses,
+  among them CURRENT_TEMP_RO and SWITCH_IC_QTY, which were missing
+  from nvsw_readable_reg(), NVSW_REG_MIN, NVSW_NR_NONE and 37 masks.
+- Drop the unused ASIC2 to ASIC4 health, event and mask registers,
+  which on SPC6 hold thermal and VR signals rather than ASIC health,
+  and say in a comment that 0x2550 packs the health of all four ASICs.
+- Drop nvsw_volatile_reg(). With no register cache since v3 it was
+  never consulted, and it listed every readable register, so a cache
+  would have had nothing to hold either. Behaviour is unchanged.
+- Stop setting .platform_data on the mux I2C board info in patch 2.
+  i2c-mux-mlxcpld is a platform driver and takes its data from the mux
+  platform devices, so nothing read it. The board info is now const.
+- Update the existing asic_reset and asic2_reset ABI entry. On systems
+  which provide asic1_reset to asic4_reset, asic_reset resets all the
+  ASICs at once and the others reset one each.
+- Stop creating 32 attributes over reserved bits, or over CPLDs that
+  are not fitted, on the single ASIC liquid cooled systems. They now
+  sit in a table of their own, appended at init to a copy of the
+  common table for the four ASIC system.
+- Drop the unused linux/i2c-mux.h include from nvsw-host-spc6.
+- Add only the registers patch 3 uses to the nvsw-core register map.
+  Thirteen registers, among them the power supply alarm group and
+  TACHO13 to TACHO20, were made accessible with nothing using them.
+- Restore the CPLD fan fault override when the air cooled driver is
+  removed or fails to probe, through a new restore_reg_default core
+  callback paired with set_reg_default. It was cleared at probe and
+  never set again, leaving the fans without fault handling.
+- Correct the patch 3 commit message, which said mlx-platform clears
+  the same override. mlx-platform writes a different register, and the
+  override bit, bit 0 of 0x252e, exists only on the air cooled CPLD.
+  The NVSW_FAN_CONTROL_EN_MASK definition now says so.
+- Correct the patch 1 commit message and the cover letter, which said
+  the NVSW namespace keeps the core's exports out of the global symbol
+  table. They are still global symbols, and the namespace only makes
+  each user import it with MODULE_IMPORT_NS().
+- Shorten the patch 2 commit message on the per SKU description, and
+  describe the host I2C topology the probe relies on, with the CPLD on
+  bus 2 and the deferral until host bus 3 exists.
+- Report the bus 3 deferral in nvsw-host-spc6 with dev_err_probe(),
+  and say in the patch 2 commit message that the fixed bus numbers
+  rely on the host I2C controller driver registering first.
+- Say in the patch 3 ABI that a write to the psu and fan event files
+  reaches every bit of the register, clearing the bits written as 0
+  and leaving those written as 1 unchanged.
+- Make NVSW_CORE depend on I2C, which REGMAP_I2C and the core itself
+  require, rather than relying on every selecting driver to depend
+  on it.
+- Keep the aggregation registers and the event and mask registers of
+  every status register in the nvsw-core register map when dropping
+  the unused registers, since mlxreg-hotplug programs them at probe
+  and would otherwise fail on any board that describes hotplug items.
+Additional fixes added by Felix:
+- Make the ASIC reset attributes write only in patches 2 and 3, as
+  asic_reset and asic2_reset are in mlx-platform and in the ABI. They
+  were exposed with mode 0644.
+- Drop the HI187 SKU, an intermediate system that will not be
+  manufactured.
+- Drop the 69 registers that no driver in the series uses from
+  nvsw.h and from the nvsw-core register map, which now holds only
+  the registers the SPC6 driver accesses and those mlxreg-hotplug
+  programs for its status registers.
+- Drop the cpu_mctp_ready attribute and its ABI entry from both
+  tables, as the CPLD signal will be removed in future CPLD releases.
+- Drop asic_pg_fail from the air cooled table, which the liquid
+  cooled table does not have either.
+Other:
+- Rebase onto the current platform-drivers-x86 for-next.
+
+On the one finding sashiko.dev reported against v3, the fan drawer
+LEDs that patch 3 describes: it is valid, and it is now fixed, in the
+LED tree rather than here. The capability register of these systems
+reports a count of the fan drawers present rather than a bitmap, so
+the LED entries carry a slot index and leave the capability bit at
+zero, which mlxreg_led_config() did not understand. The same
+description style is used by mlxplat_mlxcpld_xdr_led_data in
+mlx-platform.c, which has been losing all twenty of its fan LEDs
+since the table was introduced in v6.16, so the gap belongs to
+leds-mlxreg. Lee has applied the fix, commit 68a2bfdf7b4d ("leds:
+mlxreg: Fix missing fan LEDs on systems reporting a unit count"),
+currently in for-leds-next and so queued for the same merge window as
+this series. There is no build or apply dependency between the two
+and the LED table here is unchanged.
+
+v2->v3
+Comments pointed out by Ilpo:
+- Return directly from nvsw_core_init() when
+  nvsw_core_mux_topology_init() fails, instead of jumping to a label
+  that only does a return.
+Issues reported by the sashiko.dev review, which Ilpo asked us to
+check:
+- Fix the shift for asic2_health..asic4_health. The four ASIC health
+  fields share one register, two bits each, but all four entries
+  carried .bit = 1, so only asic_health was right aligned and the
+  other three reported their field still shifted up. Set .bit to the
+  one based position of each mask's least significant bit.
+- Drop nvsw_core_reg_def and the register cache configuration that
+  went with it. The review pointed out that the array was unsorted
+  and that its entries never reached the hardware. Neither register
+  is relevant on SPC6, so the array is removed rather than sorted,
+  which leaves the cache with nothing to hold. This also drops
+  linux/bits.h from nvsw-core.c, whose only user there was the
+  GENMASK in that array. The one default SPC6 does need is written by
+  the board driver instead, see patch 3.
+- Make pdb1_pwr_status..pdb4_pwr_status read only. They were exposed
+  with mode 0644 over a register that is not in nvsw_writeable_reg(),
+  so a write returned -EIO. The ABI documentation is updated to match.
+- Correct the mode of the air cooled pwr_cycle attribute, which was
+  0244 instead of 0200.
+- Fix the documented polarity of fan_status and psu_status. The CPLD
+  reports fan drawer and power supply presence active low, so bit
+  value 0 means present. For fan_status that is what
+  mlxreg_fan_read() already assumes when it reads the same register
+  through .reg_prsnt, so only the ABI text was wrong. psu_status
+  shares a description block with psu_ac_status and psu_dc_status,
+  which are active high, so the polarity is now stated per attribute.
+- Drop the claim that the air cooled system exposes power supply
+  alarm indications from the patch 3 commit message, since no
+  attribute is described over the alarm registers.
+Additional fixes added by Felix:
+- Describe jtag_enable as the single bit it is. It was given a two bit
+  mask, but only the lower bit is defined in the CPLD register map, so
+  values 2 and 3 were accepted and wrote a reserved bit.
+- Drop the aux_pwr_cycle attribute from the air cooled table, as it is
+  not supported on systems with power supply units.
+- Drop the shutdown_unlock attribute. It was described over bit 5 of
+  the general purpose register, which the CPLD register map lists as
+  reserved. Thermal shutdown unlock is handled by the BMC on SPC6, so
+  the attribute is removed rather than moved to the right bit.
+- Clear the CPLD fan fault override enable bit on air cooled systems,
+  so that the fan speed is left to the software. This is done from the
+  board driver through the set_reg_default callback, which until now
+  had no user.
+- Drop NVSW_REG_FU_CAP_OFFSET from nvsw_writeable_reg(). It is read
+  only in hardware and the only attribute over it is 0444, so the
+  entry could never be reached. Found by checking every register in
+  nvsw_writeable_reg() against the CPLD register map; it is the only
+  mismatch.
+- Rename the last remaining *_fail label in nvsw-core to err_*, for
+  consistency with the rest of the file.
+
+v1->v2
+Comments pointed out by Ilpo:
+- Add the direct includes for the macros the two drivers use rather
+  than relying on them arriving transitively: linux/array_size.h for
+  ARRAY_SIZE, linux/bits.h for BIT and GENMASK, linux/err.h for IS_ERR
+  and PTR_ERR and linux/dev_printk.h for the dev_*() helpers, plus
+  linux/export.h and linux/types.h in the core.
+- Remove the redundant NULL assignments from the error paths. The
+  registration helpers now return into a local variable, so a struct
+  nvsw_core field is only ever assigned a valid pointer and never an
+  ERR_PTR, which is what the NULL stores were papering over. 19 of the
+  23 assignments are gone; the 4 that remain are on the two module
+  scope pointers in nvsw-host-spc6, which outlive a failed probe.
+- Rework the rollback in nvsw_core_platform_init() and
+  nvsw_host_spc6_mux_topology_init() to be positional, and drop the
+  defensive pointer tests from the matching exit paths, which can no
+  longer see a partially initialised state.
+Additional fixes added by Felix:
+- Sort the include blocks in both drivers.
+Link to v1: https://lore.kernel.org/platform-driver-x86/20261008061704.794379-1-fradensky@nvidia.com/
+Link to v2: https://lore.kernel.org/platform-driver-x86/20261018101156.699575-1-fradensky@nvidia.com/
+Link to v3: https://lore.kernel.org/platform-driver-x86/20261020172756.4160946-1-fradensky@nvidia.com/
+Link to v4: https://lore.kernel.org/platform-driver-x86/20261125184633.2825486-1-fradensky@nvidia.com/
+
+Felix Radensky (3):
+  platform/mellanox: nvsw-core: Add core driver for Nvidia switches
+  platform/mellanox: nvsw-host-spc6: Add driver for Nvidia SPC6 switches
+  platform/mellanox: nvsw-host-spc6: Add support for SPC6 air cooled
+    switches
+
+ .../ABI/stable/sysfs-driver-mlxreg-io         |  202 ++
+ drivers/platform/mellanox/Kconfig             |   20 +
+ drivers/platform/mellanox/Makefile            |    2 +
+ drivers/platform/mellanox/nvsw-core.c         |  428 ++++
+ drivers/platform/mellanox/nvsw-host-spc6.c    | 1789 +++++++++++++++++
+ drivers/platform/mellanox/nvsw.h              |  203 ++
+ 6 files changed, 2644 insertions(+)
+ create mode 100644 drivers/platform/mellanox/nvsw-core.c
+ create mode 100644 drivers/platform/mellanox/nvsw-host-spc6.c
+ create mode 100644 drivers/platform/mellanox/nvsw.h
+
+
+base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
 -- 
-2.56.1
+2.34.1
 
