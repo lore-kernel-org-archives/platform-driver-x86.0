@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253792;
-	b=AF4i/ShOvqVKxCQi/ovLnlD6JvoZKWVT7E8erP56UYUTjt60exY2FX6rUD0LNyoBpNaI
-	 bqK0oYRz622/vYdjBsmptS7Ty5F8tZprcOsK/PqQuaC2tL64dtPpQviVA/p0aK3BwAFp5
-	 G+Lms7bMHaT+jP21fV8K1zjUVqxB6QixRM2EAIGN+VUDXzgrvPp/pwsSgBYFMlmQRB5DN
-	 fhXyZ0YP0HL7C1F1Tmt8qL/7896yddhR3PhvqgRTE+KlL34mZCou2dS7frFxFzoKoF/Vw
-	 qLzUqOw0RU3QQhGc6tej0vq9enFVnEQ6qEYe1yc+z2l/zbuBpJtFIuc3BZDACI8yW6g==
+	t=1797253840;
+	b=A6bcwqsuMYuD4M1bwvuuj15O1zMMu2JCAVMq4pDWC/Z1fQz0Ndgj1R+cV4XcwAmAiYaS
+	 aRT6iQd0jLwJ2PYke0xQR+vbobmEzFrmTiHkiXIvh4vxC4Gfk07dI5VbLZ8aTCq+0N1Fp
+	 qPcXsfjYTbfqs2O1yL0R8Cn4GOj7PZP7AeudomhA0EXTBtwG4Ui6F70JBboU8/RQ67Epc
+	 +VP2VYUZggS9o6N4HqLsksDmSObz2dEd23UQI04EnNRHV1GYxBzu+rH/lVmSpEyC8oLYp
+	 ddnfluj6AmipsHDcKy2v7m5+cW3hPwLVkqIgOU50coU8rtJeYvN9oAYcJUC6fOHHf1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253840;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=iKz21DA8dCJObchdCtYvrM5EW2V0CMmTG0psmUrIbuE=;
-	b=Xbru1Dy+RwHgiyTSziDUcxcdGPuhR4kWrkcQQqcJ5EDZJcEWTET6Kay+lFW2B70g3TxC
-	 6A1HnLRKrGAqwRsDhBXmNqrQ6gZy2bqr1wqDT18GjAj+FUHV8uTbUQk6qIY2+wOC5ULmm
-	 ltM5cZT8VpaqczFbHwK1xqAnYhotKBl5ga9/evIMcGpyXVS4lWvk57gmc03W3z0nERRXH
-	 BLxjuWW52XNo3iW3SqLXJGN5Zh/FiSRYrUUnq0ypJlJv9DlBSi3Af8GtuXvKFs9HuOOqd
-	 53sd7Erb6Wfex+FfucuUEMmllW8B43RZh0TMj4vwfELKYBw0ZmxRz8S2myegJt0JZFg==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=RZY83YWEsR00sPwwWGIRnDqSnCvmz6Zqbi6khJg+m/g=;
+	b=DyNlfi7IrrTXqTkj5s2oaMC7F7NU0E8b9jVgP/tEGbZo6MZfIqPaUC/zuRudrU13NCrb
+	 JTyc/jdroA+zzuqzDYUiVqYPvEHSNHbJ8o58A03w5GVQLQFJYFJH6n93HvHCEo/mX7zk6
+	 p3j8/tz/vtr7Dc33D8KE2IPEJhaL1HdqbzwlyhmQsu7lJmUUdhhyodNmVvbs7+KO55KTB
+	 KKxrW7uO3AR1nP55smDMyQ/hm+0Jacw9LPUhEgFVukZRDAzr7dHLxRxisJPiWKCcB23RD
+	 lya87gutFN7sJ4zSnqU5mlmNkPmtTcPn72AfPgFHLnEypiTLMX8EneqviOwvPOsw1Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WFd6A31I;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GC4evWDb;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25B1606A31D;
-	Mon, 14 Dec 2026 13:09:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F25B1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03711606A329;
+	Mon, 14 Dec 2026 13:10:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03711606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WFd6A31I
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GC4evWDb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797253792; x=1828789792;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=iKz21DA8dCJObchdCtYvrM5EW2V0CMmTG0psmUrIbuE=;
-  b=WFd6A31IaJeZeAJJ/pLjPEsrPLITWnP2mYLDGRQNOr2LzXgZk5f1iCK1
-   pWsEe9yo4DTG83t7jqwZGjE+Xgu92bNWMni9F6DRGmIodCpWBHpLVR10E
-   b88zXswkSoatSUg+/uQ+HAidsCdiGP7viDWcixMevYM8yew2FU025y9Nv
-   WaU5glkRZ08kvUAK6JhBCfamGDKyIz49IhkSfxnJYWuTSpa3amQVGgc0d
-   5GmdHHhNQ190Xk75UL2la/0ehfictZDPXKVRkvBY1AUzEaUR5iUlrDV9k
-   ubuBVbMj7vJWVE0uehW3qV8SWvJg4I3oCzEo0Bg7HqeRLN8mXbMyRCrHH
-   Q==;
-X-CSE-ConnectionGUID: 0/wdb4UXTp+7xM3HZ9JLVQ==
-X-CSE-MsgGUID: J73EaIEERtyW8wW1Vwcf4Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6392874"
+  t=1797253840; x=1828789840;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=RZY83YWEsR00sPwwWGIRnDqSnCvmz6Zqbi6khJg+m/g=;
+  b=GC4evWDbfGmqfxInKb27p2rThrCfBEs5ChPFuPcNYYQuEmB6IYZLv2Cq
+   o5CL1FM+mXHpQz9W5WLuMmEnkdjCbcbV8pj6JOKdBYn/DtE3Mqrd9mxCE
+   wKfEjDrScBu8ok/yQ2Sfppn2NLZ7UFsB0xnIrldjdu2npgqoMRoPszJ+4
+   O3jb3P7zUqDDt3Io5srHtBEyBMSTkKkmlmm6tSjJYe1tGTVLxsq55vGGl
+   C2Bc86jWJ/72WIsXSPjljxMYYr3iU1gt73+BZVsYlkemTx2nlfiSGP77U
+   gve2+//FTYLba9PyiLF3GSFGgnf/lQk0sCIWFel6AaqfqprOeNinmCUwV
+   w==;
+X-CSE-ConnectionGUID: 9cjyo+R1RqOF1pPyLn7kvA==
+X-CSE-MsgGUID: pIeYJwi8SXGKkmuLSwtUnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6289990"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6392874"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:09:52 -0800
-X-CSE-ConnectionGUID: kLvOoivlRnqq1yCxxPPPaw==
-X-CSE-MsgGUID: 5IlJLEpqSIGCjEvcWXMZOg==
+   d="scan'208";a="6289990"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:10:40 -0800
+X-CSE-ConnectionGUID: HJLDx2lDQ56QJzARKxZp6g==
+X-CSE-MsgGUID: 64vVFvb5SUezwDXCJfk7fQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16836971"
+   d="scan'208";a="16395966"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:09:48 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:10:37 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Hans de Goede <hansg@kernel.org>, Hyunjung Ko <hj351016@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261116122001.3096223-1-hj351016@gmail.com>
-References: <20261116122001.3096223-1-hj351016@gmail.com>
-Subject: Re: [PATCH v3] platform/x86:
- lenovo-yoga-tab2-pro-1380-fastcharger: cancel work on teardown
-Message-Id: <179725378344.11961.8601169788727739000.b4-ty@b4>
-Date: Mon, 14 Dec 2026 15:09:43 +0200
+Date: Mon, 14 Dec 2026 15:10:32 +0200 (EET)
+To: Ahmed Yaseen <yaseen@ghoul.dev>
+cc: Hans de Goede <hansg@kernel.org>, 
+    Corentin Chary <corentin.chary@gmail.com>, 
+    "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
+    Mario Limonciello <mario.limonciello@amd.com>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 1/2] platform/x86: asus-armoury: fix sysfs_notify() of
+ grouped attributes
+In-Reply-To: <20260828111232.74443-2-yaseen@ghoul.dev>
+Message-ID: <46194f51-6252-f20b-ad5e-b4aafab4d6b8@linux.intel.com>
+References: <20260828111232.74443-1-yaseen@ghoul.dev> <20260828111232.74443-2-yaseen@ghoul.dev>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -82,35 +82,174 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=US-ASCII
 
-On Mon, 16 Nov 2026 21:20:01 +0900, Hyunjung Ko wrote:
+On Fri, 28 Aug 2026, Ahmed Yaseen wrote:
 
-> fc->work is scheduled from the extcon notifier callback
-> yt2_1380_fc_extcon_evt() (and once from probe), but it is never cancelled.
-> The containing struct yt2_1380_fc and the extcon notifier are both
-> device-managed on the serdev device, and the serdev driver has no
-> ->remove callback, so teardown happens entirely via devres unwinding
-> when yt2_1380_fc_pdev_remove() calls serdev_device_remove().
+> The store handlers call sysfs_notify(kobj, NULL, attr->attr.name), but
+> kobj is the "attributes" directory and the name is always
+> "current_value". Named groups get no kobject of their own, so the
+> lookup finds nothing and the notify quietly does nothing: a poll() on
+> <attribute>/current_value never wakes up.
 > 
-> [...]
+> Pass the group name down so the notify resolves
+> attributes/<group>/current_value. armoury_attr_uint_store() takes a new
+> fsname argument, threaded through __WMI_STORE_INT() and
+> __ROG_TUNABLE_RW(); the hand-written stores pass their own group names.
+> 
+> Fixes: f99eb098090e ("platform/x86: asus-armoury: move existing tunings to asus-armoury module")
+> Signed-off-by: Ahmed Yaseen <yaseen@ghoul.dev>
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
-
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
-
-The list of commits applied:
-[1/1] platform/x86: lenovo-yoga-tab2-pro-1380-fastcharger: cancel work on teardown
-      commit: 713a34594e22c8078d64dd9267c5577eacb30fd5
+Can you rebase this series.
 
 --
  i.
 
+> ---
+>  drivers/platform/x86/asus-armoury.c | 15 ++++++++-------
+>  drivers/platform/x86/asus-armoury.h | 16 +++++++++-------
+>  2 files changed, 17 insertions(+), 14 deletions(-)
+> 
+> diff --git a/drivers/platform/x86/asus-armoury.c b/drivers/platform/x86/asus-armoury.c
+> index 93d9665717af..8e85fb08bd59 100644
+> --- a/drivers/platform/x86/asus-armoury.c
+> +++ b/drivers/platform/x86/asus-armoury.c
+> @@ -295,7 +295,7 @@ static int armoury_attr_enum_list(char *buf, size_t enum_values)
+>  
+>  ssize_t armoury_attr_uint_store(struct kobject *kobj, struct kobj_attribute *attr,
+>  				const char *buf, size_t count, u32 min, u32 max,
+> -				u32 *store_value, u32 wmi_dev)
+> +				u32 *store_value, u32 wmi_dev, const char *fsname)
+>  {
+>  	u32 value;
+>  	int err;
+> @@ -313,7 +313,7 @@ ssize_t armoury_attr_uint_store(struct kobject *kobj, struct kobj_attribute *att
+>  
+>  	if (store_value != NULL)
+>  		*store_value = value;
+> -	sysfs_notify(kobj, NULL, attr->attr.name);
+> +	sysfs_notify(kobj, fsname, attr->attr.name);
+>  
+>  	if (asus_bios_requires_reboot(attr))
+>  		asus_set_reboot_and_signal_event();
+> @@ -443,7 +443,8 @@ static ssize_t mini_led_mode_current_value_store(struct kobject *kobj,
+>  
+>  	return armoury_attr_uint_store(kobj, attr, mapped_value, count, 0,
+>  				       mini_led_mode_map[mode], NULL,
+> -				       asus_armoury.mini_led_dev_id);
+> +				       asus_armoury.mini_led_dev_id,
+> +				       "mini_led_mode");
+>  }
+>  
+>  static ssize_t mini_led_mode_possible_values_show(struct kobject *kobj,
+> @@ -496,7 +497,7 @@ static ssize_t gpu_mux_mode_current_value_store(struct kobject *kobj,
+>  	if (err)
+>  		return err;
+>  
+> -	sysfs_notify(kobj, NULL, attr->attr.name);
+> +	sysfs_notify(kobj, "gpu_mux_mode", attr->attr.name);
+>  	asus_set_reboot_and_signal_event();
+>  
+>  	return count;
+> @@ -531,7 +532,7 @@ static ssize_t dgpu_disable_current_value_store(struct kobject *kobj,
+>  			return err;
+>  	}
+>  
+> -	sysfs_notify(kobj, NULL, attr->attr.name);
+> +	sysfs_notify(kobj, "dgpu_disable", attr->attr.name);
+>  
+>  	return count;
+>  }
+> @@ -653,7 +654,7 @@ static ssize_t egpu_enable_current_value_store(struct kobject *kobj, struct kobj
+>  	 */
+>  	armoury_pci_rescan();
+>  
+> -	sysfs_notify(kobj, NULL, attr->attr.name);
+> +	sysfs_notify(kobj, "egpu_enable", attr->attr.name);
+>  
+>  	return count;
+>  }
+> @@ -747,7 +748,7 @@ static ssize_t apu_mem_current_value_store(struct kobject *kobj, struct kobj_att
+>  	}
+>  
+>  	pr_info("APU memory changed to %uGB, reboot required\n", requested + 1);
+> -	sysfs_notify(kobj, NULL, attr->attr.name);
+> +	sysfs_notify(kobj, "apu_mem", attr->attr.name);
+>  
+>  	asus_set_reboot_and_signal_event();
+>  
+> diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+> index afcb517dc5bf..f55dc2a5ccc0 100644
+> --- a/drivers/platform/x86/asus-armoury.h
+> +++ b/drivers/platform/x86/asus-armoury.h
+> @@ -25,6 +25,7 @@
+>   * @max: Maximum accepted value. Above this returns -EINVAL.
+>   * @store_value: Pointer to where the parsed value should be stored.
+>   * @wmi_dev: The WMI function ID to use.
+> + * @fsname: The name of the attribute's group directory, for sysfs_notify().
+>   *
+>   * This function is intended to be generic so it can be called from any "_store"
+>   * attribute which works only with integers.
+> @@ -40,7 +41,7 @@
+>   */
+>  ssize_t armoury_attr_uint_store(struct kobject *kobj, struct kobj_attribute *attr,
+>  				const char *buf, size_t count, u32 min, u32 max,
+> -				u32 *store_value, u32 wmi_dev);
+> +				u32 *store_value, u32 wmi_dev, const char *fsname);
+>  
+>  /**
+>   * armoury_attr_uint_show() - Receive an uint from a WMI method.
+> @@ -72,13 +73,13 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
+>  #define __ASUS_ATTR_RW(_func, _name) \
+>  	__ATTR(_name, 0644, _func##_##_name##_show, _func##_##_name##_store)
+>  
+> -#define __WMI_STORE_INT(_attr, _min, _max, _wmi)				\
+> +#define __WMI_STORE_INT(_attr, _min, _max, _wmi, _fsname)			\
+>  	static ssize_t _attr##_store(struct kobject *kobj,			\
+>  				     struct kobj_attribute *attr,		\
+>  				     const char *buf, size_t count)		\
+>  	{									\
+>  		return armoury_attr_uint_store(kobj, attr, buf, count, _min,	\
+> -					_max, NULL, _wmi);			\
+> +					_max, NULL, _wmi, _fsname);		\
+>  	}
+>  
+>  #define ASUS_WMI_SHOW_INT(_attr, _wmi)						\
+> @@ -121,7 +122,8 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
+>  
+>  #define __ATTR_RW_INT_GROUP_ENUM(_attrname, _minv, _maxv, _wmi, _fsname,\
+>  				 _possible, _dispname)			\
+> -	__WMI_STORE_INT(_attrname##_current_value, _minv, _maxv, _wmi);	\
+> +	__WMI_STORE_INT(_attrname##_current_value, _minv, _maxv, _wmi,	\
+> +			_fsname);					\
+>  	ASUS_WMI_SHOW_INT(_attrname##_current_value, _wmi);	\
+>  	static struct kobj_attribute attr_##_attrname##_current_value =	\
+>  		__ASUS_ATTR_RW(_attrname, current_value);		\
+> @@ -251,7 +253,7 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
+>  	static struct kobj_attribute attr_##_attrname##_default_value =		\
+>  		__ASUS_ATTR_RO(_attrname, default_value)
+>  
+> -#define __ROG_TUNABLE_RW(_attr, _wmi)						\
+> +#define __ROG_TUNABLE_RW(_attr, _wmi, _fsname)					\
+>  	static ssize_t _attr##_current_value_store(				\
+>  		struct kobject *kobj, struct kobj_attribute *attr,		\
+>  		const char *buf, size_t count)					\
+> @@ -268,7 +270,7 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
+>  		return armoury_attr_uint_store(kobj, attr, buf, count,		\
+>  				       tunables->power_limits->_attr##_min,	\
+>  				       tunables->power_limits->_attr##_max,	\
+> -				       &tunables->_attr, _wmi);			\
+> +				       &tunables->_attr, _wmi, _fsname);	\
+>  	}									\
+>  	static ssize_t _attr##_current_value_show(				\
+>  		struct kobject *kobj, struct kobj_attribute *attr, char *buf)	\
+> @@ -284,7 +286,7 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
+>  		__ASUS_ATTR_RW(_attr, current_value)
+>  
+>  #define ASUS_ATTR_GROUP_ROG_TUNABLE(_attrname, _fsname, _wmi, _dispname)	\
+> -	__ROG_TUNABLE_RW(_attrname, _wmi);				\
+> +	__ROG_TUNABLE_RW(_attrname, _wmi, _fsname);			\
+>  	__ROG_TUNABLE_SHOW_DEFAULT(_attrname);				\
+>  	__ROG_TUNABLE_SHOW(min_value, _attrname, _attrname##_min);	\
+>  	__ROG_TUNABLE_SHOW(max_value, _attrname, _attrname##_max);	\
+> 
