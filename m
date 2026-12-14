@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261874;
-	b=n5+SU61Gu9PUQ+b0MY7pILCoDA1x9K0w9SjrmYcPfOV37+LzGDO2iNe/zkgU0p6kDAEX
-	 uQaYOQsIQSs13/E/adUUv/4dQUrV5TnlM7yQY2O7WEAx8q3gjynrCxPZhaA1DPg6J2MUO
-	 +/p+6PTbSe22hJ3TPuE6oKLd9xTPiQgSoOvsz8gQLQBrl9kSF1LXozpTA2rHuCIHuRIsf
-	 91FVG83CQdyIo7wdQB4cxTKCVdcfRz3ux7+dTiYSppvzgCP9wwvP0169G/dNs83zpIKbM
-	 wSFso6p5bql84oNwTIwKr9EVLZfZlhX9ipYeP7POxpeH9jM3ohFYfqZcWvratlKP1MA==
+	t=1797262195;
+	b=BXIBjq8oJSFYAosWQYSst/GvBZYKyJgOW0ALIN2Uqd0GLdLJfn8mLsiX7z3casxdHYvv
+	 mzADP4wesKq2nRU6d3sN8otcCd9xJ4wi0JSeVzskL3NcTZ7Cw1J6PkNGSvUZvY+q6YPyq
+	 9fV5Kqq7z35koO5VGW97f4TjUMFnyRqann5kDCvPzNwUIhy1CHxPq8p43U70wszLG6D5A
+	 sIDPBjxGdlwEIH/Lmf8EWkPPgXiVR6/UdTZUPwj9QbPZfeMGt1MyIlQMWDTbeMa1UnGvr
+	 /fCOGhrBA+H0cszhub4v38o15wZnHggxum9XB6NtofWrIO+5qqoMKPkXiaawzPGpCoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262195;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
 	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=PmQq+1v+lXJE0wC288q4hXahqplzdKMIoQ2+KC7rHBc=;
-	b=IGZ/NwMQUYlwQ/GQsdQGo1otprawLaEDVcqhHc5lD7x4zdJ5AcfXxLPRP5r4OC2fKfKZ
-	 kTftqzhTOhMqNyog+hhZS+x3yEZfHSq5n7QtWmul5+wgGrVDHos/jdv8LfjVqb3GKRyLv
-	 c54abPB/spnRnpRBRp8RaZEavPkWVZiA1g7zreVVZ1uAqHEx3AilJPfRowrkQb8MxXKI8
-	 g7tt74CRLjKFW+npn5bJDejqOJalbnH08Mm6i+Z1ClkaIUdatowM1DZtThdinYR5SuKCv
-	 ASoLlt1u2s63G49Uu5CMF8DcINQrj9n14lvatE8yuhbPeZFCuM0I17QLJc6JYCGbp1w==
+	bh=l5REYBr3X0CbbcifBbTrxQCrdGxrlZDo0rX1H8qimeM=;
+	b=szqq5l8MZCj4uEz+vHHA9IBekOtsIOf5ANXkv5CNNBZbhIR/h6189yCaaeKM1inLFHH0
+	 VMGkiqqDMnIJi8rCLCLNxAc8aDU0C8B51qPoe1p+9T4dY3clanx8lrDOsQ38YzHRqVBTm
+	 VB8PRbgGih3cpDICCwAJ6MsTumYUsUFWsye+nK9FhXVtmp5AJ491ErjVUn9SqH0t7wlJD
+	 s3ouFl7FoQRkmO2kD+mpmBpQCKm24hzedHf141YfmzuAzsmOnUgEvWP6dElbje9/9RbK3
+	 t+CNXygGy7wD5fQ/roJJUVVloMvgxwkiauzMtKYE21blmZfdcTsk7KYR1fiQSZ6Mmag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R9qdRlrl;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5qAdFKy;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19369606A31D
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 15:24:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19369606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B314F606A6AC;
+	Mon, 14 Dec 2026 15:29:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B314F606A6AC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R9qdRlrl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5qAdFKy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797261874; x=1828797874;
+  t=1797262195; x=1828798195;
   h=from:date:to:cc:subject:in-reply-to:message-id:
    references:mime-version;
-  bh=8qwhThWQOF0gkBCRhS3DKkndIPn8klJfPa9fvw0eU0c=;
-  b=R9qdRlrl/RLISgxaKHS3fQKTevw9QUnUDLw6inwQpOYqwRBrN9Sa2UzW
-   iwe5G+sbbr43txDp2s2nybwBHHOWG6eYy7TA1YqSyvxJQdbqyTMmw4ein
-   EuJIvCHJwm0iQRtYKLU0y8tZKxfrRgrCKvwr5ABEDajHaXDb9BGWh7A0+
-   KIt/7Liy/Mh6sCQzvjgqY8sZ6e5ulzphjKeYPBUUpSLdz6wYB5I89ABLR
-   zKaLDENpGwo3+j7vJJc4VukQjpt6h5VBGYI4E3f8QjZpXJqGeCEyu4bfk
-   5HxNVoEHTzJwpoOsvpkGXHCiCl+/ZbDHiosmmtuRVP+zr5Gx9r6P4C5Bu
+  bh=l5REYBr3X0CbbcifBbTrxQCrdGxrlZDo0rX1H8qimeM=;
+  b=P5qAdFKy9BWvqyM5GU3lkEaqTZdsxvqvN9GZmfJOtazJ8rMn4zfqZ8tM
+   IoRwg7RNiE373OfHGKZsdiGuDpPU6RtTqJ5HYF72qVWalg804SORGlzYD
+   euq2fDry8lW1kuYmG4GS1GzrZgVPtZgV/ZdfeP0drMIAXoAzgaXkAfgJe
+   A8/YCMON8u6dHa0Vg1qlt0ngiIeZJvii90XZ76rPKTdtOxgX3CB8zhCJa
+   zui4HNtXJsCfpGN+huSdmnqNiLP/ZawBhu6RD315pKiCwBzkqwd0Z5Ann
+   45hOYJ29WMhvK3KdEd90ovtO/Mk5B2AiPzSJoWNjhbp1zVHyDmR6ba3JS
    A==;
-X-CSE-ConnectionGUID: RF4qNuvnRb+XwpY6GdjGHg==
-X-CSE-MsgGUID: wumNVGkHSMOM1gpiIBAW5A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="132502"
+X-CSE-ConnectionGUID: 6bSMpXjSR+OiKVXRMhsFQQ==
+X-CSE-MsgGUID: 1aXp37rWSrOv4T7RR2SIHg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6179247"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="132502"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:24:33 -0800
-X-CSE-ConnectionGUID: kDTiY0wnRHu9WaUVxeFCxA==
-X-CSE-MsgGUID: 8pu762acTgiV8Ms7lDTL0g==
+   d="scan'208";a="6179247"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:29:54 -0800
+X-CSE-ConnectionGUID: GeFKjDkGSUuWoynh4v6VYg==
+X-CSE-MsgGUID: QbOOp0YXQJGCu9hRa8oVFQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16603293"
+   d="scan'208";a="16583838"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:24:31 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:29:51 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 14 Dec 2026 17:24:28 +0200 (EET)
-To: Do Yun Kim <dykim04162q@gmail.com>
-cc: matan@svgalib.org, platform-driver-x86@vger.kernel.org, 
-    Hans de Goede <hansg@kernel.org>
-Subject: Re: [PATCH] platform/x86: lg-laptop: Advertise platform_profile
- interface
-In-Reply-To: <20261128123235.77998-1-dykim04162Q@gmail.com>
-Message-ID: <22e3eeb8-2aef-003b-83d8-83738faf6015@linux.intel.com>
-References: <20261128123235.77998-1-dykim04162Q@gmail.com>
+Date: Mon, 14 Dec 2026 17:29:47 +0200 (EET)
+To: YoungJoon Lee <getfeus@gmail.com>
+cc: mitltlatltl@gmail.com, Hans de Goede <hansg@kernel.org>, 
+    bryan.odonoghue@linaro.org, platform-driver-x86@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2 0/2] platform: arm64: huawei-gaokun-ec: Fix short
+ transfers and PAN ACK masks
+In-Reply-To: <CA+m4KrDv0-69kXyM-q3kK1O3dnbadWwDH=s+yH_7uEvVJsj2ow@mail.gmail.com>
+Message-ID: <8c71e397-afee-2c84-28b5-0efe54a51813@linux.intel.com>
+References: <CA+m4KrDv0-69kXyM-q3kK1O3dnbadWwDH=s+yH_7uEvVJsj2ow@mail.gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -81,257 +82,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Sat, 28 Nov 2026, Do Yun Kim wrote:
+On Sat, 28 Nov 2026, YoungJoon Lee wrote:
 
-> Create a platform_profile device and wire it to the ACPI calls used by
-> /sys/devices/platform/lg-laptop/fan_mode.
+> These two fixes address short I2C transfers and PAN ACK mask
+> construction in the Huawei MateBook E Go EC driver.
 > 
-> Also call platform_profile_notify() when fan_mode is written to.
+> Changes in v2:
+> - Patch 1 is unchanged.
+> - Patch 2 validates against the two physical connectors, as suggested
+>   by Pengyu Luo. The no-port-update sentinel still sends a zero mask.
 > 
-> Manage the device's lifetime manually instead of using devres. The
-> device's parent needs to be the synthetic 'lg-laptop' device to match
-> other drivers. Using devres here would remove the platform_profile device
-> when the driver is unbound, and writing into fan_mode afterwards would
-> trigger a use-after-free. (Or require extra tracking code)
+> An I2C stub and UBSan verified the empty ACK, both valid masks,
+> rejection of invalid indices without an I2C transfer, and short
+> transfer handling. The series builds as an arm64 Image and EC module.
 > 
-> Signed-off-by: Do Yun Kim <dykim04162Q@gmail.com>
-> ---
->  .../admin-guide/laptops/lg-laptop.rst         |   8 ++
->  drivers/platform/x86/Kconfig                  |   1 +
->  drivers/platform/x86/lg-laptop.c              | 118 +++++++++++++++++-
->  3 files changed, 122 insertions(+), 5 deletions(-)
+> OpenAI Codex assisted with source inspection, regression testing and
+> drafting.
 > 
-> diff --git a/Documentation/admin-guide/laptops/lg-laptop.rst b/Documentation/admin-guide/laptops/lg-laptop.rst
-> index c4dd534f91ed..554e2164209d 100644
-> --- a/Documentation/admin-guide/laptops/lg-laptop.rst
-> +++ b/Documentation/admin-guide/laptops/lg-laptop.rst
-> @@ -51,6 +51,14 @@ Fan mode
->  Writing 0/1/2 to /sys/devices/platform/lg-laptop/fan_mode sets fan mode to
->  Optimal/Silent/Performance respectively.
->  
-> +Fan mode is also exposed via the
-> +Documentation/userspace-api/sysfs-platform_profile.rst interface at
-> +/sys/devices/platform/lg-laptop/platform-profile:
-> +
-> +- "Optimal" maps to ``balanced``
-> +- "Silent" maps to ``quiet``
-> +- "Performance" maps to ``performance``
-> +
->  
->  USB charge
->  ----------
-> diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-> index 9ce384e0475e..a81bd0b3e25d 100644
-> --- a/drivers/platform/x86/Kconfig
-> +++ b/drivers/platform/x86/Kconfig
-> @@ -806,6 +806,7 @@ config LG_LAPTOP
->  	select INPUT_SPARSEKMAP
->  	select NEW_LEDS
->  	select LEDS_CLASS
-> +	select ACPI_PLATFORM_PROFILE
->  	help
->  	 This driver adds support for hotkeys as well as control of keyboard
->  	 backlight, battery maximum charge level and various other ACPI
-> diff --git a/drivers/platform/x86/lg-laptop.c b/drivers/platform/x86/lg-laptop.c
-> index 36ad1e269443..8b3a9a42ed1f 100644
-> --- a/drivers/platform/x86/lg-laptop.c
-> +++ b/drivers/platform/x86/lg-laptop.c
-> @@ -23,6 +23,7 @@
->  #include <linux/limits.h>
->  #include <linux/module.h>
->  #include <linux/platform_device.h>
-> +#include <linux/platform_profile.h>
->  #include <linux/string_choices.h>
->  #include <linux/types.h>
->  #include <linux/unaligned.h>
-> @@ -75,6 +76,10 @@ MODULE_PARM_DESC(fw_debug, "Enable printing of firmware debug messages");
->  #define LG_OREP_INTERCEPT_WMI_EVENTS	4
->  #define LG_OREP_WAKE_ON_LAN		6
->  
-> +#define LG_FAN_MODE_OPTIMAL     0
-> +#define LG_FAN_MODE_SILENT      1
-> +#define LG_FAN_MODE_PERFORMANCE 2
-> +
->  #define SB_GGOV_METHOD  "\\_SB.GGOV"
->  #define GOV_TLED        0x2020008
->  #define WM_GET          1
-> @@ -111,6 +116,7 @@ struct lg_wmab_buffer_result {
->  } __packed;
->  
->  static struct platform_device *pf_device;
-> +static struct device *platform_profile_device;
->  
->  static int battery_limit_use_wmbb;
->  static bool kbd_backlight_available;
-> @@ -341,6 +347,100 @@ static union acpi_object *lg_wmbb(struct device *dev, u32 method_id, u32 arg1, u
->  	return (union acpi_object *)buffer.pointer;
->  }
->  
-> +static int fan_mode_set(struct device *dev, u32 mode)
-> +{
-> +	return lg_wmab_set(dev, WM_FAN_MODE, FIELD_PREP(FAN_MODE_LOWER, mode) |
-> +			   FIELD_PREP(FAN_MODE_UPPER, mode));
+> Lee Youngjoon (2):
+>   platform: arm64: huawei-gaokun-ec: Reject short I2C transfers
+>   platform: arm64: huawei-gaokun-ec: Validate the PAN ACK bit index
+> 
+>  drivers/platform/arm64/huawei-gaokun-ec.c | 12 +++++++++---
+>  1 file changed, 9 insertions(+), 3 deletions(-)
+> 
+> 
+> base-commit: d4000e7b99e06e92f21a3c92098a0476d316e9d6
+> 
 
-This is misaligned (similarly wrong as it was in the original).
-
-> +}
-> +
-> +static int fan_mode_get(struct device *dev, u32 *mode)
-> +{
-> +	u32 raw_mode;
-> +	int ret;
-> +
-> +	ret = lg_wmab_get(dev, WM_FAN_MODE, &raw_mode);
-> +
-> +	if (ret < 0)
-
-Please don't leave blank line between call and its error handling.
-
-> +		return ret;
-> +
-> +	*mode = FIELD_GET(FAN_MODE_LOWER, raw_mode);
-> +	return 0;
-> +}
-> +
-> +static int lg_laptop_platform_profile_probe(void *drvdata, unsigned long *choices)
-> +{
-> +	set_bit(PLATFORM_PROFILE_BALANCED, choices);
-> +	set_bit(PLATFORM_PROFILE_QUIET, choices);
-> +	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
-> +
-> +	return 0;
-> +}
-> +
-> +static int lg_laptop_platform_profile_get(struct device *dev,
-> +					  enum platform_profile_option *profile)
-> +{
-> +	u32 fan_mode;
-> +	int ret;
-> +
-> +	ret = fan_mode_get(dev->parent, &fan_mode);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	switch (fan_mode) {
-> +	case LG_FAN_MODE_OPTIMAL:
-> +		*profile = PLATFORM_PROFILE_BALANCED;
-> +		break;
-> +	case LG_FAN_MODE_SILENT:
-> +		*profile = PLATFORM_PROFILE_QUIET;
-> +		break;
-> +	case LG_FAN_MODE_PERFORMANCE:
-> +		*profile = PLATFORM_PROFILE_PERFORMANCE;
-> +		break;
-> +	default:
-> +		dev_warn(dev, "unrecognized fan mode 0x%x\n", fan_mode);
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int lg_laptop_platform_profile_set(struct device *dev,
-> +					  enum platform_profile_option profile)
-> +{
-> +	u32 fan_mode;
-> +
-> +	switch (profile) {
-> +	case PLATFORM_PROFILE_BALANCED:
-> +		fan_mode = LG_FAN_MODE_OPTIMAL;
-> +		break;
-> +	case PLATFORM_PROFILE_QUIET:
-> +		fan_mode = LG_FAN_MODE_SILENT;
-> +		break;
-> +	case PLATFORM_PROFILE_PERFORMANCE:
-> +		fan_mode = LG_FAN_MODE_PERFORMANCE;
-> +		break;
-> +	default:
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	return fan_mode_set(dev->parent, fan_mode);
-> +}
-> +
-> +static const struct platform_profile_ops lg_laptop_platform_profile_ops = {
-> +	.probe = lg_laptop_platform_profile_probe,
-> +	.profile_get = lg_laptop_platform_profile_get,
-> +	.profile_set = lg_laptop_platform_profile_set,
-> +};
-> +
-> +static int lg_laptop_platform_profile_init(struct device *dev)
-> +{
-> +	platform_profile_device = platform_profile_register(dev,
-> +			PLATFORM_NAME, NULL, &lg_laptop_platform_profile_ops);
-> +
-> +	return PTR_ERR_OR_ZERO(platform_profile_device);
-> +}
-> +
-> +
->  static ssize_t fan_mode_store(struct device *dev,
->  			      struct device_attribute *attr,
->  			      const char *buffer, size_t count)
-> @@ -354,11 +454,12 @@ static ssize_t fan_mode_store(struct device *dev,
->  	if (value >= 3)
->  		return -EINVAL;
->  
-> -	ret = lg_wmab_set(dev, WM_FAN_MODE, FIELD_PREP(FAN_MODE_LOWER, value) |
-> -			  FIELD_PREP(FAN_MODE_UPPER, value));
-> +	ret = fan_mode_set(dev, value);
->  	if (ret < 0)
->  		return ret;
->  
-> +	platform_profile_notify(platform_profile_device);
-> +
->  	return count;
->  }
->  
-> @@ -368,11 +469,11 @@ static ssize_t fan_mode_show(struct device *dev,
->  	u32 mode;
->  	int ret;
->  
-> -	ret = lg_wmab_get(dev, WM_FAN_MODE, &mode);
-> +	ret = fan_mode_get(dev, &mode);
->  	if (ret < 0)
->  		return ret;
->  
-> -	return sysfs_emit(buffer, "%lu\n", FIELD_GET(FAN_MODE_LOWER, mode));
-> +	return sysfs_emit(buffer, "%u\n", mode);
->  }
->  
->  static ssize_t usb_charge_store(struct device *dev,
-> @@ -1049,14 +1150,20 @@ static int acpi_probe(struct platform_device *pdev)
->  	if (ret < 0)
->  		goto out_platform_device;
->  
-> +	ret = lg_laptop_platform_profile_init(&pf_device->dev);
-> +	if (ret < 0)
-> +		goto out_platform_device;
-> +
->  	ret = sysfs_create_group(&pf_device->dev.kobj, &dev_attribute_group);
->  	if (ret)
-> -		goto out_platform_device;
-> +		goto out_platform_profile_device;
->  
->  	battery_hook_register(&battery_hook);
->  
->  	return 0;
->  
-> +out_platform_profile_device:
-> +	platform_profile_remove(platform_profile_device);
->  out_platform_device:
->  	platform_device_unregister(pf_device);
->  out_platform_registered:
-> @@ -1069,6 +1176,7 @@ static void acpi_remove(struct platform_device *pdev)
->  	sysfs_remove_group(&pf_device->dev.kobj, &dev_attribute_group);
->  
->  	battery_hook_unregister(&battery_hook);
-> +	platform_profile_remove(platform_profile_device);
->  	platform_device_unregister(pf_device);
->  	pf_device = NULL;
->  	platform_driver_unregister(&pf_driver);
-> 
-> base-commit: c339f4010dea8b0d754f84ace70cd1b089878ef8
-> 
+This series is corrupted.
 
 -- 
  i.
