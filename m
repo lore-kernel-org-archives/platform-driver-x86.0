@@ -1,78 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261042;
-	b=bjkWrhuS97BGBR+ZpOKM/Luv82Mo5ywvkhEvfp3C1WhdKAqKvhcW/u2kB6efktz/SkMe
-	 q/qjw0+kirroqmRLPt6tqOcFm3WBd1x6wrAbWViAB3xajcOWrAlCbj1nLYfkilHH7NvZm
-	 xknNdUdDntnQPOdbU7uv7VLCQ1Fi4p1FQCt90kXb5Qm4xgVpHklK0H8IVQgc7t7ZxW6Z/
-	 tP5iMic06B/nWD9VoWbM6yAHBTByg/82Dc4jdNkTXiiskTKYdPfXsZZUkA2oq6k2aVbeF
-	 LXVW70Q+8JnfqCCcd6swo7rKn0/UHZIc69LlpmcIW/e+agP9+fs+QMNPU3ti3tDKvRg==
+	t=1797261540;
+	b=Ha39xLCYJ7vpSMC5YHvOXsix6Gxqtvkq683+4Hd9W9hQJ6sdxtK05Tgika1raD2dvwB/
+	 Fsvd2M7hfzOOVzZsXEu0pJaLiSh8EI5l0iQZpqRHigHo5p4mDDC2fItlI4q2zIq0nTwKr
+	 OK8SSzWJuSb4+xF6kk3X01zlq6OflvOhi0+QNau+tsXd1Tc9vPUtURxKRn8C8AwXNiWDY
+	 7Dn2aLM9HZbvYKHonibFRMDFwUTMy9h0sX8YCW4W3qT4/+TNHMNFHMP0I/aWVwGF0YwuC
+	 W+z7h8QFQXhkbe6ATo/OoqaRV1HULpqYQ0+5sTIhnFNjTRaYz7YqtgGn5TKj+xWUqUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261042;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=B1NdHQGShdU4Ijqc5NQI8pdKAuclPoTjqhnEUMWTyWk=;
-	b=ioaJ1KY4W4lF7KPmdCUfcCdGImhsAxNhoXaAR6q2+RcndRseg1x+KcgLKcZQaZy0rA2s
-	 dT6oiNkr8D7ZMDaCQABq1COjvXjYErGssonzp4DjoMKPne5LPZ2HMp+S9FlTSRVpfd6CP
-	 XbE/LFr9STOoHybSqF7AWPo5XoRQmO3RmA3IrSuWWBlPSTgXUuu6VhpQbIBHf83NirKND
-	 y3XAC9y5buGkfs3SKcK9DXV6FSncTKmFNq6Wa7F0MZ8g1VFIu2euOAycXhXt0Nj0SPWHr
-	 7WYrNwoZsa/qkMoXXAtmwREKTtOjWVvsVDKmboYUnyUPWrIzEmLmFSEKoXt5oX6x15w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261540;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=QlO9CYq6QcOj1TTMlzE26avCIvV60r2rDrThTKrs5m8=;
+	b=rY34P9O/wWcFMHiIK+Nz9RVgzw4QtvIjWR64Y/FVSz/6UaNg0CCYqU7f2CfM61nMNd9p
+	 8bv+au5YLs5gtOmkkArl9FU7hOCipVlUUt7yPLAqb1S6muZafFaztcDlWtfTxNkOPgjyC
+	 sSZ+H82+T/+zACL4gdLT0WS2ymOckr6BjLH+aXZLg1MHKMMgV2Lz4EwMjWs6ptL1EKisA
+	 5V95gJ+wPNjoREBkP8vynmvCmFLISdL66OLUUAJMqh2dU7bQodMdDl0KSXew560DARC3t
+	 q/Q0ygrkiXxD0cXC9TUR70P6/Y1kXNbDzir597QVkZWDNlso5b1dpszMkZ7oGSqHLrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="AT+GL/Lp";
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Yj8K/7lL";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A45C606A327;
-	Mon, 14 Dec 2026 15:10:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A45C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3D4606A327;
+	Mon, 14 Dec 2026 15:18:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AT+GL/Lp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797261043; x=1828797043;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=B1NdHQGShdU4Ijqc5NQI8pdKAuclPoTjqhnEUMWTyWk=;
-  b=AT+GL/LpGRhyNeovxdpIHG4qMtpCGkfMGp+yGL8FDBuKo89YObG6pMzM
-   w2cZ4Fc+ZHYdMBw4NkDhXZT3fWLNe1OZ5OSbXArEF9LGsaZh3/Vwt2FxD
-   IVn/VCvRkSDqygmpLPMdVphztMOi+zmKrODmuGDrPnIXldbnKywbQE3D5
-   yjWDeyCiUrkytKm/CDoZBE+naPe6eBNNc5MhWq0Yzhbs0WetHOdNxvKPc
-   /pbwhN8YYAjlKQZUCpUA3duPnu5r5/+LfWOOoEI/sAYTrX+v3omawJrOT
-   ACo4OXgcomFG0ah1oL0G+yGZrGGVpRWFU9CM+RvR64HVcFkTMN9OXd10d
-   w==;
-X-CSE-ConnectionGUID: PEM9go6kQTiq4br2SkGQyg==
-X-CSE-MsgGUID: 3dbX8gkoTwi/TLkKx0Zw7Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6309579"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6309579"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:10:42 -0800
-X-CSE-ConnectionGUID: udXWPdFyQnqxp7/MLNoU7w==
-X-CSE-MsgGUID: AO3GUCHHTW2PQeanwfKb/g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16862673"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:10:38 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 14 Dec 2026 17:10:34 +0200 (EET)
-To: Tom Hu <huxiaoying@kylinos.cn>
-cc: Rong Zhang <i@rong.moe>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    LKML <linux-kernel@vger.kernel.org>, platform-driver-x86@vger.kernel.org, 
-    Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
-    "Derek J . Clark" <derekjohn.clark@gmail.com>, 
-    Hans de Goede <hansg@kernel.org>
-Subject: Re: [PATCH v5 1/2] platform/x86: thinkpad_acpi: Update charge_stop
- only after it was applied
-In-Reply-To: <20261130074801.796886-2-huxiaoying@kylinos.cn>
-Message-ID: <ca5cfa46-bedd-6cca-4fae-a0f1e7c1d49f@linux.intel.com>
-References: <20261127015018.81906-1-huxiaoying@kylinos.cn> <9b7206772ad9ff49bbde3c9695c7af4c9aa698f7.camel@rong.moe> <20261130074801.796886-1-huxiaoying@kylinos.cn> <20261130074801.796886-2-huxiaoying@kylinos.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yj8K/7lL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 358421F01564;
+	Mon, 14 Dec 2026 15:18:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797261539;
+	bh=QlO9CYq6QcOj1TTMlzE26avCIvV60r2rDrThTKrs5m8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Yj8K/7lLdS+AXqOz8uU+xML+6gsvu4XmIKmTr7g6SPTI9QCpe7PSWK7uV81GNJnHi
+	 ALRacvzdtnqgtSLc+rQXxvuluO0i1q45nqQVIZL49d3ETjlCmYp7BOvkqvnVAZ1t0V
+	 7ngqVOc2qP6MzIbhTiWZ3bFLOBuCK6+ronkIunCIRosJslVvBa02q/VNNEU3vz+8mI
+	 ZsGJrthTQXFrg36MeiCg40fSWAyQompZDWnyIgHj0LycLt/J0UvFUdUXFdXVBubhwd
+	 J6RFVrDLWOcBsiGpOjT5iYbjGt0fI0gvh82odOgTPUTgI1d6A6JUSn3uchPBhmv9jI
+	 lQeZVeDisaK1w==
+Date: Mon, 14 Dec 2026 15:18:53 +0000
+From: Lee Jones <lee@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Rong Zhang <i@rong.moe>, LKML <linux-kernel@vger.kernel.org>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
+	Jorge Lopez <jorge.lopez2@hp.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Muhammad Bilal <meatuni001@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Subject: Re: [PATCH v2 00/10] platform/x86: Fix lifetime, bounds, overflow,
+ and IRQ ordering bugs
+Message-ID: <20261214151853.GJ4353@kernel.org>
+References: <20261213161447.3225155-1-lee@kernel.org>
+ <ad5d19e59c99d0f3d1a4abeb26535a11e9692b49.camel@rong.moe>
+ <20261214104950.GE4353@kernel.org>
+ <060de669-e9bd-e5be-c7f8-8841182cb511@linux.intel.com>
+ <ax_Rap_4d4wAprke@ashevche-desk.local>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -82,73 +77,34 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ax_Rap_4d4wAprke@ashevche-desk.local>
 
-On Mon, 30 Nov 2026, Tom Hu wrote:
+On Mon, 14 Dec 2026, Andy Shevchenko wrote:
 
-> From: huxiaoying <huxiaoying@kylinos.cn>
+> On Mon, Dec 14, 2026 at 12:51:16PM +0200, Ilpo Järvinen wrote:
+> > On Mon, 14 Dec 2026, Lee Jones wrote:
+> > > On Mon, 14 Dec 2026, Rong Zhang wrote:
+> > > > On Sun, 2026-12-13 at 16:13 +0000, Lee Jones wrote:
 > 
-> The charge_stop_threshold store writes the new value into the cached
-> battery_info before the EC has accepted it.  If the ACPI call fails,
-> the cache and the hardware disagree, and subsequent charge_start
-> writes are validated against the stale-not-applied value.
+> ...
 > 
-> Move the cache update after a successful EC write and report -ENODEV
-> on failure, matching the charge_start path.
+> > > > Hmm, you didn't keep tags from v1. FWIW, my tags are still applicable.
+> > > 
+> > > Yes, looks like a missed a few tags.
+> > > 
+> > > Apologies for this.  I'll go collect them up and resend.
+> > 
+> > Okay, if that's the case, it's better you send the entire series in v3 so 
+> > I can replace them all.
 > 
-> Fixes: 2801b9683f74 ("thinkpad_acpi: Add support for battery thresholds")
-> Reviewed-by: Rong Zhang <i@rong.moe>
-> Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-> Signed-off-by: huxiaoying <huxiaoying@kylinos.cn>
+> Note, `b4` is capable of taking tags from previous rounds if nothing changes.
 
-Please use your name in Signed-off-by and From, you seem to send the 
-email "Tom Hu" but the tags do not match that. For more information, see:
+Interesting, I didn't know that.
 
-Documentation/process/submitting-patches.rst
-
-> ---
-> Changes in v5:
-> - Add the missing Fixes: tag.
-> - No code changes.
-
-Please submit v6 to own thread, do not reuse the existing thread as 
-things get very messy when I try to apply things giving me about zero 
-level confidence that tools make the right thing/apply correct version of 
-the patch.
-
---
- i.
-
->  drivers/platform/x86/lenovo/thinkpad_acpi.c | 9 ++++-----
->  1 file changed, 4 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> index 4f81855ad721..8fc5569131f6 100644
-> --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> @@ -9847,16 +9847,15 @@ static ssize_t tpacpi_battery_store(int what,
->  			return -EINVAL;
->  		if (value < battery_info.batteries[battery].charge_start)
->  			return -EINVAL;
-> -		battery_info.batteries[battery].charge_stop = value;
->  		/*
->  		 * When 100 is passed to stop, we need to flip
->  		 * it to 0 as that the EC understands that as
->  		 * "Default", which will charge to 100%
->  		 */
-> -		if (value == 100)
-> -			value = 0;
-> -		if (tpacpi_battery_set(THRESHOLD_STOP, battery, value))
-> -			return -EINVAL;
-> +		if (tpacpi_battery_set(THRESHOLD_STOP, battery,
-> +				       value == 100 ? 0 : value))
-> +			return -ENODEV;
-> +		battery_info.batteries[battery].charge_stop = value;
->  		return count;
->  	default:
->  		pr_crit("Wrong parameter: %d", what);
-> 
+Sounds risky though - I'll follow-up with v3, as requested.
 
 -- 
- i.
-
+Lee Jones
