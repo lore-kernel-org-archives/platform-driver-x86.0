@@ -1,103 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797269566;
-	b=LKKW6HCTEmg0wsOKNvLBsP5lcClc0kfNCQ7sq28MDhiJQ9eXFrfYR1oOq7KZr018tVO1
-	 bNEDxWenOF7rVp1SBy6b+Nzd25Sw66ukCkHf50g5wCiQHPr8QeYV1gc7mwdn6AE8qrkl0
-	 e9fmVG8IcGPWNuBgJlIlRqheBTNcvRboASoeicEZahp1sfFanFj4J15sI6DNW86K7WTyv
-	 SOUNYD3wBON6/McS443Szm0egm4GIp9q5CFLN4Ry0qUvg25oeqpV9G3Gr2zDjj+YMqhmi
-	 S1cqvv00lC2HHGtqzkt6bpY5gIQxxAsg2CYd8uTsCqvyi11jUWmkbDtSEGarD8f77GA==
+	t=1797272449;
+	b=ts9l3NZmbss/MkYwaooU+1wT01cyZZPuqmw5A06h8cOrjUWc68qv3RUEK4+QbH2lpIsc
+	 K9ewvJ+C48//ZnP60ZcqxFkN2fHGexrCgKly5qIsTBGgOmXn4pFoV5s4v8f8zVk227NRK
+	 mMyyKMEWWiveqr4Btg7IlYiK/B2y1GIsQ3LoJN4/z3mMN5RU8SxFlWqfSTdXK9oFVhzjS
+	 +4YNXxZQngSKsh0+lXTtfZGpGrXxF6XqEnK+0eBRP1NMoVIYIQL/zm0MEXG5SpSK5G1fK
+	 yXK2iYcWfOc1WlZ7+fTjgch8RrSjMYy3aiu4tz6EII5LtYTPReJQ/AL48MAD1T+NfCA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269566;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=AmL/Edu98oExtlljBia6DFp+8YJAmJAK+1izQrf6mHE=;
-	b=RwqWWcXYthzva/YtAEDlY+iEvYxks68yzVRRuC64MZFD0/tNu8szceEb1ODUArViG6E+
-	 o1wbnwaRrWmR9rcqkkT9O231QW5CT5w59fLH1K5oPpZF1cgDSLwz793IKcPKGfiHNZmU9
-	 p2dSlMdLxfJcPn/yVHDb1hCfD/eqt+Heuf6rRrn/Dk+KHbR9sZuoLcNCz+lJso3n0Mp0w
-	 6jKkB9HAxn4DKXyVNDOtBrwn0EB9lLeciTO0eE4UPRMnHh3xN4SWBpo+3fNatBhrQWaDr
-	 2TyFcHXc94BkLC/3iLqHolvMpQRdiy8VdH2UUfI01P81l0xLp23N01vyShDxYdSqL4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272449;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=En4Kl1jmd+hGeQ5zWgMEFu9+I1ney/7npE3RIP8Y004=;
+	b=kXHhNtEY748JXC+NiMiif+yzMifePuEd9tzoWgNmE28APz4D3zo4VcmOnEM4QX7cWYtm
+	 R/Z1DK9S+6X74NL5aJLrm67gLzNZylPgr4o/nM62qW/zjsVwUwwOD1mRAe4xGvMP/oF6H
+	 51FbZ65bQNtEZJuaWC2aLSIPmCtEEbrNILz8mQj5/ZtRpXvDk9EX2w/PDqZZ0elitO4dk
+	 cCiXkdXTUOWAbGEs9uIcHMeSLbID7J1p4bGNXxtIZtVHd7uH5wRtoHInewZNkvZIY3Um4
+	 wGmwQThD7rOpmrK8aX9f2y3QVNYVtNfOGFXUwPx+s2FwALvw+Versm9Nw/nVn6axlOQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1neeRiwu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.18
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012018.outbound.protection.outlook.com [52.101.53.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DOdcUeP6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB58F606A6A2
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 17:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB58F606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A95606A31D
+	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 18:20:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A95606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1neeRiwu
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VJs3QZzeeijycZTSTwtXD6tIIcNjTTgL6blKH5tjGMEviKG27ww3ZQohUTHKChSCdCJVRkCP92dY9x0HX8SGv0UEtEcIDEk2kf+5ePtWsgZsCE8Q4ey/WqMEgeK1Ufs6m4qEdlHnM8iBe3EPkAyPTl+9tHGhpyhr4mWR48G27ZmZUi2sC1nvsGBjW8IypREMlQvQVkuIpZK6oWPqrL9w4Ch9eTmFlqO2JWPv5zjldBYsRHXkrac6zQGig1VN2qaj1pP0ax60OgaJdocW/ObQs7kht0VssfN8M0zYn49WTlMKFKeiHdbRAOniNO7pfs1q6HND3f4YDqVC1Cv+oST6OQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=AmL/Edu98oExtlljBia6DFp+8YJAmJAK+1izQrf6mHE=;
- b=NvIJ8ckNH3OdHM+djD874Owa5eWSMNqnYcJ1tXTP7Cz9tFHLVL7vbBshd8t6Yv19cx3RyhOhZCjZpTvT9KV47+JquWiBy4LeNXkjX88Hz3Qku2dv4iGhHbq8QawkbU1+FN34B+bJNgFvCOfnHvPPWQC5OGpSXDc1ln6XNPTrLu2DCgZ5QfuPgvpSgS89WyBko9800G3u5Go25NEt5GhT9kLl33j1cdys0L6gurEAPlSxV1Bg+JJi5YAqQGO0Lll8yarOiS0CruhvgPYQUmd+Ku11/JMnovp4cihbjEdxFUeNo+UFbZl85xfRxnbW8SICjxQVLVClzg+chJSe+eurig==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=AmL/Edu98oExtlljBia6DFp+8YJAmJAK+1izQrf6mHE=;
- b=1neeRiwu1KofwTTQG3ilYC0nldmHYJz4b7RtoKTf2pG+K/65yk9K7xODSEs2jc2lccTPJobSloNBoInqqSsE2nyl3ZW0e3nNSZbawmsbQlj7Y43Ijkxwua77U33wb942sphxDagMKPET9TtanwHJopGQjGg6Mx8+Gq4sTNFgwb4=
-Received: from BLAP220CA0018.NAMP220.PROD.OUTLOOK.COM (2603:10b6:208:32c::23)
- by DS0PR12MB8041.namprd12.prod.outlook.com (2603:10b6:8:147::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 14 Dec
- 2026 17:32:18 +0000
-Received: from IA0PEPF00000043.namprd04.prod.outlook.com
- (2603:10b6:208:32c:cafe::22) by BLAP220CA0018.outlook.office365.com
- (2603:10b6:208:32c::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Mon, 14
- Dec 2026 17:32:17 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- IA0PEPF00000043.mail.protection.outlook.com (10.167.249.165) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 17:32:17 +0000
-Received: from airavat.amd.com (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 11:32:14 -0600
-From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-To: <hansg@kernel.org>, <ilpo.jarvinen@linux.intel.com>, <W_Armin@gmx.de>
-CC: <platform-driver-x86@vger.kernel.org>, <mario.limonciello@amd.com>,
-	<mpearson-lenovo@squebb.ca>, <prasanth.ksr@dell.com>,
-	<Dell.Client.Kernel@dell.com>, Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Subject: [PATCH v3 3/5] platform/x86/amd/wmi: aod: Add read-only debugfs interface
-Date: Mon, 14 Dec 2026 23:01:42 +0530
-Message-ID: <20261214173144.1762957-4-Shyam-sundar.S-k@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214173144.1762957-1-Shyam-sundar.S-k@amd.com>
-References: <20261214173144.1762957-1-Shyam-sundar.S-k@amd.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DOdcUeP6
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3959a7dd4so2133785e87.2
+        for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 10:20:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797272447; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SRgCd/vECX9vq1sx1m6CYMh1+s5PTe2QlFpIAusBa5VaZv9/NELYkZQyCMLO4dNTRw
+         5Yvw6db/RVnci5Aftyl2va29v0wNmrjshgX0s9SN60Rl2OslPgSZVMXKVFr5nkUqVjhm
+         Wc8utomWA6aQsX9LFJ8jr7aUdr7Prggc6zW4Wp+X06ppUqP2F6ezjdnhoIm1Gg3Q/I/y
+         aGbeSIIoSd+h+1JyUIl3oaG+jJxG2R+lHJP5yQSLooNO1vXjJrpkBax2XxDIZf83nRps
+         2kyPl0u7DZxqTrxBsZHDptNqq7xzQOYBJDrVqVAYH4GwT1fxsttmSUhLWmzNMCG5ZJLN
+         3dEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=En4Kl1jmd+hGeQ5zWgMEFu9+I1ney/7npE3RIP8Y004=;
+        fh=XsOF+3HIU/qmju84VEJb7FkDbDdnh9HMDpMXXDMdNaQ=;
+        b=EGFxqPPTwNGo2BV/itGy/DL5Y9BolQ+GmQA5VgHO06j+8UzADHLRfsM7lS01LXpKss
+         RIcBS+7PQTcIuXfU6IfBbd3/QAbbSbUUA+l3l1mpesMly/kM+FPmQvJDdSyspOtZlo7E
+         d5OoZKXf1nPld4uoYQrBcqppMzBmaLIu2C9UZyTv54U4IMCqbysGJWFrm4uxlfLF+WT2
+         voODzuwS0xQDztDMJ4n82OPWrlnK73UpKZ/ulgeBdX1eXNxXI55fox3X62pzyhK0JcUX
+         xJnRSpL5Ek2BfeOMZPlnBYTlClEPCuTCewv1V8748esu/NJDd/c3Fs6r6LxWuaWg6PlI
+         Ir8w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797272447; x=1797877247; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=En4Kl1jmd+hGeQ5zWgMEFu9+I1ney/7npE3RIP8Y004=;
+        b=DOdcUeP6Jsuo/SPqPC46J3Uj9jf/IwG3pxDy7WC+VtK+75xYgl7tVRW8OS9G8lyuhc
+         9+klAY3A4X5sjEkNBUdcPI3YTIh1S/wBJR35aw0cjgvbVuFfAa37es4/CqQlX7j/xh83
+         o4/gW5lIicQSiy+KqjlpbT+ejVv1Ecmt8O7Rq8y1nbO3RE1WpUS2ABu1kRVR7TdQLH4A
+         rHdfXHsVuEzk0AQKv2kTd8PDb2U2Igq8q4ookNRLTjRVWso8NfOs8zEP6+6g1hXwamJ0
+         5A4Do22GWLPUxKbvQFOYk3ua8FrRxupjaP1N+nQ3lgqnG9LqiTA9T7VNfp4yLxiUNFpU
+         YVYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797272447; x=1797877247;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=En4Kl1jmd+hGeQ5zWgMEFu9+I1ney/7npE3RIP8Y004=;
+        b=qByKFkLg7JFH51GMLBcoUip1kc5Q2s6ZBR3Fd4224d/UuOu2cw9BBiA18k88x1JTJd
+         srhuk7svadf18JZiscwApu8TqmascaXkVwdxutDXpUrXMXrrNNt+auWJqqrvEvBsoGqN
+         TcGqzY4+SjJnKN+JK0JraackBYPtrvyun/ZpZh40D18aPXwAMczGCvZFDAgLpknud9Y2
+         DSSAaDkQb+p86kDw5iVD5oALSEW0R+RbsCbvSJebfey8GWrVuv+iIzdEM68W2MUXWlGz
+         U/eEaeUQoQ8xXcv94xPB8zy30m+qYs4vBXGKSGLbO0S6KtUvCVsN6zK06xQQzF9cdXVq
+         o+VA==
+X-Forwarded-Encrypted: i=1; AL+hErF6QW6tF8co6M2fCAgnbRll6c6lxevO4itGzdYZAev+ZdcSs2KaLm38Y2XjgXSzJ/vuiziVkXIadYnb96ltKmsH+EFP@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEEi4EKnSuTEmXGeUSWTnzJGZBKD/s88F3Js1uglGTVyOKt1tr
+	mF5QvJXSURBpspbMQ5t+SO15OgK/2PZCKnXWJ277DFdRc/6ROTe11W2QVZ+yQH36JNm/62UtF5J
+	Uxs2eH/TIXqK1RzOn2VsMWPpoiAcgyQ==
+X-Gm-Gg: AZFdTZcAdEL3WUBty2M/gGOPugJfWZHw6jdjWYgds9puoeI4H9SPv2r/kMWD6gKrOuc
+	emsQ6WvwN490C2GZ+14wiYnXLTnpGmvKgZOYt28lJCmnbqBrTVNiuONX6VNCKNANOvbHi75dGFi
+	9QAR9UU6pky2otLCsMpWw44qBbVy4US7oA/xmG68IVMvUV8hb5K2V79ILcM3jbJfIzCGyQpkKgZ
+	4R7dOm/r+tD6mZrVJ11pizRJQBwENB/RqNjxIOS+GS5EZwpWoBzJP8AQa4A3ngMS6LwnHeJENQi
+	dsTwJYbES0pz31jmokpHty3q36ORfEeuWJkrZzxP94jpVCoK9m/AKExRjbNm4fVKAkiUNHr3M3B
+	Q4mD71RoNMqa6MoPMoCJB36UA3Fyxmi4yuoXltXRTLJ/CbLoW1bvq4O+NQLZyRM4Cd7/lOZhBoO
+	EEtk/+U3ob2nRYJ+PUnU0BFXk5gOFdI66PIuEut/s6rGOkeXEZaixPWx8mOUXph4atw0Sgcg==
+X-Received: by 2002:a05:6512:3707:b0:5c5:1bdc:eb65 with SMTP id
+ 2adb3069b0e04-5c51bdcec9cmr1207419e87.26.1797272447089; Mon, 14 Dec 2026
+ 10:20:47 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -107,326 +105,480 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF00000043:EE_|DS0PR12MB8041:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6c624c4f-e283-467e-eca6-08df5a083357
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|56012099006|11063799006|261009223027099003|6133799003|3023799007|18002099003|22082099003|261102123227099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	dxtHEUbVcFjRZXqJA+mxJ62KcfGLVkKZpUr0ApFHICkVWHEjZm7ValTzMZeU/HUyg3f/NzWw5B1QsIcsP0aKvNwugyE43k8V2Z9rYDLJdBLGqu5P6R/1Z0IuFgUDPekEMdSX6Iqy7Fj9GVEXdwDUs7XtZknZIe52HDzSGl5pYkBeXvEc2qn9MlJXLyBUVP8LsGQFqNAR/qPMmg5tHlvVysaVOetlsjZ7EB1OoGGwqFEYiKs7r/FZ+FqeUn2SHVhGoxk9wcee+Wkm7gplsXe0jSTrEk6jEGqNzV6jivvtV2KAhGfhlG3N1nFjyBhuXg+kgP4tXyDVfPBf/1CWiHtqBhL6G1Xj2Xs9cxBiCDGSvlwAoVNPGH4P767dhrslwOVSsVJR7V8DjaOjCrafxzNp9cGinIaQAZv5UK/Vo0Ceii0lumc0AY00gpqAlYPHjqxL6tMh8QOxXfD0jk4MfU773ZwgRgOgIJWJW/CnyYxPaIFrt/0XUdySP143rOavcIe36MQ6asFT1hw+pFOj2FXQvpvEmdWztGmCGVE+HoEVYVCfk+/08uMSkwrGsNzVxNNqQfOO1IdH81PZbr6Y4syVACq1La4SVRRhwf6KTFTnOeV8Wl4Oqq9LdfeXAvt1d1gSGrg3RdlZLMfnQNOAPsB9ddvBDZDDrSmSPQx5wB9ds9In6Vbl0ub1FGyWuqTxElyBEA3r3CEcmCvn6eEEAn3lng==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(56012099006)(11063799006)(261009223027099003)(6133799003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	RZrkDwAsRGfQ+DRNpPYIuni0LGNSNR9jJUZS4J0Mptyts6M/y5zWK1Z04AKVb/Fyp+7qUTrLkhThLsPeOKm2g5Z/6e8FKfbyW8fvtNgIoiSbnVEI1vNwA1k9RMEWazm3oUnJSyrbqco03D4hoh4Hzn7fnz4SwxmOtZ6+e+VVkQ93q0kVdk8BAWBkukvSJEyxNgOXIdBISzrVA/JwxZRtvsKOnelK3rXO1MbcRKcdDUpHIXbENFD7PaHEF4PYzDR5g/I/kei9DgnXkq16IezJj1/zGhmFHBVLhge6V3n1gzrBQRXQHUAmJz2ru2Ke/f63tuoUKNIYQh3/TplUJ0AwdyS+SFLhI8aMuO9PDH6sc29OYmMD7dNE5lUn5AJS2Q/HskQEhPcGOd4qPvYmWI/NufY7aIGCREOIId0uI3VCu+LIAw1K3xgSdkMSoatuSOtF
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:32:17.7183
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6c624c4f-e283-467e-eca6-08df5a083357
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	IA0PEPF00000043.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8041
+References: <20261212190600.370177-1-denis@mfthesun.ru> <20261212190600.370177-3-denis@mfthesun.ru>
+ <CAB3uXr59Avwvn-nDTk9_PTBoRq-o7f9nE1uHm73Fo1vNwsRrKg@mail.gmail.com> <bc355412-c904-d582-ccd4-36aee96c34db@linux.intel.com>
+In-Reply-To: <bc355412-c904-d582-ccd4-36aee96c34db@linux.intel.com>
+From: Ayman Bagabas <ayman.bagabas@gmail.com>
+Date: Mon, 14 Dec 2026 13:20:35 -0500
+X-Gm-Features: Aa3M54ocqLcOkEEPE_4tAEbMPtOIq7GJfgPXXLWp7a_GxJZtWOVoCXb4JOUymuw
+Message-ID: <CAB3uXr7i-JcH4u65uobpLHumT8BWsPt727H0FkDZWgAdafev=A@mail.gmail.com>
+Subject: Re: [PATCH v8 2/4] platform/x86: huawei-wmi: add keyboard backlight
+ LED and timeout
+To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Denis Yakovlev <denis@mfthesun.ru>, Hans de Goede <hansg@kernel.org>, 
+	Guenter Roeck <linux@roeck-us.net>, =?UTF-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>, 
+	Fuwei Xie <12313607@mail.sustech.edu.cn>, Nikita Dubrovskih <testname142@gmail.com>, 
+	platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>, Denis Yakovlev <mfthesun@vivaldi.net>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The AOD firmware supports many more commands than the ones exposed as
-firmware attributes, and the set of commands differs between platforms.
-For debugging and platform bring-up it is useful to see what the
-firmware reports for all of them.
+On Mon, Dec 14, 2026 at 3:41=E2=80=AFAM Ilpo J=C3=A4rvinen
+<ilpo.jarvinen@linux.intel.com> wrote:
+>
+> On Sat, 12 Dec 2026, Ayman Bagabas wrote:
+>
+> > Denis,
+> >
+> > Please ensure that the changes introduced here are compatible with the
+> > out-of-tree module.
+>
+> Hi,
+>
+> What goal is that? This is upstream kernel driver development list,
+> out-of-tree module compatibility is not among our concerns.
 
-Add debugfs files to read the interface version and the lists of
-supported commands, in text and in binary form. For each listed command,
-add a directory cmds/<command id>/ with the range (minmax) or the
-discrete values (dvalues) reported by the firmware, depending on the
-property flag of the command.
+You're absolutely right. I'm just concerned about upstreaming the
+out-of-tree module
+and the work needed there.
 
-All files are read-only, so they can also be read when the kernel is
-locked down. This interface is not a stable ABI.
-
-Signed-off-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
----
- drivers/platform/x86/amd/wmi/aod.c | 224 +++++++++++++++++++++++++++++
- 1 file changed, 224 insertions(+)
-
-diff --git a/drivers/platform/x86/amd/wmi/aod.c b/drivers/platform/x86/amd/wmi/aod.c
-index 251896bb7429..280e5f50677e 100644
---- a/drivers/platform/x86/amd/wmi/aod.c
-+++ b/drivers/platform/x86/amd/wmi/aod.c
-@@ -12,12 +12,14 @@
- #include <linux/cleanup.h>
- #include <linux/compiler_attributes.h>
- #include <linux/container_of.h>
-+#include <linux/debugfs.h>
- #include <linux/dev_printk.h>
- #include <linux/device.h>
- #include <linux/device/devres.h>
- #include <linux/err.h>
- #include <linux/errno.h>
- #include <linux/firmware_attributes.h>
-+#include <linux/fs.h>
- #include <linux/gfp_types.h>
- #include <linux/kdev_t.h>
- #include <linux/kobject.h>
-@@ -25,7 +27,10 @@
- #include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/seq_file.h>
-+#include <linux/sizes.h>
- #include <linux/slab.h>
-+#include <linux/sprintf.h>
- #include <linux/string.h>
- #include <linux/sysfs.h>
- #include <linux/types.h>
-@@ -137,6 +142,12 @@ struct amd_aod_data {
- 	struct amd_aod_fw_setting *fw_settings[AOD_SETTING_MAX];
- };
- 
-+/* One command in debugfs, cmds/<command id>/ */
-+struct amd_aod_dbg_cmd {
-+	struct amd_aod_data *data;
-+	u32 cmd_id;
-+};
-+
- /* A setting exposed as a firmware attribute */
- struct amd_aod_fw_setting {
- 	struct kobject kobj;
-@@ -623,6 +634,217 @@ static const struct kobj_type amd_aod_fw_setting_ktype = {
- 	.default_groups = amd_aod_fw_setting_groups,
- };
- 
-+static int amd_aod_version_show(struct seq_file *s, void *unused)
-+{
-+	struct amd_aod_data *data = s->private;
-+
-+	seq_printf(s, "%u\n", data->version);
-+
-+	return 0;
-+}
-+DEFINE_SHOW_ATTRIBUTE(amd_aod_version);
-+
-+static void amd_aod_oid_print(struct seq_file *s, const struct amd_aod_oid_package *pkg,
-+			      bool raw)
-+{
-+	u32 i;
-+
-+	if (raw) {
-+		seq_write(s, pkg, sizeof(*pkg));
-+		return;
-+	}
-+
-+	seq_printf(s, "Length: %u\n\n", pkg->length);
-+	for (i = 0; i < pkg->length; i++)
-+		seq_printf(s, "[%2u] ID=%-8u property=%u  \"%s\"\n",
-+			   i, pkg->id[i], pkg->property[i], pkg->id_string[i]);
-+}
-+
-+static int amd_aod_oid_show(struct seq_file *s, u32 method_id, bool raw)
-+{
-+	struct amd_aod_data *data = s->private;
-+	struct amd_aod_oid_package *pkg;
-+	int ret;
-+
-+	guard(mutex)(&data->lock);
-+
-+	pkg = kzalloc_obj(*pkg);
-+	if (!pkg)
-+		return -ENOMEM;
-+
-+	ret = amd_aod_get_object_id(data, method_id, pkg);
-+	if (!ret)
-+		amd_aod_oid_print(s, pkg, raw);
-+
-+	kfree(pkg);
-+
-+	return ret;
-+}
-+
-+/*
-+ * The command lists do not fit into the default seq_file buffer, use a
-+ * larger one so that the firmware is only called once per read.
-+ */
-+#define AOD_OID_SHOW_SIZE	SZ_8K
-+
-+#define AMD_AOD_OID_ATTRIBUTE(__name)						\
-+static int __name##_open(struct inode *inode, struct file *file)		\
-+{										\
-+	return single_open_size(file, __name##_show, inode->i_private,		\
-+				AOD_OID_SHOW_SIZE);				\
-+}										\
-+										\
-+static const struct file_operations __name##_fops = {				\
-+	.owner		= THIS_MODULE,						\
-+	.open		= __name##_open,					\
-+	.read		= seq_read,						\
-+	.llseek		= seq_lseek,						\
-+	.release	= single_release,					\
-+}
-+
-+static int amd_aod_object_id_show(struct seq_file *s, void *unused)
-+{
-+	return amd_aod_oid_show(s, AOD_GET_OBJECT_ID, false);
-+}
-+AMD_AOD_OID_ATTRIBUTE(amd_aod_object_id);
-+
-+static int amd_aod_object_id2_show(struct seq_file *s, void *unused)
-+{
-+	return amd_aod_oid_show(s, AOD_GET_OBJECT_ID2, false);
-+}
-+AMD_AOD_OID_ATTRIBUTE(amd_aod_object_id2);
-+
-+static int amd_aod_object_id_raw_show(struct seq_file *s, void *unused)
-+{
-+	return amd_aod_oid_show(s, AOD_GET_OBJECT_ID, true);
-+}
-+AMD_AOD_OID_ATTRIBUTE(amd_aod_object_id_raw);
-+
-+static int amd_aod_object_id2_raw_show(struct seq_file *s, void *unused)
-+{
-+	return amd_aod_oid_show(s, AOD_GET_OBJECT_ID2, true);
-+}
-+AMD_AOD_OID_ATTRIBUTE(amd_aod_object_id2_raw);
-+
-+static int amd_aod_cmd_dvalues_show(struct seq_file *s, void *unused)
-+{
-+	const struct amd_aod_dbg_cmd *cmd = s->private;
-+	struct amd_aod_data *data = cmd->data;
-+	const struct amd_aod_dvalues_result *res = &data->dvalues;
-+	u32 i, count;
-+	int ret;
-+
-+	guard(mutex)(&data->lock);
-+
-+	ret = amd_aod_get_dvalues(data, cmd->cmd_id);
-+	if (ret)
-+		return ret;
-+
-+	count = le32_to_cpu(res->length);
-+	seq_printf(s, "id: %u\n", le32_to_cpu(res->id));
-+	seq_printf(s, "current_value: %u\n", le32_to_cpu(res->current_value));
-+	seq_printf(s, "length: %u\n", count);
-+	seq_puts(s, "dvalues:");
-+	for (i = 0; i < min(count, AOD_DVALUES_COUNT); i++)
-+		seq_printf(s, " %u", le32_to_cpu(res->dvalues[i]));
-+	seq_putc(s, '\n');
-+
-+	return 0;
-+}
-+DEFINE_SHOW_ATTRIBUTE(amd_aod_cmd_dvalues);
-+
-+static int amd_aod_cmd_minmax_show(struct seq_file *s, void *unused)
-+{
-+	const struct amd_aod_dbg_cmd *cmd = s->private;
-+	struct amd_aod_data *data = cmd->data;
-+	const struct amd_aod_minmax_result *res = &data->minmax;
-+	int ret;
-+
-+	guard(mutex)(&data->lock);
-+
-+	ret = amd_aod_get_minmax_stepping(data, cmd->cmd_id);
-+	if (ret)
-+		return ret;
-+
-+	seq_printf(s, "value: %u\ncurrent_value: %u\nmin: %u\nmax: %u\nstepping: %u\n",
-+		   le32_to_cpu(res->id), le32_to_cpu(res->current_value),
-+		   le32_to_cpu(res->min), le32_to_cpu(res->max), le32_to_cpu(res->stepping));
-+
-+	return 0;
-+}
-+DEFINE_SHOW_ATTRIBUTE(amd_aod_cmd_minmax);
-+
-+/*
-+ * One read-only directory per listed command, so that the range or the
-+ * discrete values can be read without writing the command ID first.
-+ */
-+static void amd_aod_debugfs_add_cmds(struct amd_aod_data *data, struct dentry *cmds,
-+				     const struct amd_aod_oid_package *pkg)
-+{
-+	struct device *dev = &data->wdev->dev;
-+	struct amd_aod_dbg_cmd *cmd;
-+	struct dentry *dir;
-+	char name[16];
-+	u32 i;
-+
-+	for (i = 0; i < pkg->length; i++) {
-+		if (!pkg->id[i])
-+			continue;
-+
-+		cmd = devm_kzalloc(dev, sizeof(*cmd), GFP_KERNEL);
-+		if (!cmd)
-+			return;
-+
-+		cmd->data = data;
-+		cmd->cmd_id = pkg->id[i];
-+
-+		scnprintf(name, sizeof(name), "0x%08x", cmd->cmd_id);
-+		dir = debugfs_create_dir(name, cmds);
-+
-+		if (pkg->property[i] == AOD_PROPERTY_LINEAR)
-+			debugfs_create_file("minmax", 0400, dir, cmd, &amd_aod_cmd_minmax_fops);
-+		else
-+			debugfs_create_file("dvalues", 0400, dir, cmd, &amd_aod_cmd_dvalues_fops);
-+	}
-+}
-+
-+static void amd_aod_debugfs_remove(void *dir)
-+{
-+	debugfs_remove(dir);
-+}
-+
-+static void amd_aod_debugfs_init(struct amd_aod_data *data)
-+{
-+	struct amd_aod_oid_package *pkg __free(kfree) = kzalloc_obj(*pkg);
-+	struct device *dev = &data->wdev->dev;
-+	struct dentry *dir, *cmds;
-+	char name[64];
-+
-+	scnprintf(name, sizeof(name), "%s-%s", DRIVER_NAME, dev_name(dev));
-+	dir = debugfs_create_dir(name, NULL);
-+
-+	debugfs_create_file("query_version", 0400, dir, data, &amd_aod_version_fops);
-+	debugfs_create_file("get_object_id", 0400, dir, data, &amd_aod_object_id_fops);
-+	debugfs_create_file("get_object_id2", 0400, dir, data, &amd_aod_object_id2_fops);
-+	debugfs_create_file("get_object_id_raw", 0400, dir, data, &amd_aod_object_id_raw_fops);
-+	debugfs_create_file("get_object_id2_raw", 0400, dir, data, &amd_aod_object_id2_raw_fops);
-+
-+	devm_add_action_or_reset(dev, amd_aod_debugfs_remove, dir);
-+
-+	if (!pkg)
-+		return;
-+
-+	cmds = debugfs_create_dir("cmds", dir);
-+
-+	guard(mutex)(&data->lock);
-+
-+	if (!amd_aod_get_object_id(data, AOD_GET_OBJECT_ID, pkg))
-+		amd_aod_debugfs_add_cmds(data, cmds, pkg);
-+
-+	if (!amd_aod_get_object_id(data, AOD_GET_OBJECT_ID2, pkg))
-+		amd_aod_debugfs_add_cmds(data, cmds, pkg);
-+}
-+
- static void amd_aod_fw_attr_remove(void *_data)
- {
- 	struct amd_aod_data *data = _data;
-@@ -769,6 +991,8 @@ static int amd_aod_probe(struct wmi_device *wdev, const void *context)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to create the firmware attributes\n");
- 
-+	amd_aod_debugfs_init(data);
-+
- 	return 0;
- }
- 
--- 
-2.34.1
-
+>
+> --
+>  i.
+>
+> > On Sat, Dec 12, 2026 at 2:12=E2=80=AFPM Denis Yakovlev <denis@mfthesun.=
+ru> wrote:
+> > >
+> > > From: Denis Yakovlev <mfthesun@vivaldi.net>
+> > >
+> > > HONOR MagicBook laptops such as the MagicBook Pro 16 (2024, DRA-XX)
+> > > control keyboard backlight via the HWMI methods \GKBM (0x1306), \SKBM
+> > > (0x1406), \GKBT (0x1206) and \SKBT (0x1106), and emit WMI events
+> > > 0x2b1-0x2b4 when Fn+Space cycles modes (off, low, high, auto).
+> > >
+> > > Register a platform::kbd_backlight LED class device with max_brightne=
+ss=3D2
+> > > (0=3Doff, 1=3Dlow, 2=3Dhigh) using LED_BRIGHT_HW_CHANGED when \GKBM/\=
+SKBM
+> > > are present and report a known mode, and expose stop_timeout when
+> > > \GKBT/\SKBT are present.
+> > >
+> > > The driver has no PM callbacks and leaves the EC state untouched duri=
+ng
+> > > suspend/resume. The firmware preserves raw modes, including AUTO, acr=
+oss
+> > > s2idle. The stop_timeout ABI accepts decimal values with s/m/h/d suff=
+ixes
+> > > and reads back in seconds with an s suffix.
+> > >
+> > > Tested on HONOR MagicBook Pro 16 DRA-XX, including HIGH, OFF and AUTO
+> > > across suspend/resume.
+> > >
+> > > Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+> > > ---
+> > >  .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
+> > >  drivers/platform/x86/huawei-wmi.c             | 280 ++++++++++++++++=
++-
+> > >  2 files changed, 284 insertions(+), 8 deletions(-)
+> > >  create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-=
+huawei-wmi
+> > >
+> > > diff --git a/Documentation/ABI/testing/sysfs-class-led-driver-huawei-=
+wmi b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+> > > new file mode 100644
+> > > index 000000000..11757daa7
+> > > --- /dev/null
+> > > +++ b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+> > > @@ -0,0 +1,12 @@
+> > > +What:          /sys/class/leds/platform::kbd_backlight/stop_timeout
+> > > +Date:          December 2026
+> > > +KernelVersion: 7.5
+> > > +Contact:       platform-driver-x86@vger.kernel.org
+> > > +Description:
+> > > +               Read/write keyboard backlight auto-off timeout, provi=
+ded by
+> > > +               the huawei-wmi driver. Accepted values are 0..65535 s=
+econds,
+> > > +               with an optional suffix: 's' (seconds), 'm' (minutes)=
+,
+> > > +               'h' (hours), or 'd' (days). Values are parsed in deci=
+mal.
+> > > +               Writing 0 or 0s disables automatic turn-off. Reading =
+returns
+> > > +               the timeout in seconds followed by 's' (for example, =
+"30s").
+> > > +               Exposed only when the ACPI \GKBT and \SKBT methods ar=
+e present.
+> > > diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86=
+/huawei-wmi.c
+> > > index 6671bdca1..13c820b41 100644
+> > > --- a/drivers/platform/x86/huawei-wmi.c
+> > > +++ b/drivers/platform/x86/huawei-wmi.c
+> > > @@ -39,6 +39,10 @@ enum {
+> > >         FN_LOCK_GET                     =3D 0x00000604, /* \GFRS */
+> > >         FN_LOCK_SET                     =3D 0x00000704, /* \SFRS */
+> > >         MICMUTE_LED_SET                 =3D 0x00000b04, /* \SMLS */
+> > > +       KBDLIGHT_TIMEOUT_SET            =3D 0x00001106, /* \SKBT */
+> > > +       KBDLIGHT_TIMEOUT_GET            =3D 0x00001206, /* \GKBT */
+> > > +       KBDLIGHT_MODE_GET               =3D 0x00001306, /* \GKBM */
+> > > +       KBDLIGHT_MODE_SET               =3D 0x00001406, /* \SKBM */
+> > >  };
+> > >
+> > >  union hwmi_arg {
+> > > @@ -65,6 +69,8 @@ struct huawei_wmi {
+> > >
+> > >         struct huawei_wmi_debug debug;
+> > >         struct led_classdev cdev;
+> > > +       struct led_classdev kbd_cdev;
+> > > +       bool kbd_available;
+> > >         struct device *dev;
+> > >
+> > >         struct mutex wmi_lock;
+> > > @@ -94,6 +100,11 @@ static const struct key_entry huawei_wmi_keymap[]=
+ =3D {
+> > >         { KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
+> > >         /* Touchpad disabled by the EC, see 0x283 */
+> > >         { KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
+> > > +       /* Keyboard backlight mode changed by the EC (Fn+Space) */
+> > > +       { KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
+> > > +       { KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
+> > > +       { KE_IGNORE, 0x2b3, { KEY_KBDILLUMTOGGLE } },
+> > > +       { KE_IGNORE, 0x2b4, { KEY_KBDILLUMTOGGLE } },
+> > >         // Ignore Ambient Light Sensoring
+> > >         { KE_KEY,    0x2c1, { KEY_RESERVED } },
+> > >         { KE_END,        0 }
+> > > @@ -311,6 +322,236 @@ static int huawei_wmi_micmute_led_set(struct le=
+d_classdev *led_cdev,
+> > >         }
+> > >  }
+> > >
+> > > +#define HWMI_KBD_MODE_OFF      0x02
+> > > +#define HWMI_KBD_MODE_LOW      0x03
+> > > +#define HWMI_KBD_MODE_HIGH     0x04
+> > > +#define HWMI_KBD_MODE_AUTO     0x10
+> > > +
+> > > +static int huawei_wmi_kbd_mode_to_brightness(u8 mode)
+> > > +{
+> > > +       switch (mode) {
+> > > +       case HWMI_KBD_MODE_OFF:
+> > > +               return 0;
+> > > +       case HWMI_KBD_MODE_LOW:
+> > > +       case HWMI_KBD_MODE_AUTO:
+> > > +               return 1;
+> > > +       case HWMI_KBD_MODE_HIGH:
+> > > +               return 2;
+> > > +       default:
+> > > +               return -EINVAL;
+> > > +       }
+> > > +}
+> > > +
+> > > +static int huawei_wmi_kbd_mode_get(u8 *mode)
+> > > +{
+> > > +       u8 ret[0x100] =3D { 0 };
+> > > +       int err;
+> > > +
+> > > +       err =3D huawei_wmi_cmd(KBDLIGHT_MODE_GET, ret, sizeof(ret));
+> > > +       if (err)
+> > > +               return err;
+> > > +
+> > > +       *mode =3D ret[1];
+> > > +       return 0;
+> > > +}
+> > > +
+> > > +static int huawei_wmi_kbd_mode_set(u8 mode)
+> > > +{
+> > > +       union hwmi_arg arg;
+> > > +
+> > > +       arg.cmd =3D KBDLIGHT_MODE_SET;
+> > > +       arg.args[2] =3D mode;
+> > > +       return huawei_wmi_cmd(arg.cmd, NULL, 0);
+> > > +}
+> > > +
+> > > +static enum led_brightness huawei_wmi_kbd_led_get(struct led_classde=
+v *led_cdev)
+> > > +{
+> > > +       u8 mode;
+> > > +       int b;
+> > > +
+> > > +       if (huawei_wmi_kbd_mode_get(&mode))
+> > > +               return 0;
+> > > +
+> > > +       b =3D huawei_wmi_kbd_mode_to_brightness(mode);
+> > > +       return b < 0 ? 0 : b;
+> > > +}
+> > > +
+> > > +static int huawei_wmi_kbd_led_set(struct led_classdev *led_cdev,
+> > > +                                 enum led_brightness brightness)
+> > > +{
+> > > +       static const u8 modes[] =3D {
+> > > +               HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW, HWMI_KBD_MODE_H=
+IGH,
+> > > +       };
+> > > +
+> > > +       if (brightness >=3D ARRAY_SIZE(modes))
+> > > +               return -EINVAL;
+> > > +
+> > > +       return huawei_wmi_kbd_mode_set(modes[brightness]);
+> > > +}
+> > > +
+> > > +static int huawei_wmi_kbd_timeout_get(u16 *seconds)
+> > > +{
+> > > +       u8 ret[0x100] =3D { 0 };
+> > > +       int err;
+> > > +
+> > > +       err =3D huawei_wmi_cmd(KBDLIGHT_TIMEOUT_GET, ret, sizeof(ret)=
+);
+> > > +       if (err)
+> > > +               return err;
+> > > +
+> > > +       *seconds =3D ret[1] | (ret[2] << 8);
+> > > +       return 0;
+> > > +}
+> > > +
+> > > +static int huawei_wmi_kbd_timeout_set(u16 seconds)
+> > > +{
+> > > +       union hwmi_arg arg;
+> > > +
+> > > +       arg.cmd =3D KBDLIGHT_TIMEOUT_SET;
+> > > +       arg.args[2] =3D seconds & 0xff;
+> > > +       arg.args[3] =3D (seconds >> 8) & 0xff;
+> > > +       return huawei_wmi_cmd(arg.cmd, NULL, 0);
+> > > +}
+> > > +
+> > > +static ssize_t stop_timeout_show(struct device *dev,
+> > > +                                struct device_attribute *attr, char =
+*buf)
+> > > +{
+> > > +       u16 seconds =3D 0;
+> > > +       int err;
+> > > +
+> > > +       err =3D huawei_wmi_kbd_timeout_get(&seconds);
+> > > +       if (err)
+> > > +               return err;
+> > > +
+> > > +       return sysfs_emit(buf, "%us\n", seconds);
+> > > +}
+> > > +
+> > > +static ssize_t stop_timeout_store(struct device *dev,
+> > > +                                 struct device_attribute *attr,
+> > > +                                 const char *buf, size_t count)
+> > > +{
+> > > +       u32 multiplier =3D 1;
+> > > +       u32 seconds =3D 0;
+> > > +       size_t len =3D count;
+> > > +       u32 max;
+> > > +       int err;
+> > > +       size_t i;
+> > > +
+> > > +       if (len && buf[len - 1] =3D=3D '\n')
+> > > +               len--;
+> > > +
+> > > +       if (len) {
+> > > +               switch (buf[len - 1]) {
+> > > +               case 's':
+> > > +                       len--;
+> > > +                       break;
+> > > +               case 'm':
+> > > +                       multiplier =3D 60;
+> > > +                       len--;
+> > > +                       break;
+> > > +               case 'h':
+> > > +                       multiplier =3D 3600;
+> > > +                       len--;
+> > > +                       break;
+> > > +               case 'd':
+> > > +                       multiplier =3D 86400;
+> > > +                       len--;
+> > > +                       break;
+> > > +               }
+> > > +       }
+> > > +
+> > > +       if (!len)
+> > > +               return -EINVAL;
+> > > +
+> > > +       max =3D U16_MAX / multiplier;
+> > > +       for (i =3D 0; i < len; i++) {
+> > > +               u32 digit;
+> > > +
+> > > +               if (buf[i] < '0' || buf[i] > '9')
+> > > +                       return -EINVAL;
+> > > +
+> > > +               digit =3D buf[i] - '0';
+> > > +               if (seconds > max / 10 ||
+> > > +                   (seconds =3D=3D max / 10 && digit > max % 10))
+> > > +                       return -ERANGE;
+> > > +               seconds =3D seconds * 10 + digit;
+> > > +       }
+> > > +
+> > > +       err =3D huawei_wmi_kbd_timeout_set(seconds * multiplier);
+> > > +       if (err)
+> > > +               return err;
+> > > +
+> > > +       return count;
+> > > +}
+> > > +
+> > > +static DEVICE_ATTR_RW(stop_timeout);
+> > > +
+> > > +static umode_t huawei_wmi_kbd_attr_is_visible(struct kobject *kobj,
+> > > +                                             struct attribute *attr,=
+ int n)
+> > > +{
+> > > +       if (!acpi_has_method(NULL, "\\GKBT") || !acpi_has_method(NULL=
+, "\\SKBT"))
+> > > +               return 0;
+> > > +
+> > > +       return attr->mode;
+> > > +}
+> > > +
+> > > +static struct attribute *huawei_wmi_kbd_attrs[] =3D {
+> > > +       &dev_attr_stop_timeout.attr,
+> > > +       NULL
+> > > +};
+> > > +
+> > > +static const struct attribute_group huawei_wmi_kbd_group =3D {
+> > > +       .is_visible =3D huawei_wmi_kbd_attr_is_visible,
+> > > +       .attrs =3D huawei_wmi_kbd_attrs,
+> > > +};
+> > > +
+> > > +static const struct attribute_group *huawei_wmi_kbd_groups[] =3D {
+> > > +       &huawei_wmi_kbd_group,
+> > > +       NULL
+> > > +};
+> > > +
+> > > +static void huawei_wmi_kbd_led_setup(struct device *dev)
+> > > +{
+> > > +       struct huawei_wmi *huawei =3D dev_get_drvdata(dev);
+> > > +       u8 mode =3D 0;
+> > > +       int err;
+> > > +
+> > > +       huawei->kbd_available =3D false;
+> > > +
+> > > +       if (!acpi_has_method(NULL, "\\GKBM") || !acpi_has_method(NULL=
+, "\\SKBM"))
+> > > +               return;
+> > > +
+> > > +       err =3D huawei_wmi_kbd_mode_get(&mode);
+> > > +       if (err || huawei_wmi_kbd_mode_to_brightness(mode) < 0)
+> > > +               return;
+> > > +       huawei->kbd_cdev.name =3D "platform::kbd_backlight";
+> > > +       huawei->kbd_cdev.max_brightness =3D 2;
+> > > +       huawei->kbd_cdev.brightness_set_blocking =3D huawei_wmi_kbd_l=
+ed_set;
+> > > +       huawei->kbd_cdev.brightness_get =3D huawei_wmi_kbd_led_get;
+> > > +       huawei->kbd_cdev.flags =3D LED_BRIGHT_HW_CHANGED;
+> > > +       huawei->kbd_cdev.groups =3D huawei_wmi_kbd_groups;
+> > > +
+> > > +       if (!devm_led_classdev_register(dev, &huawei->kbd_cdev))
+> > > +               huawei->kbd_available =3D true;
+> > > +}
+> > > +
+> > > +static void huawei_wmi_kbd_led_notify(int code)
+> > > +{
+> > > +       static const u8 modes[] =3D {
+> > > +               HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW,
+> > > +               HWMI_KBD_MODE_HIGH, HWMI_KBD_MODE_AUTO,
+> > > +       };
+> > > +       int b;
+> > > +
+> > > +       if (!huawei_wmi || !huawei_wmi->kbd_available)
+> > > +               return;
+> > > +
+> > > +       b =3D huawei_wmi_kbd_mode_to_brightness(modes[code - 0x2b1]);
+> > > +       if (b < 0)
+> > > +               return;
+> > > +
+> > > +       led_classdev_notify_brightness_hw_changed(&huawei_wmi->kbd_cd=
+ev, b);
+> > > +}
+> > > +
+> > >  static void huawei_wmi_leds_setup(struct device *dev)
+> > >  {
+> > >         struct huawei_wmi *huawei =3D dev_get_drvdata(dev);
+> > > @@ -827,6 +1068,9 @@ static void huawei_wmi_process_key(struct input_=
+dev *idev, int code)
+> > >                 kfree(response.pointer);
+> > >         }
+> > >
+> > > +       if (code >=3D 0x2b1 && code <=3D 0x2b4)
+> > > +               huawei_wmi_kbd_led_notify(code);
+> > > +
+> > >         key =3D sparse_keymap_entry_from_scancode(idev, code);
+> > >         if (!key) {
+> > >                 dev_info(&idev->dev, "Unknown key pressed, code: 0x%0=
+4x\n", code);
+> > > @@ -902,28 +1146,46 @@ static int huawei_wmi_probe(struct platform_de=
+vice *pdev)
+> > >         platform_set_drvdata(pdev, huawei_wmi);
+> > >         huawei_wmi->dev =3D &pdev->dev;
+> > >
+> > > +       if (wmi_has_guid(HWMI_METHOD_GUID)) {
+> > > +               mutex_init(&huawei_wmi->wmi_lock);
+> > > +
+> > > +               huawei_wmi_leds_setup(&pdev->dev);
+> > > +               huawei_wmi_kbd_led_setup(&pdev->dev);
+> > > +               huawei_wmi_fn_lock_setup(&pdev->dev);
+> > > +               huawei_wmi_battery_setup(&pdev->dev);
+> > > +               huawei_wmi_debugfs_setup(&pdev->dev);
+> > > +       }
+> > > +
+> > >         while (*guid->guid_string) {
+> > >                 if (wmi_has_guid(guid->guid_string)) {
+> > >                         err =3D huawei_wmi_input_setup(&pdev->dev, gu=
+id->guid_string);
+> > >                         if (err) {
+> > >                                 dev_err(&pdev->dev, "Failed to setup =
+input on %s\n", guid->guid_string);
+> > > -                               return err;
+> > > +                               goto err_input;
+> > >                         }
+> > >                 }
+> > >
+> > >                 guid++;
+> > >         }
+> > >
+> > > -       if (wmi_has_guid(HWMI_METHOD_GUID)) {
+> > > -               mutex_init(&huawei_wmi->wmi_lock);
+> > > +       return 0;
+> > >
+> > > -               huawei_wmi_leds_setup(&pdev->dev);
+> > > -               huawei_wmi_fn_lock_setup(&pdev->dev);
+> > > -               huawei_wmi_battery_setup(&pdev->dev);
+> > > -               huawei_wmi_debugfs_setup(&pdev->dev);
+> > > +err_input:
+> > > +       while (guid > huawei_wmi_events_id_table) {
+> > > +               guid--;
+> > > +               if (wmi_has_guid(guid->guid_string))
+> > > +                       huawei_wmi_input_exit(&pdev->dev, guid->guid_=
+string);
+> > >         }
+> > >
+> > > -       return 0;
+> > > +       huawei_wmi->kbd_available =3D false;
+> > > +
+> > > +       if (wmi_has_guid(HWMI_METHOD_GUID)) {
+> > > +               huawei_wmi_debugfs_exit(&pdev->dev);
+> > > +               huawei_wmi_battery_exit(&pdev->dev);
+> > > +               huawei_wmi_fn_lock_exit(&pdev->dev);
+> > > +       }
+> > > +
+> > > +       return err;
+> > >  }
+> > >
+> > >  static void huawei_wmi_remove(struct platform_device *pdev)
+> > > @@ -937,6 +1199,8 @@ static void huawei_wmi_remove(struct platform_de=
+vice *pdev)
+> > >                 guid++;
+> > >         }
+> > >
+> > > +       huawei_wmi->kbd_available =3D false;
+> > > +
+> > >         if (wmi_has_guid(HWMI_METHOD_GUID)) {
+> > >                 huawei_wmi_debugfs_exit(&pdev->dev);
+> > >                 huawei_wmi_battery_exit(&pdev->dev);
+> > > --
+> > > 2.53.0
+> > >
+> >
+>
+> --
+>  i.
