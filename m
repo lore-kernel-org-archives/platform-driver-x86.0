@@ -1,77 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253784;
-	b=B90hawqCbMTL46TIw9bcjqWJvgg3JXCzORt/IRsCv9ONWtOk8QYjl4aqX4psNw3SEu8R
-	 jzmuT7vjR7VogXuS9uqetrjnq63lxhPsi4FRVz2zf2G/sKywjj4Wd9+2dmqrU6Oi3QYLm
-	 AlKIRBhrZoQAwmVJEMu5vJcwDVS3HuELgPOngVYhSzJIBmQUftxv40X4beq/yBgMEnVTl
-	 NKV8Ul4ArAtfuWbdRUhaeQMF4zuARsKRulNjxIS7MBTGBcCkI8XGs/Rq4xLw6FcV65b67
-	 TxpjpzCCjFx/rDkRacZD6WxSnKgk1g5L4IgnKAgXDgvHTMupMfwusAYDO4hA507eLog==
+	t=1797253792;
+	b=AF4i/ShOvqVKxCQi/ovLnlD6JvoZKWVT7E8erP56UYUTjt60exY2FX6rUD0LNyoBpNaI
+	 bqK0oYRz622/vYdjBsmptS7Ty5F8tZprcOsK/PqQuaC2tL64dtPpQviVA/p0aK3BwAFp5
+	 G+Lms7bMHaT+jP21fV8K1zjUVqxB6QixRM2EAIGN+VUDXzgrvPp/pwsSgBYFMlmQRB5DN
+	 fhXyZ0YP0HL7C1F1Tmt8qL/7896yddhR3PhvqgRTE+KlL34mZCou2dS7frFxFzoKoF/Vw
+	 qLzUqOw0RU3QQhGc6tej0vq9enFVnEQ6qEYe1yc+z2l/zbuBpJtFIuc3BZDACI8yW6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253784;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253792;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=b2sCUOEDW8HAAzwJE5tgE3xGyssLN/L7XW04YsHnLzc=;
-	b=PERFLNDw1L7Lfnn3TOumdFtJkFmGHxTEPPzCbQUNaoMNLmuM7g8Jg0Dyxiw8bL44KzX0
-	 LB4/F2h74lekbVdnx3ykVkGD4qdUHlqPXwc+Wh51p9UsuVwyqwMitZgtUCHYWc1k10y+u
-	 4zfcbqZaMQ7QxxwsSP1sDch9iSkmg5cYR/YET0b+w+ZBI/O55MD2tn0JPJ1QqnG54IU90
-	 1sD757Hgwt/LNwBibW+36ME8wx+PF21DbwFsNAmyDCd+k7ipgvR0Own3xZOJWzgEt8nfm
-	 RLW+f0ig8t07mT32JZ/8MkheKlUfzo5j/gqqC1CN1aBL6TIaGxMSCZVUBZrkwlAV5vQ==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=iKz21DA8dCJObchdCtYvrM5EW2V0CMmTG0psmUrIbuE=;
+	b=Xbru1Dy+RwHgiyTSziDUcxcdGPuhR4kWrkcQQqcJ5EDZJcEWTET6Kay+lFW2B70g3TxC
+	 6A1HnLRKrGAqwRsDhBXmNqrQ6gZy2bqr1wqDT18GjAj+FUHV8uTbUQk6qIY2+wOC5ULmm
+	 ltM5cZT8VpaqczFbHwK1xqAnYhotKBl5ga9/evIMcGpyXVS4lWvk57gmc03W3z0nERRXH
+	 BLxjuWW52XNo3iW3SqLXJGN5Zh/FiSRYrUUnq0ypJlJv9DlBSi3Af8GtuXvKFs9HuOOqd
+	 53sd7Erb6Wfex+FfucuUEMmllW8B43RZh0TMj4vwfELKYBw0ZmxRz8S2myegJt0JZFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HhwNvA9U;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WFd6A31I;
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F060C606A31D
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 13:09:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F060C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25B1606A31D;
+	Mon, 14 Dec 2026 13:09:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F25B1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HhwNvA9U
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WFd6A31I
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797253784; x=1828789784;
-  h=from:to:in-reply-to:references:subject:message-id:date:
-   mime-version:content-transfer-encoding;
-  bh=b2sCUOEDW8HAAzwJE5tgE3xGyssLN/L7XW04YsHnLzc=;
-  b=HhwNvA9UeyI0zz4Zy9glqVF9929lEOEI8GIknHqUbhusAi0vgQPsItL+
-   7rIUTXOWix3SR8Nk1Wv4AE3KwRd9RbCGfeX8BAtPaKNX83LhavfxeOYfp
-   qAjFT0i7ZhHvhqiCgCAD/JTHBq4M8aUUuKns8rbD4OqKf26/m7w6I+i97
-   wBprLTR9ajKlt4vvE7jpZo3qgyH2JRombueFbrMqvHmxNB8bSERBLqcLc
-   pGF8SiEcMBJ8N4CFB5ZWmQCNfhfFP11KBGrPZXVKZWSF6Jd8PC10i8wfd
-   hH2aXTmyD/L+KRIZCUAEfB866mdEJI7YZC4xltzJRpoVw75EiRfR8ObEx
-   w==;
-X-CSE-ConnectionGUID: Ey0k2ivrQc6YANbPW2iTLA==
-X-CSE-MsgGUID: MP0raIzdQ+WUo+bD2j4Fkg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6392865"
+  t=1797253792; x=1828789792;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=iKz21DA8dCJObchdCtYvrM5EW2V0CMmTG0psmUrIbuE=;
+  b=WFd6A31IaJeZeAJJ/pLjPEsrPLITWnP2mYLDGRQNOr2LzXgZk5f1iCK1
+   pWsEe9yo4DTG83t7jqwZGjE+Xgu92bNWMni9F6DRGmIodCpWBHpLVR10E
+   b88zXswkSoatSUg+/uQ+HAidsCdiGP7viDWcixMevYM8yew2FU025y9Nv
+   WaU5glkRZ08kvUAK6JhBCfamGDKyIz49IhkSfxnJYWuTSpa3amQVGgc0d
+   5GmdHHhNQ190Xk75UL2la/0ehfictZDPXKVRkvBY1AUzEaUR5iUlrDV9k
+   ubuBVbMj7vJWVE0uehW3qV8SWvJg4I3oCzEo0Bg7HqeRLN8mXbMyRCrHH
+   Q==;
+X-CSE-ConnectionGUID: 0/wdb4UXTp+7xM3HZ9JLVQ==
+X-CSE-MsgGUID: J73EaIEERtyW8wW1Vwcf4Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6392874"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6392865"
+   d="scan'208";a="6392874"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:09:44 -0800
-X-CSE-ConnectionGUID: +39JKzvWQ8eu0FYm7ZSJiw==
-X-CSE-MsgGUID: IoNLkZQuSZaA1p126mxNKw==
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:09:52 -0800
+X-CSE-ConnectionGUID: kLvOoivlRnqq1yCxxPPPaw==
+X-CSE-MsgGUID: 5IlJLEpqSIGCjEvcWXMZOg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16836961"
+   d="scan'208";a="16836971"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:09:41 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:09:48 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Corentin Chary <corentin.chary@gmail.com>, 
- "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
- Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
- Guanxin Li <202635561@mail.sdu.edu.cn>
-In-Reply-To: <20261212133105.1299970-1-202635561@mail.sdu.edu.cn>
-References: <20261212133105.1299970-1-202635561@mail.sdu.edu.cn>
-Subject: Re: [PATCH] platform/x86: eeepc-laptop: Clean up rfkill on hotplug
- setup failure
-Message-Id: <179725377500.11961.10709772349935548403.b4-ty@b4>
-Date: Mon, 14 Dec 2026 15:09:35 +0200
+To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Hans de Goede <hansg@kernel.org>, Hyunjung Ko <hj351016@gmail.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261116122001.3096223-1-hj351016@gmail.com>
+References: <20261116122001.3096223-1-hj351016@gmail.com>
+Subject: Re: [PATCH v3] platform/x86:
+ lenovo-yoga-tab2-pro-1380-fastcharger: cancel work on teardown
+Message-Id: <179725378344.11961.8601169788727739000.b4-ty@b4>
+Date: Mon, 14 Dec 2026 15:09:43 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -85,16 +86,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Sat, 12 Dec 2026 21:31:05 +0800, Guanxin Li wrote:
+On Mon, 16 Nov 2026 21:20:01 +0900, Hyunjung Ko wrote:
 
-> When eeepc_setup_pci_hotplug() returns -ENODEV, eeepc_rfkill_init()
-> still tries to register the ACPI notify handlers. It then returns
-> -ENODEV without undoing those registrations or unregistering the
-> rfkill devices. Probe frees the driver data, leaving any installed
-> notify handler with a stale context pointer.
-> 
-> Run eeepc_rfkill_exit() for every error returned by eeepc_rfkill_init().
-> The per-radio checks already handle -ENODEV for unsupported radios.
+> fc->work is scheduled from the extcon notifier callback
+> yt2_1380_fc_extcon_evt() (and once from probe), but it is never cancelled.
+> The containing struct yt2_1380_fc and the extcon notifier are both
+> device-managed on the serdev device, and the serdev driver has no
+> ->remove callback, so teardown happens entirely via devres unwinding
+> when yt2_1380_fc_pdev_remove() calls serdev_device_remove().
 > 
 > [...]
 
@@ -109,8 +108,8 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/1] platform/x86: eeepc-laptop: Clean up rfkill on hotplug setup failure
-      commit: 53e513a98c470e91c78324b8cc632abea0990a4f
+[1/1] platform/x86: lenovo-yoga-tab2-pro-1380-fastcharger: cancel work on teardown
+      commit: 713a34594e22c8078d64dd9267c5577eacb30fd5
 
 --
  i.
