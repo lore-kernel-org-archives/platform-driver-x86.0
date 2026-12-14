@@ -1,107 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797223561;
-	b=A10i0/2uFvbUQGdlwFywu7/hAD0F44hB+9ux0XIb8mw5nDcSLL4kalNY8bn5hBxOC7tM
-	 jdi/BXKhumLQvkYUhUq7Fco0Gzy7KUsafaFugFnc8Lr5qVmU35Ry1RaiaxL9R02HKycfc
-	 Jxgi8sg8c5noqbnz2tjB4sDXTgOcNYBt2kOj04M6wdsQw787tWlXlcQSiLZj++UHIueKN
-	 Mz9wOBfyvUD4Z6D2HSeUAA0DjRcgoQXMuHTPU8oDIJGjTfZeXxmPZKEaFFQ6VBLVJl5DT
-	 DaE83DHDvlXW0Th+BA41GJ3qK3G4mUseFPFDKywUbAk/UmP9wCmc8Tw3MQvJQ+hAtaw==
+	t=1797224747;
+	b=h1v/ULM+mnr/dIRZ9PlEadBYkSGyAX/kIjr0vHpT+gH+PMLllvnkZ0E2TuvHjJLaY53M
+	 O8j3zHiSOG+cbdyPmAlL2tmT1Lkv4NwdjmjJHPyJtlTrINvjDL1P6/DAtOwpw6RXXp7Gx
+	 zTnGXGSNGmwJC6CFOo+hTMGEga3kVnIrGCLOJ/Qd0M+QN0/snPels/JHirib8kJuXZZPZ
+	 v0/AbK2NW2TGZhScIAlGTDB18O1yuRC0tKZYkE5D/knJqrngutthxs/C1mEsN0pe7lR+b
+	 nGxc3PQm19yYNhTBpYFpYhDLz2uSN7TXf9YGmxc03ibQcX72FHcAdbBPrNALRhR31XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797223561;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=O+/OwQAQWEcENMN0gAG0cpl++/iBcVXGWVtvrIUXjr4=;
-	b=KdVPXHd/R33xx1sBFOthWTR92BZCa3hhoxaoI/JjNLgWlJ7yiRd1gE2zZ8KPhgumG+nl
-	 8ZH3RHJx5I2/qyGuD7tIfVvkZPxhNkCaUpX274tE2yOAFN4rarwf7DXxt4RM2IVlJzjnL
-	 luCItQ9t8vH5SaBE5UvxHMdEWyDiC7qEHZ3VdYn00zY4kgoZ0XhQEK6h+Fms/9R6Qqi4A
-	 PmDm0dxeC4VGYCiPKmfgzErcuis86eujLg9KgNZlMQvSiXtsKX3DkwXBonwJ8pNeBG0m4
-	 86wwNFTjAoPUcSjZUwWK91kz1ebMLwheEXnC16Rw/jTGd9GzltSTI1iD34XHsgwZBbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797224747;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=JGItmy9Lgq5tys2fL63N+XnzgzKwUlFeXO48E5Dnok0=;
+	b=zKvcybcrph/LemjGg2fIIG6FdE/+eAVu4r1L20X+3BmYnGAJCWcPsULBkEdZTj23paE2
+	 dwjWub5edIiMayzpjjX11qpYkjVdplS05fdodfvsQ0xiNEOwgpqP8pEYKYZHDSwytd0ZC
+	 OtFf+ZIsfSGWgcPgNTzZ+5UWjKSkF2tRWx1oX3pRvPb//RLzGdWuajK1RGGSyUd7v/uRl
+	 Dp45WSD3Kx7+pEZe9K5PQd1qD5Xhr/IQj0wJwxjalgMhT7pHYhvcViuHJirD36rMnXNn7
+	 UHUXqioQj6xAhc2jt3HscFA/b+Cy8CRPDGOmC9vK/aYwXvCvaSe8zJryrMqbFdjEO4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yWBh+iTM;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=pTag8zBQ;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B46606A329
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 04:46:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B46606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E9F606A31D;
+	Mon, 14 Dec 2026 05:05:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E9F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yWBh+iTM
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so1783409b3a.0
-        for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 20:46:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797223560; x=1797828360; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O+/OwQAQWEcENMN0gAG0cpl++/iBcVXGWVtvrIUXjr4=;
-        b=yWBh+iTMtBmU6qtFrrK7DyAgS6rRHRBRepvAjDjyO/cUHnb31jojS5shjKCRQec99F
-         Nm1Y0VxeXOHPZLJbrVKWwavwL1NeyH12wu6C0KkDChuuchprPmu/Rw+s0e0cnN99jsIt
-         8BNApBNKjYs3WS5hnAPg0zgarBFh4mDfMBi7lPlz2EwKP90bSd/ns8NeQrQf1sxnrDUR
-         uy3K54outf2uu2qKdphhwr4zZlIsXitIN1NZhWqXBofkd0Md4hyHrCdh8gS7s1ejgvq+
-         D84xsMmAAY2+/rpTYwCV7fI4mFnTaUANfrpiTIVp5mNtDnKb9caqAm+HLTv+BwUhtFjT
-         XkhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797223560; x=1797828360;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O+/OwQAQWEcENMN0gAG0cpl++/iBcVXGWVtvrIUXjr4=;
-        b=uowc4vUJPl5/DsSKnJOnmh7DvKgt7DquJOv2GK/OuMthylVMSJU8L2B/KZvTDfE3NP
-         WrhMyqajpzBApZBPg6ki4rOqUCFTNVsOUkozC1SvlSFcophX5HSXVkCVHGM4S7J7Grqf
-         MOV5sLWenGNAMhOUa8ONojlMWUt6eegdMKcg1NRfaLSJWwTAvtgnmhgoEBQwh/yrF4bz
-         u4kOWJZODIoYGxYlqh4eFaPJZfF2lKNspWghubuT+IzR+DDSB8kwS5GOpJiSCXWlvqti
-         ym7ZZLNSLOFkFKtqNQ9xpNOs666ccz6K/1iZWT/bfVbW1Dt2U6hMeK55wPisW9g4gORs
-         DDcw==
-X-Forwarded-Encrypted: i=1; AL+hErFz6HAxJf3XGv/4LSzIU8fD4H6gDrqCGUr0bt2QbN30kZtMpliAnwrkm3h2Ike2lVvN/OQ/pZA6UJGXjEbB7u1aCKxj@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMiXmUjQVf2E4gETiL8Ub/e0ibWx1mk8T/c885eNLstKwgj9i+
-	DEXd9c2Hb2QbL9oitChV8hGFgI42ejKPVgtFt/GAclVBF1+NLdsOOrnG
-X-Gm-Gg: AZFdTZfiwxqBvexZK7KEQym1uGEVFW8K0XKVDmJlLHP/c2cVgTSlqI6rSmzyYgoMOcc
-	Nm10JN/EmEn54IIyQ34jf1k5LmzCNM+jxTtQmC9Cq1tzLdNufM63cqRxXE6rvyxMAWtRfss0PoA
-	gU2E/m5WJQyNdtqgd8Ghys2bBM/30noNNGd5x6o5Bm1vI4raoEpZN9NQHFa5egU4OAIMR7lZtli
-	SFXgpvPe4wazdBh/ZQ2THfDxDJm5RkTA23ztFY2ZBagXVQnPQAWBDJLtnmkZBH8yJsKdHuQFcPz
-	Qu/h5WjztEFh3cUcwHOh2l/CoPPC7Nn+gE31RXh5y7D7qyCiwpilQn9qObO4GEEkaaSJ23mDEay
-	dxG/F5m3OErllr5HO3nhbpLGAQiMa+X9XwyXziC2IXkGzx+VCisafgqR8O2xxjbil4yp/ua2K1o
-	EcN+ZqrQRNoO0RM6tOiN70kSvvvn4iHgojOpYjTRHg7xoxh7jYSM+zKOJX78ypNFOHXpCdavYgS
-	xymHH0wcoSVKQLzs1hbdfYk17zGCeJOcm0FAAbNIg40889yz+TgUeOaO7BHE8k3qMOJ0yBwuAbr
-	tDtxLmx5bk16ciuLfWlVIEBxhG2mK7QQJQiX6g+wQjkYHkS3gHFSeIKoJzVgSeNLoOVIKGrQ5Vk
-	+l4L9gAzCkX473EgkIA==
-X-Received: by 2002:a05:6a00:1885:b0:8e2:5619:fda3 with SMTP id d2e1a72fcca58-8e9ea5d81a3mr3696657b3a.26.1797223560474;
-        Sun, 13 Dec 2026 20:46:00 -0800 (PST)
-Received: from localhost ([2401:4900:1c2b:b6e3:8617:d4dc:874d:91e2])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea44c9e53dsm2372190b3a.28.2026.12.13.20.45.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 20:45:59 -0800 (PST)
-From: Punnay Sharma <punnaysharma805@gmail.com>
-To: Rong Zhang <i@rong.moe>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Armin Wolf <W_Armin@gmx.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Vladyslav Karpenko <karpenkovladyslav227@gmail.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=pTag8zBQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=JGItmy9Lgq5tys2fL63N+XnzgzKwUlFeXO48E5Dnok0=; b=pTag8zBQw52sOQhlDznwCYB07Y
+	VuRonNejuuUOzfW2kLSGXN6LtrrlRIA3PXa1YVwtuBgggpUx/p5AjfRQYmF187gctsVbYGzL98EVD
+	RTad8OSdiACmePzaNA7/rEYJwRfk+D8TmEQFctT2t10RvWdLjjMPzzeSFxpr/ndvFJg6xPfdx2ccA
+	U6btLmhOye3pF9VULk9EouNVKJz4x2PnEv9G8aJ0hatiFvdquGUn+HFrTKtH2c2s7/BZmNfTw9als
+	FuPd5kHyEuMZFCIRl0gYBZWQg6nkUYu0v0XyZfUmzekUP6W4/xf/rk9CPnMCHnIFuVMddviP5CD/B
+	VzdwDa/w==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xcyFq-003RUj-0S;
+	Mon, 14 Dec 2026 05:05:43 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Maximilian Luz <luzmaximilian@gmail.com>,
+	Ivor Wanders <ivor@iwanders.net>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Gabriele <rocchiagabriele@proton.me>,
-	Aditya Dash <mradityadash@gmail.com>,
-	Antheas Kapenekakis <lkml@antheas.dev>
-Subject: Re: [PATCH 0/6] platform/x86: lenovo-wmi-other: Improve fan reporting and add simulated PWM control
-Date: Mon, 14 Dec 2026 10:15:40 +0530
-Message-ID: <20261214044540.215275-1-punnaysharma805@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
+	sashiko-reviews@lists.linux.dev
+Subject: [PATCH v4] hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
+Date: Mon, 14 Dec 2026 13:05:26 +0800
+Message-ID: <20261214050526.924043-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -112,75 +72,285 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-Hi Rong,
+The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
+default.  Expose it as fan1_min, gated by the has_fan_min property
+added by the platform/surface patch (Message-ID:
+<20261213055006.1963587-1-emfox@debian.org>).
 
-I'm working on read-only custom fan curve support for Legion/LOQ
-machines. Your series overlaps with it, so I'd like your input before
-sending mine.
+The EC keeps its own curve; reads return the last value written.
+FAN 0x17 has no response on the tested Surface Pro 8.  Values are
+clamped to 0..U16_MAX.
 
-My series is based on review-ilpo-next (98cb5733b225). It adds
-lenovo-wmi-fan, bound to the Fan Method GUID
-92549549-4BDE-4F06-AC04-CE8BF898DBAA. It only reads the curve:
-temperatures from Fan Table Data (87FB2A6D-D802-48E7-9208-4576C5F5C8D8),
-fan levels from Fan Method method 5 (Fan_Get_Table), and the active
-thermal mode from GameZone method 55.
+The EC cannot read the floor back; fan1_min returns the last value
+successfully written through the attribute, and is 0 until then.  The
+floor is cleared when the driver is unbound and re-applied after resume
+or hibernation restore.
 
-The series modifies wmi-capdata.[ch], wmi-gamezone.c, wmi-helpers.[ch],
-lenovo-wmi-gamezone.rst and lenovo-wmi-other.rst, and adds wmi-fan.c
-and lenovo-wmi-fan.rst, along with the build and maintainer files. It
-doesn't touch wmi-other.c.
+Tested on a Surface Pro 8: writing 3000 reads back 3000; writing 0
+clears the request.
 
-The overlap is with your patch 6/6. My driver exposes read-only
-pwm1_auto_point*_pwm and tempN_auto_point*_temp on its own hwmon
-device, while yours exposes pwm1 and pwm1_enable for the same fan
-through lenovo_wmi_other.
+Signed-off-by: Emfox Zhou <emfox@debian.org>
+---
 
-This causes three issues: the curve points and their PWM controls end
-up on different hwmon devices; your PWM scale (0-255 mapped to
-fanX_min..fanX_max from Fan Test Data) isn't available to my driver
-because Fan Test Data belongs to lenovo-wmi-other's aggregate, giving
-the same fan two PWM scales; and in your manual mode, the curve is
-inactive but a separate driver can't see that state.
+Changes in v4:
+- Document that the EC cannot read the floor back, in both the documentation and the code.
+Link: https://lore.kernel.org/all/20261213163100.1193405-1-emfox@debian.org/
 
-Derek suggested putting curve support in lenovo-wmi-other:
-https://lore.kernel.org/all/CAFqHKT=ozs1i1GwTwhh_A3DQauvn78cL8GHvJJGz+arRsZ=1Vg@mail.gmail.com/
+ Documentation/hwmon/surface_fan.rst |  22 ++++-
+ drivers/hwmon/Kconfig               |   7 +-
+ drivers/hwmon/surface_fan.c         | 122 ++++++++++++++++++++++++++--
+ 3 files changed, 141 insertions(+), 10 deletions(-)
 
-I chose a separate driver because the Other Mode dumps I checked
-expose no Fan_Get_Table method (newer ones handle at most 17, 18, 19
-and 99; on older ones, id 5 is a different function). So something
-needs to bind the Fan Method device either way. Antheas also suggested
-a standalone driver:
-https://lore.kernel.org/all/CAGwozwFNanrMj4TG1LuxQmRzVXfqc-3Veridf_Xy73DeOO8k8g@mail.gmail.com/
+diff --git a/Documentation/hwmon/surface_fan.rst b/Documentation/hwmon/surface_fan.rst
+index 07942574c..c75c83679 100644
+--- a/Documentation/hwmon/surface_fan.rst
++++ b/Documentation/hwmon/surface_fan.rst
+@@ -5,7 +5,10 @@ Kernel driver surface_fan
+ 
+ Supported Devices:
+ 
++  * Microsoft Surface Pro 8
+   * Microsoft Surface Pro 9
++  * Microsoft Surface Pro 10
++  * Microsoft Surface Pro 11
+ 
+ Author: Ivor Wanders <ivor@iwanders.net>
+ 
+@@ -13,7 +16,9 @@ Description
+ -----------
+ 
+ This provides monitoring of the fan found in some Microsoft Surface Pro devices,
+-like the Surface Pro 9. The fan is always controlled by the onboard controller.
++like the Surface Pro 9.  The fan is normally controlled by the onboard
++controller; on devices that support it, ``fan1_min`` can request a minimum
++speed floor through the EC.
+ 
+ Sysfs interface
+ ---------------
+@@ -22,4 +27,19 @@ Sysfs interface
+ Name                    Perm    Description
+ ======================= ======= =========================================
+ ``fan1_input``          RO      Current fan speed in RPM.
++``fan1_min``            RW      Requested minimum RPM floor, 0 = default.
+ ======================= ======= =========================================
++
++``fan1_min`` is available only where the fan node advertises support
++for the FAN 0x0b minimum-speed command.  It accepts a 16-bit RPM value; 0
++restores the EC default.  The EC has no command to read the floor back,
++so reading it returns the last value successfully written through this
++attribute by the driver (0 after probe or driver reload), not the EC's
++actual floor.  A floor set through this attribute is cleared when the
++driver is unbound and re-applied after resume or hibernation restore;
++both are best effort.
++No ``fan1_min_alarm`` attribute is provided: this is a control
++setting, not an alarm threshold.
++
++The driver also binds on Surface Laptop 5/6/7 and Laptop Studio 2, where
++only ``fan1_input`` is available.
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 18c682e1a..066cef947 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -2326,10 +2326,11 @@ config SENSORS_SURFACE_FAN
+ 	  have a fan, like the Surface Pro 9.
+ 
+ 	  This makes the fan's current speed accessible through the hwmon
+-	  system. It does not provide control over the fan, the firmware is
+-	  responsible for that, this driver merely provides monitoring.
++	  system.  On devices that support it, fan1_min can request a minimum
++	  fan speed; the firmware still owns the fan curve.
+ 
+-	  Select M or Y here, if you want to be able to read the fan's speed.
++	  Select M or Y here, if you want to be able to read the fan's speed
++	  and, on supported devices, set its minimum speed.
+ 
+ config SENSORS_SURFACE_TEMP
+ 	tristate "Microsoft Surface Thermal Sensor Driver"
+diff --git a/drivers/hwmon/surface_fan.c b/drivers/hwmon/surface_fan.c
+index aafb4ac92..a974c7fed 100644
+--- a/drivers/hwmon/surface_fan.c
++++ b/drivers/hwmon/surface_fan.c
+@@ -9,6 +9,7 @@
+ #include <linux/hwmon.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/pm.h>
+ #include <linux/surface_aggregator/device.h>
+ #include <linux/types.h>
+ 
+@@ -18,15 +19,37 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(__ssam_fan_rpm_get, __le16, {
+ 	.command_id      = 0x01,
+ });
+ 
++SSAM_DEFINE_SYNC_REQUEST_CL_W(__ssam_fan_min_rpm_set, __le16, {
++	.target_category = SSAM_SSH_TC_FAN,
++	.command_id      = 0x0b,
++});
++
++struct surface_fan {
++	struct ssam_device *sdev;
++	struct device *hdev;
++	/*
++	 * Last value successfully written through fan1_min.  The EC has no way
++	 * to read the floor back; zero means no floor was requested through
++	 * this attribute.
++	 */
++	u16 min_rpm;
++	bool has_fan_min;
++};
++
+ static int surface_fan_hwmon_read(struct device *dev,
+ 				  enum hwmon_sensor_types type, u32 attr,
+ 				  int channel, long *val)
+ {
+-	struct ssam_device *sdev = dev_get_drvdata(dev);
++	struct surface_fan *fan = dev_get_drvdata(dev);
+ 	int ret;
+ 	__le16 value;
+ 
+-	ret = __ssam_fan_rpm_get(sdev, &value);
++	if (attr == hwmon_fan_min) {
++		*val = fan->min_rpm;
++		return 0;
++	}
++
++	ret = __ssam_fan_rpm_get(fan->sdev, &value);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -35,14 +58,46 @@ static int surface_fan_hwmon_read(struct device *dev,
+ 	return 0;
+ }
+ 
++static int surface_fan_hwmon_write(struct device *dev,
++				   enum hwmon_sensor_types type, u32 attr,
++				   int channel, long val)
++{
++	struct surface_fan *fan = dev_get_drvdata(dev);
++	__le16 value;
++	int ret;
++
++	val = clamp_val(val, 0, U16_MAX);
++	value = cpu_to_le16((u16)val);
++	ret = __ssam_fan_min_rpm_set(fan->sdev, &value);
++	if (!ret)
++		fan->min_rpm = (u16)val;
++	return ret;
++}
++
++static umode_t surface_fan_hwmon_is_visible(const void *drvdata,
++					    enum hwmon_sensor_types type,
++					    u32 attr, int channel)
++{
++	const struct surface_fan *fan = drvdata;
++
++	if (type != hwmon_fan || channel != 0)
++		return 0;
++
++	if (attr == hwmon_fan_min)
++		return fan->has_fan_min ? 0644 : 0;
++
++	return attr == hwmon_fan_input ? 0444 : 0;
++}
++
+ static const struct hwmon_channel_info *const surface_fan_info[] = {
+-	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT),
++	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_MIN),
+ 	NULL
+ };
+ 
+ static const struct hwmon_ops surface_fan_hwmon_ops = {
+-	.visible = 0444,
++	.is_visible = surface_fan_hwmon_is_visible,
+ 	.read = surface_fan_hwmon_read,
++	.write = surface_fan_hwmon_write,
+ };
+ 
+ static const struct hwmon_chip_info surface_fan_chip_info = {
+@@ -50,18 +105,72 @@ static const struct hwmon_chip_info surface_fan_chip_info = {
+ 	.info = surface_fan_info,
+ };
+ 
++static void surface_fan_clear_floor(void *data)
++{
++	struct surface_fan *fan = data;
++	__le16 zero = 0;
++
++	if (fan->min_rpm) {
++		int ret = __ssam_fan_min_rpm_set(fan->sdev, &zero);
++
++		if (ret)
++			dev_warn(&fan->sdev->dev, "failed to clear fan floor: %d\n", ret);
++	}
++}
++
+ static int surface_fan_probe(struct ssam_device *sdev)
+ {
++	struct surface_fan *fan;
+ 	struct device *hdev;
++	int ret;
++
++	fan = devm_kzalloc(&sdev->dev, sizeof(*fan), GFP_KERNEL);
++	if (!fan)
++		return -ENOMEM;
++
++	fan->sdev = sdev;
++	fan->has_fan_min = device_property_read_bool(&sdev->dev, "has_fan_min");
++	ssam_device_set_drvdata(sdev, fan);
++
++	/*
++	 * Register before the hwmon device so that devres runs this after
++	 * hwmon_device_unregister(): no sysfs write can re-arm the floor.
++	 */
++	ret = devm_add_action_or_reset(&sdev->dev, surface_fan_clear_floor, fan);
++	if (ret)
++		return ret;
+ 
+ 	hdev = devm_hwmon_device_register_with_info(&sdev->dev,
+-						    "surface_fan", sdev,
++						    "surface_fan", fan,
+ 						    &surface_fan_chip_info,
+ 						    NULL);
++	if (IS_ERR(hdev))
++		return PTR_ERR(hdev);
+ 
+-	return PTR_ERR_OR_ZERO(hdev);
++	fan->hdev = hdev;
++	return 0;
+ }
+ 
++static int surface_fan_resume(struct device *dev)
++{
++	struct surface_fan *fan = dev_get_drvdata(dev);
++	__le16 value;
++	int ret;
++
++	guard(hwmon_lock)(fan->hdev);
++	if (!fan->min_rpm)
++		return 0;
++
++	value = cpu_to_le16(fan->min_rpm);
++	ret = __ssam_fan_min_rpm_set(fan->sdev, &value);
++	if (ret)
++		dev_warn(dev, "failed to restore fan floor: %d\n", ret);
++
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(surface_fan_pm_ops, NULL, surface_fan_resume);
++
+ static const struct ssam_device_id ssam_fan_match[] = {
+ 	{ SSAM_SDEV(FAN, SAM, 0x01, 0x01) },
+ 	{},
+@@ -74,6 +183,7 @@ static struct ssam_device_driver surface_fan = {
+ 	.driver = {
+ 		.name = "surface_fan",
+ 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
++		.pm = pm_sleep_ptr(&surface_fan_pm_ops),
+ 	},
+ };
+ module_ssam_device_driver(surface_fan);
 
-I see two options:
-
-(a) Keep lenovo-wmi-fan standalone, with its own hwmon device and no
-    pwm1_enable.
-
-(b) Expose the curve as auto points on your lenovo_wmi_other pwm1.
-    lenovo-wmi-fan would read method 5 and pass the levels to your
-    driver through a notifier (like the thermal-mode path) or a
-    component. Fan Table Data would join your aggregate too.
-
-I'm fine with either. If you prefer (b), should I wait for your series
-to land and base mine on it?
-
-The work builds on Aditya's RFC:
-https://lore.kernel.org/all/20260821214728.87773-1-mradityadash@gmail.com/
-
-Aditya's family survey:
-https://lore.kernel.org/all/53842308-7AA5-4885-94D9-527F6140CA6C@gmail.com/
-
-Rodrigo's method 6 capture on a LOQ 15IAX9:
-https://lore.kernel.org/all/DS0PR18MB5477DEB7537E814909B41586DBB22@DS0PR18MB5477.namprd18.prod.outlook.com/
-
-Your RFC reviews:
-https://lore.kernel.org/all/f0a05df88c4e0ea2f9b7680b24a94c227e5375e1.camel@rong.moe/
-https://lore.kernel.org/all/3dca1e1efa285d8644b8ac681a5fb41742ce06a6.camel@rong.moe/
-
-Vladyslav's series:
-https://lore.kernel.org/all/20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99106e414897@gmail.com/
-
-Thanks,
-Punnay
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
