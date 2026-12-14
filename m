@@ -1,67 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797224747;
-	b=h1v/ULM+mnr/dIRZ9PlEadBYkSGyAX/kIjr0vHpT+gH+PMLllvnkZ0E2TuvHjJLaY53M
-	 O8j3zHiSOG+cbdyPmAlL2tmT1Lkv4NwdjmjJHPyJtlTrINvjDL1P6/DAtOwpw6RXXp7Gx
-	 zTnGXGSNGmwJC6CFOo+hTMGEga3kVnIrGCLOJ/Qd0M+QN0/snPels/JHirib8kJuXZZPZ
-	 v0/AbK2NW2TGZhScIAlGTDB18O1yuRC0tKZYkE5D/knJqrngutthxs/C1mEsN0pe7lR+b
-	 nGxc3PQm19yYNhTBpYFpYhDLz2uSN7TXf9YGmxc03ibQcX72FHcAdbBPrNALRhR31XQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797224747;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Debian-User;
-	bh=JGItmy9Lgq5tys2fL63N+XnzgzKwUlFeXO48E5Dnok0=;
-	b=zKvcybcrph/LemjGg2fIIG6FdE/+eAVu4r1L20X+3BmYnGAJCWcPsULBkEdZTj23paE2
-	 dwjWub5edIiMayzpjjX11qpYkjVdplS05fdodfvsQ0xiNEOwgpqP8pEYKYZHDSwytd0ZC
-	 OtFf+ZIsfSGWgcPgNTzZ+5UWjKSkF2tRWx1oX3pRvPb//RLzGdWuajK1RGGSyUd7v/uRl
-	 Dp45WSD3Kx7+pEZe9K5PQd1qD5Xhr/IQj0wJwxjalgMhT7pHYhvcViuHJirD36rMnXNn7
-	 UHUXqioQj6xAhc2jt3HscFA/b+Cy8CRPDGOmC9vK/aYwXvCvaSe8zJryrMqbFdjEO4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=pTag8zBQ;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797229093;
+	b=kVvyzjdei/yeJWqbgQ7bBWO17XqvJheXeIX3sr86MV4eHX58KSWwuMiZTLbNi4qfbmso
+	 jsbvgY6rvNvX4lGCULqkgaT3A8jI2FvduQ5TXiXtGDLcvPjxPk2LQ1LeLWLIfaTvyBM5T
+	 +4EUD5NuCy1qUGClCCvBwd0xCvuNcA3Mlj8GRRCA9GSxvdKPoRrK0MB+ButFvvDPpgj1l
+	 zF5ZmHxVD2IciUNXaIK301sAdo24scaBDBrPFO9mtjZ95LwUYNvx2qoM+wHZF9k9z3daM
+	 pMdUg7t7P2tlciXUuJDb/BWbTQtHhY2KIsoe/gKBPb7IHvlX39alEjQ6x1RxB9JZZJQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229093;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=CLzGKuVxS19KoirDNSIQC2qoW3xB55TSMGULOJw3pf8=;
+	b=h8H8p09rAl1LMLtX1imIXw94xKwiwivtgrFWPcK/JcwuY1/0ckC2+oQ+f0lBAD5csfMp
+	 ZfJNw2N+RqsRi+vctrwGo3jhXl6G4fJSE4nDYiYiTYSeNDL9hT0N0Ys5LGkDmYh1D0WzG
+	 79+eJsY1iDyUMtkaG/qzY/lIhRhGvJfHztl9ymVTVlcVKAm6kQUaxNgg3rJMsKLHCH2/a
+	 WjhxuIgjzDhRjEcioLWf0IQJV/KsOF8EqGv9TFpjYcA3A0sz4ZjhqXcpoHkksUSKPwizh
+	 rewUIYhKgqVXZlIVtH6pveHXDwoL2C6/7ZwEe2HFkMyI2nFLI4hGly4GWewgfsagNYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MnRIgcuq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.15
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013015.outbound.protection.outlook.com [40.93.201.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E9F606A31D;
-	Mon, 14 Dec 2026 05:05:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E9F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F9F606A338;
+	Mon, 14 Dec 2026 06:18:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62F9F606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=pTag8zBQ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=JGItmy9Lgq5tys2fL63N+XnzgzKwUlFeXO48E5Dnok0=; b=pTag8zBQw52sOQhlDznwCYB07Y
-	VuRonNejuuUOzfW2kLSGXN6LtrrlRIA3PXa1YVwtuBgggpUx/p5AjfRQYmF187gctsVbYGzL98EVD
-	RTad8OSdiACmePzaNA7/rEYJwRfk+D8TmEQFctT2t10RvWdLjjMPzzeSFxpr/ndvFJg6xPfdx2ccA
-	U6btLmhOye3pF9VULk9EouNVKJz4x2PnEv9G8aJ0hatiFvdquGUn+HFrTKtH2c2s7/BZmNfTw9als
-	FuPd5kHyEuMZFCIRl0gYBZWQg6nkUYu0v0XyZfUmzekUP6W4/xf/rk9CPnMCHnIFuVMddviP5CD/B
-	VzdwDa/w==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xcyFq-003RUj-0S;
-	Mon, 14 Dec 2026 05:05:43 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Maximilian Luz <luzmaximilian@gmail.com>,
-	Ivor Wanders <ivor@iwanders.net>
-Cc: linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: [PATCH v4] hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
-Date: Mon, 14 Dec 2026 13:05:26 +0800
-Message-ID: <20261214050526.924043-1-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MnRIgcuq
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wvmZ7VojAxlP/giJhIw7eUo2Ak18T/rFOtXYxB2K4KtnsYCEKu1D0tleeeCf26U3pIuKQ+5T69ptWGE53ePukvdwtlvyc4Vp7ot+fWEE856cR09a4vz7XKIM0eJ8y48AEMMOSzdt4AyWgJpO28k51J0BwIvVjOtf3b2RijWLAlZVAOF3Y2QRhpPAtYJ8QkHg0jy/xK9vg0ZbRagJcROlZNjNwQpl47M02hI2g8sPBvrv0gpYsdbqTCDtdiQdUaLAq0rqUFQwe7BDHM9HbU4WJIyhiEy32Huggt+ejnEb+yse7DWjOtGcFNFlys48sG+FKeeuoegAJ3zmW1zdUY1oAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CLzGKuVxS19KoirDNSIQC2qoW3xB55TSMGULOJw3pf8=;
+ b=Okl4O0S8e/wgmehShO2WoC72uXdtl0D6oZqcUO32V4Tr/JQtioQg3iP9huqkq7OcWUmk7VL4zc+VDCjDoBbPKgeKZSPyA6O8/ESSUFTxBAIhPznI+3Jt9qNJsRyPZcYsgQ/8Dtj/LU7axfnVEs9tImZILGXRPi4PdtIsIT1vvCdhXejQ/8NRknzYfJ4+s9pdrhHeo3ZwLwy4vGcVtZ6b5oPAYxHG4mznlDoFo0H/z1/DPxMqdF+gwQW2jR35fy6oWnwNYs41QaZdiMpSeQozwHMA3FP5OiW4IiCMIJAxe7yW8ByU06Kw5lsZqjZJGr9zWpeB3PN8j9fzr5dlRg1Hkw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=CLzGKuVxS19KoirDNSIQC2qoW3xB55TSMGULOJw3pf8=;
+ b=MnRIgcuqeZkiZi+0nEd8labAIpL5flv2P3MFe8FCU7TcKtXfX6jlYxVLUEkIT6f5WjIfhASWT5/jOOqcgV7d91pUq7AdSN5LGNCqxP8Hpi4pJlXU5tbyHegkNrwpGs9sjV3lojowB54h7rwqCmTUwLuKkmuOszYkr8Qa1B48ZQE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH8PR12MB7325.namprd12.prod.outlook.com (2603:10b6:510:217::19)
+ by MN0PR12MB5833.namprd12.prod.outlook.com (2603:10b6:208:378::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Mon, 14 Dec
+ 2026 06:18:10 +0000
+Received: from PH8PR12MB7325.namprd12.prod.outlook.com
+ ([fe80::8024:a7ee:b29c:a4fc]) by PH8PR12MB7325.namprd12.prod.outlook.com
+ ([fe80::8024:a7ee:b29c:a4fc%5]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
+ 06:18:10 +0000
+Message-ID: <c7d6f57c-87ed-4768-b996-164b4c7da066@amd.com>
+Date: Mon, 14 Dec 2026 11:48:04 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/2] platform/x86/amd/hsmp: Report raw SMU mailbox
+ status via smu_response
+To: Mario Limonciello <mario.limonciello@amd.com>,
+ Muralidhara M K <muralidhara.mk@amd.com>, ilpo.jarvinen@linux.intel.com,
+ Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Muthusamy Ramalingam <muthusamy.ramalingam@amd.com>
+References: <20261201161129.767731-1-muralidhara.mk@amd.com>
+ <20261201161129.767731-3-muralidhara.mk@amd.com>
+ <5fb9bfb4-a36a-4403-9d1d-7687891ed2ce@amd.com>
+ <71826be2-bb35-4567-9b4c-0684729e6481@amd.com>
+ <ef8d6266-0eb7-4cc4-955e-db09e6c5d9b8@amd.com>
+ <946b85d0-d28f-44f4-accf-b2b8f5e5da9a@amd.com>
+ <4b129369-14c1-40aa-9687-9440015b899f@amd.com>
+Content-Language: en-US
+From: "M K, Muralidhara" <muralimk@amd.com>
+In-Reply-To: <4b129369-14c1-40aa-9687-9440015b899f@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5P287CA0047.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:175::9) To PH8PR12MB7325.namprd12.prod.outlook.com
+ (2603:10b6:510:217::19)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -71,286 +105,144 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH8PR12MB7325:EE_|MN0PR12MB5833:EE_
+X-MS-Office365-Filtering-Correlation-Id: a0f8bc58-b504-467b-72a7-08df59aa0695
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|11063799006|5023799004|4143699003|56012099006|22082099003|18002099003|6133799003|3023799007|10067099003|261022075727099003|261022105027099003|261028144727099003|261021121427099003|261026140227099003|261009223027099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	FGvSBfq/Vvr23AIl0OUBzMQYUish3c60MxW6uw64exQutIo2BjtfMGDMeTLNhpJxkJJ30CczVFcObV33x0KZXQs2T4n0O29bZ1q/zui4X59OmixjKoM0YRWmCQwDtvC8ojqVnHDEAUEQ/b5mskiHZJGLLLJtCPpLcY73Cn/CQz2oB7EtkKuL6lbpjNonV6aTXfyaub6zEUltCJWUS54RoyjTy9rv+0evt5bAVX0nqPV+0Ylfk58mldp2yJyFxq7Lw+jXhi17jnA6kSXZz2gMo672nNlXvQBTcvxZydlQXI1WXsWe6DIy4ktx1jyn3Gf/GF3lgV70n8GOw2J8aRHjU/zwSa2hQ0rVL+EumGLzoydz5tWezP2R5Jk3QjOYVQU1923v3xlW7tBIthT5tGSG1fjj57SXTQxYX/SA2N3msM7crVKvZ8qQTx+ePX9yVKOvjS9XOJvXsov8Mm4dHSQsft5gWeQ9pmb2648AAI17F/VVc8ZO8hAtW4EuOdlT2QTjpgRkmPtEBzzdOmXTRti8s/P1HhbuM9ERPvj64Krr8pbwjIMe01qsoRFV8ZzcJhwBhkrhSf92nH78WGbtfcKhtqNBnyu64lna5hr9hOjXGxreUFa+b5QEWv6jbJKOxq+7Ow+ujrFGA3I9YwBV+ApTzlIbNpYS1wbXWGSAFMLjJLM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR12MB7325.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(5023799004)(4143699003)(56012099006)(22082099003)(18002099003)(6133799003)(3023799007)(10067099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021121427099003)(261026140227099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?YVNRUGw2NFhmTkNQWnFWNk80d3EvZ3V1OWpIaE94N0lFdFl4cHU0NFlwcEpw?=
+ =?utf-8?B?VFhrUHd6Nyt2T0JWVnlaNkY1RUZlZExRaFUvTlRjallta3g1UTBuZ3Z5ZGg0?=
+ =?utf-8?B?MW8zRDV4Q1dCOGlrL2RBaWFXR05EankrcTJKdTZibER2MFlvRUgrRnYyY01S?=
+ =?utf-8?B?OEZic2lXZGMvbXJvbjFhUmtQNDJzM2RtT1V4NndZcUo5b0l2OGVSRzgwbDNJ?=
+ =?utf-8?B?YXZoUVNMQjhMTVVWa1dzWjNiZ0hxMEY0RENaS2ZrMmRYRmFFdWpGNzdTWnhE?=
+ =?utf-8?B?ZWVsZzZ6b2xpNkJyTVJtWWVobkhMaTh6Vjg2ejhCTnljTWJ0dm5QWm9LalJI?=
+ =?utf-8?B?OEp0ZlVVTXhSamVjM05MU3hwc2NwOVh3VExlWG5HUU02c3ZwL1ZEbUlNQkQ2?=
+ =?utf-8?B?NE5vYmJ6NUN3SjNnRUFnamNyVUJyUUFDb0Y1Q3Ewbm80dmk4UDNETXlQUEti?=
+ =?utf-8?B?NFRNc1ZtQThORXVFQTY0cHVIdTdROGYrcUxIdWhkRHFpamRheTNEdWRvWUha?=
+ =?utf-8?B?Ukl4TWpBeE9YUndFNlJjQmtMcHZ2RXdKVnl1dlU5WDBuU09nMHR5K3IwYlNl?=
+ =?utf-8?B?akFoOXZYdTgvaldwR0t1TlpSSDlhVE9hS3hCTjRLcXozcS8rVUt5ZHVMbGV1?=
+ =?utf-8?B?bVFLVVhweUpDcUNZVGhLUjh5Uk9pT0dYQjRWdjB5bzh2dmd1cWdxbCtueXhR?=
+ =?utf-8?B?MmlkU0pzQXFvcFJKbU1NVEZLQjV0UzRRd0x3NVp3elBES3N5YjZMekJoSmVH?=
+ =?utf-8?B?RS9NT2JLYzJweEp3MFNRakR6WlUyanJYTmdlMk9tYlZIWE1FYXBnVE4wT3J2?=
+ =?utf-8?B?N1FMMXZnYlIyLzhqMnN1aGh1SExKd2NtVE1tMzNoTzBLTmlrR0xON1lNdFk0?=
+ =?utf-8?B?RUIxM0VCdmZmdngvc0RldWhSK200Y2I3a0I3YnJnekVoNkhkeHE3Wmlab1NX?=
+ =?utf-8?B?TnNkNS9idXAySTJzS0pWSXF5dVZlL3ViMzVqZklYYVpuZlhGRWxGdnF1MXRo?=
+ =?utf-8?B?djRNTlU5dkp4S2dMWXhoTWtWNk9EdzhuRnBnaWo4QUZDcy8rZ3Q0USs5OWVy?=
+ =?utf-8?B?WHEydE55V2RxQVBsMFhNSDZ6M2hyWVR5bVpnZHNObGVTVHltVURieFE1U1Z0?=
+ =?utf-8?B?TGFHMkVGVno5TG9iSXdUeEhjU3o0K0VObC8zSFFGMStIZnFkK0JvR2FxeG14?=
+ =?utf-8?B?ZG5aK29xOGJlaDRVVTR0LzFQVHo5TWZFdWd2aDZscEVaQXdMOEwraHdXVFhY?=
+ =?utf-8?B?K0hUYXh1Vi9RMExab2tYbVBORzJPNkZTYjRvbW1CWXIweUs5RUpqdS9vWG9L?=
+ =?utf-8?B?K0hkNmNQQVkrcDdFeWhRN3hqSmFvSVUyWWN4QWpmRFJ4SnVuWi9Bcml5eEs0?=
+ =?utf-8?B?WUhXcmhKNHBiUEVyNjZ0c3Y1L0ZBNTlid3ZjTS9HamNhaE5nYUk1M1A1Q1l1?=
+ =?utf-8?B?M2x3dzV3UHV2eWRVcUNSK3VDaFRDOVVHc1RqS2xsZ1gzYklaS3gvZXpMRTN1?=
+ =?utf-8?B?YkFEUVpHSEE3WlprcitDRXdrZkxrQ3RiTS9waWI1TkEvMUUreCtNL0R3ekZ2?=
+ =?utf-8?B?Ym9lbzdNY09JT0p3dU02cGJqM1ZNck45TEFlcm5tMEpZTzFSZFFCZnVCREN3?=
+ =?utf-8?B?YjB2Uys0NUJxanFDdjNsZ2h6ZHJ6YTFCWkFVbDdTbUxJZlZYdHJVcENHRkhi?=
+ =?utf-8?B?NnVkSlluRjA1RjdnWGc1QzFsc05zaWx3MUYvRERCOVdqUTdlcnZFRDMvVWY0?=
+ =?utf-8?B?cXNXbStBbmlFYUUwUUlOZFJmYnBvczdDMWhYVjM5Sm5CeHlFN0t3SnI5VjhK?=
+ =?utf-8?B?UzFmSE5PZ05mV3ljRDNUU2lYSWNZZ2d5dGI3Q0VvNnZBV2dlYkluNlI2dysy?=
+ =?utf-8?B?RE5pOWdIWkZiM2hiT1crMVp3c285Y3ZZVm9JSjArOUloR3owd0FvSHE3VjRt?=
+ =?utf-8?B?VnZpTFkwOXQ3alJ1VXpDSEZZM0FRL1BhUUVCSlNWV3BaK3FubWJodHNsMkh3?=
+ =?utf-8?B?K0ZHNzZ5cUhsV0IySHB0RnVlTTVpbkRBc3JoYVB3UWR3cTZtZHpJMnhMZ25J?=
+ =?utf-8?B?S0dsNDNhT2szU3U3MnBhSU9WK3ZGTFlSMi9NYXRETjRaYjhNR1pqL0FEc3lq?=
+ =?utf-8?B?RzBFY3RzeW05ajZubkFuQ3l5U0ZobS82SlFlUXkxNDlNMndoaGloQTJlOGJ5?=
+ =?utf-8?B?dXdMQkZLNWdHZXN2MndVNTg0dXF4Y1FtMHU3RTBGSGhpaEM5RSt4Y1RvanMz?=
+ =?utf-8?B?RXVXMkE5NG5nSG5Dc3JuWkhYWTluQTlPRk82MzhLdXViak9kSjBLVEtSMGxW?=
+ =?utf-8?B?b2lzTHJST2M1SGxGVlFuUldnTlVZeE1mNmtuRGZVV3d6ZDNKNTgvZz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a0f8bc58-b504-467b-72a7-08df59aa0695
+X-MS-Exchange-CrossTenant-AuthSource: PH8PR12MB7325.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:18:10.5322
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: SQbtfXEf/ofiudW9jlNHfHozAyMxQX6sDlaDp58Zbws5pmSVWskzLwqDG7b9WgQRLQvnQyPuwsoi8IlmsTEvTQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5833
 
-The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
-default.  Expose it as fan1_min, gated by the has_fan_min property
-added by the platform/surface patch (Message-ID:
-<20261213055006.1963587-1-emfox@debian.org>).
 
-The EC keeps its own curve; reads return the last value written.
-FAN 0x17 has no response on the tested Surface Pro 8.  Values are
-clamped to 0..U16_MAX.
 
-The EC cannot read the floor back; fan1_min returns the last value
-successfully written through the attribute, and is 0 until then.  The
-floor is cleared when the driver is unbound and re-applied after resume
-or hibernation restore.
+On 12/10/2026 9:13 PM, Mario Limonciello wrote:
+> + Shyam
+> 
+>>> You are adding a new u16 member.  How can you possibly have the same 
+>>> size struct?  Is it because it wasn't __packed and the compiler thus 
+>>> had left space for it to be u32 anyway (IE you got lucky)?
+>>>
+>> struct hsmp_message uses #pragma pack(4) — not __packed (1-byte), so 
+>> the overall struct size still gets rounded up to a multiple of 4. 
+>> Before this patch, the last field (sock_ind, a __u16) ends at byte 
+>> offset 42. GCC itself (via -Wpadded) flags that it must pad the 
+>> struct's total size up to the next 4-byte boundary — 44 — even with 
+>> nothing declared there:
+>>
+>> BEFORE: offsetof(sock_ind)=40, data ends at 42, sizeof(struct)=44  → 2 
+>> bytes of invisible trailing padding
+>> AFTER:  offsetof(sock_ind)=40, offsetof(smu_response)=42, 
+>> sizeof(struct)=44 → same 44, smu_response fills exactly those 2 bytes
+>>
+>> So it's not luck — it's specifically why smu_response is __u16 (not 
+>> __u32, which wouldn't fit in a 2-byte gap) and placed as the very last 
+>> field (anywhere else would shift other offsets). If the struct had 
+>> been __packed instead of pack(4), this wouldn't have worked and the 
+>> size would genuinely have grown by 2 bytes.
+> 
+> Got it.  Well it's fortunate that you used #pragma pack(4) then if this 
+> goes forward.
+> 
+>> The six status codes we currently map (HSMP_STATUS_NOT_READY, 
+>> HSMP_STATUS_OK, HSMP_ERR_INVALID_MSG, HSMP_ERR_INVALID_INPUT, 
+>> HSMP_ERR_PREREQ_NOT_SATISFIED, and HSMP_ERR_SMU_BUSY) are generic, 
+>> well- defined HSMP status codes.
+>>
+>> However, unsupported or malformed requests may be rejected by the SMU 
+>> with implementation-specific status codes.
+> 
+> But those are also well defined by the SMU.
+> 
+>>
+>> Furthermore, each new SMU firmware revision or CPU generation may 
+>> introduce additional status codes that are unknown at the time the 
+>> driver is released.
+> 
+> And thus the driver would get updated when codes are made available.
+> 
+>> Without exposing the raw SMU response, supporting those new codes 
+>> would require a kernel update, upstream acceptance, release 
+>> propagation, and potentially backporting for every newly discovered 
+>> status value.
+>>
+> 
+> Yup, IoW - working upstream like any other part of the driver.
+> 
+>> Exposing the raw SMU status allows userspace applications to handle 
+>> and interpret new or platform-specific responses immediately, without 
+>> requiring driver changes for each newly introduced SMU status code.
+> 
+> Seriously; how frequently are you thinking these error codes are going 
+> to change?
+> 
+> I really think if you enumerate the error codes available for Zen 6 
+> you'll have a complete list.
+> 
+> Zen 7, maybe you'll get a code or two more.  But you'll be making 
+> changes to the driver /anyway/ for Zen 7.  So add the new codes then.
+you're right.
+I'll drop smu_response from this series entirely in v5 and keep the
+existing errno mapping in __hsmp_send_message() as the interface.
 
-Tested on a Surface Pro 8: writing 3000 reads back 3000; writing 0
-clears the request.
+If/when a future generation's SMU introduces additional status codes,
+we'll add them to this mapping as part of that generation's enablement
+patches, the same way new message IDs get added today.
+v5 will just be patch 1/2 (the num_args validation fix), with patch
+2/2 dropped.
 
-Signed-off-by: Emfox Zhou <emfox@debian.org>
----
-
-Changes in v4:
-- Document that the EC cannot read the floor back, in both the documentation and the code.
-Link: https://lore.kernel.org/all/20261213163100.1193405-1-emfox@debian.org/
-
- Documentation/hwmon/surface_fan.rst |  22 ++++-
- drivers/hwmon/Kconfig               |   7 +-
- drivers/hwmon/surface_fan.c         | 122 ++++++++++++++++++++++++++--
- 3 files changed, 141 insertions(+), 10 deletions(-)
-
-diff --git a/Documentation/hwmon/surface_fan.rst b/Documentation/hwmon/surface_fan.rst
-index 07942574c..c75c83679 100644
---- a/Documentation/hwmon/surface_fan.rst
-+++ b/Documentation/hwmon/surface_fan.rst
-@@ -5,7 +5,10 @@ Kernel driver surface_fan
- 
- Supported Devices:
- 
-+  * Microsoft Surface Pro 8
-   * Microsoft Surface Pro 9
-+  * Microsoft Surface Pro 10
-+  * Microsoft Surface Pro 11
- 
- Author: Ivor Wanders <ivor@iwanders.net>
- 
-@@ -13,7 +16,9 @@ Description
- -----------
- 
- This provides monitoring of the fan found in some Microsoft Surface Pro devices,
--like the Surface Pro 9. The fan is always controlled by the onboard controller.
-+like the Surface Pro 9.  The fan is normally controlled by the onboard
-+controller; on devices that support it, ``fan1_min`` can request a minimum
-+speed floor through the EC.
- 
- Sysfs interface
- ---------------
-@@ -22,4 +27,19 @@ Sysfs interface
- Name                    Perm    Description
- ======================= ======= =========================================
- ``fan1_input``          RO      Current fan speed in RPM.
-+``fan1_min``            RW      Requested minimum RPM floor, 0 = default.
- ======================= ======= =========================================
-+
-+``fan1_min`` is available only where the fan node advertises support
-+for the FAN 0x0b minimum-speed command.  It accepts a 16-bit RPM value; 0
-+restores the EC default.  The EC has no command to read the floor back,
-+so reading it returns the last value successfully written through this
-+attribute by the driver (0 after probe or driver reload), not the EC's
-+actual floor.  A floor set through this attribute is cleared when the
-+driver is unbound and re-applied after resume or hibernation restore;
-+both are best effort.
-+No ``fan1_min_alarm`` attribute is provided: this is a control
-+setting, not an alarm threshold.
-+
-+The driver also binds on Surface Laptop 5/6/7 and Laptop Studio 2, where
-+only ``fan1_input`` is available.
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 18c682e1a..066cef947 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -2326,10 +2326,11 @@ config SENSORS_SURFACE_FAN
- 	  have a fan, like the Surface Pro 9.
- 
- 	  This makes the fan's current speed accessible through the hwmon
--	  system. It does not provide control over the fan, the firmware is
--	  responsible for that, this driver merely provides monitoring.
-+	  system.  On devices that support it, fan1_min can request a minimum
-+	  fan speed; the firmware still owns the fan curve.
- 
--	  Select M or Y here, if you want to be able to read the fan's speed.
-+	  Select M or Y here, if you want to be able to read the fan's speed
-+	  and, on supported devices, set its minimum speed.
- 
- config SENSORS_SURFACE_TEMP
- 	tristate "Microsoft Surface Thermal Sensor Driver"
-diff --git a/drivers/hwmon/surface_fan.c b/drivers/hwmon/surface_fan.c
-index aafb4ac92..a974c7fed 100644
---- a/drivers/hwmon/surface_fan.c
-+++ b/drivers/hwmon/surface_fan.c
-@@ -9,6 +9,7 @@
- #include <linux/hwmon.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
-+#include <linux/pm.h>
- #include <linux/surface_aggregator/device.h>
- #include <linux/types.h>
- 
-@@ -18,15 +19,37 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(__ssam_fan_rpm_get, __le16, {
- 	.command_id      = 0x01,
- });
- 
-+SSAM_DEFINE_SYNC_REQUEST_CL_W(__ssam_fan_min_rpm_set, __le16, {
-+	.target_category = SSAM_SSH_TC_FAN,
-+	.command_id      = 0x0b,
-+});
-+
-+struct surface_fan {
-+	struct ssam_device *sdev;
-+	struct device *hdev;
-+	/*
-+	 * Last value successfully written through fan1_min.  The EC has no way
-+	 * to read the floor back; zero means no floor was requested through
-+	 * this attribute.
-+	 */
-+	u16 min_rpm;
-+	bool has_fan_min;
-+};
-+
- static int surface_fan_hwmon_read(struct device *dev,
- 				  enum hwmon_sensor_types type, u32 attr,
- 				  int channel, long *val)
- {
--	struct ssam_device *sdev = dev_get_drvdata(dev);
-+	struct surface_fan *fan = dev_get_drvdata(dev);
- 	int ret;
- 	__le16 value;
- 
--	ret = __ssam_fan_rpm_get(sdev, &value);
-+	if (attr == hwmon_fan_min) {
-+		*val = fan->min_rpm;
-+		return 0;
-+	}
-+
-+	ret = __ssam_fan_rpm_get(fan->sdev, &value);
- 	if (ret)
- 		return ret;
- 
-@@ -35,14 +58,46 @@ static int surface_fan_hwmon_read(struct device *dev,
- 	return 0;
- }
- 
-+static int surface_fan_hwmon_write(struct device *dev,
-+				   enum hwmon_sensor_types type, u32 attr,
-+				   int channel, long val)
-+{
-+	struct surface_fan *fan = dev_get_drvdata(dev);
-+	__le16 value;
-+	int ret;
-+
-+	val = clamp_val(val, 0, U16_MAX);
-+	value = cpu_to_le16((u16)val);
-+	ret = __ssam_fan_min_rpm_set(fan->sdev, &value);
-+	if (!ret)
-+		fan->min_rpm = (u16)val;
-+	return ret;
-+}
-+
-+static umode_t surface_fan_hwmon_is_visible(const void *drvdata,
-+					    enum hwmon_sensor_types type,
-+					    u32 attr, int channel)
-+{
-+	const struct surface_fan *fan = drvdata;
-+
-+	if (type != hwmon_fan || channel != 0)
-+		return 0;
-+
-+	if (attr == hwmon_fan_min)
-+		return fan->has_fan_min ? 0644 : 0;
-+
-+	return attr == hwmon_fan_input ? 0444 : 0;
-+}
-+
- static const struct hwmon_channel_info *const surface_fan_info[] = {
--	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT),
-+	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_MIN),
- 	NULL
- };
- 
- static const struct hwmon_ops surface_fan_hwmon_ops = {
--	.visible = 0444,
-+	.is_visible = surface_fan_hwmon_is_visible,
- 	.read = surface_fan_hwmon_read,
-+	.write = surface_fan_hwmon_write,
- };
- 
- static const struct hwmon_chip_info surface_fan_chip_info = {
-@@ -50,18 +105,72 @@ static const struct hwmon_chip_info surface_fan_chip_info = {
- 	.info = surface_fan_info,
- };
- 
-+static void surface_fan_clear_floor(void *data)
-+{
-+	struct surface_fan *fan = data;
-+	__le16 zero = 0;
-+
-+	if (fan->min_rpm) {
-+		int ret = __ssam_fan_min_rpm_set(fan->sdev, &zero);
-+
-+		if (ret)
-+			dev_warn(&fan->sdev->dev, "failed to clear fan floor: %d\n", ret);
-+	}
-+}
-+
- static int surface_fan_probe(struct ssam_device *sdev)
- {
-+	struct surface_fan *fan;
- 	struct device *hdev;
-+	int ret;
-+
-+	fan = devm_kzalloc(&sdev->dev, sizeof(*fan), GFP_KERNEL);
-+	if (!fan)
-+		return -ENOMEM;
-+
-+	fan->sdev = sdev;
-+	fan->has_fan_min = device_property_read_bool(&sdev->dev, "has_fan_min");
-+	ssam_device_set_drvdata(sdev, fan);
-+
-+	/*
-+	 * Register before the hwmon device so that devres runs this after
-+	 * hwmon_device_unregister(): no sysfs write can re-arm the floor.
-+	 */
-+	ret = devm_add_action_or_reset(&sdev->dev, surface_fan_clear_floor, fan);
-+	if (ret)
-+		return ret;
- 
- 	hdev = devm_hwmon_device_register_with_info(&sdev->dev,
--						    "surface_fan", sdev,
-+						    "surface_fan", fan,
- 						    &surface_fan_chip_info,
- 						    NULL);
-+	if (IS_ERR(hdev))
-+		return PTR_ERR(hdev);
- 
--	return PTR_ERR_OR_ZERO(hdev);
-+	fan->hdev = hdev;
-+	return 0;
- }
- 
-+static int surface_fan_resume(struct device *dev)
-+{
-+	struct surface_fan *fan = dev_get_drvdata(dev);
-+	__le16 value;
-+	int ret;
-+
-+	guard(hwmon_lock)(fan->hdev);
-+	if (!fan->min_rpm)
-+		return 0;
-+
-+	value = cpu_to_le16(fan->min_rpm);
-+	ret = __ssam_fan_min_rpm_set(fan->sdev, &value);
-+	if (ret)
-+		dev_warn(dev, "failed to restore fan floor: %d\n", ret);
-+
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(surface_fan_pm_ops, NULL, surface_fan_resume);
-+
- static const struct ssam_device_id ssam_fan_match[] = {
- 	{ SSAM_SDEV(FAN, SAM, 0x01, 0x01) },
- 	{},
-@@ -74,6 +183,7 @@ static struct ssam_device_driver surface_fan = {
- 	.driver = {
- 		.name = "surface_fan",
- 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
-+		.pm = pm_sleep_ptr(&surface_fan_pm_ops),
- 	},
- };
- module_ssam_device_driver(surface_fan);
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
