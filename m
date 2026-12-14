@@ -1,81 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253149;
-	b=JaCp9qCAPv2u4rFZaVSW14FC/ZY0P+KnUgFDKFVHQ9+lnnvs09i2/0PmVcqvSfeKoXUU
-	 nMGXkXTEOwZVUI3di062rIDwfWxAUDC4xqv9X4yVsILZtvf1fIh7xuqSYtV90DvDu6CD6
-	 yGcoqqR9D/16pezfcxxxOJ3qBKn98ZMbXMxbSF+WovQi4SVGRhUXqUeYPKlG6718NwaSo
-	 WB3M3MmlyVyAUU6pjsB3ANzmjWJYuTVWW8Plth7gL+6r35Z6PlPJkjYkIwMHzDdw/LOTW
-	 pt4m1yE07KCH8ZZLU3E+9S0VXkW0TvJpWaJ94B3O9S8/+4RYAQJaw4uwOGs30/kxVAw==
+	t=1797253648;
+	b=SjTzQwOaYeeE+SqJ0m01FrP42UAUGQhE5hzx3pzKLGIlHSb3JCOflJD49THQ4MxCHrUa
+	 VhoEdXICGzYRumBNKqkBbP4rtKE/a44O/W5IyR/KnfaEII6xNFVN/+M4c5g7V1/fdgUzY
+	 TOTlFd8XGD7J5J5CTNollRJzdJYapsA099jtA7JLCBLgSxUqql96aLtUAEpwQK6WY7iwA
+	 +oU2vwllThxpoKCvTnkJWKZDptxDD3OtFbg+JTJ/fnclHSg2J23hL2R4guIFx/e8UD1n9
+	 8Ug1tI6yNl8puwS7FXr35CgSMI2QSHOep/NRcAWJzWQJUsGjiLBUQeLkjSHNWcu+F9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253648;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
 	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=JJgfow8jq2MOvWDHZELGkeMc9nDek6tgfRY2SC/SvHQ=;
-	b=PrLc9YcnsTk/8oqUQbOkRThSh3NQ83SBtgCxjco89SaEE00y2n8DeFfsLX6xEjMwfM7k
-	 PCvQ7JFuXUR/EVw6CKU9hdUAiKvbMaJ8ktJ/cBQNZqBBxGVeQw6vMt3vhWohudAewJCbV
-	 kRal5l9cTiW2rbBeXyMFsnWZBmI8huyVeIH2Ht3YGhAm4bfRPZIBV9Mf9gCBAcGF6jGJ+
-	 V+bZLNGGdyvopqkvuXHNY34WbCViMagKqcJ54FobjwwhvM/sDwTkS9I+l39Mo56e5LmzB
-	 /9lTbrvYPEByubxaizOhdz2s+cKbGE/IiPdpJDYHl9aLF48ea1uZsBM0vwdd0vi+gtQ==
+	bh=iGEvPL3tFkuE+DiZIokEL6cNeuIA2zWzt9Mk2CW40dA=;
+	b=Ejl6jAimMs9pbken1yX63e8yJFs4MZzIJJfp5eTZHUo4SZVdDF1EyDLY22Aw2lTRvymP
+	 oBIJaEQFOFTM07mLneNEAHFv/QzqntBNj8UZufrKO0wPFZRuT4rxA0J74Vmp5+MjUoU5N
+	 padHFD/C66PqWO99YJP7dRHBgYgyTX5F9dXiZuSROU+fI+03j/c1IdPweHzHAORtkhpnd
+	 biZfGMoIWD2jBYQJEDL1ssnWv4leT6tY0Mda7VPnlILIYt8zVJE9ZPhhzoesPXwUcgLUk
+	 xLhuCVclz3YTgSKxpqnSHpytNr9MW6VjGlGXLl/vwVR7qrxVD6BajowIAti4WVbr4tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IGiREmgc;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PGyjvI1d;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BBEA606A31D;
-	Mon, 14 Dec 2026 12:59:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BBEA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F56606A31D;
+	Mon, 14 Dec 2026 13:07:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9F56606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IGiREmgc
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PGyjvI1d
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797253150; x=1828789150;
+  t=1797253647; x=1828789647;
   h=from:date:to:cc:subject:in-reply-to:message-id:
    references:mime-version;
-  bh=JJgfow8jq2MOvWDHZELGkeMc9nDek6tgfRY2SC/SvHQ=;
-  b=IGiREmgcMOKGVo+pXeZwGedgzSGo8nWQJpMTXExbIhU4126tkxcJdZUu
-   Pj8I9vY6TEp9GKQxAQm33+O5LeK8lfYq1M4cdqXDRLNCdSrXJiyt6vy4B
-   8LtNkanyz4gtf/c7eePWOVMloOSroTvLzQ3kLHLOm+DrztX4pDDRQ59NG
-   ZZ7LIJ9sjJY7jcrpTJkvKowsiZ+M8ctvzTgQR30/CBLFOATTrw4FcpEPx
-   BUPIjRt9fgNbNlJ1JEPCy1bkOC9dmc9iz5TmP8kQtVEQX11spox+/7x9O
-   9Sj+ss2rEBVTRTAFACnMLqxzhVauVpMzVKOSpLMte2xtWIWlWAoEQD4FV
+  bh=iGEvPL3tFkuE+DiZIokEL6cNeuIA2zWzt9Mk2CW40dA=;
+  b=PGyjvI1dJYRZdEhjXDSVdUYDhoqcLacXmPPFWH//vOOaNmLhuHYr7WOj
+   6zXnPl8CppsC3JdpCcJ8KVlnmiF4D2LMSw7mINDibfz/rcfIIS0HdAQkv
+   AgOmOForOu83tk/+6yFjkGYXOMzpgmJl6YTaC6hl9tfiJWpqQcgmkUQOp
+   d03D2ffCwvg0BncoqWvBfjRJ4qq31lLGCAXhSrNWJhB0xqkKnLDsdlzXu
+   mnglgTeE9HMo+MGCQCs0oPsKDtm7X8zHp74PBlwKVS4hnNaA4X8Sbh4bu
+   9HRNwpgi8NZ8CJWXP+/CchYLZ/tbSs/PCHdrDymhKdjTAt3aXT4GDMIL2
    A==;
-X-CSE-ConnectionGUID: KV1A98gqRiKJ/Y1h5sZcZA==
-X-CSE-MsgGUID: RNGEmdNxR0K7n/WgEvxfAw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6172178"
+X-CSE-ConnectionGUID: awwqHCjjRViDA4dbLmL3Dg==
+X-CSE-MsgGUID: 6NL/8IsvQmChwspDOfX+2w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6247678"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6172178"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 04:59:09 -0800
-X-CSE-ConnectionGUID: D6+Zx5X/Ssaj6HLKbIYq1g==
-X-CSE-MsgGUID: HT9ysasiTKi84LYN5IfQoQ==
+   d="scan'208";a="6247678"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:07:27 -0800
+X-CSE-ConnectionGUID: UG5ipQW6TUSg5nXbnF8dHQ==
+X-CSE-MsgGUID: mrokjJkpS76CcWqHhR9drg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16722478"
+   d="scan'208";a="17240585"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 04:59:05 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:07:24 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 14 Dec 2026 14:59:01 +0200 (EET)
-To: Hongyan Xu <getshell@seu.edu.cn>
-cc: Rong Zhang <i@rong.moe>, 
-    =?ISO-8859-15?Q?Ilpo_J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-    Zehao Gao <gaozehao@iie.ac.cn>, Hyunjung <hj351016@gmail.com>, 
-    MyungJoo Ham <myungjoo.ham@samsung.com>, 
-    Chanwoo Choi <cw00.choi@samsung.com>, 
-    "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-    Mark Pearson <mpearson-lenovo@squebb.ca>, 
+Date: Mon, 14 Dec 2026 15:07:20 +0200 (EET)
+To: Rsplwe <i@rsplwe.com>
+cc: Hans de Goede <hansg@kernel.org>, W_Armin@gmx.de, qby140326@gmail.com, 
     platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 0/2] extcon: synchronize all-connector removal and
- fix Lenovo fastcharger teardown
-In-Reply-To: <179483944681.43652.9539572356847924730@seu.edu.cn>
-Message-ID: <4b65578d-f16a-923f-6d56-4676d1aa1406@linux.intel.com>
-References: <179474326098.103840.15531040789536968458@seu.edu.cn> <179483944681.43652.9539572356847924730@seu.edu.cn>
+Subject: Re: [PATCH 2/2] platform/x86: bitland-mifs-wmi: Add quirk support
+ for MECHREVO MRID6
+In-Reply-To: <tencent_650DD3C49A1412F97AD296E496CF5484A90A@qq.com>
+Message-ID: <a5e951ba-efb2-cbe5-2d2b-55590b4903a1@linux.intel.com>
+References: <20260810044751.43045-1-i@rsplwe.com> <tencent_650DD3C49A1412F97AD296E496CF5484A90A@qq.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -87,83 +81,177 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Mon, 16 Nov 2026, Hongyan Xu wrote:
+On Mon, 10 Aug 2026, Rsplwe wrote:
 
-> Hi Rong, Ilpo,
+> Add DMI-based quirks for MECHREVO MRID6 laptops.
 > 
-> Thanks for the review, and sorry for the mess. Let me answer the 
-> questions, and also put one thing on the record about where the extcon 
-> part came from, because the timeline matters here.
+> The MRID6 firmware does not implement the WMI_PP_FULL_SPEED profile
+> and its WMI_FN_SYSTEM_AC_TYPE method always returns 0, making the AC
+> adapter type check unreliable.
 > 
-> v1 link: https://msgid.link/20260806060526.1189-1-getshell@seu.edu.cn
+> Use machine-specific quirks to:
+> - map WMI_PP_PERFORMANCE as the highest performance profile
+> - skip the AC type validation for performance modes
+> - hide unsupported balanced-performance/full-speed distinctions
 > 
-> That is the patch I posted on 2026-08-06. I should have put it in the 
-> cover letter - my mistake.
+> This allows platform profile switching to work correctly on affected
+> systems.
+> 
+> Signed-off-by: Rsplwe <i@rsplwe.com>
 
-Ah sorry, I think I might have mixed up persons and/or names.
+We need your real name or we won't be able to apply a patches. For more 
+information see:
 
-I ended up taking Hyunjung's patch because of confusing tags in your 
-latest submission which I didn't want to sort out myself, but put you as 
-Reported-by into the commit anyway.
+  Documentation/process/submitting-patches.rst
 
-> Why the extcon patch exists at all, and why it is in this series:
+> ---
+>  drivers/platform/x86/bitland-mifs-wmi.c | 62 +++++++++++++++++++++++--
+>  1 file changed, 57 insertions(+), 5 deletions(-)
 > 
-> v1 only cancelled the work inside the lenovo driver 
-> (devm_work_autocancel). After sending it I went back over the teardown 
-> path and realized the patch itself was not correct: cancelling the work 
-> is not enough, because the all-connector raw notifier in extcon can 
-> still be running a callback after the consumer unregistered, and that 
-> callback can publish the work again. So the root cause sits in extcon's 
-> notifier handling, and that is what 1/2 fixes. That is also why 2/2 says 
-> it depends on the preceding synchronization patch.
-> 
-> On the origin of the idea - I understand the suspicion, so here are the dates:
-> 
-> My v1 is from 2026-08-06 (link above). It is also the patchset referenced by the Closes: link Ilpo posted in the 1/2 thread.
-> 
-> sashiko reviewed that patchset back then and raised exactly this "extcon uses raw notifiers, the synchronization is insufficient" concern. I never received that report in my mailbox; I first learned about it from Ilpo's reply on 2026-11-09:
-> https://lore.kernel.org/all/2ef4ad43-497f-c40f-b18a-f5b75799d95d@linux.intel.com/
-> That is why 1/2 carries a Link: to that message.
-> 
-> Hyunjung's patch is from 2026-11-16:
-> https://msgid.link/20261116122001.3096223-1-hj351016@gmail.com
-> i.e. three months later.
-> 
-> So this did not come from Hyunjung's patch; if anything the order is the other way round. I am not trying to win an argument - I just do not want the record to say I took someone else's work.
-> 
-> The attribution Ilpo suggested is right, and I will use it:
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/patchset/20260806060526.1189-1-getshell%40seu.edu.cn
-> 
-> On the other points - all fair, all my fault:
-> 
-> S-o-b order: fixed. Zehao Gao co-audited this series with me, so his Signed-off-by comes first and mine (the submitter) last:
-> 
-> Signed-off-by: Zehao Gao <gaozehao@iie.ac.cn>
-> Signed-off-by: Hongyan Xu <getshell@seu.edu.cn>
-> 
-> The mangled "Jarvinen": my git-send-email setup on Windows encoded the 
-> Cc display names as GBK instead of UTF-8. Fixed now 
-> (i18n.commitEncoding=utf-8, sendemail encoding, UTF-8 console), and I 
-> checked the headers of a test message before posting. Sorry for the 
-> noise, and thanks for fixing my Cc line.
-> 
-> On Ilpo's point that the extcon fix is not pdx86 material - agreed. I 
-> will take 1/2 out of this series; if the extcon change is still wanted, 
-> I will repost it to the extcon list on its own with the attribution 
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+> index e2652d1a1bf7..5dff4f4d923b 100644
+> --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> @@ -14,6 +14,7 @@
+>  #include <linux/dev_printk.h>
+>  #include <linux/device.h>
+>  #include <linux/device/devres.h>
+> +#include <linux/dmi.h>
+>  #include <linux/err.h>
+>  #include <linux/hwmon.h>
+>  #include <linux/init.h>
+> @@ -153,6 +154,11 @@ struct bitland_fan_notify_data {
+>  	u16 speed;
+>  };
+>  
+> +struct bitland_mifs_quirk {
+> +	bool no_full_speed;
+> +	bool skip_ac_type;	/* EC always returns 0 for AC type */
+> +};
+> +
+>  struct bitland_mifs_wmi_data {
+>  	struct wmi_device *wdev;
+>  	struct mutex lock;		/* Protects WMI calls */
+> @@ -162,6 +168,28 @@ struct bitland_mifs_wmi_data {
+>  	struct device *hwmon_dev;
+>  	struct device *pp_dev;
+>  	enum platform_profile_option saved_profile;
+> +	struct bitland_mifs_quirk *quirk;
+> +};
+> +
+> +static struct bitland_mifs_quirk bitland_quirk_mrid6 = {
+> +	.no_full_speed = true,
+> +	.skip_ac_type = true,
+> +};
+> +
+> +static const struct dmi_system_id bitland_quirks[] = {
+> +	{
+> +		/*
+> +		 * MECHREVO MRID6: does not implement WMI_PP_FULL_SPEED,
+> +		 * its top profile is WMI_PP_PERFORMANCE; WMI_FN_SYSTEM_AC_TYPE
+> +		 * always returns 0, so the adapter type check is meaningless.
+> +		 */
+> +		.matches = {
+> +			DMI_MATCH(DMI_BOARD_VENDOR, "MECHREVO"),
+> +			DMI_MATCH(DMI_BOARD_NAME, "MRID6"),
+> +		},
+> +		.driver_data = (void *)&bitland_quirk_mrid6,
+> +	},
+> +	{}
+>  };
+>  
+>  static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
+> @@ -209,7 +237,10 @@ static int laptop_profile_get(struct device *dev,
+>  		*profile = PLATFORM_PROFILE_BALANCED;
+>  		break;
+>  	case WMI_PP_PERFORMANCE:
+> -		*profile = PLATFORM_PROFILE_BALANCED_PERFORMANCE;
+> +		if (data->quirk && data->quirk->no_full_speed)
+> +			*profile = PLATFORM_PROFILE_PERFORMANCE;
+> +		else
+> +			*profile = PLATFORM_PROFILE_BALANCED_PERFORMANCE;
 
-Please do post it there. I don't think I want to sneak extcon patch 
-in through pdx86 tree.
+I don't see this being provided by anyone else's work yet, so please 
+rebase this on top of the new bitland platform profile definitions code 
+so you can avoid those extra if ()s.
 
-> above. And since Hyunjung is already working on this, I am happy to let 
-> her series go first - if her approach covers it, mine can be dropped 
-> entirely.
+>  		break;
+>  	case WMI_PP_QUIET:
+>  		*profile = PLATFORM_PROFILE_LOW_POWER;
+> @@ -236,6 +267,10 @@ static int bitland_check_performance_capability(struct bitland_mifs_wmi_data *da
+>  	if (!power_supply_is_system_supplied())
+>  		return -EOPNOTSUPP;
+>  
+> +	/* Some ECs never report a meaningful AC type (always 0), skip it */
+> +	if (data->quirk && data->quirk->skip_ac_type)
+> +		return 0;
+> +
+>  	ret = bitland_mifs_wmi_call(data, &input, &output);
+>  	if (ret)
+>  		return ret;
+> @@ -267,6 +302,8 @@ static int laptop_profile_set(struct device *dev,
+>  		val = WMI_PP_BALANCED;
+>  		break;
+>  	case PLATFORM_PROFILE_BALANCED_PERFORMANCE:
+> +		if (data->quirk && data->quirk->no_full_speed)
+> +			return -EOPNOTSUPP;
+>  		ret = bitland_check_performance_capability(data);
+>  		if (ret)
+>  			return ret;
+> @@ -276,7 +313,10 @@ static int laptop_profile_set(struct device *dev,
+>  		ret = bitland_check_performance_capability(data);
+>  		if (ret)
+>  			return ret;
+> -		val = WMI_PP_FULL_SPEED;
+> +		if (data->quirk && data->quirk->no_full_speed)
+> +			val = WMI_PP_PERFORMANCE;
+> +		else
+> +			val = WMI_PP_FULL_SPEED;
+>  		break;
+>  	default:
+>  		return -EOPNOTSUPP;
+> @@ -289,11 +329,17 @@ static int laptop_profile_set(struct device *dev,
+>  
+>  static int platform_profile_probe(void *drvdata, unsigned long *choices)
+>  {
+> +	struct bitland_mifs_wmi_data *data = drvdata;
+> +
+>  	set_bit(PLATFORM_PROFILE_LOW_POWER, choices);
+>  	set_bit(PLATFORM_PROFILE_BALANCED, choices);
+> -	set_bit(PLATFORM_PROFILE_BALANCED_PERFORMANCE, choices);
+> -	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
+> -
+> +	if (data->quirk && data->quirk->no_full_speed) {
+> +		/* No separate balanced-performance tier; performance is the top mode */
+> +		set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
+> +	} else {
+> +		set_bit(PLATFORM_PROFILE_BALANCED_PERFORMANCE, choices);
+> +		set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
+> +	}
+>  	return 0;
+>  }
+>  
+> @@ -815,6 +861,7 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  		.default_label = ":" LED_FUNCTION_KBD_BACKLIGHT,
+>  		.devname_mandatory = true,
+>  	};
+> +	const struct dmi_system_id *match;
+>  	int ret;
+>  
+>  	drv_data = devm_kzalloc(&wdev->dev, sizeof(*drv_data), GFP_KERNEL);
+> @@ -829,6 +876,11 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  
+>  	dev_set_drvdata(&wdev->dev, drv_data);
+>  
+> +	/* Apply machine-specific quirks */
+> +	match = dmi_first_match(bitland_quirks);
+> +	if (match && match->driver_data)
+> +		drv_data->quirk = match->driver_data;
+> +
+>  	if (dev_type == BITLAND_WMI_EVENT) {
+>  		/* Register input device for hotkeys */
+>  		drv_data->input_dev = devm_input_allocate_device(&wdev->dev);
 > 
-> Although I do not have the hardware, the change has been build-tested 
-> and manually audited. The analysis and the patch text were produced with 
-> LLM assistance, then reviewed and edited by me.
-
 
 -- 
  i.
