@@ -1,54 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239283;
-	b=tNzKqDugh7fBecrpRq1wIweMLlFA3dFtOXT3oQPmSgCOzH2zsXb/eBlnKXlNT+M6J8Aj
-	 u/2+8l/IdzAOjcIZG2L4ZTiJwQ6RXiJASBICwXpmElwnPBklIvJwiCDdJ0xpcriDJa+JO
-	 4SN0CUKNHhVj+ywbiq11iWFzI5615v8d+JWNWoZPlNBqZSgdEqjUdL9qLOyh0xjR3xKxM
-	 QYZLWoRSgKIfJ6Lg+pcvR0kzb7E1lulEi8LlTEmK1eMIdtQGWEKAzBMfqzXJEUIX4DNzq
-	 5r2vbcLaMEe2ZYPrJhSByMmfb9JAiq11GiFcnZSy2g1Lu7hut6L/9hJD7vCXaVF6sWA==
+	t=1797240392;
+	b=RUSHly/2G4NB4gqQR6jzf15C5KitC87h7HhKBsHU6CvAAYMTvElo88/NGhpeXFuSuK8f
+	 02io9gVEw+dRwLObU3+/7kKznCa08Z2kjF7HvJQAnlVE9OMQtxGvuiwdr8f+7Qd8fBMPS
+	 CR8AognCYS8YTR9iGhuXIqpZnU7nhZBJwnW30MHwyLMByIxwk7JeXP76qPAM37tz1ubP/
+	 dxVgdrR3kAGKRcC4b376qEEx5k8GF+AycHv2rOhYO/vOdQGA30e/6a8b6Y9x6ddH2jYe8
+	 XhNiqzttebPzgzpM/GWfKnNhLiuUOCUboJlREQKwpRb0XqVpxH1UUAdGtQddQL84Wew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sp8t5abowN2Uwhkgfk0oCGptfF95jpT8zgi0EZjSMNQ=;
-	b=C8KLC7Tk84pCqXxjOZk9YLaEzQur1NCFLpbPk4JRyMBRAFnyqSATH5Y4dpmR6fIsv8OB
-	 H2IE7DOQWbt954FqRStMfTaIFsy4oLVAS4cxGGBdGLTuu5BE5cT8UB4lwAgvmcxxMrQ4h
-	 kU0OLj9QDtSSTiwCcIj/sXQCwd9tGbXm08mZiCXDF4gXNEVHQIE3Z15wtK53lvYn+H8g2
-	 CNpM7E5rJq9+xSa7t8rH5KMJ7w9r3vW10dJLZm9rrghjqeHLQcD8hdvuO7TzXIegRXQR/
-	 y/Q+Dw20B5rwrx0itzaWNWfOyUn8tFhLjnZQc5CHD0tQs/6xi3dCYSkoCPELXEL9g8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240392;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=T3H2KWXrovUIUH45CoqpSGDSzzsGDzfFLskpueWB2Dc=;
+	b=vah6sVWpWTd8UUUCPxMEHtmMTCXOJv3Qc58JQajo5MxKhFqHgo+lGVDLjn8xyfHWT09B
+	 kLINVRz5zCAofW3BFvXfIPG/0eR3MZdH3vZ3r4XR3DLVkBXBb7mbp7Nsyqifsbi3Reyg/
+	 BK+fuba0aI1vOn3dIUKNxpb68j846n1+/DKujR92mjzDl4NCo36z+C2iRBFubVDoOknxP
+	 Df9ILL8eo3o7IgiVydzh4Ez3ENakt2ratDLLCJMQTlChh3sUtlULeg3uKGHfix8QTM78l
+	 MCFKWnPlrUF/DtOv0TG/gfaypFSiRxMtxf7ABAItItqr50L1MgiaOalLwUvPdIL5+6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhOqHT4b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKYDNSVh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841EE606A682;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0ACF606A32D;
+	Mon, 14 Dec 2026 09:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhOqHT4b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDD5A1F0283C;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKYDNSVh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C3481F00936;
+	Mon, 14 Dec 2026 09:26:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239283;
-	bh=sp8t5abowN2Uwhkgfk0oCGptfF95jpT8zgi0EZjSMNQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NhOqHT4bsiAlM/+3Af87rfX5yUrA34F/us922YsTg7b3zgbsvAP2wbbwuXEP4LfDg
-	 WHVDE8MB82a+6Ud4MxLNvtfE7zoNamB6VqdSXIPrnXgm61UPaShz6ObvUZNKLvrR77
-	 /3IxjS15E3Rlixe3vHPjVEDAISi9T9y4FHfo9PbjJFecjdlFeBMRLBuybeIPrEQ3lD
-	 AJAzY9Vpb4v2y7JWoE/G/jAIQcBxtVMtnRXxKFMKC2BPP5LbWDsiJaq2JinOIbIij0
-	 W+HwFepku9kZu7oJ299nk25myXYH1JqdiRZY1alH3l3tejNZdErl5jmHpzZMYXXh/G
-	 WPE7TAVzts/eQ==
-Date: Mon, 14 Dec 2026 10:08:00 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Hans de Goede <hansg@kernel.org>, Vadim Pasternak <vadimp@nvidia.com>, 
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH] platform/mellanox: mlxreg-hotplug: fix dwork before
- probe completes
-Message-ID: <20261214-judicious-crafty-hippogriff-6df44d@quoll>
-References: <20261212044200.2936825-1-yuanfuxie@stu.pku.edu.cn>
+	s=k20260515; t=1797240392;
+	bh=T3H2KWXrovUIUH45CoqpSGDSzzsGDzfFLskpueWB2Dc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=nKYDNSVhNnE3JoXudhbm8BNfhmybzE/241PokEN6LZ+PT0Jbsl4wFpyAUXzhcjNmx
+	 MmkS2cMs2m/j/o8AhzzDtcPy/iWHZ26hCP66XAoaqjlpWno3jIoeuBy76wNRlGUwSS
+	 jCS5wbVHzUQ26E0f9HOGXb86nsgZlHO1lk4UWBSqqPUdeSZOAG31n5AkDNki3SSZGz
+	 Awekw8/wLZ1G02hJ9QmrWuKyleAFxgOMrVgKMmRGZlKvC9EXhDGLXROKvi69ndhc6P
+	 LY2LCk3EylZdbkrC6F9fyaVnSV9ERATTmgMAQ26GEjG7YGlMhy+r97ZAQHSFMAOr6Q
+	 ioEZggJ4C72Mw==
+Message-ID: <352e7d7f-637f-48c0-8764-260d9da0c788@kernel.org>
+Date: Mon, 14 Dec 2026 10:26:29 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -58,112 +51,180 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261212044200.2936825-1-yuanfuxie@stu.pku.edu.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ACPI: video: Add quirk for improper dynamic backlight
+ source reporting
+To: Daniel Dadap <ddadap@nvidia.com>, "Rafael J . Wysocki"
+ <rafael@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>
+Cc: "linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ Denis Benato <denis.benato@linux.dev>, Armin Wolf <W_Armin@gmx.de>,
+ "Luke D . Jones" <luke@ljones.dev>,
+ =?UTF-8?Q?Riccardo_Zangh=C3=AD?= <riccardo.z.dev@gmail.com>
+References: <CAMnz_-D1tuK1th52nOUDX0FCF6dpzuXAbaacmVAtviMf5-NhiA@mail.gmail.com>
+ <20261208055336.462758-1-ddadap@nvidia.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261208055336.462758-1-ddadap@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Hi Daniel,
+
+On 8-Dec-26 06:54, Daniel Dadap wrote:
+> Some notebooks, such as the ASUS TUF Gaming A16, require a different
+> backlight source depending on GPU mode (e.g. iGPU/Hybrid vs dGPU-only),
+> but incorrectly request the same backlight source regardless of the
+> current GPU mode. As a result, the backlight control only works when
+> the GPU mode happens to align with the reported backlight handler.
+> 
+> Inspection of the ACPI tables for an affected system revealed that the
+> implementation of the WMI-wrapped ACPI method for reporting the active
+> backlight handler had a conditional which tested the value of an EC
+> register mapped to a named ACPI field, but returned the same backlight
+> handler ID regardless of the outcome of that conditional. Experiments on
+> the same system revealed that the value stored at that field correlated
+> with the GPU mode, strongly supporting a hypothesis that the field was
+> meant to reflect the current GPU mode, to help select the correct GPU
+> mode dependent backlight handler.
+> 
+> Add a new quirk handler callback that can evaluate a named ACPI field,
+> and then select a different backlight handler based on the truthiness of
+> the field's evaluated value, and plumb this quirk handler up in the DMI
+> quirks table for the affected notebook model. This allows the correct
+> backlight handler to be selected regardless of GPU operation mode.
+> 
+> The issue has been observed on at least the two following notebook SKUs
+> identified with these DMI product_name strings (both with the sys_vendor
+> string of "ASUSTeK COMPUTER INC."):
+> 
+> "ASUS TUF Gaming A16 FA608UM_FA608UM"
+> "ASUS TUF Gaming A16 FA608WI_FA608WI"
+> 
+> There appear to be six different models of "ASUS TUF Gaming A16 FA608*"
+> notebooks, including the two listed above. All are hybrid systems with
+> AMD iGPU and NVIDIA dGPU, and the NVIDIA Advanced Optimus feature which
+> is associated with the EC backlight interface that is controlled by the
+> nvidia-wmi-ec-backlight driver: It seems likely that these models are
+> sufficiently related to each other that they would exhibit the same bug.
+> It also seems likely that other TUF Gaming models besides the A16 might
+> have the bug as well, but I haven't seen reports of that, yet.
+> 
+> SKU      | Year | CPU               | GPU      | Tested?
+> =========|======|===================|==========|==========
+> FA608WV  | 2024 | Ryzen AI 9 HX 370 | RTX 4060 | No
+> FA608WI  | 2024 | Ryzen AI 9 HX 370 | RTX 4070 | Partially
+> FA608UMI | 2025 | Ryzen 7 260       | RTX 5060 | No
+> FA608UM  | 2025 | Ryzen 7 260       | RTX 5060 | Yes
+> FA608PM  | 2025 | Ryzen 9 8940HX    | RTX 5060 | No
+> FA608UP  | 2025 | Ryzen 9 270       | RTX 5070 | No
+> 
+> Information collected from the ASUS spec sheets published at:
+> 
+> https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2024-fa608/techspec/
+> https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/techspec/
+> 
+> Add the partial product_id string "ASUS TUF Gaming A16 FA608" for now;
+> this can be tightened to individual model entries later if it is found
+> that other TUF Gaming A16 FA608 SKUs besides FA608WI and FA608UM do not
+> exhibit the same bug, and additional quirk entries can be added if it is
+> later discovered that more ASUS TUF Gaming notebooks are affected also.
+> 
+> Reported-by: Riccardo Zanghí <riccardo.z.dev@gmail.com>
+> Closes: https://lore.kernel.org/linux-acpi/CAMnz_-Dgg2eCgZxcCaGuKPV=3-kCfg7ajd9w=vs2fGL-Cb6hvw@mail.gmail.com/
+> Tested-by: Riccardo Zanghí <riccardo.z.dev@gmail.com>
+> Signed-off-by: Daniel Dadap <ddadap@nvidia.com>
 
 
-On Sat, 12 Dec 2026 12:41:59 +0800, Yuanfu Xie wrote:
-> mlxreg_hotplug_probe() publishes mlxreg_hotplug_irq_handler() with
-> devm_request_irq(..., IRQF_SHARED, ...) before spin_lock_init(&priv->lock)
-> and INIT_DELAYED_WORK(&priv->dwork_irq, ...) run. __setup_irq() adds the
-> action to the shared handler chain and auto-enables the line before
-> returning, so on a shared line any interrupt from a sibling device during
-> the window between devm_request_irq() and disable_irq() invokes the
-> handler on a priv whose dwork_irq is still all zeroes from
-> devm_kzalloc_obj().
-> The handler unconditionally calls schedule_delayed_work(&priv->dwork_irq,
-> 0), which trips WARN_ON_ONCE(timer->function != delayed_work_timer_fn),
-> WARN_ON_ONCE(!list_empty(&work->entry)) in __queue_delayed_work() and
-> WARN_ON(!list_empty(&work->entry)) in __queue_work(), in hard IRQ
-> context. The work is then refused by __queue_work() so no work runs, but
-> the kernel is tainted by the warnings.
-> 
-> This was hit with a stub shared IRQ line firing during the window:
-> 
->   WARNING: kernel/workqueue.c:2606 at __queue_delayed_work+0x1d8/0x1f0, CPU#1: mlxreg_stim_fir/83
->   CPU: 1 UID: 0 PID: 83 Comm: mlxreg_stim_fir Tainted: G           O
->   RIP: 0010:__queue_delayed_work+0x1d8/0x1f0
->   Call Trace:
->    <IRQ>
->    queue_delayed_work_on+0x80/0x90
->    mlxreg_hotplug_irq_handler+0x30/0x40 [mlxreg_hotplug]
->    __handle_irq_event_percpu+0x115/0x430
->    handle_irq_event+0x59/0xc0
->    </IRQ>
-> 
-> Move spin_lock_init() and INIT_DELAYED_WORK() above the
-> devm_request_irq() call. Both initializers are self-contained, have no
-> failure path and touch nothing that is only set up later in probe.
-> 
-> Initializing the work only addresses the warning. If a real hotplug
-> event is latched when the window interrupt arrives, the work is queued
-> and runs; mlxreg_hotplug_work_helper() then reaches
-> mlxreg_hotplug_device_create()/destroy(), which sends uevents through
-> priv->hwmon. priv->hwmon is only registered near the end of probe(), so
-> the work dereferences a NULL priv->hwmon before the driver is ready.
-> Only schedule the work once priv->hwmon has been registered.
-> 
-> Closing the same window with IRQF_NO_AUTOEN does not work for a shared
-> line: commit bee3ecfed0fc ("platform/mellanox: mlxreg-hotplug: move to use
-> request_irq by IRQF_NO_AUTOEN flag") was reverted by
-> commit 701b54bcb7d0 ("platform/mellanox: mlxreg-hotplug: Revert
-> "move to use request_irq by IRQF_NO_AUTOEN flag"") because IRQF_SHARED |
-> IRQF_NO_AUTOEN is rejected with -EINVAL. Moving the initialization and
-> guarding the handler instead leaves the flags untouched.
-> 
-> Fixes: c6acad68eb2d ("platform/mellanox: mlxreg-hotplug: Modify to use a regmap interface")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Although I'm fine with moving with forward with this as a temporary fix, I really
+think we should implement the solution where we call both native and nvidia-wmi-ec
+backlight handlers for every backlight update on these laptops, mimicking what
+Windows does I'm afraid that is the only way we can really fix all these issues,
+see our previous discussion:
+
+https://lore.kernel.org/all/b8b4fc94-6aae-4558-a4bb-13c26cae186f@oss.qualcomm.com/
+
+I see you replied there and I never got around to replying let me do that now...
+
+Regards,
+
+Hans
+
+
+
 > ---
->  drivers/platform/mellanox/mlxreg-hotplug.c | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
+>  drivers/acpi/video_detect.c | 52 +++++++++++++++++++++++++++++++++++++
+>  1 file changed, 52 insertions(+)
 > 
-> Tested before/after on a shared forensic kernel (Linux 7.3, KASAN +
-> LOCKDEP, x86_64 QEMU) with the unmodified driver.  The window is a few
-> instructions wide naturally, so it was widened to 1200 ms with a kprobe
-> on the return of devm_request_threaded_irq(); the device is emulated
-> (irq_sim virtual shared IRQ line, software regmap, i2c-stub adapter) and
-> a kthread on another CPU raises the interrupt inside the window.  With
-> the unmodified driver the three warnings above appeared in 3/3 runs;
-> with this patch applied and everything else identical, 0/1 runs showed
-> any warning and probe completed normally.  A variant stimulus that
-> asserts a hotplug event makes the residual path visible: a build with
-> only the two initializers moved (no handler guard) faulted in
-> mlxreg_hotplug_udev_event_send() through a NULL priv->hwmon; with this
-> patch the same variant ran 1/1 with no report.  On torvalds/master
-> b3b75d4f18c4 the patch was only git-am'ed and checkpatch'ed
-> (scripts/checkpatch.pl --strict); it was not run there.  No repro steps
-> are included; a reproducer is available privately on request.
-> 
-
-You sent multiple independent patches, to multiple independent
-subsystems. The amount of these patches clearly suggest this was
-AI generated and most likely not tested.
-
-More importantly, you sent all this work without properly organizing
-relevant patches into patchsets. This makes reviewing difficult
-and might cause multiple reviewers to address the same issue.
-Replying to the entire set is impossible and requires handling each
-patch independently, instead of applying or discarding the set.
-Maintainers also won't see the bigger picture of your work. Quite
-worrying.
-
-Please read kernel documentation BEFORE posting more work. It will
-explain you how to identify subsystems, how to organize your work per
-subsystem (so a patchset grouping multiple patches with a short cover
-letter), how to document the issue discovery method and what was
-or was not tested.
-
-It looks like you are doing the same approach as infamous last try from vulab.
-To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvious
-mistakes, but clearly doing any homework before posting thousands of emails is
-too much to ask).
-
-Best regards,
-Krzysztof
-
-
-
+> diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
+> index 2050b8ff5384..2c4f94bfae62 100644
+> --- a/drivers/acpi/video_detect.c
+> +++ b/drivers/acpi/video_detect.c
+> @@ -131,6 +131,44 @@ static int video_detect_portege_r100(const struct dmi_system_id *d)
+>  	return 0;
+>  }
+>  
+> +
+> +/*
+> + * Handle cases where the correct driver depends on runtime state that can be
+> + * looked up via a named ACPI field
+> + */
+> +struct video_detect_runtime_dependent_data {
+> +	acpi_string acpi_path;
+> +	enum acpi_backlight_type backlight_type_if_true;
+> +	enum acpi_backlight_type backlight_type_if_false;
+> +};
+> +
+> +static struct video_detect_runtime_dependent_data asus_fa608_dmi_drvdata = {
+> +	.acpi_path = "\\_SB.PCI0.SBRG.EC0.G40C",
+> +	.backlight_type_if_true = acpi_backlight_native,
+> +	.backlight_type_if_false = acpi_backlight_nvidia_wmi_ec,
+> +};
+> +
+> +static int video_detect_runtime_dependent(const struct dmi_system_id *d)
+> +{
+> +	const struct video_detect_runtime_dependent_data *data = d->driver_data;
+> +	unsigned long long val;
+> +	acpi_status status;
+> +
+> +	status = acpi_evaluate_integer(NULL, data->acpi_path, NULL, &val);
+> +	if (ACPI_FAILURE(status)) {
+> +		pr_warn("Unable to read %s (%s); skipping video detect quirk\n",
+> +			data->acpi_path, acpi_format_exception(status));
+> +		return 0;
+> +	}
+> +
+> +	if (val)
+> +		acpi_backlight_dmi = data->backlight_type_if_true;
+> +	else
+> +		acpi_backlight_dmi = data->backlight_type_if_false;
+> +
+> +	return 0;
+> +}
+> +
+>  static const struct dmi_system_id video_detect_dmi_table[] = {
+>  	/*
+>  	 * Models which should use the vendor backlight interface,
+> @@ -986,6 +1024,20 @@ static const struct dmi_system_id video_detect_dmi_table[] = {
+>  		DMI_MATCH(DMI_PRODUCT_NAME, "Mipad2"),
+>  		},
+>  	},
+> +
+> +	/*
+> +	 * ASUS TUF Gaming A16 FA608 models have been observed to require different
+> +	 * backlight control devices based on the GPU mode, but request the WMI EC
+> +	 * driver regardless of which GPU mode is selected.
+> +	 */
+> +	{
+> +	 .callback = video_detect_runtime_dependent,
+> +	 .matches = {
+> +		DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
+> +		DMI_MATCH(DMI_PRODUCT_NAME, "ASUS TUF Gaming A16 FA608"),
+> +		},
+> +	 .driver_data = &asus_fa608_dmi_drvdata,
+> +	},
+>  	{ },
+>  };
+>  
 
