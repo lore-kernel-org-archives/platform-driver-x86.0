@@ -1,77 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246614;
-	b=j7/art2Hha0gP90O0fec/4RbUfK16rWU/PTG4gRU5n8ItPzovr+kbf5UQt+3049nLHs3
-	 5FrbcC8Fc7kPjYnxHbkuy5PiLikdSTQBbsdLA/8bJD6zXgACicqOErHljPk5k1NCsMnPT
-	 kZlIZbznMUMMVomNfIRtkGS06oBbcm3+Oetc2z7ftU5EcqX6Oj/ppvl/KJa8acXQnHIb/
-	 9W7M3ts+OSZ9qUtE1pdJ3CRzestBnTXhohRYgTKMnSmYsjRo0xZgO2KUXJYhx40Cb9BVH
-	 OHT+Kgaeb24Ty+by1xXgckHlc3UObjKNzTJWTkCLjtSjpRayc5x1GeJXphIM7NC0N4w==
+	t=1797246622;
+	b=nUsWogyGgoPOe7iSVXSEoTnugELcIM62xgrNL4qsE0QYPkgwKxMU3gpO2DqquWBGRRlf
+	 Taw98/zR4gt48cuavlpqmVU53tyX+V60aAt9IAo9Kdpc988vFy8q7+vcrnKpblHsdlaTR
+	 cP1CR94sb14NZLl5qn9S3EkFGXsKaJw1+TaCn56kEV9RyA/jdVW3mPfLGtlwdpqo9JycF
+	 gxMsm+TZEw92hsKuAIYPjTotr2rjPJHTbbCVdG4CtxshqzKVrBl38o3SrGnq1od62neZW
+	 IU1zjtv1Zl7f4+BX+8bW+WuwR0vwz62gK9cBIdTtuwQxIFwKCRSf+Nijzx3Rzkxq3yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246622;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=0ur2w0+pUQ9nRvbtCbyHmDsb83d6dXLbxOe5icweo6k=;
-	b=GqNPzbWp4ZNHtpg7M9QzjUI4skJKP5pLvjvI8+RW1BQOCpuueKprZDryOn7AhPzdIZXr
-	 LbqS94Jv3ROK5LzQJiteCKq7+iEhi610kRF+s84P5szNxl6QU3M8un42VT5cpoTnd4SJJ
-	 3pgsiV28w9iIerWUy828khqxUaMT6Z3QBKpVgHIX1b+tvZ8dK9ErXzVNJpPaH4LZ8UnXX
-	 Pz6n7/efMW7KeABk+UOsNMQAPHx0T7By5UynH0TUC4cLyYHNW0kOKKTtShrzmUEFUxmC0
-	 SFbEJy3XfQnmAojLVQ9oLyzS8o4n9rehSZOuUJ/vHjxSGPLonlOlvuQKbimx2bxssQg==
+	bh=nr1uuc47LCW+wYfgaLe9tVKZJ8hgbrMjF9+e9LIKTo4=;
+	b=uL3arU7IPwlqDM8bPbcF2/fvjx2dKwxMoxCDBDIsNSUFfTNzlgBjb5zQbfTf+N3vwDSq
+	 rm+rd7zfBqfzFApqy2FYBmc8dhKi7og37QcVEjV7+GFWoT2wGDydoZhbFkuDUfyGy1JgZ
+	 TAzfTYuX9QW3IKcEiLoIakngw+3tqd8z7XkSz3mKqhnsA2t4QL8gw+af/vFvAR5yhGRIC
+	 gXdzHY6efwGTkHc543JlA5/t5LwcOit+cnZMznILQSuGaG/0JGg/NVqs8uJOXwlTabRyJ
+	 V20wVr54VGSlM3eoM3GfaG7FjlFoJ1EGzt3QaRUIbjnMKA0QC8uOVfXwgNk9JAMdVmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="HM/QZfMb";
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LVlOGcZG;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5917606A68B;
-	Mon, 14 Dec 2026 11:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5917606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B35C606A690;
+	Mon, 14 Dec 2026 11:10:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B35C606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HM/QZfMb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LVlOGcZG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797246614; x=1828782614;
+  t=1797246622; x=1828782622;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=0ur2w0+pUQ9nRvbtCbyHmDsb83d6dXLbxOe5icweo6k=;
-  b=HM/QZfMbQbXDHhC2UI51QhMCnChm+gr19/xhRNb2+jPawFDE4NuxZcz3
-   6U6ny3BFulKdod/u5Tf+gh1qsquDR7H0dxx/Xfl19KvDm6jhV1T9QSfAY
-   EoyNpRc+uuRMOYPOpwzJUJNpHH5wb14FTn5+hB31Ij72l7QKYqleX0HOC
-   m/tWMnT1EGZ2nn2YTwD8NlmcVolXfBgpNnxkfIyxWsLLyUpbAC/SLFVdH
-   jHxdMTN2f7zyBYnV6PRZGiNwnxVLQ9se+kHBCm+TF++sJBlypxaO1BqSA
-   IYm2T65NkDMn5iGesq6NaORj6OxCYRA0OtoEo0K2A6JMH1gqzLlFxABdP
-   g==;
-X-CSE-ConnectionGUID: h1BkBMcES5mtLAb70VHaqw==
-X-CSE-MsgGUID: qxNbWr7TTnW21/543v+j/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6166310"
+  bh=nr1uuc47LCW+wYfgaLe9tVKZJ8hgbrMjF9+e9LIKTo4=;
+  b=LVlOGcZGvSmwLdfcSSsd6YEVZITFd2Aifb/3M9qJmd+vUrWEvzzTinKI
+   E61G727CaNr8IEl9M8kSk7NZzXPU3nsBTE3VDqQ7thOIi+TAtQqegm15P
+   gUYbjWqY4yJvdI1WU9nrG0z4o1RabDHKs4+EZiH9xjdbPfHhXABQeo0ec
+   2YgJ6ezLaBdtFHF3cu2e08KY2eohgMVU8aBG5+5jCSoylXXarvRJtwZtw
+   IDmAbP9nU3DLQjPsS4ZmLddhEGlGxeDm7Q+ha9Thtlm/G6jGiRKuN9QGj
+   Mixnh+E9JD770wi4J3f7vdQuczITsCkAe/WRChQGnPMTBT9OX/i5QHLfF
+   A==;
+X-CSE-ConnectionGUID: MVTq4PsJT36zxg2EOU3z1A==
+X-CSE-MsgGUID: pKZl0sW2RqSkSm/PlcrhdA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6163630"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6166310"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:10:13 -0800
-X-CSE-ConnectionGUID: Z9JSvcCtTFeD9qMvDkWkSg==
-X-CSE-MsgGUID: Q4+AbdfdQDyGTIBr+NnHsw==
+   d="scan'208";a="6163630"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:10:22 -0800
+X-CSE-ConnectionGUID: Jd1Rus+LQ1Wa4sGLv0IqcQ==
+X-CSE-MsgGUID: 5KHCGJR+Q0yRgeqZ+8dXlw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="17209311"
+   d="scan'208";a="16495742"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:10:11 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:10:19 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Corentin Chary <corentin.chary@gmail.com>, 
- "Luke D . Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
- Hans de Goede <hansg@kernel.org>, Fedor Rodichev <fedorrodicev@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261212182323.894024-1-fedorrodicev@gmail.com>
-References: <20261212182323.894024-1-fedorrodicev@gmail.com>
-Subject: Re: [PATCH] platform/asus: asus-armoury: add power limits quirk
- for FX707VV
-Message-Id: <179724660225.9747.1389727032974544615.b4-ty@b4>
-Date: Mon, 14 Dec 2026 13:10:02 +0200
+To: Hans de Goede <hansg@kernel.org>, 
+ David William Richmond Davies-Jones <david@exultantmonkey.co.uk>
+Cc: Krishna Chomal <krishna.chomal108@gmail.com>, 
+ Julien ROBIN <julien.robin28@free.fr>, platform-driver-x86@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261122234351.278694-1-david@exultantmonkey.co.uk>
+References: <20261122234351.278694-1-david@exultantmonkey.co.uk>
+Subject: Re: [PATCH v2 0/2] platform/x86: hp-wmi: Fix cTGP and power limits
+ on OMEN 15-en1xxx (88D2)
+Message-Id: <179724661297.9747.12521247690737297428.b4-ty@b4>
+Date: Mon, 14 Dec 2026 13:10:12 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -85,14 +86,17 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Sat, 12 Dec 2026 21:23:23 +0300, Fedor Rodichev wrote:
+On Sun, 22 Nov 2026 23:43:49 +0000, David William Richmond Davies-Jones wrote:
 
-> Add a power limits quirk entry for the ASUS TUF Gaming F17 FX707VV
-> (Intel Core i7-13620H, NVIDIA GeForce RTX 4060 Laptop GPU).
+> On the OMEN 15-en1xxx (board 88D2) the GPU stays at its 80 W default in
+> every platform profile because the board is handled by the Omen profile
+> path, which never enables cTGP on thermal policy v1 firmware.
 > 
-> Without this entry the driver logs "No matching power limits found for
-> this system" and reading the PPT and NVIDIA power attributes returns
-> -ENODEV.
+> Patch 2 moves the board to hp_wmi_feature_boards[] so it uses the
+> Victus S path, which sets cTGP and Dynamic Boost per profile and enables
+> fan control. On this firmware the power-limit refresh that path does on
+> power source changes sets the CPU limits to 0 W, so patch 1 adds a
+> per-board flag to skip it.
 > 
 > [...]
 
@@ -107,8 +111,10 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/1] platform/asus: asus-armoury: add power limits quirk for FX707VV
-      commit: 630821e38034eabfae9fb666cacbf71de1778922
+[1/2] platform/x86: hp-wmi: Allow boards to skip the power limit refresh
+      commit: 43cc1dc5f852fdf89cb593f75bcb2f44291b4a2a
+[2/2] platform/x86: hp-wmi: Move OMEN 15-en1xxx (board 88D2) to feature board list
+      commit: 485edee49f914fff65dfc6e43753f9bfb0deee60
 
 --
  i.
