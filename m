@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240392;
-	b=RUSHly/2G4NB4gqQR6jzf15C5KitC87h7HhKBsHU6CvAAYMTvElo88/NGhpeXFuSuK8f
-	 02io9gVEw+dRwLObU3+/7kKznCa08Z2kjF7HvJQAnlVE9OMQtxGvuiwdr8f+7Qd8fBMPS
-	 CR8AognCYS8YTR9iGhuXIqpZnU7nhZBJwnW30MHwyLMByIxwk7JeXP76qPAM37tz1ubP/
-	 dxVgdrR3kAGKRcC4b376qEEx5k8GF+AycHv2rOhYO/vOdQGA30e/6a8b6Y9x6ddH2jYe8
-	 XhNiqzttebPzgzpM/GWfKnNhLiuUOCUboJlREQKwpRb0XqVpxH1UUAdGtQddQL84Wew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240392;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=T3H2KWXrovUIUH45CoqpSGDSzzsGDzfFLskpueWB2Dc=;
-	b=vah6sVWpWTd8UUUCPxMEHtmMTCXOJv3Qc58JQajo5MxKhFqHgo+lGVDLjn8xyfHWT09B
-	 kLINVRz5zCAofW3BFvXfIPG/0eR3MZdH3vZ3r4XR3DLVkBXBb7mbp7Nsyqifsbi3Reyg/
-	 BK+fuba0aI1vOn3dIUKNxpb68j846n1+/DKujR92mjzDl4NCo36z+C2iRBFubVDoOknxP
-	 Df9ILL8eo3o7IgiVydzh4Ez3ENakt2ratDLLCJMQTlChh3sUtlULeg3uKGHfix8QTM78l
-	 MCFKWnPlrUF/DtOv0TG/gfaypFSiRxMtxf7ABAItItqr50L1MgiaOalLwUvPdIL5+6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKYDNSVh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.37
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797241037;
+	b=qROwugU0L6yvc8MIL91Ih79KqE2MY/WkFY79W5G7IpbtIdd+On7yl7c6vhI7EQGlw7rV
+	 V9IKt+1cHe1oXem0NSxKEDDwSWg0ehZ6mkNbk7F9fwWjIrmgIGf23YRNldvRN+gWEIBOD
+	 tR/x9016LaoFYe0rpPZGrLw4ltlpMAqJFydUgq+QliG7jLb14R8k5d/Yo3nmQELLKCfUa
+	 JVqOVUoKCHL4k4LuSqB1BOQbvdbST1Svva2Z8Kdz79TA4fPQWiDV85qhsdjJJ19SEeDH2
+	 hBZsczm2TEo9U7BKLbnJT8omYcxMHRLoLEV/1cep40GIzeh2pXjcl4yb0d7HABHoscA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241037;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=CAPZgZ2CqH6VD5wFKyMgBdUBDghlQ2sUGllFHhAKFWY=;
+	b=vILcfOiQF+YMo7G4UC6XsiNg6994Mt3e/P11a8NMhRBUlU5QQ82tZMW27FKlrStJh8fo
+	 XJRzYJuDb5sbon0IC+McA5yEOs3C+m4nFhr75XfFQvPnS8wkOdtELil4mGVtKRQI8tLYS
+	 B2bXOJnpnHHZJu9bmG371RL5ZIvPPiS4X3eiQGEAVCYyOji6Mz5s0GxruYJAAmvviX+h4
+	 WJW2HgjK7Jkk6TQzdzmBj18JhLSPOXtWDfMURZRNhndCh3oL4JO7ewymtt8pRjVXrRS6b
+	 Ke1A6W02e5j9i/8ZGUf89TRFrQKs4LXN1MLktxFyUtmGlFtUUH2zBtxTecJbdrtLUMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=criteo.com;
+	spf=pass smtp.mailfrom=criteo.com;
+	dkim=pass header.d=criteo.com header.i=@criteo.com header.a=rsa-sha256 header.s=selector2 header.b=tbL+E6CK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.37
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012037.outbound.protection.outlook.com [52.101.66.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0ACF606A32D;
-	Mon, 14 Dec 2026 09:26:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673D9606A31D;
+	Mon, 14 Dec 2026 09:37:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 673D9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=criteo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=criteo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKYDNSVh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C3481F00936;
-	Mon, 14 Dec 2026 09:26:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240392;
-	bh=T3H2KWXrovUIUH45CoqpSGDSzzsGDzfFLskpueWB2Dc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=nKYDNSVhNnE3JoXudhbm8BNfhmybzE/241PokEN6LZ+PT0Jbsl4wFpyAUXzhcjNmx
-	 MmkS2cMs2m/j/o8AhzzDtcPy/iWHZ26hCP66XAoaqjlpWno3jIoeuBy76wNRlGUwSS
-	 jCS5wbVHzUQ26E0f9HOGXb86nsgZlHO1lk4UWBSqqPUdeSZOAG31n5AkDNki3SSZGz
-	 Awekw8/wLZ1G02hJ9QmrWuKyleAFxgOMrVgKMmRGZlKvC9EXhDGLXROKvi69ndhc6P
-	 LY2LCk3EylZdbkrC6F9fyaVnSV9ERATTmgMAQ26GEjG7YGlMhy+r97ZAQHSFMAOr6Q
-	 ioEZggJ4C72Mw==
-Message-ID: <352e7d7f-637f-48c0-8764-260d9da0c788@kernel.org>
-Date: Mon, 14 Dec 2026 10:26:29 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=criteo.com header.i=@criteo.com header.a=rsa-sha256 header.s=selector2 header.b=tbL+E6CK
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mjB1bpPAipgRbOek+KwE/wnYUsMnf9noE7/LD5CXWyx3S52qt98gfxEUXIQX2TsLN98bnqu+gnca28iIV3n+/wMf81LEonqkop0VypJYvCL51a8FFKJDzuobTBv1byqvXU9R8b0seHlUTvZ7u7UBghe9QcZe3+bYrNl15Dko5mgF8vJ1I/gLu+MQDTkJeUBobdX+7tX4HLtL0m/Qqf/D9fflYMQQ+nIJTj78cKwnhV3kdKjJwsZKTqEKbiKwWuB+JMx+p6nmPkoFv7YCRw0ZsL/VV2USnm7waY/4IFrMRf/JC6TUh/op9SCHwOG6VNVHvI1YZfwnIL5rsaUJhQuZwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CAPZgZ2CqH6VD5wFKyMgBdUBDghlQ2sUGllFHhAKFWY=;
+ b=VD5r8euh2AeGuxSf5imxvq8EjMS/18cUSSaPYCW59VldVWyKOo5hZ0wv6zg46/GDD45fl2+BBOJkRE2JTXd/duCIfhJMF1k0OrVduGXx9TJV4Wk3qj2lLe8l+IlMttjXVAAksQo85qizmplYDlKIDXYtjw2jaCAPbZryBC07kXbw67WSQCZoyTc+hannvh9ldorg8dTbfd1woYcYMJJOIg9Z/wRP5FzagsCLj8HeQjywbTBcpsvBJncOxSML6WuQnIWXGl8vipCTWU0vnN+NIMEvvEaPCjzmZ8HPd6Q02a9nDfyYOGZws4cAnjf/tOoLEpG0SGNRD3XPZncw/lSQvw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=criteo.com; dmarc=pass action=none header.from=criteo.com;
+ dkim=pass header.d=criteo.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=criteo.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=CAPZgZ2CqH6VD5wFKyMgBdUBDghlQ2sUGllFHhAKFWY=;
+ b=tbL+E6CKSrYRl0f/ObcFRZASidGtb+BweC8yhcO47qzQ/GlxhcowFLCbTip6qmDZQuaflTFVKktqIbHKEXefF84zy/DXIZ2S/EEqEjpA+X8EmdnJoO2xizrROB6ZjCdXVVJXD0jlzPP7gaIsEhXddI6JZ2Oggqz9bjQUuSEEdgScyQtxIKvSZYg49CJbdjxq/7hYKyj2ZQcmLxDRVJ0Vz+oGI7BANg5O30LCX9JiekMSeGYQYlgmIo2sIv95lForvnazERd0jLTXTqLw+gYSHmm4WgOrLUVm0nOrOnjyjFu5ZKgTntQyP4A4fOmj/zTfNZOP0vV5PBsaSU9T9ph66Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=criteo.com;
+Received: from VI1PR04MB5310.eurprd04.prod.outlook.com (2603:10a6:803:57::26)
+ by MRWPR04MB12355.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 09:37:12 +0000
+Received: from VI1PR04MB5310.eurprd04.prod.outlook.com
+ ([fe80::3b8e:ff4c:76b4:a012]) by VI1PR04MB5310.eurprd04.prod.outlook.com
+ ([fe80::3b8e:ff4c:76b4:a012%4]) with mapi id 15.21.0688.011; Mon, 14 Dec 2026
+ 09:37:12 +0000
+Message-ID: <b434a6b6-9384-44ab-8b22-d7e45413786e@criteo.com>
+Date: Mon, 14 Dec 2026 10:37:10 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/5] platform/x86/amd/hsmp: Unify per-socket sysfs
+ metrics
+To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Carlos Bilbao <carlos.bilbao.osdev@gmail.com>
+Cc: Erwan Velu <erwanaliasr1@gmail.com>,
+ Naveen Krishna Chatradhi <naveenkrishna.chatradhi@amd.com>,
+ Hans de Goede <hansg@kernel.org>, Carlos Bilbao <carlos.bilbao@kernel.org>,
+ Muralidhara M K <muralidhara.mk@amd.com>, Suma Hegde <suma.hegde@amd.com>,
+ Muthusamy Ramalingam <muthusamy.ramalingam@amd.com>,
+ platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+References: <20261116155147.769630-1-erwanaliasr1@gmail.com>
+ <3aee09df-b8e3-4c67-9095-1153219d306b@criteo.com>
+ <84bf38b6-023d-4a62-851f-542691cb1eef@gmail.com>
+ <7959c329-b677-af47-a2d7-3624c3dfc44f@linux.intel.com>
+Content-Language: en-US
+From: Erwan Velu <e.velu@criteo.com>
+In-Reply-To: <7959c329-b677-af47-a2d7-3624c3dfc44f@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: LN2PEPF00020242.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:608:1::536) To VI1PR04MB5310.eurprd04.prod.outlook.com
+ (2603:10a6:803:57::26)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -51,180 +105,87 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ACPI: video: Add quirk for improper dynamic backlight
- source reporting
-To: Daniel Dadap <ddadap@nvidia.com>, "Rafael J . Wysocki"
- <rafael@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>
-Cc: "linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- Denis Benato <denis.benato@linux.dev>, Armin Wolf <W_Armin@gmx.de>,
- "Luke D . Jones" <luke@ljones.dev>,
- =?UTF-8?Q?Riccardo_Zangh=C3=AD?= <riccardo.z.dev@gmail.com>
-References: <CAMnz_-D1tuK1th52nOUDX0FCF6dpzuXAbaacmVAtviMf5-NhiA@mail.gmail.com>
- <20261208055336.462758-1-ddadap@nvidia.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261208055336.462758-1-ddadap@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-
-Hi Daniel,
-
-On 8-Dec-26 06:54, Daniel Dadap wrote:
-> Some notebooks, such as the ASUS TUF Gaming A16, require a different
-> backlight source depending on GPU mode (e.g. iGPU/Hybrid vs dGPU-only),
-> but incorrectly request the same backlight source regardless of the
-> current GPU mode. As a result, the backlight control only works when
-> the GPU mode happens to align with the reported backlight handler.
-> 
-> Inspection of the ACPI tables for an affected system revealed that the
-> implementation of the WMI-wrapped ACPI method for reporting the active
-> backlight handler had a conditional which tested the value of an EC
-> register mapped to a named ACPI field, but returned the same backlight
-> handler ID regardless of the outcome of that conditional. Experiments on
-> the same system revealed that the value stored at that field correlated
-> with the GPU mode, strongly supporting a hypothesis that the field was
-> meant to reflect the current GPU mode, to help select the correct GPU
-> mode dependent backlight handler.
-> 
-> Add a new quirk handler callback that can evaluate a named ACPI field,
-> and then select a different backlight handler based on the truthiness of
-> the field's evaluated value, and plumb this quirk handler up in the DMI
-> quirks table for the affected notebook model. This allows the correct
-> backlight handler to be selected regardless of GPU operation mode.
-> 
-> The issue has been observed on at least the two following notebook SKUs
-> identified with these DMI product_name strings (both with the sys_vendor
-> string of "ASUSTeK COMPUTER INC."):
-> 
-> "ASUS TUF Gaming A16 FA608UM_FA608UM"
-> "ASUS TUF Gaming A16 FA608WI_FA608WI"
-> 
-> There appear to be six different models of "ASUS TUF Gaming A16 FA608*"
-> notebooks, including the two listed above. All are hybrid systems with
-> AMD iGPU and NVIDIA dGPU, and the NVIDIA Advanced Optimus feature which
-> is associated with the EC backlight interface that is controlled by the
-> nvidia-wmi-ec-backlight driver: It seems likely that these models are
-> sufficiently related to each other that they would exhibit the same bug.
-> It also seems likely that other TUF Gaming models besides the A16 might
-> have the bug as well, but I haven't seen reports of that, yet.
-> 
-> SKU      | Year | CPU               | GPU      | Tested?
-> =========|======|===================|==========|==========
-> FA608WV  | 2024 | Ryzen AI 9 HX 370 | RTX 4060 | No
-> FA608WI  | 2024 | Ryzen AI 9 HX 370 | RTX 4070 | Partially
-> FA608UMI | 2025 | Ryzen 7 260       | RTX 5060 | No
-> FA608UM  | 2025 | Ryzen 7 260       | RTX 5060 | Yes
-> FA608PM  | 2025 | Ryzen 9 8940HX    | RTX 5060 | No
-> FA608UP  | 2025 | Ryzen 9 270       | RTX 5070 | No
-> 
-> Information collected from the ASUS spec sheets published at:
-> 
-> https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2024-fa608/techspec/
-> https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/techspec/
-> 
-> Add the partial product_id string "ASUS TUF Gaming A16 FA608" for now;
-> this can be tightened to individual model entries later if it is found
-> that other TUF Gaming A16 FA608 SKUs besides FA608WI and FA608UM do not
-> exhibit the same bug, and additional quirk entries can be added if it is
-> later discovered that more ASUS TUF Gaming notebooks are affected also.
-> 
-> Reported-by: Riccardo Zanghí <riccardo.z.dev@gmail.com>
-> Closes: https://lore.kernel.org/linux-acpi/CAMnz_-Dgg2eCgZxcCaGuKPV=3-kCfg7ajd9w=vs2fGL-Cb6hvw@mail.gmail.com/
-> Tested-by: Riccardo Zanghí <riccardo.z.dev@gmail.com>
-> Signed-off-by: Daniel Dadap <ddadap@nvidia.com>
+X-MS-TrafficTypeDiagnostic: VI1PR04MB5310:EE_|MRWPR04MB12355:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d555d585-1835-4531-885f-18842195036b
+request-id: 18c7b427-aee4-42ee-f8d0-08df59c5d4aa
+X-MS-Office365-Filtering-Correlation-Id: 18c7b427-aee4-42ee-f8d0-08df59c5d4aa
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|10067099003|56012099006|261026140227099003|261028144727099003|261022105027099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	V6ONtDLR3kjQ0Md1Jh/ht6DunzoiYhpcLWkiV+6b4zbUlDi2gnebSqL7VJQ+HaFH35XUT/59S5TCTyCGlLNbxNcI1bJNnGRZT5PZKEYhkxVXn9HWfrxLukLDZVWSQIaYfqBDyrpTFkdfUfnzTH/OZJ7CL12jfjx/Amryzl1Mp5L+UAcoFlWhwWP2ZWdY7yd/x5LjHp8IUU0nD8l059e3SIjwcgG9qDPY7k15L7xIpt7jtENL/v7JcdBY6MMUqLpUTRxQzp1PF4Fpy374aMX6qvUBr2cLvJCzp9GPvYDuBeUIqMPSVaFqmax4bGeJmMg9izYchqoY08xpnpgfVEI807ygk3Ve2yIebWS5j/+Ddg7yGHg/fDUmF24C46P5oHbZnLca7z0/TDGwVCXKqFw/Q1xqQs8z6/HeRA+MfhLSmCPQPCiPIJ+NPiLQtRugGB2ysnuEI/9mwOVFWAuj7zKhAY/ilIr3RtGiClhx1n4FyYm8UJXOwGyGVXiKap0qqvSDDbRwQAiomCk+e9UbdTT4IFMTkostjsAKTlcYQGb5BGo7eJwNF1bJoaDh5nGbgGOaol3FChwuclOnD9wC3uXUbGjNo2VUnPxBD0+Tt3r1Z1C8Mmed0Q5k4BSYoFa6a3azefdtbMc1HXEI8F0SQlTzZIeko90qlaV0b7RsAriCiyc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261022105027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?N2tHdlRzQzBpMkN2SndXdE9xdWFYQkR3NHZkdXNuM1pGbnBQcGhyT3hTYnVC?=
+ =?utf-8?B?TzFiL0oxanV2c2RMZWVrc3ZIM0RpZEN4bmZVZG5QNUszcVdnR2xHV2krdDZQ?=
+ =?utf-8?B?dVVhUGFNSnZrY1VxblgxeTJxYXh6K3RnSG5Va1JNVHc5NHRtSlFkSmgxalQ3?=
+ =?utf-8?B?dEZZY2VjUG8vRzk5Tmp3akdBeC9aNU9rRVpab0hadmdNSFFIejN6bzhPYkE1?=
+ =?utf-8?B?YTFqdkZia1pzenl5T1pNNHVTTFIraDlsUjFBNGhaREdqYjBVbHhHWFRQTGtH?=
+ =?utf-8?B?SitNY1RGR1RvTUlLeFVLSEI1WFVqbG43N2VkOVpQcld6RFIrOTlVQkJwSkxI?=
+ =?utf-8?B?MnplVUU3WUdjRU1hSkFtL1lFMXlMUmhJQmlJcXh4SXV3amJRS2cwczRTUWJW?=
+ =?utf-8?B?SEI2dkhRYVJ5bVY0L0JFQWE0cXU1OGhrRjVjcTN3THhPMVZaT2YzOW02aGJm?=
+ =?utf-8?B?VjZxWVozR1Q4YzdaZDJJc2lZcE1GS3ZVdHdBNk1uOUg2SXdzZlJDR2lVV09p?=
+ =?utf-8?B?d3RiWXhDQ3krblYwbFFqeFFzM01CU1VCVjlJMm9QSjFGemNZbE9iS0V3ZnRr?=
+ =?utf-8?B?VmtiSnVXSm1QMnNqVUp0TVJWUXF1N21GN1pvSnljeDhpWmY4RWFrRUhCdW42?=
+ =?utf-8?B?VTUxZ3NpUi9Nd2pJRUYyNEljb2lUcE92Tjdjb3p3MTE3dmlrZVg2cHJ0c2lD?=
+ =?utf-8?B?ZXJMbEFuajZxc2pIRFJ0ZHY0QU01ZTlSSlhkdFZVWTVvWExPV3Q4Y3MyQkdH?=
+ =?utf-8?B?eVBFNzlUMkpsRmNtU1RHOHBSMkFsQnVkSXhzWUM5UHpNRDFOWEZibmNPZlRT?=
+ =?utf-8?B?Z00xV2hRM2VIN0ZqY3luSEhjajdJOVEvUEg4Z0hIcHRlaFZTU2hMWFRuM1Nr?=
+ =?utf-8?B?ZXNXOVRYK2RqZkZKS0pVemgyOGJ6RTZESUo5d2JHOEpDS0E3TlJZZnNWaVd4?=
+ =?utf-8?B?QkJVSkxYejFoVkZBRmd4bDRFWk43eXRVWDk3RHVteEZHUmhmczhzdXk3ZEtH?=
+ =?utf-8?B?azFOSFZHNFU0WUhDQVZKaHJjRUFhYWlpcExJU0EzSDdMV0xub1MxVkVCNCtZ?=
+ =?utf-8?B?MGFORlcwdEpvZFJaQ200VHNWYjJhUWRTaEpON0lnajFVR3paOVRQSzQxVjhM?=
+ =?utf-8?B?TUVqQSt1U1N6ZFpPeXdFSXVYYU5QUnM5WHVES1FWazlQaFZaSDVmcmthcjhL?=
+ =?utf-8?B?eTd0RFZrbGZVWFRkNWNGNjRHekR3c2RFc2xhUzB5Z1cxelVzN2pKL0NqTzlq?=
+ =?utf-8?B?a1JtazhJNnZRZ1l0SmFDRlY1MGxtVmp2UmQ2WFY5Nm9mS0NDN0c1SERKYVIx?=
+ =?utf-8?B?dU9oTlVvQkhPZVRzZXlha2NVTDBIUHFJQ05OSzlSR01XZm1CZ1dsaks0Lzcr?=
+ =?utf-8?B?RUs3R0NFVjE1QzJ0bzluZzJlY1ZrTzh1MlFVcFBybWVCWEpUbjhhRHVzWCtk?=
+ =?utf-8?B?MTRhS045T0JaV0dHUnN4NGx5ay93eTZGMjVWdWdRRUFMMGlRZUhwTjk5dFly?=
+ =?utf-8?B?WDkzMEpOQVZnc0FLc1BERXVCYzh0VGJmaU51NkhFeUlLUmxUSmhwaVJOMytk?=
+ =?utf-8?B?aDJjN015NmtjK3Q1OGdWNWRURDVPRjNNNm5IQ2EyOEtIdEZ6SFdGQklIWUh4?=
+ =?utf-8?B?M1ErVHZHMjR3RDFhb2tDeDdNY2dhMlYrcG9ZTHV0U2FQaGVrZ2lRbXZGdmFl?=
+ =?utf-8?B?dEk3MDNSZmJ0cEtlYUN3WXpkUkxYQm1lWVZPTjk3aHF3a0FKMTlLMFp0eTRH?=
+ =?utf-8?B?NmJVd094L1pRL1VTTStYY3pXcHFUdkhaUWZxUjlEVVhzRm1LM2xXVW9MS2Fa?=
+ =?utf-8?B?cjBMSHo3ZGR6bGxoNnhGbldxRG1PUDFJWElqczNsY3dwZDNqelY5TjdrZVN0?=
+ =?utf-8?B?cnhnbWxsMFVVcEZVQm5hWTFrV1A1SHozUnFMRHJ0VVlDbEs1YlZ6QW50UVB2?=
+ =?utf-8?B?dDlENVhseVlDR3QzV3pCVXNJeEhaSVNpN09UdE4rNUZVdUtOM1lLK3BUcFk0?=
+ =?utf-8?B?bG1tdUh3SDFFVi9sWWNpVWhET3dhUXFqQmMwVEdIR1VjY1RCUVlSQ00rNHpX?=
+ =?utf-8?B?N29CRXg5YS91cDVubXk4MjVvYTlXY2F2TVdRZGRnbWwxNEEzcnYxRVhHYjRN?=
+ =?utf-8?B?VW43Zi85UlJsUm1zaGxkWmpDOWNJVVFQWkpwam5uVFp0eUt4Q1AwSlMwS3JK?=
+ =?utf-8?B?QmxsTGZXNDFPRjkwUUtsS3JSRWhHMmtIVnpjVWl5SnZDSEtlaWRWdTRzdmxW?=
+ =?utf-8?B?QmgwUU9VYjhVQUhJVEo4ZlY2YjNKT2dGVXFHRWhUcG1ld25FR1BnSEVoWUFN?=
+ =?utf-8?B?SmZuV0Z2aGJ0NlNFZmpCbUNjNnJHZHYxLy9zOW44anEwalhvRUxNUT09?=
+X-OriginatorOrg: criteo.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 18c7b427-aee4-42ee-f8d0-08df59c5d4aa
+X-MS-Exchange-CrossTenant-AuthSource: VI1PR04MB5310.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:37:12.2857
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 2a35d8fd-574d-48e3-927c-8c398e225a01
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: V2D6YUv7VqNUu921GuRuW8KjyWtgHddiDsrXuWo+UYCIEc1fDpgQTDfLlObVVmWV8muER9TblveGLQzoY59lPg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MRWPR04MB12355
 
 
-Although I'm fine with moving with forward with this as a temporary fix, I really
-think we should implement the solution where we call both native and nvidia-wmi-ec
-backlight handlers for every backlight update on these laptops, mimicking what
-Windows does I'm afraid that is the only way we can really fix all these issues,
-see our previous discussion:
+On 12/8/26 18:43, Ilpo Järvinen wrote:
+> Extra challenge here is that there's overlapping work in the Suma's
+> thread, which makes the process even slower...
+>
+> ...From maintainer's point of view, it would be the most optimal and
+> smoothest if the submitters sending on similar things would end up
+> agreeing to sending just a single series which contains no overlap of
+> contributions, taking what's best in both series.
+>
+AMD will push a new version of its patchset including some of my 
+proposals here.
 
-https://lore.kernel.org/all/b8b4fc94-6aae-4558-a4bb-13c26cae186f@oss.qualcomm.com/
+So I'm retiring this one in favor of an incoming aggregated one.
 
-I see you replied there and I never got around to replying let me do that now...
+Erwan,
 
-Regards,
-
-Hans
-
-
-
-> ---
->  drivers/acpi/video_detect.c | 52 +++++++++++++++++++++++++++++++++++++
->  1 file changed, 52 insertions(+)
-> 
-> diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
-> index 2050b8ff5384..2c4f94bfae62 100644
-> --- a/drivers/acpi/video_detect.c
-> +++ b/drivers/acpi/video_detect.c
-> @@ -131,6 +131,44 @@ static int video_detect_portege_r100(const struct dmi_system_id *d)
->  	return 0;
->  }
->  
-> +
-> +/*
-> + * Handle cases where the correct driver depends on runtime state that can be
-> + * looked up via a named ACPI field
-> + */
-> +struct video_detect_runtime_dependent_data {
-> +	acpi_string acpi_path;
-> +	enum acpi_backlight_type backlight_type_if_true;
-> +	enum acpi_backlight_type backlight_type_if_false;
-> +};
-> +
-> +static struct video_detect_runtime_dependent_data asus_fa608_dmi_drvdata = {
-> +	.acpi_path = "\\_SB.PCI0.SBRG.EC0.G40C",
-> +	.backlight_type_if_true = acpi_backlight_native,
-> +	.backlight_type_if_false = acpi_backlight_nvidia_wmi_ec,
-> +};
-> +
-> +static int video_detect_runtime_dependent(const struct dmi_system_id *d)
-> +{
-> +	const struct video_detect_runtime_dependent_data *data = d->driver_data;
-> +	unsigned long long val;
-> +	acpi_status status;
-> +
-> +	status = acpi_evaluate_integer(NULL, data->acpi_path, NULL, &val);
-> +	if (ACPI_FAILURE(status)) {
-> +		pr_warn("Unable to read %s (%s); skipping video detect quirk\n",
-> +			data->acpi_path, acpi_format_exception(status));
-> +		return 0;
-> +	}
-> +
-> +	if (val)
-> +		acpi_backlight_dmi = data->backlight_type_if_true;
-> +	else
-> +		acpi_backlight_dmi = data->backlight_type_if_false;
-> +
-> +	return 0;
-> +}
-> +
->  static const struct dmi_system_id video_detect_dmi_table[] = {
->  	/*
->  	 * Models which should use the vendor backlight interface,
-> @@ -986,6 +1024,20 @@ static const struct dmi_system_id video_detect_dmi_table[] = {
->  		DMI_MATCH(DMI_PRODUCT_NAME, "Mipad2"),
->  		},
->  	},
-> +
-> +	/*
-> +	 * ASUS TUF Gaming A16 FA608 models have been observed to require different
-> +	 * backlight control devices based on the GPU mode, but request the WMI EC
-> +	 * driver regardless of which GPU mode is selected.
-> +	 */
-> +	{
-> +	 .callback = video_detect_runtime_dependent,
-> +	 .matches = {
-> +		DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
-> +		DMI_MATCH(DMI_PRODUCT_NAME, "ASUS TUF Gaming A16 FA608"),
-> +		},
-> +	 .driver_data = &asus_fa608_dmi_drvdata,
-> +	},
->  	{ },
->  };
->  
 
