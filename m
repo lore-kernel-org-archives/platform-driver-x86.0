@@ -1,79 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797235924;
-	b=Pg8mTRnPd3AIHrdR+IIzNgwTJipobkyCA5zWobI+chcEHuFwrsXntn5p49LIJxA6V2mY
-	 M7d+HJzCvQGHDe/74196ZBobGM/nYt/n5qcf5vhpE1HBTNGgpQR2ok17EkznXlnXzi8pQ
-	 RaWuQadW8OCcXjHMdJx6cchOKj5zfrxvmYrKw6KZfDZntWGYhew6hIxw+3NuTGjOu8oSD
-	 3gjfnQV81HsRNFDajrUoKlsVzt2p5cJaoGwvy5EaqibQt5BBGnxll8+DUGnr89N8hBzHX
-	 Xk1VEG0GfpX9T0fAuHZhY/mksm+jla9XUk6d7+6llPmii/78rSqJKcNhsUsDxl4+CUw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235924;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f8krO7ZvW4xkrpNwKp5/lXGU61aIuaZmImuj3HBO3WE=;
-	b=JSBv87ailaujV4s0IuP0q6DMDXrMJQsSWijpk02yo2LVmtzr2TFPxGEBrcKmf7QGr7hm
-	 bq5w7K1BumeZ2BlY/1tvaGc5Vz/GKrb5aEQHbuMCv1NW6lVmlcO71YeUqGHyccOLys9Fe
-	 a9HS/FAuTbiDPeHVpIpoA1eInxMNGdX6nY6b5Gc4+93srrCTQxa7XZcRonesMgzNImLHF
-	 w0h//OKIqM93sZ14NqAhQCxJT+Nz/huyHSWqfUtHHYYX6Z/IRPAxLMezfFHqqEL61v6ZN
-	 cNL95d0TY+Ha4TWMo2+hcjlYaVeg5vUdirfTyxnBXU3m4oNvA1JvrK/UbCy+eXT2nCA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a++l7udF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9580E606A68F;
-	Mon, 14 Dec 2026 08:12:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a++l7udF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797235924;
-	b=eT/44kcYe1oj18x27w9j8eBeF/RoKEIbAQnNLV/o81KzjUpVOb/yWEJibRWx8lLmtFRT
-	 aocdJkOMiZWjYMgPftx2YA+8CwVnVWf+47SKbjw2guUgSEjEOLoxSMycO0A62OMCxlGC3
-	 Al6NGQ7ZKPqQEUNtsxuD2o+s0ialN8Om6whhWd/IuixPRJ+gSfEx4WjkVKwRkCI0qeqH4
-	 c5bU3tugSj9a29IYFpe5GshtXOBV+yieOSuD2120lFgc47euUkXaiOg59DtUkyrBNXGGS
-	 XcHBq1Q+aWyjwXchYuyIyaB4YQgs50djjxG1YIBWYSx+CzuMSECzNwF/6+2acqKn9Vw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797235924;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f8krO7ZvW4xkrpNwKp5/lXGU61aIuaZmImuj3HBO3WE=;
-	b=slqDsCvo4poTYNf7KN5WLqxolAZ9Qzlb9j2Ql7m25WuUL5NrPHjC0/7hFIOmH2mX3BDC
-	 UryDrCVF6uYNwdqrATt11o1N/9ssWcm1mCOeArYNLHnf5S0MZYZNdOKzenocuZ+tqHNGB
-	 NrA8DgBlIN1MAaBEbQJmjn+J1+Gx+C30MOamFPRPkEFFONEyppIvqG7oFaQuPBcmExpMG
-	 v/3x5weP88VW46o8UFnN75jBqu7NJs79I9Pw/hsENR4ebe6Cl7yrf8RrCog59IB6Yp+VT
-	 J9Ozmm3M1AeamJD6xwglllp4uLEBp3ytRMRi2z9g6Q+aR1RjSWeC6XHZhLOfjou0GLg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797237264;
+	b=Cwo1wqse8hBdlKjAoNaX1Meyl4JfhmjogYUvMKHMpV6U3qIhTw1qe3RuUC8Y4Cl3PKkQ
+	 hf5gXeXOYr045SNHTO+YCquGBdDM/Trhl2ZFxcondPz+ynVwRuiLmkFpAsHStMHIhp0VC
+	 xgpuWagj01pr4H+JcPw8WRSZG6jCGI5to8LyigrdSMo8iPLoxkKazI/ClAqSpjulROciK
+	 ysiJqc1mHO6F4RozeZjV55TMEe9n064x62gdkugJWzn5ASczFT+WyBZSPSZsbfZgkCr7E
+	 6/uNfNNXNhWMmJZnUXX9rJlWqpZEZwuW5XB8z6UMsoKJIO/Jwnf5J2t9jkDy5SvYfxw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237264;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Lr3jwbdVSA9qemSFHjFcyY6nU/bViOp+xbjTZQpOuak=;
+	b=DV3rhN5W+VwNkiOSs8D8QKnWzvX5qDJNKfn5/dsnM+tuPdX4U0Sx5XwsQFWZne6KxrCY
+	 agIzoDED3a/6IRYKE0ZpG6ec/hUBIHL4t0tX4DSXRJDkcx99w8N/tLUs9uSyn5SzMcn1R
+	 b7NoyEHJunRsf8kLrDiLR7Cz5z6ReuCaCMxe0efATpuIarcjZLZXcGpn+TNG1ldnd2dxX
+	 uTbUDZD6STAqI/86t4iyjM8TELa2Z/VBDZfUjZtBs9HZ2YtvmUooLfr4UXd/2tF19FKRu
+	 TqkUCuspvoXovKVAjc4UZDy7eRVvVQlt7ICmxitHN+IaZVRm3ucNoLS4klRrNDuG20Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MybKogLB;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7F8261F01570;
-	Mon, 14 Dec 2026 08:12:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797235924;
-	bh=f8krO7ZvW4xkrpNwKp5/lXGU61aIuaZmImuj3HBO3WE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a++l7udFrPpRRJFp6AxrkJjs3FcYYE6KjHFnm83pY4GlyKNj9SBvHmEEt+p5iwEiG
-	 6aAWmSI95BkEgIaXxy80GbFhnzSFiMCJehVtzB/iUnbSPbJPzGb7J99QpYZOrkm57Z
-	 FeM38oknfJrp5e8jmU6Yh2ZxY8jEL1Gdgd/dU/qHITynTLjPPWzE0rdOby+bs2yUUq
-	 X0oyXvo+sU4qJobc5L4BfAeSIpIMSC3At73cXOBBvaFxCY+uTQCdxaB+ryXHaqtp2Q
-	 MummAVkplOiLkf6ud1Fn7R5Btdjb41nQAcahabzOlYlkRaJSHm+KKkopj9cEwo5xFn
-	 7O2GN1FRqhCgw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0FA3853A8B;
-	Mon, 14 Dec 2026 08:12:02 +0000 (UTC)
-From: Lars Schellhas van Kisfeld via B4 Relay <devnull+lars.schellhas-van-kisfeld.schellhasconsulting.de@kernel.org>
-Date: Mon, 14 Dec 2026 09:11:57 +0100
-Subject: [PATCH v2 7/8] power: supply: surface_battery: Add DPTF battery
- data
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 235B4606A31D
+	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 08:34:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 235B4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MybKogLB
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3282db206d3so7142409eec.0
+        for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 00:34:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797237263; x=1797842063; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lr3jwbdVSA9qemSFHjFcyY6nU/bViOp+xbjTZQpOuak=;
+        b=MybKogLBvWk+xTGul1n+v7YHpAOZrTNyvBCwQbB2cC4fWzdhzl1JI0bLh7qGvM6LxI
+         5TKPKDxQ3GfB4AFKUbT8VmgJLuG4aIBP+K/A8RjOdQ1hO6uMScKKSmzQFO8Gh5cA61Vf
+         X0v5rlWbBsX0fj6Jc0yZ1Qz7eLCL52dLXGJZ6F1bJMp/1Y4scAlGU100WBCcrTXsEjTA
+         67N4XgUwpEPO2Rh5LZkoEXqCP4tXmMVqld5S02bOqnzTxWiQbpoqKhRi2kG5KQhtoGcp
+         k4aKzqAiKGQS529aKwIobS2a3K24AOgb3QiYse0UMSAKtjcmMYvBL6+Iswn7N2KQ/ew9
+         E6yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797237263; x=1797842063;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lr3jwbdVSA9qemSFHjFcyY6nU/bViOp+xbjTZQpOuak=;
+        b=sdTfpXWzcwDcRdGSd2UPsUU8Ufw5M9UwTb6tGCTNaTSzw3FhY1lntTd8RRKQdvU4zk
+         ayT6lSQCC5wn8Wty0fJVdbs4pNQ2+vY/w/3NpW3FK2h1x1d/N/pJdxBH6+a6FnFBUIlU
+         VdWFI7DMbLCyx1+0XHbSoQsGXyPvQE8eTNRgZ0JprE3whUM6uUdsJ1SWj4j2ov+GlIgc
+         ybly3rvcQ05uJFWfZecNDzj1wvIocB136eXmRoCqjpfrfY+U0algQlp1pd4yacVEiIkk
+         yeh7TJJavNvD/yXJjkNBlUmyk6SONqAQTp61sEw/xHJz+LoSvywvKY3o1s1aR+lRr1Hf
+         5/iw==
+X-Gm-Message-State: AB4q+uEdx/3poaYbrQW9K5MRus5Tj8qUr9p2uRTCHnwJZEFUd823Ngvx
+	qnPXeUWPcRm9Gjp8mc5zTLjm/AAIQ+0TmlaOiw/S/wLZQnwjMHmNkwa1
+X-Gm-Gg: AZFdTZe4wyzc9JC94F+y2IL7ZJ6C/BWBH74afx89G9sbDXP5A6LXLL7ezlB1eadd4MM
+	0dnAukqBgQyX/zyFzK0CSDmrcQrPEeGa8HvISpGDuAxIcfmgO3zlzIzH8a5GAFUIgFBvwFTcPTm
+	M4AJW5/xiaU3sPDq+NqSw6uT40gqJg6+qK0lEmABD6DAhpn6RWOJb+c/iQLQ4VgI88h1lsn01+F
+	5pcFV3pfJIdEiOBrOE7p5WO5oFI4qlAee7en/bWnN+co8+2LkXYi9CiXzefw2mbp2iQzKJH+gqb
+	adk9TcBqfRvcN6yvM1+Yn9z7J21D6ySivkhnN+kFe+5Jmh9HU/3cCTacmIgQBuw1bgxcaq2eRb6
+	vYN3T9IPy0bFOrYlUmK9lrxr3CEKupqvXYbo931zD/uPCz4CYx1mQMY0YNyKKOpN84Olfgx8Z5x
+	xC3nDiXTTJDjIoPc9lJyHdELoIEq3lNeUJ7LL0SbSSa3F7xjwQ1h5C8CSusXRayRmgOvGWfEjQO
+	ZheD/hHMXrhGZXp6fr4smGXnCLUWY3zd3Rlm5nSX/3gy2RFk5w37Swtats29a6lstmDT7yeAVLx
+	pPsb2R/qTz+5apmtodaH1+duGQ==
+X-Received: by 2002:a05:7300:3b06:b0:387:3032:8cfe with SMTP id 5a478bee46e88-389fc956fccmr6634713eec.25.1797237263138;
+        Mon, 14 Dec 2026 00:34:23 -0800 (PST)
+Received: from dell.vpn.host.chaitin.net ([2001:49f0:d142:0:1fa4::])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76aaae1sm29004811eec.10.2026.12.14.00.34.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:34:22 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] platform/x86/amd: pmf: Clear pmf_idev when input registration fails
+Date: Mon, 14 Dec 2026 16:34:17 +0800
+Message-ID: <20261214083417.3846607-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,488 +95,58 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-surface-sb3-dptf-v2-7-7d845d21032c@schellhasconsulting.de>
-References: <20261214-surface-sb3-dptf-v2-0-7d845d21032c@schellhasconsulting.de>
-In-Reply-To: <20261214-surface-sb3-dptf-v2-0-7d845d21032c@schellhasconsulting.de>
-To: Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Maximilian Luz <luzmaximilian@gmail.com>, 
- Guenter Roeck <linux@roeck-us.net>, Sebastian Reichel <sre@kernel.org>, 
- Ivor Wanders <ivor@iwanders.net>
-Cc: platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, 
- linux-pm@vger.kernel.org, 
- Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797235919; l=17354;
- i=lars.schellhas-van-kisfeld@schellhasconsulting.de; s=20261207;
- h=from:subject:message-id;
- bh=Ceeq08sv4Lz1yz2Rf8WiHECl/8NS4QY+ODIwRD48oq0=;
- b=EBtr2cOZpbe+5Eesh1A0BoRXaW2R1yaL/tg3YJtJRd5R2D6FT774+ww0ltjyQHGgruNc1Dgwi
- vQCj/UhIeXxAachz9dJ2926dVTl78D+ud9vvFBhDPhsPbEO0x+/v7Li
-X-Developer-Key: i=lars.schellhas-van-kisfeld@schellhasconsulting.de;
- a=ed25519; pk=mSRCyYurZdwIu/eF39qDn4p3VlBLoMsUxko24cXSMck=
-X-Endpoint-Received: by B4 Relay for
- lars.schellhas-van-kisfeld@schellhasconsulting.de/20261207 with
- auth_id=1782
-X-Original-From: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-Reply-To: lars.schellhas-van-kisfeld@schellhasconsulting.de
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+In amd_pmf_register_input_device(), dev->pmf_idev is allocated via
+devm_input_allocate_device() before input_register_device(dev->pmf_idev)
+is called.  When input_register_device() fails, dev->pmf_idev remains
+non-NULL and amd_pmf_init_smart_pc() jumps to err, calling
+amd_pmf_deinit_smart_pc().
 
-The battery subsystem of the Surface Aggregator Module EC provides the
-data that platform power management (DPTF) uses: the battery's peak and
-sustained power, its impedance and no-load voltage, the power available
-from the connected sources and the rest-of-platform power. The EC sends
-it as event 0x53 when the power source changes, and answers a request
-with the same command ID. The driver already receives the event, but
-drops it ("TODO: Implement support for DPTF event").
+amd_pmf_deinit_smart_pc() checks `if (dev->pmf_idev)` and calls
+input_unregister_device() on the unregistered device, triggering a
+WARN in input_unregister_device() followed by a null pointer dereference
+in device_del():
 
-Request the data at probe time, when the external power changes and after
-resume from suspend (it can be stale then, for example if the power was
-disconnected while suspended), update it from the event, and expose it in
-a "dptf" attribute group on the battery. A failed request keeps the last
-complete data.
+  WARNING: drivers/input/input.c:2488 at input_unregister_device
+  Call Trace:
+   amd_pmf_deinit_smart_pc
+  Oops: general protection fault
+  KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
+  RIP: device_del
+  Call Trace:
+   __input_unregister_device
+   input_unregister_device
+   amd_pmf_deinit_smart_pc
 
-The attribute names and units are those of the DPTF participant
-attributes in drivers/acpi/dptf/dptf_power.c where one exists: four come
-from the battery participant (INT3532), rest_of_platform_power_mw from
-the power participant (INT3407), and available_input_power_mw has no
-counterpart there. The group name is neutral on purpose: the driver does
-not implement either participant's interface, and the values belong to
-one battery. On the Surface Book 3, each part reports its own values
-(for example 72.7 W available input power and 9.7 W rest-of-platform
-power for the display part, 119.25 W and 13.0 W for the base, with the
-Surface PSU, whose adapter rating reads 120 W).
+Clear dev->pmf_idev to NULL when input_register_device() fails so that
+device-managed cleanup frees the allocated input_dev without
+amd_pmf_deinit_smart_pc() trying to unregister it.
 
-An EC that does not support the command does not answer the request and
-the request runs into a timeout, so the driver cannot use the request to
-find out about the support. It handles the data only on devices that
-have the "has_dptf" device property, which the Surface Aggregator
-registry sets for the devices that support it. Everywhere else the
-driver sends no request, ignores the event and does not create the
-attribute group. If the request fails on a device with the property,
-the driver logs a warning and goes on without the data.
-
-The first byte of the data is a version, which is 1 on the Surface Book 3.
-The driver warns once per device about any other value but still exposes
-the data, since the layout is checked by its length.
-
-User space uses this to reproduce the Windows power management, which
-sets, for example, the platform power limit (psys) from the available
-input power. On Linux it otherwise stays at its boot value.
-
-Tested on a Surface Book 3 (15", i7-1065G7, 7.3.4-1-surface) with the
-three DPTF patches of this series built out of tree: the values for both
-batteries match the raw EC data read through the SSAM debug device, and
-unplugging and replugging the Surface PSU (with a USB-C charger
-connected) updated the base battery's available input power within a few
-seconds (119.25 W -> 65 W -> 119.25 W). Over 60 s at idle the driver
-sent no 0x53 request and no SAM request timed out.
-
-This version was tested again on the same device, with the driver
-built for linux-surface 7.3.6-1: both batteries show the six values,
-and after unplugging the Surface PSU the available input power of both
-went to 0 and after plugging it back in returned to 72.7 W and
-119.25 W, with no kernel messages.
-
-The visibility of the group was checked with the driver built for
-linux-surface 7.3.6-1: both batteries show the six attributes, and a
-test build looking for another property name creates no "dptf"
-directory.
-
-The analysis, the patch and this changelog were prepared with the help
-of an AI coding assistant (Claude, Anthropic). I reviewed the change.
-
-Link: https://github.com/linux-surface/surface-aggregator-module/issues/29
-Link: https://github.com/linux-surface/linux-surface/issues/2383
-Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Fixes: d7186dfd4192 ("platform/x86/amd: pmf: Simplify error flow in amd_pmf_init_smart_pc()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- .../ABI/testing/sysfs-class-power-surface          |  96 +++++++++++
- drivers/power/supply/surface_battery.c             | 186 ++++++++++++++++++++-
- 2 files changed, 276 insertions(+), 6 deletions(-)
+Notes:
+  Compile-tested with `make W=1 drivers/platform/x86/amd/pmf/tee-if.o` (0 warnings).
+  Reproduced the input_unregister_device() WARNING and device_del() null-ptr-deref
+  in QEMU/KASAN by failing devres allocation inside input_register_device(),
+  and verified 10/10 failure iterations pass cleanly with this fix.
+ drivers/platform/x86/amd/pmf/tee-if.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/ABI/testing/sysfs-class-power-surface b/Documentation/ABI/testing/sysfs-class-power-surface
-index 79cde4dcf..1014ea1f2 100644
---- a/Documentation/ABI/testing/sysfs-class-power-surface
-+++ b/Documentation/ABI/testing/sysfs-class-power-surface
-@@ -13,3 +13,99 @@ Description:
- 
- 		Valid values: In micro-Wh or micro-Ah, depending on the power unit
- 		of the battery
-+
-+What:		/sys/class/power_supply/<supply_name>/dptf/max_platform_power_mw
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-+Description:
-+		Maximum peak power the battery can deliver, in mW (DPTF PMAX).
-+
-+		The embedded controller provides this value for platform power
-+		management (DPTF) and updates it when the power source changes
-+		and on resume from suspend.
-+		The attribute is only present on devices whose embedded
-+		controller is known to provide the data.
-+
-+		Access: Read
-+
-+What:		/sys/class/power_supply/<supply_name>/dptf/max_steady_state_power_mw
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-+Description:
-+		Maximum sustained power the battery can deliver, in mW (DPTF PBSS).
-+
-+		The embedded controller provides this value for platform power
-+		management (DPTF) and updates it when the power source changes
-+		and on resume from suspend.
-+		The attribute is only present on devices whose embedded
-+		controller is known to provide the data.
-+
-+		Access: Read
-+
-+What:		/sys/class/power_supply/<supply_name>/dptf/high_freq_impedance_mohm
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-+Description:
-+		High-frequency impedance of the battery, in mOhm (DPTF RBHF).
-+
-+		The embedded controller provides this value for platform power
-+		management (DPTF) and updates it when the power source changes
-+		and on resume from suspend.
-+		The attribute is only present on devices whose embedded
-+		controller is known to provide the data.
-+
-+		Access: Read
-+
-+What:		/sys/class/power_supply/<supply_name>/dptf/no_load_voltage_mv
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-+Description:
-+		No-load voltage of the battery, in mV (DPTF VBNL).
-+
-+		The embedded controller provides this value for platform power
-+		management (DPTF) and updates it when the power source changes
-+		and on resume from suspend.
-+		The attribute is only present on devices whose embedded
-+		controller is known to provide the data.
-+
-+		Access: Read
-+
-+What:		/sys/class/power_supply/<supply_name>/dptf/available_input_power_mw
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-+Description:
-+		Power available from the connected power sources, in mW, as
-+		reported by the embedded controller with this battery's data.
-+		On a device with two batteries each one has its own value; on
-+		the Surface Book 3 the two values differ.
-+
-+		The embedded controller provides this value for platform power
-+		management (DPTF) and updates it when the power source changes
-+		and on resume from suspend.
-+		The attribute is only present on devices whose embedded
-+		controller is known to provide the data.
-+
-+		Access: Read
-+
-+What:		/sys/class/power_supply/<supply_name>/dptf/rest_of_platform_power_mw
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-+Description:
-+		Power of the rest of the platform, in mW (DPTF PROP), as reported
-+		by the embedded controller with this battery's data. On a device
-+		with two batteries each one has its own value; on the Surface
-+		Book 3 the two values differ.
-+
-+		The embedded controller provides this value for platform power
-+		management (DPTF) and updates it when the power source changes
-+		and on resume from suspend.
-+		The attribute is only present on devices whose embedded
-+		controller is known to provide the data.
-+
-+		Access: Read
-diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
-index dac19932c..3de02532b 100644
---- a/drivers/power/supply/surface_battery.c
-+++ b/drivers/power/supply/surface_battery.c
-@@ -12,6 +12,7 @@
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/power_supply.h>
-+#include <linux/property.h>
- #include <linux/sysfs.h>
- #include <linux/types.h>
- #include <linux/workqueue.h>
-@@ -81,6 +82,27 @@ struct spwr_bst {
- 
- static_assert(sizeof(struct spwr_bst) == 16);
- 
-+/*
-+ * Battery data for platform power management (DPTF), command 0x53. The EC
-+ * also sends it as an event when the power source changes. The names of the
-+ * DPTF objects (PMAX, PBSS, RBHF, VBNL, PROP) are those used by
-+ * drivers/acpi/dptf/dptf_power.c.
-+ */
-+struct spwr_dptf {
-+	u8 version;
-+	__le32 max_platform_power;	/* mW, peak power the battery can deliver (PMAX) */
-+	__le32 max_steady_state_power;	/* mW, sustained battery power (PBSS) */
-+	__le16 high_freq_impedance;	/* mOhm (RBHF) */
-+	__le16 no_load_voltage;		/* mV (VBNL) */
-+	__le32 available_input_power;	/* mW, power available from all sources */
-+	__le32 rest_of_platform_power;	/* mW (PROP) */
-+} __packed;
-+
-+static_assert(sizeof(struct spwr_dptf) == 21);
-+
-+/* The only DPTF data version seen on devices so far (Surface Book 3). */
-+#define SPWR_DPTF_VERSION		1
-+
- #define SPWR_BIX_REVISION		0
- #define SPWR_BATTERY_VALUE_UNKNOWN	0xffffffff
- 
-@@ -102,6 +124,12 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(ssam_bat_get_bst, struct spwr_bst, {
- 	.command_id      = 0x03,
- });
- 
-+/* Get battery data for platform power management (DPTF). */
-+SSAM_DEFINE_SYNC_REQUEST_CL_R(ssam_bat_get_dptf, struct spwr_dptf, {
-+	.target_category = SSAM_SSH_TC_BAT,
-+	.command_id      = 0x53,
-+});
-+
- /* Set battery trip point (_BTP). */
- SSAM_DEFINE_SYNC_REQUEST_CL_W(ssam_bat_set_btp, __le32, {
- 	.target_category = SSAM_SSH_TC_BAT,
-@@ -134,6 +162,10 @@ struct spwr_battery_device {
- 	struct spwr_bix bix;
- 	struct spwr_bst bst;
- 	u32 alarm;
-+
-+	bool has_dptf;		/* the device supports the DPTF request (device property) */
-+	bool dptf_version_warned;
-+	struct spwr_dptf dptf;
- };
- 
- 
-@@ -196,6 +228,55 @@ static int spwr_battery_load_bst(struct spwr_battery_device *bat)
- 	return ssam_retry(ssam_bat_get_bst, bat->sdev, &bat->bst);
- }
- 
-+static void spwr_battery_check_dptf_version(struct spwr_battery_device *bat)
-+{
-+	lockdep_assert_held(&bat->lock);
-+
-+	if (bat->dptf.version == SPWR_DPTF_VERSION || bat->dptf_version_warned)
-+		return;
-+
-+	bat->dptf_version_warned = true;
-+	dev_warn(&bat->sdev->dev, "unexpected DPTF data version %u, the values may be wrong\n",
-+		 bat->dptf.version);
-+}
-+
-+static int spwr_battery_load_dptf_unlocked(struct spwr_battery_device *bat)
-+{
-+	struct spwr_dptf dptf;
-+	int status;
-+
-+	lockdep_assert_held(&bat->lock);
-+
-+	/*
-+	 * A short response is copied before its length is checked, so receive
-+	 * into a local buffer to keep the last complete data on failure.
-+	 */
-+	status = ssam_retry(ssam_bat_get_dptf, bat->sdev, &dptf);
-+	if (status)
-+		return status;
-+
-+	bat->dptf = dptf;
-+	spwr_battery_check_dptf_version(bat);
-+
-+	return 0;
-+}
-+
-+/* Reload the DPTF data, which can go stale while the driver is not notified. */
-+static void spwr_battery_reload_dptf(struct spwr_battery_device *bat)
-+{
-+	int status;
-+
-+	if (!bat->has_dptf)
-+		return;
-+
-+	mutex_lock(&bat->lock);
-+	status = spwr_battery_load_dptf_unlocked(bat);
-+	mutex_unlock(&bat->lock);
-+
-+	if (status)
-+		dev_warn(&bat->sdev->dev, "failed to update DPTF data: %d\n", status);
-+}
-+
- static int spwr_battery_set_alarm_unlocked(struct spwr_battery_device *bat, u32 value)
- {
- 	__le32 value_le = cpu_to_le32(value);
-@@ -340,6 +421,23 @@ static int spwr_battery_recheck_status(struct spwr_battery_device *bat)
- 	return status;
- }
- 
-+static int spwr_battery_update_dptf(struct spwr_battery_device *bat, const struct ssam_event *event)
-+{
-+	if (!bat->has_dptf)
-+		return 0;
-+
-+	if (event->length < sizeof(bat->dptf))
-+		return -EPROTO;
-+
-+	mutex_lock(&bat->lock);
-+	memcpy(&bat->dptf, event->data, sizeof(bat->dptf));
-+	spwr_battery_check_dptf_version(bat);
-+	mutex_unlock(&bat->lock);
-+
-+	power_supply_changed(bat->psy);
-+	return 0;
-+}
-+
- static u32 spwr_notify_bat(struct ssam_event_notifier *nf, const struct ssam_event *event)
- {
- 	struct spwr_battery_device *bat = container_of(nf, struct spwr_battery_device, notif);
-@@ -376,10 +474,7 @@ static u32 spwr_notify_bat(struct ssam_event_notifier *nf, const struct ssam_eve
- 		break;
- 
- 	case SAM_EVENT_CID_BAT_DPTF:
--		/*
--		 * TODO: Implement support for DPTF event.
--		 */
--		status = 0;
-+		status = spwr_battery_update_dptf(bat, event);
- 		break;
- 
- 	default:
-@@ -397,6 +492,9 @@ static void spwr_battery_update_bst_workfn(struct work_struct *work)
- 
- 	bat = container_of(dwork, struct spwr_battery_device, update_work);
- 
-+	/* The EC does not send the DPTF event for every power source change. */
-+	spwr_battery_reload_dptf(bat);
-+
- 	status = spwr_battery_update_bst(bat, false);
- 	if (status) {
- 		dev_err(&bat->sdev->dev, "failed to update battery state: %d\n", status);
-@@ -713,7 +811,64 @@ static struct attribute *spwr_battery_attrs[] = {
- 	&dev_attr_alarm.attr,
- 	NULL,
- };
--ATTRIBUTE_GROUPS(spwr_battery);
-+
-+static const struct attribute_group spwr_battery_group = {
-+	.attrs = spwr_battery_attrs,
-+};
-+
-+/* -- DPTF attributes. ------------------------------------------------------ */
-+
-+#define SPWR_DPTF_SHOW(_name, _field, _get)						\
-+static ssize_t _name##_show(struct device *dev, struct device_attribute *attr, char *buf)	\
-+{											\
-+	struct spwr_battery_device *bat = power_supply_get_drvdata(dev_to_psy(dev));	\
-+	u32 value;									\
-+											\
-+	mutex_lock(&bat->lock);								\
-+	value = _get(&bat->dptf._field);						\
-+	mutex_unlock(&bat->lock);							\
-+											\
-+	return sysfs_emit(buf, "%u\n", value);						\
-+}											\
-+static DEVICE_ATTR_RO(_name)
-+
-+SPWR_DPTF_SHOW(max_platform_power_mw, max_platform_power, get_unaligned_le32);
-+SPWR_DPTF_SHOW(max_steady_state_power_mw, max_steady_state_power, get_unaligned_le32);
-+SPWR_DPTF_SHOW(high_freq_impedance_mohm, high_freq_impedance, get_unaligned_le16);
-+SPWR_DPTF_SHOW(no_load_voltage_mv, no_load_voltage, get_unaligned_le16);
-+SPWR_DPTF_SHOW(available_input_power_mw, available_input_power, get_unaligned_le32);
-+SPWR_DPTF_SHOW(rest_of_platform_power_mw, rest_of_platform_power, get_unaligned_le32);
-+
-+static struct attribute *spwr_dptf_attrs[] = {
-+	&dev_attr_max_platform_power_mw.attr,
-+	&dev_attr_max_steady_state_power_mw.attr,
-+	&dev_attr_high_freq_impedance_mohm.attr,
-+	&dev_attr_no_load_voltage_mv.attr,
-+	&dev_attr_available_input_power_mw.attr,
-+	&dev_attr_rest_of_platform_power_mw.attr,
-+	NULL,
-+};
-+
-+static bool spwr_dptf_group_visible(struct kobject *kobj)
-+{
-+	struct spwr_battery_device *bat = power_supply_get_drvdata(dev_to_psy(kobj_to_dev(kobj)));
-+
-+	return bat->has_dptf;
-+}
-+
-+DEFINE_SIMPLE_SYSFS_GROUP_VISIBLE(spwr_dptf);
-+
-+static const struct attribute_group spwr_dptf_group = {
-+	.name = "dptf",
-+	.attrs = spwr_dptf_attrs,
-+	.is_visible = SYSFS_GROUP_VISIBLE(spwr_dptf),
-+};
-+
-+static const struct attribute_group *spwr_battery_groups[] = {
-+	&spwr_battery_group,
-+	&spwr_dptf_group,
-+	NULL,
-+};
- 
- 
- /* -- Device setup. --------------------------------------------------------- */
-@@ -755,6 +910,12 @@ static int spwr_battery_register(struct spwr_battery_device *bat)
- 	if ((le32_to_cpu(sta) & SAM_BATTERY_STA_OK) != SAM_BATTERY_STA_OK)
- 		return -ENODEV;
- 
-+	/*
-+	 * The EC does not answer the DPTF request if it does not support it,
-+	 * so only send it if the device is marked as supporting it.
-+	 */
-+	bat->has_dptf = device_property_read_bool(&bat->sdev->dev, "has_dptf");
-+
- 	/* Satisfy lockdep although we are in an exclusive context here. */
- 	mutex_lock(&bat->lock);
- 
-@@ -764,6 +925,14 @@ static int spwr_battery_register(struct spwr_battery_device *bat)
- 		return status;
+diff --git a/drivers/platform/x86/amd/pmf/tee-if.c b/drivers/platform/x86/amd/pmf/tee-if.c
+index 2ed2ea4abeb..7599d088ea5 100644
+--- a/drivers/platform/x86/amd/pmf/tee-if.c
++++ b/drivers/platform/x86/amd/pmf/tee-if.c
+@@ -477,6 +477,7 @@ static int amd_pmf_register_input_device(struct amd_pmf_dev *dev)
+ 	err = input_register_device(dev->pmf_idev);
+ 	if (err) {
+ 		dev_err(dev->dev, "Failed to register input device: %d\n", err);
++		dev->pmf_idev = NULL;
+ 		return err;
  	}
  
-+	if (bat->has_dptf) {
-+		status = spwr_battery_load_dptf_unlocked(bat);
-+		if (status) {
-+			dev_warn(&bat->sdev->dev, "failed to load DPTF data: %d\n", status);
-+			bat->has_dptf = false;
-+		}
-+	}
-+
- 	if (spwr_battery_present(bat)) {
- 		u32 cap_warn = get_unaligned_le32(&bat->bix.design_cap_warn);
- 
-@@ -810,7 +979,12 @@ static int spwr_battery_register(struct spwr_battery_device *bat)
- 
- static int __maybe_unused surface_battery_resume(struct device *dev)
- {
--	return spwr_battery_recheck_full(dev_get_drvdata(dev));
-+	struct spwr_battery_device *bat = dev_get_drvdata(dev);
-+
-+	/* The power source can have changed while suspended. */
-+	spwr_battery_reload_dptf(bat);
-+
-+	return spwr_battery_recheck_full(bat);
- }
- static SIMPLE_DEV_PM_OPS(surface_battery_pm_ops, NULL, surface_battery_resume);
- 
-
 -- 
-2.43.0
-
+2.53.0
 
