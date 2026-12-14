@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253840;
-	b=A6bcwqsuMYuD4M1bwvuuj15O1zMMu2JCAVMq4pDWC/Z1fQz0Ndgj1R+cV4XcwAmAiYaS
-	 aRT6iQd0jLwJ2PYke0xQR+vbobmEzFrmTiHkiXIvh4vxC4Gfk07dI5VbLZ8aTCq+0N1Fp
-	 qPcXsfjYTbfqs2O1yL0R8Cn4GOj7PZP7AeudomhA0EXTBtwG4Ui6F70JBboU8/RQ67Epc
-	 +VP2VYUZggS9o6N4HqLsksDmSObz2dEd23UQI04EnNRHV1GYxBzu+rH/lVmSpEyC8oLYp
-	 ddnfluj6AmipsHDcKy2v7m5+cW3hPwLVkqIgOU50coU8rtJeYvN9oAYcJUC6fOHHf1g==
+	t=1797254343;
+	b=yPi9HFiADF/bXmGnz/BTBL4Yj79yrBzcKg+HUIu9p/uNujNPetuZO3j8u8vmCY2tpjAK
+	 ++N+6FN5FeL/3Bs+FBPZYIY1Qm9G8fRYIJyIeueNHYodsPiYz+XygzwN6olYpUFb0lx6+
+	 9wZC3OP9o7MkIDmfpinHcs1ARAaM2LqyZeLRzqomtQbeRRHIVP0w+ATOT0VnqVPnp9BWd
+	 zYRpCarTCdQc1vvqCDA2Gt5HoQd8Iot2FlQe7aK4vcJCsopYtdOu2UHwAKU8J6cfBqgeA
+	 sP1bG/1ss0aP12jvazJjchb/+wXm0QrYBtRz/QkEqnzuDNiAc2NCwFQj8mt2dy9Z0tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254343;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
 	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=RZY83YWEsR00sPwwWGIRnDqSnCvmz6Zqbi6khJg+m/g=;
-	b=DyNlfi7IrrTXqTkj5s2oaMC7F7NU0E8b9jVgP/tEGbZo6MZfIqPaUC/zuRudrU13NCrb
-	 JTyc/jdroA+zzuqzDYUiVqYPvEHSNHbJ8o58A03w5GVQLQFJYFJH6n93HvHCEo/mX7zk6
-	 p3j8/tz/vtr7Dc33D8KE2IPEJhaL1HdqbzwlyhmQsu7lJmUUdhhyodNmVvbs7+KO55KTB
-	 KKxrW7uO3AR1nP55smDMyQ/hm+0Jacw9LPUhEgFVukZRDAzr7dHLxRxisJPiWKCcB23RD
-	 lya87gutFN7sJ4zSnqU5mlmNkPmtTcPn72AfPgFHLnEypiTLMX8EneqviOwvPOsw1Pg==
+	bh=Ge+l4sKaFzmtQCghvDhmVltyrp5TRpOFZwC60e4AJ/E=;
+	b=IYo3shsQ+qTSzFNDLwQvZg11I9xvZD24JlIedQky5U7Q7JPmHxyX8UPr5V+TMbtGxAcJ
+	 /Se3v7nEmuWJA6PxmF1jsZgNzSrMZyrKUov7WfUdS4RbSWnivhakOpkstlRvpk6bVPCr/
+	 qa/swFfK+SfAMKBFqjXD/E7Ix90VLWjJBTdwhuZwwdcHl2H0a5tkrpizXwAGVqtaScU67
+	 3cU05lWR2qnRv6+05P2LIIKXaGeb9Qx9t18EevHIxB6A9J48krrCZz0x4ZJ8peoR/GyDU
+	 q8X1YTs857WfQiUedBbxVUoATjiO90nEz0uyWQYA6HXe4TYvsx2ztF654eU5emQ2yVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GC4evWDb;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bMKIOoAh;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03711606A329;
-	Mon, 14 Dec 2026 13:10:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03711606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7351D606A31D;
+	Mon, 14 Dec 2026 13:19:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7351D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GC4evWDb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bMKIOoAh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797253840; x=1828789840;
+  t=1797254343; x=1828790343;
   h=from:date:to:cc:subject:in-reply-to:message-id:
    references:mime-version;
-  bh=RZY83YWEsR00sPwwWGIRnDqSnCvmz6Zqbi6khJg+m/g=;
-  b=GC4evWDbfGmqfxInKb27p2rThrCfBEs5ChPFuPcNYYQuEmB6IYZLv2Cq
-   o5CL1FM+mXHpQz9W5WLuMmEnkdjCbcbV8pj6JOKdBYn/DtE3Mqrd9mxCE
-   wKfEjDrScBu8ok/yQ2Sfppn2NLZ7UFsB0xnIrldjdu2npgqoMRoPszJ+4
-   O3jb3P7zUqDDt3Io5srHtBEyBMSTkKkmlmm6tSjJYe1tGTVLxsq55vGGl
-   C2Bc86jWJ/72WIsXSPjljxMYYr3iU1gt73+BZVsYlkemTx2nlfiSGP77U
-   gve2+//FTYLba9PyiLF3GSFGgnf/lQk0sCIWFel6AaqfqprOeNinmCUwV
-   w==;
-X-CSE-ConnectionGUID: 9cjyo+R1RqOF1pPyLn7kvA==
-X-CSE-MsgGUID: pIeYJwi8SXGKkmuLSwtUnQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6289990"
+  bh=Ge+l4sKaFzmtQCghvDhmVltyrp5TRpOFZwC60e4AJ/E=;
+  b=bMKIOoAhWv2ODRcJxQVvc054t1w8/pWktoxNjQKYGgUatTupVwpkNPNw
+   VpzeyMwKLx+EbnjW8gxIXeK9/tmegd4fyiCFLujJy28D5Qzx7QZkkx/hR
+   79YD9mb/hJGL3pJP+B1CQE5Z/uA2MO1QapUKbo4o5i/7oAXftt1EQazAM
+   qR6CTXbzsPq/ibWRD2U0RJGmqbr/DUFsPMJIW2tfnAuubDAu2BYTSCk4l
+   lzeqT++giiJoqyTaSCdICIKN5n2P0q7dyKkpq3nrQUykbtIWSnjijiDOC
+   bl4gzGpVH2NRzXLTYD6hApf/L/kVttjU45/Ucyzp0mRgFc2z0wpGWyr6j
+   A==;
+X-CSE-ConnectionGUID: TaOn5LXtTIWoCUta7lUyZQ==
+X-CSE-MsgGUID: 4zGzLLGASGG3sM2VpLBHFw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6152268"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6289990"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:10:40 -0800
-X-CSE-ConnectionGUID: HJLDx2lDQ56QJzARKxZp6g==
-X-CSE-MsgGUID: 64vVFvb5SUezwDXCJfk7fQ==
+   d="scan'208";a="6152268"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:19:02 -0800
+X-CSE-ConnectionGUID: LeyBTFvzReO6fVhVIDohfQ==
+X-CSE-MsgGUID: k6cLmiCYRpy4HRIJI7WaKA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16395966"
+   d="scan'208";a="18620339"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:10:37 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:18:56 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 14 Dec 2026 15:10:32 +0200 (EET)
-To: Ahmed Yaseen <yaseen@ghoul.dev>
-cc: Hans de Goede <hansg@kernel.org>, 
-    Corentin Chary <corentin.chary@gmail.com>, 
-    "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
-    Mario Limonciello <mario.limonciello@amd.com>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 1/2] platform/x86: asus-armoury: fix sysfs_notify() of
- grouped attributes
-In-Reply-To: <20260828111232.74443-2-yaseen@ghoul.dev>
-Message-ID: <46194f51-6252-f20b-ad5e-b4aafab4d6b8@linux.intel.com>
-References: <20260828111232.74443-1-yaseen@ghoul.dev> <20260828111232.74443-2-yaseen@ghoul.dev>
+Date: Mon, 14 Dec 2026 15:18:52 +0200 (EET)
+To: Anton Karasev <uselessfire@gmail.com>
+cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>, W_Armin@gmx.de, qby140326@gmail.com, 
+    ilya.gladyshev@linux.dev, chris@miget.com, kento@kekto.ru, 
+    wolf109909@outlook.com, vlku.milos.fun@gmail.com, btx342@gmail.com, 
+    zsanya322@gmail.com, i@rsplwe.com, bozhenpeng93@gmail.com, 
+    martiya.ar@gmail.com, nika@nikableh.moe
+Subject: Re: [PATCH] platform/x86: bitland-mifs-wmi: Only expose kb_mode when
+ it is supported
+In-Reply-To: <20261008-bitland-kb-mode-v1-uselessfire@gmail.com>
+Message-ID: <d929cf74-2689-2672-22a0-da7f1189f5d1@linux.intel.com>
+References: <20261008-bitland-kb-mode-v1-uselessfire@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,172 +85,178 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Fri, 28 Aug 2026, Ahmed Yaseen wrote:
+On Thu, 8 Oct 2026, Anton Karasev wrote:
 
-> The store handlers call sysfs_notify(kobj, NULL, attr->attr.name), but
-> kobj is the "attributes" directory and the name is always
-> "current_value". Named groups get no kobject of their own, so the
-> lookup finds nothing and the notify quietly does nothing: a poll() on
-> <attribute>/current_value never wakes up.
+> WMI_FN_RGB_KB_MODE is the RGB keyboard mode on the Bitland machines this
+> driver was written for, but the driver also binds to Xiaomi laptops with
+> the same WMI interface, where the function is the battery interface of
+> the firmware. kb_mode_store() sends the mode in payload[0] only. On the
+> Redmi Book Pro 16 2024 (TM2309), and per Milos Vlku's reading of its
+> ACPI tables on the Redmi Book Pro 14 2024 (TM2307), payload[0] selects
+> the subcommand there, and "fixed" (2) is the charge limit; as the value
+> field stays 0, the SET turns the limit off. Writing "fixed" to kb_mode
+> therefore turns off the battery charge limit, even where the write
+> reports an error.
 > 
-> Pass the group name down so the notify resolves
-> attributes/<group>/current_value. armoury_attr_uint_store() takes a new
-> fsname argument, threaded through __WMI_STORE_INT() and
-> __ROG_TUNABLE_RW(); the hand-written stores pass their own group names.
+> That firmware does not handle the GET that kb_mode_show() sends: the
+> reply is all zeros, and with commit 23cc56f6dea6 ("platform/x86:
+> bitland-mifs-wmi: Detect failed function calls") bitland_mifs_wmi_call()
+> fails with -EIO for it, so kb_mode cannot be read there anyway.
 > 
-> Fixes: f99eb098090e ("platform/x86: asus-armoury: move existing tunings to asus-armoury module")
-> Signed-off-by: Ahmed Yaseen <yaseen@ghoul.dev>
+> Do that GET once at probe time and only expose kb_mode if it succeeds.
+> A DMI list would have to name every Xiaomi model with this interface;
+> the failed GET covers any firmware that does not implement it. On
+> machines where kb_mode can be read, nothing changes. The attribute also
+> disappears from the event device, where it never worked.
+> 
+> Fixes: dc1ec4fa86b2 ("platform/x86: bitland-mifs-wmi: Add new Bitland MIFS WMI driver")
+> Link: https://lore.kernel.org/all/20260930015058.3076905-1-uselessfire@gmail.com/
+> Link: https://lore.kernel.org/all/CAObHBTwnv+kEaFdCp+cr31HtdSo3CaRq84T8vr-Pm75yZMTHqQ@mail.gmail.com/
+> Signed-off-by: Anton Karasev <uselessfire@gmail.com>
+> ---
+> This is against pdx86 for-next and relies on 23cc56f6dea6, which is
+> not in mainline yet: without it the GET "succeeds" on that firmware and
+> kb_mode stays. So please take it via for-next only. Stable kernels
+> since 7.1 have the same problem, but a backport would first need
+> 23cc56f6dea6 together with 4cfc3631d4ca and, for the Xiaomi models,
+> Chris's "Only check the function id of GET responses".
+> 
+> It does not depend on Mingyou's v9 series. Either can go first: the
+> other then applies with "git am -3", because this patch replaces the
+> ATTRIBUTE_GROUPS(laptop) line, which is context in the keymap hunk of
+> v9 2/5.
+> 
+> Tested on the TM2309: for-next as is shows kb_mode and reading it fails
+> with -EIO; with this patch kb_mode is gone, and gpu_mode, fan_boost and
+> platform_profile are unchanged.
+> 
+> Mingyou, Rsplwe, Bozhen: on your Bitland machines kb_mode should still
+> be there, read back the current mode, and writing a mode should still
+> change the keyboard lighting. If it is gone, loading the module with
+> dyndbg=+p prints the error from the probe. Milos, Junwen (TM2307),
+> Aleksandr (TM2309), Chris, Kento, Yuming (Xiaomi Book Pro 14): on your
+> machines kb_mode should be gone; if it is still there on the Book Pro
+> 14, its firmware answers that GET, and this check does not cover it.
+> 
+>  drivers/platform/x86/bitland-mifs-wmi.c | 57 ++++++++++++++++++++++---
+>  1 file changed, 50 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+> index dd1648b7d..d95a02159 100644
+> --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> @@ -155,6 +155,7 @@ struct bitland_fan_notify_data {
+>  struct bitland_mifs_wmi_data {
+>  	struct wmi_device *wdev;
+>  	struct mutex lock;		/* Protects WMI calls */
+> +	bool has_kb_mode;
+>  	struct led_classdev kbd_led;
+>  	struct notifier_block notifier;
+>  	struct input_dev *input_dev;
+> @@ -520,26 +521,38 @@ static const char *const kb_mode_strings[] = {
+>  	"custom",	/* 3 */
+>  };
+>  
+> -static ssize_t kb_mode_show(struct device *dev, struct device_attribute *attr,
+> -			    char *buf)
+> +static int bitland_kb_mode_get(struct bitland_mifs_wmi_data *data, u8 *mode)
+>  {
+> -	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
+>  	struct bitland_mifs_input input = {
+>  		.operation = cpu_to_le16(WMI_METHOD_GET),
+>  		.function = cpu_to_le16(WMI_FN_RGB_KB_MODE),
+>  	};
+>  	struct bitland_mifs_output res;
+> -	u8 mode_val;
+>  	int ret;
+>  
+>  	ret = bitland_mifs_wmi_call(data, &input, &res);
+>  	if (ret)
+>  		return ret;
+>  
+> -	mode_val = res.data[0];
+> -	if (mode_val >= ARRAY_SIZE(kb_mode_strings))
+> +	if (res.data[0] >= ARRAY_SIZE(kb_mode_strings))
+>  		return -EPROTO;
+>  
+> +	*mode = res.data[0];
+> +
+> +	return 0;
+> +}
+> +
+> +static ssize_t kb_mode_show(struct device *dev, struct device_attribute *attr,
+> +			    char *buf)
+> +{
+> +	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
+> +	u8 mode_val;
+> +	int ret;
+> +
+> +	ret = bitland_kb_mode_get(data, &mode_val);
+> +	if (ret)
+> +		return ret;
+> +
+>  	return sysfs_emit(buf, "%s\n", kb_mode_strings[mode_val]);
+>  }
+>  
+> @@ -604,7 +617,23 @@ static const struct attribute *const laptop_attrs[] = {
+>  	&dev_attr_fan_boost.attr,
+>  	NULL,
+>  };
+> -ATTRIBUTE_GROUPS(laptop);
+> +
+> +static umode_t laptop_attr_is_visible(struct kobject *kobj,
+> +				      const struct attribute *attr, int n)
+> +{
+> +	struct bitland_mifs_wmi_data *data = dev_get_drvdata(kobj_to_dev(kobj));
+> +
+> +	if (attr == &dev_attr_kb_mode.attr && !data->has_kb_mode)
+> +		return 0;
+> +
+> +	return attr->mode;
+> +}
+> +
+> +static const struct attribute_group laptop_group = {
+> +	.attrs_const = laptop_attrs,
+> +	.is_visible_const = laptop_attr_is_visible,
+> +};
+> +__ATTRIBUTE_GROUPS(laptop);
+>  
+>  static const struct key_entry bitland_mifs_wmi_keymap[] = {
+>  	{ KE_KEY, WMI_EVENT_OPEN_APP, { KEY_PROG1 } },
+> @@ -666,6 +695,7 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  		.default_label = ":" LED_FUNCTION_KBD_BACKLIGHT,
+>  		.devname_mandatory = true,
+>  	};
+> +	u8 kb_mode;
+>  	int ret;
+>  
+>  	drv_data = devm_kzalloc(&wdev->dev, sizeof(*drv_data), GFP_KERNEL);
+> @@ -699,6 +729,19 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  		return input_register_device(drv_data->input_dev);
+>  	}
+>  
+> +	/*
+> +	 * WMI_FN_RGB_KB_MODE is the RGB keyboard mode on the machines this
+> +	 * driver was written for, but some firmware uses the function for
+> +	 * something else and does not answer this GET. On some Xiaomi models
+> +	 * it is the battery interface, where the SET that kb_mode_store()
+> +	 * sends for "fixed" turns the charge limit off. Only expose kb_mode
+> +	 * when its GET works.
+> +	 */
+> +	ret = bitland_kb_mode_get(drv_data, &kb_mode);
+> +	if (ret)
+> +		dev_dbg(&wdev->dev, "kb_mode not supported (%d), hiding it\n", ret);
+> +	drv_data->has_kb_mode = !ret;
+> +
+>  	/* Register platform profile */
+>  	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
+>  							  &laptop_profile_ops);
+> 
+> base-commit: 98f039265e580291d5e76a11b2072541fbb1c393
+> 
 
-Can you rebase this series.
+This doesn't apply cleanly. Could you rebase rebase it.
 
---
+-- 
  i.
 
-> ---
->  drivers/platform/x86/asus-armoury.c | 15 ++++++++-------
->  drivers/platform/x86/asus-armoury.h | 16 +++++++++-------
->  2 files changed, 17 insertions(+), 14 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/asus-armoury.c b/drivers/platform/x86/asus-armoury.c
-> index 93d9665717af..8e85fb08bd59 100644
-> --- a/drivers/platform/x86/asus-armoury.c
-> +++ b/drivers/platform/x86/asus-armoury.c
-> @@ -295,7 +295,7 @@ static int armoury_attr_enum_list(char *buf, size_t enum_values)
->  
->  ssize_t armoury_attr_uint_store(struct kobject *kobj, struct kobj_attribute *attr,
->  				const char *buf, size_t count, u32 min, u32 max,
-> -				u32 *store_value, u32 wmi_dev)
-> +				u32 *store_value, u32 wmi_dev, const char *fsname)
->  {
->  	u32 value;
->  	int err;
-> @@ -313,7 +313,7 @@ ssize_t armoury_attr_uint_store(struct kobject *kobj, struct kobj_attribute *att
->  
->  	if (store_value != NULL)
->  		*store_value = value;
-> -	sysfs_notify(kobj, NULL, attr->attr.name);
-> +	sysfs_notify(kobj, fsname, attr->attr.name);
->  
->  	if (asus_bios_requires_reboot(attr))
->  		asus_set_reboot_and_signal_event();
-> @@ -443,7 +443,8 @@ static ssize_t mini_led_mode_current_value_store(struct kobject *kobj,
->  
->  	return armoury_attr_uint_store(kobj, attr, mapped_value, count, 0,
->  				       mini_led_mode_map[mode], NULL,
-> -				       asus_armoury.mini_led_dev_id);
-> +				       asus_armoury.mini_led_dev_id,
-> +				       "mini_led_mode");
->  }
->  
->  static ssize_t mini_led_mode_possible_values_show(struct kobject *kobj,
-> @@ -496,7 +497,7 @@ static ssize_t gpu_mux_mode_current_value_store(struct kobject *kobj,
->  	if (err)
->  		return err;
->  
-> -	sysfs_notify(kobj, NULL, attr->attr.name);
-> +	sysfs_notify(kobj, "gpu_mux_mode", attr->attr.name);
->  	asus_set_reboot_and_signal_event();
->  
->  	return count;
-> @@ -531,7 +532,7 @@ static ssize_t dgpu_disable_current_value_store(struct kobject *kobj,
->  			return err;
->  	}
->  
-> -	sysfs_notify(kobj, NULL, attr->attr.name);
-> +	sysfs_notify(kobj, "dgpu_disable", attr->attr.name);
->  
->  	return count;
->  }
-> @@ -653,7 +654,7 @@ static ssize_t egpu_enable_current_value_store(struct kobject *kobj, struct kobj
->  	 */
->  	armoury_pci_rescan();
->  
-> -	sysfs_notify(kobj, NULL, attr->attr.name);
-> +	sysfs_notify(kobj, "egpu_enable", attr->attr.name);
->  
->  	return count;
->  }
-> @@ -747,7 +748,7 @@ static ssize_t apu_mem_current_value_store(struct kobject *kobj, struct kobj_att
->  	}
->  
->  	pr_info("APU memory changed to %uGB, reboot required\n", requested + 1);
-> -	sysfs_notify(kobj, NULL, attr->attr.name);
-> +	sysfs_notify(kobj, "apu_mem", attr->attr.name);
->  
->  	asus_set_reboot_and_signal_event();
->  
-> diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
-> index afcb517dc5bf..f55dc2a5ccc0 100644
-> --- a/drivers/platform/x86/asus-armoury.h
-> +++ b/drivers/platform/x86/asus-armoury.h
-> @@ -25,6 +25,7 @@
->   * @max: Maximum accepted value. Above this returns -EINVAL.
->   * @store_value: Pointer to where the parsed value should be stored.
->   * @wmi_dev: The WMI function ID to use.
-> + * @fsname: The name of the attribute's group directory, for sysfs_notify().
->   *
->   * This function is intended to be generic so it can be called from any "_store"
->   * attribute which works only with integers.
-> @@ -40,7 +41,7 @@
->   */
->  ssize_t armoury_attr_uint_store(struct kobject *kobj, struct kobj_attribute *attr,
->  				const char *buf, size_t count, u32 min, u32 max,
-> -				u32 *store_value, u32 wmi_dev);
-> +				u32 *store_value, u32 wmi_dev, const char *fsname);
->  
->  /**
->   * armoury_attr_uint_show() - Receive an uint from a WMI method.
-> @@ -72,13 +73,13 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
->  #define __ASUS_ATTR_RW(_func, _name) \
->  	__ATTR(_name, 0644, _func##_##_name##_show, _func##_##_name##_store)
->  
-> -#define __WMI_STORE_INT(_attr, _min, _max, _wmi)				\
-> +#define __WMI_STORE_INT(_attr, _min, _max, _wmi, _fsname)			\
->  	static ssize_t _attr##_store(struct kobject *kobj,			\
->  				     struct kobj_attribute *attr,		\
->  				     const char *buf, size_t count)		\
->  	{									\
->  		return armoury_attr_uint_store(kobj, attr, buf, count, _min,	\
-> -					_max, NULL, _wmi);			\
-> +					_max, NULL, _wmi, _fsname);		\
->  	}
->  
->  #define ASUS_WMI_SHOW_INT(_attr, _wmi)						\
-> @@ -121,7 +122,8 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
->  
->  #define __ATTR_RW_INT_GROUP_ENUM(_attrname, _minv, _maxv, _wmi, _fsname,\
->  				 _possible, _dispname)			\
-> -	__WMI_STORE_INT(_attrname##_current_value, _minv, _maxv, _wmi);	\
-> +	__WMI_STORE_INT(_attrname##_current_value, _minv, _maxv, _wmi,	\
-> +			_fsname);					\
->  	ASUS_WMI_SHOW_INT(_attrname##_current_value, _wmi);	\
->  	static struct kobj_attribute attr_##_attrname##_current_value =	\
->  		__ASUS_ATTR_RW(_attrname, current_value);		\
-> @@ -251,7 +253,7 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
->  	static struct kobj_attribute attr_##_attrname##_default_value =		\
->  		__ASUS_ATTR_RO(_attrname, default_value)
->  
-> -#define __ROG_TUNABLE_RW(_attr, _wmi)						\
-> +#define __ROG_TUNABLE_RW(_attr, _wmi, _fsname)					\
->  	static ssize_t _attr##_current_value_store(				\
->  		struct kobject *kobj, struct kobj_attribute *attr,		\
->  		const char *buf, size_t count)					\
-> @@ -268,7 +270,7 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
->  		return armoury_attr_uint_store(kobj, attr, buf, count,		\
->  				       tunables->power_limits->_attr##_min,	\
->  				       tunables->power_limits->_attr##_max,	\
-> -				       &tunables->_attr, _wmi);			\
-> +				       &tunables->_attr, _wmi, _fsname);	\
->  	}									\
->  	static ssize_t _attr##_current_value_show(				\
->  		struct kobject *kobj, struct kobj_attribute *attr, char *buf)	\
-> @@ -284,7 +286,7 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
->  		__ASUS_ATTR_RW(_attr, current_value)
->  
->  #define ASUS_ATTR_GROUP_ROG_TUNABLE(_attrname, _fsname, _wmi, _dispname)	\
-> -	__ROG_TUNABLE_RW(_attrname, _wmi);				\
-> +	__ROG_TUNABLE_RW(_attrname, _wmi, _fsname);			\
->  	__ROG_TUNABLE_SHOW_DEFAULT(_attrname);				\
->  	__ROG_TUNABLE_SHOW(min_value, _attrname, _attrname##_min);	\
->  	__ROG_TUNABLE_SHOW(max_value, _attrname, _attrname##_max);	\
-> 
