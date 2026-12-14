@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280448;
-	b=aQhqxqprJKGWJrNxZkXBYtEbZgVAcAfOpiBFj7Axb9+mNCnsGmHWBnJXV20wZjKUfkh7
-	 DYs4+6HrNK+Y96g2pDLMPy0R3f+asOjcza3mm9prQDKATZOs5A7REPelD3kGJ3pX+/New
-	 7Q6BhxqsJR92/v6sMZhg2aiJGa6cpTraqK+5pOiC0UcWE31MgrKTU5K1k7odDyZtsxwp4
-	 X5xGzAT/i7VkSYbCuaiU52lyaWv6NiB1YB2pGKIoVTNYYTn3HKaBBm1l5xrynA3teKh9n
-	 d1Vovk4zcX04Bb6k8mkvTIlliSFnjeYrjVJeIBewKkv/loAbIoC/9jmWTpCJADUmaUg==
+	t=1797280719;
+	b=mYYfGiq3quoHK4MwL/5UxJD14KF9I9EjwSrwlSUWon3g2An7llZ9pvzXD5xdyNBD0EtY
+	 YiJQGe7iUUq353RoZUTB2eeYaOeH0b0uVPHFWGOwlr3EnNFkUY4Mf9lULzhX8Oq+IyJ2V
+	 dXkbBvn7p1GUCgX5YWM1j2ugIy8wIZ4xBYdcXkg0IkvK7/I4+Mg4CIdNYfpRspu6mHRel
+	 XSXeUjpDiDFhij1N0GDveDz661d5CCz6do3PiVkBLxTpFI2nTmPsE5AXQ5Sf/d7hfGwnR
+	 BC42ULxaK+opNm+XJPuLMfrqejtFnya/Vulb07ZFapQCUwwe0JkaOXk3qmhuSb1WZBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280719;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=9vkiSYwPy5OoYONC4reBtptVxEGkmHVmLW4icv/vr6E=;
-	b=ZXMYlc74Tcf/Uri8Ew4GmaH5TsS2LJOBGuVL0LMqXk3fGHVxfNUMcZAmlYNJuv/aD3Tn
-	 gjR9nxHJV65Jk2jYcvZK+DxL5v8+hQJ/pCDhP8PWzL7Gk3JxJHL9YzjmdfQOjfq3nZqfo
-	 Xz01n0Svg9+Q+slCn8DTwHZzFK0d85RJfxala2HjxjGZ9+95hEfNatpm3XXJp9kmh65Ty
-	 9UI/usXkg2mmGUcIc29l612R0zxTWFKljzZ/oXjG8yWdRGHI0gmrImwHitatZjU1HsZ4b
-	 4Iewhf8Fe0zDXS9C6jJHvVtNEtOEXe+fTcQW9qA1mH5AZPPoMWb5X2cHoG12jGojMjA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=UW/njZVu46DIxKTwbHlvj2nfQ6I/QD2NkZMkikLuUVs=;
+	b=n9O3mFwEYAlQX+Dwbp28OZ5Drq0RyNbDyQ48DQhgQrYHBHamaZPfoj0/CfnJMyTekwq+
+	 y9bHnHS0illgSMmWuCJpDIPmga2zEUmPNpJXPdEfha4E7tVt1EF/SD4YvJAeoB4lfMc/+
+	 5Jaf2NC2OM/upFb4eeJQd/g3HxhIDyOF7nbToVtpMux2Gzw25F2BmECkM63+df6oQUfoO
+	 53D9D9K115cd7KaFj/tz5gE5QL3VRTw31cQsMlI8+1rVQfBAqqxmA4Tvh8Lj37uVP8aTN
+	 PElgY3Z7X68FFK1qL6zn+Y81LdDKi1l5x8xTItnEmHWHuDKA7jvoatBDFDr9p26ZYeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andrew.cmu.edu;
-	spf=pass smtp.mailfrom=andrew.cmu.edu;
-	dkim=pass header.d=andrew.cmu.edu header.i=@andrew.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b=aD0yaGjM;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eP9hFpcD;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB817606A31D
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 20:34:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB817606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=andrew.cmu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrew.cmu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 197E6606A322
+	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 20:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 197E6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=andrew.cmu.edu header.i=@andrew.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b=aD0yaGjM
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5365f9a04c5so47883641cf.1
-        for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 12:34:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eP9hFpcD
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so424995e9.3
+        for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 12:38:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrew.cmu.edu; s=google-2021; t=1797280444; x=1797885244; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9vkiSYwPy5OoYONC4reBtptVxEGkmHVmLW4icv/vr6E=;
-        b=aD0yaGjMSBozJFwhSCQQNR/2ymdr8cYSIyO8URQg8vZG2tXfp6mRwIiSDCn+MdC2z6
-         6/ooKQzhphFaVop+znS6B5BqO0gHr4D3H4g3Kq7ltzEfwFeFTOPo/aXepqaGFbY6BI0C
-         F1uwSSWbZaUlMxdVhsNeY92zogsz2PoCJPMSSe5TjagRVEsrVv5NHgJJfxrZ0G3iuQcq
-         2dm79ug+pkITfYKmg1PFIN+bUa+r/pGDbUWsxUE7/Q1O3L71YmY2qKD/Lhv+04Hr+fEw
-         mlpepFKWHFDgpt3BdK1qXsRiNvP474k5KyJ3N1pF9RHCpelUg9ucQaHvvs3diheW3PyE
-         wMWw==
+        d=baylibre.com; s=google; t=1797280717; x=1797885517; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UW/njZVu46DIxKTwbHlvj2nfQ6I/QD2NkZMkikLuUVs=;
+        b=eP9hFpcD31NcAlJSTorEVIvOOZslNLt3Koc08Vtuycld8yjp7ih1taKzjWa8oMNLH6
+         Aydpgd0YSEDAT9PUnmXYkbXHbhmJkA72bTpG6ULN5jwrm+YMEpknS0w5Wm9dIg0/a9b7
+         xVaVHG/ZvzcZj8iQyZaD7ANzePbkesW+jV8wEDAzmyVbvXPKekhN8d9cikkJiWmVC8Kz
+         gPRzGN0f1iFy0oogGVLs38Z+Xdip69p1h4BkEStMYlrtke3/wAnad2YbVf43VK6MdY1q
+         lOMOPBywoW4LtG1mIceY2bS10Z6UEwidf9/5Xay1FrqFAiipnyBRxBRJex8NRAhi/bCX
+         Ma5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797280444; x=1797885244;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9vkiSYwPy5OoYONC4reBtptVxEGkmHVmLW4icv/vr6E=;
-        b=VI9jPAnguFFBAGgFnWFU5/Ie7G6H9s4BFYirGsNw4yc0K860VG53SpoJq8MAEapKL4
-         ecFpTK0FbQnyVb0sHtrLWQ3BXAoEt/d58YGuhUjEm5sOMbk1CnmKBo4S0DWjE9MPX7Sz
-         qpDbUuQboBZDlLlNdg6R8NOu98eAJyNr0K2HGWlZJGjnRu/OvDneGeZOsD0O0K7yIISo
-         dnZMECpQAeR+GV45WYIV4ecNYGg6FBw35O8ij8sxT1yJl8oxtFz1G1DrqpWfHgWGAZy2
-         lSOeJKvzhuUjSuY/K9kVdo2LqSC44MrybNtH67IDaTaFmKzsPEf26cHbcSNBv3AGoxxP
-         ph+g==
-X-Gm-Message-State: APuU4Z+HkSwobswyHl51tf+TwNmYHifv4yElU95a/gTpKV9AeaAFusd2
-	d2FRMfJpUDmJp06hUX2Jq7v/g8hcSB2Re6V3c+JBze2uI8GhffxULwgGcy//T7fJrIDx4D2Hdcn
-	GcEfoDVszHcvTxACnHPuIwlQFGEWeODu3VPW7BS5dPqicT9/eDSGOdDfemk6OCl28/eMeq2lnAr
-	OdogaJrBhj4GzUG1achTTb70z3uqYOlbIJfrhvRGQ3hYAkrI5cysST8tzzJn4mLgY=
-X-Gm-Gg: AZFdTZfGjVWyoYJyfLuiuk/4Xd8KVkMND3h4hPIqZV68Pgs7kXNRD6FGSK83cEtLfu9
-	bRnr+t5aMTgM0lyQadWRwBpGpgF2IweGtmUa4LyyPix++YGQjCpNnGZLX+yah0tv84LvWQQyKeL
-	ESy92WDCKNJNRAKUoLtZW+jv86bcgIuw0SCmaGVIaKaxknkpvHDEehz8qepRvZDmesDXb9JEB7U
-	waKAtdtwJlK52efarA2iUxD5wmosNCqCFzHQxkL6ny15V5z+E7jmyk16mgaXnovlm8Rts3FD/iy
-	mZl9MOmckYw721Ry4xl7QwAlmrXECN9JA4CFBUh1uXZvgk4gvGK36Rgj6Gfy+HbZWPiBS+5fCVk
-	sFVqqDxpMvZZxWVhGkcnvtV4+5iUjijJhyHf+EYt6y0CkrFlAP022xGy3q9UI59UdKccATlcoCp
-	emeJdypb691MTgUTNW66+jnq9fF0go1g23N5C83fVHUEqBIhnTtTAFKkzVaIgl6KTHfz1GCiByN
-	FZJOABvJqDan2c1/JUlrGBdGQon5F4Zgl5mbDSvPkQGBRFN8CDfFjRhQMbXM+ZX6CvPdcE2vcUk
-	vYdin2x1GoY/Z5HwQ/VpKg7zlM/B6Yg/HtVlamIjSI/rmZxsFr+NGZfFkjwsDQ9dw/IyDAzn4tp
-	stLd88ILyi7pFKwENhJ2FDfyWuRQDqmdD9bWBNfdJGs0Cv6/PZPs1W7ipwNJwYYqetZCg9QPwdC
-	z75vTdTi+o0qc1/r9koUpU28sYfRHlAogh/ouhyVuDAWwyq8EJmmpwwxO/hizzC1+2bdu7S68LO
-	txfU4NKDPHnsjd2qaJYcT6wSF8Z2yXzBQ==
-X-Received: by 2002:a05:620a:4413:b0:949:744e:12f2 with SMTP id af79cd13be357-94b002d3314mr1579236885a.22.1797280443652;
-        Mon, 14 Dec 2026 12:34:03 -0800 (PST)
-Received: from arom1a-on-arch-zenbook.tail98c2d.ts.net ([192.52.240.205])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cad75cdd3sm9327185a.29.2026.12.14.12.34.02
+        d=1e100.net; s=20260707; t=1797280717; x=1797885517;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UW/njZVu46DIxKTwbHlvj2nfQ6I/QD2NkZMkikLuUVs=;
+        b=0rYoPbCu3aC3DACfxPhkigFXqwoZJGs09J6SGq+dcWe0Jf+tnAPIchxNDfOSrSDwIs
+         oy1hurp7sJ6njruXuiXd2k+6XyA2fpZWT77YrvLQDm7NkbwE6w4ME/0Uo1qCnXrV3aPP
+         lVBTa54qN2PcSCOFSN1Qt+8dnxkrPtlgg73Y/QbMDFxQriIvLS9bm9uV8U9WGWfHMk8Z
+         SAgNor5yrx8yQUDSah4B8qAH/2a5JFWNlTISVAfhGE5iI5RFZz/B9QBshDtSOWCh2ghI
+         zGaPNVi4cOrF2CL2HD/hB+IN/RvaOhdZgi51aogPFc7rPcdqKbL7+fGtCETU8RzUms8P
+         8lHQ==
+X-Forwarded-Encrypted: i=1; AL+hErFFjo8oOnO7Fctt2Xbr+vF3u80aFJRJLTfqQI99a/Vq5JMVmoMcc4oqOe+G3aQxUYj8cZtqXlhwXXjOES1lt5JlWlBX@vger.kernel.org
+X-Gm-Message-State: APuU4Z9g9UdYlJptpcAHiEW/c6tVORwLdShi4eqQsHvCHFJ4Vfb2473+
+	9nBMVU5kiUd7VC9iKP/jCXe/b+9JyYLIoxie9d6A8Lpucq/2gnhViKfOmPqNkfe02wI=
+X-Gm-Gg: AZFdTZeZ8JdDDLIiMsr003QYb6fUGFaGgC+AoySn8/5RuwvN2bNEujbiNrQ8f3o41Xk
+	8I8K7N4LELmQoqZD6ZwYnD1Q/xH8Ig3IJHYVX9PZyGVRoow7oyuWXDZcmFTjeN1zCxmPb2RKJlu
+	RebPahmuLzc1ACg9OePamOe14A9Z3HYI1GBmUV4J0H2FhIGT8Qcuc2AqrVoYpIrh8Tqo8OcrEfE
+	VdX48RaYR4N/e8e+p1lgMHEDNuAbICb44Ie960Hrahn5j84s21wuQ5nT/MKiNwgtzugCqA/DfC8
+	wZsZT4IA7y+GCHgZ4ZBdV+JBVouuxGJzoq4C36gs2vpjEjC4R23XdeR0129zLTI+JvrowLtnqx+
+	AUeEg97PazuK673xR/JbnB6VmqGo8Oii4IYvM2yY28CeuiLOJbVB5GztWIqtGgBWbu2FspH7T65
+	41OuaFSdMc7+bachYUVu9mUm0OcqGK4QS5VijJoyYu3FdjhPsshKyI0Kss++Ey+VNRBL/MqPTdU
+	kCSBwHOO96Y1SRuTJrzRNR1/iDFSIsEy8VffbJG7CXrO9VXwJzen4n6tvNablCeNyfRH3RV0Wz9
+	A+AAINDbMIg8fDeBmfTtUoSp8Dp2SJhRBb9mZgGfv2wO0rL4QtQwMXQ=
+X-Received: by 2002:a05:600c:620a:b0:4bb:7757:fe6d with SMTP id 5b1f17b1804b1-4bc36878633mr129091945e9.11.1797280717468;
+        Mon, 14 Dec 2026 12:38:37 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc393c6576sm100244185e9.0.2026.12.14.12.38.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 12:34:03 -0800 (PST)
-From: Zhongzhe Fan <markfan@andrew.cmu.edu>
-To: platform-driver-x86@vger.kernel.org
-Cc: Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D. Jones" <luke@ljones.dev>,
-	Denis Benato <denis.benato@linux.dev>,
-	Ahmed Yaseen <yaseen@ghoul.dev>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Zhongzhe Fan <markfan@andrew.cmu.edu>
-Subject: [PATCH] platform/asus: asus-wmi: handle buffer returned by RSOC DSTS
-Date: Mon, 14 Dec 2026 15:34:00 -0500
-Message-ID: <20261214203400.152404-1-markfan@andrew.cmu.edu>
-X-Mailer: git-send-email 2.56.1
+        Mon, 14 Dec 2026 12:38:35 -0800 (PST)
+Date: Mon, 14 Dec 2026 21:38:32 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Luis Felipe =?utf-8?Q?Dom=C3=ADnguez?= Vega <ldominguezvega@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>, 
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Guenter Roeck <linux@roeck-us.net>, 
+	platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 2/2] hwmon: Add Bitland EC fan driver for Lenovo
+ ThinkBook 16p Gen 2
+Message-ID: <ayBTBmvj9kaD476z@monoceros>
+References: <20261213145730.1770845-1-ldominguezvega@gmail.com>
+ <cover.1797215076.git.ldominguezvega@gmail.com>
+ <148ea82940cfbdbedb064eb32b60956c75c26bcb.1797215076.git.ldominguezvega@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -102,73 +102,54 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="2mgnnbza62ay37vn"
+Content-Disposition: inline
+In-Reply-To: <148ea82940cfbdbedb064eb32b60956c75c26bcb.1797215076.git.ldominguezvega@gmail.com>
 
-On the ASUS Zenbook 14 UM3405GA, setting the
-battery charge limit is not supported due to unexposed
-/sys/class/power_supply/BAT0/charge_control_end_threshold. The RSOC
-device (0x00120057) returns the DSTS result as an 8-byte ACPI buffer
-instead of an ACPI_TYPE_INTEGER, so it is silently dropped because
-asus_wmi_evaluate_method3() only handles the ACPI_TYPE_INTEGER result. Thus
-the presence bit is treated as a 0, and asus_wmi_battery_init() does
-not register the battery hook.
 
-Inside the returned buffer, the first dword stores the usual presence bit,
-so we can just copy the lower 32 bits into the tmp variable. I checked
-the output from the device using acpi_call:
+--2mgnnbza62ay37vn
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v4 2/2] hwmon: Add Bitland EC fan driver for Lenovo
+ ThinkBook 16p Gen 2
+MIME-Version: 1.0
 
-    $ HEX=570012000000000000000000000000000000000000000000
-    $ sudo sh -c \
-        "echo '\_SB_.ATKD.WMNB 0x0 0x53545344 b$HEX' > /proc/acpi/call"
-    $ sudo cat /proc/acpi/call
-    {0x00, 0x00, 0x89, 0x01, 0x05, 0x00, 0x00, 0x00}.
+Hello,
 
-This patch adds a separate handler for the case when the device state
-query is DSTS and targeting RSOC, and copies the first dword of the
-buffer to the tmp u32, discarding the rest. Then the existing presence
-check and sysfs attribute would work.
+On Sun, Dec 13, 2026 at 11:25:21PM -0300, Luis Felipe Dom=EDnguez Vega wrot=
+e:
+> +#include <linux/array_size.h>
+> +#include <linux/auxiliary_bus.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/device.h>
+> +#include <linux/err.h>
+> +#include <linux/errno.h>
+> +#include <linux/hwmon.h>
+> +#include <linux/minmax.h>
+> +#include <linux/mod_devicetable.h>
 
-A related patch by Lee Kindness targeting the ASUS Zenbook S14 UX5406AA
-accepts all buffer-returning values. This patch has a stricter case guard
-and only handles the RSOC DSTS case. It should work on both UX5406AA
-and UM3405GA.
+auxiliary_device_id is already provided by <linux/auxiliary_bus.h> and
+<linux/mod_devicetable.h> adds several *_device_id more that result in
+unneeded build dependencies. So please drop <linux/mod_devicetable.h>.
 
-Verified on a Zenbook 14 UM3405GA:
-- checkpatch.pl --strict passed with 0 errors, 0 warnings, 0 checks
-- make W=1 drivers/platform/asus/asus-wmi.o builds cleanly
-- by loading the patched module with modprobe,
-  charge_control_end_threshold shows up, and setting the charge limit does
-  take effect
+Best regards
+Uwe
 
-Diagnosis and an initial version of this patch were developed with
-the help of an AI coding assistant. I performed hardware testing and
-carefully reviewed the code. This writeup is entirely human written by me.
+--2mgnnbza62ay37vn
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Link: https://lore.kernel.org/all/20261129174213.26021-1-lee@leekindness.com/
-Signed-off-by: Zhongzhe Fan <markfan@andrew.cmu.edu>
----
- drivers/platform/asus/asus-wmi.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-index 4474a00fa..da5258af9 100644
---- a/drivers/platform/asus/asus-wmi.c
-+++ b/drivers/platform/asus/asus-wmi.c
-@@ -395,6 +395,12 @@ static int asus_wmi_evaluate_method3(u32 method_id,
- 	obj = (union acpi_object *)output.pointer;
- 	if (obj && obj->type == ACPI_TYPE_INTEGER)
- 		tmp = (u32) obj->integer.value;
-+	else if (method_id == ASUS_WMI_METHODID_DSTS &&
-+		 arg0 == ASUS_WMI_DEVID_RSOC &&
-+		 obj && obj->type == ACPI_TYPE_BUFFER) {
-+		if (obj->buffer.length >= sizeof(tmp))
-+			memcpy(&tmp, obj->buffer.pointer, sizeof(tmp));
-+	}
- 
- 	pr_debug("Result: 0x%08x\n", tmp);
- 	if (retval)
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsgU8UACgkQj4D7WH0S
+/k73VQgAlhoOpoOxIqythogyGI+KhmXRypkBHXvZQZcOb/sm0nKhiCZeNP3nkDou
+KhZrDp3mEs+95hlMgYLC2w8KQLlr+RvYzInZDBvCkzJD2FUUujLTQlJcJFlhlOVV
+QBBjr6asvojz3qhXTdbaN6PgLm6K2yU4Z2UchMUtCSskBWPsYztMo6Piabrn1Ffb
+0zN8dZTPbJTZCcjlbgriOM2LTsK/8/x8cHXF63QLALTcradTo3UBfRAJY0Y9eg63
+rbkUwOLPf/AL9td5H7YwLu0dXNqTAIa/RKfapzJ8qkCz0NR3xdDcGNP0MmCuvG81
+cMuPzrYDeLOEo48yvL2HotzAIckjWA==
+=ZCBN
+-----END PGP SIGNATURE-----
 
-base-commit: 08682ae9f796869bd78bb579e5b56d05ff2aca34
--- 
-2.56.1
-
+--2mgnnbza62ay37vn--
