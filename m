@@ -1,99 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797249983;
-	b=rVcTnki7uvXaxbKWhuktBzQLGVcNtsRm3U3J5zGt0UZJFFbwsz7Vuw12tGzbkN0CezT6
-	 rvYBnk6FIL0NVDzcB5GGOunquK6npoEjjdJfRxxLIWppfxbeUZtpZpNGw38z74HZAqEK8
-	 LpdCiUs1gUbyOTxjZh6nIYzZkutHLPmuPh6dISdv9oVE9p8zWw6vq1SXXUkAxKcAGtLY8
-	 qDcE6yoThNNWQefIhT8woU1cDZr+sOJG0Yin2mG0VicHGUgQ4qmtUqmjata1wk3MvOVgc
-	 md71WHqBsloBwoZGOh3vk+92SW+M1Zwj2JhnwXLBCVIb3NHFruKaiqMCAObVSzte7aw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249983;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Ud4Nzdm1PBAuwz4CYWWERRvvb88hm8zep8GdfpZ+F7g=;
-	b=G59ZZnm0qiGUsQZWFnRBJi0ijpCUodglkQ3V7QrTE3Uq4u1uSHcDv50oeYAfIGcsMCYG
-	 ZoQ+kHNCjQrhcKMabOGiMZyQYDdeY1FOFCeRxzfVhd0EZ0sDzdflanQA1Ho0zxjqiVxgi
-	 fD18kioPC+ryOXx8m2uwsXo1vpcRMmU20OhXWsogS4UsxJ3b6sMwcPFO+bzY26gsewqKL
-	 2B57LzcXXytDpVMK+I3kRhp8YTf9ztpsaxKmOKFtxszkQKx44orp8vqkTZC7xyHqw9/rs
-	 gx5UmfbqoBW74ddk3F0ylen4lY81c2tEciquGEvdfaDIWuZI5Xh61C1Q/lPQsTlhdLQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LxPPn965;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797252032;
+	b=ydjNuryYpG1d1zN4rWbkeN9nS9tBdV202i2cYEoyLR1zcdGKBlFMggA5i+u77k/9kHp5
+	 X01D16M/ja8QGCtRAbamqdc3Ds+Q/SUg31pJ2lJKn34Wb3R4quufp5OU0tigb5+ZDItvS
+	 bHMoYDZU0ysAeE2qrzL1WqSG4j03aH1KeRV0lBZ7Yzk9PSVkmfckUOxQJIMBI7ppG8+0r
+	 jslbSLGMdqCmHeAo9lacy99tvx14nHHByFQfsUgL900oJh4IiUTHaGEhgVSzhWoJz3I3N
+	 H8Dck5D1DxJrBa66oyPDAH/Y8/SYOTs1OyppGYx12Km/5ho8Xh1ZPnIi0N7N1QStmNw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252032;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=7jAMf356bNNjYsPy+Dw++OEOAPLZ4Cd3D1ebNI0Czdg=;
+	b=J68h+x9/4Ni4zY4dqta993rH5SZztwG3GWHfKhB1uwQB8WqAmw3WeMQEa3bIrcYinu7h
+	 bTCx/t8aVsXmhIhjdFSj9ZCbwgkeZ8B2h8hA7I831+fqc9qoeyZxZBjP6wAj88qHSN5aD
+	 7IiID3T2keYHg6JUUDE+yL5PKsf7pXcfJh2Ncrr+uE2NqI+RQ4xyjTvwrfuhwpEDK03AM
+	 ClLiN7NSDNjYtHy+woAHm5Y/PtnuLoRTRStUd74HSYOsFAauN32/nxO6Pxl/qjNvi/gie
+	 x1Yg0pcD54QOIqOePe8cNkObM7mFbfYntPFWumNH5UCCKjJmO4bfW4hnTPripZPwCwQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b4UFy+1C;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48758606A31D
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 12:06:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48758606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D3F3606A31D;
+	Mon, 14 Dec 2026 12:40:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D3F3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LxPPn965
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so3373698a12.1
-        for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 04:06:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797249982; cv=none;
-        d=google.com; s=arc-20260327;
-        b=K85jDIv6yx50f8eP3lcKCrOcNjUvpwRsSLIX3MWiRF00fGO2+N0WzaU0G/CX8bumqC
-         VE/wf0aQ7SfgYZRxEZdY5djGAiwE6r/Rlohb2RMqtFmWtsTo8g1T9OzT6ak441dJHhis
-         5M794A7bzB5bqnlRbRgfKLWkFYg8aMLg9Pj5WG6hitcWP+FpOSK5NwWz4PSy92ECx3P+
-         OPUmRZ9FjJ313nDuHoo/Ga53i5hz2QD6A5n7uNxSdu7PhkgAjfmrMaX0chZ8ofB03vzV
-         6I5hKmeox+e/pz7Xy5b+8EfGB8XuQL9vD5DPaT5WhRS+m49EDVzavw9K0gQXXtKdzEB/
-         iG4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Ud4Nzdm1PBAuwz4CYWWERRvvb88hm8zep8GdfpZ+F7g=;
-        fh=wP6jO6eude1V5eOWocbW8IR82CQVUrr7oq/dV1uMR4o=;
-        b=EIsRjaZv1KrfhvEQFwue0xb0VX5RhdcSgMjbKq67pBpNhrABotBNfh7L0ODCcod8qX
-         MF5CFVfxTd0oVge8QEKV0uoa4k4/ISV4ubDLKSDiHgQQvMsX4DgzYW8hCFMWT0bbxPHH
-         eeAfI0iBnsAo0pTulx9HXerbFljDhiYANvHjZfEsAM86apBuX40KXOrlhFBT1ID67FTR
-         A3FpBtQzkIHmLi3BCNZdz8ciSjclVrE2QDeNnedZpZH0PUr/fscWNgw6nejddBEv+klz
-         K07SSIdCnDu2oE+1w6QBe0PUpxg2eH+HncNUZToZceMB+jKc1nW3LnhVy2ywQ/DeLuOs
-         zuEQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b4UFy+1C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797249982; x=1797854782; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ud4Nzdm1PBAuwz4CYWWERRvvb88hm8zep8GdfpZ+F7g=;
-        b=LxPPn965qOW7c7X2TSr6UkQf9fHcBqkcBUT8Xa6euvrEtnwG1EOHgHdIGeRwKD6wKM
-         DeDbKDDucv8oEiKWJIJb7foPrDVFsJ/TDRyKvIv2jPD1cG0RXsmBHT7NImODbrNwIKyj
-         3amsITxGAb2nvHdkiXCrxRHhvx4kISHDGof1smJmCxs+wD/WlGbMfyhk4L/8S4zZY256
-         w7ejBNcjLaMTkOjReW+KyD2pBG31auBY1tHWXxpoNj0kLNxV6fZqz41Sxy4zBnDwPvHT
-         oc+J+b3FHAbxvAAWvIzEaxyG1HXTwB5lOzl1OeSExv1QSVfI1Jbb25yjSl4A5HU6FfE8
-         CbRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797249982; x=1797854782;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Ud4Nzdm1PBAuwz4CYWWERRvvb88hm8zep8GdfpZ+F7g=;
-        b=p4MdzMuSJ7PA32vOYeDu4m+59bEXRPTfBRlcbmxKkcU5JWYo5strbcf0FCriaIoSbD
-         NGfbE3OrN0hTZp/TxCw2eNaT5t+F+2eAugqPnI+gQJS3DLrG0W8VNGCeqtEFWLOiO4Xr
-         wDtDYLXm4iIbnsVh5nSogwcLbR1y4+03/YvAURR7LlSAIYUMda0/nTiM/6J0mPtkIlgX
-         tUL31gpfYQzd/bvUZWCfy1XZqZvaNLXfiJcmoJ8ZIwf9yh6oHrwYeysAMm1A1QEV7lhk
-         t6rFcaJVsOVwaweTuQhlLTqdhRlZ87kTpIqV3KT+dyliErkIPYEn/enla6AyDdv8InvB
-         RYdQ==
-X-Forwarded-Encrypted: i=1; AL+hErEW5RuCMRwPJwrOdRcEcnhTQeM0UZHzsIJUgUGL0Drb6gx8CC+kgv9gJVGIc8Ez4CTwARpYQMjS3rFLvoo0IzheLDb7@vger.kernel.org
-X-Gm-Message-State: AB4q+uHigQ8FVmvc+hFA2QvK46ERJApYOQDGiUKtcyzCd2rhzfwcbfXl
-	ZWe3nKIGKXXLl23xy6O6klHuEjRWcIEo3VFxKOuA6pByS72HibaV4RgOi5m2jUXrt8EGxzlwukk
-	g97RuHs6UpLauvzTDgOPK8CwnKsvp0aBDfeBD1rDt
-X-Gm-Gg: AZFdTZe+/G+isGCKww5SN24Qbrl9eIpI1vdFbypsiuJhVylnIhZ1R4KCOcytfC4krNP
-	EdSvRG1qbwjAs9nWzimPdIOk+gMAiwD6sp7AbV9y2cgqFkt7wGfRXuycejP18Ye4H9I8bHA4tja
-	9FuAJcdSF9xr9OHwEqNUrN55o8EJvZm6M0SLLOChd0ty9a6/Fd5/tSFc4WanoHjD/xasTGgejqU
-	0n0fwM2ARLFdcDSme3EVixf5yrYYwYWuQIdgIV4VPqpR68M0Evxh0fflz5bKJAWYsDE1K4eMfCV
-	eRymj9iUVci7GC63m0hJM0bMTLxv9jf77SfPfHpuWAEnwfJQjqLu733nmSpWbn6MyW2u4o1H/JA
-	qJRd9DmzqouhmH7AO2m06NUmjskltUSLocA==
-X-Received: by 2002:a05:6402:5018:b0:6ba:92c3:ff04 with SMTP id
- 4fb4d7f45d1cf-6c3c67893aamr2879028a12.26.1797249981325; Mon, 14 Dec 2026
- 04:06:21 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797252031; x=1828788031;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=7jAMf356bNNjYsPy+Dw++OEOAPLZ4Cd3D1ebNI0Czdg=;
+  b=b4UFy+1CCrsWr1xP1BEZEYzD6+ybjeK6SU96j/dWetBi077vKPess8ZZ
+   2hetG3n7p2I7LHV1z8yzJrNg0WmJjtm5CsNQTWoijwTiLMl++X4K7i1a2
+   S85ybTOZXq02KAMPkOR68Z5KiG3V0yRPT6aFuCBf3tgIaoNbqEOrZdhRN
+   zk8Rhjry5Se9y/wlF2RgNYGeSDr2rz7Zo9+TVK/w8rC5fgOljo1lTzGkG
+   hE8PmbSL/jn4TA+JwkWCJds3ZmXSoEJ1Jn7IVeow7PNvB/dprnBq940lQ
+   c7zUXB8nTmJkVHGckAYhdESJXj7625maq17ANXGs4qGTZSX5HtZNSRwSZ
+   w==;
+X-CSE-ConnectionGUID: QAEvX4y6RNONpZKC84jS+w==
+X-CSE-MsgGUID: 6K+OK7T4TPKdedssfKM0+Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6198744"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6198744"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 04:40:30 -0800
+X-CSE-ConnectionGUID: lwzk71jYS0irUIzSs3is6Q==
+X-CSE-MsgGUID: BLBlZx1GTgSsm1+GPES7SA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16563943"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 04:40:29 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 14:40:24 +0200 (EET)
+To: =?ISO-8859-15?Q?Eren_=D6zen?= <erenozen@protonmail.com>
+cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] platform/x86: huawei-wmi: Set battery charge thresholds
+ through \SBCM
+In-Reply-To: <20261112-huawei-wmi-charge-mode-v1-1-89974ab1e859@protonmail.com>
+Message-ID: <8b98320a-cb35-e631-7f35-9d30b6428c13@linux.intel.com>
+References: <20261112-huawei-wmi-charge-mode-v1-1-89974ab1e859@protonmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -103,176 +79,268 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-asus-wmi-vivo-fullspeed-v1-1-e637b66da9ee@gmail.com> <7e8b178e-64c7-47ff-b91e-2446bf5b96f9@ghoul.dev>
-In-Reply-To: <7e8b178e-64c7-47ff-b91e-2446bf5b96f9@ghoul.dev>
-From: "hejtmanek.jaroslav" <hejtmanek.jaroslav@gmail.com>
-Date: Mon, 14 Dec 2026 12:06:10 +0000
-X-Gm-Features: Aa3M54pOwzdZN5RKGlfe7Y6eqUpOrfwaiqRPnC5hNInUMAd_Sy1NLVpwMQt19M8
-Message-ID: <CAPb8o-Dcx2H8MYaUCytom6d4VCDMbmkX1YXaGKnfFD6zK4AjBQ@mail.gmail.com>
-Subject: Re: [PATCH] platform/x86: asus-wmi: support Vivobook full-speed fan
- via pwm1_enable
-To: Ahmed Yaseen <yaseen@ghoul.dev>
-Cc: Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones" <luke@ljones.dev>, 
-	Denis Benato <denis.benato@linux.dev>, Hans de Goede <hansg@kernel.org>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	platform-driver-x86@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/mixed; boundary="8323328-1813500419-1797252024=:1197"
 
-Hi Yaseen,
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-On 12/12/26 20:55, Ahmed Yaseen wrote:
-> I'm curious how you stumbled upon this. Where did you find that writing
-> 3 has a Full-Speed mode for this device? And can we be confident that
-> this would be the case for all Vivobook devices?
->
-> I looked at a Vivobook ACPI dump from our reverse-engineering repo [1]
-> and according to the Vivobook model we have there (K6602VU/VV), I can't
-> tell if the EC does any sort of validation for this value. I can see
-> that it writes the byte to EC and then reads it back, so the read-back
-> may succeed for any out-of-range value (and it may not necessarily be
-> working the same for every Vivobook). I don't have a Vivobook and I
-> can't test this myself, but you could see what read-back returns if you
-> attempt to write a number greater than 3.
+--8323328-1813500419-1797252024=:1197
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-I found it in the M1807HA DSDT (BIOS 323 / EC 3.22). I just opened an MR
-with the dump here in case you want to look at it:
-https://gitlab.com/asus-linux/reverse-engineering/-/merge_requests/26
+On Thu, 12 Nov 2026, Eren =C3=96zen via B4 Relay wrote:
 
-On M1807HA, DEVS(0x00110019, N) calls FANL(N), which runs STTC(N & 0xFF)
-(4 cases 0..3 matching the Standard/Whisper/Performance/Full-Speed modes
-in MyASUS) and then ECWM(0x00110019, N, 0, 0, 0, 0x08).
+> From: Eren =C3=96zen <erenozen@protonmail.com>
+>=20
+> Newer Huawei firmware implements \GBCM/\SBCM ("battery charge mode",
+> HWMI functions 0x1603 and 0x1503) next to \GBTT/\SBTT. Besides a pair
+> of thresholds, they hold a charge mode and a parameter byte of unknown
+> meaning.
+>=20
+> On the HUAWEI MateBook 16 (CREM-WXX9, BIOS 2.32), the charge mode
+> decides whether the EC uses the thresholds returned by \GBTT. With the
+> charger connected and the battery above the end threshold, the battery
+> discharged in charge modes 1, 2 and 3, but charged in modes 0 and 4.
+>=20
+> The driver disables the limit by writing 0/100 through \SBTT, which
+> stores it as 0/0. On this machine that switches the EC to charge mode 4
+> ("smart charge" in Huawei's PC Manager), after which \GBTT reports
+> 40/70 and so does the driver. In this mode, with the charger connected,
+> the battery charged from 75% to 87% in 20 minutes and was still
+> charging (at 81% it had not started charging).
+>=20
+> A later \SBTT write does not necessarily leave charge mode 4. 40/70
+> switched the EC back to charge mode 1, but with 75/80, a pair UPower
+> writes on this machine, the EC stayed in charge mode 4 and the battery
+> kept charging at 88% while the driver reported 75/80. So once GNOME's
+> "Preserve Battery Health" setting has been turned off, turning it back
+> on can leave the battery charging past the limit.
+>=20
+> When the firmware provides \GBCM and \SBCM, write the thresholds
+> through \SBCM in charge mode 1, keeping the parameter byte reported by
+> the firmware, and write 0/100 as 0/0. Thresholds set through \SBCM are
+> also reported by \GBTT, so keep reading them from there, but report
+> 0/100 while the EC is in a charge mode other than 1 to 3, which may
+> have been set by another OS or an older kernel. Report an end threshold
+> of 0 as 100.
+>=20
+> The new interface is only used if both methods exist and \GBCM returns
+> a zero status, so other firmware keeps using \GBTT/\SBTT unchanged.
+>=20
+> Link: https://github.com/aymanbagabas/Huawei-WMI/issues/55
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Eren =C3=96zen <erenozen@protonmail.com>
+> ---
+> Tested on a HUAWEI MateBook 16 (CREM-WXX9, AMD, BIOS 2.32) running
+> Fedora's 7.2.15 kernel. This huawei-wmi.c was built out of tree (W=3D1
+> and C=3D2 clean) and loaded in place of the in-tree module. The charger
+> was connected, the battery was at 83-84%, and the EC state was read
+> with raw HWMI calls:
+>=20
+>   mode 1 or 2 with \GBTT 40/70             -> reads 40/70
+>   mode 0 or 4 with \GBTT 40/70             -> reads 0/100
+>   in-tree driver state (mode 1, 40/70 in
+>     \GBTT, 0/0 in \GBCM)                   -> reads 40/70
+>   mode 4, then write 75/80                 -> mode 1, discharging
+>   GNOME off (UPower)                       -> mode 1 0/0, charging
+>   GNOME on (UPower)                        -> mode 1 75/80, discharging
+>=20
+> With the same write path in an earlier revision, I also tested writing
+> only the start or end attribute, 0/80, 40/100 (charging at 84%),
+> rejected invalid values, and a 4.5 minute s2idle with the limit kept.
+> In charge mode 1, a 1 hour lid-closed s2idle did not charge either.
+>=20
+> The start threshold does not seem to be used by this EC: with 79/83, once
+> charging had stopped at 83%, unplugging until 82% and reconnecting the
+> charger made it charge back to 83% right away. This is not changed by
+> this patch. While connected, the EC holds the battery at the end
+> threshold ("Not charging", 0 A) or discharges it when it is above it.
+>=20
+> Not tested: other models, and firmware without \GBCM. For the latter,
+> I only checked in this machine's AML that the HWMI dispatcher returns a
+> non-zero status for unknown functions. The acpi_has_method() checks
+> follow what the driver already does for \GFRS/\SFRS. The get-then-set
+> in the sysfs store callbacks predates this patch and is left alone.
+> Tested-by from other Huawei/Honor owners is welcome.
+>=20
+> I found this because the battery kept charging to 100% with "Preserve
+> Battery Health" enabled. The ACPI/EC analysis, the test module used for
+> raw HWMI calls and this patch were done with an AI coding assistant
+> (Claude) under my direction, and tested on my machine. I reviewed the
+> change and can explain it.
+> ---
+>  drivers/platform/x86/huawei-wmi.c | 94 +++++++++++++++++++++++++++++++++=
+++++++
+>  1 file changed, 94 insertions(+)
+>=20
+> diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/hua=
+wei-wmi.c
+> index 96ee9a97c..917fb2fa8 100644
+> --- a/drivers/platform/x86/huawei-wmi.c
+> +++ b/drivers/platform/x86/huawei-wmi.c
+> @@ -36,6 +36,8 @@
+>  enum {
+>  =09BATTERY_THRESH_GET=09=09=3D 0x00001103, /* \GBTT */
+>  =09BATTERY_THRESH_SET=09=09=3D 0x00001003, /* \SBTT */
+> +=09BATTERY_CHARGE_MODE_GET=09=09=3D 0x00001603, /* \GBCM */
+> +=09BATTERY_CHARGE_MODE_SET=09=09=3D 0x00001503, /* \SBCM */
+>  =09FN_LOCK_GET=09=09=09=3D 0x00000604, /* \GFRS */
+>  =09FN_LOCK_SET=09=09=09=3D 0x00000704, /* \SFRS */
+>  =09MICMUTE_LED_SET=09=09=09=3D 0x00000b04, /* \SMLS */
+> @@ -61,6 +63,7 @@ struct huawei_wmi_debug {
+> =20
+>  struct huawei_wmi {
+>  =09bool battery_available;
+> +=09bool charge_mode_available;
+>  =09bool fn_lock_available;
+> =20
+>  =09struct huawei_wmi_debug debug;
+> @@ -324,11 +327,87 @@ static void huawei_wmi_leds_setup(struct device *de=
+v)
+> =20
+>  /* Battery protection */
+> =20
+> +/*
+> + * Newer firmware also implements \GBCM and \SBCM ("battery charge mode"=
+).
+> + * \GBCM returns the charge mode in byte 1, a parameter of unknown meani=
+ng
+> + * in byte 2 and a pair of thresholds in bytes 3 and 4, and \SBCM takes =
+the
+> + * same four values in bytes 2 to 5 of its argument. Thresholds set thro=
+ugh
+> + * \SBCM are also returned by \GBTT, but \SBTT does not update the ones
+> + * returned by \GBCM.
+> + *
+> + * In charge modes 1 to 3 the EC does not charge above the end threshold
+> + * returned by \GBTT, and a 0/0 pair means that charging is not limited.
+> + * In charge modes 0 and 4 it charges past the end threshold. \SBTT,
+> + * which turns a 0/100 request into 0/0, switches the EC to charge mode =
+4
+> + * ("smart charge") in that case, and a later \SBTT write does not
+> + * necessarily switch it back. So write the thresholds through \SBCM in
+> + * charge mode 1 instead.
+> + */
+> +#define HWMI_CHARGE_MODE_THRESHOLDS=091
+> +#define HWMI_CHARGE_MODE_PRESET_LAST=093
+> +
+> +static int huawei_wmi_charge_mode_get(u8 *mode, u8 *param)
+> +{
+> +=09u8 ret[0x100] =3D {};
+> +=09int err;
+> +
+> +=09err =3D huawei_wmi_cmd(BATTERY_CHARGE_MODE_GET, ret, sizeof(ret));
+> +=09if (err)
+> +=09=09return err;
+> +
+> +=09if (mode)
+> +=09=09*mode =3D ret[1];
+> +=09if (param)
+> +=09=09*param =3D ret[2];
+> +
+> +=09return 0;
+> +}
+> +
+> +static int huawei_wmi_charge_mode_set(int start, int end)
+> +{
+> +=09union hwmi_arg arg;
+> +=09u8 param;
+> +=09int err;
+> +
+> +=09err =3D huawei_wmi_charge_mode_get(NULL, &param);
+> +=09if (err)
+> +=09=09return err;
+> +
+> +=09if (start =3D=3D 0 && end =3D=3D 100)
+> +=09=09end =3D 0;
+> +
+> +=09arg.cmd =3D BATTERY_CHARGE_MODE_SET;
+> +=09arg.args[2] =3D HWMI_CHARGE_MODE_THRESHOLDS;
+> +=09arg.args[3] =3D param;
+> +=09arg.args[4] =3D start;
+> +=09arg.args[5] =3D end;
 
-I tried writing 0x4 starting from mode 2:
+Could the destination be made a struct so this assigns to named fields=20
+instead of literal indexes?
 
-  DEVS(0x00110019, 0x2) = 0x0 -> DSTS = 0x2a070001
-  DEVS(0x00110019, 0x4) = 0x0 -> DSTS = 0x2a070001
+> +
+> +=09return huawei_wmi_cmd(arg.cmd, NULL, 0);
+> +}
+> +
+>  static int huawei_wmi_battery_get(int *start, int *end)
+>  {
+>  =09u8 ret[0x100];
+>  =09int err, i;
+> =20
+> +=09if (huawei_wmi->charge_mode_available) {
+> +=09=09u8 mode;
+> +
+> +=09=09err =3D huawei_wmi_charge_mode_get(&mode, NULL);
+> +=09=09if (err)
+> +=09=09=09return err;
+> +
+> +=09=09/* The thresholds are not used in the other charge modes. */
+> +=09=09if (mode < HWMI_CHARGE_MODE_THRESHOLDS ||
+> +=09=09    mode > HWMI_CHARGE_MODE_PRESET_LAST) {
+> +=09=09=09if (start)
+> +=09=09=09=09*start =3D 0;
+> +=09=09=09if (end)
+> +=09=09=09=09*end =3D 100;
+> +=09=09=09return 0;
+> +=09=09}
+> +=09}
+> +
+>  =09err =3D huawei_wmi_cmd(BATTERY_THRESH_GET, ret, sizeof(ret));
+>  =09if (err)
+>  =09=09return err;
+> @@ -342,6 +421,10 @@ static int huawei_wmi_battery_get(int *start, int *e=
+nd)
+>  =09=09=09*end =3D ret[i];
+>  =09} while (i > 2 && !ret[i--]);
+> =20
+> +=09/* A 0/0 pair means that charging is not limited. */
+> +=09if (huawei_wmi->charge_mode_available && end && !*end)
+> +=09=09*end =3D 100;
+> +
+>  =09return 0;
+>  }
+> =20
+> @@ -353,6 +436,9 @@ static int huawei_wmi_battery_set(int start, int end)
+>  =09if (start < 0 || end < 0 || start > 100 || end > 100)
+>  =09=09return -EINVAL;
+> =20
+> +=09if (huawei_wmi->charge_mode_available)
+> +=09=09return huawei_wmi_charge_mode_set(start, end);
+> +
+>  =09arg.cmd =3D BATTERY_THRESH_SET;
+>  =09arg.args[2] =3D start;
+>  =09arg.args[3] =3D end;
+> @@ -507,6 +593,14 @@ static void huawei_wmi_battery_setup(struct device *=
+dev)
+>  {
+>  =09struct huawei_wmi *huawei =3D dev_get_drvdata(dev);
+> =20
+> +=09/*
+> +=09 * Only trust the \GBCM status if the firmware actually implements th=
+e
+> +=09 * methods, in case the HWMI dispatcher of some model reports success
+> +=09 * for unknown functions.
+> +=09 */
+> +=09huawei->charge_mode_available =3D acpi_has_method(NULL, "\\GBCM") &&
+> +=09=09=09=09=09acpi_has_method(NULL, "\\SBCM") &&
+> +=09=09=09=09=09!huawei_wmi_charge_mode_get(NULL, NULL);
+>  =09huawei->battery_available =3D true;
+>  =09if (huawei_wmi_battery_get(NULL, NULL)) {
+>  =09=09huawei->battery_available =3D false;
+>=20
+> ---
+> base-commit: a514d723595bd8e5ce926a7fea148ceb3c26915c
+> change-id: 20261112-huawei-wmi-charge-mode-7f4fc964130d
+>=20
+> Best regards,
+>=20
 
-(DEVS returns 0x0 either way, and DSTS reports ROG ordering 0/1/2/3 =
-balanced/perf/quiet/full-speed while DEVS takes Vivobook ordering
-0/1/2/3 = balanced/quiet/perf/full-speed.)
+--=20
+ i.
 
-So on M1807HA the EC ignores 4, but looking at K6602VV's DSDT you're
-right, it just writes Arg0 into QFAN and reads it back, so checking DSTS
-after writing 3 isn't going to be safe across all Vivobooks.
-
-I did notice GQFS() returns different upper bits in a couple of dumps:
-  K6602VV (3 modes):       0x00030000 | (QFAN & 0x0F)
-  H7606WP (has Case 0x03): 0x0A070000 | mode
-  M1807HA (4 modes):       0x2A070000 | (CMMV & 0x0F)
-
-Both 4-mode models have bit 18 (0x00040000) and bits 25/27 set, though I
-haven't checked enough models to know if that's actually a capability
-flag or just firmware noise.
-
-> From what I'm understanding here, ASUS is sharing the same firmware
-> value for both the fan setting and the power profile. So by setting
-> pwm1_enable=0 I'd also replace the active profile, and vice versa. So
-> you make up for this by changing one when the other changes, so that the
-> values agree.
->
-> I'm not sure how I feel about pwm settings affecting the active power
-> profile. It's not good behavior from the userspace perspective as I see
-> it, and if ASUS is sharing the same firmware value for these, then the
-> fan setting is tied to the power profile, and the kernel should not
-> present them as 2 things that secretly change one another. I'm not sure
-> if that fourth Full-Speed mode affects power in any way. Could you check
-> if mode 3 affects CPU power limits and compare it against other modes?
-
-Fair point, I checked /sys/kernel/debug/amd_pmf/current_power_limits on
-AC power (ADP0/online=1) after setting each mode via debugfs and letting
-it settle (up to 4s, since spl lags behind by >1s):
-
-  mode 0 (balanced):    spl:50000 fppt:50000 sppt:40000 stt_min:28000
-  mode 1 (quiet):       spl:32000 fppt:32000 sppt:27000 stt_min:17000
-  mode 2 (performance): spl:60000 fppt:60000 sppt:54000 stt_min:35000
-  mode 3 (from quiet):  spl:60000 fppt:60000 sppt:54000 stt_min:35000
-
-So yeah, mode 3 does raise all four limits up to performance levels even
-from quiet. I agree pwm1_enable=0 is probably not the right place for it
-if it's changing power limits behind platform_profile's back.
-
-I'm not sure what the cleanest way to expose this would be (if at all).
-On M1807HA, amd-pmf is also registered as platform-profile-0
-(low-power/balanced/performance) alongside asus-wmi as
-platform-profile-1 (quiet/balanced/performance). Would something like
-platform_profile (maybe max-power, though I'm not sure it fits the
-battery-draw wording in the docs), a separate attribute in asus-armoury,
-or just dropping mode 3 until cross-model detection is clearer make more
-sense to you?
-
-(Also, separately from mode 3, hwmon pwm1_enable is still exposed on
-M1807HA and returns -ENODEV on any write since DSTS(0x00110013) reports
-present, so I can look at that on its own later.)
-
-Best regards, Jerry.
-
-
-On Sat, 12 Dec 2026 at 20:55, Ahmed Yaseen <yaseen@ghoul.dev> wrote:
->
-> Hi Jaroslav,
->
-> Thanks for the patch. I have a few questions I'd like to go over first.
->
-> On 12/10/26 17:30, Jaroslav Hejtmanek via B4 Relay wrote:
-> > From: Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>
-> >
-> > On ASUS Vivobook 18 M1807HA, DSTS(0x00110013) reports CPU_FAN_CTRL as
-> > present so fan_type is FAN_TYPE_SPEC83 and hwmon exposes pwm1_enable,
-> > but DEVS(0x00110013) returns ASUS_WMI_UNSUPPORTED_METHOD (-ENODEV) for
-> > both FULLSPEED (0) and AUTO (2) writes.
-> >
-> > Meanwhile, the Vivobook throttle thermal policy device (0x00110019)
-> > accepts a fourth mode 3 ("Full-Speed") in addition to 0/1/2:
-> > DEVS(0x00110019, 3) succeeds, DSTS(0x00110019) latches 0x03
-> > (0x2a070003), and fan1_input ramps past both the balanced (3600 RPM)
-> > and performance (4200 RPM) ceilings to 4900+ RPM.
->
-> I'm curious how you stumbled upon this. Where did you find that writing
-> 3 has a Full-Speed mode for this device? And can we be confident that
-> this would be the case for all Vivobook devices?
->
->
-> I looked at a Vivobook ACPI dump from our reverse-engineering repo [1]
-> and according to the Vivobook model we have there (K6602VU/VV), I can't
-> tell if the EC does any sort of validation for this value. I can see
-> that it writes the byte to EC and then reads it back, so the read-back
-> may succeed for any out-of-range value (and it may not necessarily be
-> working the same for every Vivobook). I don't have a Vivobook and I
-> can't test this myself, but you could see what read-back returns if you
-> attempt to write a number greater than 3.
->
-> 1: https://gitlab.com/asus-linux/reverse-engineering
->
-> >
-> > In pwm1_enable_store(), when DEVS(CPU_FAN_CTRL) returns -ENODEV on a
-> > machine using THROTTLE_THERMAL_POLICY_VIVO, fall back to:
-> > - writing mode 3 and verifying the low byte via DSTS read-back for
-> >   ASUS_FAN_CTRL_FULLSPEED (0), protecting older Vivobooks that ignore
-> >   or coerce mode 3;
-> > - re-applying throttle_thermal_policy_write() to restore the active
-> >   platform_profile mod
-> e for ASUS_FAN_CTRL_AUTO (2).
-> >
-> > Reset the cached fan_pwm_mode from FULLSPEED back to AUTO whenever
-> > throttle_thermal_policy_write() runs so platform_profile switches stay
-> > in sync. Existing ROG and Vivobook machines with working CPU_FAN_CTRL
-> > writes keep the exact previous path unchanged.
->
-> From what I'm understanding here, ASUS is sharing the same firmware
-> value for both the fan setting and the power profile. So by setting
-> pwm1_enable=0 I'd also replace the active profile, and vice versa. So
-> you make up for this by changing one when the other changes, so that the
-> values agree.
->
-> I'm not sure how I feel about pwm settings affecting the active power
-> profile. It's not good behavior from the userspace perspective as I see
-> it, and if ASUS is sharing the same firmware value for these, then the
-> fan setting is tied to the power profile, and the kernel should not
-> present them as 2 things that secretly change one another. I'm not sure
-> if that fourth Full-Speed mode affects
->  power in any way. Could you check
-> if mode 3 affects CPU power limits and compare it against other modes?
->
-> Best Regards,
-> Yaseen
->
+--8323328-1813500419-1797252024=:1197--
