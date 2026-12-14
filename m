@@ -1,111 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279625;
-	b=ABSCeskjRcUo6n/aiEaFd9NSIpX85I71jN2ynuqwDYTY+qIIxZ1jOwR2ydyuq+fU5vc7
-	 xiBHUUfc+6TjjaFMWewb0Qton2DX/5/AF5p89F8KyxGXCsKyeUlnOIfzGyC4mD65HS2P4
-	 G0zfbMv1L/fckrHtgMWRAr1MxepZcLc4hebpqcDH8hbmUn9jC+HQDbOcYO/kEENl35F81
-	 /7mUviaeKSmSrH2xoR3fXvbFzHUinbuCwMWoZop93z/ULHhQSkXWQU2w3okA42wJgvRlJ
-	 OohLvzK45iVd9qybd2T8EafVqdcrEK2lxZiTAyt4DTjvdKMThW5H4DtPQ2z0cRKq5ww==
+	t=1797280448;
+	b=aQhqxqprJKGWJrNxZkXBYtEbZgVAcAfOpiBFj7Axb9+mNCnsGmHWBnJXV20wZjKUfkh7
+	 DYs4+6HrNK+Y96g2pDLMPy0R3f+asOjcza3mm9prQDKATZOs5A7REPelD3kGJ3pX+/New
+	 7Q6BhxqsJR92/v6sMZhg2aiJGa6cpTraqK+5pOiC0UcWE31MgrKTU5K1k7odDyZtsxwp4
+	 X5xGzAT/i7VkSYbCuaiU52lyaWv6NiB1YB2pGKIoVTNYYTn3HKaBBm1l5xrynA3teKh9n
+	 d1Vovk4zcX04Bb6k8mkvTIlliSFnjeYrjVJeIBewKkv/loAbIoC/9jmWTpCJADUmaUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279625;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=r3bvVT/yb5aGEa2A9xAmj/K+rnkrqaFTLCqCH6p6FbM=;
-	b=SVtejvx8ARB+BRU0nYUgpNDCs0Wnwfmf/dMC4fzcwJ4CmYQGRNGQuKnpOq5/EONzmfEx
-	 uEYXno09/op8lXlUNJS3YPgQM6WYi689gerKpSuYMhUQbMKbZEwUbEt0+f7E7Cjx1bIF5
-	 rW/xKbVeTWs206IG7ou7oTbonbQFVRRgr8KC2c64bRGBeYohh/4jKriiEMIbGDgkGKEAV
-	 UMXUb8PUJW7t/AsgZ+emGD99trGCvZZdw8EcTAmDhkSeUY5WflD1vWMxYpUR7y5pJ2Yng
-	 WTwuSphLdD929MVEw0WMj3eo538TPs7r/NevlvVMRiwRAXLmvDnIfkb9deoxhb6X3tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280448;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=9vkiSYwPy5OoYONC4reBtptVxEGkmHVmLW4icv/vr6E=;
+	b=ZXMYlc74Tcf/Uri8Ew4GmaH5TsS2LJOBGuVL0LMqXk3fGHVxfNUMcZAmlYNJuv/aD3Tn
+	 gjR9nxHJV65Jk2jYcvZK+DxL5v8+hQJ/pCDhP8PWzL7Gk3JxJHL9YzjmdfQOjfq3nZqfo
+	 Xz01n0Svg9+Q+slCn8DTwHZzFK0d85RJfxala2HjxjGZ9+95hEfNatpm3XXJp9kmh65Ty
+	 9UI/usXkg2mmGUcIc29l612R0zxTWFKljzZ/oXjG8yWdRGHI0gmrImwHitatZjU1HsZ4b
+	 4Iewhf8Fe0zDXS9C6jJHvVtNEtOEXe+fTcQW9qA1mH5AZPPoMWb5X2cHoG12jGojMjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=oDYVp5qX;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pnnb1lBY;
-	arc=none smtp.remote-ip=103.168.172.146
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=andrew.cmu.edu;
+	spf=pass smtp.mailfrom=andrew.cmu.edu;
+	dkim=pass header.d=andrew.cmu.edu header.i=@andrew.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b=aD0yaGjM;
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F7E606A31F
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 20:20:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24F7E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB817606A31D
+	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 20:34:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB817606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=andrew.cmu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrew.cmu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=oDYVp5qX;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pnnb1lBY
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfout.phl.internal (Postfix) with ESMTP id 35EDBEC0276
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 15:20:23 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 15:20:23 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797279621;
-	 x=1797366021; bh=r3bvVT/yb5aGEa2A9xAmj/K+rnkrqaFTLCqCH6p6FbM=; b=
-	oDYVp5qX8giwI1C5GwiIbRPlpghDigIFI5szH4W13Q99FTXj9+cEjDOaESzlLCI+
-	P9mWj7Cnavzkl8vyTJhbTY6lWDinVLMqutB8YkjcJCNuaVp+BRLKhO924uWkby3S
-	2TEEOqBHsdHz0XWnng9uRyeA9CS8TLyI/Oh9Nm9hnR+YGw9TVz5n0PRx6QupvDVB
-	EjMz7WQS9LJxcpf7h/ZpKBraQpv1T6+01zRDy5zAvwnSXrGISJYVSmYd7B3lkRGS
-	MSAjZgAMccBnxNHe65GUB79eh/dWbDdaNSm8dQ/2tpXVJp28rUCodfxvvU9cbBg/
-	J+f2is+K8n+IDIGh3vHcPw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797279621; x=
-	1797366021; bh=r3bvVT/yb5aGEa2A9xAmj/K+rnkrqaFTLCqCH6p6FbM=; b=p
-	nnb1lBYNOrhqnkeGsU4q352K9TEe26Vo2vw7V32qUiflPEBU/+sCcyZIcG4lS7/i
-	J1Fc/a/U/CIKbFUZRoIKMdCs9McZgHJJPTKQfMfS5PvS/Tktv6w9xzu+WwHAtVtO
-	jX4W52T6aKrczB9jrf6HSVAdRQJs32ahj9vI8MEOW2tgS7SxCyZf2od9jrh/+oSL
-	P5Ad/p2k2RjF+QgIZlSZAmE5uwKnNrWPwHFK9wtQae1o6VEIoV4IY6KgHUafi5n8
-	FZ85CuYsD1PsaWwREAsnKUNiD14TmUuR7VP43l6urld8S/Hpzzpv89fO9TPQU/wR
-	1slq4kXET/W8F7rGm5ckw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797279621; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PHBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm2:rsa-sha256:YY2x57B6WgWrVVpL2vXfa9bXAe6pF6lQeMgDTU823+5zNtc
-	YvwPXkmlYUmdp7AIhuIa5Y0XCyCP5AAsxnpYGem2YXLJ/M+BSnLU5ZISGf62v0zM
-	4gFqhT7laXBw4QwDHFnThJevSqCI6kOWnn84SwIK/0bSDSbYRFha70XPzcgcjthS
-	mD+Ujq59Pqs7W72L2TaggX3GP0wyIjctc2KoikPTdv1NFy+WUXBBUbCe7wLNhPgE
-	7B6/5YO29RUAyDACSUUNWrR0Zf3vnZSP+gfb3GgJOUYqeAGJEy5Lpp08i9KgIRBk
-	TQpY2DK2mGigqh8HPVQQ9qMMeZAqmUV1oaqtsHQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:1+9bj2B8VMDLfgzvvWfIiZ0zOnWjFYYU2w5ujv6gYvw=:nehr1Enprs3QhrJMhje0aeTiH2PovyTFNKl2DKGXKjQ=;
-X-ME-Sender: <xms:hE8gawveO6k28Im2JAjZcos0JAaauVNt07Y83_qINGys6GJAhzLZBg>
-    <xme:hE8ga4RAru9JGqXuV7vRxIv0bFhBLPHKxHBsjc4DkKgIhZ4WKEMUCBnqTbm0W9tiO
-    BeitBqoFu26Ucy-_K-_Vklh-ebm64HDaFFAQFiGjgHNn4eV7vHYfi2U>
-X-ME-Proxy-Cause: dmFkZTEnAkjQ/YytUQkkN89E5bsJJC31uXgazr9/jhjHwRQEoxCBCoW/DILS7BCNAkgI8s
-    ragup1epqVOaIlT+x0ovOMHGzcpyiW8zSRc+DlXV99YoKHKh3ClBdvBdgVQqd36lG3iJnf
-    zqFRvJE/4nioHtV2bqew8/rnLLGeYO8iGYBzJE8yZpfezKupxfI1g9pejUUPfFaFsWPky8
-    CdtaV4jz+eAse2lsbW3wddL2TYFGamV896Sha1Os7eLeBMFPPak9Tr7LM2Px89O04H+4rd
-    hw13Upo46wuLubdFGla9+16je3nm8si5TpYUUlS0XgziWb1Vl6H70bcfNs3iIKN+hBSeB+
-    LoDqqkhg6Dko4ZtjO9c7owjaIohr6H7EQOFIfStv2wp1liL9/eHB6ZZWBYzyXs7DhvJBzs
-    Rkcgh0SfyyRXSlo44uHQyZVvy+jLcn6KZXemHkTmZxzx4QlVuilVVXDaa+Tmfg0vVCNEFr
-    EMSev+GM6Z0Y89IWiThLUr6fB7+wHSYdUzAlTC4PBGFxRZ/KlX1Fg+b41v7kpi4hLm7HUY
-    kVVaRdssCFrdBxJovOZOrMd4UX//XzLwkzic0bde3P+2vbA7pN1xoksGvUtFeCQaxIv6+5
-    uJHXPgiNily6wQFN8wG1CEIiqcUjHw1puJgdGzEiX3QprnKpcgs5WbBLfM4Q
-X-ME-Proxy: <xmx:hU8ga0QUt7i7SCXtciJa9cpZ763HXvqcTF0YaM7lkaqmT8UvVEtBuQ>
-    <xmx:hU8ga9qLvb8zoVzWvv-DIKKlxAzBTeBygkrsjWnmf7Ie6MCUH6bgJA>
-    <xmx:hU8ga-2CHbgucJEPd_T6v8IaXL2JHxKIaL4yc7MT_aNIhTy7dnC3ZQ>
-    <xmx:hU8ga84X391MWLX6CjbVExYxr8LnMuU4qih-ZFyoz5gW-T8v4H3dKg>
-    <xmx:hU8ga7TUrQRkR6uTCmjDGtwJtNg46W3b_H_9689-7YCPTC0laGouEVgX>
-Feedback-ID: ibe194615:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id DB9B62C00085; Mon, 14 Dec 2026 15:20:20 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=andrew.cmu.edu header.i=@andrew.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b=aD0yaGjM
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5365f9a04c5so47883641cf.1
+        for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 12:34:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrew.cmu.edu; s=google-2021; t=1797280444; x=1797885244; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9vkiSYwPy5OoYONC4reBtptVxEGkmHVmLW4icv/vr6E=;
+        b=aD0yaGjMSBozJFwhSCQQNR/2ymdr8cYSIyO8URQg8vZG2tXfp6mRwIiSDCn+MdC2z6
+         6/ooKQzhphFaVop+znS6B5BqO0gHr4D3H4g3Kq7ltzEfwFeFTOPo/aXepqaGFbY6BI0C
+         F1uwSSWbZaUlMxdVhsNeY92zogsz2PoCJPMSSe5TjagRVEsrVv5NHgJJfxrZ0G3iuQcq
+         2dm79ug+pkITfYKmg1PFIN+bUa+r/pGDbUWsxUE7/Q1O3L71YmY2qKD/Lhv+04Hr+fEw
+         mlpepFKWHFDgpt3BdK1qXsRiNvP474k5KyJ3N1pF9RHCpelUg9ucQaHvvs3diheW3PyE
+         wMWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797280444; x=1797885244;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9vkiSYwPy5OoYONC4reBtptVxEGkmHVmLW4icv/vr6E=;
+        b=VI9jPAnguFFBAGgFnWFU5/Ie7G6H9s4BFYirGsNw4yc0K860VG53SpoJq8MAEapKL4
+         ecFpTK0FbQnyVb0sHtrLWQ3BXAoEt/d58YGuhUjEm5sOMbk1CnmKBo4S0DWjE9MPX7Sz
+         qpDbUuQboBZDlLlNdg6R8NOu98eAJyNr0K2HGWlZJGjnRu/OvDneGeZOsD0O0K7yIISo
+         dnZMECpQAeR+GV45WYIV4ecNYGg6FBw35O8ij8sxT1yJl8oxtFz1G1DrqpWfHgWGAZy2
+         lSOeJKvzhuUjSuY/K9kVdo2LqSC44MrybNtH67IDaTaFmKzsPEf26cHbcSNBv3AGoxxP
+         ph+g==
+X-Gm-Message-State: APuU4Z+HkSwobswyHl51tf+TwNmYHifv4yElU95a/gTpKV9AeaAFusd2
+	d2FRMfJpUDmJp06hUX2Jq7v/g8hcSB2Re6V3c+JBze2uI8GhffxULwgGcy//T7fJrIDx4D2Hdcn
+	GcEfoDVszHcvTxACnHPuIwlQFGEWeODu3VPW7BS5dPqicT9/eDSGOdDfemk6OCl28/eMeq2lnAr
+	OdogaJrBhj4GzUG1achTTb70z3uqYOlbIJfrhvRGQ3hYAkrI5cysST8tzzJn4mLgY=
+X-Gm-Gg: AZFdTZfGjVWyoYJyfLuiuk/4Xd8KVkMND3h4hPIqZV68Pgs7kXNRD6FGSK83cEtLfu9
+	bRnr+t5aMTgM0lyQadWRwBpGpgF2IweGtmUa4LyyPix++YGQjCpNnGZLX+yah0tv84LvWQQyKeL
+	ESy92WDCKNJNRAKUoLtZW+jv86bcgIuw0SCmaGVIaKaxknkpvHDEehz8qepRvZDmesDXb9JEB7U
+	waKAtdtwJlK52efarA2iUxD5wmosNCqCFzHQxkL6ny15V5z+E7jmyk16mgaXnovlm8Rts3FD/iy
+	mZl9MOmckYw721Ry4xl7QwAlmrXECN9JA4CFBUh1uXZvgk4gvGK36Rgj6Gfy+HbZWPiBS+5fCVk
+	sFVqqDxpMvZZxWVhGkcnvtV4+5iUjijJhyHf+EYt6y0CkrFlAP022xGy3q9UI59UdKccATlcoCp
+	emeJdypb691MTgUTNW66+jnq9fF0go1g23N5C83fVHUEqBIhnTtTAFKkzVaIgl6KTHfz1GCiByN
+	FZJOABvJqDan2c1/JUlrGBdGQon5F4Zgl5mbDSvPkQGBRFN8CDfFjRhQMbXM+ZX6CvPdcE2vcUk
+	vYdin2x1GoY/Z5HwQ/VpKg7zlM/B6Yg/HtVlamIjSI/rmZxsFr+NGZfFkjwsDQ9dw/IyDAzn4tp
+	stLd88ILyi7pFKwENhJ2FDfyWuRQDqmdD9bWBNfdJGs0Cv6/PZPs1W7ipwNJwYYqetZCg9QPwdC
+	z75vTdTi+o0qc1/r9koUpU28sYfRHlAogh/ouhyVuDAWwyq8EJmmpwwxO/hizzC1+2bdu7S68LO
+	txfU4NKDPHnsjd2qaJYcT6wSF8Z2yXzBQ==
+X-Received: by 2002:a05:620a:4413:b0:949:744e:12f2 with SMTP id af79cd13be357-94b002d3314mr1579236885a.22.1797280443652;
+        Mon, 14 Dec 2026 12:34:03 -0800 (PST)
+Received: from arom1a-on-arch-zenbook.tail98c2d.ts.net ([192.52.240.205])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cad75cdd3sm9327185a.29.2026.12.14.12.34.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 12:34:03 -0800 (PST)
+From: Zhongzhe Fan <markfan@andrew.cmu.edu>
+To: platform-driver-x86@vger.kernel.org
+Cc: Corentin Chary <corentin.chary@gmail.com>,
+	"Luke D. Jones" <luke@ljones.dev>,
+	Denis Benato <denis.benato@linux.dev>,
+	Ahmed Yaseen <yaseen@ghoul.dev>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Zhongzhe Fan <markfan@andrew.cmu.edu>
+Subject: [PATCH] platform/asus: asus-wmi: handle buffer returned by RSOC DSTS
+Date: Mon, 14 Dec 2026 15:34:00 -0500
+Message-ID: <20261214203400.152404-1-markfan@andrew.cmu.edu>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -115,141 +102,73 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A-7xjXMFJpGk
-Date: Mon, 14 Dec 2026 15:20:00 -0500
-From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
-To: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>,
- "Henrique de Moraes Holschuh" <hmh@hmh.eng.br>,
- "Derek J . Clark" <derekjohn.clark@gmail.com>, "Rong Zhang" <i@rong.moe>,
- "Hans de Goede" <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: ibm-acpi-devel@lists.sourceforge.net,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- linux-kernel@vger.kernel.org, "kernel test robot" <lkp@intel.com>
-Message-Id: <46277884-9dae-4a36-9b02-caaf3501a9ab@app.fastmail.com>
-In-Reply-To: 
- <20261213-thinkpad-acpi-hotkey-poll-fix-v1-1-e64530cc6555@gmail.com>
-References: 
- <20261213-thinkpad-acpi-hotkey-poll-fix-v1-1-e64530cc6555@gmail.com>
-Subject: Re: [PATCH] platform/x86: thinkpad_acpi: guard hotkey open/close under
- HOTKEY_POLL
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+On the ASUS Zenbook 14 UM3405GA, setting the
+battery charge limit is not supported due to unexposed
+/sys/class/power_supply/BAT0/charge_control_end_threshold. The RSOC
+device (0x00120057) returns the DSTS result as an 8-byte ACPI buffer
+instead of an ACPI_TYPE_INTEGER, so it is silently dropped because
+asus_wmi_evaluate_method3() only handles the ACPI_TYPE_INTEGER result. Thus
+the presence bit is treated as a 0, and asus_wmi_battery_init() does
+not register the battery hook.
 
-On Sun, Dec 13, 2026, at 8:09 PM, Dmitry Torokhov wrote:
-> When CONFIG_THINKPAD_ACPI_HOTKEY_POLL is disabled, hotkey_poll_setup()
-> is an empty stub, so hotkey_input_enabled is written in
-> hotkey_inputdev_open() and hotkey_inputdev_close() without ever being
-> read. With Clang and W=1 this triggers a -Wunused-but-set-global
-> warning.
->
-> Because the open and close callbacks only exist to toggle NVRAM hotkey
-> polling, move hotkey_input_enabled, hotkey_inputdev_open(), and
-> hotkey_inputdev_close() under CONFIG_THINKPAD_ACPI_HOTKEY_POLL and
-> define the callbacks as NULL when polling is disabled.
->
-> Fixes: 81cdaedb9719 ("platform/x86: thinkpad_acpi: fix deadlock in 
-> hotkey input open/close")
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: 
-> https://lore.kernel.org/oe-kbuild-all/20261212214329.udUV9n8h-lkp@intel.com/
-> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> ---
->  drivers/platform/x86/lenovo/thinkpad_acpi.c | 32 
-> ++++++++++++++++-------------
->  1 file changed, 18 insertions(+), 14 deletions(-)
->
-> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c 
-> b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> index e51e00153efb..0af86a9e6018 100644
-> --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> @@ -1813,6 +1813,8 @@ struct tp_nvram_state {
->  /* kthread for the hotkey poller */
->  static struct task_struct *tpacpi_hotkey_task;
-> 
-> +static bool hotkey_input_enabled;
-> +
->  /*
->   * Acquire spinlock to write poller control variables as an
->   * atomic block.
-> @@ -1854,7 +1856,6 @@ static u32 hotkey_reserved_mask;	/* events better 
-> left disabled */
->  static u32 hotkey_driver_mask;		/* events needed by the driver */
->  static u32 hotkey_user_mask;		/* events visible to userspace */
->  static u32 hotkey_acpi_mask;		/* events enabled in firmware */
-> -static bool hotkey_input_enabled;
-> 
->  static bool tpacpi_driver_event(const unsigned int hkey_event);
->  static void hotkey_poll_setup(const bool may_warn);
-> @@ -2545,17 +2546,6 @@ static void hotkey_poll_set_freq(unsigned int freq)
->  	hotkey_poll_freq = freq;
->  }
-> 
-> -#else /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
-> -
-> -static void hotkey_poll_setup(const bool __unused)
-> -{
-> -}
-> -
-> -static void hotkey_poll_stop_sync(void)
-> -{
-> -}
-> -#endif /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
-> -
->  static int hotkey_inputdev_open(struct input_dev *dev)
->  {
->  	guard(mutex)(&hotkey_mutex);
-> @@ -2574,6 +2564,20 @@ static void hotkey_inputdev_close(struct input_dev *dev)
->  	hotkey_poll_setup(false);
->  }
-> 
-> +#else /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
-> +
-> +static void hotkey_poll_setup(const bool __unused)
-> +{
-> +}
-> +
-> +static void hotkey_poll_stop_sync(void)
-> +{
-> +}
-> +
-> +#define hotkey_inputdev_open	NULL
-> +#define hotkey_inputdev_close	NULL
-> +#endif /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
-> +
->  /* sysfs hotkey enable 
-> ------------------------------------------------- */
->  static ssize_t hotkey_enable_show(struct device *dev,
->  			   struct device_attribute *attr,
-> @@ -3544,8 +3548,8 @@ static int __init hotkey_init(struct 
-> ibm_init_struct *iibm)
->  		return res;
->  	}
-> 
-> -	tpacpi_inputdev->open = &hotkey_inputdev_open;
-> -	tpacpi_inputdev->close = &hotkey_inputdev_close;
-> +	tpacpi_inputdev->open = hotkey_inputdev_open;
-> +	tpacpi_inputdev->close = hotkey_inputdev_close;
+Inside the returned buffer, the first dword stores the usual presence bit,
+so we can just copy the lower 32 bits into the tmp variable. I checked
+the output from the device using acpi_call:
 
-Minor - but shouldn't this change be mentioned in the changelog. I think
-its an extra fix/correction isn't it?
+    $ HEX=570012000000000000000000000000000000000000000000
+    $ sudo sh -c \
+        "echo '\_SB_.ATKD.WMNB 0x0 0x53545344 b$HEX' > /proc/acpi/call"
+    $ sudo cat /proc/acpi/call
+    {0x00, 0x00, 0x89, 0x01, 0x05, 0x00, 0x00, 0x00}.
 
-> 
->  	/* Enable TrackPoint doubletap event reporting by default. */
->  	tp_features.trackpoint_doubletap_enable = 1;
->
-> ---
-> base-commit: 0caf783ff13f7742f816097f9beab830026a5983
-> change-id: 20261212-thinkpad-acpi-hotkey-poll-fix-244738720468
->
-> Thanks.
->
-> -- 
-> Dmitry
+This patch adds a separate handler for the case when the device state
+query is DSTS and targeting RSOC, and copies the first dword of the
+buffer to the tmp u32, discarding the rest. Then the existing presence
+check and sysfs attribute would work.
 
-Changes all look good to me. Thanks
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+A related patch by Lee Kindness targeting the ASUS Zenbook S14 UX5406AA
+accepts all buffer-returning values. This patch has a stricter case guard
+and only handles the RSOC DSTS case. It should work on both UX5406AA
+and UM3405GA.
 
-Mark
+Verified on a Zenbook 14 UM3405GA:
+- checkpatch.pl --strict passed with 0 errors, 0 warnings, 0 checks
+- make W=1 drivers/platform/asus/asus-wmi.o builds cleanly
+- by loading the patched module with modprobe,
+  charge_control_end_threshold shows up, and setting the charge limit does
+  take effect
+
+Diagnosis and an initial version of this patch were developed with
+the help of an AI coding assistant. I performed hardware testing and
+carefully reviewed the code. This writeup is entirely human written by me.
+
+Link: https://lore.kernel.org/all/20261129174213.26021-1-lee@leekindness.com/
+Signed-off-by: Zhongzhe Fan <markfan@andrew.cmu.edu>
+---
+ drivers/platform/asus/asus-wmi.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
+index 4474a00fa..da5258af9 100644
+--- a/drivers/platform/asus/asus-wmi.c
++++ b/drivers/platform/asus/asus-wmi.c
+@@ -395,6 +395,12 @@ static int asus_wmi_evaluate_method3(u32 method_id,
+ 	obj = (union acpi_object *)output.pointer;
+ 	if (obj && obj->type == ACPI_TYPE_INTEGER)
+ 		tmp = (u32) obj->integer.value;
++	else if (method_id == ASUS_WMI_METHODID_DSTS &&
++		 arg0 == ASUS_WMI_DEVID_RSOC &&
++		 obj && obj->type == ACPI_TYPE_BUFFER) {
++		if (obj->buffer.length >= sizeof(tmp))
++			memcpy(&tmp, obj->buffer.pointer, sizeof(tmp));
++	}
+ 
+ 	pr_debug("Result: 0x%08x\n", tmp);
+ 	if (retval)
+
+base-commit: 08682ae9f796869bd78bb579e5b56d05ff2aca34
+-- 
+2.56.1
+
