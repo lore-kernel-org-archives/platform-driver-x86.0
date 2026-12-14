@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.61
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797269539;
-	b=jyjui+mPCUFuHs3m097xtK+cVECeV/xGRqXmmV7h6XQ+MndO5mFpPPObk88dzDkMxHFM
-	 b6xen1Z+UvXrdnIC+oAj8pt+kWtIbQYlliA1Qj5SM+SsQCjhB7RVyMgB4CJaJwJS0ISWu
-	 40FqYD5RrX78mk83c2rBDtHH3w/C7miFe+vlrJmnHpiX1RTlNMxOglQlBHDEMi/pZvrDP
-	 5pR9fXwXibor76n5k2SF5GeiVV7SHdBLey+y9gOeIjQoVBTWfhsg9/zahkbyKxFldLZ7C
-	 n8OwtuAukjnj2eAqdgKlCzLzvCjBwcBMhrAEEyhh0BuzfHCb5I7JC4AaPVxDcBLNNHQ==
+	t=1797269544;
+	b=dN0ENFxeA04M4vUVZlmRTUbis7E5gHaFrFMeGHQNgfHW3J5lFcRqjJQcW8oDFfDADpAU
+	 XisZL6gw5FNy4jzMkgoq+e21zZ0oVHLw5hLzdDIcBB8V/Nhe84D0onuoczwZBwPr/inux
+	 q2LCGu2N4psKSmsoQgUlYFDqnsKU95twp1nzoAlJge/G8Yp6PRjZRqNt0g127t4HWRFp0
+	 LiPD/5eEFJJWvzOO60QefIGzxZ4kckLnXstna9fmdBPUYKQCe2PwGmg+nGgTKLKWY6oiw
+	 bz2JQwoscHlh2sOQrSoTMMFtcDR4nS7LBlNzFWAi0cIE3VXZxg+Sr5VReA49xeKSaDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269544;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=m2Sn0/XQEFYfQdu/uXw06yKaDCNu2xmOTHih8AGcuQ0=;
-	b=oLqvx/Aq5SWpS7A64NdNG+lOcqIwO0Jsf4fAJjw3WDZgzjleWoqMMZfMowKdU0s9gokd
-	 WTcse8sUTpbwQuIuulJDv3nta5lcK6BgP6BdNJ47gRNmJ5aQPxlu2y/zU/pw3hWBG6jQw
-	 Rgj8VRWx+Z970Hh+IwDAl9tddvMV7ZWGjC66+8Gd1KSrMxFr02OAq0263E7c/LSiK++4D
-	 T2sKzK9Yn159B1I4PprdB9bQP5xUhDxYZem+jD0qfK8+Tr/69lPEUKbSaVWshrtIfzFl1
-	 reY7RuOVPkt6ea9NrmuuCL4N1+reXZHRLC1xm3+zoWOJ3VO96oCkORjt2ykVbPnFidA==
+	bh=6J8M5n+xHtAM7iZQ+U9jQqEjYrTrfd4JQQEXB6lZwOk=;
+	b=tprAJ94SO1+sZTPm2399AumQ90k8+ik3eAqkHcubc0JzWNGHeCvVDjYs3aY+SdDF5rtI
+	 Q9VB5aQuozwV1glPjwWmPH9E8AGr+8mFMT8D4HkevZpZ9b289EMTW4e/o4+zSsHTL6iIc
+	 Mh8th7Z1hqTHqoGmbbEN70V4La4OXcr2jL5dgeGlFKAoB/OA8JgLaH/D+5QPd/oaG+jak
+	 I2oplEpO3d+fETYPH/IuzCoXVWhR3trJMf16vrbN/vD0fON/7h3X32hXKdR4wlCqFkIAe
+	 zq/U5ma7J4dx3/5BY1gGxX4RuKgxlpHKICOeKh9JsPeh+SZZbCCLUaRLOHgsHD/SYkA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Yk5kUztt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.45
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010045.outbound.protection.outlook.com [52.101.46.45])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DF31NV2s;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.61
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013061.outbound.protection.outlook.com [40.107.201.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7C5606A336
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 17:32:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C7C5606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91807606A327
+	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 17:32:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91807606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Yk5kUztt
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DF31NV2s
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=haUlGEj3OuaKhnw/l+icLB4XpO45UQdVOSUum+cfk1waeyygfNPPac2VOKpBZEv6LZq3Xka3vDNw6h6e1N/J+R9RZYtnNWKpM/yZ/p1YdtzaQs2EsG406xdMwIr8Nssbp/kWlGZhYGV5cmw8d69SnyXFZYY+urnstozc/oHQ8VZbDp5tf46VrJVAdpsvooeUb+eeM8RE6JEPJk1H9Li6NtgrWJwJcmWOX34mOJJZgKU+qAxPBvg/JQsv6ucy55DrNRuoO5E9SXSsXYjYHFOpr1nftOk4qu6+Zy9cKryzxFiYWvh0X1OkuDNn3/1WSKSF2NJmlZ3IA0YufrFEslMKBw==
+ b=C9A7Qq+Rb1H1Az6i5/Ch3BTjXyVKXU4jrExL0SukKqC4NFEl77oo8Y2re6GSZ4s24fP/9U2LZk4G7m+9I6j6IbwmVg/silITcAGT5+6oZnLV6neLb8gzWvoQBHnKT3yMejkCQvRKHk7TM2Um4txEkF/NVWLRHShxx9P1gFNlJtkonYnkoahBEhoeldIfHN25zR1XTCQgm/sN6K+JJw6rjT6UDqcju+ITCPg9vKbh0UT4KyrFycx3qoo9kYdUIn050LPxLpJBdb6CfAonvvViLV4bYD2GyToCGfZQR+EQzy/Zy27MikHBqcLQNs0ej7NTWMmxSAGK2o8TQIw2bzukrg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=m2Sn0/XQEFYfQdu/uXw06yKaDCNu2xmOTHih8AGcuQ0=;
- b=I0JhKKPKJA+MuTiCOInM7EmJccaHMy1xmYt/Z0DOaaTEh5X8VlTl73EIkOrlmh3tKDsr5Unelw0nURF0+V6JCThIdzOWg/2QoW4QY18FAXg5sZj31Fb56W9K0/VH2ZvGd3tn1ldjq/d6LiO2MNewdGkC/rFPzaxovVoc5Xiu7ta422IGtHljNp+I+6GgcKfXP+HjdqhN/1tYSkCnDgMi8U9d9XLthR4snOb/XrkyOOqj5O5KLK+5n/ONSUmxYjirx802YzUNGF33/H2GnPHvERY0prDJKuNpv+KF0HG3o2zU4gFwUiQOrlBfUkCAObzyUQuXHhKQ/ujthS5qgYh73Q==
+ bh=6J8M5n+xHtAM7iZQ+U9jQqEjYrTrfd4JQQEXB6lZwOk=;
+ b=fnnojM8ZvUeHRQTVEhmAf2HwxxDViOFBdauvnhLu5goS70Rnh3kgzDTuFYnDSAqZPc4lIH7nnMvq1f4CC5tYFnRyg/QbBGEZxIgVpt+YfsRnu1KYUOIeiJgfVLtvlBc0XaNzLBbM4wp565lJ4eQabkGvkEfiIObWmEeYW8fpguxU2RjY6BwYGzvee5QLPi4uuktoYgq6dA3hr7RG8ps97San9bVl0vTlu0V0IppvNe19L/BXI6AeK2V4qQp6QZ68kYQvfP4k5bnPYOpqfX7x9kwXlphCY5aDjkV9aCJneslPYX7vv+ZtKpn28CIq3udtAAWRy9tBPax89y4Ctf7FEA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=m2Sn0/XQEFYfQdu/uXw06yKaDCNu2xmOTHih8AGcuQ0=;
- b=Yk5kUzttvsQlmvFZf8xfMFpVxKiH8BuBisCK8w3zGejtKPqqwYW97WK3zIFn5CngOEp4CuP9fygN4gQWh3hHfPLGByL9CTaTBKj/ScuMviIR/T0ezCRymZSlbD+mZ0ntdAiSkZKIPQCEcm/EybSGfH9zCu5DWyHFccY+wUr+wOA=
-Received: from BL3PEPF0000021C.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:20f:fc04::639) by CH3PR12MB8187.namprd12.prod.outlook.com
- (2603:10b6:610:125::5) with Microsoft SMTP Server (version=TLS1_2,
+ bh=6J8M5n+xHtAM7iZQ+U9jQqEjYrTrfd4JQQEXB6lZwOk=;
+ b=DF31NV2sKV98oAmz9vew/nDIg8G5DZ0Di6ATwY0GfXt/rpsSoRrqbz1twlXlUGJMb4gnowZS+hy9U7Lr6aCsmS8aILs3hjUKKmmsbxouQR6v6nr2bhzMK35Yae9S2WMmZ9T5dFt+KpFx3zde6ItmXjtE6HdkuBaC8g7TGHnvstg=
+Received: from BN9PR03CA0070.namprd03.prod.outlook.com (2603:10b6:408:fc::15)
+ by DS0PR12MB7927.namprd12.prod.outlook.com (2603:10b6:8:147::11) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 17:32:14 +0000
-Received: from IA0PEPF00000042.namprd04.prod.outlook.com
- (2603:10b6:20f:fc04::1a4) by BL3PEPF0000021C.outlook.office365.com
- (2603:10b6:20f:fc04::639) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
- 14 Dec 2026 17:32:12 +0000
+ 2026 17:32:15 +0000
+Received: from IA0PEPF00000040.namprd04.prod.outlook.com
+ (2603:10b6:408:fc:cafe::9d) by BN9PR03CA0070.outlook.office365.com
+ (2603:10b6:408:fc::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Mon, 14
+ Dec 2026 17:32:15 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,21 +80,21 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
 Received: from satlexmb10.amd.com (165.204.84.17) by
- IA0PEPF00000042.mail.protection.outlook.com (10.167.249.164) with Microsoft
+ IA0PEPF00000040.mail.protection.outlook.com (10.167.249.168) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 17:32:11 +0000
+ 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 17:32:14 +0000
 Received: from airavat.amd.com (10.180.168.240) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 11:32:08 -0600
+ 2026 11:32:11 -0600
 From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 To: <hansg@kernel.org>, <ilpo.jarvinen@linux.intel.com>, <W_Armin@gmx.de>
 CC: <platform-driver-x86@vger.kernel.org>, <mario.limonciello@amd.com>,
 	<mpearson-lenovo@squebb.ca>, <prasanth.ksr@dell.com>,
 	<Dell.Client.Kernel@dell.com>, Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Subject: [PATCH v3 1/5] Documentation/ABI: sysfs-class-firmware-attributes: Allow write-only current_value
-Date: Mon, 14 Dec 2026 23:01:40 +0530
-Message-ID: <20261214173144.1762957-2-Shyam-sundar.S-k@amd.com>
+Subject: [PATCH v3 2/5] platform/x86/amd/wmi: Add AMD Overclocking (AOD) WMI driver
+Date: Mon, 14 Dec 2026 23:01:41 +0530
+Message-ID: <20261214173144.1762957-3-Shyam-sundar.S-k@amd.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214173144.1762957-1-Shyam-sundar.S-k@amd.com>
 References: <20261214173144.1762957-1-Shyam-sundar.S-k@amd.com>
@@ -113,57 +113,952 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
  (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF00000042:EE_|CH3PR12MB8187:EE_
-X-MS-Office365-Filtering-Correlation-Id: 16dd9359-9897-4bb4-5cdd-08df5a082faa
+X-MS-TrafficTypeDiagnostic: IA0PEPF00000040:EE_|DS0PR12MB7927:EE_
+X-MS-Office365-Filtering-Correlation-Id: ad2da17e-75da-45a8-b6ce-08df5a0831ad
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|22082099003|18002099003|10067099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|11063799006|56012099006;
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|22082099003|18002099003|10067099003|261026121527099003|261026140227099003|261022105027099003|261022113327099003|261022115727099003|261026130827099003|261021121427099003|261021135927099003|261021123027099003|261021130227099003|261028144727099003|261022075727099003|261021133027099003|261102123227099003|261026135527099003|261009223027099003|6133799003|11063799006|56012099006|5023799004|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	/r0UT58uZd2Bkz8Uv3OlfywMXEwxyf0wMOdRxVKN/pWBA/ehbg7w1D2TAK/IXNbuFKEaGjXFqer+tXVkTYDbfGTR+3Lwaj4iy5r8znUeoQqExlGNDNVHi9WzW6+k//9uU/8sjKDXeHtAE1CiUvzdUxsZC6qklhI7Vl0HTdfwEqyotkW/cXVmbAm7Te9FGT8ZMJhhnrrnHogXajpeBH1eggn1ssDaf2enOTg+DzsSwvDzfyH8dH8sMBPGoGNbuQudgQ/FfmMB6SntOjvEHE9HWTv9tcIqrp5wkZrySxI5yaKMv5jst2QwIiIsJjHgo3mEOU56r1xpLuCfZqB5/Os8D/jKnOwMBN+1UIls2IP6hVndgjtleGbzrnfK/jkdm0X5UmJJXGlBxsEDESyyRTOhYuFwV2GAQ+9Ub90ztp4BMRNix+W2DnMnjCEaKsmKBsQNvjNoYwxWhHitMBz7qcbbpJj2TFT0mj5IubXxgUIq7NqUxxYeP3XSoIRFkGCM1mAz8/UzGkFAvX6ERD2JvcqRtxxb9679lIB9V0T5Dh0PSmcPvtRKakuoI3VR1mSp/OM1ZFy+YXM6t5NTAyBV1yGYwZF00xu253LxFupnDdKoElHlb1JVJ7Mpoc7Y5ITilN032Qm4yO4OGh3Stb0YqvqAzrJjorcxBx+aopaffIS0WgMgBD0UpuRyCWT9napQow48l8jss9TGX8blp5zH2wrnEg==
+	aJMa3MZs6fT4If0XkiAHrwxL1zq3fw+7srvIVUsRm/Ua35FezHJEZ6NXWGHMqnj2tlafWllt37bHZrB5F99jb17CBQRrDBTUFn3BaOdhUjXg9TICvzFUgcMYLBgTx/bQi14u8Dua6KAGn2dqpwijUlWzbWTcNwTB6m2K6Gvov2AfOUEGcbB7M43zr1lm1gIguhf+h/KFahs2oWcqtVWsW05GVY1juf1yGTR5u0lmVoQOf/4gedVcrT4Ts/XETMpy1eW9EEcBfjYFktU+AyWaSiHYLOtVqyREL9QhfyoBmd3nSCfbK92GlfNYjiMLBldz0mWfzfSUSIkNA6WLki2maEDI0zpa/9sscMtnd7Q1cA79Bn+6itypbvvzdJxD/kl9iM5PMu+7+B+EP5yqkySi7CLu5oTL+QZM2FK7RavtePzlu+WobwwXMV4m2CARPF7cxM9yjCeardSrlKe6qGlCXsz3EsarUjjRsJUhU94A521UGW1lul0BHNooPKtkqU8VHo34vLLB07axyIxyQzwL4HsZ155TNpNgOyw96UWJM0Yd9W2aJBR0cuc+ATXnYW1IHX4qHQ4Z9AuU9tk3d2Ic06g6cIseKLXtdAEUiL5OcEG5dnr9Mxp6ZbtIwngY6uJU0oQbXubZ6LF3lAWihylCkJAcxXsbMYIz8rxtVhdgg9tmP/H3z/bmi8Bad7u2+psGxPUcpSWfuKJ1g3LNbdWB6g==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022113327099003)(261022115727099003)(261026130827099003)(261021121427099003)(261021135927099003)(261021123027099003)(261021130227099003)(261028144727099003)(261022075727099003)(261021133027099003)(261102123227099003)(261026135527099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(5023799004)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	9Mvg2Axa5a6iRe1UE/F6jYc/Of+UUexObYe9opyQLA9KRglmiTE94lTUF7KioWfQP/QkQaRbh97YTcCmik1FkGJTzP+W/Jd3XSDNm96Cl/qk4TNqaWhhMxrUQrZuoJQv9umXg+9+nHGDOTJ71gDnapSPTEcrmCdC3p6OLNDq/ieJWB2NTa9Jdr84VHuT8mWdo6poM7A2M6G6FUaDahGwd2PKvUd4x5Y+jjHzHCG9Ml1vDxZ93UX5Mojb7OkBxqEeFuKPueZYI4i2GEJ2UuADQPI3GsB1yrKo1yW+jwb7NyBINFWdVLgofCgq+k1xUcDp6mUKhudOZ2IVwpg2nYfXWczk2wdAYtSSSb6/HJCPkJjLvZ7fc5na0telE74NEugKZ1BB8hQLnVWQtu0gkjcqat6X96o9ZDdhSqASHTLygPcAk3XJ4ld4NhHc8V0lR1Pe
+	NJPWqSeOpZ0Jy4nx5pxCrXB2iWGKj/1bDuUbEstyGoqlZoD6wZqgoWWhr7es/aLA5wqdGzABya5VyQI8Ic/5tJT66jF62XclvMdJcn0H9VKXMmigl/Zzku0vjl1slRifghPmmuFWJeKPm/6yRnrBYOtrD1nlQmkIu0A1Fd5U4dU4JP1OYL5T1gKazaHo7d9nWcFwZzAF9BXJDOlAUUJCqxztjV62oefFuYKOYk5buV8/1NjUitLD3xgUA0Aks32/M6wG86c32vk5SRPfmjcdtY+hdvpsyAPdMjWg/aUxx9ob4oi7SQPFYNtQqdbzi3RRCn78ghMD5VV2S/KhHF7CnB+h7solONBLFW2EGbdh3/pgm7eH7qe6QqrdqBb69HDdSzLcuX1mAzJIly4covbXHjYv56+ZxFk+fL50tbxVah2hfWgG8q8wcLChkFm3wVlE
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:32:11.5475
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:32:14.9153
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 16dd9359-9897-4bb4-5cdd-08df5a082faa
+X-MS-Exchange-CrossTenant-Network-Message-Id: ad2da17e-75da-45a8-b6ce-08df5a0831ad
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	IA0PEPF00000042.namprd04.prod.outlook.com
+	IA0PEPF00000040.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8187
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7927
 
-Some firmware stores a new value for a setting but does not report the
-active value back. For such attributes, current_value cannot be read.
+AMD Ryzen platforms implement the AMD Overclocking (AOD) interface in the
+platform firmware and expose it through a WMI device. The interface is
+command based: the firmware lists the commands it supports, and for each
+command the supported range or list of values can be queried and a new
+value can be applied. On Windows, this interface is used by AMD Ryzen
+Master.
 
-Document that current_value can be write-only in this case. The AMD
-Overclocking (AOD) WMI driver added later in this series needs this for
-the PPT, TDC and EDC limits.
+Add a driver for this WMI device. The settings are firmware setup options
+that apply on the next boot, so they are exposed through the firmware
+attributes class in /sys/class/firmware-attributes/amd-wmi-aod/, like
+other drivers do for BIOS settings. As a start, the following settings
+are supported:
+ - PPT, TDC and EDC limits (write-only) along with their supported range
+   and step size
+ - SMT enable
+ - current memory clock (read-only)
+
+The firmware stores new values in its setup variables and applies them
+on the next reboot. It does not report the active PPT, TDC and EDC
+limits, so their current_value is write-only.
+
+During probe, the driver calls the Init() method, which the firmware
+expects before any other method, and reads the list of supported
+commands. A setting is only created if the firmware lists the matching
+command, and the property flag of each command is used to pick between
+range and discrete value checks.
+
+The firmware supports many more commands, more settings can be added
+later as needed.
 
 Signed-off-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 ---
- Documentation/ABI/testing/sysfs-class-firmware-attributes | 3 +++
- 1 file changed, 3 insertions(+)
+ MAINTAINERS                           |   6 +
+ drivers/platform/x86/amd/Kconfig      |   1 +
+ drivers/platform/x86/amd/Makefile     |   1 +
+ drivers/platform/x86/amd/wmi/Kconfig  |  21 +
+ drivers/platform/x86/amd/wmi/Makefile |   8 +
+ drivers/platform/x86/amd/wmi/aod.c    | 793 ++++++++++++++++++++++++++
+ 6 files changed, 830 insertions(+)
+ create mode 100644 drivers/platform/x86/amd/wmi/Kconfig
+ create mode 100644 drivers/platform/x86/amd/wmi/Makefile
+ create mode 100644 drivers/platform/x86/amd/wmi/aod.c
 
-diff --git a/Documentation/ABI/testing/sysfs-class-firmware-attributes b/Documentation/ABI/testing/sysfs-class-firmware-attributes
-index 40e35fe97a7d..eb7838f26bd6 100644
---- a/Documentation/ABI/testing/sysfs-class-firmware-attributes
-+++ b/Documentation/ABI/testing/sysfs-class-firmware-attributes
-@@ -36,6 +36,9 @@ Description:
- 				This file can also be written to in order to update the value of a
- 				<attr>
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 7f2897d6ec30..cbf2bda8fa8c 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1364,6 +1364,12 @@ F:	drivers/spi/spi-amd-pci.c
+ F:	drivers/spi/spi-amd.c
+ F:	drivers/spi/spi-amd.h
  
-+				If the firmware does not report the active value of an <attr>,
-+				this file can be write-only.
++AMD WMI AOD DRIVER
++M:	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
++L:	platform-driver-x86@vger.kernel.org
++S:	Supported
++F:	drivers/platform/x86/amd/wmi/
 +
- 				This attribute is mandatory.
+ AMD XDNA DRIVER
+ M:	Min Ma <mamin506@gmail.com>
+ M:	Lizhi Hou <lizhi.hou@amd.com>
+diff --git a/drivers/platform/x86/amd/Kconfig b/drivers/platform/x86/amd/Kconfig
+index a1a74ef6c859..8f51901f98ca 100644
+--- a/drivers/platform/x86/amd/Kconfig
++++ b/drivers/platform/x86/amd/Kconfig
+@@ -7,6 +7,7 @@ source "drivers/platform/x86/amd/hsmp/Kconfig"
+ source "drivers/platform/x86/amd/pmf/Kconfig"
+ source "drivers/platform/x86/amd/pmc/Kconfig"
+ source "drivers/platform/x86/amd/hfi/Kconfig"
++source "drivers/platform/x86/amd/wmi/Kconfig"
  
- 		default_value:
+ config AMD_3D_VCACHE
+ 	tristate "AMD 3D V-Cache Performance Optimizer Driver"
+diff --git a/drivers/platform/x86/amd/Makefile b/drivers/platform/x86/amd/Makefile
+index 2f467dbbfc8a..a3415f83cf03 100644
+--- a/drivers/platform/x86/amd/Makefile
++++ b/drivers/platform/x86/amd/Makefile
+@@ -13,3 +13,4 @@ obj-$(CONFIG_AMD_WBRF)		+= wbrf.o
+ obj-$(CONFIG_AMD_HALO_LED)	+= amd_halo_led.o
+ obj-$(CONFIG_AMD_ISP_PLATFORM)	+= amd_isp4.o
+ obj-$(CONFIG_AMD_HFI)		+= hfi/
++obj-y				+= wmi/
+diff --git a/drivers/platform/x86/amd/wmi/Kconfig b/drivers/platform/x86/amd/wmi/Kconfig
+new file mode 100644
+index 000000000000..0fb6fdc7dad4
+--- /dev/null
++++ b/drivers/platform/x86/amd/wmi/Kconfig
+@@ -0,0 +1,21 @@
++# SPDX-License-Identifier: GPL-2.0-only
++#
++# AMD WMI drivers
++#
++
++config AMD_WMI_AOD
++	tristate "AMD Overclocking (AOD) WMI driver"
++	depends on ACPI_WMI
++	select FW_ATTR_CLASS
++	help
++	  This driver adds support for the AMD Overclocking (AOD) WMI
++	  interface found on AMD Ryzen platforms. It allows to change the
++	  PPT, TDC and EDC limits and the SMT setting of the firmware, and
++	  to read the current memory clock through the firmware attributes
++	  class.
++
++	  Changing these settings can make the system unstable or damage
++	  the hardware. If unsure, say N.
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called amd-wmi-aod.
+diff --git a/drivers/platform/x86/amd/wmi/Makefile b/drivers/platform/x86/amd/wmi/Makefile
+new file mode 100644
+index 000000000000..4848193aff88
+--- /dev/null
++++ b/drivers/platform/x86/amd/wmi/Makefile
+@@ -0,0 +1,8 @@
++# SPDX-License-Identifier: GPL-2.0
++#
++# Makefile for linux/drivers/platform/x86/amd/wmi
++# AMD WMI drivers
++#
++
++obj-$(CONFIG_AMD_WMI_AOD)	+= amd-wmi-aod.o
++amd-wmi-aod-y			:= aod.o
+diff --git a/drivers/platform/x86/amd/wmi/aod.c b/drivers/platform/x86/amd/wmi/aod.c
+new file mode 100644
+index 000000000000..251896bb7429
+--- /dev/null
++++ b/drivers/platform/x86/amd/wmi/aod.c
+@@ -0,0 +1,793 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * AMD Overclocking (AOD) WMI driver
++ *
++ * Copyright (c) 2026, Advanced Micro Devices, Inc.
++ * All Rights Reserved.
++ *
++ * Author: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
++ */
++
++#include <linux/align.h>
++#include <linux/cleanup.h>
++#include <linux/compiler_attributes.h>
++#include <linux/container_of.h>
++#include <linux/dev_printk.h>
++#include <linux/device.h>
++#include <linux/device/devres.h>
++#include <linux/err.h>
++#include <linux/errno.h>
++#include <linux/firmware_attributes.h>
++#include <linux/gfp_types.h>
++#include <linux/kdev_t.h>
++#include <linux/kobject.h>
++#include <linux/kstrtox.h>
++#include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++#include <linux/sysfs.h>
++#include <linux/types.h>
++#include <linux/units.h>
++#include <linux/wmi.h>
++
++#include <linux/byteorder/generic.h>
++
++#define DRIVER_NAME			"amd-wmi-aod"
++#define AMD_AOD_WMI_GUID		"95F20B61-3D44-41F8-87E1-03CBF94C4E8F"
++
++/* WMI method IDs */
++#define AOD_QUERY_VERSION		1
++#define AOD_INIT			2
++#define AOD_GET_OBJECT_ID		3
++#define AOD_GET_DVALUES			4
++#define AOD_RUN_COMMAND			5
++#define AOD_GET_MINMAX_STEPPING		6
++#define AOD_GET_DIMM_SPD_DATA		7
++#define AOD_GET_OBJECT_ID2		8
++#define AOD_GET_RMP_DATA		9
++#define AOD_GET_OPP_TABLE		10
++#define AOD_GET_OPP_DATA		11
++
++#define AOD_MAX_OID_COUNT		64
++#define AOD_OID_STRING_LEN		64
++#define AOD_DVALUES_COUNT		100
++
++/* Property flag of a command: discrete values or a linear range */
++#define AOD_PROPERTY_LINEAR		1
++
++/* WMI strings are aligned on a 2-byte boundary inside WMI buffers */
++#define AOD_WMI_STRING_ALIGN		2
++
++/*
++ * GetObjectID/GetObjectID2 result: the length, followed by the ID and the
++ * property arrays, followed by AOD_MAX_OID_COUNT WMI strings.
++ *
++ * The MOF defines fixed-size arrays for all results, so shorter buffers
++ * are rejected.
++ */
++struct amd_aod_oid_result {
++	__le32 length;
++	__le32 id[AOD_MAX_OID_COUNT];
++	__le32 property[AOD_MAX_OID_COUNT];
++} __packed;
++
++struct amd_aod_dvalues_result {
++	__le32 id;
++	__le32 current_value;
++	__le32 length;
++	__le32 dvalues[AOD_DVALUES_COUNT];
++} __packed;
++
++struct amd_aod_minmax_result {
++	__le32 id;
++	__le32 current_value;
++	__le32 min;
++	__le32 max;
++	__le32 stepping;
++} __packed;
++
++/* Start of the RunCommand result buffer */
++struct amd_aod_run_command_result {
++	__le16 smi_cmd;
++	__le32 smi_status;
++} __packed;
++
++/* Command list returned by GetObjectID/GetObjectID2 */
++struct amd_aod_oid_package {
++	u32 length;
++	u32 id[AOD_MAX_OID_COUNT];
++	u32 property[AOD_MAX_OID_COUNT];
++	char id_string[AOD_MAX_OID_COUNT][AOD_OID_STRING_LEN];
++};
++
++enum amd_aod_cmd {
++	AOD_CMD_MEM_CLOCK	= 0x00020001,
++	AOD_CMD_SMT_ENABLE	= 0x00020026,
++	AOD_CMD_PPT_LIMIT	= 0x00050001,
++	AOD_CMD_TDC_LIMIT	= 0x00050002,
++	AOD_CMD_EDC_LIMIT	= 0x00050003,
++};
++
++enum amd_aod_setting {
++	AOD_SETTING_PPT,
++	AOD_SETTING_TDC,
++	AOD_SETTING_EDC,
++	AOD_SETTING_MEM_CLOCK,
++	AOD_SETTING_SMT,
++	AOD_SETTING_MAX,
++};
++
++/*
++ * The Getdvalues and GetMinMaxSteppingValues results are kept here instead
++ * of on the stack because of their size. Like all WMI calls they are
++ * protected by the lock.
++ */
++struct amd_aod_data {
++	struct wmi_device *wdev;
++	u32 version;
++	struct mutex lock;	/* Serializes WMI calls and protects the fields below */
++	struct amd_aod_dvalues_result dvalues;
++	struct amd_aod_minmax_result minmax;
++	bool supported[AOD_SETTING_MAX];
++	bool linear[AOD_SETTING_MAX];
++	struct device *class_dev;
++	struct kset *attr_kset;
++	struct amd_aod_fw_setting *fw_settings[AOD_SETTING_MAX];
++};
++
++/* A setting exposed as a firmware attribute */
++struct amd_aod_fw_setting {
++	struct kobject kobj;
++	struct amd_aod_data *data;
++	enum amd_aod_setting setting;
++};
++
++#define to_amd_aod_fw_setting(_kobj)	container_of(_kobj, struct amd_aod_fw_setting, kobj)
++
++/* Attribute name, description and sysfs units per firmware unit */
++static const struct {
++	const char *name;
++	const char *display_name;
++	u32 scale;
++} amd_aod_setting_info[AOD_SETTING_MAX] = {
++	[AOD_SETTING_PPT] = { "ppt_limit", "PPT limit (uW)", MICROWATT_PER_MILLIWATT },
++	[AOD_SETTING_TDC] = { "tdc_limit", "TDC limit (mA)", 1 },
++	[AOD_SETTING_EDC] = { "edc_limit", "EDC limit (mA)", 1 },
++	[AOD_SETTING_MEM_CLOCK] = { "mem_clock", "Memory clock (MHz)", 1 },
++	[AOD_SETTING_SMT] = { "smt_enable", "SMT enable", 1 },
++};
++
++static const enum amd_aod_cmd amd_aod_setting_cmd[AOD_SETTING_MAX] = {
++	[AOD_SETTING_PPT] = AOD_CMD_PPT_LIMIT,
++	[AOD_SETTING_TDC] = AOD_CMD_TDC_LIMIT,
++	[AOD_SETTING_EDC] = AOD_CMD_EDC_LIMIT,
++	[AOD_SETTING_MEM_CLOCK] = AOD_CMD_MEM_CLOCK,
++	[AOD_SETTING_SMT] = AOD_CMD_SMT_ENABLE,
++};
++
++static bool amd_aod_is_limit(enum amd_aod_setting setting)
++{
++	switch (setting) {
++	case AOD_SETTING_PPT:
++	case AOD_SETTING_TDC:
++	case AOD_SETTING_EDC:
++		return true;
++	default:
++		return false;
++	}
++}
++
++/*
++ * The firmware reads the input buffer even for methods that take no
++ * arguments, so a dummy 32-bit argument is passed to those methods.
++ */
++static int amd_aod_call(struct amd_aod_data *data, u32 method_id, u32 arg,
++			struct wmi_buffer *out, size_t min_size)
++{
++	__le32 in_arg = cpu_to_le32(arg);
++	const struct wmi_buffer in = {
++		.length = sizeof(in_arg),
++		.data = &in_arg,
++	};
++
++	return wmidev_invoke_method(data->wdev, 0, method_id, &in, out, min_size);
++}
++
++static int amd_aod_init(struct amd_aod_data *data)
++{
++	struct wmi_buffer out;
++	int ret;
++
++	ret = amd_aod_call(data, AOD_INIT, 0, &out, sizeof(u8));
++	if (ret)
++		return ret;
++
++	dev_dbg(&data->wdev->dev, "Init status: %u\n", *(u8 *)out.data);
++	kfree(out.data);
++
++	return 0;
++}
++
++static int amd_aod_query_version(struct amd_aod_data *data)
++{
++	struct wmi_buffer out;
++	int ret;
++
++	ret = amd_aod_call(data, AOD_QUERY_VERSION, 0, &out, sizeof(__le32));
++	if (ret)
++		return ret;
++
++	data->version = le32_to_cpup(out.data);
++	kfree(out.data);
++
++	return 0;
++}
++
++static void amd_aod_parse_object_id(const struct amd_aod_oid_result *res,
++				    struct amd_aod_oid_package *pkg)
++{
++	int i;
++
++	pkg->length = min(le32_to_cpu(res->length), AOD_MAX_OID_COUNT);
++	for (i = 0; i < AOD_MAX_OID_COUNT; i++) {
++		pkg->id[i] = le32_to_cpu(res->id[i]);
++		pkg->property[i] = le32_to_cpu(res->property[i]);
++	}
++}
++
++static int amd_aod_parse_names(const struct wmi_buffer *out, struct amd_aod_oid_package *pkg)
++{
++	const struct wmi_string *str;
++	size_t offset;
++	int ret, i;
++
++	offset = sizeof(struct amd_aod_oid_result);
++	for (i = 0; i < pkg->length; i++) {
++		offset = ALIGN(offset, AOD_WMI_STRING_ALIGN);
++		if (out->length < offset + sizeof(*str))
++			return -EPROTO;
++
++		str = out->data + offset;
++		offset += sizeof(*str) + le16_to_cpu(str->length);
++		if (out->length < offset)
++			return -EPROTO;
++
++		ret = wmi_string_to_utf8s(str, (u8 *)pkg->id_string[i],
++					  sizeof(pkg->id_string[i]));
++		if (ret < 0)
++			return ret;
++	}
++
++	return 0;
++}
++
++/*
++ * The command names are not used by the driver, but they are always parsed
++ * because firmware may signal errors by returning a truncated buffer.
++ */
++static int amd_aod_get_object_id(struct amd_aod_data *data, u32 method_id,
++				 struct amd_aod_oid_package *pkg)
++{
++	struct wmi_buffer out;
++	int ret;
++
++	ret = amd_aod_call(data, method_id, 0, &out, sizeof(struct amd_aod_oid_result));
++	if (ret)
++		return ret;
++
++	struct amd_aod_oid_result *res __free(kfree) = out.data;
++
++	amd_aod_parse_object_id(res, pkg);
++
++	return amd_aod_parse_names(&out, pkg);
++}
++
++static int amd_aod_get_dvalues(struct amd_aod_data *data, u32 cmd_id)
++{
++	struct wmi_buffer out;
++	int ret;
++
++	ret = amd_aod_call(data, AOD_GET_DVALUES, cmd_id, &out, sizeof(data->dvalues));
++	if (ret)
++		return ret;
++
++	memcpy(&data->dvalues, out.data, sizeof(data->dvalues));
++	kfree(out.data);
++
++	return 0;
++}
++
++static int amd_aod_get_minmax_stepping(struct amd_aod_data *data, u32 cmd_id)
++{
++	struct wmi_buffer out;
++	int ret;
++
++	ret = amd_aod_call(data, AOD_GET_MINMAX_STEPPING, cmd_id, &out, sizeof(data->minmax));
++	if (ret)
++		return ret;
++
++	memcpy(&data->minmax, out.data, sizeof(data->minmax));
++	kfree(out.data);
++
++	return 0;
++}
++
++static int amd_aod_run_command(struct amd_aod_data *data, u32 cmd_id, u32 value, u32 *status)
++{
++	__le32 args[2] = { cpu_to_le32(cmd_id), cpu_to_le32(value) };
++	const struct wmi_buffer in = {
++		.length = sizeof(args),
++		.data = args,
++	};
++	const struct amd_aod_run_command_result *res;
++	struct wmi_buffer out;
++	int ret;
++
++	ret = wmidev_invoke_method(data->wdev, 0, AOD_RUN_COMMAND, &in, &out, sizeof(*res));
++	if (ret)
++		return ret;
++
++	res = out.data;
++	*status = le32_to_cpu(res->smi_status);
++	kfree(out.data);
++
++	return 0;
++}
++
++static int amd_aod_set_value(struct amd_aod_data *data, u32 cmd_id, u32 value)
++{
++	u32 status;
++	int ret;
++
++	ret = amd_aod_run_command(data, cmd_id, value, &status);
++	if (ret)
++		return ret;
++
++	return status ? -EIO : 0;
++}
++
++/* Read the current value, using the method that matches the command property */
++static int amd_aod_get_current(struct amd_aod_data *data, enum amd_aod_setting setting,
++			       u64 *value)
++{
++	u32 cmd_id = amd_aod_setting_cmd[setting];
++	int ret;
++
++	if (data->linear[setting]) {
++		ret = amd_aod_get_minmax_stepping(data, cmd_id);
++		if (ret)
++			return ret;
++
++		if (le32_to_cpu(data->minmax.id) != cmd_id)
++			return -EPROTO;
++
++		*value = le32_to_cpu(data->minmax.current_value);
++		return 0;
++	}
++
++	ret = amd_aod_get_dvalues(data, cmd_id);
++	if (ret)
++		return ret;
++
++	if (le32_to_cpu(data->dvalues.id) != cmd_id)
++		return -EPROTO;
++
++	*value = le32_to_cpu(data->dvalues.current_value);
++
++	return 0;
++}
++
++/*
++ * Linear commands accept values within the min/max range in multiples of
++ * the step size, discrete commands only accept the values listed by the
++ * firmware.
++ */
++static int amd_aod_check_value(struct amd_aod_data *data, enum amd_aod_setting setting,
++			       u32 value)
++{
++	u32 cmd_id = amd_aod_setting_cmd[setting];
++	u32 min, max, step, count, i;
++	int ret;
++
++	if (data->linear[setting]) {
++		ret = amd_aod_get_minmax_stepping(data, cmd_id);
++		if (ret)
++			return ret;
++
++		min = le32_to_cpu(data->minmax.min);
++		max = le32_to_cpu(data->minmax.max);
++		step = le32_to_cpu(data->minmax.stepping);
++
++		if (value < min || value > max)
++			return -EINVAL;
++
++		if (step && (value - min) % step)
++			return -EINVAL;
++
++		return 0;
++	}
++
++	ret = amd_aod_get_dvalues(data, cmd_id);
++	if (ret)
++		return ret;
++
++	count = min(le32_to_cpu(data->dvalues.length), AOD_DVALUES_COUNT);
++	for (i = 0; i < count; i++) {
++		if (le32_to_cpu(data->dvalues.dvalues[i]) == value)
++			return 0;
++	}
++
++	return -EINVAL;
++}
++
++static int amd_aod_store(struct amd_aod_data *data, enum amd_aod_setting setting, u32 value)
++{
++	int ret;
++
++	guard(mutex)(&data->lock);
++
++	ret = amd_aod_check_value(data, setting, value);
++	if (ret)
++		return ret;
++
++	return amd_aod_set_value(data, amd_aod_setting_cmd[setting], value);
++}
++
++static ssize_t type_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
++{
++	enum amd_aod_setting setting = to_amd_aod_fw_setting(kobj)->setting;
++
++	return sysfs_emit(buf, "%s\n", amd_aod_is_limit(setting) ? "integer" : "enumeration");
++}
++
++static ssize_t display_name_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
++{
++	enum amd_aod_setting setting = to_amd_aod_fw_setting(kobj)->setting;
++
++	return sysfs_emit(buf, "%s\n", amd_aod_setting_info[setting].display_name);
++}
++
++static ssize_t current_value_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
++{
++	struct amd_aod_fw_setting *fw = to_amd_aod_fw_setting(kobj);
++	struct amd_aod_data *data = fw->data;
++	u64 value;
++	int ret;
++
++	guard(mutex)(&data->lock);
++
++	ret = amd_aod_get_current(data, fw->setting, &value);
++	if (ret)
++		return ret;
++
++	return sysfs_emit(buf, "%llu\n", value * amd_aod_setting_info[fw->setting].scale);
++}
++
++static ssize_t current_value_store(struct kobject *kobj, struct kobj_attribute *attr,
++				   const char *buf, size_t count)
++{
++	struct amd_aod_fw_setting *fw = to_amd_aod_fw_setting(kobj);
++	u32 scale = amd_aod_setting_info[fw->setting].scale;
++	bool enable;
++	u32 value;
++	int ret;
++
++	if (fw->setting == AOD_SETTING_SMT) {
++		ret = kstrtobool(buf, &enable);
++		value = enable;
++	} else {
++		ret = kstrtou32(buf, 10, &value);
++	}
++	if (ret)
++		return ret;
++
++	if (value % scale)
++		return -EINVAL;
++
++	ret = amd_aod_store(fw->data, fw->setting, value / scale);
++	if (ret)
++		return ret;
++
++	return count;
++}
++
++static ssize_t amd_aod_range_show(struct kobject *kobj, char *buf, int field)
++{
++	struct amd_aod_fw_setting *fw = to_amd_aod_fw_setting(kobj);
++	struct amd_aod_data *data = fw->data;
++	u64 value;
++	int ret;
++
++	guard(mutex)(&data->lock);
++
++	ret = amd_aod_get_minmax_stepping(data, amd_aod_setting_cmd[fw->setting]);
++	if (ret)
++		return ret;
++
++	switch (field) {
++	case 0:
++		value = le32_to_cpu(data->minmax.min);
++		break;
++	case 1:
++		value = le32_to_cpu(data->minmax.max);
++		break;
++	default:
++		value = le32_to_cpu(data->minmax.stepping);
++		break;
++	}
++
++	return sysfs_emit(buf, "%llu\n", value * amd_aod_setting_info[fw->setting].scale);
++}
++
++static ssize_t min_value_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
++{
++	return amd_aod_range_show(kobj, buf, 0);
++}
++
++static ssize_t max_value_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
++{
++	return amd_aod_range_show(kobj, buf, 1);
++}
++
++static ssize_t scalar_increment_show(struct kobject *kobj, struct kobj_attribute *attr,
++				     char *buf)
++{
++	return amd_aod_range_show(kobj, buf, 2);
++}
++
++static ssize_t possible_values_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
++{
++	struct amd_aod_fw_setting *fw = to_amd_aod_fw_setting(kobj);
++	struct amd_aod_data *data = fw->data;
++	u32 i, count;
++	int len = 0;
++	int ret;
++
++	guard(mutex)(&data->lock);
++
++	ret = amd_aod_get_dvalues(data, amd_aod_setting_cmd[fw->setting]);
++	if (ret)
++		return ret;
++
++	count = min(le32_to_cpu(data->dvalues.length), AOD_DVALUES_COUNT);
++	for (i = 0; i < count; i++)
++		len += sysfs_emit_at(buf, len, "%s%u", i ? ";" : "",
++				     le32_to_cpu(data->dvalues.dvalues[i]));
++	len += sysfs_emit_at(buf, len, "\n");
++
++	return len;
++}
++
++static struct kobj_attribute amd_aod_attr_type = __ATTR_RO(type);
++static struct kobj_attribute amd_aod_attr_display_name = __ATTR_RO(display_name);
++static struct kobj_attribute amd_aod_attr_current_value = __ATTR_RW_MODE(current_value, 0600);
++static struct kobj_attribute amd_aod_attr_min_value = __ATTR_RO(min_value);
++static struct kobj_attribute amd_aod_attr_max_value = __ATTR_RO(max_value);
++static struct kobj_attribute amd_aod_attr_scalar_increment = __ATTR_RO(scalar_increment);
++static struct kobj_attribute amd_aod_attr_possible_values = __ATTR_RO(possible_values);
++
++static struct attribute *amd_aod_fw_setting_attrs[] = {
++	&amd_aod_attr_type.attr,
++	&amd_aod_attr_display_name.attr,
++	&amd_aod_attr_current_value.attr,
++	&amd_aod_attr_min_value.attr,
++	&amd_aod_attr_max_value.attr,
++	&amd_aod_attr_scalar_increment.attr,
++	&amd_aod_attr_possible_values.attr,
++	NULL
++};
++
++/*
++ * The firmware does not report the active PPT, TDC and EDC limits, so
++ * their current_value can only be written. The memory clock is read-only.
++ */
++static umode_t amd_aod_fw_setting_is_visible(struct kobject *kobj, struct attribute *attr, int n)
++{
++	enum amd_aod_setting setting = to_amd_aod_fw_setting(kobj)->setting;
++	bool limit = amd_aod_is_limit(setting);
++
++	if (attr == &amd_aod_attr_current_value.attr) {
++		if (limit)
++			return 0200;
++		if (setting == AOD_SETTING_MEM_CLOCK)
++			return 0400;
++		return attr->mode;
++	}
++
++	if (attr == &amd_aod_attr_possible_values.attr)
++		return limit ? 0 : 0444;
++
++	if (attr == &amd_aod_attr_min_value.attr || attr == &amd_aod_attr_max_value.attr ||
++	    attr == &amd_aod_attr_scalar_increment.attr)
++		return limit ? 0444 : 0;
++
++	return attr->mode;
++}
++
++static const struct attribute_group amd_aod_fw_setting_group = {
++	.attrs = amd_aod_fw_setting_attrs,
++	.is_visible = amd_aod_fw_setting_is_visible,
++};
++__ATTRIBUTE_GROUPS(amd_aod_fw_setting);
++
++static void amd_aod_fw_setting_release(struct kobject *kobj)
++{
++	kfree(to_amd_aod_fw_setting(kobj));
++}
++
++static const struct kobj_type amd_aod_fw_setting_ktype = {
++	.release = amd_aod_fw_setting_release,
++	.sysfs_ops = &kobj_sysfs_ops,
++	.default_groups = amd_aod_fw_setting_groups,
++};
++
++static void amd_aod_fw_attr_remove(void *_data)
++{
++	struct amd_aod_data *data = _data;
++	int i;
++
++	for (i = 0; i < AOD_SETTING_MAX; i++) {
++		if (data->fw_settings[i])
++			kobject_put(&data->fw_settings[i]->kobj);
++	}
++
++	kset_unregister(data->attr_kset);
++	device_unregister(data->class_dev);
++}
++
++static int amd_aod_fw_attr_add_settings(struct amd_aod_data *data)
++{
++	struct amd_aod_fw_setting *fw;
++	int i, ret;
++
++	for (i = 0; i < AOD_SETTING_MAX; i++) {
++		if (!data->supported[i])
++			continue;
++
++		/* The limits are only supported as linear commands */
++		if (amd_aod_is_limit(i) && !data->linear[i])
++			continue;
++
++		fw = kzalloc_obj(*fw);
++		if (!fw)
++			return -ENOMEM;
++
++		fw->data = data;
++		fw->setting = i;
++		fw->kobj.kset = data->attr_kset;
++
++		ret = kobject_init_and_add(&fw->kobj, &amd_aod_fw_setting_ktype, NULL, "%s",
++					   amd_aod_setting_info[i].name);
++		if (ret) {
++			kobject_put(&fw->kobj);
++			return ret;
++		}
++
++		data->fw_settings[i] = fw;
++	}
++
++	return 0;
++}
++
++static int amd_aod_fw_attr_init(struct amd_aod_data *data)
++{
++	struct device *dev = &data->wdev->dev;
++	int ret;
++
++	data->class_dev = device_create(&firmware_attributes_class, NULL, MKDEV(0, 0), data,
++					"%s", DRIVER_NAME);
++	if (IS_ERR(data->class_dev))
++		return PTR_ERR(data->class_dev);
++
++	data->attr_kset = kset_create_and_add("attributes", NULL, &data->class_dev->kobj);
++	if (!data->attr_kset) {
++		device_unregister(data->class_dev);
++		return -ENOMEM;
++	}
++
++	ret = devm_add_action_or_reset(dev, amd_aod_fw_attr_remove, data);
++	if (ret)
++		return ret;
++
++	return amd_aod_fw_attr_add_settings(data);
++}
++
++static void amd_aod_scan_settings(struct amd_aod_data *data,
++				  const struct amd_aod_oid_package *pkg)
++{
++	int i, j;
++
++	for (i = 0; i < pkg->length; i++) {
++		for (j = 0; j < AOD_SETTING_MAX; j++) {
++			if (pkg->id[i] != amd_aod_setting_cmd[j])
++				continue;
++
++			data->supported[j] = true;
++			data->linear[j] = pkg->property[i] == AOD_PROPERTY_LINEAR;
++		}
++	}
++}
++
++static int amd_aod_detect_settings(struct amd_aod_data *data)
++{
++	struct amd_aod_oid_package *pkg __free(kfree) = kzalloc_obj(*pkg);
++	int ret;
++
++	if (!pkg)
++		return -ENOMEM;
++
++	ret = amd_aod_get_object_id(data, AOD_GET_OBJECT_ID, pkg);
++	if (ret)
++		return ret;
++
++	amd_aod_scan_settings(data, pkg);
++
++	/* GetObjectID2 might not be implemented by all firmware versions */
++	if (amd_aod_get_object_id(data, AOD_GET_OBJECT_ID2, pkg))
++		dev_dbg(&data->wdev->dev, "GetObjectID2 not available\n");
++	else
++		amd_aod_scan_settings(data, pkg);
++
++	return 0;
++}
++
++static int amd_aod_probe(struct wmi_device *wdev, const void *context)
++{
++	struct device *dev = &wdev->dev;
++	struct amd_aod_data *data;
++	int ret;
++
++	data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
++	if (!data)
++		return -ENOMEM;
++
++	data->wdev = wdev;
++
++	ret = devm_mutex_init(dev, &data->lock);
++	if (ret)
++		return ret;
++
++	dev_set_drvdata(dev, data);
++
++	/* The firmware expects Init() to be called before any other method */
++	ret = amd_aod_init(data);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to initialize the AOD interface\n");
++
++	/* Make sure that the firmware interface is functional */
++	ret = amd_aod_query_version(data);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to query AOD interface version\n");
++
++	ret = amd_aod_detect_settings(data);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to get the list of supported commands\n");
++
++	ret = amd_aod_fw_attr_init(data);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to create the firmware attributes\n");
++
++	return 0;
++}
++
++static const struct wmi_device_id amd_aod_id_table[] = {
++	{ AMD_AOD_WMI_GUID, NULL },
++	{ }
++};
++MODULE_DEVICE_TABLE(wmi, amd_aod_id_table);
++
++static struct wmi_driver amd_aod_driver = {
++	.driver = {
++		.name = DRIVER_NAME,
++		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
++	},
++	.id_table = amd_aod_id_table,
++	.probe = amd_aod_probe,
++	.no_singleton = true,
++};
++module_wmi_driver(amd_aod_driver);
++
++MODULE_DESCRIPTION("AMD Overclocking (AOD) WMI driver");
++MODULE_LICENSE("GPL");
 -- 
 2.34.1
 
