@@ -1,115 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246567;
-	b=k7YNqCRK5UkRoU+6w5Sj8VpGQ4UO52OeBvwW1Jatqcm1B65BzHsOaj47Nj35IcOg9HV5
-	 csbitQHhe6HH38dvCYqeoFWl3+ABSdEO/UaMu+TxUaCI0w3mc0NQVtxM7ksXQNTRyjeL0
-	 jKLUxseiCHNb1L1QI4pOYzUWpZr7VpmD+xB9KWzeHq+Pk7WVs0PKOqJoY+b/HZvk85ClW
-	 aBSGmq0442ish40fc0/PGGdVFuRpxeKedZvElbFSUtQgf3t5JBecKgM14TzAMN2g9wGgA
-	 Axg2o3TV9hSZlL/2KqTVDI3Bzamye3zo8SKgzsI/AOGhEtrSnrUIkEk1PqH7YoyakGw==
+	t=1797246596;
+	b=gu5a2QZrk7MQRYsyaL/d3N6CzFk7MTDgL7vNTHRwgKtDdjeaqqujW2aRRuRGJ4K/uznK
+	 XQr4r3tHWOKu7j6W21uGsl+8nmnooG+HVWm4hmGKc0U3S/hYecNoMs3tgQXQl47hddxaz
+	 AHiyEvW8Om7i/0twU4EjWO2lUqt9TxIlTSV6IjmFqrH6vcx0K6NsnG8eUkYP7Zxm1jNEA
+	 C32c2nkrZd16+TPtDvD6yVVtuf8uqVzsOFB9HhmuJ/U9IecOB+of6sS48sEfcSFBcYP36
+	 3lI7K13N4MSaEWBuq+BoJ0qmwF9tXWISnqwCSv/K2lwD02LnZGfAcCFV1+wCaMGKL3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246567;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:
-	 References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UnwV1bXGNlgty6OYom/Y6zdefsu+PJyvVQoOsiywT4w=;
-	b=HbS30nTVch+CiCZbB6WwhUwoTVh1t9CkeaPSs7Ev66jEQAYg6NgVUOdcswILaRulltGw
-	 CJ84mmmEp363la/68nPLVpBXhjFGRoMEbdLT7mkmegYtnTTGiJ9qNLsTGDUUKGa1eXB1d
-	 DLapKuHZFFQs/XRndubQLXqHGrPQm4sxWw2+eFqejSlOCX6U3JeWZeP7WjK4hbd6DY0G3
-	 VZoiTEYbFOp8GXYbCYzQzDPuEVZuWiJ0CCDmOlxpoYhIpjNXkOCa8xHwp8KNLlFzNybmT
-	 QdjxHUDChD24K92roTXn+jnUKio6dYRukgQxnEdsTr5/C4bZgSWCeUCKfJAIPSSOtOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246596;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=1R/DcKlCuHZAMkvafLNafH0uPBhSZV34YhpkYkBjYDA=;
+	b=WnUX1M1lLc9C10wDqKDMXcU5zICdmgZC4fDmFw8cy6brHtrRs/EETe80LtWN1vgR5Fsn
+	 4hkV7rHlBxQywWAxfquI0FhEZggWIPiWWvgqtjyJmmoFVn3aJeh1EAgUkeqXChYRogN4C
+	 nNR9ZVE2OJVhrlwf9Svseb2bANFNsAOTiII4zhMM9RvQWg2RZfYxxWPnLIpHU1BHgTjB6
+	 v6TFRZ24QXFEjGXtHtEWheer8b9pf6QJ4gSxQPcX8AQFEgb8z/pDC6wdm9xsb/2Vi3cAZ
+	 UVlpENTPhQqwHry08yoz6V4vdtmc9eTZTlbRlySkIQyNL4xzBAalwZIlDRcrcJkrYjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=vdwaa.nl;
-	spf=pass smtp.mailfrom=vdwaa.nl;
-	dkim=pass header.d=vdwaa.nl header.i=@vdwaa.nl header.a=rsa-sha256 header.s=fm2 header.b=ImmqY0jR;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0Qblblor;
-	arc=none smtp.remote-ip=103.168.172.148
-Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OdHJGFXu;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0515C606B0EE
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 11:09:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0515C606B0EE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=vdwaa.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vdwaa.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46211606B0C4
+	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 11:09:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46211606B0C4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vdwaa.nl header.i=@vdwaa.nl header.a=rsa-sha256 header.s=fm2 header.b=ImmqY0jR;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0Qblblor
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.phl.internal (Postfix) with ESMTP id ECFE4EC027B
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 06:09:22 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Mon, 14 Dec 2026 06:09:22 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vdwaa.nl; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797246562;
-	 x=1797332962; bh=UnwV1bXGNlgty6OYom/Y6zdefsu+PJyvVQoOsiywT4w=; b=
-	ImmqY0jRLpmm6K9VrDXXQ3XpZdGunsy0WmwW5yZgGb2oenqOSMUwdwZOBOuR4+ZF
-	KR2W2gOdAud+tVX6VwO7OULPlOqS9xz/2HZvS4kST2zf2Dj3mzv3/t267BP9Fp0L
-	4GT2xqSR8hAKibEk00xw6tTugzbEeD5CKyO1nVvkwIr1UHK8gZPL4cyNrVD106ft
-	l+9RF2J6R6EV5NSQfAdlyIL+2btlwiKORmu+D/ix/cuaUhpLBAYp6n9J12jNTTF5
-	xZJyOW4yXyTYMp2j1FahEHGlNxc2/wo7zDirRXOJ8B+trNo8uylLqQ4FhnkWpbEC
-	F5uboX2NyLf1VOqGrR/RmA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797246562; x=
-	1797332962; bh=UnwV1bXGNlgty6OYom/Y6zdefsu+PJyvVQoOsiywT4w=; b=0
-	QblblorDieBe7c8ejVgBO50ZhiWlh0WEJKvHF2VQj5I4JhvZdKDJx4gURNNZp2Y4
-	NxVqSytMZWZnIL40DFDtI9x806oSlXQWCQalz/ArTDyUDttk8Ha8e+Rj6EqQqwvz
-	eyJIfVMB4F4pvXkX4ia1LjtuzSuGcqT0mUSSWcwfEISJvDkifPYqd5Ttk9TLbpcl
-	7tVw8q/IFR/1RxGnGMsSbNEPwGDgkdWyfFR4BszmDbokWRFxqbPWqYCmMLUqL+oJ
-	CyvNyIeEL/eB8Y4EL8MrrsjMd38UG6hMN591MG1mfUhAbXvWe4XqdApQiX9ejv2m
-	rYZ1+zhzv6g5x7k6BKWMw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=vdwaa.nl a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797246562; d=vdwaa.nl;
-	mf=PGplbGxlQHZkd2FhLm5sPg==;
-	rt=PHBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm2:rsa-sha256:J0DQ0Dwjjbr/TV6WBDRJFFSwWX1Cn+gczrHdDQXpVAPVeTw
-	zhikG4EQFo2gWIRd/BhfC0sdzGYB1ih0WgSHxV0D9wfM8lepxxcU7CzbQm6mF/ay
-	fbWHFvZfQX+3lmd10a6b7p3+DqWQy7ScK5cyOPZ1xYowGW2lL0ATyO4W43WFQr/a
-	LvAsroFzoBnSp6eR5w2dc8lkvWvzi+sPzem+SZlDa9g+PoTXo4YOiRvPTBzdrhti
-	9J+MUFncr2yPnyJ20Cr4wDHONpDU1jdk0V9uBtq2VoUKzeih3JKlBVn6XVL5LrFV
-	OX9jHFpuG6GHpJjlxtAVaTDT6RljZcYx2Wqq2tg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:9oPm3DXsr1Dwq5COO+7rAhpOTz28nZK+RAfNHEqOWvE=:ztGd+33QMXGvH2jnHLH5aFg7Y9Ce0Mi8BzwBnl8bl2w=;
-X-ME-Sender: <xms:Ys4fa8pnl8AjX3nJj6goK7cnW5Rg9EV4PPGV71sjqEiypTY1jzOPwg>
-    <xme:Ys4fa9nLHnHjhWJ9WCNVyq6lRwsgSdlYUabuB78iwLLXBhn8ulnrzXk8RHMYuzXb4
-    y3Hbo8ov05BrjUQpksJ81baB3HTnz1HAFBSZ7rNlUTQ0Nv1FBdtMyEf>
-X-ME-Received: <xmr:Ys4fawM4Vv3fT6ER1ri8uMKEIi5QpgvF6mHVDkGxbo5sjP53NL_wPrUEYjolTuikIA>
-X-ME-Proxy-Cause: dmFkZTFEXbLUMFeUyJuZO4zgN6T3JY5Ipa/FAYwE/7fixm3znG1PciCOy37J4oHpanOzvA
-    QYJzU1MUzxqUwYejwLVgGenWI+p1DlSnfp5TCefI0E/aYVStLn1AWigA0JxLVYg7TIVcve
-    lNbKUAL3C0S6zJMZpJqZSen3Bj4ZfdZF0VcQVxGq9gmKvpG6l0w575EJ/3KbbrHpD6puwR
-    u/D397BL4W5kEhSJ8Ng+1VyDYGbmkCk7Z57vspmBFqRaSJoiEbFYleAsfJ/aPmRNmHBJ1h
-    ZufIowdEQPj6hk+AnbCHA8/Mar6+Rgv9Gih/0nOR5EROjJvBT3SaDQfYS6LiVeCmdDKMjJ
-    CBXpVjMTjTlDaatURJCQ0/HDZjHjKVvBk4DkeBfFrlI1kzQWMeTgoWe61VQAGomjyZUFRs
-    +WgFDDrLbYdRtXR1+YYU4pMWH+xP3/HufY3l84g9yllLHdFOhYGA0S+fuh34cd3CAify3v
-    U5zKjQSd5d1OseNjE+AIEWWGvq8KQ70PVbbV3e2bB6LwozfdHITwHatR4Je/tD05WF97hX
-    S6C4kaZyuAT2cf26MGsKa5Bfo8pJp6wgC6EKN7Y9mfuz6ZleRaD6JHMvVttqjBhMNBcqTs
-    yi1BgELKiARNVMgHprM5YebT0/J8GiMmGd1csRKyrs6Pqf/Z3Etsc1fhFryA
-X-ME-Proxy: <xmx:Ys4fa5OPmo8-hgfDu6S1qlbruAI4BfjVr3uCo417CUl4mGeUZqNvJw>
-    <xmx:Ys4fa5gPlcKaVW9mNM-Az5qm_mWn6RyguxS7DHP9OQBxUBC0AyWbDQ>
-    <xmx:Ys4fa-uhSYTZIgTV7dmcwRQqJz4ShUj-jPVdd63aS_0H8hwKz3yh6A>
-    <xmx:Ys4fa3TnK9HE9ate2FNFJ9TW0R4tp1DlhlOZfxg6qUupRMaLC9O5yg>
-    <xmx:Ys4fa0ES3eg_NpkaknhElzHILMKsGfa4gXNKn6ZR9lULyB15wXkQS8jc>
-Feedback-ID: i2d0446dd:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 06:09:21 -0500 (EST)
-Message-ID: <227691ed-289c-4774-be48-5995510c2343@vdwaa.nl>
-Date: Mon, 14 Dec 2026 12:09:07 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OdHJGFXu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797246597; x=1828782597;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=1R/DcKlCuHZAMkvafLNafH0uPBhSZV34YhpkYkBjYDA=;
+  b=OdHJGFXufL+F665XVWzHObhbKfdzd/Wnsq9snBU8X5nWdYYuAkLPkzuM
+   59boX7SD0GGRxNE8SsZXFL2+Tx0VZvSHlcIpbQAaqD/XOhz4FHfmb5/BS
+   BoZI0CfdurvdPJyKCY5ZbbUK8CGBwOnVZ5COIXSM5FWtwLyP84dWjZmUC
+   H/WcyMI5cUuTuqag9SXLcwS3sC0WBqGr2NlpQ7Q2O0w0JDUGfE9wVaKQz
+   hq2a1lOqH1Xc/2vqqP5iOz5xymu4fJzEKz3UGjLZBV7Htz67kqfAREIiK
+   oAcW/OU9lFlrzTAJCebHnLikzHyjKkQSIA/KQ0lITMH0HWTt/8na62z2z
+   w==;
+X-CSE-ConnectionGUID: NVcWpBAmRnuP6qFDUE78Pw==
+X-CSE-MsgGUID: AXT/VSuMSLOksnqQBd51Vg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6166296"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6166296"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:56 -0800
+X-CSE-ConnectionGUID: uXvVbl6pQ+iXyPOxo+6zMw==
+X-CSE-MsgGUID: RIxDdP+zRxqky0Uvxr+zpQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="17209187"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:54 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Hans de Goede <hansg@kernel.org>, Jelle van der Waa <jelle@vdwaa.nl>
+Cc: platform-driver-x86@vger.kernel.org
+In-Reply-To: <20261212203507.1486482-1-jelle@vdwaa.nl>
+References: <20261212203507.1486482-1-jelle@vdwaa.nl>
+Subject: Re: [PATCH] platform/x86: acer-wmi-battery: Drop newline from
+ force parameter description
+Message-Id: <179724658891.9747.4478441618078831911.b4-ty@b4>
+Date: Mon, 14 Dec 2026 13:09:48 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -119,56 +79,29 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Jelle van der Waa <jelle@vdwaa.nl>
-Subject: Re: [PATCH] platform/x86: acer-wmi-battery: Enable health mode on
- Predator PA08-I51
-To: David Melikidze <mezigore@gmail.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261212135513.55822-1-mezigore@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261212135513.55822-1-mezigore@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On 12/12/26 14:55, David Melikidze wrote:
-> The Acer Predator Atlas 8 handheld (PA08-I51) supports the battery
-> health mode. Add it to the DMI table so the charge limit can be set
-> without the force module parameter.
-> 
-> Tested on a PA08-I51 (BIOS V1.05) with the charger connected at 87%:
-> selecting Long_Life in charge_types stops charging (status "Not
-> charging", current 0 A); selecting Standard resumes charging at about
-> 3.35 A.
-> 
-> This patch was prepared with an LLM coding assistant (opencode with
-> Claude Opus 5.5); I reviewed it and tested it on the device.
-> 
-> Signed-off-by: David Melikidze <mezigore@gmail.com>
-> ---
->   drivers/platform/x86/acer-wmi-battery.c | 6 ++++++
->   1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/platform/x86/acer-wmi-battery.c b/drivers/platform/x86/acer-wmi-battery.c
-> index 431f1bdc6..f7cb3a245 100644
-> --- a/drivers/platform/x86/acer-wmi-battery.c
-> +++ b/drivers/platform/x86/acer-wmi-battery.c
-> @@ -381,6 +381,12 @@ static const struct dmi_system_id acer_wmi_battery_health_mode_table[] __initcon
->   			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN517-54"),
->   		},
->   	},
-> +	{
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "Predator PA08-I51"),
-> +		},
-> +	},
->   	{
->   		.matches = {
->   			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
+On Sat, 12 Dec 2026 21:35:07 +0100, Jelle van der Waa wrote:
 
-Thanks!
+> modinfo appends the parameter type after the description, so the
+> trailing newline moves "(bool)" onto a newline.
 
-Reviewed-by: Jelle van der Waa <jelle@vdwaa.nl>
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
+
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
+
+The list of commits applied:
+[1/1] platform/x86: acer-wmi-battery: Drop newline from force parameter description
+      commit: e7d29bd5dae0fd11330c59a09cecd17db5351625
+
+--
+ i.
+
