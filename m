@@ -1,80 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249524;
-	b=mkioV85fRbmQglQaSzKsTEWsiP4HSGl/kQqN3bgwVtXaARGmzNEfvR5ALVpwIHo7xxiu
-	 oIzEUW+4LIA+fjjts9aoUorvtcCgmAzJh2JA/pJczHU/QnXDfJPMEVfzpO9RalE52ERe1
-	 jHYc5h1NGDLnY5gsyoozg/JIhalEXcYDpRfkngtdsrX9ceTfY2O/I3EpgRvcikkHw3g/f
-	 h30IFOMohulR99eG3RQOBZMH4iN18JXXPwreu1ZhGLGDWDvdyQa03cFh6DRZrHBOrwYvV
-	 MtjJbvUOJbhk043nuLq1XgwRJmGw//ryV2r+B4tkwzgXNM4mPdmVFO1d8wxZSJwiHyA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249524;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=NrSWzv7QfuUroJ8AgNWwoOW6BicyuY7ugg3CnrPs858=;
-	b=NX2BBZWG/j0u/Ow/EKpSbTDDvEf8NvvK9sYiLneQtjFTzSiqWenlfCUcm8GdUTr3M2h6
-	 zjjCr6U5qgylcEalcMLqwdgH6p+2e76dGP9NEl9LyXnIEj4TJL6OAlRmY840AcP0v3ryU
-	 0tSUdofrcXq6+OjIuEB7OJfmzZD6iR6RcGi9dnNZhn9Qa/el07WtG4MHagv6+1OLT7iFg
-	 itXvnRXw4OdbSQ2LwsFU4OUAB4geK3vViB1oW7lHPt2KMvjRa4BQWTTpC2QR/kaLXIdGg
-	 Tf4jqlEmXxRd+hlvZS777sO6Bpuv4dWHn6QNU7rE6I2mW6+QaNqIcpHzhHU+DqYChHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nIf5ky1x;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797249983;
+	b=rVcTnki7uvXaxbKWhuktBzQLGVcNtsRm3U3J5zGt0UZJFFbwsz7Vuw12tGzbkN0CezT6
+	 rvYBnk6FIL0NVDzcB5GGOunquK6npoEjjdJfRxxLIWppfxbeUZtpZpNGw38z74HZAqEK8
+	 LpdCiUs1gUbyOTxjZh6nIYzZkutHLPmuPh6dISdv9oVE9p8zWw6vq1SXXUkAxKcAGtLY8
+	 qDcE6yoThNNWQefIhT8woU1cDZr+sOJG0Yin2mG0VicHGUgQ4qmtUqmjata1wk3MvOVgc
+	 md71WHqBsloBwoZGOh3vk+92SW+M1Zwj2JhnwXLBCVIb3NHFruKaiqMCAObVSzte7aw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249983;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Ud4Nzdm1PBAuwz4CYWWERRvvb88hm8zep8GdfpZ+F7g=;
+	b=G59ZZnm0qiGUsQZWFnRBJi0ijpCUodglkQ3V7QrTE3Uq4u1uSHcDv50oeYAfIGcsMCYG
+	 ZoQ+kHNCjQrhcKMabOGiMZyQYDdeY1FOFCeRxzfVhd0EZ0sDzdflanQA1Ho0zxjqiVxgi
+	 fD18kioPC+ryOXx8m2uwsXo1vpcRMmU20OhXWsogS4UsxJ3b6sMwcPFO+bzY26gsewqKL
+	 2B57LzcXXytDpVMK+I3kRhp8YTf9ztpsaxKmOKFtxszkQKx44orp8vqkTZC7xyHqw9/rs
+	 gx5UmfbqoBW74ddk3F0ylen4lY81c2tEciquGEvdfaDIWuZI5Xh61C1Q/lPQsTlhdLQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LxPPn965;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41360606A327;
-	Mon, 14 Dec 2026 11:58:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41360606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48758606A31D
+	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 12:06:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48758606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nIf5ky1x
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LxPPn965
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so3373698a12.1
+        for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 04:06:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797249982; cv=none;
+        d=google.com; s=arc-20260327;
+        b=K85jDIv6yx50f8eP3lcKCrOcNjUvpwRsSLIX3MWiRF00fGO2+N0WzaU0G/CX8bumqC
+         VE/wf0aQ7SfgYZRxEZdY5djGAiwE6r/Rlohb2RMqtFmWtsTo8g1T9OzT6ak441dJHhis
+         5M794A7bzB5bqnlRbRgfKLWkFYg8aMLg9Pj5WG6hitcWP+FpOSK5NwWz4PSy92ECx3P+
+         OPUmRZ9FjJ313nDuHoo/Ga53i5hz2QD6A5n7uNxSdu7PhkgAjfmrMaX0chZ8ofB03vzV
+         6I5hKmeox+e/pz7Xy5b+8EfGB8XuQL9vD5DPaT5WhRS+m49EDVzavw9K0gQXXtKdzEB/
+         iG4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Ud4Nzdm1PBAuwz4CYWWERRvvb88hm8zep8GdfpZ+F7g=;
+        fh=wP6jO6eude1V5eOWocbW8IR82CQVUrr7oq/dV1uMR4o=;
+        b=EIsRjaZv1KrfhvEQFwue0xb0VX5RhdcSgMjbKq67pBpNhrABotBNfh7L0ODCcod8qX
+         MF5CFVfxTd0oVge8QEKV0uoa4k4/ISV4ubDLKSDiHgQQvMsX4DgzYW8hCFMWT0bbxPHH
+         eeAfI0iBnsAo0pTulx9HXerbFljDhiYANvHjZfEsAM86apBuX40KXOrlhFBT1ID67FTR
+         A3FpBtQzkIHmLi3BCNZdz8ciSjclVrE2QDeNnedZpZH0PUr/fscWNgw6nejddBEv+klz
+         K07SSIdCnDu2oE+1w6QBe0PUpxg2eH+HncNUZToZceMB+jKc1nW3LnhVy2ywQ/DeLuOs
+         zuEQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797249523; x=1828785523;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=NrSWzv7QfuUroJ8AgNWwoOW6BicyuY7ugg3CnrPs858=;
-  b=nIf5ky1xvgJNkTjrGO23davRaQj5y33U46ikuwnRuNoZ3yDAzpq5+GJ9
-   XE/sqG9rBtJFyhn5WKJIEkQD9650ucb59WmLLp0qNTWeXDAZGAi9Rf3C4
-   zVe48pqLnc37fsDlcJ5lkCQ6tdPsUTh1OuDKIACE4zOvK3+ImALJdw7B3
-   znQYIy5N4ZwNyPpEsllKAhKu0nUpya7MjNqF1AzkSdjW9456lwcLifii6
-   dyBMddX35WvSWyjtHLzZ+g95GakiMWB+H8OLGrxtltrh/ruE+BcLxFBXw
-   I9Y21owydRGGUgfot7DT3fKVtDavLs56Sx6CinKp7at1x69s101/fCB/r
-   Q==;
-X-CSE-ConnectionGUID: oODfSUDGTzmv0C50K8kwZw==
-X-CSE-MsgGUID: 4zv8KRR/QNW2aN1MsV+rfw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6124684"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6124684"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:57:19 -0800
-X-CSE-ConnectionGUID: Ne5W3vJzTFWJqVi5Eh3InQ==
-X-CSE-MsgGUID: 4boHHvnbQvWMY18Ig9gtmQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="18592647"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:57:15 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 14 Dec 2026 13:57:11 +0200 (EET)
-To: Denis Yakovlev <denis@mfthesun.ru>
-cc: Hans de Goede <hansg@kernel.org>, Ayman Bagabas <ayman.bagabas@gmail.com>, 
-    Guenter Roeck <linux@roeck-us.net>, 
-    =?ISO-8859-15?Q?Eren_=D6zen?= <erenozen@protonmail.com>, 
-    Fuwei Xie <12313607@mail.sustech.edu.cn>, 
-    Nikita Dubrovskih <testname142@gmail.com>, 
-    platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>, Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: Re: [PATCH v8 2/4] platform/x86: huawei-wmi: add keyboard backlight
- LED and timeout
-In-Reply-To: <20261212190600.370177-3-denis@mfthesun.ru>
-Message-ID: <6492fcf9-16f7-a28f-03f6-ca0110f2d035@linux.intel.com>
-References: <20261212190600.370177-1-denis@mfthesun.ru> <20261212190600.370177-3-denis@mfthesun.ru>
+        d=gmail.com; s=20260707; t=1797249982; x=1797854782; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ud4Nzdm1PBAuwz4CYWWERRvvb88hm8zep8GdfpZ+F7g=;
+        b=LxPPn965qOW7c7X2TSr6UkQf9fHcBqkcBUT8Xa6euvrEtnwG1EOHgHdIGeRwKD6wKM
+         DeDbKDDucv8oEiKWJIJb7foPrDVFsJ/TDRyKvIv2jPD1cG0RXsmBHT7NImODbrNwIKyj
+         3amsITxGAb2nvHdkiXCrxRHhvx4kISHDGof1smJmCxs+wD/WlGbMfyhk4L/8S4zZY256
+         w7ejBNcjLaMTkOjReW+KyD2pBG31auBY1tHWXxpoNj0kLNxV6fZqz41Sxy4zBnDwPvHT
+         oc+J+b3FHAbxvAAWvIzEaxyG1HXTwB5lOzl1OeSExv1QSVfI1Jbb25yjSl4A5HU6FfE8
+         CbRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797249982; x=1797854782;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Ud4Nzdm1PBAuwz4CYWWERRvvb88hm8zep8GdfpZ+F7g=;
+        b=p4MdzMuSJ7PA32vOYeDu4m+59bEXRPTfBRlcbmxKkcU5JWYo5strbcf0FCriaIoSbD
+         NGfbE3OrN0hTZp/TxCw2eNaT5t+F+2eAugqPnI+gQJS3DLrG0W8VNGCeqtEFWLOiO4Xr
+         wDtDYLXm4iIbnsVh5nSogwcLbR1y4+03/YvAURR7LlSAIYUMda0/nTiM/6J0mPtkIlgX
+         tUL31gpfYQzd/bvUZWCfy1XZqZvaNLXfiJcmoJ8ZIwf9yh6oHrwYeysAMm1A1QEV7lhk
+         t6rFcaJVsOVwaweTuQhlLTqdhRlZ87kTpIqV3KT+dyliErkIPYEn/enla6AyDdv8InvB
+         RYdQ==
+X-Forwarded-Encrypted: i=1; AL+hErEW5RuCMRwPJwrOdRcEcnhTQeM0UZHzsIJUgUGL0Drb6gx8CC+kgv9gJVGIc8Ez4CTwARpYQMjS3rFLvoo0IzheLDb7@vger.kernel.org
+X-Gm-Message-State: AB4q+uHigQ8FVmvc+hFA2QvK46ERJApYOQDGiUKtcyzCd2rhzfwcbfXl
+	ZWe3nKIGKXXLl23xy6O6klHuEjRWcIEo3VFxKOuA6pByS72HibaV4RgOi5m2jUXrt8EGxzlwukk
+	g97RuHs6UpLauvzTDgOPK8CwnKsvp0aBDfeBD1rDt
+X-Gm-Gg: AZFdTZe+/G+isGCKww5SN24Qbrl9eIpI1vdFbypsiuJhVylnIhZ1R4KCOcytfC4krNP
+	EdSvRG1qbwjAs9nWzimPdIOk+gMAiwD6sp7AbV9y2cgqFkt7wGfRXuycejP18Ye4H9I8bHA4tja
+	9FuAJcdSF9xr9OHwEqNUrN55o8EJvZm6M0SLLOChd0ty9a6/Fd5/tSFc4WanoHjD/xasTGgejqU
+	0n0fwM2ARLFdcDSme3EVixf5yrYYwYWuQIdgIV4VPqpR68M0Evxh0fflz5bKJAWYsDE1K4eMfCV
+	eRymj9iUVci7GC63m0hJM0bMTLxv9jf77SfPfHpuWAEnwfJQjqLu733nmSpWbn6MyW2u4o1H/JA
+	qJRd9DmzqouhmH7AO2m06NUmjskltUSLocA==
+X-Received: by 2002:a05:6402:5018:b0:6ba:92c3:ff04 with SMTP id
+ 4fb4d7f45d1cf-6c3c67893aamr2879028a12.26.1797249981325; Mon, 14 Dec 2026
+ 04:06:21 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,456 +103,176 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+References: <20261210-asus-wmi-vivo-fullspeed-v1-1-e637b66da9ee@gmail.com> <7e8b178e-64c7-47ff-b91e-2446bf5b96f9@ghoul.dev>
+In-Reply-To: <7e8b178e-64c7-47ff-b91e-2446bf5b96f9@ghoul.dev>
+From: "hejtmanek.jaroslav" <hejtmanek.jaroslav@gmail.com>
+Date: Mon, 14 Dec 2026 12:06:10 +0000
+X-Gm-Features: Aa3M54pOwzdZN5RKGlfe7Y6eqUpOrfwaiqRPnC5hNInUMAd_Sy1NLVpwMQt19M8
+Message-ID: <CAPb8o-Dcx2H8MYaUCytom6d4VCDMbmkX1YXaGKnfFD6zK4AjBQ@mail.gmail.com>
+Subject: Re: [PATCH] platform/x86: asus-wmi: support Vivobook full-speed fan
+ via pwm1_enable
+To: Ahmed Yaseen <yaseen@ghoul.dev>
+Cc: Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones" <luke@ljones.dev>, 
+	Denis Benato <denis.benato@linux.dev>, Hans de Goede <hansg@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	platform-driver-x86@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, 12 Dec 2026, Denis Yakovlev wrote:
+Hi Yaseen,
 
-> From: Denis Yakovlev <mfthesun@vivaldi.net>
-> 
-> HONOR MagicBook laptops such as the MagicBook Pro 16 (2024, DRA-XX)
-> control keyboard backlight via the HWMI methods \GKBM (0x1306), \SKBM
-> (0x1406), \GKBT (0x1206) and \SKBT (0x1106), and emit WMI events
-> 0x2b1-0x2b4 when Fn+Space cycles modes (off, low, high, auto).
-> 
-> Register a platform::kbd_backlight LED class device with max_brightness=2
-> (0=off, 1=low, 2=high) using LED_BRIGHT_HW_CHANGED when \GKBM/\SKBM
-> are present and report a known mode, and expose stop_timeout when
-> \GKBT/\SKBT are present.
-> 
-> The driver has no PM callbacks and leaves the EC state untouched during
-> suspend/resume. The firmware preserves raw modes, including AUTO, across
-> s2idle. The stop_timeout ABI accepts decimal values with s/m/h/d suffixes
-> and reads back in seconds with an s suffix.
-> 
-> Tested on HONOR MagicBook Pro 16 DRA-XX, including HIGH, OFF and AUTO
-> across suspend/resume.
-> 
-> Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
-> ---
->  .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
->  drivers/platform/x86/huawei-wmi.c             | 280 +++++++++++++++++-
->  2 files changed, 284 insertions(+), 8 deletions(-)
->  create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-> new file mode 100644
-> index 000000000..11757daa7
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-> @@ -0,0 +1,12 @@
-> +What:		/sys/class/leds/platform::kbd_backlight/stop_timeout
-> +Date:		December 2026
-> +KernelVersion:	7.5
-> +Contact:	platform-driver-x86@vger.kernel.org
-> +Description:
-> +		Read/write keyboard backlight auto-off timeout, provided by
-> +		the huawei-wmi driver. Accepted values are 0..65535 seconds,
-> +		with an optional suffix: 's' (seconds), 'm' (minutes),
-> +		'h' (hours), or 'd' (days). Values are parsed in decimal.
+On 12/12/26 20:55, Ahmed Yaseen wrote:
+> I'm curious how you stumbled upon this. Where did you find that writing
+> 3 has a Full-Speed mode for this device? And can we be confident that
+> this would be the case for all Vivobook devices?
+>
+> I looked at a Vivobook ACPI dump from our reverse-engineering repo [1]
+> and according to the Vivobook model we have there (K6602VU/VV), I can't
+> tell if the EC does any sort of validation for this value. I can see
+> that it writes the byte to EC and then reads it back, so the read-back
+> may succeed for any out-of-range value (and it may not necessarily be
+> working the same for every Vivobook). I don't have a Vivobook and I
+> can't test this myself, but you could see what read-back returns if you
+> attempt to write a number greater than 3.
 
-Isn't just one day more than 64k seconds??
+I found it in the M1807HA DSDT (BIOS 323 / EC 3.22). I just opened an MR
+with the dump here in case you want to look at it:
+https://gitlab.com/asus-linux/reverse-engineering/-/merge_requests/26
 
-> +		Writing 0 or 0s disables automatic turn-off. Reading returns
-> +		the timeout in seconds followed by 's' (for example, "30s").
-> +		Exposed only when the ACPI \GKBT and \SKBT methods are present.
-> diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-> index 6671bdca1..13c820b41 100644
-> --- a/drivers/platform/x86/huawei-wmi.c
-> +++ b/drivers/platform/x86/huawei-wmi.c
-> @@ -39,6 +39,10 @@ enum {
->  	FN_LOCK_GET			= 0x00000604, /* \GFRS */
->  	FN_LOCK_SET			= 0x00000704, /* \SFRS */
->  	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
-> +	KBDLIGHT_TIMEOUT_SET		= 0x00001106, /* \SKBT */
-> +	KBDLIGHT_TIMEOUT_GET		= 0x00001206, /* \GKBT */
-> +	KBDLIGHT_MODE_GET		= 0x00001306, /* \GKBM */
-> +	KBDLIGHT_MODE_SET		= 0x00001406, /* \SKBM */
->  };
->  
->  union hwmi_arg {
-> @@ -65,6 +69,8 @@ struct huawei_wmi {
->  
->  	struct huawei_wmi_debug debug;
->  	struct led_classdev cdev;
-> +	struct led_classdev kbd_cdev;
-> +	bool kbd_available;
->  	struct device *dev;
->  
->  	struct mutex wmi_lock;
-> @@ -94,6 +100,11 @@ static const struct key_entry huawei_wmi_keymap[] = {
->  	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
->  	/* Touchpad disabled by the EC, see 0x283 */
->  	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
-> +	/* Keyboard backlight mode changed by the EC (Fn+Space) */
-> +	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
-> +	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
-> +	{ KE_IGNORE, 0x2b3, { KEY_KBDILLUMTOGGLE } },
-> +	{ KE_IGNORE, 0x2b4, { KEY_KBDILLUMTOGGLE } },
->  	// Ignore Ambient Light Sensoring
->  	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
->  	{ KE_END,	 0 }
-> @@ -311,6 +322,236 @@ static int huawei_wmi_micmute_led_set(struct led_classdev *led_cdev,
->  	}
->  }
->  
-> +#define HWMI_KBD_MODE_OFF	0x02
-> +#define HWMI_KBD_MODE_LOW	0x03
-> +#define HWMI_KBD_MODE_HIGH	0x04
-> +#define HWMI_KBD_MODE_AUTO	0x10
-> +
-> +static int huawei_wmi_kbd_mode_to_brightness(u8 mode)
-> +{
-> +	switch (mode) {
-> +	case HWMI_KBD_MODE_OFF:
-> +		return 0;
-> +	case HWMI_KBD_MODE_LOW:
-> +	case HWMI_KBD_MODE_AUTO:
-> +		return 1;
-> +	case HWMI_KBD_MODE_HIGH:
-> +		return 2;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +}
-> +
-> +static int huawei_wmi_kbd_mode_get(u8 *mode)
-> +{
-> +	u8 ret[0x100] = { 0 };
+On M1807HA, DEVS(0x00110019, N) calls FANL(N), which runs STTC(N & 0xFF)
+(4 cases 0..3 matching the Standard/Whisper/Performance/Full-Speed modes
+in MyASUS) and then ECWM(0x00110019, N, 0, 0, 0, 0x08).
 
-= {}; is enough to initialize.
+I tried writing 0x4 starting from mode 2:
 
-> +	int err;
-> +
-> +	err = huawei_wmi_cmd(KBDLIGHT_MODE_GET, ret, sizeof(ret));
-> +	if (err)
-> +		return err;
-> +
-> +	*mode = ret[1];
+  DEVS(0x00110019, 0x2) = 0x0 -> DSTS = 0x2a070001
+  DEVS(0x00110019, 0x4) = 0x0 -> DSTS = 0x2a070001
 
-Can the magic offset be named with a define?
+(DEVS returns 0x0 either way, and DSTS reports ROG ordering 0/1/2/3 =
+balanced/perf/quiet/full-speed while DEVS takes Vivobook ordering
+0/1/2/3 = balanced/quiet/perf/full-speed.)
 
-> +	return 0;
-> +}
-> +
-> +static int huawei_wmi_kbd_mode_set(u8 mode)
-> +{
-> +	union hwmi_arg arg;
-> +
-> +	arg.cmd = KBDLIGHT_MODE_SET;
-> +	arg.args[2] = mode;
+So on M1807HA the EC ignores 4, but looking at K6602VV's DSDT you're
+right, it just writes Arg0 into QFAN and reads it back, so checking DSTS
+after writing 3 isn't going to be safe across all Vivobooks.
 
-Same here.
+I did notice GQFS() returns different upper bits in a couple of dumps:
+  K6602VV (3 modes):       0x00030000 | (QFAN & 0x0F)
+  H7606WP (has Case 0x03): 0x0A070000 | mode
+  M1807HA (4 modes):       0x2A070000 | (CMMV & 0x0F)
 
-> +	return huawei_wmi_cmd(arg.cmd, NULL, 0);
-> +}
-> +
-> +static enum led_brightness huawei_wmi_kbd_led_get(struct led_classdev *led_cdev)
-> +{
-> +	u8 mode;
-> +	int b;
-> +
-> +	if (huawei_wmi_kbd_mode_get(&mode))
-> +		return 0;
-> +
-> +	b = huawei_wmi_kbd_mode_to_brightness(mode);
-> +	return b < 0 ? 0 : b;
+Both 4-mode models have bit 18 (0x00040000) and bits 25/27 set, though I
+haven't checked enough models to know if that's actually a capability
+flag or just firmware noise.
 
-Use a longer variable name please.
+> From what I'm understanding here, ASUS is sharing the same firmware
+> value for both the fan setting and the power profile. So by setting
+> pwm1_enable=0 I'd also replace the active profile, and vice versa. So
+> you make up for this by changing one when the other changes, so that the
+> values agree.
+>
+> I'm not sure how I feel about pwm settings affecting the active power
+> profile. It's not good behavior from the userspace perspective as I see
+> it, and if ASUS is sharing the same firmware value for these, then the
+> fan setting is tied to the power profile, and the kernel should not
+> present them as 2 things that secretly change one another. I'm not sure
+> if that fourth Full-Speed mode affects power in any way. Could you check
+> if mode 3 affects CPU power limits and compare it against other modes?
 
-> +}
-> +
-> +static int huawei_wmi_kbd_led_set(struct led_classdev *led_cdev,
-> +				  enum led_brightness brightness)
-> +{
-> +	static const u8 modes[] = {
-> +		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW, HWMI_KBD_MODE_HIGH,
-> +	};
-> +
-> +	if (brightness >= ARRAY_SIZE(modes))
+Fair point, I checked /sys/kernel/debug/amd_pmf/current_power_limits on
+AC power (ADP0/online=1) after setting each mode via debugfs and letting
+it settle (up to 4s, since spl lags behind by >1s):
 
-Add include.
+  mode 0 (balanced):    spl:50000 fppt:50000 sppt:40000 stt_min:28000
+  mode 1 (quiet):       spl:32000 fppt:32000 sppt:27000 stt_min:17000
+  mode 2 (performance): spl:60000 fppt:60000 sppt:54000 stt_min:35000
+  mode 3 (from quiet):  spl:60000 fppt:60000 sppt:54000 stt_min:35000
 
-> +		return -EINVAL;
-> +
-> +	return huawei_wmi_kbd_mode_set(modes[brightness]);
-> +}
-> +
-> +static int huawei_wmi_kbd_timeout_get(u16 *seconds)
-> +{
-> +	u8 ret[0x100] = { 0 };
+So yeah, mode 3 does raise all four limits up to performance levels even
+from quiet. I agree pwm1_enable=0 is probably not the right place for it
+if it's changing power limits behind platform_profile's back.
 
-= {};
+I'm not sure what the cleanest way to expose this would be (if at all).
+On M1807HA, amd-pmf is also registered as platform-profile-0
+(low-power/balanced/performance) alongside asus-wmi as
+platform-profile-1 (quiet/balanced/performance). Would something like
+platform_profile (maybe max-power, though I'm not sure it fits the
+battery-draw wording in the docs), a separate attribute in asus-armoury,
+or just dropping mode 3 until cross-model detection is clearer make more
+sense to you?
 
-> +	int err;
-> +
-> +	err = huawei_wmi_cmd(KBDLIGHT_TIMEOUT_GET, ret, sizeof(ret));
-> +	if (err)
-> +		return err;
-> +
-> +	*seconds = ret[1] | (ret[2] << 8);
+(Also, separately from mode 3, hwmon pwm1_enable is still exposed on
+M1807HA and returns -ENODEV on any write since DSTS(0x00110013) reports
+present, so I can look at that on its own later.)
 
-Proper endianness type and conversion helper should be used of any 
-endianness work (this looks unaligned too). Don't forget to add includes 
-when you start to use more stuff in this patch.
-
-> +	return 0;
-> +}
-> +
-> +static int huawei_wmi_kbd_timeout_set(u16 seconds)
-> +{
-> +	union hwmi_arg arg;
-> +
-> +	arg.cmd = KBDLIGHT_TIMEOUT_SET;
-> +	arg.args[2] = seconds & 0xff;
-> +	arg.args[3] = (seconds >> 8) & 0xff;
-
-Endianness.
-
-> +	return huawei_wmi_cmd(arg.cmd, NULL, 0);
-> +}
-> +
-> +static ssize_t stop_timeout_show(struct device *dev,
-> +				 struct device_attribute *attr, char *buf)
-> +{
-> +	u16 seconds = 0;
-
-Does compiler require initializing this unnecessarily?
-
-> +	int err;
-> +
-> +	err = huawei_wmi_kbd_timeout_get(&seconds);
-> +	if (err)
-> +		return err;
-> +
-> +	return sysfs_emit(buf, "%us\n", seconds);
-> +}
-> +
-> +static ssize_t stop_timeout_store(struct device *dev,
-> +				  struct device_attribute *attr,
-> +				  const char *buf, size_t count)
-> +{
-> +	u32 multiplier = 1;
-> +	u32 seconds = 0;
-> +	size_t len = count;
-> +	u32 max;
-> +	int err;
-> +	size_t i;
+Best regards, Jerry.
 
 
-reverse xmast ree order.
-
-> +	if (len && buf[len - 1] == '\n')
-> +		len--;
-> +
-> +	if (len) {
-> +		switch (buf[len - 1]) {
-> +		case 's':
-> +			len--;
-> +			break;
-> +		case 'm':
-> +			multiplier = 60;
-> +			len--;
-> +			break;
-> +		case 'h':
-> +			multiplier = 3600;
-> +			len--;
-> +			break;
-> +		case 'd':
-> +			multiplier = 86400;
-> +			len--;
-> +			break;
-> +		}
-> +	}
-> +
-> +	if (!len)
-> +		return -EINVAL;
-> +
-> +	max = U16_MAX / multiplier;
-
-Add include for U16_MAX
-
-> +	for (i = 0; i < len; i++) {
-> +		u32 digit;
-> +
-> +		if (buf[i] < '0' || buf[i] > '9')
-> +			return -EINVAL;
-> +
-> +		digit = buf[i] - '0';
-> +		if (seconds > max / 10 ||
-> +		    (seconds == max / 10 && digit > max % 10))
-> +			return -ERANGE;
-> +		seconds = seconds * 10 + digit;
-> +	}
-
-I think there's some parser for this somewhere so you don't need to write 
-your own.
-
-> +
-> +	err = huawei_wmi_kbd_timeout_set(seconds * multiplier);
-> +	if (err)
-> +		return err;
-> +
-> +	return count;
-> +}
-> +
-> +static DEVICE_ATTR_RW(stop_timeout);
-> +
-> +static umode_t huawei_wmi_kbd_attr_is_visible(struct kobject *kobj,
-> +					      struct attribute *attr, int n)
-> +{
-> +	if (!acpi_has_method(NULL, "\\GKBT") || !acpi_has_method(NULL, "\\SKBT"))
-> +		return 0;
-> +
-> +	return attr->mode;
-> +}
-> +
-> +static struct attribute *huawei_wmi_kbd_attrs[] = {
-> +	&dev_attr_stop_timeout.attr,
-> +	NULL
-> +};
-> +
-> +static const struct attribute_group huawei_wmi_kbd_group = {
-> +	.is_visible = huawei_wmi_kbd_attr_is_visible,
-> +	.attrs = huawei_wmi_kbd_attrs,
-> +};
-> +
-> +static const struct attribute_group *huawei_wmi_kbd_groups[] = {
-> +	&huawei_wmi_kbd_group,
-> +	NULL
-> +};
-> +
-> +static void huawei_wmi_kbd_led_setup(struct device *dev)
-> +{
-> +	struct huawei_wmi *huawei = dev_get_drvdata(dev);
-> +	u8 mode = 0;
-> +	int err;
-> +
-> +	huawei->kbd_available = false;
-> +
-> +	if (!acpi_has_method(NULL, "\\GKBM") || !acpi_has_method(NULL, "\\SKBM"))
-> +		return;
-> +
-> +	err = huawei_wmi_kbd_mode_get(&mode);
-> +	if (err || huawei_wmi_kbd_mode_to_brightness(mode) < 0)
-> +		return;
-> +	huawei->kbd_cdev.name = "platform::kbd_backlight";
-> +	huawei->kbd_cdev.max_brightness = 2;
-> +	huawei->kbd_cdev.brightness_set_blocking = huawei_wmi_kbd_led_set;
-> +	huawei->kbd_cdev.brightness_get = huawei_wmi_kbd_led_get;
-> +	huawei->kbd_cdev.flags = LED_BRIGHT_HW_CHANGED;
-> +	huawei->kbd_cdev.groups = huawei_wmi_kbd_groups;
-> +
-> +	if (!devm_led_classdev_register(dev, &huawei->kbd_cdev))
-> +		huawei->kbd_available = true;
-> +}
-> +
-> +static void huawei_wmi_kbd_led_notify(int code)
-> +{
-> +	static const u8 modes[] = {
-> +		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW,
-> +		HWMI_KBD_MODE_HIGH, HWMI_KBD_MODE_AUTO,
-> +	};
-> +	int b;
-> +
-> +	if (!huawei_wmi || !huawei_wmi->kbd_available)
-> +		return;
-> +
-> +	b = huawei_wmi_kbd_mode_to_brightness(modes[code - 0x2b1]);
-
-Magic number. Use a define?
-
-> +	if (b < 0)
-> +		return;
-> +
-> +	led_classdev_notify_brightness_hw_changed(&huawei_wmi->kbd_cdev, b);
-> +}
-> +
->  static void huawei_wmi_leds_setup(struct device *dev)
->  {
->  	struct huawei_wmi *huawei = dev_get_drvdata(dev);
-> @@ -827,6 +1068,9 @@ static void huawei_wmi_process_key(struct input_dev *idev, int code)
->  		kfree(response.pointer);
->  	}
->  
-> +	if (code >= 0x2b1 && code <= 0x2b4)
-
-Definitely use a define because the same magic number is here.
-
-> +		huawei_wmi_kbd_led_notify(code);
-> +
->  	key = sparse_keymap_entry_from_scancode(idev, code);
->  	if (!key) {
->  		dev_info(&idev->dev, "Unknown key pressed, code: 0x%04x\n", code);
-> @@ -902,28 +1146,46 @@ static int huawei_wmi_probe(struct platform_device *pdev)
->  	platform_set_drvdata(pdev, huawei_wmi);
->  	huawei_wmi->dev = &pdev->dev;
->  
-> +	if (wmi_has_guid(HWMI_METHOD_GUID)) {
-> +		mutex_init(&huawei_wmi->wmi_lock);
-> +
-> +		huawei_wmi_leds_setup(&pdev->dev);
-> +		huawei_wmi_kbd_led_setup(&pdev->dev);
-> +		huawei_wmi_fn_lock_setup(&pdev->dev);
-> +		huawei_wmi_battery_setup(&pdev->dev);
-> +		huawei_wmi_debugfs_setup(&pdev->dev);
-> +	}
-> +
->  	while (*guid->guid_string) {
->  		if (wmi_has_guid(guid->guid_string)) {
->  			err = huawei_wmi_input_setup(&pdev->dev, guid->guid_string);
->  			if (err) {
->  				dev_err(&pdev->dev, "Failed to setup input on %s\n", guid->guid_string);
-> -				return err;
-> +				goto err_input;
->  			}
->  		}
->  
->  		guid++;
->  	}
->  
-> -	if (wmi_has_guid(HWMI_METHOD_GUID)) {
-> -		mutex_init(&huawei_wmi->wmi_lock);
-> +	return 0;
->  
-> -		huawei_wmi_leds_setup(&pdev->dev);
-> -		huawei_wmi_fn_lock_setup(&pdev->dev);
-> -		huawei_wmi_battery_setup(&pdev->dev);
-> -		huawei_wmi_debugfs_setup(&pdev->dev);
-> +err_input:
-> +	while (guid > huawei_wmi_events_id_table) {
-> +		guid--;
-> +		if (wmi_has_guid(guid->guid_string))
-> +			huawei_wmi_input_exit(&pdev->dev, guid->guid_string);
->  	}
->  
-> -	return 0;
-> +	huawei_wmi->kbd_available = false;
-> +
-> +	if (wmi_has_guid(HWMI_METHOD_GUID)) {
-> +		huawei_wmi_debugfs_exit(&pdev->dev);
-> +		huawei_wmi_battery_exit(&pdev->dev);
-> +		huawei_wmi_fn_lock_exit(&pdev->dev);
-> +	}
-> +
-> +	return err;
-
-You seem to be rearranging some code, can that be done in a separate prep 
-patch for clarity and focused explanation why you need to do it.
-
->  }
->  
->  static void huawei_wmi_remove(struct platform_device *pdev)
-> @@ -937,6 +1199,8 @@ static void huawei_wmi_remove(struct platform_device *pdev)
->  		guid++;
->  	}
->  
-> +	huawei_wmi->kbd_available = false;
-> +
->  	if (wmi_has_guid(HWMI_METHOD_GUID)) {
->  		huawei_wmi_debugfs_exit(&pdev->dev);
->  		huawei_wmi_battery_exit(&pdev->dev);
-> 
-
--- 
- i.
-
+On Sat, 12 Dec 2026 at 20:55, Ahmed Yaseen <yaseen@ghoul.dev> wrote:
+>
+> Hi Jaroslav,
+>
+> Thanks for the patch. I have a few questions I'd like to go over first.
+>
+> On 12/10/26 17:30, Jaroslav Hejtmanek via B4 Relay wrote:
+> > From: Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>
+> >
+> > On ASUS Vivobook 18 M1807HA, DSTS(0x00110013) reports CPU_FAN_CTRL as
+> > present so fan_type is FAN_TYPE_SPEC83 and hwmon exposes pwm1_enable,
+> > but DEVS(0x00110013) returns ASUS_WMI_UNSUPPORTED_METHOD (-ENODEV) for
+> > both FULLSPEED (0) and AUTO (2) writes.
+> >
+> > Meanwhile, the Vivobook throttle thermal policy device (0x00110019)
+> > accepts a fourth mode 3 ("Full-Speed") in addition to 0/1/2:
+> > DEVS(0x00110019, 3) succeeds, DSTS(0x00110019) latches 0x03
+> > (0x2a070003), and fan1_input ramps past both the balanced (3600 RPM)
+> > and performance (4200 RPM) ceilings to 4900+ RPM.
+>
+> I'm curious how you stumbled upon this. Where did you find that writing
+> 3 has a Full-Speed mode for this device? And can we be confident that
+> this would be the case for all Vivobook devices?
+>
+>
+> I looked at a Vivobook ACPI dump from our reverse-engineering repo [1]
+> and according to the Vivobook model we have there (K6602VU/VV), I can't
+> tell if the EC does any sort of validation for this value. I can see
+> that it writes the byte to EC and then reads it back, so the read-back
+> may succeed for any out-of-range value (and it may not necessarily be
+> working the same for every Vivobook). I don't have a Vivobook and I
+> can't test this myself, but you could see what read-back returns if you
+> attempt to write a number greater than 3.
+>
+> 1: https://gitlab.com/asus-linux/reverse-engineering
+>
+> >
+> > In pwm1_enable_store(), when DEVS(CPU_FAN_CTRL) returns -ENODEV on a
+> > machine using THROTTLE_THERMAL_POLICY_VIVO, fall back to:
+> > - writing mode 3 and verifying the low byte via DSTS read-back for
+> >   ASUS_FAN_CTRL_FULLSPEED (0), protecting older Vivobooks that ignore
+> >   or coerce mode 3;
+> > - re-applying throttle_thermal_policy_write() to restore the active
+> >   platform_profile mod
+> e for ASUS_FAN_CTRL_AUTO (2).
+> >
+> > Reset the cached fan_pwm_mode from FULLSPEED back to AUTO whenever
+> > throttle_thermal_policy_write() runs so platform_profile switches stay
+> > in sync. Existing ROG and Vivobook machines with working CPU_FAN_CTRL
+> > writes keep the exact previous path unchanged.
+>
+> From what I'm understanding here, ASUS is sharing the same firmware
+> value for both the fan setting and the power profile. So by setting
+> pwm1_enable=0 I'd also replace the active profile, and vice versa. So
+> you make up for this by changing one when the other changes, so that the
+> values agree.
+>
+> I'm not sure how I feel about pwm settings affecting the active power
+> profile. It's not good behavior from the userspace perspective as I see
+> it, and if ASUS is sharing the same firmware value for these, then the
+> fan setting is tied to the power profile, and the kernel should not
+> present them as 2 things that secretly change one another. I'm not sure
+> if that fourth Full-Speed mode affects
+>  power in any way. Could you check
+> if mode 3 affects CPU power limits and compare it against other modes?
+>
+> Best Regards,
+> Yaseen
+>
