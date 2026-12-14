@@ -1,98 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199926;
-	b=fJSpQpx0e6To8BiR3z33Cf7lRqx7rZ2I7Q2nHnzYc1oxf3lowB2O6XVd58VODg5HC/lJ
-	 ozvTrqJ9XdKAm4bfxf5I/K6aCPgCNl0Fr+K8ZbhAJt5xnQWMfnvfzLQWEXCN45NEel4rQ
-	 HpJO26ZGXer98L1ePYh6zyyJxljJOhXquUcvZ4pJKRjodxPkyPxqwVMy1MAFXiwwN1A/K
-	 lVhLbFkQpAW+dCsyhHWBvNUMvwGwWNXtr3sBypyFTaKJQA9LvLBFCobaqougFMsF5wpx3
-	 bzNEmradVCHg2XQdZIepfxCwSWd8Z2PHe3MWp8J2/4IGGRxcDg+bzZ2ClVNYzxpBA3Q==
+	t=1797210615;
+	b=ZADxXQFB9tFRXDIdIeFDYHjnunurM6l/4xzGTOl/ZMMndiCaba7akjP9Oiqx48Z5IJkR
+	 cKOGkCc+IJcTuJ8pEVgzDL7BQt1+aJUlgsfNJEk4XgfaN/0os7ou/dwkSqfnJnAmAFtVK
+	 2bNZGDWZaZLxA7x1HgVYL9T8hNJuNiRnxDhQEL5vLEZAL/0BekX+xesGXof7SC0fQ5r4H
+	 gPDsl7tZMDb2cVgiG1dzwDKBap/yt7Oh+YUnVZHzIpkdTZhvbXeTlFYVw277xZOMqh0RS
+	 5lygtUe+cYPIYG4L6Qq1pJjlnV6WaU36rV3Tl35ird+IDLRkoPyv/ta4zDojRU8G9zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797210615;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=OXlNcL9IX6qnLXzoKYeFgxmWmdQ31XtcCySZ7oiuK/4=;
-	b=XmIMshL40ZzQi/AlyqZ8JmiuCPFVuZoiKEJsJ66YdIBJesg/nn7s5Ia8nqRnLk2/825V
-	 rrP6sIFtf7HfHGI8eriBEb0SybjpJITymm8YTdruRsO6v5qhTtN3nE3iPBU4L6hM/bfv2
-	 BRIMChrqRWtCZrgsQRPHPIWzryKuBpA0ZYXsqlvr8w1dvKz1irm1fIiGXxkJ2Z7ZHBFhR
-	 hlrDoQ5uKk4YJiO2jEjTOIGAkkEGehLyW4KZwyxA3d47THkNEf6wwAIiNegKeYQs25vXy
-	 8JsSg7fb81UUXmdfuaHWh18CFx+nhHeYmxoJtwCZZZ0MbUfaPCGX39h2y9YuW8u3jvA==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=LCyu1O/wBcmIyGcRUXvZMmIzgLdVw+WwmL6/TdVhW94=;
+	b=JubMyIWns/+6up0lLBEvgK9bWuXGr+INU8pSCkhMOFmpCo4Bnb8H/HUsBTB0ArW2S9V9
+	 JCPp71ArnZCuEprdyLomGX2qQ65f3aqhGAo36fXUb1ruKf8Xkls+ApbmuDfO4fgy2kY/N
+	 e77GufybNfe5xSy5w2e9J2RnHKndElOdtmQBh7n+kl36RH/CGIQujDskmCh8fbV357x0I
+	 zsnWlNe7DPCTv5K8zAgr38FIOGpMObQfwrzkS4CzPefSUvm6AZCu0In/sJWzfSJwq0TYJ
+	 SBShqV+iYaxUecM3KpxRqXbNXXuRGalVCUEMO/obLdS/mWt+oJgqTpstn1HFOlI4vTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VrsGZEAB;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WXQsh/Ay";
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF21606A327
-	for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 22:12:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF21606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB08606A31D
+	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 01:10:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BB08606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VrsGZEAB
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38692f62b22so4620846eec.0
-        for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 14:12:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WXQsh/Ay
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so3462458c88.1
+        for <platform-driver-x86@vger.kernel.org>; Sun, 13 Dec 2026 17:10:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797199925; x=1797804725; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OXlNcL9IX6qnLXzoKYeFgxmWmdQ31XtcCySZ7oiuK/4=;
-        b=VrsGZEABfX1Q0UbeE2hyDpi8W5Ho4PMj3NhZzDkFn2GQA67YM0OyXTGCkXY+enAFQG
-         yTi778fK51fRnuztC+kiJUOYQSbMrqje7Z1uRDWmfIJYrcT/kkXuf5w+FhDHih9eLWXU
-         cbYWIOMuXxR2NKLC/n0zVarouGFcGvlEtZZsbsGE+LqwRFDpufhgJe9O8TL7K2mpgFgb
-         E6vPk1SxpHqDdQ82km+BrLCWtKnWOBwyDB/8EO4BWMdDTUvMFIC6G7P5vL5gT16dNapC
-         8Ivi5JrncmbKBR57aJGvE8m2n97L1ZtlndaEdnv/5i8r6az+A2VkHC7a2CiKdbcNKiWA
-         dZig==
+        d=gmail.com; s=20260707; t=1797210614; x=1797815414; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LCyu1O/wBcmIyGcRUXvZMmIzgLdVw+WwmL6/TdVhW94=;
+        b=WXQsh/AyT2muh8mLsYb5nR6hbxrJhF9n0T0tKteQSegctR3W+OiqCq75OrwKiqVJxr
+         KdWzKvGgQAkdA0rLeL+ADaVXAmF8q/wkS01GIduOw0X1/vFUMehneSwzv4k9dPX+Iab4
+         J+LfyQM3/b78rRBgp22Zwpq0HQmeRF4/NStZ+Q6ScGjvVC3iF8Xwui+pYI4Z77SBGKNV
+         PrDOb4l8PY84PGsNaVyhla+o34/fy5I/VXLm3GhV6nTRFROiTFFuF4ThkPWJPuvuo7AW
+         WgT9jlwh7NDXgJIrdxUyPHfS30w4i8jrhpsPuk1zy9Vl89BTy17l2QGMZN9HZ3f7szeG
+         8Eyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797199925; x=1797804725;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OXlNcL9IX6qnLXzoKYeFgxmWmdQ31XtcCySZ7oiuK/4=;
-        b=2qPl/bVwQNxDtHI2w0pJDrDjOwALKEgGg4GyJkcXm1JfD/CbMF+grcT8YrI8XJ90sv
-         XtsG/zYYPxwNI1FAvLgp5Vx92IGV0IKp7G8H0lqm+zo94kXrwDtpPFI2q8SD2N0qM3rr
-         ku4jUlzVDzSNm/fK+uxb0NIxNv9izvbq6tZmLfUBRDxZdgu1axwa0PtIBRkEBaE/QCLy
-         kvVbRXCl0QOm7GAUWoT4c4FdAhw5Ms9q/GvmiPvRjAl38UVbqXMhweEzy+is2HPbYmuA
-         iT6uEfWPXGn5sROTRE3MRp2et05dIvm57FcAZeQgTXFbxvgniccqf5U5sC+h3xAF0HAn
-         vYXA==
-X-Forwarded-Encrypted: i=1; AL+hErFL8Ny9TIWcU6haFBvv65rm5GLlGO0IGTMhR7PlTdverOwcCAJ+2zgCJoK0jhihDSKunIRtKdMx1cc6RbkgTbNIy7eI@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuTryIhU4jnO4+0xq78l4gsBbpLCviWfPKb7NdybVK6hrtkmcf
-	gk8JcJcYxlH/xfoF55H3vNUUg6/d8IFJXDWGdLrHPecIlLDvN+gjKesk
-X-Gm-Gg: AZFdTZc+mOPn9kbwNCsW3FV0YjUILrx1MK+mJaZMYN+hRhT+AX+jrrzPdZL/rGwEZyY
-	gnMMq1racR3togfvWLFCDT2OwLWlZozUFNRuXALKHY9lPtQAPLwHyBIHm3tRXWYhz4SGGyiOL2Z
-	NloHZbVyr1JUoICaQtb0R4szoeiQq5lCNT+sacL0zRpxZw7nVQ5JnjR408MmJPQeMzzRz9OMJTK
-	ApeWeqCVLpF+oKY8kQ8nd/so51CSUOz24CEQ6qKzMAW9AXyR1laos0N3K583EbBm9DNbkPBq89g
-	iw/X8QnG7/zOnzyJZODRkbh0ezso1hBCgsTEh4GL7E0HT6roHq3cXGzhGnlfUih4U8w2TOwen+b
-	KEN2PXdC4XQmKm5/gYRweEZuL/YyWHhprMPvMXQNUbs1XjiaKpGjYLVLPND5n8ybZetIE48Yg/F
-	SSlLSn+qa2WSja0eqbZygkbdV7MUiEa476ORxprB8thtzTYc5L+iggIJkO+eKBkRqew20OgedYQ
-	kdq2w1G6AD4pg1Ao812alOG3o4AT5SZ+2T7kNzqEIUCZ978H0sX+OYR9mgviYtZre45/BOl3FNH
-	TmaShj3wbbm6lsoP0DUszR5GiN7T3xXiJpk7bYTo9rwvad4rk/jHWLawnECxfL/SejBkxy0iO21
-	HCIC/tjbnH/SEvIch0v7VagNzynVZ4A==
-X-Received: by 2002:a05:7300:640d:b0:387:55b4:75f8 with SMTP id 5a478bee46e88-389f6400d81mr6870649eec.39.1797199924890;
-        Sun, 13 Dec 2026 14:12:04 -0800 (PST)
-Received: from DESKTOP-5AM7B5E.tail07e0cd.ts.net (148-64-100-120.PUBLIC.monkeybrains.net. [148.64.100.120])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f6b3385bsm22955762eec.0.2026.12.13.14.12.04
+        d=1e100.net; s=20260707; t=1797210614; x=1797815414;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=LCyu1O/wBcmIyGcRUXvZMmIzgLdVw+WwmL6/TdVhW94=;
+        b=vII2xxm5ag0nvlFmwH5spk0B6JUez75LKMH0hWKiibzsayRmrkzR+z2dKbmh8qgzwD
+         xJELLBOl4NCNv+R1T2sy7rMP7GXBhITrMpvkZj3jgp3312R/rOf31r22LamhM9Golwjp
+         HrrJNqX2vb1+Sa8jQy0lF7pRPYDh7zA7iOncLovOYs6B3d16J11RnUaLMGfoTGyCBzsg
+         Imq/fxZNHch/IjdwC0FFuzXjjWiwzxgiojgeb24si7I1O0OLVd9feFyVyRHlb049a1sU
+         IokakyqyU4wpvrCBYqoUt50va2bDd85ax32Xucyyc91cPWGzE19Xy8eGr0LSyPRkHmdI
+         yo7g==
+X-Forwarded-Encrypted: i=1; AL+hErE3PhPSkgRTcycs6tzjx1koS8D7XTIP9iyUYR91oJ8ozuyrQev9bWRXU3NMOwFlq1gwjQSJww75sEFlcq0NNZMQ7knd@vger.kernel.org
+X-Gm-Message-State: APuU4Z9JFhERn27sNRz/vzKpJ80U7ibNsdfoRxS2rPDYTospoWG0h/Cs
+	bMbEW5WX5c/k0x7NAhs8/pAm47lsll6Q+LDXSl1hnbNASveHIvIz0xOR
+X-Gm-Gg: AZFdTZfZLlNSfdPwSOwYQK81OdPmIkwj8+gbu/U7hLXAWS8Tjx4y8XST1yBsHAwLXhu
+	Ep6jQ0kKv2ecEKQzoUym4ueMxtIU3j0JtJBhEQWBxARsln9MT9s/34i3QAzknmRL4D0FFcnXluk
+	WpUl5aUay9zZ9soPN7bGk8OhMfp6jFAAXWCKDMtBiouOmlNX0koMyVnZoKJNIWqha4JoW6TlTM8
+	mLbl05h0xOeJJPkGDqrJvU9EQ3GVJmFDYiFKhz+h5N67LMKxFxyXkg3hTIf5N8fZ0ToKgs0o+xN
+	piRm5BYdPPCFKmaJ/A/+4xPM0DmQ7ZU7bfcq3ML1Zb03K5TDun2gAQnX7FNmUhxxR9EZdQ07YoB
+	JYG6GqccugN99Xiey7Uun5F6ZPc1uQFSxXe5tdQNkB+Nw+DJS6UyWLM6OPY9haDAnLfasGNx0Qh
+	u/vY0IJ9rHWAwuaE21+Le9a7C67eD/lDMzFW3JWerd0lHSgLqT4ggpKl3H1sGXLWs5u9ewAQhTH
+	dj9htVg9yETAK7rJuIQdsAT7j7lYIyYwBVR1ltT+Dxu4yI3WvzzxHcRwnTomUUNjw0j5lgb0ogU
+	BMlvKW4xjLWVbXqcRYLD+AobUAEu/hdG2/S5iIN3FwL1yBjg+8bfNNVXwoH8IEYxirKHjXIpps1
+	RaszLSN4UpByXX4Xa
+X-Received: by 2002:a05:7023:a4c:b0:1b6:2693:9d1d with SMTP id a92af1059eb24-1b62693a184mr3253151c88.29.1797210614253;
+        Sun, 13 Dec 2026 17:10:14 -0800 (PST)
+Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:e33:288b:2849:11bf])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068077sm20997027c88.2.2026.12.13.17.10.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 14:12:04 -0800 (PST)
-From: Bozhen Peng <bozhenpeng93@gmail.com>
-To: Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>,
-	Mingyou Chen <qby140326@gmail.com>,
-	Ilya Gladyshev <ilya.gladyshev@linux.dev>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Armin Wolf <W_Armin@gmx.de>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 4/4] platform/x86: bitland-mifs-wmi: Support WUJIE15 PRO HPT
-Date: Sun, 13 Dec 2026 14:12:01 -0800
-Message-ID: <179719980525.5549.1270524720331654241.wujie-hpt-v7-4@gmail.com>
-In-Reply-To: <179719980518.5549.2797328429688097946.wujie-hpt-v7-0@gmail.com>
-References: <179719980518.5549.2797328429688097946.wujie-hpt-v7-0@gmail.com>
+        Sun, 13 Dec 2026 17:10:13 -0800 (PST)
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Date: Sun, 13 Dec 2026 17:09:44 -0800
+Subject: [PATCH] platform/x86: thinkpad_acpi: guard hotkey open/close under
+ HOTKEY_POLL
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -102,68 +92,120 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-thinkpad-acpi-hotkey-poll-fix-v1-1-e64530cc6555@gmail.com>
+X-B4-Tracking: v=1; b=H4sIANdBH2sC/yXMQQ6CMBBA0auQWTsJHRogXsW4qGW0I6Rt2mIwh
+ Ltbdfn+4u+QOQlnODc7JH5JluAr1KkB64x/MMpUDdRSr0gRFid+jmZCY6OgC2XmN8awLHiXDUn
+ roRsHanU/Qn3ExDX//pfr33m9PdmW7xSO4wNmvDn+gQAAAA==
+X-Change-ID: 20261212-thinkpad-acpi-hotkey-poll-fix-244738720468
+To: Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: ibm-acpi-devel@lists.sourceforge.net, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ kernel test robot <lkp@intel.com>
+X-Mailer: b4 0.17-dev
 
-My WUJIE15 PRO only charges over USB-C, so the default adapter
-check would block performance mode even with the charger plugged in.
+When CONFIG_THINKPAD_ACPI_HOTKEY_POLL is disabled, hotkey_poll_setup()
+is an empty stub, so hotkey_input_enabled is written in
+hotkey_inputdev_open() and hotkey_inputdev_close() without ever being
+read. With Clang and W=1 this triggers a -Wunused-but-set-global
+warning.
 
-Match the HPT board by DMI and skip the adapter type check. Use
-the firmware's profile mapping of performance (0), balanced (1)
-and low-power (2). The firmware reports Fan 2 before Fan 1, so
-label them in that order.
+Because the open and close callbacks only exist to toggle NVRAM hotkey
+polling, move hotkey_input_enabled, hotkey_inputdev_open(), and
+hotkey_inputdev_close() under CONFIG_THINKPAD_ACPI_HOTKEY_POLL and
+define the callbacks as NULL when polling is disabled.
 
-Signed-off-by: Bozhen Peng <bozhenpeng93@gmail.com>
+Fixes: 81cdaedb9719 ("platform/x86: thinkpad_acpi: fix deadlock in hotkey input open/close")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261212214329.udUV9n8h-lkp@intel.com/
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 ---
- drivers/platform/x86/bitland-mifs-wmi.c | 31 +++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ drivers/platform/x86/lenovo/thinkpad_acpi.c | 32 ++++++++++++++++-------------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-index a524bdbb95ad6f96f2f815e0fef7cc492956ccfe..ad8a873be8457e96641ecdb15399aec9b8e423f3 100644
---- a/drivers/platform/x86/bitland-mifs-wmi.c
-+++ b/drivers/platform/x86/bitland-mifs-wmi.c
-@@ -191,6 +191,29 @@ static const struct bitland_mifs_quirks tm2424_quirks = {
- 	.skip_ac_type_check = true,
- };
+diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+index e51e00153efb..0af86a9e6018 100644
+--- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
++++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+@@ -1813,6 +1813,8 @@ struct tp_nvram_state {
+ /* kthread for the hotkey poller */
+ static struct task_struct *tpacpi_hotkey_task;
  
-+static const struct bitland_profile_entry hpt_profile_entries[] = {
-+	{ PLATFORM_PROFILE_LOW_POWER,   0x02 },
-+	{ PLATFORM_PROFILE_BALANCED,    0x01 },
-+	{ PLATFORM_PROFILE_PERFORMANCE, 0x00 },
-+};
++static bool hotkey_input_enabled;
 +
-+/* The HPT firmware returns Fan 2 before Fan 1. */
-+static const char *const hpt_fan_labels[] = { "Fan 2", "Fan 1" };
-+
-+static const struct bitland_hwmon_config hpt_hwmon_config = {
-+	.fan_labels = hpt_fan_labels,
-+	.num_fans = ARRAY_SIZE(hpt_fan_labels),
-+};
-+
-+static const struct bitland_mifs_quirks hpt_quirks = {
-+	.profile_entries = hpt_profile_entries,
-+	.num_profile_entries = ARRAY_SIZE(hpt_profile_entries),
-+	.supported_features = 0,
-+	.hwmon = &hpt_hwmon_config,
-+	.skip_ac_type_check = true,
-+	.skip_profile_restore = true,
-+};
-+
- static const struct dmi_system_id bitland_mifs_dmi_table[] = {
- 	{
- 		.matches = {
-@@ -221,6 +244,14 @@ static const struct dmi_system_id bitland_mifs_dmi_table[] = {
- 		},
- 		.driver_data = (void *)&tm2424_quirks,
- 	},
-+	{
-+		.matches = {
-+			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "MECHREVO"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "WUJIE15 PRO"),
-+			DMI_EXACT_MATCH(DMI_BOARD_NAME, "WUJIE15 Series-HPT"),
-+		},
-+		.driver_data = (void *)&hpt_quirks,
-+	},
- 	{}
- };
+ /*
+  * Acquire spinlock to write poller control variables as an
+  * atomic block.
+@@ -1854,7 +1856,6 @@ static u32 hotkey_reserved_mask;	/* events better left disabled */
+ static u32 hotkey_driver_mask;		/* events needed by the driver */
+ static u32 hotkey_user_mask;		/* events visible to userspace */
+ static u32 hotkey_acpi_mask;		/* events enabled in firmware */
+-static bool hotkey_input_enabled;
  
+ static bool tpacpi_driver_event(const unsigned int hkey_event);
+ static void hotkey_poll_setup(const bool may_warn);
+@@ -2545,17 +2546,6 @@ static void hotkey_poll_set_freq(unsigned int freq)
+ 	hotkey_poll_freq = freq;
+ }
+ 
+-#else /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
+-
+-static void hotkey_poll_setup(const bool __unused)
+-{
+-}
+-
+-static void hotkey_poll_stop_sync(void)
+-{
+-}
+-#endif /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
+-
+ static int hotkey_inputdev_open(struct input_dev *dev)
+ {
+ 	guard(mutex)(&hotkey_mutex);
+@@ -2574,6 +2564,20 @@ static void hotkey_inputdev_close(struct input_dev *dev)
+ 	hotkey_poll_setup(false);
+ }
+ 
++#else /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
++
++static void hotkey_poll_setup(const bool __unused)
++{
++}
++
++static void hotkey_poll_stop_sync(void)
++{
++}
++
++#define hotkey_inputdev_open	NULL
++#define hotkey_inputdev_close	NULL
++#endif /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
++
+ /* sysfs hotkey enable ------------------------------------------------- */
+ static ssize_t hotkey_enable_show(struct device *dev,
+ 			   struct device_attribute *attr,
+@@ -3544,8 +3548,8 @@ static int __init hotkey_init(struct ibm_init_struct *iibm)
+ 		return res;
+ 	}
+ 
+-	tpacpi_inputdev->open = &hotkey_inputdev_open;
+-	tpacpi_inputdev->close = &hotkey_inputdev_close;
++	tpacpi_inputdev->open = hotkey_inputdev_open;
++	tpacpi_inputdev->close = hotkey_inputdev_close;
+ 
+ 	/* Enable TrackPoint doubletap event reporting by default. */
+ 	tp_features.trackpoint_doubletap_enable = 1;
+
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20261212-thinkpad-acpi-hotkey-poll-fix-244738720468
+
+Thanks.
+
+-- 
+Dmitry
+
