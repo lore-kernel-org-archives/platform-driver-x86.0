@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261540;
-	b=Ha39xLCYJ7vpSMC5YHvOXsix6Gxqtvkq683+4Hd9W9hQJ6sdxtK05Tgika1raD2dvwB/
-	 Fsvd2M7hfzOOVzZsXEu0pJaLiSh8EI5l0iQZpqRHigHo5p4mDDC2fItlI4q2zIq0nTwKr
-	 OK8SSzWJuSb4+xF6kk3X01zlq6OflvOhi0+QNau+tsXd1Tc9vPUtURxKRn8C8AwXNiWDY
-	 7Dn2aLM9HZbvYKHonibFRMDFwUTMy9h0sX8YCW4W3qT4/+TNHMNFHMP0I/aWVwGF0YwuC
-	 W+z7h8QFQXhkbe6ATo/OoqaRV1HULpqYQ0+5sTIhnFNjTRaYz7YqtgGn5TKj+xWUqUw==
+	t=1797261554;
+	b=AyMkbHmGfOKjMXT9pKHiUuv2U0AS2SbnvJfFAAXfB3iUurbJKUj/mdRXV2FXkhKBLs9L
+	 rF6g4CaXXS9KYRQEGC2V1uU2pHWyG9OaH43gFQyir5D6NTXEDAiD60D7yWPJHneWnMD98
+	 rDrUsM1vwUbc2XDDQmUOliglBs0gVIuqOiRdEFAWFXKsr76KLD9DaeMEo+XFw5Dhx+Ivd
+	 qEXzb4ZUB3vCKtyv4I3dYYlK318Ud0M5RwUca9Zo8KIm5queOxinAdnenz3lK3h5KzLSe
+	 Xg8k2tRSJc2OEMXCaHtOPf3POIU6HZLRpfuRGtVxTnu1XHKYY2hrNDJlVQrUfTf96AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261540;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=QlO9CYq6QcOj1TTMlzE26avCIvV60r2rDrThTKrs5m8=;
-	b=rY34P9O/wWcFMHiIK+Nz9RVgzw4QtvIjWR64Y/FVSz/6UaNg0CCYqU7f2CfM61nMNd9p
-	 8bv+au5YLs5gtOmkkArl9FU7hOCipVlUUt7yPLAqb1S6muZafFaztcDlWtfTxNkOPgjyC
-	 sSZ+H82+T/+zACL4gdLT0WS2ymOckr6BjLH+aXZLg1MHKMMgV2Lz4EwMjWs6ptL1EKisA
-	 5V95gJ+wPNjoREBkP8vynmvCmFLISdL66OLUUAJMqh2dU7bQodMdDl0KSXew560DARC3t
-	 q/Q0ygrkiXxD0cXC9TUR70P6/Y1kXNbDzir597QVkZWDNlso5b1dpszMkZ7oGSqHLrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261554;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=17Fd52t+6lpWquGKd/PB1bWu1gdXSU/V8QMFVWmNXqM=;
+	b=tlVl+o8famOpV2LKDk90EkSqXqVqG63ugbsEn+9OvTHx39XXwyLAewCkl2xUqiRzNDN3
+	 d8/oW4CEnjB2RzlhX8phCt5gwBPZcGcjb6hwMT21QHD+LLjjGpiJYW5IMFKc2M9HBJn06
+	 Br5UXAfdTJR5+I177/ukxCTc/XpWInfUYiTQSUESc7vc+MNHI6Z7/olYcis+qAIs8AEwX
+	 OqN1G7/wNtIkyTp63uyN/iqkrqsYnUzqk0k1kWOEJrkTpjpy05b4yY7TliniAW5ig5UhX
+	 RA3yUMivP+kqTKi86W8lClng10fiTKbI+WYu4ANbJ+pL8gE+5yqqQx14eoV9ZM/OD7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Yj8K/7lL";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MyfwA+6g;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3D4606A327;
-	Mon, 14 Dec 2026 15:18:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB622606A329
+	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 15:19:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB622606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yj8K/7lL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 358421F01564;
-	Mon, 14 Dec 2026 15:18:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261539;
-	bh=QlO9CYq6QcOj1TTMlzE26avCIvV60r2rDrThTKrs5m8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yj8K/7lLdS+AXqOz8uU+xML+6gsvu4XmIKmTr7g6SPTI9QCpe7PSWK7uV81GNJnHi
-	 ALRacvzdtnqgtSLc+rQXxvuluO0i1q45nqQVIZL49d3ETjlCmYp7BOvkqvnVAZ1t0V
-	 7ngqVOc2qP6MzIbhTiWZ3bFLOBuCK6+ronkIunCIRosJslVvBa02q/VNNEU3vz+8mI
-	 ZsGJrthTQXFrg36MeiCg40fSWAyQompZDWnyIgHj0LycLt/J0UvFUdUXFdXVBubhwd
-	 J6RFVrDLWOcBsiGpOjT5iYbjGt0fI0gvh82odOgTPUTgI1d6A6JUSn3uchPBhmv9jI
-	 lQeZVeDisaK1w==
-Date: Mon, 14 Dec 2026 15:18:53 +0000
-From: Lee Jones <lee@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Rong Zhang <i@rong.moe>, LKML <linux-kernel@vger.kernel.org>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
-	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
-	Jorge Lopez <jorge.lopez2@hp.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	Muhammad Bilal <meatuni001@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Subject: Re: [PATCH v2 00/10] platform/x86: Fix lifetime, bounds, overflow,
- and IRQ ordering bugs
-Message-ID: <20261214151853.GJ4353@kernel.org>
-References: <20261213161447.3225155-1-lee@kernel.org>
- <ad5d19e59c99d0f3d1a4abeb26535a11e9692b49.camel@rong.moe>
- <20261214104950.GE4353@kernel.org>
- <060de669-e9bd-e5be-c7f8-8841182cb511@linux.intel.com>
- <ax_Rap_4d4wAprke@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MyfwA+6g
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797261553; x=1828797553;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=17Fd52t+6lpWquGKd/PB1bWu1gdXSU/V8QMFVWmNXqM=;
+  b=MyfwA+6g10B+d47sX7CS0wxGy+TJFiRsipaW9AZoQYomW2/3GdWWr3tz
+   Po569H8I5mvNaiCo7x6MvZoUoVN20nSLEdEeV7rXatdv1IHdbwn3A5t8P
+   AnwObAH74xddE5YhWkv2ioWq8XsmRCRQ7ne8fMvAtBnv5OKed/AmCkdi0
+   dvQeFZMKzmosB8zD3FPAQGjA3swCFXEqjYSOKqHS1Hm9NhprZ2+mdhJdO
+   GKq/OTZc0eOVBeEmmW+pzzisoIT4EqPrD6RH4jWsxTNijuigzmtAwSUF8
+   km6gKWDztcpvWwX8hcITjou9zd+PnLHcNO4zkQ0yRbSLPVgszci3zokQI
+   g==;
+X-CSE-ConnectionGUID: WJy5npZDSyWzHX7Fq0XX9g==
+X-CSE-MsgGUID: D8hKYhOVQnCwioDpelGntQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6224627"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6224627"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:19:13 -0800
+X-CSE-ConnectionGUID: PsAcRm1cRLyhbDD0zgnffg==
+X-CSE-MsgGUID: 5GnsbHknRcWwIsrUJ6f/Ug==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16482207"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:19:11 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 17:19:07 +0200 (EET)
+To: Cymirk <cymirk874@gmail.com>
+cc: corentin.chary@gmail.com, luke@ljones.dev, denis.benato@linux.dev, 
+    platform-driver-x86@vger.kernel.org
+Subject: Re: [PATCH v2] platform/asus: asus-nb-wmi: Ignore GX651AR event
+ 0x5e
+In-Reply-To: <20261128221454.6749-1-cymirk874@gmail.com>
+Message-ID: <ccbea36b-de6c-ca6b-206e-2156a70ab5de@linux.intel.com>
+References: <20261128221454.6749-1-cymirk874@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -77,34 +79,115 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ax_Rap_4d4wAprke@ashevche-desk.local>
+Content-Type: text/plain; charset=US-ASCII
 
-On Mon, 14 Dec 2026, Andy Shevchenko wrote:
+On Sat, 28 Nov 2026, Cymirk wrote:
 
-> On Mon, Dec 14, 2026 at 12:51:16PM +0200, Ilpo Järvinen wrote:
-> > On Mon, 14 Dec 2026, Lee Jones wrote:
-> > > On Mon, 14 Dec 2026, Rong Zhang wrote:
-> > > > On Sun, 2026-12-13 at 16:13 +0000, Lee Jones wrote:
+> The ASUS ROG Zephyrus Duo GX651AR reports WMI event 0x5e when
+> the detachable keyboard is attached or detached. The asus-nb-wmi
+> driver also handles this event as a wireless-console enable event,
+> where it can be interpreted as a wireless key event.
 > 
-> ...
+> Add a model-specific quirk to ignore event 0x5e on the GX651AR.
+> Keep handling of events 0x5d and 0x5f unchanged and leave other
+> ASUS models unaffected.
 > 
-> > > > Hmm, you didn't keep tags from v1. FWIW, my tags are still applicable.
-> > > 
-> > > Yes, looks like a missed a few tags.
-> > > 
-> > > Apologies for this.  I'll go collect them up and resend.
-> > 
-> > Okay, if that's the case, it's better you send the entire series in v3 so 
-> > I can replace them all.
+> Signed-off-by: Cymirk <cymirk874@gmail.com>
+
+Hello,
+
+We cannot accept anonymous or nickname only contributors so need your real 
+name (in SoB and From as they should normally match). Think of it as 
+signing a contract or so. For more information, what signing off a change 
+means, please see:
+
+Documentation/process/submitting-patches.rst
+
+
+> ---
 > 
-> Note, `b4` is capable of taking tags from previous rounds if nothing changes.
+> Changes in v2:
+> - Rebase onto pdx86/platform-drivers-x86 review-ilpo-next.
+> - Adapt to the ASUS driver relocation into drivers/platform/asus/.
+> - Use matching lowercase Gmail addresses for From and Signed-off-by.
+> 
+> Testing:
+> - checkpatch.pl: zero errors, zero warnings, zero checks.
+> - Build-tested both asus-nb-wmi.o and asus-wmi.o.
+> - Hardware testing (v1): ASUS ROG Zephyrus Duo GX651AR, Fedora 44,
+>   kernel 7.2.11-200.fc44.x86_64, using a temporary out-of-tree module
+>   built from the v7.2.11 driver source with the KEYBOARD_KEY_5e hwdb
+>   override disabled. Keyboard detach/reattach and typing worked;
+>   Wi-Fi remained enabled, and evtest no longer reported scan code 0x5e.
+> 
+>  drivers/platform/asus/asus-nb-wmi.c | 18 +++++++++++++++++-
+>  drivers/platform/asus/asus-wmi.h    |  3 +++
+>  2 files changed, 20 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/platform/asus/asus-nb-wmi.c b/drivers/platform/asus/asus-nb-wmi.c
+> index 9b2a4b829885..24c25cad03c9 100644
+> --- a/drivers/platform/asus/asus-nb-wmi.c
+> +++ b/drivers/platform/asus/asus-nb-wmi.c
+> @@ -158,6 +158,10 @@ static struct quirk_entry quirk_asus_zenbook_duo_kbd = {
+>  	.key_wlan_event = ASUS_WMI_KEY_IGNORE,
+>  };
+>  
+> +static struct quirk_entry quirk_asus_gx651ar = {
+> +	.ignore_wlan_enable_event = true,
+> +};
+> +
+>  static struct quirk_entry quirk_asus_z13 = {
+>  	.key_wlan_event = ASUS_WMI_KEY_ARMOURY,
+>  	.tablet_switch_mode = asus_wmi_kbd_dock_devid,
+> @@ -598,6 +602,15 @@ static const struct dmi_system_id asus_quirks[] = {
+>  		},
+>  		.driver_data = &quirk_asus_proart_px13,
+>  	},
+> +	{
+> +		.callback = dmi_matched,
+> +		.ident = "ASUS ROG Zephyrus Duo GX651AR",
+> +		.matches = {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "ASUS"),
+> +			DMI_MATCH(DMI_PRODUCT_NAME, "ROG Zephyrus Duo GX651AR"),
+> +		},
+> +		.driver_data = &quirk_asus_gx651ar,
+> +	},
+>  	{},
+>  };
+>  
+> @@ -723,7 +736,10 @@ static void asus_nb_wmi_key_filter(struct asus_wmi_driver *asus_wmi, int *code,
+>  	case 0x5D: /* Wireless console Toggle */
+>  	case 0x5E: /* Wireless console Enable / Keyboard Attach, Detach */
+>  	case 0x5F: /* Wireless console Disable / Special Key */
+> -		if (quirks->key_wlan_event)
+> +		/* The GX651AR reports event 0x5e on keyboard attach/detach. */
+> +		if (*code == 0x5E && quirks->ignore_wlan_enable_event)
+> +			*code = ASUS_WMI_KEY_IGNORE;
 
-Interesting, I didn't know that.
+Why did you add your own solution to the same problem?
 
-Sounds risky though - I'll follow-up with v3, as requested.
+> +		else if (quirks->key_wlan_event)
+>  			*code = quirks->key_wlan_event;
+>  		break;
+>  	}
+> diff --git a/drivers/platform/asus/asus-wmi.h b/drivers/platform/asus/asus-wmi.h
+> index e53c6b3fc619..2391b9d30e27 100644
+> --- a/drivers/platform/asus/asus-wmi.h
+> +++ b/drivers/platform/asus/asus-wmi.h
+> @@ -53,6 +53,9 @@ struct quirk_entry {
+>  	 */
+>  	int no_display_toggle;
+>  	u32 xusb2pr;
+> +
+> +	/* Ignore event 0x5e when it represents keyboard attach/detach. */
+> +	bool ignore_wlan_enable_event;
+>  };
+>  
+>  struct asus_wmi_driver {
+> 
+> base-commit: 6fc627bda235ac5b6f43b5f784b81d6c2450ae5a
+> 
 
 -- 
-Lee Jones
+ i.
+
