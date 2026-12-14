@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246631;
-	b=25c3Ykfo+xpQ8sLTpxDpNSVBazYa7r23PaDGOlk5ruhxUS+444dH/eW7whjNklcbqQ5s
-	 ZJgwXhSDKojaX389CNwP/TDUfy4euxhVWoAm/FV2OfcuBsHzR3T3yK1i/fRyWtLxkZsgq
-	 EniO7oVybVkepC+fGiXNUVsjjT0p65gi8F2pntzXDE8kdw0OMMgJMfl4egGV3vQhRKtfJ
-	 mSLj1U3bU8TJ6qaMGsDpGVCsUMmzjdsoo/5pc9uvemNLeRqOIPQFcPMLAPLrWXJza53xH
-	 NLfzU2T4QwHBTh8KGBB1ZLtTL/SpdnThJERknNnMZmfWt15cTi6Sdd7FYiIgh6NjhWA==
+	t=1797246894;
+	b=IPX0pNR7sHyEtkp8TTpT59uDMyG5b4cMVkgMFcble+rqkcGyPeQC3SEcDYZXJ4dPvSCQ
+	 KeJ+g+sIuYVFNRg3P483UfaHOQk+Js9h6YXZ6j6RX3atTL40bDZzMbgUQ8K8nXZo/5iAO
+	 nb6Z5AKI3gsN2v2x+0+6gZX7KQoSERWy24gBOU1UhrzcCK93k2aXHfTNUhITs3x7Kc9J8
+	 4tCAhb7tzT85pf2cd7jvqcwUUl/yrUjlQTeh82p6s+OyO4wIUFz9G1jzWs92L6D2iAIX+
+	 Wd4+nSb7iws6IDzPBx4616c9gj1j1OT0I8+0twwJE0mJeWopzRnNBQlZCkUVQQ7Wqtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246894;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=vGOpYTEw/jMd/HWS3BUJy4MJNgygvW+K9bUWtuLcU4E=;
-	b=si1blJ7m8mslJkWyPYwoP5hAkjlfEaziv2V0PtcKykOey6wcd53nNhRu4jCkZlekCacP
-	 FSu3TiYHRr6SLGwxamGGEBqgYVOSSAED+lyZqrCwYdmyBIVvXIBcawP2cTujvUOigL2L3
-	 JdvrNtvV40CIs/zriWdwBoWoAji9uMFEQppNzvOVCPZQ9K7ZR0bD2s8g5zjmraXv0sjpr
-	 PPIBaDZClZk7VJ8WVXoMkQKPQ+r+pQxPwmYXP+519lfH2OcouAlt9I1dMwsmOvh9BSQjS
-	 rPJGa6sYvHrvKbGEKE2fDS9dTdjE06VeLK1I/h4ya99qsvRpQGrCOf5UYyTPeKGtiiw==
+	bh=NVEbASC7xG58vO7wnvz07sRPRGUiMjQPWNP5LqHFyuM=;
+	b=OFzl83C496M0nxE6K7TJhOnzwDvVhBCGD/1IvU55MaWK6gv4444oLZtVEgt7YLuq6Eu6
+	 gZspm4e4mRH4q/c4aEYtX/MJHsE1OtgwVvOUFU0YX4oZHVKIq+tyARJ4Sc2hiZbEPRu/W
+	 He7NHqc9m0FuRNqm7CiHpFASwzY7HaD+gwi2eYgWGEuNQDv4M24vV+QsLRRffVlPYmzkK
+	 wPfA94H3W+7MsHQxPLtOWWmp7AK0i7Wvy8gb5leEELSiDalc8kn7Zi5tSTqaJFengo8e4
+	 5K+I8QPKbpxU9+lF3IWZidHetXoKBPaC5rRApcN/z2rj+mqCU5oPL5R/2ycF0o6BTBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RVs31mpy;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqzzD546;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7649606A6B2
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 11:10:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7649606A6B2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28A6606A6A5;
+	Mon, 14 Dec 2026 11:14:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A28A6606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RVs31mpy
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqzzD546
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797246630; x=1828782630;
+  t=1797246894; x=1828782894;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=vGOpYTEw/jMd/HWS3BUJy4MJNgygvW+K9bUWtuLcU4E=;
-  b=RVs31mpy2GS9hs2o7pYT4jYDbnw8eB083FBm+oqoOYI/AWJQ5Nj9pRze
-   /mpseE+Rj7oS4ZjoNGG8VYG6mgcjk/9+I6caaJfmv5Lr6bI7XQsZBOHVG
-   vqyUP0WxvXJeN85THbXXfXF78E+VSY8vtgKHN/tL2CiIfuIOnLxK+n7MN
-   UI/dtPmdGqQhXdv/FoThkjbyACOw+3kGzTDujJm+2VmmcNJlhdXQv2U8g
-   1/ij6ZMqU03MugalXtQPGuQ2eG8ZCP2Wm63A1xoMMzVZDh24smlUSrpxG
-   V3mi0l1nsWIxfOsjMmU0NPXmQY7xhLpfPEuY+JQ4kr4mnYyD6hz5VO/uy
-   g==;
-X-CSE-ConnectionGUID: CmFkYtLnQMugJakTI5EvxQ==
-X-CSE-MsgGUID: V07swa9aRtuljV5sonhGHQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6163664"
+  bh=NVEbASC7xG58vO7wnvz07sRPRGUiMjQPWNP5LqHFyuM=;
+  b=XqzzD546U0Tbjwql7SxWTNn3k36re2B/1rLwvjO365b8SnmWjZJw5qTU
+   M6ditNqaxz8xeWGkye0kjwWLxj945LOYKIPxruN2k+vL8il+gOmtav+79
+   TZa3ywstDqqcrj5zaoFrCBdLjVKJxWBPzqwjS1jto49khlX5tRyMHq3eI
+   F9xLGYaKPSFOwETvcZV7xpT8I0xYAheVtoEGYPtvpxjqgaNOWcgF3b/nq
+   VKBaIh5OLho2huABjsuqxo44StQVuDdEOZ2waDD+mSn2bSWn72/CHe933
+   LTKdwijsxvFU9CGU3Z6Uc+IlZGBsKR9j2s5LglXeyQCbnAdt9rfEcAsi8
+   w==;
+X-CSE-ConnectionGUID: sBkv6hU6Qe+69CMXz1lUbQ==
+X-CSE-MsgGUID: 36kHhUd8T4mjMtVmCulM4Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6381406"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6163664"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:10:30 -0800
-X-CSE-ConnectionGUID: lfPq93UYR/un0fZAgcppig==
-X-CSE-MsgGUID: meaNTMzxSp28Ego6/idTPw==
+   d="scan'208";a="6381406"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:14:53 -0800
+X-CSE-ConnectionGUID: nHSWronxRBy/eiNjcPyGKw==
+X-CSE-MsgGUID: VQgNPoHGSo6ZNB86afbybg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16495849"
+   d="scan'208";a="16629105"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:10:27 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:14:50 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: hansg@kernel.org, Hans de Goede <hansg@kernel.org>, 
- Vadim Pasternak <vadimp@nvidia.com>
-Cc: fradensky@nvidia.com, platform-driver-x86@vger.kernel.org
-In-Reply-To: <20261213131234.2422244-1-vadimp@nvidia.com>
-References: <20261213131234.2422244-1-vadimp@nvidia.com>
-Subject: Re: [PATCH 0/2] platform/mellanox: Prepare for new Nvidia BMC
- drivers
-Message-Id: <179724662198.9747.8277343640794423052.b4-ty@b4>
-Date: Mon, 14 Dec 2026 13:10:21 +0200
+To: Hans de Goede <hansg@kernel.org>, David Melikidze <mezigore@gmail.com>
+Cc: Jelle van der Waa <jelle@vdwaa.nl>, Armin Wolf <W_Armin@gmx.de>, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261212135513.55822-1-mezigore@gmail.com>
+References: <20261212135513.55822-1-mezigore@gmail.com>
+Subject: Re: [PATCH] platform/x86: acer-wmi-battery: Enable health mode on
+ Predator PA08-I51
+Message-Id: <179724688567.10153.14911846902095085217.b4-ty@b4>
+Date: Mon, 14 Dec 2026 13:14:45 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,17 +84,16 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Sun, 13 Dec 2026 15:12:32 +0200, Vadim Pasternak wrote:
+On Sat, 12 Dec 2026 13:55:13 +0000, David Melikidze wrote:
 
-> Patch #1 prepares infrastructure for new Nvidia BMC platform
-> drivers.
-> Patch #2 fixes the lock issue.
+> The Acer Predator Atlas 8 handheld (PA08-I51) supports the battery
+> health mode. Add it to the DMI table so the charge limit can be set
+> without the force module parameter.
 > 
-> Comments received from Sashiko, reviewed and decided not to be handled:
-> 
-> - [Low, pre-existing] mlxreg_io_attr_init() passes the platform-data
->   label to devm_kasprintf() as the format string. No in-tree label
->   contains '%'.
+> Tested on a PA08-I51 (BIOS V1.05) with the charger connected at 87%:
+> selecting Long_Life in charge_types stops charging (status "Not
+> charging", current 0 A); selecting Standard resumes charging at about
+> 3.35 A.
 > 
 > [...]
 
@@ -109,10 +108,8 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/2] platform/mellanox: mlxreg-io: Size attribute tables from platform data
-      commit: ed6326e35ca4ed5365bbdd3a981f71ccee67d39e
-[2/2] platform/mellanox: mlxreg-io: Initialize the I/O lock before registration
-      commit: caaffaec7b861e262ab7b6b3b4867e1574fb2833
+[1/1] platform/x86: acer-wmi-battery: Enable health mode on Predator PA08-I51
+      commit: 39575ba6de87f7781a31c797f68e36f3a0cea0b0
 
 --
  i.
