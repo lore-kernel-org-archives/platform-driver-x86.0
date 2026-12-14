@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.1
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797269537;
-	b=Pzz+E6soalkwBVddgXrxqwxD9sWKkEggv6chSO5hJrWbfpRZSQIJ8WNoD8ez3fJTSAPu
-	 zQAVJYACaYJLzx3+I0Rl47pBqXCYDlGwDzT/Bp/ZOIWIAQRYgT4MKzhybTQQ8Xh0yGtF0
-	 tQ8E5rBm552TkQvRJn/73cEUkLAmCN6WXmTBiKFcgVuVFXIQG1iiqRJgWFPlC3NCqKwbU
-	 4qCaidKNC48CgJCW7BbPtQz8H6kyKXz8vMiq5WjubQrViUTyASMrnFTU/OzpO+atpYndv
-	 DOr8ytJaZ1uASf+LyElnTvYQ8lN93iscks2kpSCREYEQJ8PwusDYw/5Xbg0gIAK+TDg==
+	t=1797269539;
+	b=jyjui+mPCUFuHs3m097xtK+cVECeV/xGRqXmmV7h6XQ+MndO5mFpPPObk88dzDkMxHFM
+	 b6xen1Z+UvXrdnIC+oAj8pt+kWtIbQYlliA1Qj5SM+SsQCjhB7RVyMgB4CJaJwJS0ISWu
+	 40FqYD5RrX78mk83c2rBDtHH3w/C7miFe+vlrJmnHpiX1RTlNMxOglQlBHDEMi/pZvrDP
+	 5pR9fXwXibor76n5k2SF5GeiVV7SHdBLey+y9gOeIjQoVBTWfhsg9/zahkbyKxFldLZ7C
+	 n8OwtuAukjnj2eAqdgKlCzLzvCjBwcBMhrAEEyhh0BuzfHCb5I7JC4AaPVxDcBLNNHQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269539;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=16THh6IclCL+ysudV+pgooHH6xgDcQehsta8ytlRya0=;
-	b=WZVIPogFpje80wHVX5Uog1bq1uxo/mMMg0BxXjq+8GtjCs8D0BR3TbSgjIjWm/oKPmVf
-	 /nlouM4nxGndH2hEheLauUZ7FlwBZrc2wjWOOQK0L/HnchKdTLMN0VvI8mdQgNYOvqla/
-	 Wh9A1klix5BnSfF1jjECB2jskFY/pC5BL9GzrPJkxlFwIB7lzHb6VOZfc9af3JQ55T+ZF
-	 YMYZ4+a7Fu8Ee2ag6y1bNSAm7nsAllWk217hStmTlI1kTNowVAVHTTijahSoTMOSYwuZs
-	 8XqEF6myxCid7SAtdpUVdSl/+kfsHbv/LCpqx+esGnH6q8J3GI8yOcO9vtAXeBe6MJQ==
+	bh=m2Sn0/XQEFYfQdu/uXw06yKaDCNu2xmOTHih8AGcuQ0=;
+	b=oLqvx/Aq5SWpS7A64NdNG+lOcqIwO0Jsf4fAJjw3WDZgzjleWoqMMZfMowKdU0s9gokd
+	 WTcse8sUTpbwQuIuulJDv3nta5lcK6BgP6BdNJ47gRNmJ5aQPxlu2y/zU/pw3hWBG6jQw
+	 Rgj8VRWx+Z970Hh+IwDAl9tddvMV7ZWGjC66+8Gd1KSrMxFr02OAq0263E7c/LSiK++4D
+	 T2sKzK9Yn159B1I4PprdB9bQP5xUhDxYZem+jD0qfK8+Tr/69lPEUKbSaVWshrtIfzFl1
+	 reY7RuOVPkt6ea9NrmuuCL4N1+reXZHRLC1xm3+zoWOJ3VO96oCkORjt2ykVbPnFidA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3la3N98V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.1
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013001.outbound.protection.outlook.com [40.93.196.1])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Yk5kUztt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.45
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010045.outbound.protection.outlook.com [52.101.46.45])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47471606A334
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 17:32:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47471606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7C5606A336
+	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 17:32:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C7C5606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3la3N98V
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Yk5kUztt
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AKrxFfrJs3XgrnY5Qe3EONrdNuz9NkMWVjDAmETzLXt3sY9t/1xLfVi0pOBjDl65LLoHYFP9w8eI8vItZIU4KgmQM7RLXfJ3LTSsAVAQrJzqcttdjRRxGvG6/vODH86YpdyjBLkjfCs80xz582WeaEqs/dwzgefpC41plKAjhd8JSK7XI/CHlJlIcg7W0C4y01vL4KQIy1zC5o2cIxL8zSvZYm9DDpJNkdq5BxYi8VfdFxvMNItQj893AVbdhjba1QgsqBhsJTbkvkGvXBFMT/+xqfalgB1zO79Q2xO1uOCDCpDIcZY2zR3n+G/iw2zIKS+9JnhTzhIEDLbukXD0gA==
+ b=haUlGEj3OuaKhnw/l+icLB4XpO45UQdVOSUum+cfk1waeyygfNPPac2VOKpBZEv6LZq3Xka3vDNw6h6e1N/J+R9RZYtnNWKpM/yZ/p1YdtzaQs2EsG406xdMwIr8Nssbp/kWlGZhYGV5cmw8d69SnyXFZYY+urnstozc/oHQ8VZbDp5tf46VrJVAdpsvooeUb+eeM8RE6JEPJk1H9Li6NtgrWJwJcmWOX34mOJJZgKU+qAxPBvg/JQsv6ucy55DrNRuoO5E9SXSsXYjYHFOpr1nftOk4qu6+Zy9cKryzxFiYWvh0X1OkuDNn3/1WSKSF2NJmlZ3IA0YufrFEslMKBw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=16THh6IclCL+ysudV+pgooHH6xgDcQehsta8ytlRya0=;
- b=wbTnK3MLjZCQbu09DAGYl88NlqSIpR0CcjSU5n5DEhzTQvRHES5i+fjM3s0ESsOL0wrRmQQLQrWkLbeWLhCxRm1r43lD4A9SI4hd6iWyC9zQvEoo3i3ho2vKQ9D7SkPYZ6U5Qy5v1kvTVfP62BJ+Eu8IKJpwci7xhSodmQvoXByokwX11gD5UZ+3qnMoj5Az3ZAYK6GnEnrKE47lN4QGlXZpIyv40fBe+n84lHRpolSFgvN3POVLxQLN2I+VEcXbjsQHXm84e6Ho7q3JPXZoiAndfSUdj8FksHonUXxZpsO0OXEwClgHxfit1hKnxdDj+nVDN7gWeKx6HwNO2snqhw==
+ bh=m2Sn0/XQEFYfQdu/uXw06yKaDCNu2xmOTHih8AGcuQ0=;
+ b=I0JhKKPKJA+MuTiCOInM7EmJccaHMy1xmYt/Z0DOaaTEh5X8VlTl73EIkOrlmh3tKDsr5Unelw0nURF0+V6JCThIdzOWg/2QoW4QY18FAXg5sZj31Fb56W9K0/VH2ZvGd3tn1ldjq/d6LiO2MNewdGkC/rFPzaxovVoc5Xiu7ta422IGtHljNp+I+6GgcKfXP+HjdqhN/1tYSkCnDgMi8U9d9XLthR4snOb/XrkyOOqj5O5KLK+5n/ONSUmxYjirx802YzUNGF33/H2GnPHvERY0prDJKuNpv+KF0HG3o2zU4gFwUiQOrlBfUkCAObzyUQuXHhKQ/ujthS5qgYh73Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=16THh6IclCL+ysudV+pgooHH6xgDcQehsta8ytlRya0=;
- b=3la3N98VTp+4jIl2aLmXH5kytn53yBi49Cjsej+twEmHLK4LQfd2ujGZMewHhkpGTeFF7lnXf47JjzJuS89rHyjzBdYKMwQ/i0/uF/Udeyg9PWv6EqunaGFwCz//FBYc86lbvpD9c4b1ftZbrEAkt53f0j6qFlM4rbGXNAlfKqU=
-Received: from BL1PR13CA0008.namprd13.prod.outlook.com (2603:10b6:208:256::13)
- by SA1PR12MB7442.namprd12.prod.outlook.com (2603:10b6:806:2b5::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Mon, 14 Dec
- 2026 17:32:09 +0000
-Received: from IA0PEPF00000045.namprd04.prod.outlook.com
- (2603:10b6:208:256:cafe::8e) by BL1PR13CA0008.outlook.office365.com
- (2603:10b6:208:256::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Mon,
- 14 Dec 2026 17:32:08 +0000
+ bh=m2Sn0/XQEFYfQdu/uXw06yKaDCNu2xmOTHih8AGcuQ0=;
+ b=Yk5kUzttvsQlmvFZf8xfMFpVxKiH8BuBisCK8w3zGejtKPqqwYW97WK3zIFn5CngOEp4CuP9fygN4gQWh3hHfPLGByL9CTaTBKj/ScuMviIR/T0ezCRymZSlbD+mZ0ntdAiSkZKIPQCEcm/EybSGfH9zCu5DWyHFccY+wUr+wOA=
+Received: from BL3PEPF0000021C.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:20f:fc04::639) by CH3PR12MB8187.namprd12.prod.outlook.com
+ (2603:10b6:610:125::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
+ 2026 17:32:14 +0000
+Received: from IA0PEPF00000042.namprd04.prod.outlook.com
+ (2603:10b6:20f:fc04::1a4) by BL3PEPF0000021C.outlook.office365.com
+ (2603:10b6:20f:fc04::639) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
+ 14 Dec 2026 17:32:12 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,22 +80,24 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
 Received: from satlexmb10.amd.com (165.204.84.17) by
- IA0PEPF00000045.mail.protection.outlook.com (10.167.249.169) with Microsoft
+ IA0PEPF00000042.mail.protection.outlook.com (10.167.249.164) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 17:32:08 +0000
+ 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 17:32:11 +0000
 Received: from airavat.amd.com (10.180.168.240) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 11:32:05 -0600
+ 2026 11:32:08 -0600
 From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 To: <hansg@kernel.org>, <ilpo.jarvinen@linux.intel.com>, <W_Armin@gmx.de>
 CC: <platform-driver-x86@vger.kernel.org>, <mario.limonciello@amd.com>,
 	<mpearson-lenovo@squebb.ca>, <prasanth.ksr@dell.com>,
 	<Dell.Client.Kernel@dell.com>, Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Subject: [PATCH v3 0/5] platform/x86/amd/wmi: Add AMD Overclocking (AOD) WMI driver
-Date: Mon, 14 Dec 2026 23:01:39 +0530
-Message-ID: <20261214173144.1762957-1-Shyam-sundar.S-k@amd.com>
+Subject: [PATCH v3 1/5] Documentation/ABI: sysfs-class-firmware-attributes: Allow write-only current_value
+Date: Mon, 14 Dec 2026 23:01:40 +0530
+Message-ID: <20261214173144.1762957-2-Shyam-sundar.S-k@amd.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261214173144.1762957-1-Shyam-sundar.S-k@amd.com>
+References: <20261214173144.1762957-1-Shyam-sundar.S-k@amd.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -111,122 +113,57 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
  (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF00000045:EE_|SA1PR12MB7442:EE_
-X-MS-Office365-Filtering-Correlation-Id: d42522fd-bb19-42a6-55df-08df5a082dfe
+X-MS-TrafficTypeDiagnostic: IA0PEPF00000042:EE_|CH3PR12MB8187:EE_
+X-MS-Office365-Filtering-Correlation-Id: 16dd9359-9897-4bb4-5cdd-08df5a082faa
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|18002099003|10067099003|261009223027099003|261102123227099003|261026140227099003|261022075727099003|261022105027099003|261028144727099003|261021121427099003|261026121527099003|6133799003|11063799006|56012099006|13003099007|3023799007;
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|22082099003|18002099003|10067099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|11063799006|56012099006;
 X-Microsoft-Antispam-Message-Info:
-	iwzykIHDAvAwlIwPRUEJJt5GpzZwOcQKk/DCUHzzWHzABWUEycM2Dqc1VcmHdU/4o10lQ8ZN33fCST4oOOybAORQb71BOQOd7twu4mYPQcffN86xmHfCBN0v/jeG7ckSS7sRtnyt9QkArygficHLTH9FPk2RhrPMhIY0i/ZELIBvEqiWj+CFeTNzLfXPmIhP7hV7H5n5xvn8CwiJPIM1KmLkibAGlCXr4Nopj7GBh32YyN3q9o7F2wNVd8z+IBW46oRo+PC+sBGSeN7E7+Ib4+Hh043DwXCC2XW9Kwl+d6SbOQLX9Fru3u6w+8zwo5g81+BEQGFFqs9TmBpAKq8mLUFSNZi/9wjysp4PsrgSN6LIalZ2E8G3Q52GpzARGHHyKYkoB28KFifwQ55CZUIOqoZqyCfULu3ZwS72yATg2FxhDqwmVfhPGETSGBt+998czVM1HamUA1VcDQL7j640GBSHL8ymKAbYE1tmFN7FxkTp7b8PPMllzgsJsJaiVLp0f06YrLfy5IVUjujc5qjP8BXtIBqQNyygFBzZopo/1UGdIr9G20+4mxuQc8DjBillhhFEpJv4i1lDAj8nayMhic6zlFUzg08If1eNdqwyHuBIFUzb2J8xt91x+dAys4J/ZMytXHDFGLvxi8IP1R7NJw==
+	/r0UT58uZd2Bkz8Uv3OlfywMXEwxyf0wMOdRxVKN/pWBA/ehbg7w1D2TAK/IXNbuFKEaGjXFqer+tXVkTYDbfGTR+3Lwaj4iy5r8znUeoQqExlGNDNVHi9WzW6+k//9uU/8sjKDXeHtAE1CiUvzdUxsZC6qklhI7Vl0HTdfwEqyotkW/cXVmbAm7Te9FGT8ZMJhhnrrnHogXajpeBH1eggn1ssDaf2enOTg+DzsSwvDzfyH8dH8sMBPGoGNbuQudgQ/FfmMB6SntOjvEHE9HWTv9tcIqrp5wkZrySxI5yaKMv5jst2QwIiIsJjHgo3mEOU56r1xpLuCfZqB5/Os8D/jKnOwMBN+1UIls2IP6hVndgjtleGbzrnfK/jkdm0X5UmJJXGlBxsEDESyyRTOhYuFwV2GAQ+9Ub90ztp4BMRNix+W2DnMnjCEaKsmKBsQNvjNoYwxWhHitMBz7qcbbpJj2TFT0mj5IubXxgUIq7NqUxxYeP3XSoIRFkGCM1mAz8/UzGkFAvX6ERD2JvcqRtxxb9679lIB9V0T5Dh0PSmcPvtRKakuoI3VR1mSp/OM1ZFy+YXM6t5NTAyBV1yGYwZF00xu253LxFupnDdKoElHlb1JVJ7Mpoc7Y5ITilN032Qm4yO4OGh3Stb0YqvqAzrJjorcxBx+aopaffIS0WgMgBD0UpuRyCWT9napQow48l8jss9TGX8blp5zH2wrnEg==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(10067099003)(261009223027099003)(261102123227099003)(261026140227099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021121427099003)(261026121527099003)(6133799003)(11063799006)(56012099006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	RglQM6sUmf8MkOAyhlZU+LIySSGn3Mj1Q9eo0U9hYAJw5woM+ACnYYY9U/ovFpY4TPMCEqt84/eyJf3GDJB5Eq/mPO9YkVs03aLR4xwqTzevWGjWbS77NZ/nQaRPEj+VjhmE77dVrLXgE6lRKd0VPAyjEhj+ddE/mE2vcSS6/rHL4xP9XUZYD1PuoL+SZoGpO2e6xQSubrhzaJ1txB8T0Wz3Zr7eNKCguriPejnEoySfjSjXWSPxPMZLyXz5W4hbUe4DyFYG/Qc1XVQPtPSIj3D5W25YC2bYBJBqHXGJwTy8ZstlxRsPQIz+Yqi4ILlRpPpIMc8H4BhDSv/EbASDFiGqy+WCi+15kxJ4SMy2DrMHTpPyNnUZl2OC9Yx47MgPr46BCYzep5nuN+5L5MJNDH0kGzvOHHxNo+zfCqRtAaJX8WIGcZxNR3/dYh2EgDWt
+	9Mvg2Axa5a6iRe1UE/F6jYc/Of+UUexObYe9opyQLA9KRglmiTE94lTUF7KioWfQP/QkQaRbh97YTcCmik1FkGJTzP+W/Jd3XSDNm96Cl/qk4TNqaWhhMxrUQrZuoJQv9umXg+9+nHGDOTJ71gDnapSPTEcrmCdC3p6OLNDq/ieJWB2NTa9Jdr84VHuT8mWdo6poM7A2M6G6FUaDahGwd2PKvUd4x5Y+jjHzHCG9Ml1vDxZ93UX5Mojb7OkBxqEeFuKPueZYI4i2GEJ2UuADQPI3GsB1yrKo1yW+jwb7NyBINFWdVLgofCgq+k1xUcDp6mUKhudOZ2IVwpg2nYfXWczk2wdAYtSSSb6/HJCPkJjLvZ7fc5na0telE74NEugKZ1BB8hQLnVWQtu0gkjcqat6X96o9ZDdhSqASHTLygPcAk3XJ4ld4NhHc8V0lR1Pe
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:32:08.7343
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:32:11.5475
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d42522fd-bb19-42a6-55df-08df5a082dfe
+X-MS-Exchange-CrossTenant-Network-Message-Id: 16dd9359-9897-4bb4-5cdd-08df5a082faa
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	IA0PEPF00000045.namprd04.prod.outlook.com
+	IA0PEPF00000042.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7442
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8187
 
-AMD Ryzen platforms implement the AMD Overclocking (AOD) interface in the
-platform firmware and expose it through a WMI device. On Windows, this
-interface is used by AMD Ryzen Master to change settings like the CPU
-power and current limits.
+Some firmware stores a new value for a setting but does not report the
+active value back. For such attributes, current_value cannot be read.
 
-This series adds a driver for this WMI device. This is an initial version
-of the driver that exposes a small set of settings through the firmware
-attributes class, in /sys/class/firmware-attributes/amd-wmi-aod/:
+Document that current_value can be write-only in this case. The AMD
+Overclocking (AOD) WMI driver added later in this series needs this for
+the PPT, TDC and EDC limits.
 
- - PPT, TDC and EDC limits along with their supported range and step size
- - SMT enable
- - current memory clock (read-only)
-
-The firmware applies new values on the next reboot and does not report
-the active PPT, TDC and EDC limits, so their current_value is write-only.
-
-AOD and HSMP both touch the socket power limit, but at different levels.
-AOD changes the firmware setup option (the PBO PPT limit), which is stored
-and applies on the next boot. HSMP changes the runtime limit in the SMU,
-which takes effect immediately and is lost on reboot. This driver only
-deals with the former.
-
-The firmware supports many more commands, and more settings can be added
-as needed. For debugging and platform bring-up, what the firmware reports
-for all commands can be read through debugfs, and any command can be
-applied through the debug_cmd attribute when the driver is loaded with
-the debug_support module parameter.
-
-Patch 1 allows a write-only current_value in the firmware attributes
-class ABI, patch 2 adds the driver with the firmware attributes, patch 3
-adds the read-only debugfs interface, patch 4 adds debug_cmd and patch 5
-documents the WMI interface.
-
-The new drivers/platform/x86/amd/wmi/ directory is meant to collect the
-AMD WMI drivers over time, along the lines of drivers/platform/x86/lenovo/:
-
- - one driver per WMI GUID, with its own Kconfig symbol
- - aod.c (this series) is the first driver in this directory
- - amd_halo_led.c would move here later as a separate series
- - shared code goes into a common helper file once there is a real user
-   for it
-
+Signed-off-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 ---
-v3:
- The WMI handling, value checks and setting detection are unchanged from
- v2, only the way the values are exposed changed. Most of the diff in
- aod.c is v2 code moved to the kobject callbacks, the new code is the
- firmware attributes registration, the cmds/ directories and the
- debug_support check.
+ Documentation/ABI/testing/sysfs-class-firmware-attributes | 3 +++
+ 1 file changed, 3 insertions(+)
 
- - Expose the settings through the firmware attributes class instead of
-   attributes of the WMI device. Names, units and value checks are the
-   same as in v2
- - Make all debugfs files read-only: replace get_dvalues and
-   get_minmax_stepping with cmds/<command id>/minmax and
-   cmds/<command id>/dvalues, drop run_command. Writable debugfs files
-   cannot be used when the kernel is locked down
- - Allow a write-only current_value in the firmware attributes class ABI
-   (new patch 1)
- - Document the attributes in amd-wmi-aod.rst instead of the class ABI
- - Add the debug_cmd firmware attribute for raw commands, only with the
-   debug_support module parameter (new patch 4)
- - Rebase on pdx86 for-next
-
-v2: https://lore.kernel.org/all/20261118153523.3627870-1-Shyam-sundar.S-k@amd.com/
-v1: https://lore.kernel.org/all/20261010190543.563161-1-Shyam-sundar.S-k@amd.com/
-
-Shyam Sundar S K (5):
-  Documentation/ABI: sysfs-class-firmware-attributes: Allow write-only
-    current_value
-  platform/x86/amd/wmi: Add AMD Overclocking (AOD) WMI driver
-  platform/x86/amd/wmi: aod: Add read-only debugfs interface
-  platform/x86/amd/wmi: aod: Add debug_cmd for raw AOD commands
-  platform/x86/amd/wmi: aod: Document the WMI interface
-
- .../testing/sysfs-class-firmware-attributes   |    5 +
- Documentation/wmi/devices/amd-wmi-aod.rst     |  458 +++++++
- MAINTAINERS                                   |    7 +
- drivers/platform/x86/amd/Kconfig              |    1 +
- drivers/platform/x86/amd/Makefile             |    1 +
- drivers/platform/x86/amd/wmi/Kconfig          |   21 +
- drivers/platform/x86/amd/wmi/Makefile         |    8 +
- drivers/platform/x86/amd/wmi/aod.c            | 1088 +++++++++++++++++
- 8 files changed, 1589 insertions(+)
- create mode 100644 Documentation/wmi/devices/amd-wmi-aod.rst
- create mode 100644 drivers/platform/x86/amd/wmi/Kconfig
- create mode 100644 drivers/platform/x86/amd/wmi/Makefile
- create mode 100644 drivers/platform/x86/amd/wmi/aod.c
-
-
-base-commit: 08682ae9f796869bd78bb579e5b56d05ff2aca34
+diff --git a/Documentation/ABI/testing/sysfs-class-firmware-attributes b/Documentation/ABI/testing/sysfs-class-firmware-attributes
+index 40e35fe97a7d..eb7838f26bd6 100644
+--- a/Documentation/ABI/testing/sysfs-class-firmware-attributes
++++ b/Documentation/ABI/testing/sysfs-class-firmware-attributes
+@@ -36,6 +36,9 @@ Description:
+ 				This file can also be written to in order to update the value of a
+ 				<attr>
+ 
++				If the firmware does not report the active value of an <attr>,
++				this file can be write-only.
++
+ 				This attribute is mandatory.
+ 
+ 		default_value:
 -- 
 2.34.1
 
