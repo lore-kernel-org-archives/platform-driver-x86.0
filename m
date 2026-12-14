@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=MMWNsViMtB734ztPWxby9gpyh29xPzog3tmHz/5h+Yx0LAwK/DRMexnaxXEmJ3JKrR7k
-	 y87MX93H5vGJsdJKHADKr+gm8O5WCW8BWsDXB4HYqD5qjBv6y+zvA2Pcp1KD2wjtEooCq
-	 fF8Vxp3D+5K0LJRWaRMiVA6V4BhLvzJ2OtIOM3kRq0lWURevkGN+f7n0SVaN1YQZRlrmn
-	 VCe9sh/2N/vsM30v54hJpTBxSvrHkl9yNZx2gfSc47psG4WuJtUGqba9XONF3Hp2/iMCa
-	 AbrOvzXEeXktopzCaLcQ5bBtH4b4xkOU01wb1+3RnpYB3NZXg374LZxYMEx2viUuMhA==
+	t=1797239282;
+	b=ggRY9Jjhhaxl8tQ8XrmgxTe/yIjA6KMyGq90rjuoaId0QiJ6JJqd+5jKnp8oRe5ZX5OP
+	 JdwS7Uggc34LQTJFN3dlK5LVv+lvyFyCJYK2NhjNkiPAlW37LKU2fGJW0KSzPfuc9GhxS
+	 YJsxobdzaLfZ2m3GF5iBNP//GbIdXt8Gmw6d3lUIOkyZMl8B+85Yqu3uuWI2wOhoTjHoM
+	 L+mbuFrbybKc8TpCAiDI0FZujcjdkoQvjssKF8iIbz8/9KqtntiL60CugO/SU6+LeAzaS
+	 E/36YC7x2Jw3e9aa9eyilmY6UGluMhm1dDa+inEyXsNXAO+zqE50Z0pVMebYBwFWK6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qRcLmSqcI0gmvIudnOIwmbVHKbotEGG6LtK3EOGg7tk=;
-	b=jXhn1vL+u7tbZ5e0yHJA0fRn3hzrhdrAuQ6jPBqNQpYp1tWP+mT/2YA3w7TXyaYDhUnL
-	 vjsJY+gOs7D31ICPGaEsA+MCJxCcee/ok3j67QRMFG2M+0VeFOaDceI+XuNtOBSA264qF
-	 o8bLZGpjRO6/9JxzSEJSycoHQUXv0vuQUDEcia2KaliwJOXXnDqMwr04qfXmjkT/hkDdk
-	 JsvhHrEfH8cpny/3hdkAr1ZmtMPM7DaLUu4Du5TIy1P1QID8JNxIRTP5RyVsC0RHAQ6Ee
-	 Ggrd0w9sNZZPPcagPfGORVlhiPS6+AdAuNshIwI8P9z1QXXG9jTki0uXq6pIpXWoBaw==
+	bh=1bpFAZpJEmY3+lYV71bWkZcbq94ZYRs2km7PSJ5f9Yo=;
+	b=UataSdItZRz68UPcPamcDXXMd/q0AUt60MsLXuqyWhlK+9FnLe8E0N0iH0gOpPrP2jJA
+	 rSAEW9sI5iWpsuGYp/z4m8JLz1cQ9kwaa3BLMJgPkhSDtnPhzah3HqumWxTccQNp7LUJs
+	 6TihNlc+JSeF4E01W8rIndBzeWT6mlmUobMzgsBUVkTvckUXkqescUiNS4MPSIB3yaSpB
+	 Ejf90Mh+Yp8znv2u4DZLw4tMhsFLvqiYIQHeZ97J+P03kAGNgmNkyBdtaUEEL6sNZ6nPL
+	 UL2ydfGtthEOQ1a8ZCDyb+ue/pylgE+wdVv42tdGgBqvcvh+F2R1rSDCsrsCvuzeQ4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pg2vlION;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKlEj0Bs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26EFA607041A;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D8660A263D;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pg2vlION
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04C261F02829;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKlEj0Bs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E8C71F02833;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239280;
-	bh=qRcLmSqcI0gmvIudnOIwmbVHKbotEGG6LtK3EOGg7tk=;
+	s=k20260515; t=1797239282;
+	bh=1bpFAZpJEmY3+lYV71bWkZcbq94ZYRs2km7PSJ5f9Yo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Pg2vlIONXw7YaSj0KlyOFI5+gKvArQAYJnPepLqvBGgNGHJRk8wPKW1HxtZkEpmEZ
-	 UTIuRZPzQZRYQW2YP9CIh9BASdRDsUuX5sKUBOQItcrxH4LA935EfT+En+5cyTfer9
-	 J9BjimdcBgzTIziKgcf7W/X86NkoPlpsiBsN3Cxfp0/mMGnqZMarNu9LtzDboSPd8F
-	 niIYtuMlGbwSzA05ipNdyED2Ez+X0qE9ikD5BuybBZY00qxDyBBayyjTdNzSkWYQOE
-	 JL77KTkiwgXibmrNGiCi8K4csLe5t8cOm0EHjmpmgl3BLaZQJnpOY0g6CJDwr80lAN
-	 j1lLekKXkCrNA==
-Date: Mon, 14 Dec 2026 10:07:58 +0100
+	b=kKlEj0BsS5djiVJig8Duq1tT/Han/ztaqSbHQDkOcJUAe5JJ1f81alF88reMcQXXk
+	 zdfJpMjLDulX1iPLEva7dMytGeCuR2AC0HD3MSxETrF/bbMAAVz3lU5e/lc6GFuvp1
+	 LZ55CaSWK5HY7XcSefXM4ekiCiPmNOp4bZCbb4jBJLJW5wr/WAHt1UW0Qn4gykpHlc
+	 YaumT0Kpvyh0FTSvx7bn2NUlUiZzJ0BcRQTgPKA6dTzLygd/0raH/nHKXchJ0h2E1B
+	 LK9gP/nsFvvQwdvCRp+eshQDiY/cPm5cjqoUfOTzaIB5s1y1/sEZXf5daEF7Fz/jvW
+	 0VfxLQPPTCzlQ==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-kernel@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	Hans de Goede <hansg@kernel.org>, Stuart Hayes <stuart.w.hayes@gmail.com>
-Subject: Re: [PATCH] platform/x86: dcdbas: free SMI buffer in dcdbas_remove()
-Message-ID: <20261214-prehistoric-puzzling-flounder-edbf31@quoll>
-References: <20261212093141.2754741-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: hansg@kernel.org, stable@vger.kernel.org, jorge.lopez2@hp.com, 
+	linux@weissschuh.net, linux-kernel@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, ilpo.jarvinen@linux.intel.com
+Subject: Re: [PATCH] platform/x86: hp-bioscfg: allocate password data before
+ publishing
+Message-ID: <20261214-amazing-serpent-of-serendipity-7cfedf@quoll>
+References: <20261212074003.3136197-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -59,63 +60,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093141.2754741-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212074003.3136197-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:31:41 +0800, Hao Jiang wrote:
-> dcdbas_exit() frees the SMI data buffer with smi_data_buf_free() before
-> platform_device_unregister() removes the driver's sysfs attributes.  The
-> sysfs store callbacks can still be running at that point, so a write to
-> "smi_request" that is in flight while the module is being removed keeps
-> using the freed SMI data buffer.  smi_request_store() takes smi_buf.virt
-> and then reads smi_cmd->magic from it through dcdbas_smi_request(), which
-> is a use-after-free read of the coherent buffer.
+On Sat, 12 Dec 2026 15:40:02 +0800, Yuanfu Xie wrote:
+> hp_init() publishes the string, integer, enumeration and ordered-list
+> attributes to sysfs before the password attributes are populated.  The
+> current_value store callback of a published attribute calls
+> hp_set_attribute(), which dereferences bioscfg_drv.password_data in
+> hp_get_password_instance_for_type(); the same store callback then calls
+> hp_clear_all_credentials(), which dereferences the same pointer.
 > 
-> The window is small (the pointer load and the magic read are a few
-> instructions apart), but it is reachable.  The report was reproduced on
-> Linux 7.4-rc6 (292ac9b693fa) with the unmodified dcdbas module, and the
-> same report appears on current mainline (07aa4b02beee), where dcdbas.c
-> is unchanged.  A KASAN report in smi_request_store() is included below.
+> hp_alloc_password_data() runs after the other attribute types, outside
+> the mutex taken by hp_init_bios_attributes(), and sets
+> bioscfg_drv.password_instances_count before assigning
+> bioscfg_drv.password_data.  A write that lands between the two
+> assignments iterates over a non-zero instance count with a NULL
+> password_data pointer and crashes in strcmp():
 > 
-> Free the SMI data buffer from dcdbas_remove() instead, right after
-> sysfs_remove_group().  sysfs_remove_group() drains the in-flight sysfs
-> callbacks before it returns and the platform device is still alive
-> there, so the buffer can be released safely.  The comment in
-> dcdbas_exit() that claims the buffer can only be freed from the module
-> exit function is therefore obsolete: sysfs_remove_group() now waits
-> for running callbacks and removes the attributes before the buffer is
-> released.  dcdbas_exit() no longer frees the buffer and no longer
-> dereferences dcdbas_pdev after platform_device_unregister().
+>   BUG: KASAN: null-ptr-deref in strcmp+0x21/0x60
+>   Read of size 1 at addr 0000000000000000 by task sh/77
 > 
-> Fixes: 435a80f610b2 ("[PATCH] dcdbas: dcdbas_pdev referenced after platform_device_unregister on exit")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+>   Call Trace:
+>    <TASK>
+>    strcmp+0x21/0x60
+>    hp_get_password_instance_for_type+0x5d/0x90 [hp_bioscfg]
+>    hp_set_attribute+0x32/0x140 [hp_bioscfg]
+>    current_value_store+0xfc/0x1c0 [hp_bioscfg]
+>    kernfs_fop_write_iter+0x1d7/0x280
+>    vfs_write+0x602/0x7d0
+>    ksys_write+0xc9/0x160
+>    do_syscall_64+0x116/0x5f0
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    </TASK>
+> 
+> On a kernel without KASAN the same access is a NULL pointer dereference
+> oops.
+> 
+> Allocate the password data before the first hp_init_bios_attributes()
+> call and drop the HPWMI_PASSWORD_TYPE case from
+> hp_alloc_attributes_data() so the data is not allocated twice.  On
+> allocation failure, unwind through the existing
+> err_release_attributes_data path.
+> 
+> That path calls hp_exit_sure_start_attributes(), which passed
+> bioscfg_drv.sure_start_attr_kobj to sysfs_remove_group() without a NULL
+> check.  At that point the kobject is still NULL and sysfs_remove_group()
+> dereferences kobj->sd.  Guard it the way
+> hp_exit_secure_platform_attributes() already does; this also covers the
+> pre-existing error path taken when kset_create_and_add("authentication")
+> fails.
+> 
+> Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
+> Fixes: 63e8f906e94e ("platform/x86: hp-bioscfg: surestart-attributes")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
-> CONFIG_KASAN_GENERIC=y, CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.
-> With the unmodified module an in-flight write to smi_request reports the
-> use-after-free below in 5 of 5 runs (one without the window widened by a
-> probe module); with the patch applied the same write in the same window
-> reports no use-after-free and no warning in 4 of 4 runs.  A reproducer is
-> available privately on request.
+> Tested on Linux v7.3 (KASAN + LOCKDEP) as an out-of-tree build of the
+> v7.3 sources, verbatim.  The natural race window is a single kzalloc()
+> inside hp_alloc_password_data(); the runs below widen it, using a kprobe
+> module that stalls inside that allocation, and an ACPI table providing
+> the HP WMI GUIDs so that module load reaches the point where attributes
+> are published.  With the unpatched driver, a concurrent write to a
+> published current_value attribute during module load crashed the kernel
+> in strcmp() via hp_get_password_instance_for_type() on every run (3/3);
+> with this patch applied, the same setup runs clean (no KASAN report, no
+> oops).  On torvalds/master e844957d87c0 the patch applies with git am
+> and passes checkpatch --strict; it was not runtime-tested there (the
+> runtime evidence was gathered on v7.3, c03c1a14507d; b83b037f934e and
+> e844957d87c0 carry identical blobs for the touched files).  A
+> reproducer is available privately on request.
 > 
-> [    9.938655] BUG: KASAN: use-after-free in smi_request_store+0xa1/0x120 [dcdbas]
-> [    9.938663] Read of size 4 at addr ffff88800c880000 by task sh/94
-> [    9.938672] CPU: 1 UID: 0 PID: 94 Comm: sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [    9.938682] Call Trace:
-> [    9.938684]  <TASK>
-> [    9.938733]  kasan_check_range+0x39/0x1c0
-> [    9.938738]  smi_request_store+0xa1/0x120 [dcdbas]
-> [    9.938744]  kernfs_fop_write_iter+0x1ee/0x2a0
-> [    9.938753]  vfs_write+0x5f8/0x7c0
-> [    9.938768]  ksys_write+0xc4/0x160
-> [    9.938789]  do_syscall_64+0x11a/0x610
-> [    9.938795]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> [    9.938826] The buggy address belongs to the physical page:
-> [    9.938828] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0xc880
+>  drivers/platform/x86/hp/hp-bioscfg/bioscfg.c              | 7 ++++---
+>  drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c | 5 +++--
+>  2 files changed, 7 insertions(+), 5 deletions(-)
 > 
->  drivers/platform/x86/dell/dcdbas.c |   10 ++--------
->  1 file changed, 2 insertions(+), 8 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
