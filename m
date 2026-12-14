@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254343;
-	b=yPi9HFiADF/bXmGnz/BTBL4Yj79yrBzcKg+HUIu9p/uNujNPetuZO3j8u8vmCY2tpjAK
-	 ++N+6FN5FeL/3Bs+FBPZYIY1Qm9G8fRYIJyIeueNHYodsPiYz+XygzwN6olYpUFb0lx6+
-	 9wZC3OP9o7MkIDmfpinHcs1ARAaM2LqyZeLRzqomtQbeRRHIVP0w+ATOT0VnqVPnp9BWd
-	 zYRpCarTCdQc1vvqCDA2Gt5HoQd8Iot2FlQe7aK4vcJCsopYtdOu2UHwAKU8J6cfBqgeA
-	 sP1bG/1ss0aP12jvazJjchb/+wXm0QrYBtRz/QkEqnzuDNiAc2NCwFQj8mt2dy9Z0tQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254343;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=Ge+l4sKaFzmtQCghvDhmVltyrp5TRpOFZwC60e4AJ/E=;
-	b=IYo3shsQ+qTSzFNDLwQvZg11I9xvZD24JlIedQky5U7Q7JPmHxyX8UPr5V+TMbtGxAcJ
-	 /Se3v7nEmuWJA6PxmF1jsZgNzSrMZyrKUov7WfUdS4RbSWnivhakOpkstlRvpk6bVPCr/
-	 qa/swFfK+SfAMKBFqjXD/E7Ix90VLWjJBTdwhuZwwdcHl2H0a5tkrpizXwAGVqtaScU67
-	 3cU05lWR2qnRv6+05P2LIIKXaGeb9Qx9t18EevHIxB6A9J48krrCZz0x4ZJ8peoR/GyDU
-	 q8X1YTs857WfQiUedBbxVUoATjiO90nEz0uyWQYA6HXe4TYvsx2ztF654eU5emQ2yVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bMKIOoAh;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797255120;
+	b=AjZDWJHh/1DxE5Vv/AbfTZu/9BAkYlrXxWt+qkKQVmf7k4tsp5mGiqwT1b779IA9vyWs
+	 VlPzE5WfuIVu8fTaUk17jwB81/ZKYE9w4lXbUyxwOCRe7hVa1QMvwDD2nGSMqT0GFxpo6
+	 LUuWwUFtRg9UiUnZLb1yfXN4ev2HG+0Un3SaBFnuGW+Gv5cSqOEeu3wEPtsiiF+Hm9veF
+	 VYV56NrVRVG9HGgURFeSTjg6ITeYqoyAtoh/2ADJeWxylZaI4rx5YxwYFLgBKPSE6g9CI
+	 YGvQ1N8JJxV8J07tw9aLrRqEUlRBGnywjQxbnTrsBlsrGz2LLFo0MrXwqCnyyuFr8bw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255120;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wdrVDGlPoo/qlcmB4Fy6y28ew1JBnTwQHyqh5suC+3w=;
+	b=MOcL5czNEAikJx+mTYJJilTx4rzKBeywzBGN8z3hT7z18Ex0/dqaBcsiCCk/2FgkW9f0
+	 ws/10PEUAweRfnEXDgTj9xxQ9HtSFKCIUit70Zgjk4oWwNVT129Rdj1YeV/21bagE89x2
+	 /CKOpS7Mqp33VcJvP5FS8u9w4PasRnYZQdAXJk+ZQt85O+P/8RIi6+m/04TRdDk7nlBM1
+	 Z2ZqdlEHA/h49XZSbIUXia8P3WV4dn0fdHKc0Le6YFRyJxMmAe0mfCtBvqsjV0u9dmMte
+	 Gixc0bQL1r0o/t5kPHia7fbNZLdVQ83iE8NeOWxSS0o4zymy0OvB2cqd5T6u+LD/geA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaIK2pNW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7351D606A31D;
-	Mon, 14 Dec 2026 13:19:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7351D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EEE5606A31D;
+	Mon, 14 Dec 2026 13:32:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bMKIOoAh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797254343; x=1828790343;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=Ge+l4sKaFzmtQCghvDhmVltyrp5TRpOFZwC60e4AJ/E=;
-  b=bMKIOoAhWv2ODRcJxQVvc054t1w8/pWktoxNjQKYGgUatTupVwpkNPNw
-   VpzeyMwKLx+EbnjW8gxIXeK9/tmegd4fyiCFLujJy28D5Qzx7QZkkx/hR
-   79YD9mb/hJGL3pJP+B1CQE5Z/uA2MO1QapUKbo4o5i/7oAXftt1EQazAM
-   qR6CTXbzsPq/ibWRD2U0RJGmqbr/DUFsPMJIW2tfnAuubDAu2BYTSCk4l
-   lzeqT++giiJoqyTaSCdICIKN5n2P0q7dyKkpq3nrQUykbtIWSnjijiDOC
-   bl4gzGpVH2NRzXLTYD6hApf/L/kVttjU45/Ucyzp0mRgFc2z0wpGWyr6j
-   A==;
-X-CSE-ConnectionGUID: TaOn5LXtTIWoCUta7lUyZQ==
-X-CSE-MsgGUID: 4zGzLLGASGG3sM2VpLBHFw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6152268"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6152268"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:19:02 -0800
-X-CSE-ConnectionGUID: LeyBTFvzReO6fVhVIDohfQ==
-X-CSE-MsgGUID: k6cLmiCYRpy4HRIJI7WaKA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="18620339"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:18:56 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 14 Dec 2026 15:18:52 +0200 (EET)
-To: Anton Karasev <uselessfire@gmail.com>
-cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>, W_Armin@gmx.de, qby140326@gmail.com, 
-    ilya.gladyshev@linux.dev, chris@miget.com, kento@kekto.ru, 
-    wolf109909@outlook.com, vlku.milos.fun@gmail.com, btx342@gmail.com, 
-    zsanya322@gmail.com, i@rsplwe.com, bozhenpeng93@gmail.com, 
-    martiya.ar@gmail.com, nika@nikableh.moe
-Subject: Re: [PATCH] platform/x86: bitland-mifs-wmi: Only expose kb_mode when
- it is supported
-In-Reply-To: <20261008-bitland-kb-mode-v1-uselessfire@gmail.com>
-Message-ID: <d929cf74-2689-2672-22a0-da7f1189f5d1@linux.intel.com>
-References: <20261008-bitland-kb-mode-v1-uselessfire@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaIK2pNW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797255120;
+	b=wmanyoplGYXLxUhfWHT8TvVsfZXxP8kCzlrUwsgauYc5dtqo4O4sxZHn8Dio2DV5SLNH
+	 CQX9lHUzmQXqWWeDxD+/DoHTy1S7DMc4JvC+GBte7kt3gsYAHyyq6zDWeByK9dm17yQO4
+	 5KP974urBXT9ubdrN2UbU7sFdfNFAsigT6fL81Ytyz7foRPzIgubfpmZ1kOLD4oHiDOuv
+	 DR4ZxwIEhEKJMqyzWY3cMecrGT2eEBNurWr/q110UvcdLZzSWnTGYbjrSwOeImJYbaayW
+	 JBMpsMYvN5PpxLq65l58Jl2m4VntDA00fu6JWN/0/Ei9Wjjz9dIOVlMjbCPhnZYfVPA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797255120;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wdrVDGlPoo/qlcmB4Fy6y28ew1JBnTwQHyqh5suC+3w=;
+	b=L+z4QdTgeDr0RgavmndSIcNVuQTGKBe8Q4XWa2xAhzDKpHNvmQGYy5eRdlUXDU5MWfh1
+	 96t1eM+Oiz9GXtlyD23C7j6qvp66/nO9cLGRUtARxQImgl6dTpub5kkkIAl9O15PJh9LY
+	 NPvbmYAd6O+76IQfL5gWu4b5bskTv1GbdC84J5kqg3GUZRZXuVLJyWNLj5wn7UWJTG5wt
+	 dyfsjvww838MZ0V8Erl4xf29IW7VTqronVUzQD+C7ubzIHSetMkrg+YyUWJikUuF2MBVs
+	 VsIfHG4DVKza2QKqLWNfhbNpbwNHVDrZuszE0ISmNEx1JA/hHMRfd9E/Itb+LzCXpWw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5DB101F01563;
+	Mon, 14 Dec 2026 13:31:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797255120;
+	bh=wdrVDGlPoo/qlcmB4Fy6y28ew1JBnTwQHyqh5suC+3w=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=TaIK2pNWwV9z43tti3Iolt1XZhduqojWUoPfiqy6epfKWspf7z5rCG2e/m2hA2Si1
+	 9knZ0nAOBaqaLmiv4bnWprvEh8M58FMZgRbAoF5rXxlC+at9LVK8vKYAok5Rb+7efn
+	 3153omijUmkvrWZHzyf7XkNMEKNFSWgVUtCaH4ymYbsf6V0u6wbee4gqeCjbPgljhQ
+	 LYQqhq6ZItuO/trj37Uz3ioqtQy+uq9FQJ4WSDmZDJqTkcG74sU+JzrCIVZbQn/o3d
+	 eeE1YnfkjrWLQ0f37UTrPBLxubZbvroUD2xCucFzbDZtQt4f6UopZuR/IG47yQob8D
+	 reL1SshtCKYKw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B569353BBD;
+	Mon, 14 Dec 2026 13:31:58 +0000 (UTC)
+From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
+Date: Mon, 14 Dec 2026 16:31:47 +0300
+Subject: [PATCH v2] platform/x86: huawei-wmi: Set battery charge thresholds
+ through \SBCM
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,180 +83,290 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-huawei-wmi-charge-mode-v2-1-b8d474b25711@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4XNQQ6CMBBA0as0s2YMUxGElfcwLGoZ6CSWkhZBQ
+ 7i7kQu4/Yv3N0gchRM0aoPIiyQJIzRKZwqsM+PAKB00CnSuSyLS6F5mZcHVC1pn4sDoQ8dY9UV
+ v67Kgc95BpmCK3Mv7gO9tpsBJmkP8HJ+FfvUvuRASXuu6KsyD+Hqpb1MMcxi9kefJBg/tvu9fp
+ nNnjsEAAAA=
+X-Change-ID: 20261112-huawei-wmi-charge-mode-7f4fc964130d
+To: Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Fuwei Xie <12313607@mail.sustech.edu.cn>, 
+ =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797255117; l=9115;
+ i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
+ bh=F06PYN1KqQNlQGGQ1Wx1+MBrruYk9MAzNBZxVfgYvWE=;
+ b=RgYUwdc4mWPY5TXTCWhoFsh4Y8BSiuNi43vds65aLzvXMWvszhIFUxu9Luyg37nIhUGt140k+
+ KtPsurUNpEiDzhcnZuvLOwntqDb5k0mzyV70ZbVupE45+dVwgLydtq1
+X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
+ pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
+X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
+ auth_id=1479
+X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Reply-To: erenozen@protonmail.com
+Content-Transfer-Encoding: 8bit
 
-On Thu, 8 Oct 2026, Anton Karasev wrote:
+From: Eren Özen <erenozen@protonmail.com>
 
-> WMI_FN_RGB_KB_MODE is the RGB keyboard mode on the Bitland machines this
-> driver was written for, but the driver also binds to Xiaomi laptops with
-> the same WMI interface, where the function is the battery interface of
-> the firmware. kb_mode_store() sends the mode in payload[0] only. On the
-> Redmi Book Pro 16 2024 (TM2309), and per Milos Vlku's reading of its
-> ACPI tables on the Redmi Book Pro 14 2024 (TM2307), payload[0] selects
-> the subcommand there, and "fixed" (2) is the charge limit; as the value
-> field stays 0, the SET turns the limit off. Writing "fixed" to kb_mode
-> therefore turns off the battery charge limit, even where the write
-> reports an error.
-> 
-> That firmware does not handle the GET that kb_mode_show() sends: the
-> reply is all zeros, and with commit 23cc56f6dea6 ("platform/x86:
-> bitland-mifs-wmi: Detect failed function calls") bitland_mifs_wmi_call()
-> fails with -EIO for it, so kb_mode cannot be read there anyway.
-> 
-> Do that GET once at probe time and only expose kb_mode if it succeeds.
-> A DMI list would have to name every Xiaomi model with this interface;
-> the failed GET covers any firmware that does not implement it. On
-> machines where kb_mode can be read, nothing changes. The attribute also
-> disappears from the event device, where it never worked.
-> 
-> Fixes: dc1ec4fa86b2 ("platform/x86: bitland-mifs-wmi: Add new Bitland MIFS WMI driver")
-> Link: https://lore.kernel.org/all/20260930015058.3076905-1-uselessfire@gmail.com/
-> Link: https://lore.kernel.org/all/CAObHBTwnv+kEaFdCp+cr31HtdSo3CaRq84T8vr-Pm75yZMTHqQ@mail.gmail.com/
-> Signed-off-by: Anton Karasev <uselessfire@gmail.com>
-> ---
-> This is against pdx86 for-next and relies on 23cc56f6dea6, which is
-> not in mainline yet: without it the GET "succeeds" on that firmware and
-> kb_mode stays. So please take it via for-next only. Stable kernels
-> since 7.1 have the same problem, but a backport would first need
-> 23cc56f6dea6 together with 4cfc3631d4ca and, for the Xiaomi models,
-> Chris's "Only check the function id of GET responses".
-> 
-> It does not depend on Mingyou's v9 series. Either can go first: the
-> other then applies with "git am -3", because this patch replaces the
-> ATTRIBUTE_GROUPS(laptop) line, which is context in the keymap hunk of
-> v9 2/5.
-> 
-> Tested on the TM2309: for-next as is shows kb_mode and reading it fails
-> with -EIO; with this patch kb_mode is gone, and gpu_mode, fan_boost and
-> platform_profile are unchanged.
-> 
-> Mingyou, Rsplwe, Bozhen: on your Bitland machines kb_mode should still
-> be there, read back the current mode, and writing a mode should still
-> change the keyboard lighting. If it is gone, loading the module with
-> dyndbg=+p prints the error from the probe. Milos, Junwen (TM2307),
-> Aleksandr (TM2309), Chris, Kento, Yuming (Xiaomi Book Pro 14): on your
-> machines kb_mode should be gone; if it is still there on the Book Pro
-> 14, its firmware answers that GET, and this check does not cover it.
-> 
->  drivers/platform/x86/bitland-mifs-wmi.c | 57 ++++++++++++++++++++++---
->  1 file changed, 50 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-> index dd1648b7d..d95a02159 100644
-> --- a/drivers/platform/x86/bitland-mifs-wmi.c
-> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
-> @@ -155,6 +155,7 @@ struct bitland_fan_notify_data {
->  struct bitland_mifs_wmi_data {
->  	struct wmi_device *wdev;
->  	struct mutex lock;		/* Protects WMI calls */
-> +	bool has_kb_mode;
->  	struct led_classdev kbd_led;
->  	struct notifier_block notifier;
->  	struct input_dev *input_dev;
-> @@ -520,26 +521,38 @@ static const char *const kb_mode_strings[] = {
->  	"custom",	/* 3 */
->  };
->  
-> -static ssize_t kb_mode_show(struct device *dev, struct device_attribute *attr,
-> -			    char *buf)
-> +static int bitland_kb_mode_get(struct bitland_mifs_wmi_data *data, u8 *mode)
->  {
-> -	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
->  	struct bitland_mifs_input input = {
->  		.operation = cpu_to_le16(WMI_METHOD_GET),
->  		.function = cpu_to_le16(WMI_FN_RGB_KB_MODE),
->  	};
->  	struct bitland_mifs_output res;
-> -	u8 mode_val;
->  	int ret;
->  
->  	ret = bitland_mifs_wmi_call(data, &input, &res);
->  	if (ret)
->  		return ret;
->  
-> -	mode_val = res.data[0];
-> -	if (mode_val >= ARRAY_SIZE(kb_mode_strings))
-> +	if (res.data[0] >= ARRAY_SIZE(kb_mode_strings))
->  		return -EPROTO;
->  
-> +	*mode = res.data[0];
-> +
-> +	return 0;
-> +}
-> +
-> +static ssize_t kb_mode_show(struct device *dev, struct device_attribute *attr,
-> +			    char *buf)
-> +{
-> +	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
-> +	u8 mode_val;
-> +	int ret;
-> +
-> +	ret = bitland_kb_mode_get(data, &mode_val);
-> +	if (ret)
-> +		return ret;
-> +
->  	return sysfs_emit(buf, "%s\n", kb_mode_strings[mode_val]);
->  }
->  
-> @@ -604,7 +617,23 @@ static const struct attribute *const laptop_attrs[] = {
->  	&dev_attr_fan_boost.attr,
->  	NULL,
->  };
-> -ATTRIBUTE_GROUPS(laptop);
-> +
-> +static umode_t laptop_attr_is_visible(struct kobject *kobj,
-> +				      const struct attribute *attr, int n)
-> +{
-> +	struct bitland_mifs_wmi_data *data = dev_get_drvdata(kobj_to_dev(kobj));
-> +
-> +	if (attr == &dev_attr_kb_mode.attr && !data->has_kb_mode)
-> +		return 0;
-> +
-> +	return attr->mode;
-> +}
-> +
-> +static const struct attribute_group laptop_group = {
-> +	.attrs_const = laptop_attrs,
-> +	.is_visible_const = laptop_attr_is_visible,
-> +};
-> +__ATTRIBUTE_GROUPS(laptop);
->  
->  static const struct key_entry bitland_mifs_wmi_keymap[] = {
->  	{ KE_KEY, WMI_EVENT_OPEN_APP, { KEY_PROG1 } },
-> @@ -666,6 +695,7 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  		.default_label = ":" LED_FUNCTION_KBD_BACKLIGHT,
->  		.devname_mandatory = true,
->  	};
-> +	u8 kb_mode;
->  	int ret;
->  
->  	drv_data = devm_kzalloc(&wdev->dev, sizeof(*drv_data), GFP_KERNEL);
-> @@ -699,6 +729,19 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  		return input_register_device(drv_data->input_dev);
->  	}
->  
-> +	/*
-> +	 * WMI_FN_RGB_KB_MODE is the RGB keyboard mode on the machines this
-> +	 * driver was written for, but some firmware uses the function for
-> +	 * something else and does not answer this GET. On some Xiaomi models
-> +	 * it is the battery interface, where the SET that kb_mode_store()
-> +	 * sends for "fixed" turns the charge limit off. Only expose kb_mode
-> +	 * when its GET works.
-> +	 */
-> +	ret = bitland_kb_mode_get(drv_data, &kb_mode);
-> +	if (ret)
-> +		dev_dbg(&wdev->dev, "kb_mode not supported (%d), hiding it\n", ret);
-> +	drv_data->has_kb_mode = !ret;
-> +
->  	/* Register platform profile */
->  	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
->  							  &laptop_profile_ops);
-> 
-> base-commit: 98f039265e580291d5e76a11b2072541fbb1c393
-> 
+Newer Huawei firmware has \GBCM/\SBCM ("battery charge mode", HWMI
+functions 0x1603 and 0x1503) next to \GBTT/\SBTT. Besides the two
+thresholds, they hold a charge mode and a parameter byte of unknown
+meaning.
 
-This doesn't apply cleanly. Could you rebase rebase it.
+On the HUAWEI MateBook 16 (CREM-WXX9, BIOS 2.32), the charge mode
+decides whether the EC uses the thresholds from \GBTT. With the charger
+connected and the battery above the end threshold, the battery
+discharged in charge modes 1, 2 and 3, but charged in modes 0 and 4.
 
+The driver turns the limit off by writing 0/100 through \SBTT, which
+stores it as 0/0. On this machine that switches the EC to charge mode 4
+("smart charge" in Huawei's PC Manager), after which \GBTT and the
+driver report 40/70. In this mode the battery charged from 75% to 87%
+in 20 minutes.
+
+A later \SBTT write does not always leave mode 4: 40/70 switched the EC
+back to mode 1, but 75/80, which UPower writes on this machine, did not,
+and the battery kept charging at 88% while the driver reported 75/80.
+So after turning GNOME's "Preserve Battery Health" off and on again,
+the battery can charge past the limit.
+
+When the firmware has \GBCM and \SBCM, write the thresholds through
+\SBCM in charge mode 1, keeping the parameter byte, and write 0/100 as
+0/0. \GBTT also reports thresholds set through \SBCM, so keep reading
+them from there, but report 0/100 while the EC is in a mode other than
+1 to 3 (set by another OS or an older kernel), and report 0/0 as 0/100.
+
+Only use the new methods if both exist and \GBCM succeeds with a
+non-zero reply, so other firmware keeps using \GBTT/\SBTT.
+
+Link: https://github.com/aymanbagabas/Huawei-WMI/issues/55
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Eren Özen <erenozen@protonmail.com>
+---
+Tested on a HUAWEI MateBook 16 (CREM-WXX9, AMD, BIOS 2.32), with the
+module built out of tree and the EC state read through raw HWMI calls.
+v1 on Fedora's 7.2.15 kernel, charger connected, battery at 83-84%:
+
+  mode 1 or 2 with \GBTT 40/70             -> reads 40/70
+  mode 0 or 4 with \GBTT 40/70             -> reads 0/100
+  in-tree driver state (mode 1, 40/70 in
+    \GBTT, 0/0 in \GBCM)                   -> reads 40/70
+  mode 4, then write 75/80                 -> mode 1, discharging
+  GNOME off (UPower)                       -> mode 1 0/0, charging
+  GNOME on (UPower)                        -> mode 1 75/80, discharging
+
+An earlier revision with the same write path was also tested with
+single-attribute writes, 0/80, 40/100, invalid values and s2idle.
+
+v2 on 7.3.8: reads in modes 0 to 4, writes through both sysfs
+interfaces (also from mode 4) checked against the raw \GBCM bytes, and
+probing in modes 0, 1 and 4 and in the in-tree driver's state.
+
+Fuwei Xie tested v1 on an NbF-XX [1]: 75/80 moved the EC from mode 4
+to mode 1 and charging stopped. Fuwei's power profile series will be
+rebased on top of this patch.
+
+Not tested: other models, firmware without \GBCM (I only checked that
+this machine's HWMI dispatcher fails unknown functions), and a \GBCM
+that returns only zeroes. Tested-by from other owners is welcome.
+
+This EC does not seem to use the start threshold: with 79/83 it charged
+straight back to 83% from 82%. The patch does not change that.
+
+I used Claude for the ACPI/EC analysis, the test tooling and the patch,
+and reviewed and tested the result myself.
+
+[1] https://lore.kernel.org/all/5556899A230C78D1+20261130101218.243426-1-12313607@mail.sustech.edu.cn/
+---
+Changes in v2:
+- Named fields instead of literal indexes for the \SBCM argument (Ilpo)
+  and the \GBCM reply. The \SBCM argument bytes are unchanged.
+- Fall back to \GBTT/\SBTT if \GBCM returns only zeroes (stub method).
+- Report only 0/0 as 0/100 (v1 also turned 40/0 into 40/100).
+- Code comment: the EC behaviour was measured on the MateBook 16.
+- Rebased onto for-next.
+- Link to v1: https://lore.kernel.org/r/20261112-huawei-wmi-charge-mode-v1-1-89974ab1e859@protonmail.com
+---
+ drivers/platform/x86/huawei-wmi.c | 115 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 110 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+index 96ee9a97c9b8..75d74badb8d4 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -36,6 +36,8 @@
+ enum {
+ 	BATTERY_THRESH_GET		= 0x00001103, /* \GBTT */
+ 	BATTERY_THRESH_SET		= 0x00001003, /* \SBTT */
++	BATTERY_CHARGE_MODE_GET		= 0x00001603, /* \GBCM */
++	BATTERY_CHARGE_MODE_SET		= 0x00001503, /* \SBCM */
+ 	FN_LOCK_GET			= 0x00000604, /* \GFRS */
+ 	FN_LOCK_SET			= 0x00000704, /* \SFRS */
+ 	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
+@@ -61,6 +63,7 @@ struct huawei_wmi_debug {
+ 
+ struct huawei_wmi {
+ 	bool battery_available;
++	bool charge_mode_available;
+ 	bool fn_lock_available;
+ 
+ 	struct huawei_wmi_debug debug;
+@@ -324,10 +327,93 @@ static void huawei_wmi_leds_setup(struct device *dev)
+ 
+ /* Battery protection */
+ 
++/*
++ * Newer firmware also has \GBCM and \SBCM ("battery charge mode"). \GBCM
++ * returns the charge mode, a parameter of unknown meaning and the two
++ * thresholds in bytes 1 to 4, and \SBCM takes them in bytes 2 to 5.
++ *
++ * On the MateBook 16 (CREM-WXX9), the EC only enforces the end threshold
++ * from \GBTT in charge modes 1 to 3, and 0/0 means no limit. \GBTT also
++ * returns thresholds set through \SBCM, but not the other way round.
++ * \SBTT 0/0 switches the EC to mode 4 ("smart charge"), which ignores the
++ * thresholds, and a later \SBTT write does not always switch it back, so
++ * write through \SBCM in mode 1 instead.
++ */
++#define HWMI_CHARGE_MODE_THRESHOLDS	1
++#define HWMI_CHARGE_MODE_PRESET_LAST	3
++
++struct hwmi_charge_mode {
++	u8 mode;
++	u8 param;
++	u8 start;
++	u8 end;
++};
++
++union hwmi_charge_mode_arg {
++	u64 cmd;
++	struct {
++		u8 func[2];
++		struct hwmi_charge_mode values;
++	};
++};
++
++static int huawei_wmi_charge_mode_get(struct hwmi_charge_mode *values)
++{
++	u8 ret[0x100] = {};
++	int err;
++
++	err = huawei_wmi_cmd(BATTERY_CHARGE_MODE_GET, ret, sizeof(ret));
++	if (err)
++		return err;
++
++	/* Skip the status byte. */
++	memcpy(values, &ret[1], sizeof(*values));
++
++	return 0;
++}
++
++static int huawei_wmi_charge_mode_set(int start, int end)
++{
++	union hwmi_charge_mode_arg arg = { .cmd = BATTERY_CHARGE_MODE_SET };
++	int err;
++
++	/* Keep the parameter byte reported by the firmware. */
++	err = huawei_wmi_charge_mode_get(&arg.values);
++	if (err)
++		return err;
++
++	if (start == 0 && end == 100)
++		end = 0;
++
++	arg.values.mode = HWMI_CHARGE_MODE_THRESHOLDS;
++	arg.values.start = start;
++	arg.values.end = end;
++
++	return huawei_wmi_cmd(arg.cmd, NULL, 0);
++}
++
+ static int huawei_wmi_battery_get(int *start, int *end)
+ {
+ 	u8 ret[0x100];
+-	int err, i;
++	int err, i, s, e;
++
++	if (huawei_wmi->charge_mode_available) {
++		struct hwmi_charge_mode values;
++
++		err = huawei_wmi_charge_mode_get(&values);
++		if (err)
++			return err;
++
++		/* The thresholds are not used in the other charge modes. */
++		if (values.mode < HWMI_CHARGE_MODE_THRESHOLDS ||
++		    values.mode > HWMI_CHARGE_MODE_PRESET_LAST) {
++			if (start)
++				*start = 0;
++			if (end)
++				*end = 100;
++			return 0;
++		}
++	}
+ 
+ 	err = huawei_wmi_cmd(BATTERY_THRESH_GET, ret, sizeof(ret));
+ 	if (err)
+@@ -336,12 +422,19 @@ static int huawei_wmi_battery_get(int *start, int *end)
+ 	/* Find the last two non-zero values. Return status is ignored. */
+ 	i = ARRAY_SIZE(ret) - 1;
+ 	do {
+-		if (start)
+-			*start = ret[i-1];
+-		if (end)
+-			*end = ret[i];
++		s = ret[i - 1];
++		e = ret[i];
+ 	} while (i > 2 && !ret[i--]);
+ 
++	/* A 0/0 pair means that charging is not limited. */
++	if (huawei_wmi->charge_mode_available && !s && !e)
++		e = 100;
++
++	if (start)
++		*start = s;
++	if (end)
++		*end = e;
++
+ 	return 0;
+ }
+ 
+@@ -353,6 +446,9 @@ static int huawei_wmi_battery_set(int start, int end)
+ 	if (start < 0 || end < 0 || start > 100 || end > 100)
+ 		return -EINVAL;
+ 
++	if (huawei_wmi->charge_mode_available)
++		return huawei_wmi_charge_mode_set(start, end);
++
+ 	arg.cmd = BATTERY_THRESH_SET;
+ 	arg.args[2] = start;
+ 	arg.args[3] = end;
+@@ -506,7 +602,16 @@ static struct acpi_battery_hook huawei_wmi_battery_hook = {
+ static void huawei_wmi_battery_setup(struct device *dev)
+ {
+ 	struct huawei_wmi *huawei = dev_get_drvdata(dev);
++	struct hwmi_charge_mode values;
+ 
++	/*
++	 * Some HWMI dispatchers may report success for unknown functions, and
++	 * a stub \GBCM would return only zeroes.
++	 */
++	huawei->charge_mode_available = acpi_has_method(NULL, "\\GBCM") &&
++					acpi_has_method(NULL, "\\SBCM") &&
++					!huawei_wmi_charge_mode_get(&values) &&
++					memchr_inv(&values, 0, sizeof(values));
+ 	huawei->battery_available = true;
+ 	if (huawei_wmi_battery_get(NULL, NULL)) {
+ 		huawei->battery_available = false;
+
+---
+base-commit: 08682ae9f796869bd78bb579e5b56d05ff2aca34
+change-id: 20261112-huawei-wmi-charge-mode-7f4fc964130d
+
+Best regards,
 -- 
- i.
+Eren Özen <erenozen@protonmail.com>
+
 
