@@ -1,74 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238179;
-	b=SrqPnpRJmF4g6ioY7zpXuWHEYvP3wOifU3gm5YFMoYDP99gd2PES0Hk2h2wiyrbH0snk
-	 ARlw4TGVaE6K0QNbJbm0Ubnv7h08zoh5Ma3tcF2Hz3xD9tUG7gItJ0wiRfcYycbi+Kc1a
-	 E/a/YtnSoiGC26M1ZtnMzE5HEscqDaWOeVahAiiglTNO+XPQhD/NMG3OS7iMvdv1SYFHk
-	 kVGAz/aLtsahUUM0ARf48D4Y+mq8NsBmAObVd3kBdRmadZOAYxmBIIbO4vH+VD0HPeSFg
-	 H6EaNqQMmWOQk/C5HzR6J0bxSdi71ZCZg21yiRTR8uO7Dk2/2Y/aT5l6HODFrZk3LGg==
+	t=1797239280;
+	b=r354sMdbYZHVoSLSX/PHhYxg0ioRv8N7qW7vM7InQl6Qkpx1CeoVMV8/5FTz9CXaBL+2
+	 5obJSeD6Fst+pJ/dS81RSI++vuBe8IOVvfJwNw8PfRNm0ctIqU/UWY18Tq5cdElSl6xQ/
+	 i6YMaG0UA7d+dPz4uObrXaXzdtiKA3Sg2lF+gRQtuCpkqcoPDvKxXKtO4zVz5tlUSyQyX
+	 4/OgkyR/ye4Q14arXTzbZuRioc6/n3YVprgedkcU62VdibPln5RdBvzM5c4hNhBJMY5+J
+	 UFYIScPVKgzolnvJLvi2bWBavXcKmKT5SVl9EzFnqUrytPXlFCe2idZ6rT8bjgm2ecA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238179;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=NMGOFxq20hbLxGJrK8MS8fAqqOLLEc9YkSXw6MUPmPA=;
-	b=HR87eQ5Qm1Obzf6ykLbmlJkwOQuVC0pCHRgtC4mD5VtzBbgB7DM8q20g+P68rhZZEKbl
-	 O1xOkppOQYRXPeNBsWt9WDFJlH+atgUgEj+4nVW92KgBn4ULBhnwK90uTEaUIsDpxnpGW
-	 xBYw6ftp8mjIA1t3lGvUulWcwCFpLeyVRW9B4DAe+ZWVeLsQ8F42EZzxPCkj83fGheBIZ
-	 Rkbio63CYVI0dQzitQVZ5vDDuvqW1HoDC6Ar47gyWXs/9uA+C7Vcf6HvcI05S1QNX/vbP
-	 W0XjmSd51oSZJxVc316Ib8CySDJ4zkkufcg17+52zRS6UxMPtIaTeOwSJ/r41ay+MOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=L83Ghq5FTgyXrqQquBLVrzwUCDjWrVNn47D8S/MYDMc=;
+	b=Eo5Z/Kpvj09HLC3J2cv4iy43TWikfQBn1rlxSJC6SmUipFaTK8aP4MFSUDccLPSut0DM
+	 veXt9El4vNPCNe82uCctUrLBrSquOFcJyhFxyubdTn43Z+pxCxsadtukZTdKTDxdbNjwj
+	 MQHgM24z0r22GmRwfh3B5xVxFSt736XnEDcqXXx4d5rOeoHnHPR3hWIAVqYjUyroK6QD/
+	 mnZy9Ei5dNT5TAiYEgkShBp+huSKS8owVssDt8QRz7ZejxTTvnJ/JGGFXWfT5Ye2Mmakq
+	 Tk0BFFHf7is7pJsNY6dG8NfITnCCOtxmT7ORKSpBtKlMNhJAuJkVbObpHL1kCeY4u8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k4ExpGEu;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8SOHRRp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B924606A336
-	for <platform-driver-x86@vger.kernel.org>; Mon, 14 Dec 2026 08:49:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B924606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746F4606FA1D;
+	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k4ExpGEu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797238179; x=1828774179;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=NMGOFxq20hbLxGJrK8MS8fAqqOLLEc9YkSXw6MUPmPA=;
-  b=k4ExpGEu0vzVjgD+rzCEIBw+/4cqR9Fx0r/EHrdELAiytnQ2ZGLcY5BD
-   XGVRpDKU6pb16yeG9hW03LAQlS30EjCu46vS1A2cQ7w56/gT52FtJ5UyR
-   TcC8guNXNnqM4GQhEixlRt1vUtpYXjml5cdqveto7n4234XGo+PxHx2VK
-   GMMFdylgACSH2F19a3RqEOZ0AI1pSJAytg2n3E9o3D9jDMQa0uYKD++1T
-   itXE/sIqiWoOSJpfGtZBVmBH3Cq/mydmQL66nulGtOGAsJDAUd1mZpUyu
-   UEZ3HlL9B15LESZSx0bLCPo09WT75dxlSn4TMu+WagcAA4nBb0nMNkpVH
-   w==;
-X-CSE-ConnectionGUID: F8GJjcZyTd6OlCgPtGUlcw==
-X-CSE-MsgGUID: MHk/9v6VSF2/ry1hs1og8g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6129554"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6129554"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:49:35 -0800
-X-CSE-ConnectionGUID: B3K+6/qwQQ2CxpzQ0nd7rg==
-X-CSE-MsgGUID: faZ6mC0bSXiqraJCoq5Wvg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16491200"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:49:33 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 14 Dec 2026 10:49:29 +0200 (EET)
-To: Jelle van der Waa <jelle@vdwaa.nl>
-cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH 1/2] platform/x86: acer-wmi-battery: Remove duplicate
- DMI entries
-In-Reply-To: <20261212200859.1240297-1-jelle@vdwaa.nl>
-Message-ID: <d9dbac45-1098-b612-28da-cbcae4155666@linux.intel.com>
-References: <20261212200859.1240297-1-jelle@vdwaa.nl>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8SOHRRp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97B191F02811;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239280;
+	bh=L83Ghq5FTgyXrqQquBLVrzwUCDjWrVNn47D8S/MYDMc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d8SOHRRp/IjVbU+mWc1yJD00raOjngZWgGogf5G6SwcoXxdYSlfmrKZoSm0TVRQGv
+	 2MP842RGDXvqvnw4u+KRTMVHZWTHpu7YBEO3Wk0KgW+YKgTzKu4VUS65Qo2OIulXos
+	 Ip/Als7JpQejoNVkWvnD56338bXoVfZVu3DkiNpRm9vCAkBLhMC5/4/9irIms9VNE7
+	 R7X9rReDXlqFZEskjDkqQoHsSP2tvtR+9gMtXN3bdjmaacgFWnXtQWByMSmwupv2+f
+	 FfnoayminMOEOAYuTS0GYkYV3vjbkTDff5TLQQeeQxbD4adXNEiUMCsKZ8L9HkmLad
+	 JrzAM7UactSVw==
+Date: Mon, 14 Dec 2026 10:07:57 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	Hans de Goede <hansg@kernel.org>, Denis Benato <denis.benato@linux.dev>, 
+	Ahmed Yaseen <yaseen@ghoul.dev>, platform-driver-x86@vger.kernel.org, 
+	"Luke D. Jones" <luke@ljones.dev>, Corentin Chary <corentin.chary@gmail.com>, 
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] platform/x86: asus-laptop: drain sysfs before destroying
+ rfkill
+Message-ID: <20261214-brawny-augmented-tanuki-3ff8f1@quoll>
+References: <20261212093135.2754670-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -78,56 +60,105 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261212093135.2754670-1-haojiang@stu.pku.edu.cn>
 
-On Sat, 12 Dec 2026, Jelle van der Waa wrote:
 
-> The "Aspire A315-59" and "Nitro AN517-54" entries were accidentally
-> added twice.
+On Sat, 12 Dec 2026 17:31:35 +0800, Hao Jiang wrote:
+> asus_acpi_remove() frees the gps rfkill before it removes the sysfs
+> attribute group.  asus_platform_init() creates the driver's platform
+> device and its attribute group, which makes the "gps" attribute visible;
+> gps_store() calls rfkill_set_sw_state(asus->gps.rfkill) after the ACPI
+> switch.  In asus_acpi_remove() asus_rfkill_exit() runs before
+> asus_platform_exit(), so rfkill_destroy() drops the last reference to the
+> gps rfkill and frees the struct rfkill, and only later does
+> sysfs_remove_group() remove the attributes and wait for store handlers
+> that are already running.  A write to "gps" that is in flight at that
+> point reaches rfkill_set_sw_state() with the freed rfkill.  The window in
+> the driver is a few instructions long, which is why it has not been seen
+> without widening it in the test environment.
 > 
-> Signed-off-by: Jelle van der Waa <jelle@vdwaa.nl>
+> The report below was reproduced on Linux 7.4-rc6 (292ac9b693fa) with the
+> unmodified asus-laptop module, and on current mainline (07aa4b02beee),
+> where asus-laptop.c is unchanged.  It is a use-after-free read in
+> gps_store(): rfkill_set_sw_state() takes the lock of the rfkill that
+> rfkill_destroy() freed, and the allocation and free stacks point at
+> rfkill_alloc() from asus_acpi_probe() and asus_rfkill_exit() from
+> asus_acpi_remove().
+> 
+> Fix the ordering by calling asus_platform_exit() before asus_rfkill_exit()
+> and the other exit helpers in asus_acpi_remove().  sysfs_remove_group()
+> deactivates the attribute nodes and drains the store handlers that are
+> already running, so after it returns a new write to "gps" gets -ENODEV and
+> cannot enter gps_store(), and the rfkill can be destroyed safely.  The
+> platform device is unregistered at the same time; it is the parent of the
+> rfkill, backlight and input devices, and each child holds a reference on
+> its parent until it is released, so unregistering it before the children
+> are torn down does not free anything they still use.  The attribute group
+> is removed at the same point relative to the platform device as before, so
+> no other ordering changes.
+> 
+> Fixes: 18e1311ee71a ("asus-laptop: add gps rfkill")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
->  drivers/platform/x86/acer-wmi-battery.c | 12 ------------
->  1 file changed, 12 deletions(-)
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
+> CONFIG_KASAN_GENERIC=y, CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.
+> The machine has no ASUS ACPI device, so the test environment provides a
+> fake platform device and ACPI return values; the asus-laptop module under
+> test is unmodified, and the short window was widened with a probe module
+> in the test environment only.  With the unmodified module an in-flight
+> write to "gps" during unbind produces the report below in 3 of 3 runs;
+> with the patch applied the same write in the same window returns -ENODEV
+> and produces no KASAN report and no warning in 2 of 2 runs.  A reproducer
+> is available privately on request.
 > 
-> diff --git a/drivers/platform/x86/acer-wmi-battery.c b/drivers/platform/x86/acer-wmi-battery.c
-> index 431f1bdc669e..cced9fd95e59 100644
-> --- a/drivers/platform/x86/acer-wmi-battery.c
-> +++ b/drivers/platform/x86/acer-wmi-battery.c
-> @@ -339,12 +339,6 @@ static const struct dmi_system_id acer_wmi_battery_health_mode_table[] __initcon
->  			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire A315-59"),
->  		},
->  	},
-> -	{
-> -		.matches = {
-> -			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-> -			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire A315-59"),
-> -		},
-> -	},
->  	{
->  		.matches = {
->  			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-> @@ -375,12 +369,6 @@ static const struct dmi_system_id acer_wmi_battery_health_mode_table[] __initcon
->  			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN517-54"),
->  		},
->  	},
-> -	{
-> -		.matches = {
-> -			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-> -			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN517-54"),
-> -		},
-> -	},
->  	{
->  		.matches = {
->  			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
+> [   10.909967] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [   10.909988] Read of size 1 at addr ffff88800c804018 by task repro/79
+> [   10.910259]  _raw_spin_lock_irqsave+0x3b/0x60
+> [   10.910272]  ? rfkill_set_sw_state+0x2a/0x150
+> [   10.910286]  rfkill_set_sw_state+0x2a/0x150
+> [   10.910316]  gps_store+0x139/0x1a0 [asus_laptop]
+> [   10.910416]  kernfs_fop_write_iter+0x1ee/0x2a0
+> [   10.910782] Allocated by task 83:
+> [   10.910835]  rfkill_alloc+0x71/0x190
+> [   10.910844]  asus_acpi_probe+0x1587/0x1bc0 [asus_laptop]
+> [   10.911064] Freed by task 101:
+> [   10.911126]  device_release+0x70/0x100
+> [   10.911152]  asus_rfkill_exit+0x10e/0x130 [asus_laptop]
+> [   10.911173]  asus_acpi_remove+0x6c/0x120 [asus_laptop]
 > 
+>  drivers/platform/x86/asus-laptop.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Hi,
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-I've taken this patch 1 but not the other (as it seems to need a bit more 
-work) into the review-ilpo-next branch (I'll eventually push local queue 
-into the public repo).
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
--- 
- i.
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
+
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
+
+Best regards,
+Krzysztof
+
+
+
 
