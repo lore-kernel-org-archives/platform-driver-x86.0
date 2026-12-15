@@ -1,79 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797315910;
-	b=zZwgm9imFj4aW//3OWM8VTBh0l4gyYTKUoCFdw16J498bq+l9+FLy/4GLCRBEaSaMYza
-	 3fhgL6d2WRBK334BdswvPJAiTkK9cXfWynlbm9kNqNqalMXZzEPxL2VHghwwn+lKgwdjY
-	 Mxnd1bTPK846zWurxgoWz4mVR/Ia4DhLgqrDAW9YqDiCqHI4XYP6Q0NHsrUcngPmn4AlX
-	 Z7FVVcgOFP+bCMbvwEi27nD2WWw0xVRUkPgYFl54DIhtALmhw9RIrRrlp89W1wvgaGdSu
-	 CB++0nAiWCHY2Slu0zF2CTWLUMxHPICP+fmKlkZm/xLSYdp0H49vs48u5DvC+g+c0bA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797315910;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iuoUlLfHHhAjNNU2Dm7IYjABp8BJJbDwdJ8OonXGZiU=;
-	b=Idn9UfKdcXqIkpmaxf2TNi5PnGkPNeNSaL7TrCYQ5YFRddvVuE25Nc+SK3JMECLF6wO3
-	 PWzl07Q5XqpUHHwQbYWLthdQMeb0CH3MnR7ALfNdZKpzMVA2UDdSleIahfma2oIyfRFol
-	 ef6oi64TpQellhAuaZBCSbLXX4ld+6xh5N0WcyslnnWO2fiwo+UQjCOeBCB1fY5CjkqVf
-	 Mj6PGh6XkKlYTUSmOTG5xBJedqthwCpVJZJIpXuBCcQcLKYXfJIT+fcDuUKm2uJyyF9up
-	 cB87wwctALbQyr/WYYldmmqIfDoOLXj8i72jHfHyO49JOykPprmjZ42RKGfsjvRXRRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWgLJzZF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE06606A31D;
-	Tue, 15 Dec 2026 06:25:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWgLJzZF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797315910;
-	b=iDUnhOxgmwBlhK64kbP9F5YuYpsPwc3kHGm9pse7yRoqtk/IaQoVc8F8eHLmvjGwP4W6
-	 91/4R/2h9pRfi8gm2xlk4aPeJPx2ulNzWHjlD9zlTh6iO6ABBLpvniX0oQSuLIOPsuyhJ
-	 98xS1VbSCiCPbGhpMKDMmNhWnW1uchf2MmN1ZARlNupO0k566mUuY5UGU60jQ5nsersI9
-	 0I+SpjwxwI+277SP4WldYDtqato+W2lBdisBPeDNNt0U8JyV/JLg77K6H1yNnZkWxvNxc
-	 jRrcTq6ZOxpndEEMw2kKh3frUYOGzPHhIJFo7vN4piKNc8bje9/sjQTerlMS0rWwV6g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797315910;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iuoUlLfHHhAjNNU2Dm7IYjABp8BJJbDwdJ8OonXGZiU=;
-	b=YBTnDAVvw+p+FoHr0Tl6M2b7RQdECapb6xf9UFUX9Ry77qXkO/WOKdc7knIJLH4UmNov
-	 pWwcqyNFKf1vE9c/gdsqdB12mYBum9OEKX7x/O13nbWqFjtDMG4aobATGKll9GR7fhO6w
-	 yiEUdMhwIzN2dj/HcztoeGTjDWmUHU+/X2heC4VA89Y+olAx4IEJZk4+y0wikrjIZjIls
-	 PR8KVvrT8xCAG9WT6YPkuvWYTZJyZYSiGvvtnvCdc3M79YRJX3OcpgZ8fgUN5jjF7hDcW
-	 2G/yFjb3t3QQEYcC/MfkG34KJ2wTeLR1+cDZ21Anq3c+9iqHsh/Uwqw64Kv/vidXzBQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.61
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797323009;
+	b=K5OExU92GR165AqrfNsPqsXddEIHHOGWVCtQJtHQ1Bm4Z27NeTFTCebhxmJu6yV0G2mg
+	 suaRxszeUZQlTZs2zkjhXzO9H9mOWfnkw1/S7CJ9iWmmHJL33qjtX+NHjumHFUHrU3WBk
+	 feItV0NQLyHqSxZWemwt04XNCTnKXSdrfcoHPxEc82i40oZGBNwSMdb9dTWGgJ38OJtXI
+	 5MdOHcqInUNvalDXjbp76Rzkmomriye8uiGa7VijKJ8uAXPXvZ3U/g6SGbhFd/L4lQpii
+	 BmI9e6PQUO46iVH6NSuUuoXsECOzOkmW3oi63yzDhcRa1pHYd66/Om0lrYKhXa4CAdA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323009;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Content-Language:
+	 In-Reply-To:References:User-Agent:From:To:Cc:Subject:Message-ID:
+	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=0hzbXeKL2AZDbmNMsfKd+tEfHj7sWeyWoFh/sNnE4FY=;
+	b=Grzbq/vL77eC1Na9M0x2YYxIpey5BG6SS7PtugpPmURGYXxOqItOvtjSroplWLiXrKNl
+	 JAKvo6Phz4SG9MzlyUtycDkpLcvN6yHffLej8W+RvkxJIgD/9iS8wDIirQQ0OJw/+zDFi
+	 l5juVS0tMNq2ngX4NRTsKI9Am17FYaimf8GwHm1JiSnoiUrJ8R9hvwVM4Cb9RysuMwkpG
+	 kKl3cqV2y5rxAxNEVr2oA9jCD+ODO0AIu7l2+uBeogsU536TLLh/QKWaA+MkH7r11ZQSz
+	 3al1hOcjxcCodjjK3CA5PZF5KfFnX9ZZHhR1NQLvGt5JXJUCnaWSw/hyem7Grlqi62g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=salad.best;
+	spf=pass smtp.mailfrom=rsend.salad.best;
+	dkim=pass header.d=salad.best header.i=@salad.best header.a=rsa-sha256 header.s=resend header.b=u1PNxEXU;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=gW074blp;
+	arc=none smtp.remote-ip=23.251.234.61
+Received: from e234-61.smtp-out.ap-northeast-1.amazonses.com (e234-61.smtp-out.ap-northeast-1.amazonses.com [23.251.234.61])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9DFAF1F00936;
-	Tue, 15 Dec 2026 06:25:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797315910;
-	bh=iuoUlLfHHhAjNNU2Dm7IYjABp8BJJbDwdJ8OonXGZiU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=SWgLJzZFul+4w6Mr9VGYta7n7OpbMIQMY97BTuBaz6xOL2IjXn0VyXs0al/6Gn3V5
-	 ZTgsCpd947LwQ/geRALdSkpQkaz6ZYdZVi75bgn4UYPq/ElmumNXofR/sES93YBRkN
-	 cVtMtmbkcdOZRECVoZyGYO/Cy59hchrBy+J74lopPF8f2iUYGnDZ53yBg66RPkBTHS
-	 +OI85VqRiqpvzKru7+OKYc2XRukv/vq+vqQdSm1+QdO23k+Y/+qiAt+e56dbhw46iH
-	 Zc2KcPNioLqMu64b6ynu90LYL+6Kyd/zFb3/Yoa8TpgeJjhH5PCOYWGGH+BCqzYlql
-	 jAiGIrS86XRYQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1B7A953FD3;
-	Tue, 15 Dec 2026 06:25:09 +0000 (UTC)
-From: Sourajyoti Basak via B4 Relay <devnull+wiz28.protonmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 11:55:03 +0530
-Subject: [PATCH] platform/x86: ideapad-laptop: Add IdeaPad 3 15ALC6 Ub to
- DYTC v4 list
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B768606A31D;
+	Tue, 15 Dec 2026 08:23:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B768606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=salad.best
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.salad.best
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=salad.best header.i=@salad.best header.a=rsa-sha256 header.s=resend header.b=u1PNxEXU;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=gW074blp
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=salad.best; t=1797323008;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=1+yvPCdJ80dq40g5ID1VZhHshhS9ZtW3C4TLnqaPb/s=;
+	b=u1PNxEXUSa0agm48jiW6I+Td3xJFIhxO6eoWy84+8Fpwa9wy9K1QXJq1LsEXkBnF
+	ipLZqJ9jnnnP/V0YZdJtznMpqPpGxbPxPWF+VWp1ZLjP714Dl7EER/wpwQjTunnYZcG
+	utF+DXdxVW3s1aJ/zdUdrwAdLq+dgBkN/73W8rTg=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1797323008;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=1+yvPCdJ80dq40g5ID1VZhHshhS9ZtW3C4TLnqaPb/s=;
+	b=gW074blpzl4HhjcnE2TIgE/PzvZhbW4wC4Yp3lMRPJik3lf48i8Zt3tzTx+sNdNa
+	ULsA4WZ/eG0b1X8jePq8DGWuQszQ+rmyFiOHGn7lx4M+bGPAi22t25nrWB0NNL5AimJ
+	Iox5HaBbg36pjhAcw2zgsg1NZfYNMZ1/ttZyiodU=
+Content-Language: en-US
+In-Reply-To: <f8889b684bd17ba939427d1b83861850@gmail.com>
+References: <f8889b684bd17ba939427d1b83861850@gmail.com>
+User-Agent: Mozilla Thunderbird
+From: Tom Song <cucumber@salad.best>
+To: mqf080@gmail.com
+Cc: platform-driver-x86@vger.kernel.org, linux-input@vger.kernel.org, 
+	linux-pm@vger.kernel.org, Shyam-sundar.S-k@amd.com, 
+	mario.limonciello@amd.com
+Subject: Re: [BUG] MECHREVO Yilong15Pro (GM5HG7A): keyboard dead after
+ s2idle
+Message-ID: <010601a278cca753-6eccede7-0bd4-45e2-90ea-59fd3575b90b-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 15 Dec 2026 08:23:27 +0000
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,118 +73,63 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-ideapad-dytc-82ku-v1-1-5a52436d6cef@protonmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqEMAxA0atI1lOwFYt4lWEWsYkaBUdaK4p4d
- 6su3+L/AwJ74QB1doDnVYL8pwT9ycD1OHWshJLB5MZqo8tExhlJ0b44VZkxKkJLZVvltkCG1M2
- eW9me5/f3OsRmYLfcIzjPC6iPlj91AAAA
-X-Change-ID: 20261215-ideapad-dytc-82ku-da6d5f8063ae
-To: Ike Panhc <ikepanhc@gmail.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Sourajyoti Basak <wiz28@protonmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2836;
- i=wiz28@protonmail.com; h=from:subject:message-id;
- bh=XWUL2uejvO6mWjM/SXwINOi164MFy5TKHX1mnlIZvQM=;
- b=owEBbQKS/ZANAwAKAVFIHiywO/RaAcsmYgBrIN1EdGrpFtVQI38kd2gaf0kIZISuU3rB64B80
- Vft5xquM6+JAjMEAAEKAB0WIQQgHAwNVCJBw6uKChlRSB4ssDv0WgUCayDdRAAKCRBRSB4ssDv0
- Wv7gD/4gIjifP065vt2W8dkD2zMYxH6P7qX2EpLELG5J71Z/PV8S7m6VnK/hSS1JhmbDft8gjVP
- Q0NSangTQScu/5gpkix2JbuZbDf6rrDNc9KQTGXPQrdUu37p+XgQX1t4+ONZDBgCkqDAM0hSALc
- 5Ec18UDLXMnibw+gjjK4lq62+Rxxzf7ugFyhyloa61iYqRzyyBuOze23VX3F1ThGTDsHvOBHbg8
- sniH1RmDkpKeLFqCfZifUfwWlu1o3Ukrzn+3on9+AXrcTQJpT6wNfJPku5b0+GdWQ0bubznceWo
- JI2N7fjCGW4agDqmhtxq3nvDpyPzF/lxwsc3GZVIcH22FRZTt84KBucRk26FTPFbYW2+CfjQuat
- PUxlUoRR7pet+BegXjfIuty4fi93dAbX8nK+8iffUPBw+jZ6io23dFdIyh+4+sDmgfPDNrjBhQX
- I40B8xmP+CuXIYaHp/HbyANWbbatL7JOZAzxAOLHtiGPKNQyqols587p+0CLlKhZtWB7YvSTg0Q
- eAy6S4EGNI/ge8hULde1xzxs4RbP6XvJLwKvxTnboUAs60IyHerNJy4G3dRqt28yqKzRzJ07M0t
- nR7J/PZ+LI3f4xLSLJ58j20cPHw+QpNB9lYm2KaeGAjsQA3rJzzjuaMRFehUrg6OE/nHv7uA9KZ
- FVmugmW4DX+ANvA==
-X-Developer-Key: i=wiz28@protonmail.com; a=openpgp;
- fpr=201C0C0D542241C3AB8A0A1951481E2CB03BF45A
-X-Endpoint-Received: by B4 Relay for wiz28@protonmail.com/default with
- auth_id=1862
-X-Original-From: Sourajyoti Basak <wiz28@protonmail.com>
-Reply-To: wiz28@protonmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.vkppJ9x5t2DuvdSH5ZXzANjr8AljdeBDpPuU9wM/nt7FZz0nJMqQ6CETtip9Jp2JB27nxEXwCxjs9N5jemIFowxwtEXGTBTzJOsGDpRL3CD+GBiG04VNk/Zw2zit5T+KZ+vVlOvqe2e7MPeudozrRkGEc465m/xb1Z9URKXy4AHOJgQBVVXJaafCB/FNurbr:1.ap-northeast-1.TOS0vxEE3Ar6ai29fkp2i/jb+l2iigajCGeLfF7S3sk=:AmazonSES
+X-SES-Outgoing: 2026.12.15-23.251.234.61
 
-From: Sourajyoti Basak <wiz28@protonmail.com>
+On 12/11/26 03:16, mqf080@gmail.com wrote:
+> Summary
+> -------
+> On the MECHREVO Yilong15Pro Series (GM5HG7A), the internal PS/2 keyboard
+> is dead after roughly 60% of s2idle resumes (10 of the 16 complete
+> cycles in the retained journal).
+>=20
+> [...]
 
-The IdeaPad 3 15ALC6 Ub (82KU) implements DYTC version 4, but it is not
-in ideapad_dytc_v4_allow_table, so no platform profile is registered
-unless ideapad_laptop.allow_v4_dytc=Y is passed. Without it the driver
-logs "DYTC_VERSION 4 support may not work" and desktop tools report that
-power profiles are not supported.
+Hi Qingfei,
 
-Add the machine to the allow table. Match on the product version so that
-only the tested variant is covered.
+I have the same laptop (MECHREVO Yilong15Pro Series GM5HG7A, running
+Fedora Kinoite with kernel 7.3.8 and BIOS N.1.10MRO28) and ran into
+the exact same dead keyboard issue after s2idle resume.
 
-With the parameter set on 7.4-rc6, the same all-core load under
-low-power, balanced and performance settled at about 14, 17 and 24 W
-package power, with the fan levelling off at 2800, 3200 and 3800 RPM.
+When testing on my machine after cold EC power resets (and waking via
+lid or an external device):
+- Trying i8042 quirks (reset/nomux/nopnp/noloop=
+) did not stop the
+  `atkbd serio0: Failed to deactivate/enable keyboard on=
+ isa0060/serio0`
+  and `Spurious ACK` errors in dmesg.
+- Booting with `amd_pmc.delay_suspend=3D1` alone (with all i8042.*
+  parameters removed) completely eliminated the unresponsive keyboard,
+  `Failed to enable keyboard`, and `Spurious ACK` on resume, leaving
+  only occasional `Failed to deactivate keyboard` messages without
+  affecting input. It has also been working smoothly in daily use
+  since then.
 
-Tested with the for-next driver built as a module against 7.4-rc6 on
-BIOS GLCN68WW: with this change the three profiles appear without the
-parameter.
+Could you check if booting with `amd_pmc.delay_suspend=3D1` =
+(or writing
+`1` to /sys/module/amd_pmc/parameters/delay_suspend) also =
+resolves the
+issue on your N.1.09MRO19 BIOS?
 
-An AI assistant (Claude) helped write the test script and
-draft this message.
+For reference on the =
+platform-driver-x86 / amd_pmc side, the DMI
+fields reported on this machine=
+ are:
+  System Vendor: "MECHREVO"
+  Product Name: "Yilong15Pro Series =
+GM5HG7A"
+  Product Family: "HPT"
+  Board Vendor: "MECHREVO"
+  Board Name: "GM5HG7A"
 
-Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
----
-Details of the load test mentioned in the commit message: all cores
-loaded for 150 s per profile, on AC power, after 60 s of idle, one run
-each. Averages over the last minute:
+(I also posted these findings when withdrawing an =
+earlier i8042 quirk
+patch on linux-input [1].)
 
-  profile      clock     package  CPU temp  fan
-  low-power    2.85 GHz  14 W     61 C      2800 RPM
-  balanced     3.03 GHz  17 W     66 C      3200 RPM
-  performance  3.42 GHz  24 W     76 C      3800 RPM
-
-With this patch and without the parameter, Fn+Q switches profiles, the
-selected profile is kept across suspend to RAM, and switching works
-after resume.
-
-Other 15ALC6 owners report needing the same parameter:
-https://discuss.cachyos.org/t/lenovo-ideapad-3-15alc6-power-profiles-unavailable-until-adding-ideapad-laptop-allow-v4-dytc-y/32862
-
-I only have the Ub variant, so I have limited the match to it. If
-someone with the other variant can confirm with their DMI strings, it
-could be broadened.
-
-Independent of my pending battery series:
-https://patch.msgid.link/20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com
----
- drivers/platform/x86/lenovo/ideapad-laptop.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index a28e7f8df..feaff5eb4 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -1187,6 +1187,13 @@ static const struct dmi_system_id ideapad_dytc_v4_allow_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_VERSION, "V14 G2 ITL")
- 		}
- 	},
-+	{
-+		/* Ideapad 3 15ALC6 Ub */
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_VERSION, "IdeaPad 3 15ALC6 Ub")
-+		}
-+	},
- 	{}
- };
- 
-
----
-base-commit: 08682ae9f796869bd78bb579e5b56d05ff2aca34
-change-id: 20261215-ideapad-dytc-82ku-da6d5f8063ae
+[1]
+https://lore.kernel.org/all/010601a2773fcdc0-9c9ad012-019f-4aa3-a163-bf655c=
+4ce612-000000@ap-northeast-1.amazonses.com/
 
 Best regards,
---  
-Sourajyoti Basak <wiz28@protonmail.com>
-
-
+Tom
