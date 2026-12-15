@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797311431;
-	b=gHvULMbaBRuykAlaqGTooLb19/Cmtywe5QGVi6JrOXZtsvOWsQxtzYSZxwEUDapq6j+U
-	 Qk3klvjg5npX0SWNcJOWK/VgRAtmuQJBr+4JnY28C3fWvt6WMpJByr8cRUyHW/m0ao8YZ
-	 sorWg+rL0Kyge+9ddR93dKTupz94KEO/rH1UCvMEfLRey1+H5cd3bCP985AjGH0+kF4Hj
-	 KZG3m1egPUWlFu44zLq06DJhLiemzAX7O60NZ9Vdvhh0MRmsNKZeBl/u6uKoJsGZ+ZAf/
-	 tSQ3ihsuYcoB6I6gKiCKpw4EAhw+duxD0O0wvBUIPMVki8cACerULDUoQpFiH1/v5fg==
+	t=1797315910;
+	b=zZwgm9imFj4aW//3OWM8VTBh0l4gyYTKUoCFdw16J498bq+l9+FLy/4GLCRBEaSaMYza
+	 3fhgL6d2WRBK334BdswvPJAiTkK9cXfWynlbm9kNqNqalMXZzEPxL2VHghwwn+lKgwdjY
+	 Mxnd1bTPK846zWurxgoWz4mVR/Ia4DhLgqrDAW9YqDiCqHI4XYP6Q0NHsrUcngPmn4AlX
+	 Z7FVVcgOFP+bCMbvwEi27nD2WWw0xVRUkPgYFl54DIhtALmhw9RIrRrlp89W1wvgaGdSu
+	 CB++0nAiWCHY2Slu0zF2CTWLUMxHPICP+fmKlkZm/xLSYdp0H49vs48u5DvC+g+c0bA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797311431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797315910;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bqUBZWP6zc5rUOrPKM0SWnKQg5JeJ3HxWSjuq9ESmKA=;
-	b=oIRDZpD3vxDSnvnUDkt7tnJs8NqbS+NgA34G3E8yWQazgykvwTEAUkXCPJ1ylIc0qhSd
-	 r4cyGm+rYfW3Xeowdmq+NRAosHN2S8wQp7owbKDS3ZjZRsNqkLGHh3onmb0cwpJ3Xoybl
-	 teqh8ptiiwyd6gYWbJpLZqmFuh5DxgXGP76Sg6ThNBwKdiiP+eT6m8SCAEY8i3NfVIKFA
-	 MWrapI1day0OAbU9BjewVOCn4k/tarFEeKn0tuT4Am2cGSJXWerkYOsGwY878xJ8q5oxJ
-	 OVKTlDe3j08gXP98edk2i9ywb7AWf5VjUGOdzrftL+zwp6ooQY6+gi3J62joGhIVm1A==
+	bh=iuoUlLfHHhAjNNU2Dm7IYjABp8BJJbDwdJ8OonXGZiU=;
+	b=Idn9UfKdcXqIkpmaxf2TNi5PnGkPNeNSaL7TrCYQ5YFRddvVuE25Nc+SK3JMECLF6wO3
+	 PWzl07Q5XqpUHHwQbYWLthdQMeb0CH3MnR7ALfNdZKpzMVA2UDdSleIahfma2oIyfRFol
+	 ef6oi64TpQellhAuaZBCSbLXX4ld+6xh5N0WcyslnnWO2fiwo+UQjCOeBCB1fY5CjkqVf
+	 Mj6PGh6XkKlYTUSmOTG5xBJedqthwCpVJZJIpXuBCcQcLKYXfJIT+fcDuUKm2uJyyF9up
+	 cB87wwctALbQyr/WYYldmmqIfDoOLXj8i72jHfHyO49JOykPprmjZ42RKGfsjvRXRRw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvRnlVOR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWgLJzZF;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D3A606A31F;
-	Tue, 15 Dec 2026 05:10:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE06606A31D;
+	Tue, 15 Dec 2026 06:25:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvRnlVOR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWgLJzZF
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797311430;
-	b=wo+1KbLva6A8OzYcZrXUWDPhqZEL8eSQ/jBwV/W6AVZlPpbDjsU3mEZEzStX8abUtlEU
-	 w66YVyiz0DP8H5uocx/zPAIUFD0zcsn0qcjomElLVVt/IjxfJXzie5szvZWbzOcqFcFqM
-	 y8g4PhHCFeZ86/tKKgHyGTx26zQK48ZFDhrA5CzVelWBgRojbJJV08LqevmnmtyirtvN/
-	 hT1X0SGGwWBxFFQNoKn+TtcqfkHwNCeCdbjNsCWQdFlL0KA2lNuQvH5sWA5ux9nOh3802
-	 VaMtoEWRSaNkGOFqoLYelEnKFTP1XolqOoiMHJo4SUGc6yVXdwhAIl6/yRQgMAAunKQ==
+	t=1797315910;
+	b=iDUnhOxgmwBlhK64kbP9F5YuYpsPwc3kHGm9pse7yRoqtk/IaQoVc8F8eHLmvjGwP4W6
+	 91/4R/2h9pRfi8gm2xlk4aPeJPx2ulNzWHjlD9zlTh6iO6ABBLpvniX0oQSuLIOPsuyhJ
+	 98xS1VbSCiCPbGhpMKDMmNhWnW1uchf2MmN1ZARlNupO0k566mUuY5UGU60jQ5nsersI9
+	 0I+SpjwxwI+277SP4WldYDtqato+W2lBdisBPeDNNt0U8JyV/JLg77K6H1yNnZkWxvNxc
+	 jRrcTq6ZOxpndEEMw2kKh3frUYOGzPHhIJFo7vN4piKNc8bje9/sjQTerlMS0rWwV6g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797311430;
+	c=relaxed/relaxed; t=1797315910;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bqUBZWP6zc5rUOrPKM0SWnKQg5JeJ3HxWSjuq9ESmKA=;
-	b=gpf57FwnX5W7soioDqf8Z7vTRr9BXR7AMV4L+qvB/ucWQ25qY/+OmweuetujmxzGAo3e
-	 sV1tkP+bia21UOYab2azycZgPWoC+fRAdlkD6/z5wX4fTWDo6cRVycgL9zTC1szAK2qSm
-	 5gWHbng5BEUMN9zy7CmGLjk6svfh+fdqUJbcHACeSd+HqpOlAg7YSvlRHPWOiJ3FB1ZAc
-	 rZBOLZxJXYToxaTEBCbNRs59CzFnewoD7PCFR08oGdhprArxyVANdfACm/Kj2pym66fyn
-	 HFgUOprUPPHaQPAZSnxXdmdVRXlfCvsQgdMeo7Ksz0p1ZDMUAbHNlTIRq4MUw43ylUA==
+	bh=iuoUlLfHHhAjNNU2Dm7IYjABp8BJJbDwdJ8OonXGZiU=;
+	b=YBTnDAVvw+p+FoHr0Tl6M2b7RQdECapb6xf9UFUX9Ry77qXkO/WOKdc7knIJLH4UmNov
+	 pWwcqyNFKf1vE9c/gdsqdB12mYBum9OEKX7x/O13nbWqFjtDMG4aobATGKll9GR7fhO6w
+	 yiEUdMhwIzN2dj/HcztoeGTjDWmUHU+/X2heC4VA89Y+olAx4IEJZk4+y0wikrjIZjIls
+	 PR8KVvrT8xCAG9WT6YPkuvWYTZJyZYSiGvvtnvCdc3M79YRJX3OcpgZ8fgUN5jjF7hDcW
+	 2G/yFjb3t3QQEYcC/MfkG34KJ2wTeLR1+cDZ21Anq3c+9iqHsh/Uwqw64Kv/vidXzBQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5BFBE1F01564;
-	Tue, 15 Dec 2026 05:10:30 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9DFAF1F00936;
+	Tue, 15 Dec 2026 06:25:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797311430;
-	bh=bqUBZWP6zc5rUOrPKM0SWnKQg5JeJ3HxWSjuq9ESmKA=;
+	s=k20260515; t=1797315910;
+	bh=iuoUlLfHHhAjNNU2Dm7IYjABp8BJJbDwdJ8OonXGZiU=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=CvRnlVOR/AghzIEIJ6vkRC6q/u3vKHW9/m8KLzgSgEaNkYr30WQQhZWnjJHq2NK1N
-	 jRhpC/ulhoPBNFzMTtDCWPGAwqmxT8MKTDQupIDsfamaXnH4aqnbcWahA4tXC7NRWE
-	 CFyYx4pwM2G0i42IbzV5koi90dj2TgYBaquWvTx8RryupS7Hg2dTkeQ5k4TX8yVoq+
-	 V/+mZgqjPsxHopnZZ98ceTVLq4enGKznRWCRPGOOZtmPq43IaFUORB+uIvRTBFVBKv
-	 LCKlnnd03q2aY2//Gn2HiRtEpDOlplxi56/p9FJ8XYl7Kp54k+DYtW5qvSUvOgAWhb
-	 PIxuXl+26Nchw==
+	b=SWgLJzZFul+4w6Mr9VGYta7n7OpbMIQMY97BTuBaz6xOL2IjXn0VyXs0al/6Gn3V5
+	 ZTgsCpd947LwQ/geRALdSkpQkaz6ZYdZVi75bgn4UYPq/ElmumNXofR/sES93YBRkN
+	 cVtMtmbkcdOZRECVoZyGYO/Cy59hchrBy+J74lopPF8f2iUYGnDZ53yBg66RPkBTHS
+	 +OI85VqRiqpvzKru7+OKYc2XRukv/vq+vqQdSm1+QdO23k+Y/+qiAt+e56dbhw46iH
+	 Zc2KcPNioLqMu64b6ynu90LYL+6Kyd/zFb3/Yoa8TpgeJjhH5PCOYWGGH+BCqzYlql
+	 jAiGIrS86XRYQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E5CD553F8E;
-	Tue, 15 Dec 2026 05:10:29 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 13:10:30 +0800
-Subject: [PATCH] Input: silead - read the whole touch report
+	by lkml.kernel.org (Postfix) with ESMTP id 1B7A953FD3;
+	Tue, 15 Dec 2026 06:25:09 +0000 (UTC)
+From: Sourajyoti Basak via B4 Relay <devnull+wiz28.protonmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 11:55:03 +0530
+Subject: [PATCH] platform/x86: ideapad-laptop: Add IdeaPad 3 15ALC6 Ub to
+ DYTC v4 list
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,98 +84,117 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-silead-touch-report-v1-1-dda48792bd47@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAMXLIGsC/22MQQrCMBBFr1Jm7YCp1VCvIi6SdDQjkpSZVITSu
- 5vo1uX7vP9WUBImhXO3gtCLlXOqYHYdhOjSnZCnytDv+5PpzQGVn+QmLHkJEYXmLAWHoxmcHY2
- 3o4X6nIVu/P5WL9cf6+IfFEpLNcM7JfTiUoht+hdtCmzbB7YDtruiAAAA
-X-Change-ID: 20261213-silead-touch-report-4514a791b797
-To: Hans de Goede <hansg@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-input@vger.kernel.org, 
- Maoyi Xie <maoyixie.tju@gmail.com>
+Message-Id: <20261215-ideapad-dytc-82ku-v1-1-5a52436d6cef@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqEMAxA0atI1lOwFYt4lWEWsYkaBUdaK4p4d
+ 6su3+L/AwJ74QB1doDnVYL8pwT9ycD1OHWshJLB5MZqo8tExhlJ0b44VZkxKkJLZVvltkCG1M2
+ eW9me5/f3OsRmYLfcIzjPC6iPlj91AAAA
+X-Change-ID: 20261215-ideapad-dytc-82ku-da6d5f8063ae
+To: Ike Panhc <ikepanhc@gmail.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Sourajyoti Basak <wiz28@protonmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797311429; l=2364;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=TNTw1lKzogC9ycINYXpGgIqw5ZJHMr+pLHPTuxuBJXo=;
- b=nYBezKoUv2pE0M10nBhizGsHeqGXMHm78Y94ap3I9fyR6N+Azdtt9vbhBUZrMovloEFXd3M3T
- Lj9mksnLYJcCqSZtxYAbWoPrdi7uunCspN6Eccx3YV0XCjymtWMsZ6i
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2836;
+ i=wiz28@protonmail.com; h=from:subject:message-id;
+ bh=XWUL2uejvO6mWjM/SXwINOi164MFy5TKHX1mnlIZvQM=;
+ b=owEBbQKS/ZANAwAKAVFIHiywO/RaAcsmYgBrIN1EdGrpFtVQI38kd2gaf0kIZISuU3rB64B80
+ Vft5xquM6+JAjMEAAEKAB0WIQQgHAwNVCJBw6uKChlRSB4ssDv0WgUCayDdRAAKCRBRSB4ssDv0
+ Wv7gD/4gIjifP065vt2W8dkD2zMYxH6P7qX2EpLELG5J71Z/PV8S7m6VnK/hSS1JhmbDft8gjVP
+ Q0NSangTQScu/5gpkix2JbuZbDf6rrDNc9KQTGXPQrdUu37p+XgQX1t4+ONZDBgCkqDAM0hSALc
+ 5Ec18UDLXMnibw+gjjK4lq62+Rxxzf7ugFyhyloa61iYqRzyyBuOze23VX3F1ThGTDsHvOBHbg8
+ sniH1RmDkpKeLFqCfZifUfwWlu1o3Ukrzn+3on9+AXrcTQJpT6wNfJPku5b0+GdWQ0bubznceWo
+ JI2N7fjCGW4agDqmhtxq3nvDpyPzF/lxwsc3GZVIcH22FRZTt84KBucRk26FTPFbYW2+CfjQuat
+ PUxlUoRR7pet+BegXjfIuty4fi93dAbX8nK+8iffUPBw+jZ6io23dFdIyh+4+sDmgfPDNrjBhQX
+ I40B8xmP+CuXIYaHp/HbyANWbbatL7JOZAzxAOLHtiGPKNQyqols587p+0CLlKhZtWB7YvSTg0Q
+ eAy6S4EGNI/ge8hULde1xzxs4RbP6XvJLwKvxTnboUAs60IyHerNJy4G3dRqt28yqKzRzJ07M0t
+ nR7J/PZ+LI3f4xLSLJ58j20cPHw+QpNB9lYm2KaeGAjsQA3rJzzjuaMRFehUrg6OE/nHv7uA9KZ
+ FVmugmW4DX+ANvA==
+X-Developer-Key: i=wiz28@protonmail.com; a=openpgp;
+ fpr=201C0C0D542241C3AB8A0A1951481E2CB03BF45A
+X-Endpoint-Received: by B4 Relay for wiz28@protonmail.com/default with
+ auth_id=1862
+X-Original-From: Sourajyoti Basak <wiz28@protonmail.com>
+Reply-To: wiz28@protonmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+From: Sourajyoti Basak <wiz28@protonmail.com>
 
-A touch with eight or more fingers makes the driver report touches 8
-to 10 from stack bytes that the I2C read never filled. With
-CONFIG_INIT_STACK_ALL_ZERO they appear at one corner of the screen
-instead of the real fingers.
+The IdeaPad 3 15ALC6 Ub (82KU) implements DYTC version 4, but it is not
+in ideapad_dytc_v4_allow_table, so no platform profile is registered
+unless ideapad_laptop.allow_v4_dytc=Y is passed. Without it the driver
+logs "DYTC_VERSION 4 support may not work" and desktop tools report that
+power profiles are not supported.
 
-i2c_smbus_read_i2c_block_data() reads at most I2C_SMBUS_BLOCK_MAX (32)
-bytes of the 44-byte report, and the driver ignores the returned
-count. Touch 8 starts at byte 32.
+Add the machine to the allow table. Match on the product version so that
+only the tested variant is covered.
 
-Read the whole report with i2c_transfer(). The bus transfer is the
-same but 12 bytes longer. The vendor gslx680 driver also reads all 44
-bytes at once. The probe already requires I2C_FUNC_I2C.
+With the parameter set on 7.4-rc6, the same all-core load under
+low-power, balanced and performance settled at about 14, 17 and 24 W
+package power, with the fan levelling off at 2800, 3200 and 3800 RPM.
 
-Found with a CodeQL-based static analysis tool that we are developing.
-Reproduced in a userspace harness under MemorySanitizer. Not tested on
-hardware.
+Tested with the for-next driver built as a module against 7.4-rc6 on
+BIOS GLCN68WW: with this change the three profiles appear without the
+parameter.
 
-Fixes: 3197704cae5e ("Input: add driver for Silead touchscreens")
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+An AI assistant (Claude) helped write the test script and
+draft this message.
+
+Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
 ---
-I used an LLM to help write the harness and this patch.
----
- drivers/input/touchscreen/silead.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+Details of the load test mentioned in the commit message: all cores
+loaded for 150 s per profile, on AC power, after 60 s of idle, one run
+each. Averages over the last minute:
 
-diff --git a/drivers/input/touchscreen/silead.c b/drivers/input/touchscreen/silead.c
-index bf3e42be49e7..ea9da3fc3ed3 100644
---- a/drivers/input/touchscreen/silead.c
-+++ b/drivers/input/touchscreen/silead.c
-@@ -245,12 +245,27 @@ static void silead_ts_read_data(struct i2c_client *client)
- 	struct input_dev *input = data->input;
- 	struct device *dev = &client->dev;
- 	u8 *bufp, buf[SILEAD_TS_DATA_LEN];
-+	u8 reg = SILEAD_REG_DATA;
-+	struct i2c_msg msgs[] = {
-+		{
-+			.addr = client->addr,
-+			.len = 1,
-+			.buf = &reg,
-+		},
-+		{
-+			.addr = client->addr,
-+			.flags = I2C_M_RD,
-+			.len = SILEAD_TS_DATA_LEN,
-+			.buf = buf,
-+		},
-+	};
- 	int touch_nr, softbutton, error, i;
- 	bool softbutton_pressed = false;
+  profile      clock     package  CPU temp  fan
+  low-power    2.85 GHz  14 W     61 C      2800 RPM
+  balanced     3.03 GHz  17 W     66 C      3200 RPM
+  performance  3.42 GHz  24 W     76 C      3800 RPM
+
+With this patch and without the parameter, Fn+Q switches profiles, the
+selected profile is kept across suspend to RAM, and switching works
+after resume.
+
+Other 15ALC6 owners report needing the same parameter:
+https://discuss.cachyos.org/t/lenovo-ideapad-3-15alc6-power-profiles-unavailable-until-adding-ideapad-laptop-allow-v4-dytc-y/32862
+
+I only have the Ub variant, so I have limited the match to it. If
+someone with the other variant can confirm with their DMI strings, it
+could be broadened.
+
+Independent of my pending battery series:
+https://patch.msgid.link/20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com
+---
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
+index a28e7f8df..feaff5eb4 100644
+--- a/drivers/platform/x86/lenovo/ideapad-laptop.c
++++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
+@@ -1187,6 +1187,13 @@ static const struct dmi_system_id ideapad_dytc_v4_allow_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_VERSION, "V14 G2 ITL")
+ 		}
+ 	},
++	{
++		/* Ideapad 3 15ALC6 Ub */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_VERSION, "IdeaPad 3 15ALC6 Ub")
++		}
++	},
+ 	{}
+ };
  
--	error = i2c_smbus_read_i2c_block_data(client, SILEAD_REG_DATA,
--					      SILEAD_TS_DATA_LEN, buf);
--	if (error < 0) {
-+	/* An SMBus block read stops at 32 of the 44 bytes */
-+	error = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
-+	if (error != ARRAY_SIZE(msgs)) {
-+		error = error < 0 ? error : -EIO;
- 		dev_err(dev, "Data read error %d\n", error);
- 		return;
- 	}
 
 ---
-base-commit: 4d9765c05ced135d791044b37822c17e99acfc69
-change-id: 20261213-silead-touch-report-4514a791b797
+base-commit: 08682ae9f796869bd78bb579e5b56d05ff2aca34
+change-id: 20261215-ideapad-dytc-82ku-da6d5f8063ae
 
 Best regards,
--- 
-Maoyi Xie <maoyixie.tju@gmail.com>
+--  
+Sourajyoti Basak <wiz28@protonmail.com>
 
 
