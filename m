@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797302379;
-	b=BjkkZ3wHGrNMOX7UrQY6yioeNP4O57g+Pi3sr8GA2Li6oAuOq+GuKFvRbxEuCOza9HTn
-	 fb6y/O9fKjHsiEeX3z5KeqDOuy3vwOnmuy04is5EZy5mkVFk/2+xcF5OygCNcyv4NmuM5
-	 vBvoivNh6IoIfqhZLEZebKbeFaEFf3tJsJdrIbfNY12r99Y/hJD6gQi3T4Vv6N1ALqb9A
-	 tn2RmyGwEywn9K3bIRtdymSi+pMxyE9sXFnum2W1aksSoXNRDghQ4FZdR0H4fFzAwGlc1
-	 +KEYDCTPQ2ijGUxlWqI8ShlnDMg5aPiOVtFRHn8OmXvO3/KzbK07z/kvb0DGG7aloYQ==
+	t=1797302380;
+	b=Mom1LWPRCeaHUI6Sqz5GEuI/g5aDGtjxrIy2ebGcvzYPRIAT1mOahoZ66kg/eoXPN7ZH
+	 XEZ/ZiNEfM+DZ9t1pjZS/6ZByzqQiEmd3P0lVwv/JpnReXkfAJFSSMZV7mC8GmTfiITyU
+	 tQXNpHQKd/YvHoefGXGNbN1hqeAT+gB1W+eMw+IcE9qXvrouT9jDIcHAVS00zjAky9I+k
+	 HU7HmtaCqUKYPD2eaBwabPfFAiKEAD9NtW1EigYbEcMf/HzHQgbtOG7ejGE4GLXeyW2kj
+	 Zvu2cWRcr6+ax4ZuQTPzypniGXgR0lQ0SuI2OZep/qloykLKxTiwn1KhOF3fH23cmNQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302380;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qmVIHuIEsWlxM2ZZhGhHbIxB9wfZJeveVhliMwXR02E=;
-	b=aWZhZ/6zri5X8n7tE+lp63aumczEMRgCQMWWyWs0d1DVvUeuFVnC1Eece0dmSBCK1xHO
-	 by+5DOtewS7VVvEX9Ynb78TjUEdum0Ib04fBPf80qtJX/SzElHHJ5bgSFIMWhe2qfmd0W
-	 pYL+GIpwFWq7UpRUoSPs/ggm9Mj8FQ5U3Rvkfe7pM1yUNGv+vWabbJAicfM29divyTEul
-	 E5g7V2uY8qlmuiRVYwEoc0EYzlXS2Sd4fTiQeq5auGqlc9kQVQZwJSegdX0rY7trQeLb4
-	 EV02jwfd84DOy+R8Rpt1DEZIvlyX9DFWdPkjDNewKTWXYtSqnWcrf9DBtU3MsnB45vQ==
+	bh=Npi+iihLUH9xjQAjGV26JxiRUf/33JYj1o+VmImoc60=;
+	b=BFb4LOfDfUesWyvD6U/FA6pnNweRmo/rJqAJKY+0TbPm0j4ptce+3DHLUdowfXRNaZYm
+	 RnlCyL+BYf4krzsWE9wPS7vY2Wgz56RUdn9TyzmPa51ae+ab1BSH//uiEcZLVE+hOENkJ
+	 22+RcQlJnZUVbUncxz/7kD4ikjeDEBqhGvb28NrLXorFwtTwdKi3VX9n1SpbZ0IAWcAS9
+	 8kLb/4QOeQGAKrE/N84PttWZny7tovJyXTXtPvqNPH4bygx6wfLM4z6w47boHDZEmcDdp
+	 TrjUCDlBywTk61E0nRbnSGM1UlO9J8GuUqAN7RuTmpqMc58X0kxQGXhkLY8fUIlwF3A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LsXfpx3p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=On2VVKlE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3269606A32E;
-	Tue, 15 Dec 2026 02:39:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F1C5606A680;
+	Tue, 15 Dec 2026 02:39:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LsXfpx3p
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=On2VVKlE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797302379;
-	b=Wbjq0c8KDGjmLQmJfUEe4SW5ckOtOr8nkwrBCUSKRyFi1DAfR6UljRz6OLex3S18bEnb
-	 EDCUEl6+/YavyLDxbclino9vwMHsbBK0EBLRTjJMkPz0aUkPXc5W6lp67R+HFEQ6ofaBG
-	 QIdmYyzgyXZ7NvH//kMleB1eUVee58cZFM8n7eZYd9N7+L1WJI+SFqFvj5QxbxeT510P+
-	 2oUW+W52D4S83mYKQolWVcOHarD3VpRBq0y5betNHi/QXIRRcDA7whIevazmMZwkCPaAJ
-	 e6xeaU1Li15AYgIRkWL5O/Ch9YpxMnpyCgV1qEmz2n9ODaGMFCRPdUTqNYdjal4rJgQ==
+	t=1797302380;
+	b=KTC8fA8iLiM3FF7X1pVRMpW2R78YrOUcrUfyxfcTJ5s+4qxcMpGwukLDC9f3PjtzUtyV
+	 iCio7Jg5q+a3G2h1RKMYg/R12lIemajI369bMw42Jgc7PofTlM07InChsjFPpm1dPHD1e
+	 AuLXsCM2xIlys88ce7C9VD2kAUfLHvuG562Xbzvbj5ayN12NFkGAPxRLApirx8WWudDUZ
+	 oUOkeOpeN+UVXM0aKFxkuxNbX54StPg0GebLNRiJNCcACFsfbshT9lehQN8skhVyAwO/1
+	 RC48wXeJ0ewDN6oGK2/7Xi7g7qmu+DCbDejOft1HfNVbDSON/9tZ8+SfyK7ZPM56w6w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797302379;
+	c=relaxed/relaxed; t=1797302380;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qmVIHuIEsWlxM2ZZhGhHbIxB9wfZJeveVhliMwXR02E=;
-	b=y0q/hV/lF2Vs6Lf/InjD1J07iSmK3iITxKjdxIF9SNn1gfLMS6ddw+GUMlfmk3F54GLN
-	 EOOImSpk2ukrjTrpEfk1jcjXCScbab240TsWNUnWXLrsUNrAmRGKP+OAv376PPwwnJhJG
-	 UqnyeDRLhSd5Rg4fQof5+B9ppI2WXV3aejK2PaVm9C8N6NSs+V36zDdrDhxE6ZiVNcLZP
-	 OhsaLsCZGJ18pxLIKG6gJWrOfN9u6nFAx/s03mbUhcXM61t/Ed/4j9S/ce4nB+fAHlMT2
-	 TvK/Yu6t80lmSHwr/+zZGRX72cb/eZJ7+SrZmCzET8cLIhhB+oChjBRejgCUICPJQjw==
+	bh=Npi+iihLUH9xjQAjGV26JxiRUf/33JYj1o+VmImoc60=;
+	b=QYJQBOkWf4wbeHTAaMBbnd7e2+3ZmHhwL4mYnMi+u47XwAZfIuWV8LenHpUMoh9/9rt0
+	 G5pqsfxCBXYyMRTEQY/LxY30TxptEjulIIDvodmnBeJ04hKQcIxv0QWgh2RJdv7z0n9nm
+	 8I+6bxQrABJbNINtPMJbxfzkgngl+fos7zlZGQfxfZm4jQrdSEjHHpYDtzVSKaCfOQO0C
+	 VKCoiM+g9IvNKIaMz3ERoONbdno+8Il7TfKttGFY5wQYY5/hsivVnXYJtJ/kfCxPIu0s+
+	 RuhBdZszJ/KbY6geNOxxa2GdyzSgz+NHykBiTj5RUefGT6A0zLiMdhIN7F426wUZcmQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E18411F01566;
-	Tue, 15 Dec 2026 02:39:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1D4EA1F01565;
+	Tue, 15 Dec 2026 02:39:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797302379;
-	bh=qmVIHuIEsWlxM2ZZhGhHbIxB9wfZJeveVhliMwXR02E=;
+	s=k20260515; t=1797302380;
+	bh=Npi+iihLUH9xjQAjGV26JxiRUf/33JYj1o+VmImoc60=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LsXfpx3p13lUDYyMv8XIOgY/aRTJml2pmpQFAmRblrezYjZZxpABOyVmDctihbYMO
-	 uqZfMcbhKw+AF+4iycm9NE8tNWveccHjX8RudSnMMRNHM7yzikLvUCsvPy7jeDFkUo
-	 3K6boHsYuRC4MnW0w5khVHlNjgU2Q3sQ4em3TVeOowLLOe5v+KRuo2WcvZRqbGPICD
-	 GVxHosIo5H1DTIZoFGOw98bEIPy3B8l0qB7hlCEiYDASEzC0tw8YHhEa+zgL5QBUeg
-	 zN25bsAkabBuqQC9SL555HEh1WZSDPoOiVEyQRnbDzPGD0EJo7zx9n58EaIf63oVwM
-	 aPeH7kRCWdCzQ==
+	b=On2VVKlETZNnTLyHhE3PynnvSG//B1+BjXPJAt0UolC/pHVLFtRWJUr1my/dc4j30
+	 6lYIlutHP+la3gAIO+bgCJLfNlH+2HdqxW7j2EEhphzyRpfE+lNx2sb6xnvhMdnFko
+	 ralYu45//ci8ADxQ0Z+empvG2jStvWTUQgWGVfe0dWDwDbIqF1LcgauQNq0EUAO/q5
+	 AuVU7/8SHlTn4Ih9o+b71lR5wGr4CEa7Z3laZmUWB36IcI0iHbGj5L/gKihrlg7/Sg
+	 N9qK0s/LrXT3jWNlFbpUBPQC75eW1dUfoIe7kXf2x/GvP4XPwIYK7vhYZ+HqZosfnp
+	 nfbpSZUS+IGqg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6CEBB53F2E;
+	by lkml.kernel.org (Postfix) with ESMTP id 9E36453F32;
 	Tue, 15 Dec 2026 02:39:38 +0000 (UTC)
 From: Miqi Zhang via B4 Relay <devnull+tsubakui39.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 10:37:51 +0800
-Subject: [PATCH v3 2/4] platform/x86: bitland-mifs-wmi: Skip echoed hwmon
- queries
+Date: Tue, 15 Dec 2026 10:37:52 +0800
+Subject: [PATCH v3 3/4] platform/x86: bitland-mifs-wmi: Export notifier
+ registration
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-huaqin-hqwi-tm2127-v3-2-f24c0525c877@gmail.com>
+Message-Id: <20261215-huaqin-hqwi-tm2127-v3-3-f24c0525c877@gmail.com>
 References: <20261215-huaqin-hqwi-tm2127-v3-0-f24c0525c877@gmail.com>
 In-Reply-To: <20261215-huaqin-hqwi-tm2127-v3-0-f24c0525c877@gmail.com>
 To: Mingyou Chen <qby140326@gmail.com>, 
@@ -97,11 +97,11 @@ Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
  Miqi Zhang <tsubakui39@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797302377; l=3727;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797302377; l=4675;
  i=tsubakui39@gmail.com; s=20261212; h=from:subject:message-id;
- bh=3gCEFXePQ9w0pc1MdR1kChHdQ7mI4KSn6LX1hNWhdQA=;
- b=EE1c1Gple0nZjAeY4Ebs51W6kYaHE91PSOZE6txeEJE78zQX3gfe4w35PNWvoUTiez7JwIiyL
- 2BTsPbCejLSDPO/05V6OB583FLa+IoT5IFqxJDyI2L8JEn1rpdf7ZRc
+ bh=t4slblQRuOtEYK0xdClkh5DlruUHrGfduS0gLBOOZs4=;
+ b=b6RU9yU0Rifk56Y0LRfvwcO1xp4dEFRaDlnMSj1cfUMHPeRkhrrj0Op4NjPC0/q+Zc7ArXaFg
+ cWrTkoLOMNJBez7zmO8slWVRS1TYXnsvYowiqo0Btog2JWKlEXqMSbn
 X-Developer-Key: i=tsubakui39@gmail.com; a=ed25519;
  pk=7zM5m4NvzHr0rwn6qxLwkStlbQSHVjPH3QS34kFPSQ4=
 X-Endpoint-Received: by B4 Relay for tsubakui39@gmail.com/20261212 with
@@ -112,114 +112,146 @@ Content-Transfer-Encoding: 7bit
 
 From: Miqi Zhang <tsubakui39@gmail.com>
 
-Some firmware exposing the Bitland MIFS control GUID (such as the TIMI
-A29R / TM2127) echoes GET requests for WMI_FN_FAN_SPEEDS (0x0d00) and
-WMI_FN_CPU_THERMOMETER (0x1600) back unchanged, leaving all hwmon
-attributes returning -EIO.
+The MIFS WMI event GUID (46C93E13-EE9B-4262-8488-563BCA757FEF) is also
+used on laptops that control platform profiles through a separate WMI
+interface. bitland-mifs-wmi already handles the event device
+independently of the control interface.
 
-Check both functions during probe with bitland_mifs_query_echoed(),
-expose only supported sensor types in laptop_hwmon_is_visible(), and
-skip registering the hwmon device when neither is supported. Guard
-hwmon_notify_event() when fan sensors are absent.
+Move the notifier action types into bitland-mifs-wmi.h and export
+devm_bitland_mifs_register_notifier() under the BITLAND_MIFS_WMI
+namespace so other drivers can subscribe to events directly.
 
-Reviewed-by: Mingyou Chen <qby140326@gmail.com>
 Signed-off-by: Miqi Zhang <tsubakui39@gmail.com>
 ---
- drivers/platform/x86/bitland-mifs-wmi.c | 46 +++++++++++++++++++++++++++------
- 1 file changed, 38 insertions(+), 8 deletions(-)
+ MAINTAINERS                             |  2 +-
+ drivers/platform/x86/bitland-mifs-wmi.c | 33 ++++++++++++++++++---------------
+ drivers/platform/x86/bitland-mifs-wmi.h | 33 +++++++++++++++++++++++++++++++++
+ 3 files changed, 52 insertions(+), 16 deletions(-)
 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ba7650cb86b..87a84141d7f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23697,7 +23697,7 @@ M:	Mingyou Chen <qby140326@gmail.com>
+ M:	Ilya Gladyshev <ilya.gladyshev@linux.dev>
+ L:	platform-driver-x86@vger.kernel.org
+ S:	Maintained
+-F:	drivers/platform/x86/bitland-mifs-wmi.c
++F:	drivers/platform/x86/bitland-mifs-wmi.[ch]
+ 
+ REDPINE WIRELESS DRIVER
+ L:	linux-wireless@vger.kernel.org
 diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-index 31c0b11ab42..f032aeb775b 100644
+index f032aeb775b..595c1279f9b 100644
 --- a/drivers/platform/x86/bitland-mifs-wmi.c
 +++ b/drivers/platform/x86/bitland-mifs-wmi.c
-@@ -306,6 +306,8 @@ struct bitland_mifs_wmi_data {
- 	const struct bitland_mifs_quirks *quirks;
- 	enum platform_profile_option saved_profile;
- 	bool profile_saved;
-+	bool has_fans;
-+	bool has_temp;
+@@ -17,6 +17,7 @@
+ #include <linux/device.h>
+ #include <linux/device/devres.h>
+ #include <linux/err.h>
++#include <linux/export.h>
+ #include <linux/hwmon.h>
+ #include <linux/init.h>
+ #include <linux/input-event-codes.h>
+@@ -39,6 +40,8 @@
+ #include <linux/units.h>
+ #include <linux/wmi.h>
+ 
++#include "bitland-mifs-wmi.h"
++
+ #define BI_HOTKEY_CODE(id, low, high) \
+ 	(((u32)(high) << 24) | ((u32)(low) << 16) | ((u32)(id) << 8) | WMI_EVENT_TYPE_HOTKEY)
+ 
+@@ -281,18 +284,6 @@ struct bitland_mifs_event {
+ 
+ static BLOCKING_NOTIFIER_HEAD(bitland_notifier_list);
+ 
+-enum bitland_notifier_actions {
+-	BITLAND_NOTIFY_KBD_BRIGHTNESS,
+-	BITLAND_NOTIFY_PLATFORM_PROFILE,
+-	BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE,
+-	BITLAND_NOTIFY_HWMON,
+-};
+-
+-struct bitland_fan_notify_data {
+-	int channel; /* 0 = CPU, 1 = GPU */
+-	u16 speed;
+-};
+-
+ struct bitland_mifs_wmi_data {
+ 	struct wmi_device *wdev;
+ 	struct mutex lock;		/* Protects WMI calls */
+@@ -972,6 +963,20 @@ static const struct key_entry bitland_mifs_wmi_keymap[] = {
+ 	{ KE_END }
  };
  
- static int bitland_mifs_wmi_invoke(struct bitland_mifs_wmi_data *data,
-@@ -633,6 +635,21 @@ static const char *const fan_labels[] = {
- 	"SYS", /* 2 */
- };
- 
-+static umode_t laptop_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_types type,
-+				       u32 attr, int channel)
++/**
++ * devm_bitland_mifs_register_notifier() - Subscribe to Bitland MIFS events
++ * @dev: Device for resource management
++ * @nb: Notifier block for the events
++ *
++ * Context: Process context. May sleep.
++ * Return: %0 on success or a negative error code on failure.
++ */
++int devm_bitland_mifs_register_notifier(struct device *dev, struct notifier_block *nb)
 +{
-+	const struct bitland_mifs_wmi_data *data = drvdata;
-+
-+	switch (type) {
-+	case hwmon_temp:
-+		return data->has_temp ? 0444 : 0;
-+	case hwmon_fan:
-+		return data->has_fans ? 0444 : 0;
-+	default:
-+		return 0;
-+	}
++	return devm_blocking_notifier_chain_register(dev, &bitland_notifier_list, nb);
 +}
++EXPORT_SYMBOL_NS_GPL(devm_bitland_mifs_register_notifier, "BITLAND_MIFS_WMI");
 +
- static int laptop_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
- 			     u32 attr, int channel, long *val)
+ static int bitland_notifier_callback(struct notifier_block *nb,
+ 				     unsigned long action, void *data)
  {
-@@ -696,7 +713,7 @@ static const struct hwmon_channel_info *laptop_hwmon_info[] = {
- };
- 
- static const struct hwmon_ops laptop_hwmon_ops = {
--	.visible = 0444,
-+	.is_visible = laptop_hwmon_is_visible,
- 	.read = laptop_hwmon_read,
- 	.read_string = laptop_hwmon_read_string,
- };
-@@ -706,6 +723,20 @@ static const struct hwmon_chip_info laptop_chip_info = {
- 	.info = laptop_hwmon_info,
- };
- 
-+static int bitland_mifs_register_hwmon(struct bitland_mifs_wmi_data *data)
-+{
-+	struct device *dev = &data->wdev->dev;
-+
-+	data->has_fans = !bitland_mifs_query_echoed(data, WMI_FN_FAN_SPEEDS);
-+	data->has_temp = !bitland_mifs_query_echoed(data, WMI_FN_CPU_THERMOMETER);
-+	if (!data->has_fans && !data->has_temp)
-+		return 0;
-+
-+	data->hwmon_dev = devm_hwmon_device_register_with_info(dev, "bitland_mifs", data,
-+							       &laptop_chip_info, NULL);
-+	return PTR_ERR_OR_ZERO(data->hwmon_dev);
-+}
-+
- static int laptop_kbd_led_set(struct led_classdev *led_cdev,
- 			      enum led_brightness value)
- {
-@@ -968,6 +999,9 @@ static int bitland_notifier_callback(struct notifier_block *nb,
- 		platform_profile_cycle();
- 		return NOTIFY_OK;
- 	case BITLAND_NOTIFY_HWMON:
-+		if (!data_ctx->has_fans)
-+			return NOTIFY_DONE;
-+
- 		fan_info = data;
- 
- 		hwmon_notify_event(data_ctx->hwmon_dev, hwmon_fan,
-@@ -1060,13 +1094,9 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+@@ -1111,9 +1116,7 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
  		return ret;
  
- 	/* Register hwmon */
--	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
--								   "bitland_mifs",
--								   drv_data,
--								   &laptop_chip_info,
--								   NULL);
--	if (IS_ERR(drv_data->hwmon_dev))
--		return PTR_ERR(drv_data->hwmon_dev);
-+	ret = bitland_mifs_register_hwmon(drv_data);
-+	if (ret)
-+		return ret;
+ 	drv_data->notifier.notifier_call = bitland_notifier_callback;
+-	return devm_blocking_notifier_chain_register(&wdev->dev,
+-						     &bitland_notifier_list,
+-						     &drv_data->notifier);
++	return devm_bitland_mifs_register_notifier(&wdev->dev, &drv_data->notifier);
+ }
  
- 	/* Register keyboard LED */
- 	drv_data->kbd_led.max_brightness = 3;
+ static bool bitland_is_ai_key_scancode(unsigned int code)
+diff --git a/drivers/platform/x86/bitland-mifs-wmi.h b/drivers/platform/x86/bitland-mifs-wmi.h
+new file mode 100644
+index 00000000000..f19e4085e44
+--- /dev/null
++++ b/drivers/platform/x86/bitland-mifs-wmi.h
+@@ -0,0 +1,33 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++#ifndef _BITLAND_MIFS_WMI_H_
++#define _BITLAND_MIFS_WMI_H_
++
++#include <linux/kconfig.h>
++#include <linux/types.h>
++
++struct device;
++struct notifier_block;
++
++enum bitland_notifier_actions {
++	BITLAND_NOTIFY_KBD_BRIGHTNESS,
++	BITLAND_NOTIFY_PLATFORM_PROFILE,
++	BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE,
++	BITLAND_NOTIFY_HWMON,
++};
++
++struct bitland_fan_notify_data {
++	int channel; /* 0 = CPU, 1 = GPU */
++	u16 speed;
++};
++
++#if IS_REACHABLE(CONFIG_BITLAND_MIFS_WMI)
++int devm_bitland_mifs_register_notifier(struct device *dev, struct notifier_block *nb);
++#else
++static inline int devm_bitland_mifs_register_notifier(struct device *dev,
++						      struct notifier_block *nb)
++{
++	return 0;
++}
++#endif
++
++#endif
 
 -- 
 2.56.1
