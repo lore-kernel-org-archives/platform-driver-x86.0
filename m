@@ -1,80 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356640;
-	b=FQtOW69Dsg11b/2RcJCfXmk2hn5L5gRrX23JzNUTQdwA4mbsbDe9cEWwsb1hlxJA06lQ
-	 /jNcP8V9j7kkjkXZbpBbICpm3nvdPSDTzJdAcfb1zcMBK5rATSojK0eYAm6tsQIcszLaD
-	 rq8kL/6GEm4LJJd3OcsYl+iSwGw6pvJGdbB1afq3juyrZIc7wU1eV1tUe6JMVle//xjKM
-	 B4JFdBYa2BLQXLEAdoXR7besZ4doiZS4T9+u4w+d56TXturlg9bQBkr4eMYwfmIMXdGZK
-	 VWYMrvxGpw0NH05IvHqE+2JFj5n1/o2ryZ97BdNFLcQ32wNsvS4tx9fGayXGfMpHCPQ==
+	t=1797359504;
+	b=t1aSpKxyS7dMh+jCYu0JIXSJsi5oiYP7h/9bm9/Rc344L2pKUlpmSH2v8GCOzF/gkNqY
+	 RCPzC5Q+bgbGbPJEoh/DP2XlAA/a8AZWj6n1ATYFol2LvVmyzPOZn5E/MhHDs1kYKjc3k
+	 eEjTwH+KCd0ChitPIdQJh3Lda+pzaBVeEhOZR3Q+iNth+Sl7T8iB2il1izesDTLhCwQcK
+	 uIIJ0vkg9jvqj8O8bStrqNkh/nUHZNGpgHpBbXhq/xIEmh2jK8CuiuL6r2p+AiKtxHFLk
+	 v5Fhzcv71gRXMF8I1HP8VxSip+t6vOT3zIDXFGopoklf5drk9DWf9yWmVqBY2FWVH2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356640;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=H8sOieW4HbHyYOXFbHOaqv8J6qai5l5n3SE0MGdjuko=;
-	b=I0DpnN1sme454J2/mQUY7ERLSr/2wBvherjjv7NUZu1fnTv3HShPJpX+93QnyiDYfU8k
-	 UOkxHDX7yNl9A3EBeLELx02LRXDHA7I0Xubk+PtjctgI7CY+i7wjTceeh55mkkrZeaJYa
-	 MLoCuhqOpEZCvJBWlLJSbRysc/pNEuUg9kHuOaK6YvJUDWuwYwY9S+fOtvZMXwsGEx/J5
-	 KSJnaJhcAlDM1YLWojL0lQTjyV8YHlPkC4qUk6dsJgDtSerDfz3im7mPEmy8rh1lQcLJm
-	 XlK/9M6DUoNNHwEA6aP6teUG5NbBihLNxVsiPNdzw04sUWnbp5bc4SSJVB07I58v/Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359504;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:Received:Message-ID:Content-Type:Date:
+	 Subject:Cc:From:To:Mime-Version:Content-Transfer-Encoding:X-Mailer:
+	 References:In-Reply-To;
+	bh=gkz8EXOwClCEY5MH6vTJnCbnl8okpUHAdeYhMLuPUo8=;
+	b=FUnUilXn4gg66GONcOTZthsT8nTFJimGd85lL1wuZiix05tIbUZla3pKRDP7t971UOwH
+	 +6w+3TK8Kg/VQ3BgEtrsNqOWeRPk3arbUHpdRg5eeExz4pwFW70Lt90mNQUJCykk20AfR
+	 sSqF4pvAgy1wv2F60iE1ph54eS1IkBWhqWFjOMGCDCiOpVF/ZNvLRPyZGxQwwG3/Fu3qq
+	 192O65kqfg9Acc74AepYtRlacA7SkZLriLFtTrMrUMh+guXoo5OWxYATeynwE1wAKWU8D
+	 BycilSCbN6L0oEVsQ5NPcyfiRULBDtz+8SAORHpHXiC+QNc1D3eudH929rZ9YiNQMKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ut3gzfTF;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=shangen.org;
+	spf=pass smtp.mailfrom=cf-bounce.shangen.org;
+	dkim=pass header.d=shangen.org header.i=@shangen.org header.a=rsa-sha256 header.s=cf-bounce header.b=VvEohO77;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b="JmZ64E/F";
+	arc=none smtp.remote-ip=104.30.16.95
+Received: from bg-jf.cloudflare-smtp.net (bg-jf.cloudflare-smtp.net [104.30.16.95])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B40D6606A33A
-	for <platform-driver-x86@vger.kernel.org>; Tue, 15 Dec 2026 17:43:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B40D6606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ADFE606A31D
+	for <platform-driver-x86@vger.kernel.org>; Tue, 15 Dec 2026 18:31:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ADFE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=shangen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.shangen.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ut3gzfTF
-Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
-	by cmsmtp with ESMTPS
-	id dIlnxpKm74vCDdWZCxBGbi; Tue, 15 Dec 2026 17:43:59 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dWZBxXQQ3XduOdWZCx6N8v; Tue, 15 Dec 2026 17:43:58 +0000
-X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b217c5e
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=xNf9USuDAAAA:8
- a=nGYPxU5S1NsEpa-GCqcA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=H8sOieW4HbHyYOXFbHOaqv8J6qai5l5n3SE0MGdjuko=; b=ut3gzfTF3FSwFY4kNuxysEgx59
-	1UXHgqNGFrs1qnvMOxF+2L1LTkD2nylA/K/tU/KO8zTXATSgqNTlPx6F7gemMMtBSCg2GmX5lfxdY
-	02FyMROK0ApJ0o4RSsv6RwEIyn/Ktp98Uhv69ETbU5NxPnYwLVwisO0enY0qfGlr2aCzjq9o/m58+
-	pt4/jxKDOL8VReYP/mwaJ5MNHC54R7/BE2A8C2RzPw/kY9WJ1KSn6F405mzvHEgqahmDWCM0BSz5N
-	Qexf+62YWVxkWb3xFA4ikyQLUDxHQk9pBhM+59YOW4ivCAf8yZXzj4qoWpP/dj6dMx8tXSLbZppH+
-	INIRVryA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34662 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdWZA-00000001Rtb-0QVp;
-	Tue, 15 Dec 2026 23:13:56 +0530
-Date: Tue, 15 Dec 2026 09:43:54 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Emfox Zhou <emfox@debian.org>
-Cc: Maximilian Luz <luzmaximilian@gmail.com>,
-	Ivor Wanders <ivor@iwanders.net>, linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org, platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v4] hwmon: (surface_fan) Expose fan1_min when
- minimum-speed command is supported
-Message-ID: <50d2d7e7-a752-4940-87e3-b762b69aeae0@roeck-us.net>
-References: <20261214050526.924043-1-emfox@debian.org>
+	dkim=pass (2048-bit key, unprotected) header.d=shangen.org header.i=@shangen.org header.a=rsa-sha256 header.s=cf-bounce header.b=VvEohO77;
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=JmZ64E/F
+DKIM2-Signature: i=1; m=1; t=1797359503; d=shangen.org; mf=PGIxYXVrY2pnajUz
+	cXc1d2pjY2tjd2Fna2RsejZtZGhtbWVyNXBzdzNjZndicndnNGN0YnFAY2YtYm91bmNlLnNo
+	YW5nZW4ub3JnPg==; rt=PHBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnPg==;
+	 s=cf-bounce:rsa-sha256:dC7Zz07HOKMGEgtkxJe3rdIt+BfcnfRE0sOfRaF8FON6f1ZT
+	aaIFXAJCdIV1tfQvdFpgxnbass72TX9JRPu94R70MTIiBpD4RFmDMQW1CvQWeXKBKwYDPnDM
+	LxMWYiiY/zgOKw4s0Daa5sOY7RtEqtKWBi6+GDHh5JBVq/5DseiNDKHsYe6s3J5gcPtH6ap4
+	3cMq6O0nbPD/Vtut+0KU8rXmVpGumqqFVq9SA8Uu2v40ocCBz7rIHMyGOOL6scTxGggf4ffC
+	VKdKoJK9B+F8FVAArxMDne11FPgaNKxJp5mkpptaAqRSlH4CVCokkC/Cq5tU5gUwfTZI/uR5
+	CLwbuw==;
+Message-Instance: m=1; h=sha256:vEEJDkINfth2tYgH0kxOFn8g1nrTM9ZrcEk7s2/b
+	fIU=:gkz8EXOwClCEY5MH6vTJnCbnl8okpUHAdeYhMLuPUo8=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=shangen.org; c=relaxed/relaxed;
+	h=In-Reply-To:References:To:From:Cc:Subject:Date:Feedback-ID:from:reply-to
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1797359503; x=1797964303; bh=
+	gkz8EXOwClCEY5MH6vTJnCbnl8okpUHAdeYhMLuPUo8=; b=VvEohO77GOS0748SffuFFYSU7Pc
+	6ZJFk0wVX9vRN0uSpcK83TxNF5OrGVrX4psnXgZwMzbEyDbgWIknd6WpLo23r+OXGAFertIuRD9
+	gdOwFsjbKx1m20+E0NQEeNSEfn4PQCTYk/DOhVhrp6yoiJohtrd2Op4J4z3c6pq7foQM2A5OoQo
+	V2t3pJuWusr7tUmKAOUNrBG+hb3qAPI3dFca/VfKw8xCwPz3Ga1hAs4lUEd+p+yuC+Wk6kRgtby
+	qk2IzLczZmYZODqGV6j54eimmrifg0nOj4hVB6kAlrTBKqP/loi7n/TDVjA0nXpw86uv9qRBI1F
+	htEQnvXpEI4ZBiA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=In-Reply-To:References:To:From:Cc:Subject:Date:Feedback-ID:from:reply-to
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1797359503; x=1797964303; bh=
+	gkz8EXOwClCEY5MH6vTJnCbnl8okpUHAdeYhMLuPUo8=; b=JmZ64E/F25+y+zTn/bLc0q4wndN
+	55VCzqKOOs9klJlK4cOAL6FvV5utR9urSDmw5jzqDFPgKT6zh3Won6ifuwJLAV9bsvxIaHh3FK8
+	h8Hm/C4AW5QJlJJsGtRRhMJvGLXL1tcPnCsqu/tPl9j0pYNcknRdwMqYVbTzxqZgApEdtAjoLzJ
+	4WlD0whtEzDGA+ZbojfzOUKWXUeiHIYVtkHxn3NO6irU2Wr7eBepYIzD0w1yvkBKeETPNr87eN8
+	v7O8HufXh3BW2D+bAvbwfP0jPSIdHgH0AZ40s1c44lgDOKqOTbRihuHKAiwA+IZXqPSz1fO7vSB
+	TjHtuZ+9qKQ9JHw==;
+Feedback-ID: shangen.org:5:5:Cloudflare
+Received: from authenticated-submission.invalid
+        by mx.cloudflare.net (Cloudflare Email Submission) with ESMTPSA id utcAvMVVTvXF; Tue, 15 Dec 2026 18:31:33 +0000
+Message-ID: <sGMB4t6AHNdu0KLHFrY0tL3oUq97hQdbXF7I@shangen.org>
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 12:31:33 -0600
+Subject: Re: [PATCH] platform/x86: hp-wmi: Clamp PWM input before narrowing
+Cc: "Krishna Chomal" <krishna.chomal108@gmail.com>, "Suryansh Singh"
+ <technosfan14@gmail.com>, "Emre Cecanpunar" <emreleno@gmail.com>,
+ =?utf-8?q?K=C3=BCr=C5=9Fat_Abayl=C4=B1?= <hello@kursatabayli.dev>, "Radhey
+ Kalra" <radheykalra901@gmail.com>, <platform-driver-x86@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+From: "Shang En Sim" <sim@shangen.org>
+To: "Shang En Sim" <sim@shangen.org>, "Hans de Goede" <hansg@kernel.org>,
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,52 +92,16 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214050526.924043-1-emfox@debian.org>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdWZA-00000001Rtb-0QVp
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34662
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 69
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOAaiQzEm5OsiyT+hHfz1h4X2zqaszOGncj3z91XdViT4R54eNCg5fm5Wh/ROQffe8dEuSwJnaDqiTP/wESt44zbZbziYZPOwo8Wrt1q1831o1Cmk1rC
- zc0C0H+c7iEVtmhyeSPqCYGklKxHbZXs8U1cEHJtsVd+Y1vk4BZJlUoeCNkw/iG5iuXaN6H6GlioT36zRML773jUBGe1Aj94/RDScunhp1XYOfi5n4stFbtx
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: aerc 0.22.1
+References: <20261027233512.211524-1-sim@shangen.org>
+In-Reply-To: <20261027233512.211524-1-sim@shangen.org>
 
-On Mon, Dec 14, 2026 at 01:05:26PM +0800, Emfox Zhou wrote:
-> The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
-> default.  Expose it as fan1_min, gated by the has_fan_min property
-> added by the platform/surface patch (Message-ID:
-> <20261213055006.1963587-1-emfox@debian.org>).
-> 
-> The EC keeps its own curve; reads return the last value written.
-> FAN 0x17 has no response on the tested Surface Pro 8.  Values are
-> clamped to 0..U16_MAX.
-> 
-> The EC cannot read the floor back; fan1_min returns the last value
-> successfully written through the attribute, and is 0 until then.  The
-> floor is cleared when the driver is unbound and re-applied after resume
-> or hibernation restore.
-> 
-> Tested on a Surface Pro 8: writing 3000 reads back 3000; writing 0
-> clears the request.
-> 
-> Signed-off-by: Emfox Zhou <emfox@debian.org>
+Hi Hans and Ilpo,
 
-Applied.
+Could you take a look at this hp-wmi PWM fix when you have a chance?
+I'm happy to address any feedback.
 
 Thanks,
-Guenter
+Shang En Sim
