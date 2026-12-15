@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339514;
-	b=CDONlFibw6HiUXRJFC613b3cC9dFYJBDvKkxPagXRGBD5JJcn10bLOZWZ4ghagEcPz38
-	 iT29RcKgljUztwWfXnApvSsfy1T1e6YVryl6g3eZOV/2wAteTWTR+1/8r1H9odIOlaPqK
-	 S3B0MxDoixi16ZXLKhG/p/i7biMBbeZmILmWbLPqEBAeDKu+kyuipOVivM4tIOwbj6w84
-	 T8pAr53FHliKFUn1deK6ykSnyKC7R3S9WLDYxY1Y5C1oDEvVYAbebvICs6vRy4Kh0VHKT
-	 DA25JT0fz64gNKSNpTXR+juRu4ZoA0CjRRYi2siFgppBSnd818TpyY2OvEaZpb6NWEQ==
+	t=1797342504;
+	b=gwyuUKoXjhl/U+SHfJZkRw75mFWJt1qmQrJUsL/i8s+B1Vy3IpPVruyAJkCxblFyRPSe
+	 41nbRKOuhTnE835AlAf8Wb0L0MZR9DjKtKEtqYVRfsxvXSysvPNEm+JsWZWBoGfw0FxEf
+	 ma2s72I1IZ7i+cRsfOKKuRUV5ITvp+QWu1OE9LDVjrWaH0lEDjI/G186SHnYY/KyeWcyI
+	 QSIpVjjaIaQRKIIIPHqe50IvDmOTcryBq+kL6XGVYd/VFytXWcLU2bGZ/v3f+J4/KamYj
+	 OlPnxdzIlRAEQbT7D6PLSLxRSQzRormQVaOCgBEc1g/JZyicJQ34/cZQaJxW2j5Jj6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339514;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/2qTuQCYfMgbxrDqFoPa4uSkWMKOykg3f7HlRRQ4Kkg=;
-	b=Gp4cN4rUEjcw58Rfb/V5SG/6yEZStur+qgb5fVYwZ+EMbZkMUGjTTK9czK2DXdI4RonJ
-	 5tQx+3I5oY/F7Em29mQpDPi8e/se2DeDprVZtwafLu1BQmBfTvwxd2RLNDrsOS4tOPbmV
-	 0UU4KK1dkl4c0c8tDCMnOsSr8ryu1CPRvBgnd5AwhYZxY0QoKEmf+r6ev6d6yLz+lKXhW
-	 +QfR/1nOzFmOeKo7tHH4oktH8WSatmI5CYYT5JLDqTFGqOB6QX8c1gbocM6h4CB0pzOij
-	 EzO2MvQBN8nJc0nZfkQb5j6Jya7niYbEiiF4e8HgUG0z0KVTHGdQcAHRbvGHxf91Mpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342504;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eI7XxkFXpUq1vhjaEqyvNkqPYnizs4aSKD5cIcdLCx0=;
+	b=HWX1LEFlXDay7369bRBhRGIkBb7wzSswnEBnaKd3hUoE0OClHokkKcUj7Jcp8u/5Nqs7
+	 boPsFlSz+WNzIosiiQypvwyYDBSQ5Egx2QMIWUXaGc9oQr6RR60B4Ve3OzLB8YnaRZ3kX
+	 fsH4E2hFp21rCikSsJ9sSsHV7HbS4WB5tUbVhaKVD+enhnDDMWcO4PZ4E+odKTUWWxUSe
+	 +HfquhKx0sp+XFsvnc+GR4wZPhEO8UIVqWQPdzouYVyNN0ENq7Ssi1ZpdvQbyLdI0qgcy
+	 CMxeLuWSz7NH0x1+o46CMBtFnWo2dqOfYS92Q2jUDdPP6Pz8Gf2kkPrkONxmVtVLUhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9o82ZSH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UC0h0anc;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E058C606A31D
-	for <platform-driver-x86@vger.kernel.org>; Tue, 15 Dec 2026 12:58:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8DD606A31D
+	for <platform-driver-x86@vger.kernel.org>; Tue, 15 Dec 2026 13:48:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE8DD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9o82ZSH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A96891F01566
-	for <platform-driver-x86@vger.kernel.org>; Tue, 15 Dec 2026 12:58:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797339513;
-	bh=/2qTuQCYfMgbxrDqFoPa4uSkWMKOykg3f7HlRRQ4Kkg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Q9o82ZSHXpF7bX5MjiRCMZdw4/K3aE/Qul4udSmEgHsbqkBvjEjqtZuW9PhWpn9GL
-	 qmFFyOn8LcAjbCTYnR53JpF3idStZ0m3uGDyeR12r4DH2hpTE9QfSQn/R8F/gKXB0c
-	 pi2cr0HZKf0mDDWxjd456gctTpid/Ht+nA9L01Btz1IoN0jxwxGhiMm3VOCHCGc9mu
-	 atjuiOlf0Z9IYy3cm3lPDDiuCodzcjxpJbZVfGPqlfM++LbZKDZ00RnmJHC7p4yL9q
-	 N5PtATlqKCKb94Gcf8529VSKNH6yb5kJ/rjO4rFT0Fm08ovynJx1unicgqmVMzfX8l
-	 ZXF3nxb3IvD4g==
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso560290e87.0
-        for <platform-driver-x86@vger.kernel.org>; Tue, 15 Dec 2026 04:58:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEmFs6+K0z0LfgEvXebL0mrEYntQWNrIIo2Mj8G89IxKz8F5zccSymzoxa9OSIrxdciJt/hGre1iaJPXyMTsX+q85sm@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtwTm7nBR1kGUu1d6oNFhQ8Z8UciKSQsB5biB0DW97AUJYGnrG
-	ThhXqqovdO3aCC6fvnRvLGficSbXxo3YwVEaiojUbaALF8ydyC+Y9kVRGamL1Q6Rf4M+zutdUht
-	jLkunSiuQALP8Lqf8+pmmzQOSEthmCCY=
-X-Received: by 2002:a05:6512:159d:b0:5be:414b:a848 with SMTP id
- 2adb3069b0e04-5c5189b33e5mr2363658e87.65.1797339511977; Tue, 15 Dec 2026
- 04:58:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UC0h0anc
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so429000a91.0
+        for <platform-driver-x86@vger.kernel.org>; Tue, 15 Dec 2026 05:48:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797342503; x=1797947303; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eI7XxkFXpUq1vhjaEqyvNkqPYnizs4aSKD5cIcdLCx0=;
+        b=UC0h0anc2QW2+Z+Z9iFM0F6BpiuIxs+ysFJZWCNtzbYcxSHBIarqEkitqhO8PDL0QL
+         T0JHj8adw7EubbFtPwM1gtjg1G1qfq0okBDPd2O9bxJ3WrNdU/rV4Kq7PsKEiHZHgYSl
+         k8JkJ0jo2H14dl5ahiSa/MQTpiwSTsbDaglasC65UJU4n94apmZE4gHB+bKNOZnMI6JY
+         D0qRwOLafgz3ywwKQpPkjCSg9lh3Z8MCl5+dv25Z5J+WX+zU/lpU4r81Nhytbisi6hNi
+         WSKmOkS2BWQsgTlGBCyAgoK+8CdAyHACemiSQZFgYoTkw6BrY4BMs1VlV003P/xrEe9m
+         EdBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797342503; x=1797947303;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eI7XxkFXpUq1vhjaEqyvNkqPYnizs4aSKD5cIcdLCx0=;
+        b=bmod3WFQpELp/0ZJuSPaVRry3RtU/5vzR8AHW7jvVvcBPDntuU5LJOg6K/ZR+1cayo
+         fTv9b6t3dDDbECNEqmwT25A7X9/RSWK1/lwXvH2hkCqaqAYQDiTriLI3UolY3j+CQvlk
+         pk6h8apW/AQebjBdJygc6ZMabVg/qHs2KpF2/egBsx2UkvYVg9Uof5XPyvKmr9ZDFZJ1
+         N+OAkYTdc1V7t+ew2tSHbAnLdkBR/OBPkZmk9ggEJmxJVBxSOz7rF6+zJ1RzMvKkM5z4
+         qfkZZN+HIPsWC91IzOvW+j/g82dlS+hi4p20iS7xyPld0jpNG5jEnUZq7XTfHg812qUp
+         1Kog==
+X-Forwarded-Encrypted: i=1; AL+hErEKGeSUlGpo4CB6VED9kk8fpi9tB2riqNH4XafCH4pHW0hFZxhko9QzFCImv8NqhBpXAfwmWoiw54eC7Xqlu0Z6IC1w@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHg6myJGKpto1touHd02CRSWIPXgvrA8yOyFYWYyJKY3+KSIdd
+	SUtbl+hYL9NAsE4I9Ov7yicbrDSs0Aduywx9miwT4X6ON0HhVWHqkQmo
+X-Gm-Gg: AZFdTZcYCyUrybU2FV7wnP5SmdGXkSW4TBjKkwCTNAL4w4+ktTejPXjTHEKPd0wFUN4
+	brD8MHwdkhI1Fh1RHC7/OHL1g3+mxWTSGObEEZfVFzSo0gwlP9NlMYXdGqrb3nKmljzYBnBcPXo
+	YTk6ZTgI//ZQ+gc4NPsaQ2MNqeBL/sdPw4DYAojLxVd6z/iUwdufnj8MYpDUNE+SgjXc5ZmrsC4
+	nYb25csPD6i+W9muaeIyZ4JDwsB8lwR7Y95Gjia2YjvntaPrdcdxZlTeuxWQ7rC75+12Do3eZik
+	2WbBpeVbl7JP2mlq6liY6v+Gh3kvSS+hWobV5ZIxILOT/pA04KhzYwkAvnlE34IWE3p5LMujVlr
+	zQiN5euzsWx8faJ3QTGHLLlcwQe6tYzOIKAXiDz0L4sqeRxxBXdi0MU3YiW3ihBKKmxNBQKMSfd
+	CRhEGo1gm32M0tGs7yo15RPBy+yUw8+h3gMmOgxeYhN97M5jQ9PW2LzRBO2lc1wSRPt3kVrEU+M
+	d3Yv9dmWBywAPQR0YwHx8MbsUv2GrcCV+AZvMH3zSpw69F+IZvQXcGktgPjfGCCZilQcT1LE/au
+	R9/dgaxMoI+U2VDBvPoOEH1RbR0yMfAq0BrMfFLEWAoeZzx9yeXA6f6m4spAgVA0SXPqJQRETW8
+	7pgcj94XZ+s8wJiF/ubsattvnj7UIsVtffStai7Eq73QqRXHH6D/mfQiHCdrrTZPBUoM=
+X-Received: by 2002:a17:90a:c10f:b0:3b0:aaa3:ce8c with SMTP id 98e67ed59e1d1-3b93135c497mr2085927a91.14.1797342503160;
+        Tue, 15 Dec 2026 05:48:23 -0800 (PST)
+Received: from pico-cachyos ([2401:4900:1c38:c2e:9f5:3d2c:3f24:5271])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351edd6csm4332683a91.10.2026.12.15.05.48.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 05:48:22 -0800 (PST)
+From: Radhey Kalra <radheykalra901@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Krishna Chomal <krishna.chomal108@gmail.com>,
+	Suryansh Singh <technosfan14@gmail.com>,
+	Emre Cecanpunar <emreleno@gmail.com>,
+	Shang En Sim <sim@shangen.org>,
+	=?UTF-8?q?K=C3=BCr=C5=9Fat=20Abayl=C4=B1?= <hello@kursatabayli.dev>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] platform/x86: hp-wmi: Hide gpu_mux_mode when the MUX query fails
+Date: Tue, 15 Dec 2026 19:18:16 +0530
+Message-ID: <20261215134816.1707473-1-radheykalra901@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -59,106 +101,60 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <ayCFbrEPUpbkrXNj@ddadap-lakeline.nvidia.com> <20261215002052.212854-1-ddadap@nvidia.com>
-In-Reply-To: <20261215002052.212854-1-ddadap@nvidia.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Tue, 15 Dec 2026 13:58:19 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0iN=r0v-T_OGnZaiNtXTzqwgumgZ+rbEyZ+eu87=S0OrQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qFLGsxb0EpNFf-t0t2NHwFHRB0_NFH_Dlx09mxdr2d0YlFVd8qrlc1Jik
-Message-ID: <CAJZ5v0iN=r0v-T_OGnZaiNtXTzqwgumgZ+rbEyZ+eu87=S0OrQ@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] ACPI: video: Add shared header between
- constituents of video.o
-To: Daniel Dadap <ddadap@nvidia.com>
-Cc: "rafael@kernel.org" <rafael@kernel.org>, "hansg@kernel.org" <hansg@kernel.org>, 
-	"ilpo.jarvinen@linux.intel.com" <ilpo.jarvinen@linux.intel.com>, 
-	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>, 
-	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>, 
-	"denis.benato@linux.dev" <denis.benato@linux.dev>, "W_Armin@gmx.de" <W_Armin@gmx.de>, 
-	"luke@ljones.dev" <luke@ljones.dev>, "riccardo.z.dev@gmail.com" <riccardo.z.dev@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 1:21=E2=80=AFAM Daniel Dadap <ddadap@nvidia.com> wr=
-ote:
->
-> The ACPI 'video' driver (CONFIG_ACPI_VIDEO) is linked from two objects,
-> see below line from drivers/acpi/Makefile:
->
-> video-objs                      +=3D acpi_video.o video_detect.o
->
-> The corresponding source files are:
->
-> drivers/acpi/acpi_video.c
-> drivers/acpi/video_detect.c
->
-> Add a header file which can be included by both files, for anything that
-> may need to be shared between them. Initially populate it with a macro
-> definition for pr_fmt(), and include it before all other headers (due to
-> the pr_fmt() definition).
->
-> Signed-off-by: Daniel Dadap <ddadap@nvidia.com>
-> ---
->  drivers/acpi/acpi_video.c     |  2 +-
->  drivers/acpi/video_detect.c   |  2 ++
->  drivers/acpi/video_internal.h | 14 ++++++++++++++
->  3 files changed, 17 insertions(+), 1 deletion(-)
->  create mode 100644 drivers/acpi/video_internal.h
->
-> diff --git a/drivers/acpi/acpi_video.c b/drivers/acpi/acpi_video.c
-> index 2a2822516665..2cd1f031bd28 100644
-> --- a/drivers/acpi/acpi_video.c
-> +++ b/drivers/acpi/acpi_video.c
-> @@ -7,7 +7,7 @@
->   *  Copyright (C) 2006 Thomas Tuttle <linux-kernel@ttuttle.net>
->   */
->
-> -#define pr_fmt(fmt) "ACPI: video: " fmt
-> +#include "video_internal.h"
+The gpu_mux_mode attribute is part of the static hp-wmi attribute
+group, so it is created even on systems where the firmware does not
+support reading the graphics MUX mode.
 
-This is not a usual place for a local header inclusion.
+On an HP Victus 15-fb0xxx (board 8A3D), reading the attribute fails
+with -EINVAL:
 
-There is a reason for defining pr_fmt() before all of the header
-inclusions, so why don't you follow the rules and define it in both .c
-files in the same way?
+  $ cat /sys/devices/platform/hp-wmi/gpu_mux_mode
+  cat: /sys/devices/platform/hp-wmi/gpu_mux_mode: Invalid argument
 
->  #include <linux/auxiliary_bus.h>
->  #include <linux/kernel.h>
-> diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
-> index 2050b8ff5384..7fd8cab06b05 100644
-> --- a/drivers/acpi/video_detect.c
-> +++ b/drivers/acpi/video_detect.c
-> @@ -26,6 +26,8 @@
->   * always return acpi_backlight_vendor.
->   */
->
-> +#include "video_internal.h"
-> +
->  #include <linux/export.h>
->  #include <linux/acpi.h>
->  #include <linux/apple-gmux.h>
-> diff --git a/drivers/acpi/video_internal.h b/drivers/acpi/video_internal.=
-h
-> new file mode 100644
-> index 000000000000..7968ee4f6a23
-> --- /dev/null
-> +++ b/drivers/acpi/video_internal.h
-> @@ -0,0 +1,14 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * Shared header between acpi/acpi_video.c and acpi/video_detect.c, whic=
-h both
-> + * get compiled into video.o/ko
-> + *
-> + * Copyright (c) 2026, NVIDIA CORPORATION.  All rights reserved.
-> + */
-> +
-> +#ifndef _ACPI_VIDEO_INTERNAL_H_
-> +#define _ACPI_VIDEO_INTERNAL_H_
-> +
-> +#define pr_fmt(fmt) "ACPI: video: " fmt
-> +
-> +#endif
-> --
-> 2.55.0
->
->
+Add an is_visible() callback that hides gpu_mux_mode when the
+HPWMI_GRAPHICS_MUX_QUERY read used by gpu_mux_mode_show() fails.
+Other attributes keep their current visibility. With this change
+gpu_mux_mode is no longer created on the 8A3D.
+
+Fixes: 59f586eb9394 ("platform/x86: hp-wmi: Add GPU MUX switch support")
+Signed-off-by: Radhey Kalra <radheykalra901@gmail.com>
+---
+ drivers/platform/x86/hp/hp-wmi.c | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index c15fd9218d2..238d2f120e2 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -1643,7 +1643,23 @@ static struct attribute *hp_wmi_attrs[] = {
+ 	&dev_attr_gpu_mux_mode.attr,
+ 	NULL,
+ };
+-ATTRIBUTE_GROUPS(hp_wmi);
++
++static umode_t hp_wmi_attr_is_visible(struct kobject *kobj,
++				      struct attribute *attr, int n)
++{
++	u8 mode;
++
++	if (attr == &dev_attr_gpu_mux_mode.attr && hp_wmi_get_mux_mode(&mode))
++		return 0;
++
++	return attr->mode;
++}
++
++static const struct attribute_group hp_wmi_group = {
++	.attrs = hp_wmi_attrs,
++	.is_visible = hp_wmi_attr_is_visible,
++};
++__ATTRIBUTE_GROUPS(hp_wmi);
+ 
+ static void hp_wmi_notify(union acpi_object *obj, void *context)
+ {
+
+base-commit: e3a6a03b2eae1417a60aaf995e16191c47390ac5
+-- 
+2.56.1
+
