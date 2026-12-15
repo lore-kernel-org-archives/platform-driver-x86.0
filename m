@@ -1,55 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330156;
-	b=NH5xgc4Irni7SGpheBclsB0iXdcW0XaKFkJGQb/gmBUkNAuste2IYBbtbn8oR9QJ2j9/
-	 5i2G8HApatGljR5RJ5CdLQjMs4nr9ZsUETP5U+Q4g4MfbKLAlKywC8npJiG0vAPkotEAa
-	 FMnVutXAt63uAN7VONusqRgU5AHxApuvuiHw4M4GyfDnFAj9fDqsDEd3gE06rls01Uaq6
-	 AQ1yvNXksEaSux8HeG32VHkUUbH7yTjUCBfk/DKhZUNSKJ84n6NLp5vPBCLlFTR+xj6xL
-	 TYAfEzlu8G3lGRZdxsLzyZ2GEuHtnQbEYyZAFTugzDWOh0qsS6R4hvl8mDuofvpqWpg==
+	t=1797333557;
+	b=dbL/DoiaVAsCWTXHWgpZBuitW8ugQyYc4kE64JSRK2svfzg+Zv/v3BJf0amQ4JT/HPAN
+	 0X3zzYA4F+/bcc4tQk9g0NriZPwlGtoy+ocEwkNXDx1PhC1ugq3gJtKdUzgof+eKjjMwA
+	 nr9I0lz+GhgHSXpLAWlsyRnDdUTuoYmeLGjNlomT17MqJ3l/0z3dEuc67h2cgNtCuIxYv
+	 MGvNrYMPBN8q1nQ3ln9ikaQcYeP1mWogmPUM+plsxPeBrz5UpSUSYTSEYLaS4McgK+L3C
+	 hT1kEur3dfGFERWwSQRHmZqOyUVkQ3pDtG7WmJnMc28ByLS60fxPqdBI++B3mrCNFmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330156;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
-	bh=xjTjfFBs5ZrOzbM7omsA7Aehbes50wFz/3ca5U0d3x8=;
-	b=kQiii/EnCNpe/ky30P4AGiCwewCitWHSpYyifEn6Ag6K2b12g/9C+nIaBn1qmNY3cSIj
-	 YVqYPEcBGQF/0WnxsieNt6Y/X69/2GHrSLdNTGVwCFDxCEujr6w4+j0sb518O3nuNrEdK
-	 /izSs5MsCSc/07ga67IZ7clU3Nn/FCkVofxhqkZQTHdjun513EuVuJSh7NVC4H98yuwCB
-	 4XtgmSX/r1PYUQRtz+42RoYDdJw+9Kc68f8qTxllvOuUNs5tteB/uvVMH7Lrlep6Rf4qk
-	 xpm3nojtLn+i8YL3AxOX0wRAuNk13oLsdmAvAUM6JgV1X7zHzlwvZMlNvCzVHfJKfQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333557;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=hTLs+U7kJQkmcqz6awxESmODpJT5xb5pE3tiEBPvCUc=;
+	b=H+R+5vD872NdOIm9V9kuLUMQ825+lGI3dz5hfaD50DZPOo3Gitkhi6fwjaOroDHOSSAV
+	 01C0NyiOzkWy0glgsS3Ibv+lpJlo465BFv8MdsSb2BmcuhtgG6zSBgdzoGG49AePeITxK
+	 c3tDSUIbR+AQlJ12yXK+BJmSVQD2qzdo3j5vY5eAvkj3XqNM1Jd7V6L2DzGUWPusif1VI
+	 6Acb6yxhmwO54zCAfgl9CKawpBv9tCtUMfxZkvTaPDKXkdVevBdfUoONMI/B/cqO7wCrO
+	 6mA135Bxg0kZ6ZNTHBWbQ03gZfGHmeOI1THFKaqBQUcv/fb11GpACcop/x+upHXx3JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=HyaazjSB;
-	arc=none smtp.remote-ip=79.135.106.121
-Received: from mail-106121.protonmail.ch (mail-106121.protonmail.ch [79.135.106.121])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qix5lMCy;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43836606A31D
-	for <platform-driver-x86@vger.kernel.org>; Tue, 15 Dec 2026 10:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43836606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE0E1606A331;
+	Tue, 15 Dec 2026 11:19:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE0E1606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=HyaazjSB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1797330154; x=1797589354;
-	bh=xjTjfFBs5ZrOzbM7omsA7Aehbes50wFz/3ca5U0d3x8=;
-	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=HyaazjSB99lkSChFt/GA6LuikXmxI2yBVX0zbdVXhUGeE5FbweZ7NwIYzIaOk0UvS
-	 5KLlpx/kwBmpr3ZPZRvciYz8WYJAaDRcDxS1cu2xvHEiKHDzAXPRyVdBA4LmS4uzfK
-	 90p8jx+Jv1x9VQyZTB1F8eBboCLpFU5aPw3CTzxPmwYQiFVfL+OnwDAF9c4CqN04jE
-	 5lEErgpXw5UQyLF4018IDVrS0zu63iH8grmOPR5QWlb6e0MAvLjLedpEVoQ2lKnNFD
-	 afyOztSzmtuL3TmfiuyTZk+MmuvvxcERQ/2dT6AQ0ltKp3UOo8EkzyRopNA2qw/ZnJ
-	 UvWxV8qqRa60A==
-Date: Tue, 15 Dec 2026 10:22:30 +0000
-To: "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>
-From: Girl on Linux - Anousjka <girlonlinux@pm.me>
-Subject: [RFC] platform/x86: msi-wmi: handle Display Off hotkey on MSI Katana GF66 11UE
-Message-ID: <jmsGeOej0UGRXJpXJkFkAywguG3wSRsnHwLSza32FIF6fBrVe4BlAEp0rMbSK0qwHNEEF4qh9KrhXld8QYGicJD1Wb2Y0tYzGlYctLl_OL0=@pm.me>
-Feedback-ID: 144785728:user:proton
-X-Pm-Message-ID: 6c257d1ea17fc780f93a6569ab41b05a738bab70
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qix5lMCy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797333557; x=1828869557;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=hTLs+U7kJQkmcqz6awxESmODpJT5xb5pE3tiEBPvCUc=;
+  b=Qix5lMCy+/Be2gyk+mEs85fPKdZjacrEh2oxpayuTAHdOyLxPf9d98yO
+   wNoRE0MgrGRjIb6TuyY9IupTbirrYaA+338Ida2aYVx1IlfXUcW07H5BF
+   8Su9S+Rgs0DneaY+WrA4Ng/gln+p8A7e+56mZ/FPjDa0B+m22wB3qCgVW
+   eYFexHTt6vRcn5GbTumbkxYKmabf6sJEFQFMV4u8Aa7jrh/Gb1BfqsfRO
+   AfA/l4mdWZVGMMj86bOkVQE90Tn7GeYVs6fo43szmBu2IrPrBEFaExPbN
+   3fs3yl0YGjRpTVHUqARZ8RBJfVLVkoF1usWy78xc3G0QSPwO7faujODKp
+   w==;
+X-CSE-ConnectionGUID: z0eTguxvSBWkAEUhbQ4tyg==
+X-CSE-MsgGUID: hgQb94RfQK+k+xiHoMf4pQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6457888"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6457888"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 03:19:16 -0800
+X-CSE-ConnectionGUID: pMswVWQiQZ6ZsMcIvQ8qdw==
+X-CSE-MsgGUID: WpMyN8iUSiqkMKUxAwhlCg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="8523895"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.130])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 03:19:13 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 15 Dec 2026 13:19:08 +0200 (EET)
+To: Daniel Dadap <ddadap@nvidia.com>
+cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, 
+    Hans de Goede <hansg@kernel.org>, 
+    "linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>, 
+    "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>, 
+    Denis Benato <denis.benato@linux.dev>, Armin Wolf <W_Armin@gmx.de>, 
+    "Luke D . Jones" <luke@ljones.dev>, 
+    =?ISO-8859-15?Q?Riccardo_Zangh=ED?= <riccardo.z.dev@gmail.com>
+Subject: Re: [PATCH] ACPI: video: Add quirk for improper dynamic backlight
+ source reporting
+In-Reply-To: <ayCFbrEPUpbkrXNj@ddadap-lakeline.nvidia.com>
+Message-ID: <e894f087-5dbc-d7f1-ff0f-8566eee50ed4@linux.intel.com>
+References: <CAMnz_-D1tuK1th52nOUDX0FCF6dpzuXAbaacmVAtviMf5-NhiA@mail.gmail.com> <20261208055336.462758-1-ddadap@nvidia.com> <CAJZ5v0gCh7Du7EHzCgJ2Nf3PwF68V4zKnvGp7uForqDnJhZ5eA@mail.gmail.com> <ayCFbrEPUpbkrXNj@ddadap-lakeline.nvidia.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -59,83 +84,223 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------8ad651cec735ec3abbc9959ff481dada13150d95e91df79c14c8d9df7dd468bd"; charset=utf-8
+Content-Type: multipart/mixed; boundary="8323328-1607287148-1797333548=:1170"
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------8ad651cec735ec3abbc9959ff481dada13150d95e91df79c14c8d9df7dd468bd
-Content-Type: multipart/mixed;boundary=---------------------c7f83102f28ae4a9ab656dcf0510ff17
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
------------------------c7f83102f28ae4a9ab656dcf0510ff17
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
+--8323328-1607287148-1797333548=:1170
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-Hello,
+On Mon, 14 Dec 2026, Daniel Dadap wrote:
 
-I would like to request support for the Display Off hotkey on the MSI Kata=
-na GF66 11UE in the Linux msi-wmi driver.
+> On Fri, Dec 11, 2026 at 08:24:51PM +0100, Rafael J. Wysocki (Intel) wrote=
+:
+> > On Tue, Dec 8, 2026 at 6:55=E2=80=AFAM Daniel Dadap <ddadap@nvidia.com>=
+ wrote:
+> > >
+> > > Some notebooks, such as the ASUS TUF Gaming A16, require a different
+> > > backlight source depending on GPU mode (e.g. iGPU/Hybrid vs dGPU-only=
+),
+> > > but incorrectly request the same backlight source regardless of the
+> > > current GPU mode. As a result, the backlight control only works when
+> > > the GPU mode happens to align with the reported backlight handler.
+> > >
+> > > Inspection of the ACPI tables for an affected system revealed that th=
+e
+> > > implementation of the WMI-wrapped ACPI method for reporting the activ=
+e
+> > > backlight handler had a conditional which tested the value of an EC
+> > > register mapped to a named ACPI field, but returned the same backligh=
+t
+> > > handler ID regardless of the outcome of that conditional. Experiments=
+ on
+> > > the same system revealed that the value stored at that field correlat=
+ed
+> > > with the GPU mode, strongly supporting a hypothesis that the field wa=
+s
+> > > meant to reflect the current GPU mode, to help select the correct GPU
+> > > mode dependent backlight handler.
+> > >
+> > > Add a new quirk handler callback that can evaluate a named ACPI field=
+,
+> > > and then select a different backlight handler based on the truthiness=
+ of
+> > > the field's evaluated value, and plumb this quirk handler up in the D=
+MI
+> > > quirks table for the affected notebook model. This allows the correct
+> > > backlight handler to be selected regardless of GPU operation mode.
+> > >
+> > > The issue has been observed on at least the two following notebook SK=
+Us
+> > > identified with these DMI product_name strings (both with the sys_ven=
+dor
+> > > string of "ASUSTeK COMPUTER INC."):
+> > >
+> > > "ASUS TUF Gaming A16 FA608UM_FA608UM"
+> > > "ASUS TUF Gaming A16 FA608WI_FA608WI"
+> > >
+> > > There appear to be six different models of "ASUS TUF Gaming A16 FA608=
+*"
+> > > notebooks, including the two listed above. All are hybrid systems wit=
+h
+> > > AMD iGPU and NVIDIA dGPU, and the NVIDIA Advanced Optimus feature whi=
+ch
+> > > is associated with the EC backlight interface that is controlled by t=
+he
+> > > nvidia-wmi-ec-backlight driver: It seems likely that these models are
+> > > sufficiently related to each other that they would exhibit the same b=
+ug.
+> > > It also seems likely that other TUF Gaming models besides the A16 mig=
+ht
+> > > have the bug as well, but I haven't seen reports of that, yet.
+> > >
+> > > SKU      | Year | CPU               | GPU      | Tested?
+> > > =3D=3D=3D=3D=3D=3D=3D=3D=3D|=3D=3D=3D=3D=3D=3D|=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D|=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D|=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D
+> > > FA608WV  | 2024 | Ryzen AI 9 HX 370 | RTX 4060 | No
+> > > FA608WI  | 2024 | Ryzen AI 9 HX 370 | RTX 4070 | Partially
+> > > FA608UMI | 2025 | Ryzen 7 260       | RTX 5060 | No
+> > > FA608UM  | 2025 | Ryzen 7 260       | RTX 5060 | Yes
+> > > FA608PM  | 2025 | Ryzen 9 8940HX    | RTX 5060 | No
+> > > FA608UP  | 2025 | Ryzen 9 270       | RTX 5070 | No
+> > >
+> > > Information collected from the ASUS spec sheets published at:
+> > >
+> > > https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming=
+-a16-2024-fa608/techspec/
+> > > https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming=
+-a16-2025/techspec/
+> > >
+> > > Add the partial product_id string "ASUS TUF Gaming A16 FA608" for now=
+;
+> > > this can be tightened to individual model entries later if it is foun=
+d
+> > > that other TUF Gaming A16 FA608 SKUs besides FA608WI and FA608UM do n=
+ot
+> > > exhibit the same bug, and additional quirk entries can be added if it=
+ is
+> > > later discovered that more ASUS TUF Gaming notebooks are affected als=
+o.
+> > >
+> > > Reported-by: Riccardo Zangh=C3=AD <riccardo.z.dev@gmail.com>
+> > > Closes: https://lore.kernel.org/linux-acpi/CAMnz_-Dgg2eCgZxcCaGuKPV=
+=3D3-kCfg7ajd9w=3Dvs2fGL-Cb6hvw@mail.gmail.com/
+> > > Tested-by: Riccardo Zangh=C3=AD <riccardo.z.dev@gmail.com>
+> > > Signed-off-by: Daniel Dadap <ddadap@nvidia.com>
+> >=20
+> > Sashiko found a small nit in this one, see
+> >=20
+> > https://sashiko.dev/#/patchset/20261208055336.462758-1-ddadap%40nvidia.=
+com
+> >=20
+> > Can you please address it?
+>=20
+> Thanks. Looks like acpi_video.c defines pr_fmt() - I'll move that definit=
+ion
+> to a header shared between acpi_video.c and video_detect.c, and include t=
+hat
+> change before this one in a v2 series momentarily.
 
-**Hardware**
-- Manufacturer: Micro-Star International (MSI)
-- Model: Katana GF66 11UE
-- BIOS version: E1581IMS.313
+I'd a header really the correct place for pr_fmt()?
 
-**Software**
-- Distribution: CachyOS
-- Kernel: 7.3.8-1-cachyos
-- Driver: msi_wmi
+--
+ i.
 
-**Expected behaviour**
-
-The MSI GF66 Katana 11UE user manual documents Fn + Right Arrow as the Dis=
-play Off hotkey. This function is intended to turn off the laptop's built-=
-in display.
-
-**Observed behaviour**
-
-When pressing Fn + Right Arrow, the kernel reports:
-
-`msi_wmi: Unknown key pressed - 0x4b`
-
-This event was reproduced in an isolated test.
-
-The scancode 0x4b does not appear to have an entry in the current msi-wmi =
-keymap.
-
-**Requested support**
-
-Would the developers consider adding support for this firmware event to th=
-e msi-wmi driver?
-
-The appropriate Linux input keycode may be KEY_DISPLAY_OFF (245), which is=
- already defined in the Linux input-event codes.
-
-If necessary, the mapping could be restricted to the affected model using =
-a DMI-specific quirk to avoid unintended effects on other MSI laptops.
-
-I understand that the MSI WMI driver is currently listed as orphaned in MA=
-INTAINERS. I would be happy to provide further diagnostic information and =
-test a proposed change on this hardware.
-
-Thank you for your time and for maintaining Linux hardware support.
-
-Kind regards Anousjka
------------------------c7f83102f28ae4a9ab656dcf0510ff17--
-
---------8ad651cec735ec3abbc9959ff481dada13150d95e91df79c14c8d9df7dd468bd
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wrsEARYKAG0FgmshFMwJEHM7MwxFJhBARRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmf75szclBLSrOWsY/hCCUPBBlI2djpmsaIkde9T
-d+VY2RYhBCryZfpsipTzz+nxgXM7MwxFJhBAAAAwiAEA8cihTJQLzjBc61hr
-diFWuRU3DtkUIjlyb84wrUUGGNEBAOx76s+NUNDt4cYOyuDnioRXxLvbGaBA
-SGEw6sbXyFsD
-=X78f
------END PGP SIGNATURE-----
-
-
---------8ad651cec735ec3abbc9959ff481dada13150d95e91df79c14c8d9df7dd468bd--
-
+>=20
+> >=20
+> > > ---
+> > >  drivers/acpi/video_detect.c | 52 +++++++++++++++++++++++++++++++++++=
+++
+> > >  1 file changed, 52 insertions(+)
+> > >
+> > > diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.=
+c
+> > > index 2050b8ff5384..2c4f94bfae62 100644
+> > > --- a/drivers/acpi/video_detect.c
+> > > +++ b/drivers/acpi/video_detect.c
+> > > @@ -131,6 +131,44 @@ static int video_detect_portege_r100(const struc=
+t dmi_system_id *d)
+> > >         return 0;
+> > >  }
+> > >
+> > > +
+> > > +/*
+> > > + * Handle cases where the correct driver depends on runtime state th=
+at can be
+> > > + * looked up via a named ACPI field
+> > > + */
+> > > +struct video_detect_runtime_dependent_data {
+> > > +       acpi_string acpi_path;
+> > > +       enum acpi_backlight_type backlight_type_if_true;
+> > > +       enum acpi_backlight_type backlight_type_if_false;
+> > > +};
+> > > +
+> > > +static struct video_detect_runtime_dependent_data asus_fa608_dmi_drv=
+data =3D {
+> > > +       .acpi_path =3D "\\_SB.PCI0.SBRG.EC0.G40C",
+> > > +       .backlight_type_if_true =3D acpi_backlight_native,
+> > > +       .backlight_type_if_false =3D acpi_backlight_nvidia_wmi_ec,
+> > > +};
+> > > +
+> > > +static int video_detect_runtime_dependent(const struct dmi_system_id=
+ *d)
+> > > +{
+> > > +       const struct video_detect_runtime_dependent_data *data =3D d-=
+>driver_data;
+> > > +       unsigned long long val;
+> > > +       acpi_status status;
+> > > +
+> > > +       status =3D acpi_evaluate_integer(NULL, data->acpi_path, NULL,=
+ &val);
+> > > +       if (ACPI_FAILURE(status)) {
+> > > +               pr_warn("Unable to read %s (%s); skipping video detec=
+t quirk\n",
+> > > +                       data->acpi_path, acpi_format_exception(status=
+));
+> > > +               return 0;
+> > > +       }
+> > > +
+> > > +       if (val)
+> > > +               acpi_backlight_dmi =3D data->backlight_type_if_true;
+> > > +       else
+> > > +               acpi_backlight_dmi =3D data->backlight_type_if_false;
+> > > +
+> > > +       return 0;
+> > > +}
+> > > +
+> > >  static const struct dmi_system_id video_detect_dmi_table[] =3D {
+> > >         /*
+> > >          * Models which should use the vendor backlight interface,
+> > > @@ -986,6 +1024,20 @@ static const struct dmi_system_id video_detect_=
+dmi_table[] =3D {
+> > >                 DMI_MATCH(DMI_PRODUCT_NAME, "Mipad2"),
+> > >                 },
+> > >         },
+> > > +
+> > > +       /*
+> > > +        * ASUS TUF Gaming A16 FA608 models have been observed to req=
+uire different
+> > > +        * backlight control devices based on the GPU mode, but reque=
+st the WMI EC
+> > > +        * driver regardless of which GPU mode is selected.
+> > > +        */
+> > > +       {
+> > > +        .callback =3D video_detect_runtime_dependent,
+> > > +        .matches =3D {
+> > > +               DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
+> > > +               DMI_MATCH(DMI_PRODUCT_NAME, "ASUS TUF Gaming A16 FA60=
+8"),
+> > > +               },
+> > > +        .driver_data =3D &asus_fa608_dmi_drvdata,
+> > > +       },
+> > >         { },
+> > >  };
+> > >
+> > > --
+> > > 2.55.0
+> > >
+>=20
+--8323328-1607287148-1797333548=:1170--
