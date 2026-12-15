@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.82
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303065;
-	b=vEseVOffkqTfKHCxl19O3RIejSYxz7iJL2LoRTPbTyFkhVd7EboxuqZ5AVbFhn1rOLfQ
-	 wE2yne3dvW9ivWX9qEHqaB5xPtVIKhboA/kkpVOZSaerqEAXwNQYFr8rcj/koRqm33Uo4
-	 HcC8EfKOSpplXKDL0KfgRSwMiGQe13LrWq8EzH4u1kIKFjdsj9tb6U2alozcG505Yfgck
-	 KWkDgJduhzKKj2tIXR8EqOEfwcmuLW5Kz5yy7cqnx19zDKwk4rVaXQFthc3EcYWQdQqyh
-	 VzdgMyFgIsAC5aJiFTBWa2PiP/t6A5v8EdIs9X0lMWFcCsp3YcKY+BP/3ZaCCVqsJSA==
+	t=1797303068;
+	b=YiOLn6Uu0S4+08c5X+9f2jM/8+QR3FsUQtiHiJ54aK2gjdkkNV0e9W7aOVuXG2hYGTbR
+	 xGjBtj3IaeqpZ64bXNmSUkOXhlrOriepRN5qNSk4u9iIPQ09W/fw+ak259AjkAKBpehcF
+	 lY+pSwrm/R2E1YOoqygO3+6Ryux3CRzI3lTwRoJcTMBYvFr3i7XusJg+4kQves8Mt+Cj7
+	 octkCWGiPS0J2iZJKavwtrsDJe/Lvzdzl7SV8Qe18fEXwd5M7P0zLgFAN72hmjwpldTst
+	 5rZ/Iasy5YbUYdtZsZYKWvp5UN2h5RxdML5yJOP/X48rAbe8GC+BvlDOMtaZ+PGnapA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303068;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jQIBW+kMULViXiZRwn100oOnd4PP+S921UbfQEdE3eY=;
-	b=ENLvYmNGw1PCOZX/LtcKXf4lZzMT/D1bRq+fdk7cKQo26/F1ujcVyKXZO2HQchyMivfh
-	 VTPMfz3K1Fc8DUYxSzD39PTNM3h2RKwOshBYTaq/Gdr8bcXCpe0fYhC/M2KArs/u1yXZJ
-	 +voqfebd/B2z3C9Tl/0b95QjNOR964CzHetTWWvoT03yuEXKdBNkkpRZSeAe6++NoLwfG
-	 ae7KHt8je3JS9Ck+bkmcpVYHQESSai0Eouc3EB5oZt7jfB07uPGxGWbJ3m1/w9yuQPX86
-	 pDX9XKGIQwfEJ9EhVHhWc9OkDUKr48dKEBguGO0JqaTVfsXiLwgoiUs9UF7jCe7pf4A==
+	bh=iPjspYwKmNgyc6lNcBYZJka4Kvu8Bb+AK4UYCcofnnw=;
+	b=xYUXThFXVjqn/cMeNJdQM661C+rWlXizUUeXMRdBsJP8LAKmth+NBCWEC8RHm0Hp1Wpd
+	 ZNDXTJZWpQcj2NfPqZCIDTztLjComksGH1orex43H/vvlL1O5YaTH8McPRHqaO+IScbro
+	 gopLAKtxHh41VsHtB8L6LBEGkLBkz0aQk3/UP44hTsUbkKUtxbZVgbj6S4PtCKsQo3U25
+	 PeY+W5DAH74Zep7JA7bBO3h8vlE1qm/efYHl4+EehqQkkm1Ay4ovYDZ9kPLdHazwlYsBC
+	 JHoX/xorzbGw96ubE2o4xMbj0DEVNWadV3E9N9dq6KuWiKHa2R4wzlEZGJ2Xf31q7hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XiZ4BwGx;
-	arc=none smtp.remote-ip=91.218.175.82
-Received: from mta0.migadu.com (out-82.mta0.migadu.com [91.218.175.82])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CaAGbieS;
+	arc=none smtp.remote-ip=95.215.58.186
+Received: from mta1.migadu.com (out-186.mta1.migadu.com [95.215.58.186])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE200606A684
-	for <platform-driver-x86@vger.kernel.org>; Tue, 15 Dec 2026 02:51:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE200606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A67B1606A6AA
+	for <platform-driver-x86@vger.kernel.org>; Tue, 15 Dec 2026 02:51:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A67B1606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XiZ4BwGx
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CaAGbieS
 X-Envelope-To: platform-driver-x86@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=R0T3ulRFgggiqVxASuxzyAZeXRoFtxwpCnSZilFjybs=;
+DKIM-Signature: a=rsa-sha256; bh=7LrP51aHrQAYmJB5Y+o0Lp171ZlAX0q3Ij7as2kHy+8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797303063; v=1; x=1797907863;
- b=XiZ4BwGxwoX11Ki90Elnv64MX7+KC5ACTVSHINcw0fZQw9RgL7X0c05q3jbiqnJ4IfZaf0YN
- 026yYowN6ltNnGyFX6j5UBvRT4o3KE2E/WTHwpdh0lDs/Qj8TvcQwZQ21Q715JOnI364KSU8Wnp
- t4TfwU4JborKd9wSqHJoUT6E=
+ t=1797303065; v=1; x=1797907865;
+ b=CaAGbieS/mUoxkpeR83gZ46w7usEwhTvzBUIlN+Lk9Wk5MA+ummnRocLt3FRqEfpSgJEJ9qm
+ ma6610XWaERmhgrNy2iaZApdqT0nHB9vDHbVMtssJbClHPU7O7lUbFUmFrCHZHEaeu+gv19wFca
+ /UFiXQaajEswq/m2wkli3pWQ=
 X-Envelope-To: platform-driver-x86@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 318d8f50e5c0dc81;
-	Tue, 15 Dec 2026 02:51:03 +0000
-X-Mizu-Trace-ID: 318d8f50e5c0dc81
+Received: by smtp.migadu.com with ESMTPS id e2415e8180f41af1;
+	Tue, 15 Dec 2026 02:51:05 +0000
+X-Mizu-Trace-ID: e2415e8180f41af1
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v19 09/20] HID: asus: add joysticks anti-deadzone configuration
-Date: Tue, 15 Dec 2026 02:50:35 +0000
-Message-ID: <20261215025046.275202-10-denis.benato@linux.dev>
+Subject: [PATCH v19 11/20] HID: asus: add support to force feedback
+Date: Tue, 15 Dec 2026 02:50:37 +0000
+Message-ID: <20261215025046.275202-12-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261215025046.275202-1-denis.benato@linux.dev>
 References: <20261215025046.275202-1-denis.benato@linux.dev>
@@ -85,226 +85,288 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ROG Ally devices allow configuring the anti-deadzone parameter for
-the resistive joysticks devices as over time those develops drift,
-therefore allow userspace to configure the anti-deadzone by exposing
-relevant sysfs attributes.
+Unlike ROG ally the X version and following ones uses DInput protocol
+and the force feedback needs to be implemented as its protocol is
+vendor-specific, therefore add support for FF_RUMBLE with magnitude
+scaling on a work-queue based approach to avoid using possibly
+sleeping calls in atomic context.
 
 Signed-off-by: Denis Benato <denis.benato@linux.dev>
+Signed-off-by: Khamunetri Clark <khamunetriclark@gmail.com>
 Co-developed-by: Luke Jones <luke@ljones.dev>
 Signed-off-by: Luke Jones <luke@ljones.dev>
 ---
- drivers/hid/hid-asus.c | 164 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 164 insertions(+)
+ drivers/hid/Kconfig    |   1 +
+ drivers/hid/hid-asus.c | 175 +++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 176 insertions(+)
 
+diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
+index 7c4c47afba92..f6aaebbba420 100644
+--- a/drivers/hid/Kconfig
++++ b/drivers/hid/Kconfig
+@@ -189,6 +189,7 @@ config HID_ASUS
+ 	depends on USB_HID
+ 	depends on LEDS_CLASS
+ 	depends on ASUS_WMI || ASUS_WMI=n
++	select INPUT_FF_MEMLESS
+ 	select POWER_SUPPLY
+ 	help
+ 	Support for Asus notebook built-in keyboard and touchpad via i2c, and
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index d8bb08af4662..8d4403fbdb3c 100644
+index 3069a4e1f5c6..a9dc12a6412d 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
-@@ -109,6 +109,9 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
- #define ASUS_ALLY_INNER_THRESHOLD_MIN 0
- #define ASUS_ALLY_INNER_THRESHOLD_MAX 50
+@@ -22,6 +22,7 @@
  
-+#define ASUS_ALLY_ANTI_DEADZONE_MIN 0
-+#define ASUS_ALLY_ANTI_DEADZONE_MAX 100
-+
- #define ASUS_ALLY_TRIGGER_RANGE_LOWER_MIN 0
- #define ASUS_ALLY_TRIGGER_RANGE_LOWER_MAX 50
- #define ASUS_ALLY_TRIGGER_RANGE_UPPER_MIN 70
-@@ -1020,6 +1023,9 @@ static struct ally_prefs {
- 	u8 left_trigger_max;
- 	u8 right_trigger_min;
- 	u8 right_trigger_max;
-+
-+	u8 left_anti_deadzone;
-+	u8 right_anti_deadzone;
- } ally_prefs = {
- 	.lock = __MUTEX_INITIALIZER(ally_prefs.lock),
+ #include <linux/acpi.h>
+ #include <linux/cleanup.h>
++#include <linux/compiler.h>
+ #include <linux/compiler_attributes.h>
+ #include <linux/container_of.h>
+ #include <linux/ctype.h>
+@@ -30,6 +31,7 @@
+ #include <linux/hid.h>
+ #include <linux/jiffies.h>
+ #include <linux/kstrtox.h>
++#include <linux/limits.h>
+ #include <linux/list.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+@@ -224,6 +226,23 @@ struct asus_touchpad_info {
+ 	int report_size;
  };
-@@ -1556,11 +1562,160 @@ static struct device_attribute dev_attr_right_joystick_outer_threshold =
- static struct device_attribute dev_attr_right_joystick_outer_threshold_range =
- 	__ATTR(outer_threshold_range, 0444, right_joystick_outer_threshold_range_show, NULL);
  
-+/**
-+ * ally_set_anti_deadzone() - Send the joystick anti-deadzone values to the device
-+ * @hdev: HID device the packet is sent on
-+ * @left: Anti-deadzone of the left joystick
-+ * @right: Anti-deadzone of the right joystick
-+ *
-+ * Context: Caller must hold ally_prefs.lock.
-+ *
-+ * Return: 0 on success, -%EOPNOTSUPP if the device does not support
-+ * anti-deadzone, -%ENOMEM if the command buffer cannot be allocated, or a
-+ * negative error code if sending the packet fails.
-+ */
-+static int ally_set_anti_deadzone(struct hid_device *hdev, u8 left, u8 right)
++/* Output report 0x0D on the gamepad interface. */
++struct ally_ff_data {
++	u8 enable;
++	u8 magnitude_left;
++	u8 magnitude_right;
++	u8 magnitude_strong;
++	u8 magnitude_weak;
++	u8 pulse_sustain_10ms;
++	u8 pulse_release_10ms;
++	u8 loop_count;
++} __packed;
++
++struct ally_ff_report {
++	u8 report_id;
++	struct ally_ff_data ff;
++} __packed;
++
+ struct ally_intf {
+ 	struct hid_device *hdev;
+ 	/* HID-core evdev of this interface. Reports for it land here. */
+@@ -240,6 +259,14 @@ struct ally_intf {
+ 	 */
+ 	bool sysfs_live;
+ 	bool cal_sysfs_live;
++	struct {
++		/* Guards live, update, and packet. */
++		spinlock_t lock;
++		bool live;
++		bool update;
++		struct ally_ff_report packet;
++		struct work_struct work;
++	} ff;
+ 	/* Deferred free through ally_free(): keeps the memory valid for RCU
+ 	 * readers that loaded drvdata->ally before the teardown unpublished
+ 	 * it (see hid_asus_ally_terminate()).
+@@ -521,10 +548,15 @@ enum ally_command_codes {
+ 	CMD_SET_ANTI_DEADZONE           = 0x18,
+ };
+ 
++/* Rumble magnitudes use the hardware's 0..100 intensity range. */
++#define ALLY_FF_MAX_INTENSITY 100
++
+ static const u8 ally_force_feedback_off[] = {
+ 	0x0D, 0x0F, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x00, 0xEB
+ };
+ 
++static_assert(sizeof(struct ally_ff_report) == sizeof(ally_force_feedback_off));
++
+ /*
+  * Each Ally interface owns its own ally_intf. A report is delivered on the
+  * evdev of the interface that received it. Nothing here points at another
+@@ -2375,6 +2407,104 @@ static struct input_dev *ally_x_alloc_input_dev(struct hid_device *hdev,
+ 	return input_dev;
+ }
+ 
++static int ally_ff_output(struct hid_device *hdev, const void *buf, size_t len)
 +{
-+	const u8 payload[] = { left, right };
-+	size_t buf_len;
-+	int ret;
++	u8 *dmabuf __free(kfree) = kmemdup(buf, len, GFP_KERNEL);
 +
-+	if (!ally_prefs.anti_deadzone_support) {
-+		hid_dbg(hdev, "Anti-deadzone not supported on this device\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_ANTI_DEADZONE,
-+					       payload, sizeof(payload),
-+					       &buf_len);
-+	if (!buf)
++	if (!dmabuf)
 +		return -ENOMEM;
 +
-+	ret = ally_gamepad_send_packet(hdev, buf, buf_len);
-+	if (ret < 0) {
-+		hid_err(hdev, "Failed to set anti-deadzone values: %d\n", ret);
-+		return ret;
++	return hid_hw_output_report(hdev, dmabuf, len);
++}
++
++static int ally_ff_off(struct hid_device *hdev)
++{
++	return ally_ff_output(hdev, ally_force_feedback_off,
++			      sizeof(ally_force_feedback_off));
++}
++
++static void ally_ff_work_fn(struct work_struct *work)
++{
++	struct ally_intf *intf = container_of(work, struct ally_intf, ff.work);
++	struct ally_ff_report report;
++	bool update = false;
++	int ret;
++
++	scoped_guard(spinlock_irqsave, &intf->ff.lock) {
++		if (!intf->ff.update)
++			break;
++
++		report = intf->ff.packet;
++		intf->ff.update = false;
++		update = true;
 +	}
 +
++	if (!update)
++		return;
++
++	/* Output reports take no runtime PM reference: resume the device first. */
++	ret = hid_hw_power(intf->hdev, PM_HINT_FULLON);
++	if (ret < 0) {
++		hid_err(intf->hdev, "Failed to send force-feedback: %d\n", ret);
++		return;
++	}
++
++	ret = ally_ff_output(intf->hdev, &report, sizeof(report));
++
++	hid_hw_power(intf->hdev, PM_HINT_NORMAL);
++
++	if (ret < 0)
++		hid_err(intf->hdev, "Failed to send force-feedback: %d\n", ret);
++}
++
++static int ally_ff_play(struct input_dev *idev, void *data, struct ff_effect *effect)
++{
++	struct ally_intf *intf = input_get_drvdata(idev);
++
++	if (effect->type != FF_RUMBLE)
++		return 0;
++
++	guard(spinlock_irqsave)(&intf->ff.lock);
++
++	if (!intf->ff.live)
++		return 0;
++
++	intf->ff.packet.ff.magnitude_strong =
++		effect->u.rumble.strong_magnitude * ALLY_FF_MAX_INTENSITY / U16_MAX;
++	intf->ff.packet.ff.magnitude_weak =
++		effect->u.rumble.weak_magnitude * ALLY_FF_MAX_INTENSITY / U16_MAX;
++	intf->ff.update = true;
++	schedule_work(&intf->ff.work);
 +	return 0;
 +}
 +
-+/* Indices into ally_anti_deadzones[] */
-+enum ally_joystick {
-+	ALLY_LEFT_JOYSTICK,
-+	ALLY_RIGHT_JOYSTICK,
-+};
-+
-+static u8 *const ally_anti_deadzones[] = {
-+	[ALLY_LEFT_JOYSTICK]  = &ally_prefs.left_anti_deadzone,
-+	[ALLY_RIGHT_JOYSTICK] = &ally_prefs.right_anti_deadzone,
-+};
-+
-+static ssize_t ally_anti_deadzone_show(struct device *dev, char *buf,
-+				       enum ally_joystick which)
++static void ally_ff_quiesce(struct ally_intf *intf)
 +{
-+	guard(mutex)(&ally_prefs.lock);
-+
-+	if (!ally_prefs.anti_deadzone_support) {
-+		hid_dbg(to_hid_device(dev), "Anti-deadzone not supported on this device\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	return sysfs_emit(buf, "%u\n", *ally_anti_deadzones[which]);
-+}
-+
-+static ssize_t ally_anti_deadzone_store(struct device *dev, const char *buf,
-+					size_t count, enum ally_joystick which,
-+					const char *group)
-+{
-+	u8 value, dz[ARRAY_SIZE(ally_anti_deadzones)];
-+	struct hid_device *hdev = to_hid_device(dev);
-+	unsigned int i;
 +	int ret;
 +
-+	ret = kstrtou8(buf, 10, &value);
-+	if (ret || value > ASUS_ALLY_ANTI_DEADZONE_MAX)
-+		return -EINVAL;
++	if (!intf || !intf->gamepad)
++		return;
 +
-+	ret = hid_hw_power(hdev, PM_HINT_FULLON);
-+	if (ret < 0)
-+		return ret;
++	scoped_guard(spinlock_irqsave, &intf->ff.lock)
++		intf->ff.live = false;
 +
-+	scoped_guard(mutex, &ally_prefs.lock) {
-+		if (!ally_prefs.anti_deadzone_support) {
-+			hid_dbg(hdev, "Anti-deadzone not supported on this device\n");
-+			ret = -EOPNOTSUPP;
-+		} else {
-+			for (i = 0; i < ARRAY_SIZE(dz); i++)
-+				dz[i] = *ally_anti_deadzones[i];
-+			dz[which] = value;
++	cancel_work_sync(&intf->ff.work);
 +
-+			ret = ally_set_anti_deadzone(hdev, dz[ALLY_LEFT_JOYSTICK],
-+						dz[ALLY_RIGHT_JOYSTICK]);
-+			if (ret >= 0)
-+				*ally_anti_deadzones[which] = value;
-+		}
++	/* Output reports take no runtime PM reference: resume the device first. */
++	ret = hid_hw_power(intf->hdev, PM_HINT_FULLON);
++	if (ret < 0) {
++		hid_warn(intf->hdev, "Failed to stop force-feedback: %d\n", ret);
++		return;
 +	}
 +
-+	hid_hw_power(hdev, PM_HINT_NORMAL);
++	ret = ally_ff_off(intf->hdev);
++
++	hid_hw_power(intf->hdev, PM_HINT_NORMAL);
 +
 +	if (ret < 0)
++		hid_warn(intf->hdev, "Failed to stop force-feedback\n");
++}
++
+ static int ally_x_setup_input(struct hid_device *hdev, struct ally_intf *intf)
+ {
+ 	struct input_dev *input = ally_x_alloc_input_dev(hdev, intf);
+@@ -2403,8 +2533,24 @@ static int ally_x_setup_input(struct hid_device *hdev, struct ally_intf *intf)
+ 	input_set_capability(input, EV_KEY, BTN_THUMBL);
+ 	input_set_capability(input, EV_KEY, BTN_THUMBR);
+ 
++	spin_lock_init(&intf->ff.lock);
++	INIT_WORK(&intf->ff.work, ally_ff_work_fn);
++	memcpy(&intf->ff.packet, ally_force_feedback_off, sizeof(intf->ff.packet));
++	intf->ff.update = false;
++	intf->ff.live = false;
++
++	input_set_capability(input, EV_FF, FF_RUMBLE);
++	ret = input_ff_create_memless(input, NULL, ally_ff_play);
++	if (ret) {
++		hid_err(hdev, "Failed to create force-feedback: %d\n", ret);
++		input_free_device(input);
 +		return ret;
++	}
 +
-+	sysfs_notify(&dev->kobj, group, "anti_deadzone");
++	intf->ff.live = true;
+ 	ret = input_register_device(input);
+ 	if (ret) {
++		intf->ff.live = false;
+ 		hid_err(hdev, "Failed to register Ally X gamepad device: %d\n", ret);
+ 		input_free_device(input);
+ 		return ret;
+@@ -2608,6 +2754,17 @@ static struct ally_intf *hid_asus_ally_probe(struct hid_device *hdev)
+ 			hid_warn(hdev, "Failed to apply stored Ally configuration: %d\n", ret);
+ 		break;
+ 	case HID_ALLY_X_INTF_IN:
++		/*
++		 * This is the interface that owns the rumble output report.
++		 * Silence it before the gamepad is registered: once the evdev
++		 * node is live an early userspace rumble request could race
++		 * with the initial silence report and be silently cancelled.
++		 * Failure to silence it is not fatal.
++		 */
++		ret = ally_ff_off(hdev);
++		if (ret < 0)
++			hid_warn(hdev, "Failed to disable force-feedback: %d\n", ret);
 +
-+	return count;
-+}
-+
-+/* Generates <side>_joystick_anti_deadzone_{show,store,range_show}. */
-+#define ALLY_ANTI_DEADZONE_FUNCS(side, SIDE)						\
-+static ssize_t side##_joystick_anti_deadzone_show(struct device *dev,			\
-+						struct device_attribute *attr,		\
-+						char *buf)				\
-+{											\
-+	return ally_anti_deadzone_show(dev, buf, ALLY_##SIDE##_JOYSTICK);		\
-+}											\
-+											\
-+static ssize_t side##_joystick_anti_deadzone_store(struct device *dev,			\
-+						struct device_attribute *attr,		\
-+						const char *buf, size_t count)		\
-+{											\
-+	return ally_anti_deadzone_store(dev, buf, count, ALLY_##SIDE##_JOYSTICK,	\
-+					#side "_joystick_axis");			\
-+}											\
-+											\
-+static ssize_t side##_joystick_anti_deadzone_range_show(struct device *dev,		\
-+							struct device_attribute *attr,	\
-+							char *buf)			\
-+{											\
-+	return sysfs_emit(buf, "%u %u\n", ASUS_ALLY_ANTI_DEADZONE_MIN,			\
-+			  ASUS_ALLY_ANTI_DEADZONE_MAX);					\
-+}
-+
-+ALLY_ANTI_DEADZONE_FUNCS(left, LEFT)
-+ALLY_ANTI_DEADZONE_FUNCS(right, RIGHT)
-+
-+static struct device_attribute dev_attr_left_joystick_anti_deadzone =
-+	__ATTR(anti_deadzone, 0644, left_joystick_anti_deadzone_show,
-+	       left_joystick_anti_deadzone_store);
-+
-+static struct device_attribute dev_attr_left_joystick_anti_deadzone_range =
-+	__ATTR(anti_deadzone_range, 0444, left_joystick_anti_deadzone_range_show, NULL);
-+
-+static struct device_attribute dev_attr_right_joystick_anti_deadzone =
-+	__ATTR(anti_deadzone, 0644, right_joystick_anti_deadzone_show,
-+	       right_joystick_anti_deadzone_store);
-+
-+static struct device_attribute dev_attr_right_joystick_anti_deadzone_range =
-+	__ATTR(anti_deadzone_range, 0444, right_joystick_anti_deadzone_range_show, NULL);
-+
- static struct attribute *left_joystick_axis_attrs[] = {
- 	&dev_attr_left_joystick_inner_threshold.attr,
- 	&dev_attr_left_joystick_outer_threshold.attr,
- 	&dev_attr_left_joystick_inner_threshold_range.attr,
- 	&dev_attr_left_joystick_outer_threshold_range.attr,
-+	&dev_attr_left_joystick_anti_deadzone.attr,
-+	&dev_attr_left_joystick_anti_deadzone_range.attr,
- 	NULL
- };
+ 		ret = ally_x_setup_input(hdev, intf);
+ 		if (ret) {
+ 			hid_err(hdev, "Failed to create Ally X gamepad device.\n");
+@@ -2635,6 +2792,23 @@ static int hid_asus_ally_reset_resume(struct hid_device *hdev, struct ally_intf
+ 		return 0;
  
-@@ -1569,6 +1724,8 @@ static struct attribute *right_joystick_axis_attrs[] = {
- 	&dev_attr_right_joystick_outer_threshold.attr,
- 	&dev_attr_right_joystick_inner_threshold_range.attr,
- 	&dev_attr_right_joystick_outer_threshold_range.attr,
-+	&dev_attr_right_joystick_anti_deadzone.attr,
-+	&dev_attr_right_joystick_anti_deadzone_range.attr,
- 	NULL
- };
- 
-@@ -2047,6 +2204,13 @@ static int hid_asus_ally_init(struct hid_device *hdev)
- 			if (ret < 0)
- 				hid_warn(hdev, "Failed to restore trigger ranges: %d\n", ret);
- 		}
+ 	ep = ally_get_endpoint_address(hdev);
++	if (ep == HID_ALLY_X_INTF_IN) {
++		/*
++		 * Drop a pending rumble update so the off report cannot race
++		 * with it and leave the motors on across resume. No PM
++		 * reference and no cancel_work_sync() here: reset-resume can
++		 * run inside ff.work's own runtime PM get, and cancelling the
++		 * work from there would deadlock.
++		 */
++		scoped_guard(spinlock_irqsave, &intf->ff.lock)
++			intf->ff.update = false;
 +
-+		if (ally_prefs.initialized && ally_prefs.anti_deadzone_support) {
-+			ret = ally_set_anti_deadzone(hdev, ally_prefs.left_anti_deadzone,
-+						     ally_prefs.right_anti_deadzone);
-+			if (ret < 0)
-+				hid_warn(hdev, "Failed to restore anti-deadzone: %d\n", ret);
-+		}
- 	}
++		ret = ally_ff_off(hdev);
++		if (ret < 0)
++			hid_warn(hdev, "Failed to disable force-feedback: %d\n", ret);
++		return 0;
++	}
++
+ 	if (ep != HID_ALLY_INTF_CFG_IN)
+ 		return 0;
  
- 	hid_hw_power(hdev, PM_HINT_NORMAL);
+@@ -2691,6 +2865,7 @@ static struct ally_intf *hid_asus_ally_terminate(struct asus_drvdata *drvdata)
+ 	rcu_assign_pointer(drvdata->ally, NULL);
+ 
+ 	ally_quiesce(ally);
++	ally_ff_quiesce(ally);
+ 	ally_unregister_gamepad(ally);
+ 	ally_sysfs_remove(drvdata->hdev, ally);
+ 
 -- 
 2.47.3
 
