@@ -1,111 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373097;
-	b=aEosEgxdr6s+9DMtgl6fh+L0HjKMkWX/MyamLit04Ohy3J1wInjbQttR1b9+14nT5gjv
-	 R53ElC8AcJOM/ffZm4HBYHpW41dgnE3s9QBhyUqEVl4s2Yb2tceOzwcZg4GliEINgKm95
-	 UVuipdofG3E3a0qf/G6VPu07XdnbWygrno6MFXLPH3L8foAV+jshaZrhvY/2XcIHKYkSy
-	 JJzMj3bkwtQirWshVPoUTBPgxqr+l08gUCa6weScGbb+3/07070QigS7qx8rpWfYgcdIP
-	 kY9ken1RlE1WsY5nTOXPw05wRP1BR92om+6oo/bR4mo2TXVMlUp+M2R0XzLxN+HL23w==
+	t=1797374682;
+	b=z64QXXNkh2dlPMJOpdl3kJCoLdAbXjGc6W1350/mXaLW13PBKuEXYcuYls5HekLBxMCq
+	 4CmpezyVVKvC/iGhcgRWOxVCgHgF6Y67Ho6cr0ChupunIJn6iN49tpuR+mzAq03j0Jfy9
+	 HE3f+VsOTLqcuZzNHL+Jsk1wC6yHkXmrxPk3CM7iC1tgFuGvHvooGub2IIJomtWjrvUNx
+	 W/fgPw2LeRuoFqCVnanjCT16mHbCZx0Jit08jWf1u7EqHOUe6VB1UqZcBhFrrTjfmgZXt
+	 WxKgblbZ3xhoXgOfAaE68dlCIhG/lT6wkUAgKcgLsS5cNw7rx/Q2MS/mJ2AhrCXFcJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373097;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=;
-	b=DnIz5/9waRS5Hynz5D4KeBdRMV6vSEwnTHUqbUFdAGLfhxPO76Doibca+54gXMWI1XU+
-	 Z+7nQpfPW1fwqnL3t/O5Z/+AxZdJ3PYK9YIxCBWvF9mQyKNAQWmVzD+6Z8ivpifzPqHx2
-	 iZfSznZXtDBjF+sBapDj7Zy8ccH81YJu3NxxIQ/p8St/bYQ7TXkhzFGOlZmBC7Hm2OSH6
-	 131QCmVxf7Rvu+FYV/YyZFS9gW3nOvtzVvfHvNT5Ko7B6lt4vYcRa+decuTVZdacCc6sj
-	 4Aw5CIeYVUQRSFsM81o72GyACYSN6t2+f72bE1EBELLVoixVQpVkncURUyeAx6MF81A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374682;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hQvs4KcMT5ahs6+YfqGpUzTv816rcdp5NkAYmuFgGH4=;
+	b=0GFXEX/lOF8aOyoOdMaCjrKnQde0K+BUaepS/s3kat/t5Rgmr64p9ce5gE0OZB5Hw9Sw
+	 4sRVnhehdlRJhXtkIJrEy8FDYM9mMTpeBiscjMEcax7zTOflV9V3I2K+dqTQQ+COpErAf
+	 wOTG7v2PvYug/7uUrsxiGEoiSglRTDzuIqtO4hNkPwMfotxFuHdWbddOriHinzN5OWACq
+	 ulgW2aoFaalLeFDWKfU4dYUcDxO82iNfSashp7a9xKPaGuvBgz8S65+JMUpNxwDKOgujE
+	 XZOl9V2oBEQjTIpATpcl+lqHFawC1G+CqSzXKxvJ4Jap8HB7+160tyOPho1aHJuMfZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=qIFsqBfF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNoNGSxD;
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9rvrUGd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 378B8606A31F
-	for <platform-driver-x86@vger.kernel.org>; Tue, 15 Dec 2026 22:18:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 378B8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAEB606A31D;
+	Tue, 15 Dec 2026 22:44:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=qIFsqBfF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNoNGSxD
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 7E7B114001B5
-	for <platform-driver-x86@vger.kernel.org>; Tue, 15 Dec 2026 17:18:15 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 17:18:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797373093;
-	 x=1797459493; bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=; b=
-	qIFsqBfFOaguYJAVobotUrWt5E5TKxYZyV4qw2WGT5GJ/931w8IxgCpFiBZR68Xn
-	rBb2gF/W8UaD+/f5eovM1fOwsiJL80NCiJ629utX6M44AmMup8Rfk5IR3lT6YuWB
-	k3I52oFMaAsNFa/xiXg4E+gQSRN4+MCD7lWuA5z9OCTH/Zg8TJfNVdK9rTc2jbdC
-	kdHD0eUIkFT5bS3u77xhfJLu5kTCvv6i3IUVWXL1LirYyK65r4jIxGDeBZNUjeBD
-	QCNNhipOXqf9tq3mrpxG1bB1tFNpFvbErW/g1cIg6p6M2dPd5d6izg0haB4Ie0Zc
-	cbM5MhVKP8K1txgAygnVhQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797373093; x=
-	1797459493; bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=; b=F
-	NoNGSxDf9TjqrfYH4o7+zUPq+IRs5KMIFn8/Z22uXa5G4rSCKJ3TVWVAmdkaTD6x
-	GCQYHmACStMPOdjg24ir4o+SgkhI1mj6tBPadQZM6GuNx4R18p2coq3HAeh3hg4Z
-	A3Dbu7V8No+DAFTDHTFij51qoupE30TlgrjJ485GS4+yyckB737HITEpjv1i361y
-	a8fivLhAJfQT9pZ4mGVamRUo3lRqSPfmbFZihSPcqsJ8Jji78wAwdQGqvWvnBjDq
-	yAtMzBl21mP6Iv/ExnRtPVGlieXTscTxF00djGhDN7W5jhgLcGf3u7IkJmHyYAKn
-	ZCXdFA+k7kZvcrW/VEXEA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797373093; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PHBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm2:rsa-sha256:QsZpKulPd4TD7JIUGs+tvNMwhIkrxa9pdcL0KoPpjRR3YwC
-	BCty2a3Px4fz7vRgwZkc5GkbrMa5dFju/8REeedVOpoquUy2fXsfLPQsZsfb+ShY
-	tSfeVQ8EJmvcvNnulE6c5bqn+hQp3tiQWzG/8waQrM8FGQS6GLtsvC4n6f2HHlk4
-	ZCbfGcxxqR94Tjpsn/VpoZoEAtT3uZ3TA+BFyWuKVlLzbIDXEODd6sl1A17RcRum
-	Y6gHwkNrK/UdfrHQ0goCh6s0scxJEerlIKZ/TFliH1E8p5UdBLEc3bVIW6ciSmtC
-	9Szjz+rHO0qYNMQTVrWfWUICRvy/F+0afQsdiRw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ZPwG4IfO5T995snB01GbAKpz4U3unGI6BtrmzMab+3s=:1iALTklkpZGOW4hBI0gMdbG95Y+A739ClxgnBqRzK5g=;
-X-ME-Sender: <xms:pLwha5YRElut2WFTO3Xl_5oim75DbBWBiQvveYkALVw22SbcCuMMTA>
-    <xme:pLwha7MUVSiOiKigU40YVVw8j20ZMqbzRjhcjKiCjdYOP8wcUKvfG3AGQBNKoe-Cf
-    icDwz6ySX98NJfce1OSsHixKfJxn2GXq3OeNEnTlZCdk6EtQXjsYdo>
-X-ME-Proxy-Cause: dmFkZTGWqXiBvgVE+O2V3e75NfYlMntxA71CKrv5IWokO9CGX4fLDbQKDnIE7LLx5LSGM2
-    RD+CK8+QWzqRxrgrflynn9j/i76nrHT1F3DHWcTpfCfaCkxytDFjjOI9oGEgM+KMPZO0ny
-    eIk1/Wh/k+NkWCOnbjWk7jmVNetROLPMjmBGN3rmdtX5PmIhUSxupFy+6ReZggAWlvVcT+
-    6rROmeNEokJxI68fhbfUenN4QX9dWoYicbix2oJw55LC14r8RA+K2SIiaQbV6LpMqVQOqg
-    zIDyxHau8/B3PfK4HKM3POak2CYp/ZIb4FbNBlg8opUv0eW8uOCx17gU93YCZyqnWTaWnW
-    0Go48GMBjriSF42QdxhTpSjD9p7j54zQfcxI+H6PHU/xwyzmr+SkOPa6mxwATaJObcrSpN
-    0jT/TlAO5SVXqcxMaWJPBlx/e/SldlLUsMFDlPwhkCNpOxfqwv1fCGhxgOOb5DT/F0opqB
-    yuzxM/BE1hhnAwvi5A4FF2SsDNL3L5yx43ZpPvSrQw5RMI5yFdCELtyUviO7n/uJh/Xbbd
-    2gINgQLwRJKtsyANe+ije3UCidoEiyGhP1g40OPeFPoQ0HsDLqNIkMCBzZTlRTUMG4b762
-    LYsafRRhdSiBzGHdbAGUHGZ02sJFwJidATjXlSOZsyzMdb+Grls8tJ3GPtYg
-X-ME-Proxy: <xmx:pLwha1W11YUkvPIbEq3PDNEQBkynRFSsA7gWalZ6WR-dslV9jARRFg>
-    <xmx:pLwha1C3q_iQ61g56sKUSk4_ePcc-aY9a1o3IGe3AlKc6Vtrz2UrNA>
-    <xmx:pLwhayfyuRmuAOlm3XO4-A17UIFKEpqjxoDfq6vBX1glP4mLhwJ5aQ>
-    <xmx:pLwha8qXWUUKf8cl4G1XM2-gLZRVFNP92Lkr7QW5pudh9ydKvab_6w>
-    <xmx:pbwha7w6ZTWzEHPb-TiZaLNQ8F_0GYFmxxjqIkB588QaikELXXDs40Cy>
-Feedback-ID: ibe194615:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 8BA762C00085; Tue, 15 Dec 2026 17:18:12 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9rvrUGd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFD4C1F00936;
+	Tue, 15 Dec 2026 22:44:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797374681;
+	bh=hQvs4KcMT5ahs6+YfqGpUzTv816rcdp5NkAYmuFgGH4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=R9rvrUGdSGPRVOMNtknYXhgMGW2E24tg6nAjcflKeqeH/t3mrV6owT4Yqv6DnTziT
+	 nkc3RkmagNSDNEkpPk+OKzcEi8jy5hKIBlIvZZkm2BVPl9w+zIVX+YMaK5pQvrNG7c
+	 F8UT5+JCDNbEQFvQhpo+rl2eKYoZCEdOGppk0z6zjuzsLaWJjKUukwGb87WqIQM6n7
+	 POBWi9jByGJ7/yqQCoCzuRQL8EJb3o1R5tSAClbUmz9icN5zca5PpFzCGKVJQnrbtp
+	 2A/2Js3teqyxn3uu6XhVslRLPzlrxBFdf4w7jyMShOxZ7IeR24BBUeZIlcqyuHtpGE
+	 qJay9j/X9gAMA==
+Date: Tue, 15 Dec 2026 16:44:40 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Linux ACPI <linux-acpi@vger.kernel.org>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	Maximilian Luz <luzmaximilian@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	x86 Platform Driver <platform-driver-x86@vger.kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Linux PCI <linux-pci@vger.kernel.org>,
+	Mika Westerberg <westeri@kernel.org>
+Subject: Re: [PATCH v1 2/2] PCI: acpiphp/ACPI: scan: Add requisite locking to
+ acpiphp_enable_slot()
+Message-ID: <20261215224440.GA2620561@bhelgaas>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -115,106 +64,94 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AjT8BP_GmRjN
-Date: Tue, 15 Dec 2026 17:17:52 -0500
-From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
-To: "Rong Zhang" <i@rong.moe>, "Derek J . Clark" <derekjohn.clark@gmail.com>,
- "Hans de Goede" <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "Armin Wolf" <W_Armin@gmx.de>, "Jonathan Corbet" <corbet@lwn.net>,
- "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>
-Cc: "Vladyslav Karpenko" <karpenkovladyslav227@gmail.com>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- Gabriele <rocchiagabriele@proton.me>, stable@vger.kernel.org
-Message-Id: <b5e68c8d-787e-42eb-963c-057b00c6fabc@app.fastmail.com>
-In-Reply-To: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-Subject: Re: [PATCH 0/6] platform/x86: lenovo-wmi-other: Improve fan reporting and add
- simulated PWM control
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9719582.CDJkKcVGEf@rafael.j.wysocki>
 
-On Sun, Dec 13, 2026, at 12:12 PM, Rong Zhang wrote:
-> Fan monitoring and tuning through lenovo-wmi-other is of limited use in
-> practice. Fan channels are hidden unless the firmware provides
-> LENOVO_FAN_TEST_DATA, even on devices that advertise working RPM
-> attributes in LENOVO_CAPABILITY_DATA_00 and return live values. The RPM
-> constraints from Fan Test Data are consumed as-is, so meaningless values
-> produce nonsensical fanX_min/fanX_max and confusing tuning behavior.
-> Some firmware uses U32_MAX to signal that a reading is invalid, which
-> the driver reports as a real RPM. Finally, the only tuning interface is
-> fanX_target, which common fan control tools do not support, and its
-> 0=auto ABI is somewhat confusing.
->
-> This series fixes these problems and adds simulated pwmX/pwmX_enable
-> channels, so that standard userspace fan control tools can drive the
-> fans. pwmX is linearly mapped onto the fan's RPM range, and pwmX_enable
-> provides the usual full-speed/manual/auto modes.
->
-> Patch 1 fixes visibility of firmware attributes that are reported as
-> supported but return 0 at probe time. Visibility is decided once from a
-> runtime value, so attributes such as gpu_nv_cpu_boost are currently
-> hidden forever depending on the active thermal profile. Prefer a mode
-> that returns a non-zero value to keep the existing behavior, and fall
-> back to a zero-returning mode only when capdata01 reports full
-> VALID|GET|SET support and a valid zero-based range.
->
-> Patches 2 and 3 harden RPM handling: Fan Test Data is sanity-checked
-> and rounded to the RPM divisor before it is used or reported, and
-> readings above the maximum representable RPM are turned into -EIO
-> instead of being passed through to userspace.
->
-> Patch 4 keeps fan RPM telemetry available on devices without Fan Test
-> Data: readable channels are probed once at registration and exposed
-> read-only, while channels absent from a delivered Fan Test Data list
-> remain hidden by default so dummy fans stay hidden.
->
-> Patch 5 is a mechanical cleanup that replaces the open-coded HWMON
-> channel arrays with a helper macro based on a designated range
-> initializer. Patch 6 builds on it to add the PWM channels.
->
-> The PWM interface was requested in [1]. Patch 1 and the fan reporting
-> fixes (patches 3 and 4) were picked from Vladyslav Karpenko's series
-> [2][3], with commit messages and documentation reworked. The rest is
-> new in this series.
->
-> Reported-by: Gabriele <rocchiagabriele@proton.me>
-> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221347 [1]
-> Link: 
-> https://msgid.link/20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99106e414897@gmail.com 
-> [2]
-> Link: 
-> https://msgid.link/20261212-fix-lenovo-wmi-other-zero-valued-attr-v2-1-ff2ea7bdb8ab@gmail.com 
-> [3]
-> Signed-off-by: Rong Zhang <i@rong.moe>
+On Tue, Dec 15, 2026 at 03:14:22PM +0100, Rafael J. Wysocki wrote:
+> From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+> 
+> Even though acpi_bus_scan() is required to be called under
+> acpi_scan_lock, acpiphp_enable_slot() calls it without that
+> lock by mistake.
+> 
+> Add the requisite locking to acpiphp_enable_slot().  To avoid similar
+> mistakes in the future, also add lockdep assertions regarding
+> acpi_scan_lock to both acpi_bus_scan() and acpi_bus_trim().
+> 
+> Fixes: 3757b94802fb ("ACPI / hotplug: Fix concurrency issues and memory leaks")
+> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 > ---
-> Rong Zhang (3):
->       platform/x86: lenovo-wmi-other: Reject bogus RPM constraint
->       platform/x86: lenovo-wmi-other: Repeat HWMON channels with 
-> designated initializer
->       platform/x86: lenovo-wmi-other: Simulate HWMON PWM channels
->
-> Vladyslav Karpenko (3):
->       platform/x86: lenovo-wmi-other: Don't hide zero-valued attributes
->       platform/x86: lenovo-wmi-other: Return -EIO on invalid fan RPM
->       platform/x86: lenovo-wmi-other: Expose fan sensors without Fan Test Data
->
->  Documentation/wmi/devices/lenovo-wmi-other.rst |  18 ++
->  drivers/platform/x86/lenovo/wmi-other.c        | 340 ++++++++++++++++++++-----
->  2 files changed, 297 insertions(+), 61 deletions(-)
-> ---
-> base-commit: 98cb5733b2254ada642ae2f42d83d790c9625018
-> change-id: afe665eb-lwmi-fan-pwm-b8b14099b062
->
-The patches make for painful reading as I wish we could just fix these in FW and not have to go through these contortions. But I can see why they're needed right now as I don't have any levers to pull on.
+>  drivers/acpi/scan.c                |    4 ++++
+>  drivers/pci/hotplug/acpiphp_glue.c |   15 ++++++++++++---
+>  2 files changed, 16 insertions(+), 3 deletions(-)
+> 
+> --- a/drivers/acpi/scan.c
+> +++ b/drivers/acpi/scan.c
+> @@ -2797,6 +2797,8 @@ int acpi_bus_scan(acpi_handle handle)
+>  {
+>  	struct acpi_device *device = NULL;
+>  
+> +	lockdep_assert_held(&acpi_scan_lock);
 
-It looks like you have dev_warn/dev_info in useful places, so if a future platform that uses this driver gets added to the Linux program we have something to trigger off. Being able to identify the issue during the enablement phase would be helpful (I live in optimism). As I don't have hardware can you confirm that?
+I'd be happy to apply this patch only via the PCI tree, as long as
+adding the lockdep assertions wouldn't break surface3-wmi if this
+patch gets to mainline before the surface3-wmi patch does.  Let me
+know what you prefer.
 
-Code looked good to me. Shame the FW implementation is all over the place.
+If you want to take both via ACPI, that's fine too.  Previous
+acpiphp_glue.c commits have used subject lines like this:
 
-For the series:
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+  PCI: acpiphp: Add requisite locking to acpiphp_enable_slot()
 
-Mark
+Acked-by: Bjorn Helgaas <bhelgaas@google.com>
+
+>  	/* Pass 1: Avoid enumerating devices with missing dependencies. */
+>  
+>  	if (ACPI_SUCCESS(acpi_bus_check_add(handle, true, &device)))
+> @@ -2837,6 +2839,8 @@ void acpi_bus_trim(struct acpi_device *a
+>  {
+>  	uintptr_t flags = 0;
+>  
+> +	lockdep_assert_held(&acpi_scan_lock);
+> +
+>  	acpi_scan_check_and_detach(adev, (void *)flags);
+>  }
+>  EXPORT_SYMBOL_GPL(acpi_bus_trim);
+> --- a/drivers/pci/hotplug/acpiphp_glue.c
+> +++ b/drivers/pci/hotplug/acpiphp_glue.c
+> @@ -982,19 +982,28 @@ void acpiphp_remove_slots(struct pci_bus
+>   */
+>  int acpiphp_enable_slot(struct acpiphp_slot *slot)
+>  {
+> +	int ret = 0;
+> +
+> +	/*
+> +	 * Ensure proper synchronization with ACPI device enumeration and
+> +	 * system suspend-resume.
+> +	 */
+> +	acpi_scan_lock_acquire();
+>  	pci_lock_rescan_remove();
+>  
+>  	if (slot->flags & SLOT_IS_GOING_AWAY) {
+> -		pci_unlock_rescan_remove();
+> -		return -ENODEV;
+> +		ret = -ENODEV;
+> +		goto unlock;
+>  	}
+>  
+>  	/* configure all functions */
+>  	if (!(slot->flags & SLOT_ENABLED))
+>  		enable_slot(slot, false);
+>  
+> +unlock:
+>  	pci_unlock_rescan_remove();
+> -	return 0;
+> +	acpi_scan_lock_release();
+> +	return ret;
+>  }
+>  
+>  /**
+> 
+> 
+> 
