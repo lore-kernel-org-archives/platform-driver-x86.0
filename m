@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.1
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797369218;
-	b=xTj8/hkzX3DQbyagFuU/U4kTqGvGxjBVRk8PV4BMxFOUOzBY+thN16UsAUmVpUPqHbc8
-	 fM6A9ZSnsoyTuKJZtHuTmtJ7dE+tDSjc9AmaND6PWrrOZmxWGQ4Wc7ru8kGhhYsdQbj97
-	 jkhHe2ZTxUAhlHhZepywoXEVy1cllTUgF66XeaQQ2JfJgE9DiyvfA8XPB7M2TY74Jy7Jx
-	 WJtMCCWjxZkBYn9vb5BlbsLrkvO5WtdId1Jgq1PIaF+QbKl+cA3jYUOQY0O79ocOCDceQ
-	 +L3A0pFnahfWgYDtG4aMJ6umcNQY8KNxkhd5kh6LHj5zPuqZwH4y7sAZRvhVQ8SUyVA==
+	t=1797369726;
+	b=gVhQp8biziv69DiSr3Kk/LfWmnaL1yT3H7mY3r0WAu/ys/uRtAgHOXAE46++rGSsnJEH
+	 T8M1RiyIXRMLdH6G11cD/x3qs7kdRyMfSCpiNkfSoosjXhErqTxFLuoZ8LfhSGvFUkjem
+	 KztksXrsu8xvckW/U+4mYgQSrpRN0dSvfXxeZet9Sai2kR+EXN0M4tCgh/k4jyPUj9Tq/
+	 3pmCJFHY//zhIVRptj44t/of8uZQ8pK6wsmoff9UUFVV4gvKsFVbA+PdLe6ija93eETcp
+	 OSoahT6PLPLo6gC20p7vuAIGbsKCwiNM2GsDiRHWuumdevpKXYfSoXkCCeXSOblZmuw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797369218;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=k//U6/6cuC3+Vzaat2Y6gElbWFl19BsvVOgUAXlz44I=;
-	b=pjD70afw8lVV9vzjoiWDjs2RsqrXyEOZhiPHb/2d6VUSOv2YUEG5GqyDkHVOXokLYe08
-	 TnPGam9vanLL/GWerCqaJYYxa2Szz7U7gQcz9N9RYuZnH7QJZ2tkv1Ztn19Gd3wSLgmaB
-	 MhEXx7F4IQjKcCKzp6cXr9enSdIhPRpkR8FqdvM3rnHF0NS6G8Cxqig8SuQGZwak352N4
-	 p2aZA9NPj4JOTP/z50og0X/FANFT8JmN2OLUyV46xpWCGk/awHiihbvo2AUYi63Yi1NaE
-	 Re80U9ZoBpICGeQKwZ5/LahxUbjMEye7btbr8lQw+Cg2/mJi426ns7OvUQ+ZWWO3SaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797369726;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=95PM7k2wsz5TNgCjHN5llAArtwWRKO7zBVLlFAz6ZDU=;
+	b=Uk7xBNGrDX3Vz3zBnRqA2XgUSgzbQJ9LY50CdWMBOwoDpskiq4/C1q0rh+g8G3nMmDYm
+	 mZ0ysUqdW6bpRp45OGF96hAlQXlkJN7158hY+gVKf/hiw5JvJmeCn7TkiOP2L95AoA/iC
+	 aSra6zO5vZm8+kd5A19h7MrJue50JO3+0mXd0H8pi1vH/nYJJ3yFFR8nsy5p3XwFEzu3y
+	 k5OxhQe0gD2f1oWGE00pimWHFTPIIK2U2urt5GeR2dgN6kDA+pE+AcnjPuj/WePeZbug2
+	 WkR9oyvHDzjwzL4fIMdV1TsubCHKcZuKMft5EeVNsWr++6VS7FjSLsloa6UldLEkQgg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b="sI/5Xj8i";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.1
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazolkn19010001.outbound.protection.outlook.com [52.103.33.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXyEYO5C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E01606A322;
-	Tue, 15 Dec 2026 21:13:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25E01606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25025606A31D
+	for <platform-driver-x86@vger.kernel.org>; Tue, 15 Dec 2026 21:22:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=sI/5Xj8i
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jTCv53nkFCMIkPlpdzFklgXuLej9DBB4NAUl4dqKCxKUEE0tIfRyd57ceqiEnW3LNq3NlrQqNNv7HchJMxbhdmYav0Ho0eGp53QKm6k1b/6f1EQf0izKkAuCnSnvxaLhe4R5kWCx93zklKvrlpb4q96I8tljFDFXYrw7FsvjEr57FssMoxJtIZvjEZCeSr0IEOcfQZ/3RWa4wo/WqmQgH70c8O3H3nUBw6v0L1MGWGAEPDxRHgXuSXGN4RrU45gcPUe9y5vAl11pZS7TKb4Ik2/J6+AVXjl7cz57B6J/iyi81zDfAoOG9bXz+aQq2lLDVvEKh/bqiOTPELsAtnKwAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=k//U6/6cuC3+Vzaat2Y6gElbWFl19BsvVOgUAXlz44I=;
- b=uc1GE8OH33NP28YqXYq+h6Yl20jUP6RtVBi39Ykeb29yXHuNxPEZmET+VGIjHREBAc8g0KIOM9ot0O30QI9Eu2MO9xYSBcvk0I/JD5OTFWdhqWZkp3VNrT5xX/YozsVk3vJONnvxFFJIlLDdw65neGRBVEZXW99bkGOaMS3OPvx1GUui8KMqtSNykM7FQVE/2mLicQLlrR/+VVd1/Rg/7a4YFeaoWXcNUbVrKG2IZVL+la6QsOz5rd7O14yi7zy2EeHn9NKjG54kpXXPebsnz8Ple+VOGXbEWQgq330R59UMACOgtCBS5SbrYg9vWRfZ54NW7I89OM32Zv1JverEUA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=k//U6/6cuC3+Vzaat2Y6gElbWFl19BsvVOgUAXlz44I=;
- b=sI/5Xj8iz5MZJCdlsQtiTyf8E4jVbbDq/eKxZXpqJ4aFLDRfZhshCmFCud1bvIoa8MYHFYYIOw7aR/FK0+6fmaaI1nQNMihirUMOOSdM0EWMUSSIxNsCetb7htHRno8sqxdKVblQdSRrsFH5f+4HH3gFRTQQBM4a6pkZoY/Sxyonmrbnug6wybP/L2oC/RoXIG23NikGig0DX0MsizX102lahA0Pa+OX0OsX9pN3vLUMBIh/s3ouxDIFjR2v6TOb8zzFoyccYZjKPM8hMq7oh96cKESvUam6GZPeuylU37XHro0LApqmGDCv2UPXk1/q44bJ+lEu22npJPoPIz4/Ww==
-Received: from PA1P192MB3260.EURP192.PROD.OUTLOOK.COM (2603:10a6:102:503::7)
- by AS4P192MB1789.EURP192.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 15 Dec 2026
- 21:13:35 +0000
-Received: from PA1P192MB3260.EURP192.PROD.OUTLOOK.COM
- ([fe80::4cd9:8fb1:a060:f39e]) by PA1P192MB3260.EURP192.PROD.OUTLOOK.COM
- ([fe80::4cd9:8fb1:a060:f39e%6]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
- 21:13:35 +0000
-From: Kennedy Cheskaki <kkituyi@hotmail.com>
-To: Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-i2c@vger.kernel.org
-Cc: Lee Jones <lee@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Kennedy Cheskaki <kkituyi@hotmail.com>
-Subject: [PATCH v2 2/2] i2c: cht-wc: Add Athesi RT80 charger support
-Date: Wed, 16 Dec 2026 00:13:27 +0300
-Message-ID:
- <PA1P192MB32600499F33732355C63D98AB75F2@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215211327.11875-1-kkituyi@hotmail.com>
-References: <3a4455ff-77f7-4c24-b1bb-dc4f9bf07574@oss.qualcomm.com>
- <20261215211327.11875-1-kkituyi@hotmail.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: JN3P275CA0156.ZAFP275.PROD.OUTLOOK.COM (2603:1086:0:cd::12)
- To PA1P192MB3260.EURP192.PROD.OUTLOOK.COM (2603:10a6:102:503::7)
-X-Microsoft-Original-Message-ID: <20261215211327.11875-2-kkituyi@hotmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXyEYO5C
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797369725;
+	b=l5mbchOoSapFqbaavFcos4sUbZtODid3U/DFsBfyyv/o3Ij3EGvVi9PUn5dZPfQnrtBJ
+	 mavpTSevMhniBHh/MUkmjBS1mCZcujDbk8bEc1LHnGpM+41xgo0sfaJ+btX1lbgJaF55L
+	 PvEBnTFaQTYrWkssOAev9EJKv05y1iEOxqLsNHIvm/jngri+981YhqIDQcCD02gBDj73z
+	 1dScO/8/mEM+mfB2QDI8JsSYNxX4mxxuaX1GdsQSEE8RmzoG+hnxHH5vJDNQzI/tXH+JT
+	 9iGzWgvvtgDCibbUaRFXXcL+fAmSnQPKG6Y+zAnthlPGpCxB79zPDMNhTksO2KipWxQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797369725;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=95PM7k2wsz5TNgCjHN5llAArtwWRKO7zBVLlFAz6ZDU=;
+	b=FI6Ct/nfOFizDyin5PLBoDggBZ5I1wAmUV4Sh6+C8WyZUDedunbTHcI/pDgOJF0qy0DT
+	 /hzd4ASyGKTOW0eFqoA0gL65AK3ddWYwaNolVYXdjuQCFsEYIzfckl3wNMd9eHJXcRFSr
+	 5DT5rZYIT9XKvq5zDqVGz7z14+UjlJGm3U3riBJ7YocvY8KK3aChM3XsuVzs1N54qa0Ii
+	 RxtO54a3NgVdBy3bd8lXA4oct007gXdj1/eA98VMvBjgfZucn+R+b22EuB1q12TUc0R0Y
+	 VflsWhD7aYH9r2aUDXD1gI5XnsZ0hKHYFlnBkGmp+faw4Fx3Zd+iO27ulTqtTxN1Yrw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1E0ED1F00936;
+	Tue, 15 Dec 2026 21:22:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797369725;
+	bh=95PM7k2wsz5TNgCjHN5llAArtwWRKO7zBVLlFAz6ZDU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=aXyEYO5CEKDMtLlHrg/fu8RWuRaqJE+2PablwB97TuEJnmLHU8GeJDaS0A0xupAlf
+	 8+y1pD22QZydlR1WSNcs2eer2qJXCbfAOUW2yMDywXodJyhalfi6Er2W/Mtjh0wQby
+	 J5uI6Q1ytEGqSwUykQQr1UJJtZCIvOrtmW8eJz5baixLyhGIS3nzwnMqVTEZ6enp9v
+	 gLJpNx27i4KkbZx+8yGjq6aVJJb2iK2ReQIDKyURvN7avr1/FMPnGN8J7+0f8JItoj
+	 1J/Z1B65a9dQZ1Sg0O99vwKm91UXfLCreALsjj0LzXGkEJNMZvje7TozRhdV8ilXRA
+	 UP7xpoBwuIX9Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9E68854360;
+	Tue, 15 Dec 2026 21:22:04 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 15:22:05 -0600
+Subject: [PATCH] platform/mellanox: nvsw-sn2201: Fix double put of static
+ device adapters
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -98,126 +83,119 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: PA1P192MB3260:EE_|AS4P192MB1789:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 45635a68-1de7-4e88-9b8f-494aed172cfd
-request-id: 7bafe6c5-2d3a-4539-eef6-08df5af047e7
-X-MS-Office365-Filtering-Correlation-Id: 7bafe6c5-2d3a-4539-eef6-08df5af047e7
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|260925184616899003|15080799012|25010399006|24021099003|23021999003|51005399006|4140399003|5072599009|8060799015|25031999004|19110799012|40105399003|30101999006|440099028|3412199025|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?cnY3qx5JaxyvuPX1ycyCH9AQ+3aC/VsklKptQlPnkrl9Z8V5tSYcuXB+2O13?=
- =?us-ascii?Q?HqjhyKXroSOhZPDPenjjGAKoIOd+Wg+OqrhKhdo3SWrYWFOTN4csXoMuMDVZ?=
- =?us-ascii?Q?CG4s/0O05td3WBs258vJt1BNglkqr3x99jeRqQyKdkxo+CsbhWRAAhWd36Xy?=
- =?us-ascii?Q?NUDUbKbXJiGVxWKqACUVag9sO1rWg69pwEbm3mo5OZs58n6Dep9juNye7eXn?=
- =?us-ascii?Q?AiOwK2INE/GOKwzCydqB1S9bKXxjJs188g1ZuGPcu7n2mnpuFLlFX+/Drmpc?=
- =?us-ascii?Q?r5G75F+7jXqwH9CmogET/2T4WCkknf6EA82jKZtZxFedzUwaYVPo7jDTXi+7?=
- =?us-ascii?Q?wWRWmjTDZJnGEQZcbtYYvW2dzmqSbLSYqkN1HNQt/x3uRtPu+DTZxob9SDjx?=
- =?us-ascii?Q?bMQbttcUGTFL93sVwOJoozUZtiFuDjwd7P1/GyxguEB7YhtkMXlCdH2B0YWj?=
- =?us-ascii?Q?k6AgesSMPVqjRAVxD39SZU5hWr2a8QNe2jCjpKwa3PEZhIfNSCebpCy4hdpw?=
- =?us-ascii?Q?OH2yxoDKCIqppF+sDtz+PrN8rKCZT7Cb8Bek3VPXIZeZriIuKm13kikL3AR3?=
- =?us-ascii?Q?hNWpQCaArTvCOlhNC19GgKERryrHiyW8LKKDoF32Cls5lPX6e2vDI4fetYq8?=
- =?us-ascii?Q?oK5OeZl576A/aiMxXT582pXGzWlCYz+CgWMVxWnJGGK7L2ENox8lyotmvP0X?=
- =?us-ascii?Q?4ECJsX1/1E/IQN8X72m1BCkRYQeNUsD+7PhvFPt+rqM6ZaXDIsOBOkQD57jI?=
- =?us-ascii?Q?38s/Veav3HsAbbQuxDrfreXfNZKOudhgeFnZ89HmJgybmQ9A5/ux+zPMv3d+?=
- =?us-ascii?Q?8nZ0ZxuLhFPrly1/OX93Cw/5YST1yTQepq8pZbjIGKU1ZuTDS/C1udt3Fn02?=
- =?us-ascii?Q?hx4WzlIKtBVArtl0XadLeoyNeisH7PomKYkG9Dx8MIlV9plQxFzdrWupo4YX?=
- =?us-ascii?Q?RSbiKtQ1mqyLx8kw8fvDDpLd1IGf3VqumZ2t8XaxWZW+Uo0Zv+Z9nkpWWgNp?=
- =?us-ascii?Q?MyAPbWUm3e7Ai2WB/zwxGMqHYfCREIDXXb/3UI8Ym7dvysE=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?nLHbyYTR9rEWN9dRjxE6ZfEbIv48tDZV5Ym/NR58D8AOeD9QmVDfzUBBOqrZ?=
- =?us-ascii?Q?fMJ/e7Bdr6Gt03vdLMaKHtip9/tEG1nWOy/jTNMkdSXBbvLtAi/T8BvsBqsP?=
- =?us-ascii?Q?LGjc6Ij6MJgoOCc5e3H/2G27Z/mUezkCAA1niIHxBFUmUbNj3siArk+CPMjB?=
- =?us-ascii?Q?ANYjgmZfkDQWZI1lruuvgcmGXG1tUw8+sB39WLMbqGG0EfuLm/RJnVnRr4gv?=
- =?us-ascii?Q?I+9UBlnIE1k42mujnxyY6yG5xb01uA6cFfGyCmuC3dhHr5nrn3zLYs640Ljo?=
- =?us-ascii?Q?NUuy+JCpeOy3Fg/jmiznHLu7s/HhtPkv4BxIjcw9MrWvUHNYAmwnuQ0rcQkv?=
- =?us-ascii?Q?GsrYDP8EMo0Z9M8zOM/DGFWXsRtVRxMWpE3XUe11+++Wf0NgcJjWDWlWLBEt?=
- =?us-ascii?Q?Y5vb8+np4z1UnIwUS4qu6wPvKurdzm6iEOItqpRjwcyVjzWUeo7HfNnMjJx2?=
- =?us-ascii?Q?7+TJ4nZJIrgEmTjaLSWVpJqRtc3sughnyTFqlkr+RotN2+7pgUzKkgwX7q9H?=
- =?us-ascii?Q?2Pk8m0dDUdmtEUTJpzK1oupah8fcYHLoRTjbqc7AuGM26m6bsKa7qgqRSSjY?=
- =?us-ascii?Q?myzA4yIqu4+cct6bfZrGOH2gc72gUqcFEtppdbECr/9sqgFu/7hYwNmt6qX0?=
- =?us-ascii?Q?wQuCt2gOisAoCRCf1UOWWdCKI/CuqfWXksFzwOjEc+OhbqwOxSueZWnQdO/D?=
- =?us-ascii?Q?gj/DOT1SRw1l7RF9NzJEkRH9wN/gZTn3W9ubaYujrnbiQPNxSWDC52jNDdHP?=
- =?us-ascii?Q?f4B9OFQf0fQGtZVkIucZZBicCObu+6/t8UaERibgzu/fvUeT55skDmRn6tNP?=
- =?us-ascii?Q?DK3Cj1yN5LjfuRsERJQ3BbOb3EY05VTQAwc0OCseSI9HizdrJmFWZDslBn5A?=
- =?us-ascii?Q?5Xt9yxU99MYA4P3SsJKSW1NtWtiF2+JrT1cQt6EaNFLHLdxdLEuTNcBnMIFI?=
- =?us-ascii?Q?F4FE3XFvIAzLOi2UkN5AD0bNOsAxekqZDy8Ja5MDAqb/0XXiH1PxioUEowcP?=
- =?us-ascii?Q?TTrxKr/9cyoRk1zS62G5lT8V3gqfe5KszA/Y+NYE3XAbU+pXqkez5xrisW1I?=
- =?us-ascii?Q?biq7Fh49pjNospNN1Oa2Ra3wyBrhSjMyMVgo31ZekgR+HDrsaaLskpig+y66?=
- =?us-ascii?Q?Aqk5G3pqBFzcFlb3Ybx/jiiWsyjEXo8KXyxsAk1mQLIEbx9cmiz9UiINKAOd?=
- =?us-ascii?Q?6FlRnRN3g6DYwZxE1+tBj2jc3Wm2nkddBo/BbrL4K7oskaW7oNZY/jIKtfjp?=
- =?us-ascii?Q?F2qIFdZniET/djtxbGm8oZrxHpevH3XHW4FnTLKZQxa08vCJSxTkBD5fFfUW?=
- =?us-ascii?Q?7pIwQjM8GcErNSWlA41+Ur9YmUNJncSRTZbTD0V1wMz08eZMx/KVtvOHDoqb?=
- =?us-ascii?Q?aVVFIgVrUD35y1IkUi5kJTv62YIG?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-4fb8a.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7bafe6c5-2d3a-4539-eef6-08df5af047e7
-X-MS-Exchange-CrossTenant-AuthSource: PA1P192MB3260.EURP192.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:13:35.8305
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4P192MB1789
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-kbug-l2887-v1-1-d3f43dfeec57@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHyvIWsC/yXMTQ5AMBBA4avIrDXR1v9VxKLVwSBIi0jE3RXLb
+ /HeBQ4toYMyuMDiQY6W2YOHATS9mjtkZLxBRCLlgids1HvHJpHnGZOZkgUqHStjwAerxZbOb1b
+ Vv92uB2y29wD3/QAOVJhrbgAAAA==
+X-Change-ID: 20261215-kbug-l2887-37a39eab4add
+To: Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Vadim Pasternak <vadimp@nvidia.com>
+Cc: Michael Shych <michaelsh@nvidia.com>, 
+ platform-driver-x86@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797369724; l=3484;
+ i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
+ bh=wWivU/YSwQXuFqf+E3CdXzXkhUSuMousstezGuS1uF8=;
+ b=EmYGs5qk8WzNaSuN2yCmyXHgr9SPAVFsD26RysnGqQofgpW5CPL165sk0n2q0LPlMab+kw6LD
+ eyJ4ERQObEhBsqf1kPkPSl7P7RAJAKQzHWjndrolmLfL5YOjY4VEE9R
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
+ auth_id=1816
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Instantiate the TI bq24192i charger IC at 0x6b on the Cherry Trail
-Whiskey Cove PMIC I2C adapter for the Athesi RT80 tablet.
+From: Zijie Zhao <zzjas98@gmail.com>
 
-The Athesi RT80 charges through a DC barrel jack rather than a micro-USB
-connector, so no "supplied-from" ("cht_wcove_pwrsrc") property is set;
-the bq24192i hardware defaults to a 2 A input current limit.
+nvsw_sn2201_config_post_init() drops the adapter reference of each
+static device right after looking it up, but keeps the pointer, so
+nvsw_sn2201_destroy_static_devices() puts the adapter again on board
+removal. The static clients drop references they do not own, which can
+warn or hang during adapter teardown.
 
-Signed-off-by: Kennedy Cheskaki <kkituyi@hotmail.com>
+Put the adapter in nvsw_sn2201_destroy_static_devices() only for the
+main mux, whose reference is held.
+
+Found by a static analysis tool.
+
+Fixes: 662f24826f95 ("platform/mellanox: Add support for new SN2201 system")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
 ---
-Changes in v2:
-- Match INTEL_CHT_WC_ATHESI_RT80 from intel_soc_pmic instead of using
-  dmi_match() directly in i2c-cht-wc.
-- Drop athesi_rt80_suppliers / "supplied-from" since the tablet charges
-  via a DC barrel jack rather than micro-USB.
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
- drivers/i2c/busses/i2c-cht-wc.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/platform/mellanox/nvsw-sn2201.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/platform/mellanox/nvsw-sn2201.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-cht-wc.c b/drivers/i2c/busses/i2c-cht-wc.c
-index 1111111..2222222 100644
---- a/drivers/i2c/busses/i2c-cht-wc.c
-+++ b/drivers/i2c/busses/i2c-cht-wc.c
-@@ -423,6 +423,23 @@ static struct i2c_board_info lenovo_yoga_tab3_board_info = {
- 	.platform_data = &bq2589x_pdata,
- };
+diff --git a/drivers/platform/mellanox/nvsw-sn2201.c b/drivers/platform/mellanox/nvsw-sn2201.c
+index d4d1970c47e4..f5f2bd8711e1 100644
+--- a/drivers/platform/mellanox/nvsw-sn2201.c
++++ b/drivers/platform/mellanox/nvsw-sn2201.c
+@@ -1013,7 +1013,8 @@ nvsw_sn2201_create_static_devices(struct nvsw_sn2201 *nvsw_sn2201,
+ }
  
-+static const struct property_entry athesi_rt80_bq24192i_props[] = {
-+	PROPERTY_ENTRY_BOOL("omit-battery-class"),
-+	PROPERTY_ENTRY_BOOL("disable-reset"),
-+	{ }
-+};
-+
-+static const struct software_node athesi_rt80_bq24192i_node = {
-+	.properties = athesi_rt80_bq24192i_props,
-+};
-+
-+static struct i2c_board_info athesi_rt80_board_info = {
-+	.type = "bq24192i",
-+	.addr = 0x6b,
-+	.dev_name = "bq24192i",
-+	.swnode = &athesi_rt80_bq24192i_node,
-+};
-+
- static int cht_wc_i2c_adap_i2c_probe(struct platform_device *pdev)
+ static void nvsw_sn2201_destroy_static_devices(struct nvsw_sn2201 *nvsw_sn2201,
+-					       struct mlxreg_hotplug_device *devs, int size)
++					       struct mlxreg_hotplug_device *devs, int size,
++					       bool put_adapter)
  {
- 	struct intel_soc_pmic *pmic = dev_get_drvdata(pdev->dev.parent);
-@@ -505,6 +522,9 @@ static int cht_wc_i2c_adap_i2c_probe(struct platform_device *pdev)
- 	case INTEL_CHT_WC_LENOVO_YT3_X90:
- 		board_info = &lenovo_yoga_tab3_board_info;
- 		break;
-+	case INTEL_CHT_WC_ATHESI_RT80:
-+		board_info = &athesi_rt80_board_info;
-+		break;
- 	default:
- 		dev_warn(&pdev->dev, "Unknown model, not instantiating charger device\n");
- 		break;
--- 
-2.56.1
+ 	struct mlxreg_hotplug_device *dev = devs;
+ 	int i;
+@@ -1023,7 +1024,8 @@ static void nvsw_sn2201_destroy_static_devices(struct nvsw_sn2201 *nvsw_sn2201,
+ 		if (dev->client) {
+ 			i2c_unregister_device(dev->client);
+ 			dev->client = NULL;
+-			i2c_put_adapter(dev->adapter);
++			if (put_adapter)
++				i2c_put_adapter(dev->adapter);
+ 			dev->adapter = NULL;
+ 		}
+ 	}
+@@ -1258,10 +1260,10 @@ static int nvsw_sn2201_i2c_completion_notify(void *handle, int id)
+ i2c_get_adapter_fail:
+ 	/* Destroy SN2201 static I2C devices. */
+ 	nvsw_sn2201_destroy_static_devices(nvsw_sn2201, nvsw_sn2201->sn2201_devs,
+-					   nvsw_sn2201->sn2201_devs_num);
++					   nvsw_sn2201->sn2201_devs_num, false);
+ 	/* Destroy main mux device. */
+ 	nvsw_sn2201_destroy_static_devices(nvsw_sn2201, nvsw_sn2201->main_mux_devs,
+-					   nvsw_sn2201->main_mux_devs_num);
++					   nvsw_sn2201->main_mux_devs_num, true);
+ nvsw_sn2201_create_static_devices_fail:
+ 	i2c_put_adapter(nvsw_sn2201->main_mux_devs->adapter);
+ i2c_get_adapter_main_fail:
+@@ -1333,14 +1335,14 @@ static void nvsw_sn2201_remove(struct platform_device *pdev)
+ 	/* Destroy SN2201 static I2C devices. */
+ 	nvsw_sn2201_destroy_static_devices(nvsw_sn2201,
+ 					   nvsw_sn2201->sn2201_devs,
+-					   nvsw_sn2201->sn2201_devs_num);
++					   nvsw_sn2201->sn2201_devs_num, false);
+ 
+ 	i2c_put_adapter(nvsw_sn2201->cpld_devs->adapter);
+ 	nvsw_sn2201->cpld_devs->adapter = NULL;
+ 	/* Destroy main mux device. */
+ 	nvsw_sn2201_destroy_static_devices(nvsw_sn2201,
+ 					   nvsw_sn2201->main_mux_devs,
+-					   nvsw_sn2201->main_mux_devs_num);
++					   nvsw_sn2201->main_mux_devs_num, true);
+ 
+ 	/* Unregister I2C controller. */
+ 	if (nvsw_sn2201->pdev_i2c)
+
+---
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+change-id: 20261215-kbug-l2887-37a39eab4add
+
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
+
+
