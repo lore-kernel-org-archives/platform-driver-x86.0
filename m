@@ -1,69 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797437963;
-	b=L0ZHUzk0Ea+7P68ntjZ+xKbOpeLixwuzVgRzKRcjGC2G3D5ODCQyVYJU+ZL0l2+j+D4s
-	 iE4iHviFMJBeyF8BaSST0wqih1tFc5zYm/cZgzPRE7QxdYpN2sotgOPG3omBm2KXo439x
-	 HESVJC+Axm4OM2iX6E4SmDZ6vjRwek38KgdTD8Bxb9+MylD97T1mPYTM1hiNeEKC6F4IC
-	 1vtRoax9A0kbon7Qm7o0H5Uxkrf3LqMP2ZOY9By/65efvDbUry2wOLh/PmP9zrH93EGBP
-	 4NPBvHvuxGL/5zsyULFo/RkTXq/lnQ6NBJnt9EYxgRbAkBCDWGLyA3F0gW1r07I5Y2w==
+	t=1797438453;
+	b=ctnLla6JYZrWWXSAelep338I9ofiQRDCy0OvGO6oBL3wiC4NK4vOGrOObS304et/NPfn
+	 mOU90mwvUlkgVxWcTwu+6HQ6YCc9WKikCA/F9/4PlePfq7Xu4w47GIRwdBw2Cg1fQHHYt
+	 GUXEBM9zzojo7EAXAw/w59ATbG8MsaEcP5nLZeM+rq9eUndzzmGVTfMDg4lRLUOpUq0mF
+	 wlC8tHQrSURkaqEIxO9n/AjhVGZ/BCKsJeIpZHZMLhJlotG/PiYwY/JhHUltpKl2Je/fy
+	 qVqKyqs2O4YDiFzTCoULZqi9gxiCR3TeVHCH1L401XEbWjKcyszY3EG5Pl2zT2dzByw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437963;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=rVM97LB0enGCk2/Npdch1z/CYU1IpfKi//CxOgWxpDg=;
-	b=n45owlxlUF4J1hQL3IxQwp9wBibg80us0hBuL69V1NS+5vadXX/+umrQX/8yDiFpekOe
-	 Vba2XsJw9wxf/z8mLelbMW2ZE6cmJXVsi4aEEpvsQirvmJU1TfJbxzmiAAGk9MAc7gFNT
-	 nF3dVTuYyd+zyENB+Ym/If6sT17A4Dp1cX6pLXdsJ1/t1GVBRzvM3rBKsS7u+Updfewa2
-	 DljT7BHvpAIomJNLqBR0SjQwj6eowaHh+LOk+HBkrTkinIR1HPnnIY5yzEnR/nE8pDJm6
-	 LtY39tmn4fLdeM3qKgQ9NE+VyQEtDGbqJ1sWqdZcZ5AVDOuTFtwJiC/QhlwaK1dTWEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438453;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GphsnA5+ZeokzdQJ7sD1uisocJkKfo0lB7oYH0WR4/g=;
+	b=OzEVA/5vmqHqgKMBIIT0AiDhqVsAfCLiQa94lktMVoa/qNCba4w9ZD7pTvoU+FROzQ90
+	 M4Q8Hs36HTED8xmzMe7Jsn061d93TZsjj8JltEUZEYLQwx5pOorKBMq1GJSpMThzr3ZJa
+	 5/9xSg98jl+dmr2clvf5Q/GTszXhzq95LGc1VRqQqj+tzVp9DKwLowPcUiDhUln7Ev46j
+	 wOyvbcDw+MB8XkzmJAhFW85z2KNZu2BvU8jBMHNiK6masLYGSRbYj3XM4TRkFxCOBouKc
+	 ncZl/EFR0rFFZf7ylBH6MK9QdQ5JbjVgo0J/fXItXwCUMco02j+aRSMgqsTb57SQxqg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=JzXsLsZw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HvnImhs4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE35606A31D;
+	Wed, 16 Dec 2026 16:27:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HvnImhs4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797438452;
+	b=2z9OUgd3OE5CU5aDic6v3HlYoE6XIfJ2OPNS1Q5JdlMfUr3Qfe8zf5/LQaE/+pBvSAqv
+	 +HgxXUwgykIQ75ic9hlCsDRq4Y9+ZYzdcARw/ohxozyZulummebr3TorYPM0dUdqFNni8
+	 UYTqgb4IulrTgBbfEwe63RQlm7KMESLoEmwBSEWgzTrmoZe1Zjj31zQWiVkrux9LO0vXy
+	 WDYtKRQP0/PQYavIOYhWN3gT+jQeONIW7T/dlAm+lvT/q4/zi8iuG5cEG8s8Eamph+7T0
+	 cupAF2kieE1QZADUzzGOwP4Q3YUphCBGYYF6nSwkDPDIXEmmrs/7k8Zj3JBZhfuAXkQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797438452;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GphsnA5+ZeokzdQJ7sD1uisocJkKfo0lB7oYH0WR4/g=;
+	b=sFEFIr7SkhrADbOfZTDXPT4v9k0WCvqoiql96RC8H8KCQsv5tk9G3tNbxJfsMG7A0mdj
+	 nvEVcOFUibNy9h8GSpoldZ5eKyiTneyjfWm/WuGHDMZMRhc8EPw2s8jwqKzmKax3DDAdF
+	 uxTw0YoRmpOpkPcUfAieEwVVsF1UIKPGY5bZJBD5OATHnhL4sEGfDpjH1VmGA1Zbo6033
+	 AEk4QFiYHpY8H2SJx7fYWEC4P4nG/T7aFsuH4epT6QTTiZMC3nB2KPMmew0GcR3D3DgMg
+	 smQfCBW8QLWE/zEl14dj9k4cGbSXro7pNtEkDeaL9aMbUP1K1D0hNYKIF+Co0KCYqAg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5E8606A320;
-	Wed, 16 Dec 2026 16:19:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E5E8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=JzXsLsZw
-ARC-Seal: i=1; a=rsa-sha256; t=1797437946; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=KZWcp5tsVGB2WZcxjuvGBnhJdDeNivrMz3synte2yRxF6nv9K259K5EJB62DvtGKGww7P+fq9i9ID9DUBmnp56403T5CNgzTmm6qkDlyBtpfsiSl+KETQCAmT6j9x3b2UpRfSO9GEcugj9qdfjkTYxJpe/L+WcluSUv506pnNNY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797437946; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=rVM97LB0enGCk2/Npdch1z/CYU1IpfKi//CxOgWxpDg=; 
-	b=R/wV+IbOOGpVBFIIu7I9yIGpqO7O/XYjHs6G/6YKpX1lpf5SxMZlDWYr8bem2lv3S/qc+dc+9tLe+xU7QAU+nowNIOXARKkGTilVwZ7YW50XDBZCoe2UPQzNs7S7vB8456hYUFC175WjIs29JC6Rap0Lzavn2qzXhbTJrzVcIM0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=JzXsLsZwpkCGfotHqwJ2DzbD5HLKzLPq0iMBPEG1GTxJkAhLuBMUU13574NKDDAgO7csj7wCJp/cFsY+KjwtBt/T+GUg293S3IdWYIRsy036gOUJPde+OJy/2YTi3yh4rW6Tu+QjmVTnq9riSf/dYYOGIEIk3SwD2XwmiPdmrvlNeu9hURfOVt3b/cA3uNLKJUROhIkw5ZOXQ6+ZCizk3+zUPh+t420rhriQr6FVAQ+n7mpMJsF41ZtYK2Wpn9GEm2NEUTIOYue8nbtkJss32q+fL56Q0IZgHRqsyz5X7UDMQOdTXRr6MGK6GGcCaLb5Xvu4N09YfprjKk7tU8LRIQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=rVM97LB0enGCk2/Npdch1z/CYU1IpfKi//CxOgWxpDg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797437942289892.860873129678;
-	Wed, 16 Dec 2026 08:19:02 -0800 (PST)
-Message-ID: <015f16651ebf6615f2d13b8a5a61dc068d4ed8d8.camel@rong.moe>
-Subject: Re: [PATCH 0/2] platform/x86: ideapad-laptop: Add battery
- temperature and manufacture date
-From: Rong Zhang <i@rong.moe>
-To: wizard28 <wiz28@protonmail.com>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark"
-	 <derekjohn.clark@gmail.com>, Ike Panhc <ikepanhc@gmail.com>, Hans de Goede
-	 <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
-	 <ilpo.jarvinen@linux.intel.com>, platform-driver-x86@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-In-Reply-To: <AmnXPg8yQjryfaHz1PbiaRbbeSM_d0OEomOMnutYNgD8vuGw3-K43Buf1VQCynNNGFW78-Qp8NtvlRJip9ec2Hm8bSl-x4JvBkoAyTJH7co=@protonmail.com>
-References: <20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com>
-	 <7a9f8312efeded305a32dbd480a3ad81e475e3a6.camel@rong.moe>
-	 <AmnXPg8yQjryfaHz1PbiaRbbeSM_d0OEomOMnutYNgD8vuGw3-K43Buf1VQCynNNGFW78-Qp8NtvlRJip9ec2Hm8bSl-x4JvBkoAyTJH7co=@protonmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 17 Dec 2026 00:13:55 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 4F3231F01565;
+	Wed, 16 Dec 2026 16:27:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797438452;
+	bh=GphsnA5+ZeokzdQJ7sD1uisocJkKfo0lB7oYH0WR4/g=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=HvnImhs41iYW7RqxzjlwbyqWivEJgsp2dysPX//KPnwDlV8fzZC/bwWol97F7ikGT
+	 IfYTapGcAHE71Fuh7cKQO3CfSS7HK0owA1MJBpt4ZAsuLMrnULip3r1YCHFrHPGVaj
+	 539nE6UV4Mhn7Ap7wcB4wQ/E2CaSXrlI0tWnHD5nVT4XF0p0FqHfG1kuiOd1ymt/FN
+	 2utUnCGRYxpBoZ5MkS99VBJHf40E4rpEt0Acs/EXt0r2/TXAz2tYgRdxtqLFRyU6cj
+	 BzqsF5KseRLZbR1QbylF8QuRlj9Rli65a/rXa9LKir6vR11k82NZ139/gc9EgU5JlA
+	 J/cNwp2PXcGOg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9F28A54789;
+	Wed, 16 Dec 2026 16:27:31 +0000 (UTC)
+From: =?utf-8?q?Kutluk_Ka=C4=9Fan_T=C3=BCrkay_via_B4_Relay?= <devnull+qaghan.proton.me@kernel.org>
+Date: Wed, 16 Dec 2026 19:26:28 +0300
+Subject: [PATCH] platform/x86: acer-wmi-battery: Add Predator PHN16-73 to
+ health mode table
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -73,47 +83,71 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-phn16-73-acer-wmi-battery-v1-1-25bda1318cb2@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMBCE4Vcpe3bBpFitryIekjixKxjLJmpL6
+ bsb9TLwHeZfKEMFmY7NQoqXZHmkCrNpKAwuXcFyqSa7tZ2xpuNxSHX3LbsA5fdd2LtSoDP72Ia
+ D6XfofaT6HxVRpl/7dP47P/0NoXyDtK4fOgct/X0AAAA=
+X-Change-ID: 20261216-phn16-73-acer-wmi-battery-bf3c8195e9bf
+To: Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Frederik Harwath <frederik@harwath.name>, 
+ Jelle van der Waa <jelle@vdwaa.nl>, 
+ =?utf-8?q?Kutluk_Ka=C4=9Fan_T=C3=BCrkay?= <qaghan@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1180; i=qaghan@proton.me;
+ h=from:subject:message-id;
+ bh=UjHl42x6+dTjM/QOdsOO+BFilLzKyLOqSbIQimKdT+U=;
+ b=owGbwMvMwCWm+1L2RKR8znbG02pJDNlKu1/eYZvDKGcuH3bx5lzhYAGRR5mVx87d/c15yMJ+7
+ X5VmxXZHaUsDGJcDLJiiizWOZ9P9STN+tbNss8DZg4rE8gQBi5OAZjIQ12G/45Joqlb4m+7fEmJ
+ Srkv6MboLlSlExfl1qCe9v78P36nRQz/9Gau2uLScMHTILbdn7N6j4wBzyP7zcqMe0T7b17N05r
+ ECQA=
+X-Developer-Key: i=qaghan@proton.me; a=openpgp;
+ fpr=3B6CF3CA8C629AF68B04BE482DE91DC8591F6CB7
+X-Endpoint-Received: by B4 Relay for qaghan@proton.me/default with
+ auth_id=1900
+X-Original-From: =?utf-8?q?Kutluk_Ka=C4=9Fan_T=C3=BCrkay?= <qaghan@proton.me>
+Reply-To: qaghan@proton.me
+Content-Transfer-Encoding: 8bit
 
-Hi Sourajyoti,
+From: Kutluk Kağan Türkay <qaghan@proton.me>
 
-On Wed, 2026-12-16 at 16:05 +0000, wizard28 wrote:
-> On Wednesday, December 16th, 2026 at 6:57 PM, Rong Zhang <i@rong.moe> wro=
-te:
->=20
-> > FWIW I've started to test this series since yesterday. It overfit BAT0
-> > and hence didn't work on my device whose battery is BAT1. I am not in
-> > favor of adding an additional battery extension either. As a byproduct
-> > of making this series work on my device, I will take over the series
-> > and resolve all concerns from Sshiko (they crashed my kernel!) as well
-> > as refactoring the existing battery extension to make it scalable.
->=20
-> Hi Rong,
->=20
-> Thank you for testing this. Patch 1/2 says it only extends BAT0 because
-> that is the only battery name I could test, so it should not
-> attach to a battery named BAT1.
->=20
-> I'm fine with dropping the second extension and folding this into the
-> existing one as I mentioned in the cover letter.
->=20
-> Could you share the oops or dmesg from the crash? If your machine has
-> no battery named BAT0, my series should not have registered anything,
-> so I would like to understand what triggered it.
->=20
-> I'm happy for you to take it from here, as you have the BAT1 machine and
-> a plan for the refactor. This is my first series, so I'd also welcome
-> any pointers on what I should have done differently. I can test your
-> version on my 82KU which has a single battery named BAT0 and review it
-> if that helps. The GSBI details from my series (temperature offset, date
-> decoding, buffer length) should carry over.
->=20
-> If you reuse my code, could you credit me with a Co-developed-by tag
-> (or keep me as the author of the patches you build on)?
+Add the Acer Predator PHN16-73 to the DMI table for the battery health mode
+to work without the force module parameter.
 
-I will retain your authorship of the two patches with my Co-developed-by.
-Refactor patches will be under my authorship.
+Tested on a PHN16-73 (BIOS V1.28): switching between Long_Life and
+Standard stops and resumes charging above 80% as expected.
 
-Thanks,
-Rong
+Signed-off-by: Kutluk Kağan Türkay <qaghan@proton.me>
+---
+ drivers/platform/x86/acer-wmi-battery.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/platform/x86/acer-wmi-battery.c b/drivers/platform/x86/acer-wmi-battery.c
+index f49e85a66..f74d516e2 100644
+--- a/drivers/platform/x86/acer-wmi-battery.c
++++ b/drivers/platform/x86/acer-wmi-battery.c
+@@ -381,6 +381,12 @@ static const struct dmi_system_id acer_wmi_battery_health_mode_table[] __initcon
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Predator PHN16-71"),
+ 		},
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Predator PHN16-73"),
++		},
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
+
+---
+base-commit: e3a6a03b2eae1417a60aaf995e16191c47390ac5
+change-id: 20261216-phn16-73-acer-wmi-battery-bf3c8195e9bf
+
+Best regards,
+--  
+Kutluk Kağan Türkay <qaghan@proton.me>
+
+
