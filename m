@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458806;
-	b=OzvIC8ERen7MSzD4TM5qWZefI2fcv+SYIbS2MdfkUXNv7DL6B7eN4Or1IEXmljxhhx1y
-	 Qr53WuErEAsOrPsAq5tYwe/M3qKlH9IZvmLQWtcXRtF7LNvTT2P9MTpXcpEFkmrfKfD5Z
-	 Ct+5tY9BkicFZJVvv3keN0csw8Oag9gOPeZuELkCuKu/WaIbFzupfszjKycntpwekYWUf
-	 yeM6AU7SQ55QzsSsnz9ixYHnwh3eoDolVfgQ+8fJFfB+Md7ZZUf9sCF3Tzk+x6cOqDw96
-	 4PSyleQDVX0LSApPWBvNbUqFSLIV2zjCFtlnXwivazENMkSfYbOpqKTDzp3ZWV26kOg==
+	t=1797458808;
+	b=nMdew+TS0cub6d2iMhvK7+5bXXKJA1Weh4UKmZONTL8Qt0iyZfzx4a8wjDgsnAlvDq1I
+	 pQVpBHJxZxb/TWN+xMPdamAIte6ghvpWe7lChufsZ+mFVvDsiT5ndHw4HDUF+ptbvh+BB
+	 7ihgttPew7gDsQ+d/pJjBdpWuQeOY7JRo3sEXfUoWNRq6zlsKsNy2JJmjo1ORzgbTLR0g
+	 gO3GWDD3fLJ66hNJ5av2IUG7WLvu2MYcUf3KmZEKkTdHWakUGFkHB+a6q4eYon2LPmAYU
+	 L7lrn9LLgz08P3KaUbFwSWwLmG9o6Mu1mPwEU5ponxE52hVUfUJDgVPj4Jw/6EgPCtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458808;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YDvZJXzMdPpVov7nDQia3fXokIt6Ui0zFGB8dHzgR4w=;
-	b=tzmcbFWZW9mcD4tCaOJEjURywA/335mBGaeTqdkY5Tg23iXEzL66F87sXd/n0zG/rLcr
-	 DFEm0+5D3XO2J/V7Y/5D0Rnye2XbeU9ajmfziY+mOPGaj/+Nxj5xn3rF3SDP/nopj8l+I
-	 /tZeGe0PAM3prlLwSe43Ywetyu/irSHcRthQOqE65+oW1qEYumCPJbGT/E2NX8fSs3bYF
-	 MyreDQEg0u51An0uzo7vvH4XGCA/uhahrbDliYOkFT3qGmaaapXvNaw87BebDGnB1STpk
-	 woOfy73q6fqSW1ESjnbrm7bIIsnJq3k2aOA0aE4gX4wo+ECnIwVgtnmiZzU4zoffUFg==
+	bh=veSF2HVFnfVQvqCdLC84/XC03a9nwbSQ6tmweh/bQc0=;
+	b=XZq5TZY8CFH8atHqGkegJYp6QngK6/6CW7uY5P1n6bVE3QVJ0YTtReoC+8b83EAbNyRa
+	 URYaQtupmxixAVlU2xTUOlLY+vlaLIHlIPposcjrHFVsKBjLLrYcsVdUUMsNW5RTuIGEp
+	 UooNXts/+NX4Z/Kb0s630sq1+ubFP2HZQYF09vb8IRftYaeZmXQzQVwC5axXEWfFKyFqD
+	 mUrocBnP0qSGNa9GYp+tk5zpHvvRTVDUJRTZGUhZnuc0Eljx8nwH40KHgbfcvJopDTJ+9
+	 SMzEyc/JeKg8MAzYbHvcAKv6k37jP9IBZxPWA3hY3udW/obL3YvIJ+5PTVfo+hQF9Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="WR/FLIOB";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T6oFdx5U;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E4F606A68F;
-	Wed, 16 Dec 2026 22:06:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72E4F606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E7560A261A;
+	Wed, 16 Dec 2026 22:06:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27E7560A261A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WR/FLIOB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T6oFdx5U
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797458807; x=1828994807;
+  t=1797458808; x=1828994808;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=YDvZJXzMdPpVov7nDQia3fXokIt6Ui0zFGB8dHzgR4w=;
-  b=WR/FLIOBGV+Q9W9W5kQQRK/mmKYBfXz3uv9PaqsB7gGYf6fFvqmEZ4FQ
-   oXGlROHe3wlj6oECPzLN4Eqs+6dTCbCj55LvWHg0Y8V5Xof9+hg0gdOpv
-   HvOyM7EfJ4gthJW/z9p8DiQXSuf+/Jb0M/vc1UfgY/H9vI3/sLvdnS7iL
-   /qjBab/H+Qd6LvwTmZcK8Cb/HmXj0t+gXXMtYjvPXBe0Jb6ym4ZECK6tK
-   MSzOxziJyPgtz7/6hP+yRgigTDEFb10p3n5W1ApV+OESLyKsd9UOEMMND
-   jVPTMb7Jd510grLWYAob/m2M//S+0utcSt27Z+VzetCwA11j3GVlcVDpU
-   w==;
-X-CSE-ConnectionGUID: W0dkFvUZQPedCZjxsUzOnw==
-X-CSE-MsgGUID: Oy6f2qJ0Q/WbvBgAfyHTaw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6576160"
+  bh=veSF2HVFnfVQvqCdLC84/XC03a9nwbSQ6tmweh/bQc0=;
+  b=T6oFdx5UMKi6KAvXLOTBMjj0tlXSIDR+GI7WPCu/7x5GhEJmKrUWuZK3
+   KsHl9yjlozZ3bcVj3muoT/CTBFTVmkBi8TmxeNxxk1hk6r3qEonYTEUa9
+   wc0s3oBE/zs6ZI88eUnasJNSVCQoe+J9Atjtt9msm3o9195LQaOt63/Vf
+   AAOoqO2S1BIeT6rPgpoEEemj7G2XoZVyaVwOormZ2ofR98vy1SbTp/kFS
+   Czn2QL/fkyqY28qzps0YOYqCOvtX+8cl+BrEyo6OBmzaw1tCMZGbDnIJp
+   VzZvLvso3OoWA40pHxmBIER54swWsy1BO23lgEKoYThXeEGvnOIDbS6vv
+   A==;
+X-CSE-ConnectionGUID: dFx4SoFOQ6uNnUSgzwPabw==
+X-CSE-MsgGUID: 3CncSk/qQhW/gNwDgsJy7A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6576166"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6576160"
+   d="scan'208";a="6576166"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 14:06:47 -0800
-X-CSE-ConnectionGUID: QclTlkhzQ0+7hGxZlwU9nA==
-X-CSE-MsgGUID: hresJ1QkQzycooupJesgtw==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 14:06:48 -0800
+X-CSE-ConnectionGUID: 5+vYiZFZSDugCexRhTxtIA==
+X-CSE-MsgGUID: 2SAE3VpVTXOA7iirL05UKQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17427174"
+   d="scan'208";a="17427186"
 Received: from debox1-desk4.jf.intel.com (HELO localhost) ([10.54.77.98])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 14:06:46 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 14:06:47 -0800
 From: "David E. Box" <david.e.box@linux.intel.com>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	platform-driver-x86@vger.kernel.org
 Cc: "David E. Box" <david.e.box@linux.intel.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 4/8] platform/x86/intel/vsec: Validate discovery table bounds against the BAR
-Date: Wed, 16 Dec 2026 14:06:36 -0800
-Message-ID: <95885f8ac26caa41b3a9c2ae670dbcd1d6b6cf92.1797457966.git.david.e.box@linux.intel.com>
+Subject: [PATCH v2 7/8] platform/x86/intel/pmt: Validate telemetry regions against the BAR
+Date: Wed, 16 Dec 2026 14:06:39 -0800
+Message-ID: <d0dac5325e48177295220785476695a182aa941b.1797457966.git.david.e.box@linux.intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797457966.git.david.e.box@linux.intel.com>
 References: <cover.1797457966.git.david.e.box@linux.intel.com>
@@ -84,159 +84,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-The DVSEC/VSEC table offset, entry size, and entry count are read from
-device configuration space, but the resulting resource ranges were never
-checked against the BAR they claim to reside in. A device reporting a
-large offset could produce resources outside its BAR, pointing at unmapped
-physical address gaps or MMIO belonging to other devices.
+pmt_resolve_access_pci() computes the base address of a telemetry or
+crashlog region from the base offset and BAR index in the device's
+discovery header, and the region size also comes from the device. The
+resulting range is ioremapped by intel_pmt_dev_register() and can be
+mmapped by userspace through sysfs, but it is never checked against the
+BAR it claims to be in. A malicious or broken device can therefore
+direct the driver at MMIO outside its BAR. For ACCESS_BARID the BAR
+index is three bits, so it may also select BAR 6 or 7, which are not
+standard BARs.
 
-Additionally, INTEL_DVSEC_TABLE_BAR() masks the table register to three
-bits, so tbir may be 6 or 7 even though only BARs 0-5 are valid. Those
-values silently selected the ROM BAR or a bridge resource.
+Check the region against its BAR before it is mapped: the BAR holding the
+discovery table for ACCESS_LOCAL, or the BAR named in the header for
+ACCESS_BARID.
 
-Reject headers whose tbir (bar index) is out of range or whose BAR is not a
-populated memory BAR, and any discovery table resource that does not fit
-within that BAR. These rejections cause the capability to not be
-registered, so log them as warnings.
-
-Apply the table offset shift quirk before the header is validated so the
-checks see the final header.
-
-Fixes: a3c8f906ed5f ("platform/x86/intel: Move intel_pmt from MFD to Auxili=
-ary Bus")
+Fixes: e2729113ce66 ("platform/x86: Intel PMT class driver")
 Signed-off-by: David E. Box <david.e.box@linux.intel.com>
 ---
-V2 changes:
-  - Split from v1 patch 4. This patch keeps the vsec validation. Recording
-    the discovery BAR and exporting the helper for the PMT drivers moved to
-    the next patch.
-  - Check the discovery tables against the BAR found while validating the
-    header instead of through the exported helper, and no longer move the
-    intel_vsec_dev->dev assignment.
-  - Use pci_resource_is_mem() to check the BAR type. The resource type
-    is a field, not a flag bit (Ilpo).
-  - Rename intel_vsec_check_table_bar() to intel_vsec_get_table_bar() and
-    document that it returns no BAR, and success, for tables that are not
-    BAR relative.
+V2 - No changes
 
- drivers/platform/x86/intel/vsec.c | 64 +++++++++++++++++++++++++++++--
- 1 file changed, 60 insertions(+), 4 deletions(-)
+ drivers/platform/x86/intel/pmt/class.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/drivers/platform/x86/intel/vsec.c b/drivers/platform/x86/intel=
-/vsec.c
-index 85c458aadcd4..d05abe8a5a9b 100644
---- a/drivers/platform/x86/intel/vsec.c
-+++ b/drivers/platform/x86/intel/vsec.c
-@@ -104,6 +104,50 @@ static bool intel_vsec_supported(u16 id, unsigned long=
- caps)
- 	}
- }
-=20
-+/* Return the resource of a populated memory BAR, or NULL if there is none=
+diff --git a/drivers/platform/x86/intel/pmt/class.c b/drivers/platform/x86/=
+intel/pmt/class.c
+index 2b11c4012f6a..8f87f8db3966 100644
+--- a/drivers/platform/x86/intel/pmt/class.c
++++ b/drivers/platform/x86/intel/pmt/class.c
+@@ -214,6 +214,10 @@ static int pmt_resolve_access_pci(struct intel_pmt_ent=
+ry *entry,
+ 	struct device *dev =3D &ivdev->auxdev.dev;
+ 	struct intel_pmt_header *header =3D &entry->header;
+ 	struct resource *disc_res;
++	struct resource res;
++	/* BAR the region lives in, the discovery BAR unless the device names one=
  */
-+static const struct resource *intel_vsec_mem_bar(struct pci_dev *pdev,
-+						 unsigned int bar)
-+{
-+	if (bar >=3D PCI_STD_NUM_BARS)
-+		return NULL;
-+
-+	if (!pci_resource_is_mem(pdev, bar))
-+		return NULL;
-+
-+	return pci_resource_n(pdev, bar);
-+}
-+
-+/*
-+ * For DVSEC/VSEC discovery the table location is read from device config
-+ * space. If the tables are BAR relative, check that they name a valid mem=
-ory
-+ * BAR and return it in @bar_res. Tables that are not BAR relative (ACPI
-+ * discovery, a supplied base address, or a non-PCI device) have no BAR to=
- be
-+ * checked against; for them @bar_res is set to NULL and 0 is returned.
-+ *
-+ * Return: 0 on success, with @bar_res set as above. -EINVAL if the tables=
- are
-+ * BAR relative but the BAR is not a valid memory BAR.
-+ */
-+static int intel_vsec_get_table_bar(struct device *dev,
-+				    const struct intel_vsec_header *header,
-+				    const struct intel_vsec_platform_info *info,
-+				    const struct resource **bar_res)
-+{
-+	*bar_res =3D NULL;
-+
-+	/* Not BAR relative: ACPI tables come from _DSD, or a base was supplied */
-+	if (info->src =3D=3D INTEL_VSEC_DISC_ACPI || info->base_addr || !dev_is_p=
-ci(dev))
-+		return 0;
-+
-+	*bar_res =3D intel_vsec_mem_bar(to_pci_dev(dev), header->tbir);
-+	if (!*bar_res) {
-+		dev_warn(dev, "BAR %u is not a valid memory BAR for header id %d\n",
-+			 header->tbir, header->id);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
- static void intel_vsec_remove_aux(void *data)
- {
- 	auxiliary_device_delete(data);
-@@ -297,7 +341,8 @@ static int intel_vsec_add_dev(struct device *dev, struc=
-t intel_vsec_header *head
- 	struct resource *tmp;
- 	struct device *parent;
- 	unsigned long quirks =3D info->quirks;
--	int i;
-+	const struct resource *bar_res;
-+	int i, ret;
++	unsigned int bar =3D ivdev->tbir;
++	int ret;
+ 	u8 bir;
 =20
- 	if (info->parent)
- 		parent =3D info->parent;
-@@ -317,6 +362,13 @@ static int intel_vsec_add_dev(struct device *dev, stru=
-ct intel_vsec_header *head
+ 	/*
+@@ -258,6 +262,7 @@ static int pmt_resolve_access_pci(struct intel_pmt_entr=
+y *entry,
+ 				   (disc_res->start <=3D pci_resource_end(pci_dev, i))) {
+ 					entry->base_addr =3D pci_resource_start(pci_dev, i) +
+ 							   header->base_offset;
++					bar =3D i;
+ 					break;
+ 				}
+ 			if (!entry->base_addr)
+@@ -280,6 +285,7 @@ static int pmt_resolve_access_pci(struct intel_pmt_entr=
+y *entry,
+ 		 */
+ 		entry->base_addr =3D pci_resource_start(pci_dev, bir) +
+ 				   GET_ADDRESS(header->base_offset);
++		bar =3D bir;
+ 		break;
+ 	default:
+ 		dev_err(dev, "Unsupported access type %d\n",
+@@ -287,6 +293,20 @@ static int pmt_resolve_access_pci(struct intel_pmt_ent=
+ry *entry,
  		return -EINVAL;
  	}
 =20
-+	if (quirks & VSEC_QUIRK_TABLE_SHIFT)
-+		header->offset >>=3D TABLE_OFFSET_SHIFT;
++	/*
++	 * The base offset and size come from the device. Make sure the region
++	 * lies within the BAR it claims to be in before it is mapped.
++	 */
++	if (header->size) {
++		res =3D DEFINE_RES_MEM(entry->base_addr, header->size);
 +
-+	ret =3D intel_vsec_get_table_bar(dev, header, info, &bar_res);
-+	if (ret)
-+		return ret;
-+
- 	intel_vsec_dev =3D kzalloc_flex(*intel_vsec_dev, resource, header->num_en=
-tries);
- 	if (!intel_vsec_dev)
- 		return -ENOMEM;
-@@ -324,9 +376,6 @@ static int intel_vsec_add_dev(struct device *dev, struc=
-t intel_vsec_header *head
- 	intel_vsec_dev->num_resources =3D header->num_entries;
- 	res =3D intel_vsec_dev->resource;
-=20
--	if (quirks & VSEC_QUIRK_TABLE_SHIFT)
--		header->offset >>=3D TABLE_OFFSET_SHIFT;
--
- 	/*
- 	 * The DVSEC/VSEC contains the starting offset and count for a block of
- 	 * discovery tables. Create a resource array of these tables to the
-@@ -344,6 +393,13 @@ static int intel_vsec_add_dev(struct device *dev, stru=
-ct intel_vsec_header *head
- 		tmp->end =3D tmp->start + (header->entry_size * sizeof(u32)) - 1;
- 		tmp->flags =3D IORESOURCE_MEM;
-=20
-+		/* bar_res is NULL when the tables are not BAR relative */
-+		if (bar_res && !resource_contains(bar_res, tmp)) {
-+			dev_warn(dev, "Discovery table %d for header id %d exceeds BAR %u\n",
-+				 i, header->id, header->tbir);
-+			return -EINVAL;
++		ret =3D intel_vsec_check_bar_resource(ivdev, bar, &res);
++		if (ret) {
++			dev_err(dev, "Region %pR is outside of its BAR\n", &res);
++			return ret;
 +		}
++	}
 +
- 		/* Check resource is not in use */
- 		if (!request_mem_region(tmp->start, resource_size(tmp), ""))
- 			return -EBUSY;
+ 	return 0;
+ }
+=20
+@@ -574,3 +594,4 @@ module_exit(pmt_class_exit);
+ MODULE_AUTHOR("Alexander Duyck <alexander.h.duyck@linux.intel.com>");
+ MODULE_DESCRIPTION("Intel PMT Class driver");
+ MODULE_LICENSE("GPL v2");
++MODULE_IMPORT_NS("INTEL_VSEC");
 --=20
 2.53.0
 
