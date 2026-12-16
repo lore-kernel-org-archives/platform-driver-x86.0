@@ -1,64 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433106;
-	b=mrqKFWNi/fXFfYt5Rq3Ghox83kL+rI4cQrAG9POHOaLrSiEtJ81vKaBQC9w3RBevkZ7U
-	 T49nxv3g/6xXynBCHTR81bWvIvYXmE/HKWrOy0/JvDecRaFMKYiBYpmKLOVt+WP/Cwj05
-	 1j4yOcvGTFyq3tZnICnWz59beayeE3HIPnpMlPPXF5B55G+V6r4wmdwYzTXUbIqbl+Dsp
-	 oCF8/VxkdI9adLe21KrtzIU44FV343CCZyCT1BRp7xiUPWMmoamnTBDYTlUEZgaEVd52w
-	 rYoKmFxAYRjrvnEQdMMAa9CGdpBZrqgLFRwsiWbun60aRQobRzGkBqwP8vELAaKOBLw==
+	t=1797433779;
+	b=Z/+u/vpua32oQIkIaPPxtaPGjXAAh7rlXKrKb0MPehSKKyjt4PlOJgzB67JqF/4zZD8K
+	 lcJiLmJCnkw5UkYzWBFUuURtaM3o0wKkzUi7Qa1k6zSXcl5H08Ct4mRANxwrSG2syxFL1
+	 eRYwDF4XLpqzYM8Gcgs7ZWqchi9aMTcHdmarnqETFa/OmxnAIgTYeSjkJ4TKPtY6ZW4Vj
+	 NDjOuUVgsDSm20zzLv03bk7bO0MNyRrpqQZsceHbFmsaTP76ioPOghyaMzOe9ClmBjFc6
+	 s64kLFNJ26gpr4z+QcjFY+pYUF19s3RGoAe388jQek+hUiM5Fo4QR3Z/39TmiTO4BGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433106;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZCKT01sQTWZu0fKcV96QEX/wAJUy19tgZu2w2CSgt+A=;
-	b=iPwxDF0fWI/I+bbioAOu/QpRPOWjw3BIRtYV3/7KKccOkI47+nkge/smGxcj7Hh0ViHs
-	 Zh10q6P9/bndCfUqzDilMq4+2slPuxB+3eygsB8REqOR1PkvBYtUstp9TLJPeaFyzMk3L
-	 wZjj7Vc+CD1fusAPObLRBXPzfnY987O8Z2Tg9JaRcyCUtFkewDK2iyNrVwNzEF3jRJYnP
-	 RDkV3LHm2B1rfgtX8BM84G1cRN9rYERNPwMZxgpgC3ibQaUlJN9n8HQStRuqzuzDmrfPU
-	 Ww3HnSrY0aQCfqkflUScl3+RQWh3EACrnREpBYGZXlojvZKfx19zpUeR2fjVvmkuGBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433779;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=xDlRh7yP6u6A1FDAgtOjci51A9aZFuZ7PQzIcUAPCm0=;
+	b=MIjjltEvkMr5H3bKn6Z/mpi+4qWOGa9Xw/NdzpVRBUFWri2XbT2yVG2WXrU1hnDmoAL7
+	 B+NhyqKiIlNnnhQ8ADe0/x8ikpO9tgveoimpoPfZi8pCGukhfYG2DmSiwqbstarglDgzG
+	 u0WAfhrLSwZuqEGJN84QoyyRlmFb7hqW2HXiIKytedhw9RZuC8QFsYe+2OtGFzxbup4ig
+	 XHN160Qv36/i2OeKAPGcJAqIX5IzVlSY190w/0HbJYdkjNKuCtwYs5HD3cnY7cwURg/hH
+	 YPI7WXuZ45YFM/DS7OAlhWJbhleEFe2glAqCnQ/UM8OLsAT/9Nb4g3jtcVq+C8+zgKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zeuhhyph;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QDlNW94q;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C092C606A31D;
-	Wed, 16 Dec 2026 14:58:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90EB8606A320;
+	Wed, 16 Dec 2026 15:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90EB8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zeuhhyph
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C3E91F0156C;
-	Wed, 16 Dec 2026 14:58:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433106;
-	bh=ZCKT01sQTWZu0fKcV96QEX/wAJUy19tgZu2w2CSgt+A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZeuhhyphmIOhHkfGEksEsumpkCQIheSCzZTHiymPn/0bI/tlfibDo9y5sG+IQOtnY
-	 BBXl+plN867ZOJMOB189zkAE70JfIq+8dB5eAnqvwMKXr+upI53SJz/5/OildmgaaV
-	 IhRgtp7PMtzzF8TJ/64kYmQum/sCWI/sv69n52tvWDTBhQgp3ZGUZy3ijKVAxnk4gj
-	 wMB6A7NqIDBKIraqicTvi3iW6EV017gpOsOWwUlNQnlK93cD0nRXzkGgOsaKjJJsvG
-	 mk1Re0u2hhb7t5Z3gsNw6aATGTpb2AxlCewL4KDo37gU/M8cys89ClbaUehBK9k7nM
-	 fXFRyi+hgojUw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Muhammad Bilal <meatuni001@gmail.com>,
-	Rong Zhang <i@rong.moe>
-Subject: [PATCH v3 10/10] platform/x86: x86-android-tablets: Put local pinctrl on error in Lenovo codec init
-Date: Wed, 16 Dec 2026 14:55:52 +0000
-Message-ID: <20261216145656.2305738-11-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
-References: <20261216145656.2305738-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QDlNW94q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797433778; x=1828969778;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=3VHXCp7Cp8Rzy4kc7e72DbxYL7R0641ogiDarvHQEsI=;
+  b=QDlNW94qC6ZoSmEY7X+akpT76XtwGEQ8EbB8nhsO9ROjCZvGU6qlybN2
+   UELSggx8EPhgVgbX8i+fijR7qpumYfCPkg1l2tYUCGeb/0Z2c3QBkXvno
+   AW7+D9uMGX0flwplPdisaX1S4aslFs1osRrWYd2TmOcUhiV6yvq7hX4xK
+   Wl4OWLXjp0j9ke85gpPM0o4HA7qZxWbmHb2lA3UPwFfehj/dvWeJzgR+b
+   ViGKMbeiXA0z7aGOZtw0wUeTQwZdEkINYm/HKje26r3EXLmnt0WXaXnAZ
+   GyxCOx7/fOUysc7Fer/5RbgKN8VFuUdjeerxue9aDUz4IdJw6z/GeFf5V
+   Q==;
+X-CSE-ConnectionGUID: 0kgwIdcATCSfCUdj4c6nOA==
+X-CSE-MsgGUID: cGDNJTelSmK7xeLiMGndWg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="155046"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="155046"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 07:09:37 -0800
+X-CSE-ConnectionGUID: oR5Ne6VfQo6+9t5As3LLbg==
+X-CSE-MsgGUID: a5I4LkjNRCCQ/L5VUnU5pg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17427689"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 07:09:35 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
+ Slava Birin <slavabirin1@yandex.ru>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Anton Khirnov <anton@khirnov.net>
+In-Reply-To: <20261212-asus-wmi-fn-f-profile-v1-1-59460d9fc2c3@yandex.ru>
+References: <20261212-asus-wmi-fn-f-profile-v1-1-59460d9fc2c3@yandex.ru>
+Subject: Re: [PATCH] platform/asus: asus-wmi: Cycle platform profile on
+ Fn+F (0x9d)
+Message-Id: <179743377098.10648.5974770234516103790.b4-ty@b4>
+Date: Wed, 16 Dec 2026 17:09:30 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -68,49 +82,40 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-In lenovo_yoga_tab2_830_1050_init_codec(), if
-device_add_software_node() fails, the error path calls
-pinctrl_put(lenovo_yoga_tab2_830_1050_codec_pinctrl).  Because the
-global pointer has not been assigned yet, pinctrl_put() receives NULL
-and crashes while the local pinctrl handle is leaked.
+On Sat, 12 Dec 2026 00:19:32 +0100, Slava Birin wrote:
 
-Pass the local pinctrl variable to pinctrl_put() in the error path.
+> On the ASUS Vivobook 15 M1502YA, the Fn+F fan/performance hotkey emits
+> WMI event code 0x9d. Commit 3c75dc44ad11 ("platform/x86: asus-wmi: map
+> more keys on ExpertBook B9") mapped 0x9d to KEY_FN_F, so pressing it
+> only reports a key event without changing the platform profile.
+> 
+> Call platform_profile_cycle() on 0x9d when the system uses
+> ASUS_WMI_DEVID_THROTTLE_THERMAL_POLICY_VIVO, matching how asus-wmi
+> already intercepts 0x99 (KEY_PHONE) and 0xae (KEY_FN_F5; see
+> commit 601eb4c8e150 ("platform/x86: asus-wmi: Modify behaviour of Fn+F5
+> fan key")). Systems without Vivo thermal policy keep reporting
+> KEY_FN_F.
+> 
+> [...]
 
-Fixes: 0536b0372927 ("platform/x86: x86-android-tablets: convert wm1502 devices to GPIO references")
-Closes: https://sashiko.dev/#/bug/linux-f105b17a-3002-408b-a74e-e61ff2e3e8a0
-Cc: stable@vger.kernel.org
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
-Reviewed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-v2 => v3:
- - Fold Reviewed-by tags from Hans de Goede, Mario Limonciello, Muhammad Bilal, and Rong Zhang
- - Rebase onto latest linux-next
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+The list of commits applied:
+[1/1] platform/asus: asus-wmi: Cycle platform profile on Fn+F (0x9d)
+      commit: 14d4d49ed486d30fc4f54c22d04ec50f249d58e8
 
- drivers/platform/x86/x86-android-tablets/lenovo.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/platform/x86/x86-android-tablets/lenovo.c b/drivers/platform/x86/x86-android-tablets/lenovo.c
-index 52d96ae89078..e45188094f03 100644
---- a/drivers/platform/x86/x86-android-tablets/lenovo.c
-+++ b/drivers/platform/x86/x86-android-tablets/lenovo.c
-@@ -540,7 +540,7 @@ static int __init lenovo_yoga_tab2_830_1050_init_codec(void)
- 	return 0;
- 
- err_put_pinctrl:
--	pinctrl_put(lenovo_yoga_tab2_830_1050_codec_pinctrl);
-+	pinctrl_put(pinctrl);
- err_unregister_mappings:
- 	pinctrl_unregister_mappings(&lenovo_yoga_tab2_830_1050_codec_pinctrl_map);
- err_put_device:
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+--
+ i.
 
