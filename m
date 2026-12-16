@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797427677;
-	b=0a4qOZaiJIuCnwDWY1lWx6TzTO2stlkfnQIKbjKeie70y4WaGD2T6xgMuSixqng4jajx
-	 yzeOBKh4B/P1GV1HmHIkCTvZZbLTQh8hism533CgwJrgFTthKe31SQwXVYnLZf+ZLeORh
-	 ilr7VszIXxLkZq+TC9STCsM6oLQSgonV/Ml3UlCppIv7WzMEbFtE0FWE8EpRH2WJlT0b1
-	 LpaCSJ2tfbre2WKcvvSLcrznv8GP7PkJ0Txn/+8csBhIWl7YLRJl81B3lng9oDUFfyVAT
-	 RjTkXjQuhApKR3lizAAp4dP4yYpSYNv4OzewJ6xtCz3BGK4eRKv7Poq37PZQitXd1cg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427677;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=O09/a1+t8muKgUK2H8kxbk4maUgbq8/6I3rQNNKAndI=;
-	b=36Ucvc9ImxuRBc9Az2U5j1/eO07X94MppsmvDT7vnhqZKpegTIkpvf05W3mmIdGrjE1Q
-	 9ljgDYoiE1gOsu8/kKOj2BtHjnyQy/NWEPRXlT2+lYeMFeNSZI+lI94AENUHZ3jpBnPSN
-	 g3Cn1uX7u9db0ZA64prYleWbRDhoiWK6uhv1H0zXPoYC2/HMNpX9Xx7gDQsYG1dgkZh8F
-	 xMMpwZz5jAwkODgZn9ABWJWw3w73Pxn50MrvAR6h2M6DW6b3OU441Y/fu+YkrvGdbF08H
-	 8p5fbP2cFBnT3+qnlzfAUkEZu6hmm6hK6tu073UWw4gg5U4crWoK9ckXLdACFuu/REQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjEfGnhK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797428498;
+	b=T69xIOer+xj6obXx79/a5qfzmcjAudZgbM34iPi7TODIlBwTuY77k2pmQST7W8z/QDfL
+	 s7jBixgbCdibIe2v/QAgVvb5GNoX2LMUSkGWYPHExmU490BWKzyPTSdhOVv9fmZcJLxh+
+	 ESLgBh7WU5eFg1ACETYs4oepzxmfj2+tK6X6ZdMHtbk0yAsiuPVaXLwR/Zy+B/qcdpgNx
+	 KPtWlvnOimABILSgtpr4erElBhlINubOYew/ZNYooOfe3sNjd6VD0h7jt+k8ihheLXCTK
+	 OIYpafFMsvZUuPu6+4DAxMoDtiZJKQIZtYXwj+aMkSnWvTjX8WczEQnmJzv7OyceIZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428498;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=GjUVaNzihtJhhQIupwwANspJNIJEJcNp9RQVpx4sRVU=;
+	b=TdKmSQ/XGBcW26XQ53Bl1X5wSRK1Kd2uNdYRe3tXiStxDHAXpFon+kGGjtyvws5ne7NK
+	 2xDIXxOY+SA2AGKyKsiFnDfVaiJLCvRNZveCof/25wBoy42P8Q6VdVU9dGaJ0NBi0y2Gp
+	 oGiY7uy7nsko5QG4iYLB6AU28lIa2akoQ5yFy1sLmUP908XSWz47HpOElrOxfJUDjjsvs
+	 1i91rKlCjM9lkAcIfw3Li4pAnyDkQ64at/dgsS+JiMqPkR+JCLXJLgj6Gv3gE5S3Z9BlJ
+	 9CSSjiWYLJ/Ph3Hilr95DdMiI2dZishTsIIfPT3RPiwTmDs7tAoCf/oUu1W80Nz2CMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="G/v9USgX";
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B7E4606A31D;
-	Wed, 16 Dec 2026 13:27:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A87CD606A31D;
+	Wed, 16 Dec 2026 13:41:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A87CD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjEfGnhK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797427676;
-	b=f53L7HRC4R316qessZkRwgNeQ5IDiGClz+cyRp8dIRagkSFKiyPgLlRC5ugh/Nbc2+pq
-	 OxZDIZf7U205UQm4DTbuicEq4nTstkRj1hCsjqyzAqlHUPJ1VI5tcX84QK+Y0MGTo+2lY
-	 VFd2wJiG+x4D8JN8tXBuHlRRNyF40z6mYYX6Q3rb2PTKsreaYw2ENaT+ib4Q8SXwqWFIH
-	 rRzy0uByX/hIFek/SSWS70mMhN+5emrDS7WKfGiaKR8CCWhIRCuwBpzbuAgRDwHGzmwfX
-	 3ufrlQdYn4E6A/pu+00NeQtxcTllnuQa8TmuZ3JIVfk2xOo4aqUsfz6fThSEB7hfoow==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797427676;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=O09/a1+t8muKgUK2H8kxbk4maUgbq8/6I3rQNNKAndI=;
-	b=tsE4PG0CkpNTI+QmtI0gG5cxfzd0RCFTiPPz7Mvpg/IfDuNLvivrPzYCIjU2mJ6uCIKA
-	 s1nWHxUvpaaaCBuvEMX7IrBr/qPOIIo4u71mRZZRGJvTjYwRjMVkxnucWJIURFDcpig5a
-	 gc+8Ho69ssUqFSaNw2K/dlCnUE9SDBi3qHv3n0zIRENpL5R5uZMEekE8AHNloIM8ZkrOs
-	 NcYU2Aay35HKBP7UPAfdJJB7QpzWSkIBlLjkrtaNhewpeexwbZ/Ihke1w1+YNZ2bIzkV0
-	 XGNgc+MNnrhWV/+q+LkYnCg/3w3IW92eAJowdzTH+iyRe823wSeUtEYp6lsxmZpx3xA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 213431F00936;
-	Wed, 16 Dec 2026 13:27:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797427676;
-	bh=O09/a1+t8muKgUK2H8kxbk4maUgbq8/6I3rQNNKAndI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=OjEfGnhKpTwXsN92SCGto+E9YUxqbDyjwPrUnDY9D4TL+M9SX2DDL+qKGjrvqqOSO
-	 OMZGchwVaXvekUXERefz60xs4P6gH3Mkel2onClW9HnVMmlCkoFkzxfehXaoKC/FEs
-	 k4N5Px45vBQXd3UW/nTHyAjMf4M7D2bHzTER1cA0Em3/mcHQMpV9Cd39UJEhMUxABb
-	 ZcJw/6DcWEtGrVK/I5+B/G1m49OfkHnrVsVtTRJWK/9bzmQKiaZJcLyshDRCt2NJST
-	 CFsfuwZ/sViqTeO+y1EybsxeJygEJUY4FFpDoaiW4hAke1ZhyIsJJ31H32lbrv5NfP
-	 bEPcSGxfd+Grg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 78A36546F6;
-	Wed, 16 Dec 2026 13:27:55 +0000 (UTC)
-From: Ziqiang Xia via B4 Relay <devnull+xiazq123666.gmail.com@kernel.org>
-Subject: [PATCH v5 0/2] platform/x86: Add Emdoor Intel EWMI platform driver
-Date: Wed, 16 Dec 2026 05:27:53 -0800
-Message-Id: <20261216-emdoor-intel-wmi-rfc-v5-0-a1d558db9ee1@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G/v9USgX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797428497; x=1828964497;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=GjUVaNzihtJhhQIupwwANspJNIJEJcNp9RQVpx4sRVU=;
+  b=G/v9USgXHDLy0eFXi+HMHGnhHQptc5KAdjyb1HgKGnAUq5D9llhgainN
+   H77hGdtQv16I8ogyTc0OS//79GLalDsS7D08e8q08sJ0I1wo2AlweJvLN
+   eqleKd2fbS1OF1luoHygHZ44j3nCueSx8OuMwXBn5IqEpzhnrYa7STYWt
+   iW3IBU/AksW0CRDsJPNrCsMsBWtTRU6e5TYJgTRT92GHtlVvSTZZAicBE
+   bE9yszUWwRD28YAWGysF8oz0NuKcUBh0ZVx7eONJNEZMCXt6/Zk8alFx6
+   ms5oPaWZqaa9JLfC6ZeSQDfZQ3wEaYlzP/O+iDaK8h2URnZmvQng/V2N5
+   g==;
+X-CSE-ConnectionGUID: mvDM312GRIq36VEqxmKUMQ==
+X-CSE-MsgGUID: gjhZKHPHRdePj7aJBgf3nA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6447428"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6447428"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:41:35 -0800
+X-CSE-ConnectionGUID: JWAvcq0oRQSpajGdJ8p51w==
+X-CSE-MsgGUID: dKNXR4l8TCyncHDb9E8UBg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17258103"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:41:32 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Wed, 16 Dec 2026 15:41:28 +0200 (EET)
+To: Denis Yakovlev <denis@mfthesun.ru>
+cc: Hans de Goede <hansg@kernel.org>, Ayman Bagabas <ayman.bagabas@gmail.com>, 
+    Guenter Roeck <linux@roeck-us.net>, 
+    Fuwei Xie <12313607@mail.sustech.edu.cn>, 
+    Nikita Dubrovskih <testname142@gmail.com>, 
+    platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>, Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: Re: [PATCH v9 3/5] platform/x86: huawei-wmi: add keyboard backlight
+ LED and timeout
+In-Reply-To: <20261216053053.22756-4-denis@mfthesun.ru>
+Message-ID: <7380b443-374f-1f5e-978c-cfe0dfd00e2b@linux.intel.com>
+References: <20261216053053.22756-1-denis@mfthesun.ru> <20261216053053.22756-4-denis@mfthesun.ru>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,147 +83,382 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XNzU7DMBAE4FepfMbI3nVsmRPvgTj4Z90aNUllh
- 7SoyrvjlAOlUsRxpJlvrqxSyVTZy+7KCs255nFooXvasXBww554ji0zEKCllMipj+NYeB4mOvJ
- zn3lJgYM02KHwGJNmbXoqlPLlxr69/+T66T8oTKu1Ng65TmP5uv3Ocu39czFLLng0hkIC1Bb96
- 753+fgcxp6tFzPcIbCFQEMwKSdQ2C4BPSJ4j+gNBBtiYvLeiCSUs4+I+kVAqg1ENQRAON1ZYyH
- 9QZZl+QYIkrPmmQEAAA==
-X-Change-ID: 20261113-emdoor-intel-wmi-rfc-2173530b3df6
-To: Armin Wolf <W_Armin@gmx.de>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Guenter Roeck <linux@roeck-us.net>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-hwmon@vger.kernel.org, Ziqiang Xia <xiazq123666@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797427674; l=6187;
- i=xiazq123666@gmail.com; s=20261113; h=from:subject:message-id;
- bh=cAbSn2X9aIHKXIp0Bs39PlMUxVMIZyrjpoBUVEMvJcw=;
- b=TGJ8YlhZDl+5MMayzX1IKygvx3fUSXV2A+wjBNldukPu5fAvkUTy5to2n63Jvf4H6oJJ3fU9x
- 5sJFHEdoO6DCTfuDdN73y8TClt/BxjcKMhULcsn3+aVeoI8ANdOgG+X
-X-Developer-Key: i=xiazq123666@gmail.com; a=ed25519;
- pk=mrJQOUoyemvqamFAwqXZF59Z8eZnI11ZI+BEtDNxq7Q=
-X-Endpoint-Received: by B4 Relay for xiazq123666@gmail.com/20261113 with
- auth_id=1513
-X-Original-From: Ziqiang Xia <xiazq123666@gmail.com>
-Reply-To: xiazq123666@gmail.com
+Content-Type: text/plain; charset=US-ASCII
 
-This series adds a pure-WMI Linux platform driver for the Intel EWMI
-(\_SB.EWMI) interface found on Emdoor-based Intel laptops, verified on
-the MECHREVO Wujie 14 2026 (WUJIE Series-Lark4-LNL, Intel Core Ultra 5
-226V Lunar Lake, BIOS EM_LNL326_V1.0.19).
+On Wed, 16 Dec 2026, Denis Yakovlev wrote:
 
-In response to review feedback on RFC v1 regarding direct EC register
-access, v2 removes every ec_read() call and every board/BIOS-specific EC
-offset so the driver operates strictly through standard ACPI WMI methods
-(WMCD and _WED(0xD0)) using wmi_driver / wmidev_invoke_method(), gated
-by WMI GUID and WMCD GVER protocol version 1.0.1.0:
-- Dual fan tachometers (fan1_input, fan2_input) via hwmon (WMCD GFNS)
-- Platform profile (balanced / performance) via WMCD GPFM / SPFM,
-  synced with Fn+X hardware profile-switch events
-- Read-only touchpad_enabled sysfs attribute via WMCD GTPS (0x03/0x07)
-- Sparse keymap input reporting for _WED(0xD0) hotkey events
+> From: Denis Yakovlev <mfthesun@vivaldi.net>
+> 
+> HONOR MagicBook laptops such as the MagicBook Pro 16 (2024, DRA-XX)
+> control keyboard backlight via the HWMI methods \GKBM (0x1306), \SKBM
+> (0x1406), \GKBT (0x1206) and \SKBT (0x1106), and emit WMI events
+> 0x2b1-0x2b4 when Fn+Space cycles modes (off, low, high, auto).
+> 
+> Register a platform::kbd_backlight LED class device with max_brightness=2
+> (0=off, 1=low, 2=high) using LED_BRIGHT_HW_CHANGED when \GKBM/\SKBM
+> are present and report a known mode, and expose stop_timeout when
+> \GKBT/\SKBT are present.
+> 
+> The driver has no PM callbacks and leaves the EC state untouched during
+> suspend/resume. The firmware preserves raw modes, including AUTO, across
+> s2idle. The stop_timeout ABI accepts decimal values with s/m/h suffixes
+> and reads back in seconds with an s suffix.
+> 
+> Tested on HONOR MagicBook Pro 16 DRA-XX, including HIGH, OFF and AUTO
+> across suspend/resume.
+> 
+> Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+> ---
+>  .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
+>  drivers/platform/x86/huawei-wmi.c             | 242 ++++++++++++++++++
+>  2 files changed, 254 insertions(+)
+>  create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+> new file mode 100644
+> index 000000000..dfeb0d53d
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+> @@ -0,0 +1,12 @@
+> +What:		/sys/class/leds/platform::kbd_backlight/stop_timeout
+> +Date:		December 2026
+> +KernelVersion:	7.5
+> +Contact:	platform-driver-x86@vger.kernel.org
+> +Description:
+> +		Read/write keyboard backlight auto-off timeout, provided by
+> +		the huawei-wmi driver. Accepted values are 0..65535 seconds,
+> +		with an optional suffix: 's' (seconds), 'm' (minutes), or
+> +		'h' (hours). Values are parsed in decimal.
+> +		Writing 0 or 0s disables automatic turn-off. Reading returns
+> +		the timeout in seconds followed by 's' (for example, "30s").
+> +		Exposed only when the ACPI \GKBT and \SKBT methods are present.
+> diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+> index 91261dad5..bb01eabcf 100644
+> --- a/drivers/platform/x86/huawei-wmi.c
+> +++ b/drivers/platform/x86/huawei-wmi.c
+> @@ -6,6 +6,7 @@
+>   */
+>  
+>  #include <linux/acpi.h>
+> +#include <linux/array_size.h>
+>  #include <linux/cleanup.h>
+>  #include <linux/debugfs.h>
+>  #include <linux/delay.h>
+> @@ -13,11 +14,15 @@
+>  #include <linux/input.h>
+>  #include <linux/input/sparse-keymap.h>
+>  #include <linux/leds.h>
+> +#include <linux/limits.h>
+>  #include <linux/module.h>
+>  #include <linux/mutex.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/power_supply.h>
+> +#include <linux/sprintf.h>
+> +#include <linux/string.h>
+>  #include <linux/sysfs.h>
+> +#include <linux/unaligned.h>
+>  #include <linux/wmi.h>
+>  #include <acpi/battery.h>
+>  
+> @@ -39,8 +44,17 @@ enum {
+>  	FN_LOCK_GET			= 0x00000604, /* \GFRS */
+>  	FN_LOCK_SET			= 0x00000704, /* \SFRS */
+>  	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
+> +	KBDLIGHT_TIMEOUT_SET		= 0x00001106, /* \SKBT */
+> +	KBDLIGHT_TIMEOUT_GET		= 0x00001206, /* \GKBT */
+> +	KBDLIGHT_MODE_GET		= 0x00001306, /* \GKBM */
+> +	KBDLIGHT_MODE_SET		= 0x00001406, /* \SKBM */
+>  };
+>  
+> +#define HWMI_KBD_EVENT_FIRST	0x2b1
+> +#define HWMI_KBD_EVENT_LAST	0x2b4
+> +#define HWMI_KBD_VALUE_OFFSET	1
+> +#define HWMI_KBD_ARG_OFFSET	2
+> +
+>  union hwmi_arg {
+>  	u64 cmd;
+>  	u8 args[8];
+> @@ -65,6 +79,8 @@ struct huawei_wmi {
+>  
+>  	struct huawei_wmi_debug debug;
+>  	struct led_classdev cdev;
+> +	struct led_classdev kbd_cdev;
+> +	bool kbd_available;
+>  	struct device *dev;
+>  
+>  	struct mutex wmi_lock;
+> @@ -94,6 +110,11 @@ static const struct key_entry huawei_wmi_keymap[] = {
+>  	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
+>  	/* Touchpad disabled by the EC, see 0x283 */
+>  	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
+> +	/* Keyboard backlight mode changed by the EC (Fn+Space) */
+> +	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
+> +	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
+> +	{ KE_IGNORE, 0x2b3, { KEY_KBDILLUMTOGGLE } },
+> +	{ KE_IGNORE, 0x2b4, { KEY_KBDILLUMTOGGLE } },
+>  	// Ignore Ambient Light Sensoring
+>  	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
+>  	{ KE_END,	 0 }
+> @@ -311,6 +332,219 @@ static int huawei_wmi_micmute_led_set(struct led_classdev *led_cdev,
+>  	}
+>  }
+>  
+> +#define HWMI_KBD_MODE_OFF	0x02
+> +#define HWMI_KBD_MODE_LOW	0x03
+> +#define HWMI_KBD_MODE_HIGH	0x04
+> +#define HWMI_KBD_MODE_AUTO	0x10
+> +
+> +static int huawei_wmi_kbd_mode_to_brightness(u8 mode)
+> +{
+> +	switch (mode) {
+> +	case HWMI_KBD_MODE_OFF:
+> +		return 0;
+> +	case HWMI_KBD_MODE_LOW:
+> +	case HWMI_KBD_MODE_AUTO:
+> +		return 1;
+> +	case HWMI_KBD_MODE_HIGH:
+> +		return 2;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+> +
+> +static int huawei_wmi_kbd_mode_get(u8 *mode)
+> +{
+> +	u8 ret[0x100] = {};
 
-Notes on firmware quirks and dropped RFC v1 features:
-- Legacy WMAA-WMCB methods on this DSDT allocate an 8-byte Local0 inside
-  AML and define CreateField(Local0, 0x20, 0x3F, RES3), aborting with
-  AE_AML_BUFFER_LIMIT regardless of input buffer size; they are unused.
-- EC temperature sensors (TSR1..TSR4) are dropped because TSR2..TSR4 are
-  already exposed via int3403_thermal (SEN2..SEN4 under \_SB.IETM) and
-  CPU temperature is already covered by coretemp / x86_pkg_temp / TCPU.
-- fn_lock / win_lock (EC5D 20 ms mailbox race) and auto_power_on (WMCC
-  write-only with EC 0xF5 readback) are dropped so v2 has zero direct EC
-  access and zero per-BIOS DMI tables.
-- SPFM (0x03/0x0a) arms ZZTT/TIZZ before Notify(IETM, 0x88) and before
-  writing EC5F, so an EC scan during the notify can consume a stale EC5F
-  and return RTNC=0 without updating PPMD (or return RTNC=1). The driver
-  verifies WMCD 0x03/0x09 readback and reissues the absolute mode up to
-  3 times using pure WMI calls.
-- Sanitized ACPI tables (DSDT + SSDT1..SSDT28, Windows licensing table
-  omitted) and decoded ewmi.mof are available at:
-  https://gist.github.com/winddd666/8f739d1cab5beb503f606093ade10d65
+Not a full review, but there's a define for this magic value now.
 
-Signed-off-by: Ziqiang Xia <xiazq123666@gmail.com>
----
-Changes in v5:
-- ABI doc: use [-X] suffix after the WMI GUID so both default and
-  CONFIG_ACPI_WMI_LEGACY_DEVICE_NAMES sysfs paths are covered.
-- Move hotkey input device registration and sparse_keymap_report_event()
-  into ewmi_method after the 1.0.1.0 protocol version check so all
-  interfaces are consistently gated on the verified protocol version,
-  removing struct ewmi_event and ewmi_event_probe().
-- Link to v4: https://patch.msgid.link/20261214-emdoor-intel-wmi-rfc-v4-0-220a659792f9@gmail.com
+-- 
+ i.
 
-Changes in v4 (thanks to Ilpo Järvinen for the review):
-- Add explicit <linux/build_bug.h> include for static_assert().
-- Return -EIO instead of -EPROTO on unexpected firmware values in
-  touchpad_enabled_show() and ewmi_profile_get().
-- Return -EINVAL instead of -EOPNOTSUPP for out-of-range hwmon channels
-  in ewmi_hwmon_read() and ewmi_hwmon_read_string().
-- Deduplicate the profile readback check in ewmi_profile_set() with a
-  bounded loop (EWMI_PROFILE_READBACKS).
-- Move devm_work_autocancel() after devm_platform_profile_register() in
-  ewmi_method_probe() to avoid a teardown use-after-free.
-- Rename struct ewmi_event *priv to ev in ewmi_event_probe() and
-  ewmi_event_notify() to differentiate it from struct ewmi_method *priv.
-- Link to v3: https://patch.msgid.link/20261126-emdoor-intel-wmi-rfc-v3-0-7dfbb70f04a9@gmail.com
-
-Changes in v3 (thanks to Ilpo Järvinen for the detailed review):
-- ABI doc: update KernelVersion from 7.4 to 7.5.
-- Replace EWMI_FAN_COUNT with ARRAY_SIZE(ewmi_fan_labels) and add explicit
-  headers (<linux/array_size.h>, <linux/dev_printk.h>,
-  <linux/devm-helpers.h>, <linux/stddef.h>).
-- Use __free(kfree) with in-place declaration for the WMCD reply buffer.
-- Replace magic numbers (WMCD groups/commands, profile modes, event codes)
-  with named defines.
-- Switch mutex_init() to devm_mutex_init() and INIT_WORK() to
-  devm_work_autocancel() with proper error handling.
-- Move version-query error handling inside scoped_guard(mutex, ...).
-- Use 1-based retry counter in ewmi_profile_set() to drop + 1 adjustments,
-  align ewmi_hwmon_read_string() early-return flow with ewmi_hwmon_read(),
-  relocate the profile skip comment, and add blank lines / braces for
-  multiline blocks.
-- Populate semantic keycodes (KEY_RESERVED, KEY_KBDILLUMTOGGLE, KEY_FN_ESC)
-  on KE_IGNORE entries in ewmi_keymap[].
-- Link to v2: https://patch.msgid.link/20261123-emdoor-intel-wmi-rfc-v2-0-3f4a03095f2e@gmail.com
-
-Changes in v2:
-- Drop RFC prefix.
-- Remove all direct ec_read() calls, ACPI_EC dependency, and per-BIOS
-  DMI/EC offset tables (drop temp_regs, fn_lock, win_lock, and
-  auto_power_on / WMCC driver).
-- Keep the driver strictly pure WMI (WMCD + _WED(0xD0)) using WMI GUID
-  matching and WMCD GVER (1.0.1.0) protocol version validation.
-- Update ABI documentation, Kconfig, and commit descriptions accordingly.
-- Link to v1: https://patch.msgid.link/20261113-emdoor-intel-wmi-rfc-v1-0-d77ecf23693b@gmail.com
-
-To: Armin Wolf <W_Armin@gmx.de>
-To: Ziqiang Xia <xiazq123666@gmail.com>
-To: Hans de Goede <hansg@kernel.org>
-To: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-hwmon@vger.kernel.org
-
----
-Ziqiang Xia (2):
-      Documentation: ABI: testing: Add emdoor-intel-wmi sysfs ABI
-      platform/x86: Add Emdoor Intel EWMI platform driver
-
- .../ABI/testing/sysfs-bus-wmi-devices-emdoor-ewmi  |   7 +
- MAINTAINERS                                        |   7 +
- drivers/platform/x86/Kconfig                       |  16 +
- drivers/platform/x86/Makefile                      |   1 +
- drivers/platform/x86/emdoor-intel-wmi.c            | 549 +++++++++++++++++++++
- 5 files changed, 580 insertions(+)
----
-base-commit: 5680519168f65666d2c03cc6ed8fe2b7052aee12
-change-id: 20261113-emdoor-intel-wmi-rfc-2173530b3df6
-
-Best regards,
---  
-Ziqiang Xia <xiazq123666@gmail.com>
-
-
+> +	int err;
+> +
+> +	err = huawei_wmi_cmd(KBDLIGHT_MODE_GET, ret, sizeof(ret));
+> +	if (err)
+> +		return err;
+> +
+> +	*mode = ret[HWMI_KBD_VALUE_OFFSET];
+> +	return 0;
+> +}
+> +
+> +static int huawei_wmi_kbd_mode_set(u8 mode)
+> +{
+> +	union hwmi_arg arg;
+> +
+> +	arg.cmd = KBDLIGHT_MODE_SET;
+> +	arg.args[HWMI_KBD_ARG_OFFSET] = mode;
+> +	return huawei_wmi_cmd(arg.cmd, NULL, 0);
+> +}
+> +
+> +static enum led_brightness huawei_wmi_kbd_led_get(struct led_classdev *led_cdev)
+> +{
+> +	u8 mode;
+> +	int brightness;
+> +
+> +	if (huawei_wmi_kbd_mode_get(&mode))
+> +		return 0;
+> +
+> +	brightness = huawei_wmi_kbd_mode_to_brightness(mode);
+> +	return brightness < 0 ? 0 : brightness;
+> +}
+> +
+> +static int huawei_wmi_kbd_led_set(struct led_classdev *led_cdev,
+> +				  enum led_brightness brightness)
+> +{
+> +	static const u8 modes[] = {
+> +		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW, HWMI_KBD_MODE_HIGH,
+> +	};
+> +
+> +	if (brightness >= ARRAY_SIZE(modes))
+> +		return -EINVAL;
+> +
+> +	return huawei_wmi_kbd_mode_set(modes[brightness]);
+> +}
+> +
+> +static int huawei_wmi_kbd_timeout_get(u16 *seconds)
+> +{
+> +	u8 ret[0x100] = {};
+> +	int err;
+> +
+> +	err = huawei_wmi_cmd(KBDLIGHT_TIMEOUT_GET, ret, sizeof(ret));
+> +	if (err)
+> +		return err;
+> +
+> +	*seconds = get_unaligned_le16(ret + HWMI_KBD_VALUE_OFFSET);
+> +	return 0;
+> +}
+> +
+> +static int huawei_wmi_kbd_timeout_set(u16 seconds)
+> +{
+> +	union hwmi_arg arg;
+> +
+> +	arg.cmd = KBDLIGHT_TIMEOUT_SET;
+> +	put_unaligned_le16(seconds, &arg.args[HWMI_KBD_ARG_OFFSET]);
+> +	return huawei_wmi_cmd(arg.cmd, NULL, 0);
+> +}
+> +
+> +static ssize_t stop_timeout_show(struct device *dev,
+> +				 struct device_attribute *attr, char *buf)
+> +{
+> +	u16 seconds;
+> +	int err;
+> +
+> +	err = huawei_wmi_kbd_timeout_get(&seconds);
+> +	if (err)
+> +		return err;
+> +
+> +	return sysfs_emit(buf, "%us\n", seconds);
+> +}
+> +
+> +static ssize_t stop_timeout_store(struct device *dev,
+> +				  struct device_attribute *attr,
+> +				  const char *buf, size_t count)
+> +{
+> +	u32 multiplier = 1;
+> +	u64 seconds;
+> +	char suffix;
+> +	int length;
+> +	int err;
+> +
+> +	err = sscanf(buf, "%llu%n %c%n", &seconds, &length, &suffix, &length);
+> +	if (err < 1)
+> +		return -EINVAL;
+> +
+> +	if (err > 1) {
+> +		switch (suffix) {
+> +		case 's':
+> +			break;
+> +		case 'm':
+> +			multiplier = 60;
+> +			break;
+> +		case 'h':
+> +			multiplier = 3600;
+> +			break;
+> +		default:
+> +			return -EINVAL;
+> +		}
+> +	}
+> +
+> +	if (strspn(buf + length, " \t\r\n") != strlen(buf + length))
+> +		return -EINVAL;
+> +
+> +	if (seconds > U16_MAX / multiplier)
+> +		return -ERANGE;
+> +
+> +	err = huawei_wmi_kbd_timeout_set(seconds * multiplier);
+> +	if (err)
+> +		return err;
+> +
+> +	return count;
+> +}
+> +
+> +static DEVICE_ATTR_RW(stop_timeout);
+> +
+> +static umode_t huawei_wmi_kbd_attr_is_visible(struct kobject *kobj,
+> +					      struct attribute *attr, int n)
+> +{
+> +	if (!acpi_has_method(NULL, "\\GKBT") || !acpi_has_method(NULL, "\\SKBT"))
+> +		return 0;
+> +
+> +	return attr->mode;
+> +}
+> +
+> +static struct attribute *huawei_wmi_kbd_attrs[] = {
+> +	&dev_attr_stop_timeout.attr,
+> +	NULL
+> +};
+> +
+> +static const struct attribute_group huawei_wmi_kbd_group = {
+> +	.is_visible = huawei_wmi_kbd_attr_is_visible,
+> +	.attrs = huawei_wmi_kbd_attrs,
+> +};
+> +
+> +static const struct attribute_group *huawei_wmi_kbd_groups[] = {
+> +	&huawei_wmi_kbd_group,
+> +	NULL
+> +};
+> +
+> +static void huawei_wmi_kbd_led_setup(struct device *dev)
+> +{
+> +	struct huawei_wmi *huawei = dev_get_drvdata(dev);
+> +	u8 mode;
+> +	int err;
+> +
+> +	huawei->kbd_available = false;
+> +
+> +	if (!acpi_has_method(NULL, "\\GKBM") || !acpi_has_method(NULL, "\\SKBM"))
+> +		return;
+> +
+> +	err = huawei_wmi_kbd_mode_get(&mode);
+> +	if (err || huawei_wmi_kbd_mode_to_brightness(mode) < 0)
+> +		return;
+> +	huawei->kbd_cdev.name = "platform::kbd_backlight";
+> +	huawei->kbd_cdev.max_brightness = 2;
+> +	huawei->kbd_cdev.brightness_set_blocking = huawei_wmi_kbd_led_set;
+> +	huawei->kbd_cdev.brightness_get = huawei_wmi_kbd_led_get;
+> +	huawei->kbd_cdev.flags = LED_BRIGHT_HW_CHANGED | LED_RETAIN_AT_SHUTDOWN;
+> +	huawei->kbd_cdev.groups = huawei_wmi_kbd_groups;
+> +
+> +	if (!devm_led_classdev_register(dev, &huawei->kbd_cdev))
+> +		huawei->kbd_available = true;
+> +}
+> +
+> +static void huawei_wmi_kbd_led_notify(int code)
+> +{
+> +	static const u8 modes[] = {
+> +		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW,
+> +		HWMI_KBD_MODE_HIGH, HWMI_KBD_MODE_AUTO,
+> +	};
+> +	int brightness;
+> +
+> +	if (!huawei_wmi || !huawei_wmi->kbd_available)
+> +		return;
+> +
+> +	brightness = huawei_wmi_kbd_mode_to_brightness(modes[code - HWMI_KBD_EVENT_FIRST]);
+> +	if (brightness < 0)
+> +		return;
+> +
+> +	led_classdev_notify_brightness_hw_changed(&huawei_wmi->kbd_cdev, brightness);
+> +}
+> +
+>  static void huawei_wmi_leds_setup(struct device *dev)
+>  {
+>  	struct huawei_wmi *huawei = dev_get_drvdata(dev);
+> @@ -827,6 +1061,9 @@ static void huawei_wmi_process_key(struct input_dev *idev, int code)
+>  		kfree(response.pointer);
+>  	}
+>  
+> +	if (code >= HWMI_KBD_EVENT_FIRST && code <= HWMI_KBD_EVENT_LAST)
+> +		huawei_wmi_kbd_led_notify(code);
+> +
+>  	key = sparse_keymap_entry_from_scancode(idev, code);
+>  	if (!key) {
+>  		dev_info(&idev->dev, "Unknown key pressed, code: 0x%04x\n", code);
+> @@ -906,6 +1143,7 @@ static int huawei_wmi_probe(struct platform_device *pdev)
+>  		mutex_init(&huawei_wmi->wmi_lock);
+>  
+>  		huawei_wmi_leds_setup(&pdev->dev);
+> +		huawei_wmi_kbd_led_setup(&pdev->dev);
+>  		huawei_wmi_fn_lock_setup(&pdev->dev);
+>  		huawei_wmi_battery_setup(&pdev->dev);
+>  		huawei_wmi_debugfs_setup(&pdev->dev);
+> @@ -932,6 +1170,8 @@ static int huawei_wmi_probe(struct platform_device *pdev)
+>  			huawei_wmi_input_exit(&pdev->dev, guid->guid_string);
+>  	}
+>  
+> +	huawei_wmi->kbd_available = false;
+> +
+>  	if (wmi_has_guid(HWMI_METHOD_GUID)) {
+>  		huawei_wmi_debugfs_exit(&pdev->dev);
+>  		huawei_wmi_battery_exit(&pdev->dev);
+> @@ -952,6 +1192,8 @@ static void huawei_wmi_remove(struct platform_device *pdev)
+>  		guid++;
+>  	}
+>  
+> +	huawei_wmi->kbd_available = false;
+> +
+>  	if (wmi_has_guid(HWMI_METHOD_GUID)) {
+>  		huawei_wmi_debugfs_exit(&pdev->dev);
+>  		huawei_wmi_battery_exit(&pdev->dev);
+> 
