@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457970;
-	b=zBK1tqVLgLX3HVN6dQwIVtcP2TL3B+OztqMmf+p2ER+APn3A1GCORMhdI8U9dieLcQrk
-	 U3DIq2Y1si/+yNZfVzpZflWyR6Ds716kOk5iYUOn0SPz8k0ftHb8u7EM0Vo9QaT+R4KZD
-	 ZauRCLAWzzToN+qK7nHLpGawfzIJNSUp/RIScCRuBWonw7zCql9IkHfoMJnZDHRu0NkXc
-	 oujk+Nqu0YwcDxhNexu3wFXmSUsgAuQ0yuvDx1nidS/BlGrU7H0LA+haMa4TrHl48StuB
-	 suikwIq3SPaKbt7rKEIOLcouETv7THzRBzWojkDORD3KPE1wRLMATAkvm+TtSx+9FkQ==
+	t=1797457978;
+	b=R7bgjH6awYrOqDM1v9viRPcHeEfDTYGhqhGKxPTadX1OLAo7SQVtJIbl/n4LR3DNcUqy
+	 jMQDbhbFo/rx92YdUAiyRbUDOG2FcClk4GPL9E1AX58FAQ42P/IE+heYT77+kzLEJvSuJ
+	 QFDi2taCm2nkMekYQE6z+tOR54bV+YwRGEWBYX8AI58IJZEkOgJLUWZEwYki0kw/bETXA
+	 0aMr2FKKQYb1GlwwSQr2Nq0y4FCqbu8VZpkrOLm3C7a1rN+h+RDscU896U4F8tWVH/AvP
+	 v5RkiU8K7B1GFZXb/PqNgVl0obaWv0clfKXxuPL3xcfLLrX1GmCZqbKLqBY9j423nqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457978;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6K+DhHxn36KVaZYvwCUaM4+7vn2iTkIkQ6C2ID4QMtE=;
-	b=wryMKEpZnTrAPfaNvUU9mlmoefupSNZ0aLGTbM34k6SM+gjNUdtGHFv9o42zyByPwK3t
-	 Ox2YmRsNbCvW4t2u9QSr+uOsQeArVMSNcw7XjpBG2qExbqo+1zp//J7TP9BMir1pOcpwC
-	 A2u61zsgpblRL59t16eQbJ0PQa1plfz8FVJV0LdDAVqH3DpD/x6j+ss1dwNkqTh26OOnc
-	 4q7XaOlH0TuwNQnuZ4Rk7hiHOtPvNNSkVWNGRDGs/eUW6owwzyhMi3yjtdVlTV737hkqG
-	 +MBE5SJ49+dG60PvuBlN2JXxVZETvAu6R7BmpqElsQD4rQXMwh4zvEojehwqVV8nBHw==
+	bh=xKuDtikf2T1aQ0RVspsBk/mYmaZW88fcA9jpuGgt7uo=;
+	b=496x0SeXbfsCPOEYC3XFPjFKspjDRavAwm8asiFToFfsHr7LdcGuOKmN9NG6J+DXNiMS
+	 Pd4wSQ5Q9zbXPHFmh+G8s2hY5g817ihrMkCzm+iuvmWhIRNwcrAhAp1pCtsOf5MeRLY4B
+	 W0iPm0mKXEBEs8y66SSRTq7V0K6RJe1zWLq62n9xwhASkxko44Avrs1oROTVcuRL09Bbg
+	 VX7Q1EMBAJesyGzvxr1O0eKiAHawip9NQpRy0Sp/ZibjKL+lCAX4cY6pXQT2Hdg3Rr11g
+	 Fo01kbc5Eo+icDRElZO+QrH2l0kgb2eORJnPgcx50SgWx81G/TyUKKRMp19pWGsZERg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pwBSoKCr;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nh35gHkX;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B65606A322
-	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 21:52:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B65606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1240606A331
+	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 21:52:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1240606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pwBSoKCr
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f53ed6a424so504155ad.2
-        for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 13:52:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nh35gHkX
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f5298ef30cso740805ad.1
+        for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 13:52:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797457969; x=1798062769; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797457975; x=1798062775; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6K+DhHxn36KVaZYvwCUaM4+7vn2iTkIkQ6C2ID4QMtE=;
-        b=pwBSoKCrQlMpx5GSaTn2r4YF0aTTuJU4IRseYxRk+6izGarme2Fx4IVCJxWv1A4PGR
-         Tq5/SCmbzgf+nuG9KQsSEsueSXDQdpW+il50uBKAVovVx/68goj7QN/3zeDdf2fE4gTz
-         G8BnNoU5oLV+f/VAX4LQ2PBjkvReEJ8snzGWg+jsuP84vyt5XUwYnjmMBJZLVvJ6ogHv
-         Tooyj/iRfr5CH7a8w4V6MQNfyx+I/36iq7KrqUhDJXUX0kBinRrRunmSO/Qtp6rbrAu7
-         VwCjD2vYpigCJ4/ipy/laFz2zMaKHnjmrTKpeDMUFPNKsvhUQ+2M2GknEBTNlwadx8aW
-         jyNw==
+        bh=xKuDtikf2T1aQ0RVspsBk/mYmaZW88fcA9jpuGgt7uo=;
+        b=Nh35gHkXHpl6EZetkGJXBF4+x9RUiia95BZzLTc1dDZQwGgRvm5kTXpUC2WEd6x9yh
+         vWpgFUkqQKOMo/Z57O8dMLrV6+0MbiQBLfD/J2fumBkGFaSYL37kbhy3rx4SGMCVitNJ
+         Cu3+tJ45UW5MxpV0UrDqSVfZ4Pr8v1APm/2c7CwjYqRtAuUeBWkibTWK70fKr9+ULTta
+         bWdRg4gVrCyKk51RlUGFJg22zZUUG2PP2j1xNJ0q+qC4yV3yZl8bR8ErYQA8xneqoB0H
+         F998KyT/+kOu3vtIqAvPE9UG1Vw9bvgIvAYdt9EQgjhY7xTvZAard+y1RVzcXsLH8mXs
+         a2AA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797457969; x=1798062769;
+        d=1e100.net; s=20260707; t=1797457975; x=1798062775;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6K+DhHxn36KVaZYvwCUaM4+7vn2iTkIkQ6C2ID4QMtE=;
-        b=OB1u2KJSXCMPbmiV4uccE//als6LOXHQ88i0+XxrDHBucUpYOXGHa6RPmwJmXFG6rQ
-         WH0QnBSImKGtcKTE9IrkiaNPJPCgaHhM3aYfdv7WXKy21UqbhcdDtpkj3I9YWG1opY/Z
-         jMvPXGalELlNWsvqe0IMkGU+O4g1avbIF2rq+7f4xft9JwhnSCWlBknl7R3t6gefO224
-         p+ZEUGvfhbOKGqxFN7ik5Vur5E7vnMUpYr9uKUk6rGuJHkJf/iJG6/T18vN8MU3KVseR
-         AbzGsCZl+yxzIyp8vaYU9OVJWfaOK2et0zAKcpDFagFrv9bsup3lyEUgeqys412IEtV7
-         Q0IA==
-X-Forwarded-Encrypted: i=1; AL+hErHwVh0YdNPYweiBGzwF8AzzkT2cI/jA6qCD0S2Y8gHHmke4ZFcXH2te5gSE+oUjq0PXXYQ3l06lx7VqXamB6Ls7fNeF@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHI/NjGMN2ddUXfW+5a1qdA9MLUV/Q8i+I5+nKG7c6l5XJU2t1
-	Ul9v/DFnDzZU56YpxlVvzCtKo87ZBWmC0p2lubbNG9gMyTHv8qamUtQj
-X-Gm-Gg: AZFdTZewr9jlHYty/2tPFJhVR8eI8E8myScr52aHN/oe5ZWlq4VnjNajwf4tam3XW+u
-	6oo8WlZdTQYebMyn26tD8l6rU6UaUZd577XOBP68vOc5ZMxJrb1tz2EaFwiEooyYY3dD0eOOOkB
-	r6msskkt6kijG7nEFM3dgIeNd4L4yseVppfnqpQzNUq21uqkuAsawBuvwzfGFMhFYNFqn1sxy/D
-	cHgDrAf9O/ylGxd/KL566vebtH9y7HyKtxgck3Up1lvnHqrdfKjxo4DKZw7/UdPq7JSS+V1uVfe
-	mZCPCyU5oMfqO2ISRKy418AIMD9mEwcBmxGtYMqnFpBQrB+JhwuSmWGYT734sAf/Mhv0EN3NITx
-	LOhRd/1V6/OmbwfGUNBfttBogbT/1KwnqMqKdJKONzN+oZG/PHo3O3UnQD2cVV2cGp+bRbklrFX
-	8rbtWigIJb3zuULGJ8EqxkgW5Ht5/yxL2SgqmymqtWjvJr5mxzp34jVJ75cU5A6B90rBlqkWBfl
-	0eW08+L2F3f38LLDV7cuMj+wYFM6wr1gv2uk9clqLsMPGWjG9eTbBBtN3Dpz6jT//inEOypEUNe
-	HLef0KJQqBoBiqxJyTmyVefi4Eb1x4V4NAn4s3vBaiaGLUu2QqDGexQVO2bHLb+B/PZNWdsvGmr
-	L5fJYjGdgO8Pq6QkH0iOo1uxcrRVue9tH7bdhhkEeKfTFtku0MI7rm4uVYA4O9B/rcqB/CMyCPc
-	Fh1m1VghZh
-X-Received: by 2002:a17:903:41c8:b0:2ea:19bc:2fe2 with SMTP id d9443c01a7336-2f545d6b3f4mr583505ad.10.1797457968940;
-        Wed, 16 Dec 2026 13:52:48 -0800 (PST)
+        bh=xKuDtikf2T1aQ0RVspsBk/mYmaZW88fcA9jpuGgt7uo=;
+        b=fOfei5W1kRhQpkKCNR/plIpUJdqqKYXHY10wgxyboLHJ3pcO5+e/Y2WpQswxVzep4c
+         +qLil1GpvH+UzIrDUWNUSjUV72Hj6YgyBzi7JDkc06JxHfJzyTRc+z2IZuDkMv+ilguP
+         QMaRhnxG8IaqerlthV8do+UVnDEdz7Hii8xlzv17IxrjKqgwXB79ml7Mc2YrOrfilRpB
+         4Tohrra7PaqnJNivqeB9OicY/wtMyqf1gd93LoDRu6bC1EZX2ngtLoWOydr9sNpD9EZu
+         ZM6z+P9SX4mKbaNZUlXHvF5TxleLrmWnDU2fN5moQ0Adb054byweFp1F8sEISsvl7eOC
+         t6gw==
+X-Forwarded-Encrypted: i=1; AL+hErEWfxdE5OhOnOA4Ftjy603doC/a9SkoGgV4d2OFf2V7E3+65ErKh85vjVJvwOqZoPTg9orSc+BA4smkUMDX0rKjgQT5@vger.kernel.org
+X-Gm-Message-State: AB4q+uG45n7kKKVpL5dNUTvKLZmmArYYFud7J3PaLbmbDVXq2+fO5gA7
+	gD+VQgiUPyAZYGOFMmzZ+YAgozj340PrvQOqitHOnk4J5qSDov3c0zNw
+X-Gm-Gg: AZFdTZeusVqEwcNj/QZIqxIWqkPUz7f/YtRe5cg9/hlhq5+JxE7w4CXKK1XKoG9NMlw
+	RLQLHz1bvyKsL8bkjoq9EjSGUXwexGs5ZrTHnTM1ODpVr1DTc0LUOUOKS34xhaOvVD35+vUmib1
+	LIs/HLXUipbsiAssepYdUUspOIRXpn7jKvjAWUyAI4fMUX0wT2SmlXk42I39vo7Ld1YsW0B/vCK
+	l1H17PtQ7sRxgIPcpO7JUWnJSXJE3tzyrKYtn1vs3aY3qOK2e0F3HDAa6O6TMwe7k8SqYvQQAuI
+	3Xkj6BbpWgqPatuVCgteOMm5y83Rt32VWD5KoCpRUGZFQQDLTA+ZKuFwkrTg/sHtAHHCxSJFNbL
+	J2L5BcslmQCIll3fMS/i+Cs56f/t9kHnWUMylnt/cgx1bQktUXWf0Qupem5Rczx4gwNvJHM0WtY
+	u9aays6IjuXAxON+RPc2e16UFh3BBsOAd6ZA60vPn8aRZ/dVEgQJy/UmVmBPN0pMp5aUS+k5aKO
+	kqVL1ePhf/bOzfUKAGMp+3syBgqdM4y2m1YVjgpVOWL+8bI9z9QTpEU2KiWtdwjNxThUWoz1IOk
+	SP3zfXy7Zymk9srRkhIfxlZGDT9IuW22NoSU1DZNQ0Gr7EsNRgtrDz3uqZUtR7jdzt/k8gBl659
+	sE04ze5kquSrrEJVF7VWBbY/ljKqPAL8vfRO9hTosENoykuETnzzaV03KgLbdGGNOAhdQu3cy99
+	voi9J1XAxg
+X-Received: by 2002:a17:903:2448:b0:2ed:fd82:e905 with SMTP id d9443c01a7336-2f52127fcadmr40197325ad.31.1797457974830;
+        Wed, 16 Dec 2026 13:52:54 -0800 (PST)
 Received: from rahuls-x2elite ([14.139.157.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cfc028sm56060085ad.74.2026.12.16.13.52.44
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cfc028sm56060085ad.74.2026.12.16.13.52.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 13:52:48 -0800 (PST)
+        Wed, 16 Dec 2026 13:52:54 -0800 (PST)
 From: Rahul Pon <theflyingrahul@gmail.com>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
@@ -94,9 +94,9 @@ Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
 	linux-hwmon@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] dt-bindings: embedded-controller: Add HP OmniBook 5 16 EC
-Date: Thu, 17 Dec 2026 03:22:32 +0530
-Message-ID: <20261216215233.1962-2-theflyingrahul@gmail.com>
+Subject: [PATCH v2 2/2] platform: arm64: Add HP OmniBook 5 16 embedded controller driver
+Date: Thu, 17 Dec 2026 03:22:33 +0530
+Message-ID: <20261216215233.1962-3-theflyingrahul@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.1
 In-Reply-To: <20261216215233.1962-1-theflyingrahul@gmail.com>
 References: <20261216215233.1962-1-theflyingrahul@gmail.com>
@@ -111,77 +111,701 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The HP OmniBook 5 16 (Snapdragon X2) has an embedded controller on I2C
-at address 0x76. It runs the fan and the keyboard backlight, reports the
-fan speed and its thermistor temperatures, and signals hotkeys and
-backlight changes on an interrupt line.
+The embedded controller of the HP OmniBook 5 16 (Snapdragon X2) sits on
+I2C at address 0x76 and takes commands through a mailbox: wait for an
+idle status (0xef), write the command and sub-command (0xed), wait for
+completion, then read the 32-byte reply (0xee). Its interrupt line
+signals events, read from register 0x00 and acknowledged by writing 0
+back, as HP's ACPI does.
+
+Expose:
+- the fan speed and the four thermistors HP's thermal zones use, through
+  hwmon;
+- the two EC LEDs HP's mute LED WMI methods drive, as the mute and mic
+  mute LEDs;
+- the keyboard backlight timeout (30 s, 3 min or always on) as a sysfs
+  attribute, and the backlight level as a read-only kbd_backlight LED:
+  only the backlight key changes the level, inside the EC; its backlight
+  events, on which HP's ACPI reads both the level and the timeout,
+  notify the LED as a hardware brightness change and the timeout
+  attribute;
+- the function-key lock as a read-only fn_lock attribute, read as HP's
+  ACPI reads it and notified when Left Shift+Fn switches it in the EC;
+- the F9 (mic mute) and F11 (programmable) hotkeys, which only the EC
+  reports, as input events, using HP's WMI key codes as hp-wmi maps them.
+
+On suspend and resume, tell the EC what HP's modern standby _DSM tells
+it: display off and standby entry, then standby exit and display on. The
+standby state goes to register 0x23, as on Qualcomm's reference EC. The
+first transfer after wake-up can fail on the EC's I2C bus, so the
+standby exit is retried, as the Huawei Gaokun EC driver does.
+
+The command codes, event codes and reply formats are the ones HP's ACPI
+methods use on this laptop.
 
 Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
 ---
- .../hp,omnibook-5-16-bf1xxx-ec.yaml           | 54 +++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml
+ .../ABI/testing/sysfs-driver-hp-omnibook-5-ec |  26 +
+ MAINTAINERS                                   |   8 +
+ drivers/platform/arm64/Kconfig                |  17 +
+ drivers/platform/arm64/Makefile               |   1 +
+ drivers/platform/arm64/hp-omnibook-5-ec.c     | 555 ++++++++++++++++++
+ 5 files changed, 607 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-driver-hp-omnibook-5-ec
+ create mode 100644 drivers/platform/arm64/hp-omnibook-5-ec.c
 
-diff --git a/Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml b/Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml
+diff --git a/Documentation/ABI/testing/sysfs-driver-hp-omnibook-5-ec b/Documentation/ABI/testing/sysfs-driver-hp-omnibook-5-ec
 new file mode 100644
-index 0000000000..c87a378126
+index 0000000000..bc6362ad49
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml
-@@ -0,0 +1,54 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/Documentation/ABI/testing/sysfs-driver-hp-omnibook-5-ec
+@@ -0,0 +1,26 @@
++What:		/sys/bus/i2c/devices/<bus>-0076/fn_lock
++Date:		December 2026
++KernelVersion:	7.5
++Contact:	Rahul Pon <theflyingrahul@gmail.com>
++Description:
++		(RO) The function-key lock of the HP OmniBook 5 16:
 +
-+title: HP OmniBook 5 16 Embedded Controller
++			* 1 -> F1..F12 act as function keys, and their media
++			  functions need Fn
++			* 0 -> F1..F12 act as media keys (HP's "action keys
++			  mode"), and the function keys need Fn
 +
-+maintainers:
-+  - Rahul Pon <theflyingrahul@gmail.com>
++		Left Shift+Fn switches it inside the embedded controller;
++		the attribute is notified when it does.
 +
-+description:
-+  The embedded controller of the HP OmniBook 5 16 (Snapdragon X2), on an
-+  I2C bus. It runs the fan and the keyboard backlight and reports the fan
-+  speed and its thermistor temperatures. Its four thermistors can serve
-+  as thermal sensors, indexed 0 to 3.
++What:		/sys/bus/i2c/devices/<bus>-0076/kbd_backlight_timeout
++Date:		December 2026
++KernelVersion:	7.5
++Contact:	Rahul Pon <theflyingrahul@gmail.com>
++Description:
++		(RW) How long the keyboard backlight of the HP OmniBook 5 16
++		stays on after the last key press, as the embedded controller
++		applies it: "30s", "3min" or "always". The backlight key (F5)
++		still switches between off and the two levels. The attribute
++		is notified on the EC's keyboard backlight events, so a change
++		made from the keyboard can be shown.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 85d5ec02a9..2e5c9c5fec 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -12434,6 +12434,14 @@ L:	platform-driver-x86@vger.kernel.org
+ S:	Orphan
+ F:	drivers/platform/x86/hp/tc1100-wmi.c
+ 
++HP OMNIBOOK 5 16 EMBEDDED CONTROLLER DRIVER
++M:	Rahul Pon <theflyingrahul@gmail.com>
++L:	platform-driver-x86@vger.kernel.org
++S:	Maintained
++F:	Documentation/ABI/testing/sysfs-driver-hp-omnibook-5-ec
++F:	Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml
++F:	drivers/platform/arm64/hp-omnibook-5-ec.c
 +
-+properties:
-+  compatible:
-+    const: hp,omnibook-5-16-bf1xxx-ec
+ HP WMI HARDWARE MONITOR DRIVER
+ M:	James Seo <james@equiv.tech>
+ L:	linux-hwmon@vger.kernel.org
+diff --git a/drivers/platform/arm64/Kconfig b/drivers/platform/arm64/Kconfig
+index 0a7054c667..39c4557111 100644
+--- a/drivers/platform/arm64/Kconfig
++++ b/drivers/platform/arm64/Kconfig
+@@ -48,6 +48,23 @@ config EC_ASUS_GLYMUR
+ 	  temperature sensors readout, fan monitoring, keyboard and EC event
+ 	  reporting.
+ 
++config EC_HP_OMNIBOOK5
++	tristate "HP OmniBook 5 16 Embedded Controller driver"
++	depends on ARCH_QCOM || COMPILE_TEST
++	depends on I2C
++	depends on HWMON
++	depends on INPUT
++	select INPUT_SPARSEKMAP
++	select LEDS_CLASS
++	select NEW_LEDS
++	help
++	  Driver for the Embedded Controller in the Snapdragon X2-based HP
++	  OmniBook 5 16, which reports the fan speed, thermistor
++	  temperatures and hotkeys, and drives the mute LEDs and the
++	  keyboard backlight timeout.
 +
-+  reg:
-+    const: 0x76
++	  Say M or Y here to include this support.
 +
-+  interrupts:
-+    description: The EC's event line, signalling hotkeys and backlight changes.
-+    maxItems: 1
+ config EC_HUAWEI_GAOKUN
+ 	tristate "Huawei Matebook E Go Embedded Controller driver"
+ 	depends on ARCH_QCOM || COMPILE_TEST
+diff --git a/drivers/platform/arm64/Makefile b/drivers/platform/arm64/Makefile
+index 3bc3d4669c..6c72726eae 100644
+--- a/drivers/platform/arm64/Makefile
++++ b/drivers/platform/arm64/Makefile
+@@ -7,6 +7,7 @@
+ 
+ obj-$(CONFIG_EC_ACER_ASPIRE1)	+= acer-aspire1-ec.o
+ obj-$(CONFIG_EC_ASUS_GLYMUR) += asus-glymur-ec.o
++obj-$(CONFIG_EC_HP_OMNIBOOK5)	+= hp-omnibook-5-ec.o
+ obj-$(CONFIG_EC_HUAWEI_GAOKUN)	+= huawei-gaokun-ec.o
+ obj-$(CONFIG_EC_LENOVO_YOGA_C630) += lenovo-yoga-c630.o
+ obj-$(CONFIG_EC_LENOVO_THINKPAD_T14S) += lenovo-thinkpad-t14s.o
+diff --git a/drivers/platform/arm64/hp-omnibook-5-ec.c b/drivers/platform/arm64/hp-omnibook-5-ec.c
+new file mode 100644
+index 0000000000..33650266ec
+--- /dev/null
++++ b/drivers/platform/arm64/hp-omnibook-5-ec.c
+@@ -0,0 +1,555 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * HP OmniBook 5 16 (Snapdragon X2) embedded controller
++ *
++ * The EC takes commands through a mailbox: wait for an idle status, write
++ * the command, wait for it to complete, then read the reply. Command codes
++ * are the ones HP's ACPI tables use on this laptop.
++ */
 +
-+  "#thermal-sensor-cells":
-+    const: 1
++#include <linux/bits.h>
++#include <linux/cleanup.h>
++#include <linux/delay.h>
++#include <linux/hwmon.h>
++#include <linux/i2c.h>
++#include <linux/input.h>
++#include <linux/input/sparse-keymap.h>
++#include <linux/interrupt.h>
++#include <linux/leds.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/pm.h>
++#include <linux/string.h>
++#include <linux/sysfs.h>
++#include <linux/unaligned.h>
 +
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
++/* The pending event, cleared by writing 0 (HP's IC10.INTR, field CMD5) */
++#define HPEC_EVENT		0x00
++/* Modern standby state, as on Qualcomm's reference EC (HP's IC10.FC23) */
++#define HPEC_STANDBY		0x23
++#define HPEC_STANDBY_EXIT	0x00
++#define HPEC_STANDBY_ENTER	0x01
++#define HPEC_STATUS		0xef
++#define HPEC_REQUEST		0xed
++#define HPEC_REPLY		0xee
++#define HPEC_REPLY_LEN		32
 +
-+additionalProperties: false
++#define HPEC_STATUS_IDLE	0x00
++#define HPEC_STATUS_DONE	0xe0
++#define HPEC_POLL_TRIES		20
++#define HPEC_POLL_US		5000
++/* Attempts for transfers that must not be lost */
++#define HPEC_RETRIES		3
 +
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/irq.h>
++/* OS state flags: sub-command is the flag, with bit 7 to set it */
++#define HPEC_OS_FLAG		0x01
++#define HPEC_OS_FLAG_SET	BIT(7)
++#define HPEC_OS_FLAG_DISPLAY_OFF 0x01
++#define HPEC_OS_FLAG_STANDBY	0x02
++#define HPEC_OS_FLAG_LEDS	0x04
++#define HPEC_KBD		0x05
++#define HPEC_KBD_TIMEOUT_GET	0xfe
++#define HPEC_KBD_LEVEL_GET	0xff
++#define HPEC_LED		0x06
++#define HPEC_LED_GET		0xff
++#define HPEC_LED_ON		0x80
++/* LED states in byte 1 of the HPEC_LED_GET reply, one bit per EC LED from LED 8 */
++#define HPEC_LED_STATE(n)	BIT((n) - 0x08)
++#define HPEC_THERMISTOR		0x26
++#define HPEC_THERMISTOR_INVALID	0xff
++#define HPEC_FAN		0xbc
++#define HPEC_FAN_RPM		0x03
++#define HPEC_FN_LOCK		0xbd
++#define HPEC_FN_LOCK_GET	0x01
++/* Reply byte 0 of HPEC_FN_LOCK_GET in action-keys mode (media keys first) */
++#define HPEC_FN_LOCK_ACTION_KEYS 0x01
 +
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
++/* The four thermistors HP's thermal zones enable, in their order */
++static const u8 hpec_thermistors[] = { 0x00, 0x07, 0x04, 0x0a };
 +
-+        embedded-controller@76 {
-+            compatible = "hp,omnibook-5-16-bf1xxx-ec";
-+            reg = <0x76>;
-+            interrupts-extended = <&tlmm 66 IRQ_TYPE_EDGE_FALLING>;
-+            #thermal-sensor-cells = <1>;
-+        };
-+    };
-+...
++static const char * const hpec_thermistor_labels[] = {
++	"EC thermistor 1", "EC thermistor 2", "EC thermistor 3", "EC thermistor 4",
++};
++
++/* EC events, with HP's WMI hotkey codes from hp-wmi where they exist */
++#define HPEC_EVENT_HOT		0x0b
++#define HPEC_EVENT_KBD		0x0d
++#define HPEC_EVENT_KBD_KEY	0x1d
++#define HPEC_EVENT_FN_LOCK	0x88
++
++static const struct key_entry hpec_keymap[] = {
++	{ KE_IGNORE, 0x0d, },			/* backlight key, run by the EC */
++	{ KE_KEY, 0x11, { KEY_MICMUTE } },	/* F9, WMI 0x270 */
++	{ KE_IGNORE, 0x1d, },			/* backlight key, run by the EC */
++	{ KE_KEY, 0x1e, { KEY_PROG2 } },	/* F11, WMI 0x21a8 */
++	{ KE_IGNORE, 0x30, },			/* fan and thermistor notices */
++	{ KE_IGNORE, 0x31, },
++	{ KE_IGNORE, 0x32, },
++	{ KE_IGNORE, 0x33, },
++	{ KE_IGNORE, 0x34, },
++	{ KE_IGNORE, 0x35, },
++	{ KE_IGNORE, 0x36, },
++	{ KE_IGNORE, 0x37, },
++	{ KE_IGNORE, 0x38, },
++	{ KE_IGNORE, 0x88, },			/* Fn lock, WMI 0x21ab */
++	{ KE_END, 0 }
++};
++
++/* Keyboard backlight timeout, in EC value order */
++static const char * const hpec_kbd_timeouts[] = { "30s", "3min", "always" };
++
++/* EC LEDs 8 and 9, which HP's mute LED WMI methods drive */
++static const struct {
++	const char *name;
++	const char *trigger;
++	u8 index;
++} hpec_leds[] = {
++	{ "platform::mute", "audio-mute", 0x08 },
++	{ "platform::micmute", "audio-micmute", 0x09 },
++};
++
++struct hpec;
++
++struct hpec_led {
++	struct led_classdev cdev;
++	struct hpec *ec;
++	u8 index;
++};
++
++struct hpec {
++	struct i2c_client *client;
++	struct mutex lock;	/* serializes mailbox commands */
++	struct hpec_led leds[ARRAY_SIZE(hpec_leds)];
++	struct led_classdev kbd_led;
++	struct input_dev *input;
++};
++
++static int hpec_wait(struct hpec *ec, u8 status)
++{
++	int i, ret;
++
++	for (i = 0; i < HPEC_POLL_TRIES; i++) {
++		ret = i2c_smbus_read_byte_data(ec->client, HPEC_STATUS);
++		if (ret < 0)
++			return ret;
++		if (ret == status)
++			return 0;
++		fsleep(HPEC_POLL_US);
++	}
++
++	return -ETIMEDOUT;
++}
++
++static int hpec_command(struct hpec *ec, u8 cmd, u8 sub, u8 reply[HPEC_REPLY_LEN])
++{
++	u8 request[] = { cmd, sub };
++	int ret;
++
++	guard(mutex)(&ec->lock);
++
++	ret = hpec_wait(ec, HPEC_STATUS_IDLE);
++	if (ret)
++		return ret;
++
++	ret = i2c_smbus_write_i2c_block_data(ec->client, HPEC_REQUEST,
++					     sizeof(request), request);
++	if (ret)
++		return ret;
++
++	/*
++	 * Commands without a reply end here: the EC returns to idle without
++	 * its reply buffer being read, and HP's ACPI does not read it either.
++	 */
++	ret = hpec_wait(ec, HPEC_STATUS_DONE);
++	if (ret || !reply)
++		return ret;
++
++	ret = i2c_smbus_read_i2c_block_data(ec->client, HPEC_REPLY,
++					    HPEC_REPLY_LEN, reply);
++	if (ret < 0)
++		return ret;
++
++	return ret == HPEC_REPLY_LEN ? 0 : -EIO;
++}
++
++static int hpec_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
++			   u32 attr, int channel, long *val)
++{
++	struct hpec *ec = dev_get_drvdata(dev);
++	u8 reply[HPEC_REPLY_LEN];
++	int ret;
++
++	switch (type) {
++	case hwmon_fan:
++		ret = hpec_command(ec, HPEC_FAN, HPEC_FAN_RPM, reply);
++		if (ret)
++			return ret;
++		*val = get_unaligned_le16(reply);
++		return 0;
++	case hwmon_temp:
++		ret = hpec_command(ec, HPEC_THERMISTOR, hpec_thermistors[channel], reply);
++		if (ret)
++			return ret;
++		if (reply[0] == HPEC_THERMISTOR_INVALID)
++			return -ENODATA;
++		*val = reply[0] * 1000;
++		return 0;
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static int hpec_hwmon_read_string(struct device *dev, enum hwmon_sensor_types type,
++				  u32 attr, int channel, const char **str)
++{
++	if (type != hwmon_temp)
++		return -EOPNOTSUPP;
++
++	*str = hpec_thermistor_labels[channel];
++	return 0;
++}
++
++static umode_t hpec_hwmon_is_visible(const void *data, enum hwmon_sensor_types type,
++				     u32 attr, int channel)
++{
++	return 0444;
++}
++
++static const struct hwmon_ops hpec_hwmon_ops = {
++	.is_visible = hpec_hwmon_is_visible,
++	.read = hpec_hwmon_read,
++	.read_string = hpec_hwmon_read_string,
++};
++
++static const struct hwmon_channel_info * const hpec_hwmon_info[] = {
++	HWMON_CHANNEL_INFO(chip, HWMON_C_REGISTER_TZ),
++	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT),
++	HWMON_CHANNEL_INFO(temp,
++			   HWMON_T_INPUT | HWMON_T_LABEL,
++			   HWMON_T_INPUT | HWMON_T_LABEL,
++			   HWMON_T_INPUT | HWMON_T_LABEL,
++			   HWMON_T_INPUT | HWMON_T_LABEL),
++	NULL
++};
++
++static const struct hwmon_chip_info hpec_hwmon_chip = {
++	.ops = &hpec_hwmon_ops,
++	.info = hpec_hwmon_info,
++};
++
++static enum led_brightness hpec_led_get(struct led_classdev *cdev)
++{
++	struct hpec_led *led = container_of(cdev, struct hpec_led, cdev);
++	u8 reply[HPEC_REPLY_LEN];
++
++	if (hpec_command(led->ec, HPEC_LED, HPEC_LED_GET, reply))
++		return LED_OFF;
++
++	return reply[1] & HPEC_LED_STATE(led->index) ? LED_ON : LED_OFF;
++}
++
++static int hpec_led_set(struct led_classdev *cdev, enum led_brightness value)
++{
++	struct hpec_led *led = container_of(cdev, struct hpec_led, cdev);
++	int ret;
++
++	/* As HP's method does before every change */
++	ret = hpec_command(led->ec, HPEC_OS_FLAG,
++			   HPEC_OS_FLAG_SET | HPEC_OS_FLAG_LEDS, NULL);
++	if (ret)
++		return ret;
++
++	return hpec_command(led->ec, HPEC_LED,
++			    led->index | (value ? HPEC_LED_ON : 0), NULL);
++}
++
++/* The backlight level is set only by the backlight key, inside the EC */
++static enum led_brightness hpec_kbd_led_get(struct led_classdev *cdev)
++{
++	struct hpec *ec = container_of(cdev, struct hpec, kbd_led);
++	u8 reply[HPEC_REPLY_LEN];
++
++	if (hpec_command(ec, HPEC_KBD, HPEC_KBD_LEVEL_GET, reply))
++		return LED_OFF;
++
++	return min_t(u8, reply[0], cdev->max_brightness);
++}
++
++static irqreturn_t hpec_irq(int irq, void *data)
++{
++	struct hpec *ec = data;
++	struct device *dev = &ec->client->dev;
++	int event, ret, i;
++
++	/*
++	 * The EC holds its event line asserted until the event is cleared, so
++	 * a failed read or clear would leave no edge for any later event.
++	 */
++	scoped_guard(mutex, &ec->lock) {
++		for (i = 0; i < HPEC_RETRIES; i++) {
++			event = i2c_smbus_read_byte_data(ec->client, HPEC_EVENT);
++			if (event >= 0)
++				break;
++			msleep(20);
++		}
++		if (event < 0) {
++			dev_err_ratelimited(dev, "cannot read EC event: %d\n", event);
++			return IRQ_HANDLED;
++		}
++
++		for (i = 0; i < HPEC_RETRIES; i++) {
++			ret = i2c_smbus_write_byte_data(ec->client, HPEC_EVENT, 0);
++			if (!ret)
++				break;
++			msleep(20);
++		}
++		if (ret)
++			dev_err_ratelimited(dev, "cannot clear EC event %#x: %d\n",
++					    event, ret);
++	}
++
++	if (!event)
++		return IRQ_HANDLED;
++
++	dev_dbg(dev, "EC event %#x\n", event);
++
++	/* HP's ACPI reads both the level and the timeout on these events */
++	if (event == HPEC_EVENT_KBD || event == HPEC_EVENT_KBD_KEY) {
++		led_classdev_notify_brightness_hw_changed(&ec->kbd_led,
++							  hpec_kbd_led_get(&ec->kbd_led));
++		sysfs_notify(&dev->kobj, NULL, "kbd_backlight_timeout");
++	}
++
++	/* Left Shift+Fn switches the mode inside the EC */
++	if (event == HPEC_EVENT_FN_LOCK)
++		sysfs_notify(&dev->kobj, NULL, "fn_lock");
++
++	if (event == HPEC_EVENT_HOT) {
++		dev_crit(dev, "EC reports a critical temperature\n");
++		return IRQ_HANDLED;
++	}
++
++	if (!sparse_keymap_report_event(ec->input, event, 1, true))
++		dev_info_ratelimited(dev, "unknown EC event %#x\n", event);
++
++	return IRQ_HANDLED;
++}
++
++static ssize_t kbd_backlight_timeout_show(struct device *dev,
++					  struct device_attribute *attr, char *buf)
++{
++	struct hpec *ec = dev_get_drvdata(dev);
++	u8 reply[HPEC_REPLY_LEN];
++	int ret;
++
++	ret = hpec_command(ec, HPEC_KBD, HPEC_KBD_TIMEOUT_GET, reply);
++	if (ret)
++		return ret;
++
++	if (reply[0] >= ARRAY_SIZE(hpec_kbd_timeouts))
++		return sysfs_emit(buf, "%#x\n", reply[0]);
++
++	return sysfs_emit(buf, "%s\n", hpec_kbd_timeouts[reply[0]]);
++}
++
++static ssize_t kbd_backlight_timeout_store(struct device *dev,
++					   struct device_attribute *attr,
++					   const char *buf, size_t count)
++{
++	struct hpec *ec = dev_get_drvdata(dev);
++	int i, ret;
++
++	i = sysfs_match_string(hpec_kbd_timeouts, buf);
++	if (i < 0)
++		return i;
++
++	ret = hpec_command(ec, HPEC_KBD, i, NULL);
++
++	return ret ?: count;
++}
++static DEVICE_ATTR_RW(kbd_backlight_timeout);
++
++/* Only Left Shift+Fn switches the mode, inside the EC, as HP's ACPI reads it */
++static ssize_t fn_lock_show(struct device *dev, struct device_attribute *attr,
++			    char *buf)
++{
++	struct hpec *ec = dev_get_drvdata(dev);
++	u8 reply[HPEC_REPLY_LEN];
++	int ret;
++
++	ret = hpec_command(ec, HPEC_FN_LOCK, HPEC_FN_LOCK_GET, reply);
++	if (ret)
++		return ret;
++
++	return sysfs_emit(buf, "%d\n", reply[0] != HPEC_FN_LOCK_ACTION_KEYS);
++}
++static DEVICE_ATTR_RO(fn_lock);
++
++static struct attribute *hpec_attrs[] = {
++	&dev_attr_fn_lock.attr,
++	&dev_attr_kbd_backlight_timeout.attr,
++	NULL
++};
++ATTRIBUTE_GROUPS(hpec);
++
++static int hpec_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct device *hwmon;
++	u8 reply[HPEC_REPLY_LEN];
++	struct hpec *ec;
++	unsigned int i;
++	int ret;
++
++	ec = devm_kzalloc(dev, sizeof(*ec), GFP_KERNEL);
++	if (!ec)
++		return -ENOMEM;
++
++	ec->client = client;
++	i2c_set_clientdata(client, ec);
++	ret = devm_mutex_init(dev, &ec->lock);
++	if (ret)
++		return ret;
++
++	ret = hpec_command(ec, HPEC_FAN, HPEC_FAN_RPM, reply);
++	if (ret)
++		return dev_err_probe(dev, ret, "EC does not answer\n");
++
++	ec->input = devm_input_allocate_device(dev);
++	if (!ec->input)
++		return -ENOMEM;
++
++	ec->input->name = "HP OmniBook 5 EC hotkeys";
++	ec->input->phys = "hp-omnibook-5-ec/input0";
++	ec->input->id.bustype = BUS_I2C;
++
++	ret = sparse_keymap_setup(ec->input, hpec_keymap, NULL);
++	if (ret)
++		return ret;
++
++	ret = input_register_device(ec->input);
++	if (ret)
++		return ret;
++
++	hwmon = devm_hwmon_device_register_with_info(dev, "hp_omnibook_ec", ec,
++						     &hpec_hwmon_chip, NULL);
++	if (IS_ERR(hwmon))
++		return PTR_ERR(hwmon);
++
++	for (i = 0; i < ARRAY_SIZE(hpec_leds); i++) {
++		struct hpec_led *led = &ec->leds[i];
++
++		led->ec = ec;
++		led->index = hpec_leds[i].index;
++		led->cdev.name = hpec_leds[i].name;
++		led->cdev.default_trigger = hpec_leds[i].trigger;
++		led->cdev.max_brightness = 1;
++		led->cdev.brightness_get = hpec_led_get;
++		led->cdev.brightness_set_blocking = hpec_led_set;
++
++		ret = devm_led_classdev_register(dev, &led->cdev);
++		if (ret)
++			return ret;
++	}
++
++	ec->kbd_led.name = "platform::kbd_backlight";
++	ec->kbd_led.max_brightness = 2;
++	ec->kbd_led.flags = LED_BRIGHT_HW_CHANGED;
++	ec->kbd_led.brightness_get = hpec_kbd_led_get;
++
++	ret = devm_led_classdev_register(dev, &ec->kbd_led);
++	if (ret)
++		return ret;
++
++	if (client->irq > 0) {
++		ret = devm_request_threaded_irq(dev, client->irq, NULL, hpec_irq,
++						IRQF_ONESHOT, "hp-omnibook-5-ec", ec);
++		if (ret)
++			return dev_err_probe(dev, ret, "cannot request the EC interrupt\n");
++	}
++
++	return 0;
++}
++
++static int hpec_standby(struct hpec *ec, bool enter)
++{
++	guard(mutex)(&ec->lock);
++
++	return i2c_smbus_write_byte_data(ec->client, HPEC_STANDBY,
++					 enter ? HPEC_STANDBY_ENTER : HPEC_STANDBY_EXIT);
++}
++
++/* Resume in the order of HP's modern standby _DSM: standby exit, display on */
++static int hpec_resume(struct device *dev)
++{
++	struct hpec *ec = dev_get_drvdata(dev);
++	int i, ret, err;
++
++	/* The first transfer after wake-up can fail on the EC's bus */
++	for (i = 0; i < HPEC_RETRIES; i++) {
++		ret = hpec_standby(ec, false);
++		if (!ret)
++			break;
++		msleep(100);
++	}
++	err = hpec_command(ec, HPEC_OS_FLAG, HPEC_OS_FLAG_STANDBY, NULL);
++	ret = ret ?: err;
++	err = hpec_command(ec, HPEC_OS_FLAG, HPEC_OS_FLAG_DISPLAY_OFF, NULL);
++	ret = ret ?: err;
++
++	if (ec->client->irq > 0)
++		enable_irq(ec->client->irq);
++
++	if (ret)
++		dev_warn(dev, "cannot tell the EC about resume: %d\n", ret);
++
++	return 0;
++}
++
++/* Suspend as HP's _DSM: display off, then standby entry */
++static int hpec_suspend(struct device *dev)
++{
++	struct hpec *ec = dev_get_drvdata(dev);
++	int ret;
++
++	/* No event reads while the I2C controller suspends */
++	if (ec->client->irq > 0)
++		disable_irq(ec->client->irq);
++
++	ret = hpec_command(ec, HPEC_OS_FLAG,
++			   HPEC_OS_FLAG_SET | HPEC_OS_FLAG_DISPLAY_OFF, NULL);
++	if (!ret)
++		ret = hpec_standby(ec, true);
++	if (!ret)
++		ret = hpec_command(ec, HPEC_OS_FLAG,
++				   HPEC_OS_FLAG_SET | HPEC_OS_FLAG_STANDBY, NULL);
++	if (ret) {
++		hpec_resume(dev);
++		return ret;
++	}
++
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(hpec_pm_ops, hpec_suspend, hpec_resume);
++
++static const struct of_device_id hpec_of_match[] = {
++	{ .compatible = "hp,omnibook-5-16-bf1xxx-ec" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, hpec_of_match);
++
++static struct i2c_driver hpec_driver = {
++	.driver = {
++		.name = "hp-omnibook-5-ec",
++		.of_match_table = hpec_of_match,
++		.dev_groups = hpec_groups,
++		.pm = pm_sleep_ptr(&hpec_pm_ops),
++	},
++	.probe = hpec_probe,
++};
++module_i2c_driver(hpec_driver);
++
++MODULE_AUTHOR("Rahul Pon <theflyingrahul@gmail.com>");
++MODULE_DESCRIPTION("HP OmniBook 5 16 embedded controller");
++MODULE_LICENSE("GPL");
 -- 
 2.53.0
 
