@@ -1,69 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433022;
-	b=pG4sLTLTxwIc4/r6+lwys+5jbFJIApRiqoaCFkUao8yG/44/I0ctqLXZ2MF1nVlX9OqE
-	 DysW14xpIukZlih15MvyZZx0YQSLMK2viXN5L0IXCk93OeQflq5Xj5OOYc6S8yrW9ZNZj
-	 /SztREcSLmM5gAAizGxkAwYD6KJllVmeUAKcx3xe3oF/yNgXHZW0X+Xqxxi4sXfN1Bb9g
-	 Mm20gEW+7vNtJWsp1v9p9LthZCc15dE2xLVSMGDdwRV3MBAPYocd46r4aJFg7UHrR+qSl
-	 Usr00ORiBHtiuBLAx67YvyGQNOu71F6wKhYw38JDJRK5bc049hlQyKXB8nm/jVhhmfQ==
+	t=1797433029;
+	b=Jsf2jTf7SgbOv/jXTGFEZtSVyjleu0QEamgUUZlpe/FHEi9Yj747oehdCZckb6svdYIO
+	 Zsu7WhkgREX2a0NPsMAL1U2ctIeZGT9d00WG4E2W5gXGKGEBYvaFEtBiLtxnTE7GfZnQD
+	 TtXdfypry3AOjZVagWykTs0WgwYNrDo6yUzti77KAKwS+34DV3vIrWVVPbNfJ44CZVj9E
+	 5Oj6sOtFVC5qdoBOpmbl+A0r2ysVtBHHrVOsmnV5zSXtVJ+98NzNthHU+N862kqbYW4JX
+	 O9Mt56ygBGEboswKL2vXBjS5lexASlfRK9FofJntoDiqMRGN1ToIOkQ7+uy+r/S3FRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433029;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=w9oMOnVnEwf/nkLWfUMSwJTbc+5433P76B43UvfAvz0=;
-	b=OHwuoODPzEki/oMqBWJJlocJv14dvEfE3jApWtmyLtfpwfVN8A3+6ce2fYr6g7tjLC3/
-	 lA2pi9Y0PqROsHzBKdL/z0kle1k4N2V6pwsuoRhWf5fbJQYX3uuyVv1FBqN6Eb+uQmzXd
-	 17IZygrDQ3L4WGLUfxvo746q5T+hdyc4t7MtgcpaBh08JknXVkNqp7GnsxmyedCWMn3bJ
-	 EEsSfvV0mCnuiuXshvYuNBRlh9pmOb7Uju8NskKP0lITmGoSY0Qud6R3Svq4IUf0BoEFQ
-	 j321CVo99ClDJCSosfE8abVry9E53A6M0BN3FnY0CxIXLbF2E2bClLwYnolGkiVfIeQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=kKfhZ828NH25SpTh2xTxWx88HAfLgu430MqOagTbsq8=;
+	b=XuCQaBDIfBepJwdoUbL8cA0tHbhkISVRW2ALR7T8vr42NmI/Wz7hh98D0W8gWcug05sy
+	 7fKS1GjVxaRDf8dGqgiC7s4kf/9kcNdSIaeeERxAFzaRNkGHokaf89j4e8Y2mclaSphxZ
+	 tFo4v19DnSBE5YntQTgjZM59hwctIhncnZyeNaIHNf+T2rPrmIbPVsh0OrE8QolrSJklq
+	 km2qBX8/AxHwGNggJoOnK3N8qPRNPFOO4AVFuIcSqX9jLidsoOe9dukUmd3PdJqpXG2/2
+	 56XuSP1DadyVQFcFXH3dJjSExcHFyHUnDINd+64l/TsPff4rUTYt5sPx3GdoPBLyjYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ieo6YIIi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAOe4jES;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0659E606A336;
-	Wed, 16 Dec 2026 14:57:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED83606A320;
+	Wed, 16 Dec 2026 14:57:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ieo6YIIi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F5141F0156B;
-	Wed, 16 Dec 2026 14:56:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAOe4jES
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 743911F01566;
+	Wed, 16 Dec 2026 14:57:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433021;
-	bh=w9oMOnVnEwf/nkLWfUMSwJTbc+5433P76B43UvfAvz0=;
-	h=From:To:Cc:Subject:Date;
-	b=Ieo6YIIi8H3ZcKS0XLSee/k9tRiRtneKww9eh7M25maD9a2xZpXPKBPJAVCewKKIU
-	 qQ//dMmjMqUTr0RiFdrZGtnyOTuPFrny38+hM7ZV9nId7VZYKEe7cdah6P9kZAAQ4m
-	 lfGKT+IVq+9ny+cJ0ITMYSS3EHOVO3B7NkxDlQe53qvvwFXiPO6uJMNOpP5o3Lpk8Y
-	 SwiwCqtYDzzkCsw/0r83Ze8IlopXoTI9r+9PmKYMbaSRUam7aTqzM0Akv4Ot1JWJXI
-	 hoIbhOZ5X7q5Yo0lIHhQDckKVruejnIcb6hAJdSrgG6qb5ZeMbPG7AR8IcvMRfd91Q
-	 w0nyH3DlNJ9qQ==
+	s=k20260515; t=1797433029;
+	bh=kKfhZ828NH25SpTh2xTxWx88HAfLgu430MqOagTbsq8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TAOe4jES1gPLHHZ2r0DzTSi1LttxFqFkTN2fI+bEcfNVvZQijIGYgKIcytuIVNAxo
+	 FWCvEv4fORlO0umVkHwCwbVWVVioOtx+xGOCSOVW/QDpcpaknodDTorH7FH7NxatW5
+	 CVHcQdKCVDPZBi6aJ3qjZUxoVAqp5jBj90HTZgcXMA+R68IV6OZQte07Tip1C2vTL8
+	 Sq+9ynNJor8FI9B56Abff07zdrkKICg/LeFU1ftltzGX9xrao5BK63m3LP6RlSPxel
+	 R/dFA/mtCpleK398v9CEw7gSZG8Fm9LDhxUiRhqKiFEuqlCDh2F24KK5KVX+tokKTO
+	 QYUZFE6LCIzSQ==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+To: lee@kernel.org,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
 	Hans de Goede <hansg@kernel.org>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
-	Jorge Lopez <jorge.lopez2@hp.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Kees Cook <kees+treewide@kernel.org>,
+	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
 	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	platform-driver-x86@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
 	Muhammad Bilal <meatuni001@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	Rong Zhang <i@rong.moe>,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Subject: [PATCH v3 00/10] platform/x86: Fix lifetime, bounds, overflow, and IRQ ordering bugs
-Date: Wed, 16 Dec 2026 14:55:42 +0000
-Message-ID: <20261216145656.2305738-1-lee@kernel.org>
+	Rong Zhang <i@rong.moe>
+Subject: [PATCH v3 01/10] platform/x86/amd: pmc: Release devres group before pci_dev_put()
+Date: Wed, 16 Dec 2026 14:55:43 +0000
+Message-ID: <20261216145656.2305738-2-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
+References: <20261216145656.2305738-1-lee@kernel.org>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -73,84 +68,52 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+amd_mp2_stb_deinit() drops its reference on pdev with pci_dev_put(pdev)
+before calling devres_release_group(&pdev->dev, mp2->devres_gid).  If
+that put releases the last reference on pdev, devres_release_group()
+operates on a freed struct device.
 
-This v3 resends the full ten-patch series as requested by Ilpo Jarvinen
-so the entire set can be replaced cleanly with all collected review tags
-and the latest hp-bioscfg review feedback folded in.
+Release the devres group before calling pci_dev_put(pdev).
+
+Fixes: 2dc77993cb5e ("platform/x86/amd/pmc: Add AMD MP2 STB functionality")
+Closes: https://sashiko.dev/#/bug/linux-65ffb871-dbdb-47e2-bb32-23c9d818b68a
+Cc: stable@vger.kernel.org
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
+Reviewed-by: Rong Zhang <i@rong.moe>
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v2 => v3:
+ - Fold Reviewed-by tags from Mario Limonciello, Muhammad Bilal, and Rong Zhang
  - Rebase onto latest linux-next
- - Collect all v1 and v2 Reviewed-by tags on unchanged patches (Mario
-   Limonciello, Rong Zhang, Muhammad Bilal, Hans de Goede, Mark Pearson)
- - hp-bioscfg (patch 4): also bound firmware count by LOG_MAX_ENTRIES
-   (254) per Muhammad Bilal and fix Fixes tag to point to
-   surestart-attributes; drop prior Reviewed-by tags following rework
- - hp-bioscfg (patch 6): express alignment and read width using
-   sizeof(*integer) and a u32 pointer per Muhammad Bilal; drop prior
-   Reviewed-by tags following rework
 
 v1 => v2:
- - Rebase onto latest linux-next
- - hp-bioscfg (patch 3): refactor ATTRIBUTE_PROPERTY_STORE() and
-   store_password_instance() to use __free(kfree) and early error exits
-   per Ilpo Jarvinen
- - lenovo-yogabook (patch 8): move yogabook_remove() into an
-   error_remove: unwind label per Ilpo Jarvinen
+ - Rebase onto latest linux-next (no functional change)
 
-Cc: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Cc: "Ilpo Järvinen" <ilpo.jarvinen@linux.intel.com>
-Cc: "Thomas Weißschuh" <linux@weissschuh.net>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>
-Cc: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Cc: Jorge Lopez <jorge.lopez2@hp.com>
-Cc: Kees Cook <kees+treewide@kernel.org>
-Cc: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
-Cc: Linus Walleij <linusw@kernel.org>
-Cc: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>
-Cc: Muhammad Bilal <meatuni001@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org
-Cc: Rong Zhang <i@rong.moe>
-Cc: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+ drivers/platform/x86/amd/pmc/mp2_stb.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Lee Jones (10):
-  platform/x86/amd: pmc: Release devres group before pci_dev_put()
-  platform/x86/amd: pmc: Check SMU command errors when fetching DRAM
-    address
-  platform/x86: hp-bioscfg: Propagate negative instance ID on attribute
-    store
-  platform/x86: hp-bioscfg: Avoid integer overflow in
-    audit_log_entries_show()
-  platform/x86: hp-bioscfg: Store sysfs kobj only after
-    sysfs_create_group()
-  platform/x86: hp-bioscfg: Account for alignment padding in
-    hp_get_integer_from_buffer()
-  platform/x86: lenovo-yogabook: Free IRQ before yogabook_remove()
-  platform/x86: lenovo-yogabook: Request IRQ after yogabook_probe()
-  platform/x86: x86-android-tablets: Avoid use-after-free of adap->dev
-    on error
-  platform/x86: x86-android-tablets: Put local pinctrl on error in
-    Lenovo codec init
-
- drivers/platform/x86/amd/pmc/mp2_stb.c        |  4 +-
- drivers/platform/x86/amd/pmc/pmc.c            | 11 ++++-
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  |  8 ++--
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  | 41 +++++++++++--------
- .../x86/hp/hp-bioscfg/passwdobj-attributes.c  | 32 +++++++--------
- .../x86/hp/hp-bioscfg/spmobj-attributes.c     | 11 +++--
- .../x86/hp/hp-bioscfg/surestart-attributes.c  | 17 ++++++--
- drivers/platform/x86/lenovo/yogabook.c        | 22 +++++-----
- .../platform/x86/x86-android-tablets/core.c   | 12 ++++--
- .../platform/x86/x86-android-tablets/lenovo.c |  2 +-
- 10 files changed, 96 insertions(+), 64 deletions(-)
-
+diff --git a/drivers/platform/x86/amd/pmc/mp2_stb.c b/drivers/platform/x86/amd/pmc/mp2_stb.c
+index 293cb4602fef..dd8283183717 100644
+--- a/drivers/platform/x86/amd/pmc/mp2_stb.c
++++ b/drivers/platform/x86/amd/pmc/mp2_stb.c
+@@ -213,11 +213,11 @@ void amd_mp2_stb_deinit(struct amd_pmc_dev *dev)
+ 		if (mp2->mmio)
+ 			pci_clear_master(pdev);
+ 
+-		pci_dev_put(pdev);
+-
+ 		if (mp2->devres_gid)
+ 			devres_release_group(&pdev->dev, mp2->devres_gid);
+ 
++		pci_dev_put(pdev);
++
+ 		dev->mp2 = NULL;
+ 	}
+ }
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
