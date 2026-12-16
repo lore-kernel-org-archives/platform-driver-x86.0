@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.147.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454601;
-	b=v8m18rzBxhAtY3cQRiBg3QDQO61RI5nGekLhGKdR4HkNZC81lL9aKQQltRO4v73oy4Cl
-	 HfsssMj7yNR2t0uW1jx2aduJC1nmWPdLINmyiQ5OtxgBdqqAREUK6SIKU/lqUqXN9ySv0
-	 Fht5+55x5DwccwJkqVTrMu/Qgg1NqGEJf1TQ2YAijH0+GKW5NPi9B6vMgAajWD9qkbV2+
-	 BrggQacOJmSXfWxUMF7rb+fkIXi9W+OuLNJu47Ggj0ybFAz7c2ho7aWxKV1lLqbxoeRrg
-	 lGoqI2JAauHjOoy5ucfgG5NoatugnfITyoVVZTr8C6b5fCLJAZD5TnUZSFRIfqBEKRg==
+	t=1797454602;
+	b=AVVXjMpgGiW9+VCOHlni4ExeENyetQ5jqia7ghf2kgA/pNudYhjKH/bGxvzwC4dF46t0
+	 W2VJWBA0gqar5K37y/KCgqLxU9GOh5h5c0Pma+BeNV69GoHT0oDEuFgwuB8Zrgd3ZpO+i
+	 KO6Xr4OE2f1hgYfC0qB+ifzmkqQ8ZdELfzs3dQ4OzIQEO5MTxtkcgt8XGw+QKhwCYoMSI
+	 q6HudjCZodya1Xk0/MQSZSKYLWedjLcbReDBlAsiNOc07gpKUo/ZzD6q8JX1IudxFh4DW
+	 KWgRa9H010ywzCJAMAwc4XGoSSTr/v0erAMFn6Es5wQ5wLeRoyRml5AM3x25yY9ppzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454602;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:X-HPE-SCL:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-HPE-SCL:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=T8hv9GL1R2ljEOwMNWNX1s6ykddgcy2HN0RCq03RzmA=;
-	b=P+jKhaU0+ZNw4fhB4LQUJjdovkV7SVkll+BR39GpDTecHv8ttm/2UhHgmmLyJNAuIHkb
-	 LKtdif+rUL8Q1BGqVqfSnUVTY1w3TjUNjlvaHwDrJTgXepiFi7HunFQ6/msZqzaUVa/Ng
-	 9O/MsDanAGr+Hf0U+2c3A8Al+8Y2SVgpfscuBniK0N3qhwjs8eulsxtuak9olojI5xIQD
-	 oc+0DCVbQd75+NzDn3PflVwpPJRyHxNqqm8ee0vhY1Uc5MJdvCQoAa8EmcGPOLQHTi1R3
-	 6H1+LgD21gKexErP4wI51fzhyJr4H2kvnbCOjGI82olpbJcWueLpzR1ovySNLjXad6g==
+	bh=RPS8m7f9f4O4qMCk4Rz3cirnDXY/aKZZXeO/YHgj8RM=;
+	b=ZtnDHW6vEqqJjKK/A6rw6JVMemtIx/ne2Z4fR5TNXaLlm0IjAnft4P232sMVG7qDxiEf
+	 ZBqPURT6Q5vQf/2MFedAqKAtxU1nxBtfX2VjzdbBYFPvGzOJZd9RwsjwvJkJRvxwpNgHe
+	 xzgRkft0/txirhs0hjF0F9deO7pnD/7oRqT16wtYQGTVgPMXmY64JY4tUNqqdBHdCMINS
+	 Lhc/tQWdl/sG2duWQ33vAV/iXmNcm5mo62FjGNu4i6wrn4+QLU1H/b+ilfnnqVtnbiskb
+	 gXAzEIZDKrkXIaFe+1Z68r/S+JVvmM8Pi2q1FgrZOyYx7Hw2wGj2trdHZnSJDME+8Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hpe.com;
 	spf=pass smtp.mailfrom=hpe.com;
-	dkim=pass header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=jta5TQbM;
+	dkim=pass header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=KZKoxkZx;
 	arc=none smtp.remote-ip=148.163.147.86
 Received: from mx0a-002e3701.pphosted.com (mx0a-002e3701.pphosted.com [148.163.147.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB77606A68B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C717F606A68F;
 	Wed, 16 Dec 2026 20:56:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FB77606A68B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C717F606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hpe.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hpe.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=jta5TQbM
-Received: from pps.filterd (m0134421.ppops.net [127.0.0.1])
-	by mx0b-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK9HUU1471780;
-	Wed, 16 Dec 2026 20:55:45 GMT
+	dkim=pass (2048-bit key) header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=KZKoxkZx
+Received: from pps.filterd (m0134422.ppops.net [127.0.0.1])
+	by mx0b-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGKCRDo2876717;
+	Wed, 16 Dec 2026 20:55:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hpe.com; h=
 	content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pps0720; bh=T8hv9GL1R2ljE
-	OwMNWNX1s6ykddgcy2HN0RCq03RzmA=; b=jta5TQbMOPO6572exX+ALkMlrW6OF
-	LY6gf3oacVwVo+jGSV8M/bNDodM7hJM2SVIyavMhJpBX0Kplm6AGESGNdchD13DK
-	QAAeL0yibpJK/6LWv4aYirN8JJtq7nXwivnKYGl1emYODZUg0BdrU56tRKhvGrpr
-	76KicoB6qXmNp1SN4Eu9wxZ8JtCQhAzO2xaN8VTEuav/0gK6fLMbq9zWWot2Gkpt
-	nuJgc4uUaCtPbD5bzQrcgvVGWZ6NrEKDOy41slsj8hQUMqcAdmJLL8KhAk+uQC7J
-	jLRtkwGBU/+mRiha/fuDUOCedCRcQ97dnXvJwbxGOuS7A9AHpAemcDj/g==
-Received: from p1lg14880.it.hpe.com (p1lg14880.it.hpe.com [16.230.97.201])
-	by mx0b-002e3701.pphosted.com (PPS) with ESMTPS id 4jkxdyb4ms-1
+	:mime-version:references:subject:to; s=pps0720; bh=RPS8m7f9f4O4q
+	MCk4Rz3cirnDXY/aKZZXeO/YHgj8RM=; b=KZKoxkZxpCL6VCqhrcTZjVYIn+37R
+	6u21bKG81jDxo4kKWWf78rKo+T/CI4EteIBs6aMhG6XywzHBI+wJ2ZrnlCJQIkK3
+	KadX2jsVrs8JuZ0hCCfeMGRtVEd4Rh9U84fuZqrBg352t8HXjiFAWGqcJfuDu38P
+	G7ixr1FuO0eXIvcBbJHQJcbRG2nyEjJLxH5VBHtpGqK0pNpSqFVtjIcV7W8kL2zz
+	E+AeUq8s8IlQuV6orgdxtdas+pNklw/7IZwINWYstYtp3Vu51Zsi393Vy16jjpOd
+	3bo13wmSkzBxRbBbbxmhCPbytGGPEIOlBLUB3jlX5qgKKurUvAsCE0EOw==
+Received: from p1lg14879.it.hpe.com (p1lg14879.it.hpe.com [16.230.97.200])
+	by mx0b-002e3701.pphosted.com (PPS) with ESMTPS id 4jm1fs8ggf-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
 	Wed, 16 Dec 2026 20:55:45 +0000 (GMT)
 Received: from p1lg14885.dc01.its.hpecorp.net (unknown [10.119.18.236])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by p1lg14880.it.hpe.com (Postfix) with ESMTPS id 1B2CB800467;
+	by p1lg14879.it.hpe.com (Postfix) with ESMTPS id 5B8DD131BC;
 	Wed, 16 Dec 2026 20:55:45 +0000 (UTC)
 Received: from owl.eag.rdlabs.hpecorp.net (unknown [16.231.227.36])
-	by p1lg14885.dc01.its.hpecorp.net (Postfix) with ESMTP id 75574805E8E;
-	Wed, 16 Dec 2026 20:55:42 +0000 (UTC)
+	by p1lg14885.dc01.its.hpecorp.net (Postfix) with ESMTP id CB9AC805EA6;
+	Wed, 16 Dec 2026 20:55:44 +0000 (UTC)
 Received: by owl.eag.rdlabs.hpecorp.net (Postfix, from userid 200934)
-	id 7140627C05B; Wed, 16 Dec 2026 14:55:41 -0600 (CST)
+	id 146EB27C065; Wed, 16 Dec 2026 14:55:42 -0600 (CST)
 From: Steve Wahl <steve.wahl@hpe.com>
 To: Steve Wahl <steve.wahl@hpe.com>, Dave Hansen <dave.hansen@intel.com>,
         Justin Ernst <justin.ernst@hpe.com>, Kyle Meyer <kyle.meyer@hpe.com>,
@@ -79,9 +79,9 @@ To: Steve Wahl <steve.wahl@hpe.com>, Dave Hansen <dave.hansen@intel.com>,
         Peter Zijlstra <peterz@infradead.org>,
         Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
         platform-driver-x86@vger.kernel.org
-Subject: [PATCH 01/21] x86/platform/uv: Fix uv_gpa_to_gnode() for UV5
-Date: Wed, 16 Dec 2026 14:55:21 -0600
-Message-ID: <20261216205541.11290-2-steve.wahl@hpe.com>
+Subject: [PATCH 11/21] x86/platform/uv: Remove GRU mapping leftovers
+Date: Wed, 16 Dec 2026 14:55:31 -0600
+Message-ID: <20261216205541.11290-12-steve.wahl@hpe.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216205541.11290-1-steve.wahl@hpe.com>
 References: <20261216205541.11290-1-steve.wahl@hpe.com>
@@ -95,59 +95,237 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Dc6COftW c=1 sm=1 tr=0 ts=6b22fad1 cx=c_pps
- a=A+SOMQ4XYIH4HgQ50p3F5Q==:117 a=A+SOMQ4XYIH4HgQ50p3F5Q==:17
+X-Proofpoint-ORIG-GUID: lzvLwi2lLCt9l-wK3ect0D-msneQsvTN
+X-Authority-Analysis: v=2.4 cv=JdkpPkKV c=1 sm=1 tr=0 ts=6b22fad1 cx=c_pps
+ a=5jkVtQsCUlC8zk5UhkBgHg==:117 a=5jkVtQsCUlC8zk5UhkBgHg==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=gQcMVamqm3wCPoSYhaRC:22
- a=ay80y3fxfMS_JZZz1qJy:22 a=MvuuwTCpAAAA:8 a=hbiaTdEJ_9HE6emry4kA:9
- a=zZCYzV9kfG8A:10
-X-Proofpoint-GUID: Fly2NGXdwD115Ugrm85UTKemrkFeNKhv
-X-Proofpoint-ORIG-GUID: Fly2NGXdwD115Ugrm85UTKemrkFeNKhv
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX3VEKN2KmxgaR
- bpULxuepvH65JZbbFXjhXKlZD9KzaGY9GGAB9SMR71KJH8emmnGk/0GodAgXLwj9EA5mlOfq+cB
- 54Myj/tEaq5uUzyPDvtkglyLfrJYPTG21n1EMQN5po4TCf7Z6amMHc53o2WBbBRoIcJTiNqI8/3
- NVEnhbWmbIE3L0v31mOfUAQ2kue19s1DoXwkRUftB9S5z2pjhIIcM/+xT4Bom2h/qri5+tbSqd2
- 6MDoMUTL68tir39oLZRRFvbAyGNeIspg3/NTyaBMv8qrvAhY9j24O4X3Wy5MH8fU5CFfbc8Bg3j
- pxkYU7VJeTvQMmY+jJYPjXI7KaC3FGaqjH58CWILFIPH7KXYkDJ3w9F0kq5aWZCc6CRXEAfkdl0
- KNYKOxoCdmkJExLQWjBy8XUCPj9IGw5YQcex1DY6fqU8d+BknH9pbN2T1oVkNsAKZEoWo7T1Gyb
- SN6uY4ye0SPXwIRc3hg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfXxfa3sgXgy8Wu
- 5sF75TQpbKkluesvKACC6ebJXySlNVhhPjGOMJ0KaI50lRhsySp1QdXMYU7L/dcbC/R3vqTQvzT
- B0dVWTGQhBPtCYKBcwsJGch3JNiO44A=
+ a=ModqzXLkJJ0tFyq98apW:22 a=MvuuwTCpAAAA:8 a=9x72bjD0NIQPQCd1CHUA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX2tekSmKS0x41
+ d+3GOecm/qTmIX0pgVkLCa4RH2Vy5CRRM+syalkEwAXnPazux6atD/QOvJlXrJaVmECwBjyu4Bu
+ eqfQNslIKSDMStZ5/b+PXriRz34PbMs=
+X-Proofpoint-GUID: lzvLwi2lLCt9l-wK3ect0D-msneQsvTN
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX3E/gUZYGDudX
+ koAhT2ocXSyDEYydRruJBwDnnSifTp/uEbkkR+eVJk+BZJbV99rOv0PVN8vYRdIiPSkf3VVof9v
+ uQ6hpkLrPIjiYx/XKzFqgICcfuZDpUyVeSdOPjZyS8A49IcxmTv78sgilxMinvGDk5G4MaODjzQ
+ 4U59sTwT6Vz/+Yo4JKGMKwZyTzBd7QIZihD2CuS1VNqEcM4wvu+Wv5qD5N75rk0drwXyX6ngXqG
+ cxLyC4SNeKfKpWWxME0e4pYLdiuM+usNb8XR/8HCTHhG/wUBCVWROEp2TUW+YlwyUiRXmcDOXF+
+ wDFUlrJvsNT86y6N234JMYehyY8F4tNGJGmAsrqGEpadlmmwKu2+G7P+mPbyWH43B6sN69tYrAk
+ vn4Q2vPPeDmySnlTSAVKEuvMpl0n4iPupcVcQob13KXgbBuvkJ7j65yVGIvcTCSlyiU4cRxM0Fd
+ s3EeN3vJlu6cukupDQQ==
 X-HPE-SCL: -1
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 impostorscore=0 adultscore=0 phishscore=0 suspectscore=0
- priorityscore=1501 bulkscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0
+ suspectscore=0 bulkscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ spamscore=0 phishscore=0 impostorscore=0 clxscore=1011 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160083
 
-In calculating the gnode, the UV5 nasid doesn't have any router bits.
-So the correct shift amount is not a hard coded 1, but the value
-contained in uv_hub_info->nasid_shift.
+UV boot still goes out of its way to accommodate the GRU (Global Reference
+Unit), the hub's memory-access engine:
 
-The upcoming addition of dashboard register access to uv_sysfs will
-use this, so it's important to have it right.
+ - map_gru_high() reads the GRU overlay config MMR and creates a write-back
+   identity mapping of the GRU's per-pnode MMIO window,
+ - it records the window in gru_start_paddr/gru_end_paddr so that
+   uv_is_untracked_pat_range(), installed as x86_platform's
+   ->is_untracked_pat_range, can tell PAT to ignore the range,
+ - and uv_setup_hub_info() stashes the GRU base/shift from the GAM
+   parameters table in uv_hub_info for the driver to find.
+
+The driver that used all of this is gone:
+
+  commit 85de4712bccf ("misc: sgi-gru: Remove SGI GRU driver")
+
+Nothing maps or touches GRU space anymore, so the mapping and the PAT
+exclusion have no effect on anything the kernel does; they just cost a
+chunk of the identity map and an indirect call in the PAT paths.  Remove
+them, which also drops the hub_info fields and UV_GLOBAL_GRU_MMR_BASE.
+
+With the GRU gone map_high() only ever maps uncached, so fold the map_type
+argument away.
+
+x86_platform.is_untracked_pat_range falls back to the default is_ISA_range,
+which is what the UV version did for everything but the GRU window.  The
+GAM parameters table still reports the GRU base and shift and
+decode_gam_params() still prints them; only the kernel's copy goes away.
+
+No functional change intended beyond no longer creating a mapping that had
+no users.
 
 Signed-off-by: Steve Wahl <steve.wahl@hpe.com>
 ---
- arch/x86/include/asm/uv/uv_hub.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/x86/include/asm/uv/uv_hub.h   |  4 --
+ arch/x86/kernel/apic/x2apic_uv_x.c | 70 +++---------------------------
+ 2 files changed, 6 insertions(+), 68 deletions(-)
 
 diff --git a/arch/x86/include/asm/uv/uv_hub.h b/arch/x86/include/asm/uv/uv_hub.h
-index ea877fd83114..da149dd1012f 100644
+index 432eb16821a9..801a507d6edf 100644
 --- a/arch/x86/include/asm/uv/uv_hub.h
 +++ b/arch/x86/include/asm/uv/uv_hub.h
-@@ -489,7 +489,7 @@ static inline unsigned long uv_gpa_to_gnode(unsigned long gpa)
- 	if (n_lshift)
- 		return gpa >> n_lshift;
+@@ -168,8 +168,6 @@ struct uv_hub_info_s {
+ 	unsigned long		gnode_upper;
+ 	unsigned long		lowmem_remap_top;
+ 	unsigned long		lowmem_remap_base;
+-	unsigned long		global_gru_base;
+-	unsigned long		global_gru_shift;
+ 	unsigned short		pnode;
+ 	unsigned short		pnode_mask;
+ 	unsigned short		coherency_domain_number;
+@@ -331,8 +329,6 @@ union uvh_apicid {
  
--	return uv_gam_range(gpa)->nasid >> 1;
-+	return uv_gam_range(gpa)->nasid >> uv_hub_info->nasid_shift;
+ #define UV_GLOBAL_MMR64_BASE		(uv_hub_info->global_mmr_base)
+ 
+-#define UV_GLOBAL_GRU_MMR_BASE		0x4000000
+-
+ #define _UV_GLOBAL_MMR64_PNODE_SHIFT	26
+ #define UV_GLOBAL_MMR64_PNODE_SHIFT	(uv_hub_info->global_mmr_shift)
+ 
+diff --git a/arch/x86/kernel/apic/x2apic_uv_x.c b/arch/x86/kernel/apic/x2apic_uv_x.c
+index 42568ceec481..22dc31b29dc6 100644
+--- a/arch/x86/kernel/apic/x2apic_uv_x.c
++++ b/arch/x86/kernel/apic/x2apic_uv_x.c
+@@ -30,7 +30,6 @@
+ static enum uv_system_type	uv_system_type;
+ static int			uv_hubbed_system;
+ static int			uv_hubless_system;
+-static u64			gru_start_paddr, gru_end_paddr;
+ static union uvh_apicid		uvh_apicid;
+ static int			uv_node_id;
+ 
+@@ -83,19 +82,6 @@ static unsigned long __init uv_early_read_mmr(unsigned long addr)
+ 	return val;
  }
  
- /* gpa -> pnode */
+-static inline bool is_GRU_range(u64 start, u64 end)
+-{
+-	if (!gru_start_paddr)
+-		return false;
+-
+-	return start >= gru_start_paddr && end <= gru_end_paddr;
+-}
+-
+-static bool uv_is_untracked_pat_range(u64 start, u64 end)
+-{
+-	return is_ISA_range(start, end) || is_GRU_range(start, end);
+-}
+-
+ static void __init early_get_pnodeid(void)
+ {
+ 	int pnode;
+@@ -439,7 +425,6 @@ static int __init uv_set_system_type(char *_oem_id, char *_oem_table_id)
+ 	early_set_apic_mode();
+ 	early_get_pnodeid();
+ 	early_get_apic_socketid_shift();
+-	x86_platform.is_untracked_pat_range = uv_is_untracked_pat_range;
+ 	x86_platform.nmi_init = uv_nmi_init;
+ 	uv_tsc_check_sync();
+ 
+@@ -820,10 +805,7 @@ static __init void get_lowmem_redirect(unsigned long *base, unsigned long *size)
+ 	*base = *size = 0;
+ }
+ 
+-enum map_type {map_wb, map_uc};
+-static const char * const mt[] = { "WB", "UC" };
+-
+-static __init void map_high(char *id, unsigned long base, int pshift, int bshift, int max_pnode, enum map_type map_type)
++static __init void map_high(char *id, unsigned long base, int pshift, int bshift, int max_pnode)
+ {
+ 	unsigned long bytes, paddr;
+ 
+@@ -833,43 +815,10 @@ static __init void map_high(char *id, unsigned long base, int pshift, int bshift
+ 		pr_info("UV: Map %s_HI base address NULL\n", id);
+ 		return;
+ 	}
+-	if (map_type == map_uc)
+-		init_extra_mapping_uc(paddr, bytes);
+-	else
+-		init_extra_mapping_wb(paddr, bytes);
+-
+-	pr_info("UV: Map %s_HI 0x%lx - 0x%lx %s (%d segments)\n",
+-		id, paddr, paddr + bytes, mt[map_type], max_pnode + 1);
+-}
+-
+-static __init void map_gru_high(int max_pnode)
+-{
+-	union uvh_rh_gam_gru_overlay_config_u gru;
+-	unsigned long mask, base;
+-	int shift;
+-
+-	if (UVH_RH_GAM_GRU_OVERLAY_CONFIG) {
+-		gru.v = uv_read_local_mmr(UVH_RH_GAM_GRU_OVERLAY_CONFIG);
+-		shift = UVH_RH_GAM_GRU_OVERLAY_CONFIG_BASE_SHFT;
+-		mask = UVH_RH_GAM_GRU_OVERLAY_CONFIG_BASE_MASK;
+-	} else if (UVH_RH10_GAM_GRU_OVERLAY_CONFIG) {
+-		gru.v = uv_read_local_mmr(UVH_RH10_GAM_GRU_OVERLAY_CONFIG);
+-		shift = UVH_RH10_GAM_GRU_OVERLAY_CONFIG_BASE_SHFT;
+-		mask = UVH_RH10_GAM_GRU_OVERLAY_CONFIG_BASE_MASK;
+-	} else {
+-		pr_err("UV: GRU unavailable (no MMR)\n");
+-		return;
+-	}
++	init_extra_mapping_uc(paddr, bytes);
+ 
+-	if (!gru.s.enable) {
+-		pr_info("UV: GRU disabled (by BIOS)\n");
+-		return;
+-	}
+-
+-	base = (gru.v & mask) >> shift;
+-	map_high("GRU", base, shift, shift, max_pnode, map_wb);
+-	gru_start_paddr = ((u64)base << shift);
+-	gru_end_paddr = gru_start_paddr + (1UL << shift) * (max_pnode + 1);
++	pr_info("UV: Map %s_HI 0x%lx - 0x%lx UC (%d segments)\n",
++		id, paddr, paddr + bytes, max_pnode + 1);
+ }
+ 
+ static __init void map_mmr_high(int max_pnode)
+@@ -899,7 +848,7 @@ static __init void map_mmr_high(int max_pnode)
+ 	}
+ 
+ 	if (enable)
+-		map_high("MMR", base, shift, shift, max_pnode, map_uc);
++		map_high("MMR", base, shift, shift, max_pnode);
+ 	else
+ 		pr_info("UV: MMR disabled\n");
+ }
+@@ -1024,7 +973,7 @@ static void __init calc_mmioh_map(enum mmioh_arch index,
+ 		id, base, shift, m_io, max_io, max_pnode);
+ 
+ 	if (max_io >= 0 && !mapped)
+-		map_high(id, base, shift, m_io, max_io, map_uc);
++		map_high(id, base, shift, m_io, max_io);
+ }
+ 
+ static __init void map_mmioh_high(int min_pnode, int max_pnode)
+@@ -1219,8 +1168,6 @@ static void __init uv_init_hub_info(struct uv_hub_info_s *hi)
+ 	if (uv_gp_table) {
+ 		hi->global_mmr_base	= uv_gp_table->mmr_base;
+ 		hi->global_mmr_shift	= uv_gp_table->mmr_shift;
+-		hi->global_gru_base	= uv_gp_table->gru_base;
+-		hi->global_gru_shift	= uv_gp_table->gru_shift;
+ 		hi->gpa_shift		= uv_gp_table->gpa_shift;
+ 		hi->gpa_mask		= (1UL << hi->gpa_shift) - 1;
+ 	} else {
+@@ -1238,10 +1185,6 @@ static void __init uv_init_hub_info(struct uv_hub_info_s *hi)
+ 	pr_info("UV: N:%d M:%d m_shift:%d n_lshift:%d\n", hi->n_val, hi->m_val, hi->m_shift, hi->n_lshift);
+ 	pr_info("UV: gpa_mask/shift:0x%lx/%d pnode_mask:0x%x apic_pns:%d\n", hi->gpa_mask, hi->gpa_shift, hi->pnode_mask, hi->apic_pnode_shift);
+ 	pr_info("UV: mmr_base/shift:0x%lx/%ld\n", hi->global_mmr_base, hi->global_mmr_shift);
+-	if (hi->global_gru_base)
+-		pr_info("UV: gru_base/shift:0x%lx/%ld\n",
+-			hi->global_gru_base, hi->global_gru_shift);
+-
+ 	pr_info("UV: gnode_upper:0x%lx gnode_extra:0x%x\n", hi->gnode_upper, hi->gnode_extra);
+ }
+ 
+@@ -1799,7 +1742,6 @@ static void __init uv_system_init_hub(void)
+ 	}
+ 
+ 	pr_info("UV: min_pnode:%02x max_pnode:%02x\n", min_pnode, max_pnode);
+-	map_gru_high(max_pnode);
+ 	map_mmr_high(max_pnode);
+ 	map_mmioh_high(min_pnode, max_pnode);
+ 
 -- 
 2.43.0
 
