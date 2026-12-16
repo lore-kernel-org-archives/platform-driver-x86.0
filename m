@@ -1,68 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.147.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797454606;
-	b=mf2ocaRVlhqaQzTlJ9xofkaFT3lqVGBqTWZeU1NQMFY11fdiLOLkTanJzVVyav2EU0U0
-	 irmr60X1s4bx23QfzV5BithdFOM9qwKlXkc1j3rcWag87maAZ0+dPobjSu9xs8cettW9/
-	 OZkmjcZ96WN3Txb8JQpaplASYlVT6z5oHx1LTFd2YIrfkNfMqMrhzMJ50UcLOPzm7/PDb
-	 MPAHPNp4OQjQceHwvPigc06pHDhO0BbOHZTjs+8D8l8r9Utm1qRGxCCYWYJxzDJWDuT8M
-	 tcYnhSN14o4UoTsVc3rwkoZCSVnWDVo6hj9SzqWOUyPX8bjkM5dhsKXhO3Bd5XUppHA==
+	b=QrOuAcnocQg1MsWhrn+2x8pctoDTRV8DLuE24wDmElvvbOy5AFPxWw5md5fgUyrSoKgg
+	 Q5LMmr4wkv67qpbfFDPT0dYzne3Zd2kRtFfYb3w6CAcBoKHRVBKV5dZAw9mtZIqELqRVN
+	 IsXf5C3OrnmPRJfyAVSGjSv1dGONP9KHE1WqlAnznNySKBykSGcmkD50wjFXjZN/F6eDy
+	 DoT1uDe9N3VfkPIr9Yp/fOxaK85Q/hYJOaUhnbyaLEuG0uEOlicy0CSZGYYVlxrM9y/yf
+	 8qsnJY4OErEiWg0SmLtF4BXDdidcyx0diBvvzpXVqvknT3KUT/58IQ5AHjnvHc5+Q5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797454606;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-HPE-SCL:X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=vACWvFMchhkxb2N4+GLJ16b/rf1EcACW8jO5vkpzjHs=;
-	b=fywB+ds7jMgWKRLFKMmjYgsJGLMan4yWVlzQBn8ON5PigPrUqjQpXyLrOC9UEdbbcOiy
-	 6Vnv0qSnhxWTwH2hKkIRst1moJmKKnD4ycLUkbUiac4OJXENaprFaVSgew23CdqsWNio2
-	 hQGINSvNQQrdIzCu+xTZJ7P84q0OE1W60TUCTjDLbiukYGklNDGVwEO++WaEAXqyJZG+f
-	 ZEmFzfjBdUkSejtcmdNXKycvkhqD9ZVr77W0UNY70YdLLWO5TKRGnL/HVYTonYoWdyMLz
-	 9UUtCtVkRky3uU7ADWNUYopMgmJ3qTF5OXjQZswLADlm5cTp44/VClCknp/lGrTyiCQ==
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-HPE-SCL:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=H2qw99lMqMX1Y/n2Xj+DzVTuSj6mA+EZ9kRa5ZbxGN8=;
+	b=N1wNP9YPKmPdGTwQ31IY37PHmRlOGGmffklwtI/a2H4BmvL4C0oHZipaLdaNGa8FblCQ
+	 /Isg1M+rGUgiemRioqH4auDyHbfV64v8eHPXfHQJuZehEbkcLNLQybzyTfNsavx2452II
+	 OWDX1Jgmjhrc/IhZHiNQoodU7fdAThnzSrjjLhEOR41XSR4QxiDa1KgpyfoIekWgfvkkN
+	 Ri4trZuhajPQAFJiwMJ83jYQtH5kI7dLHwo8gmEuh0qiTi/Y+BkiU30iCB4fAgm2cYQDs
+	 1caJcYiNpaN/1+vxSedTl1QT1yU3zjpfMhzloW0qqIBYOBECL2XAw2/gXm+YYaRRmWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hpe.com;
 	spf=pass smtp.mailfrom=hpe.com;
-	dkim=pass header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=RPNBi7VS;
+	dkim=pass header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=oV4nwjvk;
 	arc=none smtp.remote-ip=148.163.147.86
 Received: from mx0a-002e3701.pphosted.com (mx0a-002e3701.pphosted.com [148.163.147.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C33DA606A339;
-	Wed, 16 Dec 2026 20:56:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C33DA606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF3D0606A687;
+	Wed, 16 Dec 2026 20:56:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF3D0606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hpe.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hpe.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=RPNBi7VS
-Received: from pps.filterd (m0148663.ppops.net [127.0.0.1])
-	by mx0a-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK9ewH770267;
+	dkim=pass (2048-bit key) header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=oV4nwjvk
+Received: from pps.filterd (m0134420.ppops.net [127.0.0.1])
+	by mx0b-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK8lOq1468502;
 	Wed, 16 Dec 2026 20:55:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hpe.com; h=
 	content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pps0720; bh=vACWvFMchhkxb
-	2N4+GLJ16b/rf1EcACW8jO5vkpzjHs=; b=RPNBi7VS9Brg1GvjJ5uvbfSRFLifs
-	pYvGqs7hfEs/IJPyBYJFF1hc4EjrTVXz8NoU/kagSUzSkBaJ4EoEVKd8oLvBYkfR
-	G8IrNzybEKcyoOyiHzmxnIOSQbg7vlrDwdqkJWagcLuJ48CJdADWvKfPFpcfphUC
-	9pEBvi1lNxFpwzNoWo3BLW86VaFOwiwI6wWTBHaOpOPYke37wPKluNqY4AplE73p
-	DCjobN8B44fRyPl7Y5LP4ZFMBCdS34FKV1jMMvy72KlPOWi1pAq0+lH+9uz2YbAd
-	XIcYTFhobEG8sao1mCjmqXtM/qfG3scuczPSV2iOAMdx3xzaU1DTiUEYA==
-Received: from p1lg14879.it.hpe.com (p1lg14879.it.hpe.com [16.230.97.200])
-	by mx0a-002e3701.pphosted.com (PPS) with ESMTPS id 4jkwvmkp93-1
+	:mime-version:references:subject:to; s=pps0720; bh=H2qw99lMqMX1Y
+	/n2Xj+DzVTuSj6mA+EZ9kRa5ZbxGN8=; b=oV4nwjvkRxFW45ql3aoKNX5W95Ye9
+	wnofCo5mVOBBXYHlnn0vuqaQudJ75zwdxLIwiO78wxVpIxV3DZ+B0MxomehRRBiJ
+	7Fcj0nro7Pted0Bi4yw7MsjOpfs0JL+gJ+qkPoI/Xsjxeim2ywfzI8wQUHeE3Vyj
+	+TbTM/yVUh3XrCa3kzQOrqKm3RWNhAmp3vSgK7ERaKA0UtHoa1NVGfHZT6aAKFaa
+	gPkbC4BBbPw1gpeynIagfnAwJU0m/hxtofHFMD5kbLojNTUMxglTcI1g0vmsNcLC
+	R7ZXle4pdYiBWwBHWnulEcOtZmieCOgjdChxOtlwKxBMGBR8hl8v2b9Vw==
+Received: from p1lg14878.it.hpe.com (p1lg14878.it.hpe.com [16.230.97.204])
+	by mx0b-002e3701.pphosted.com (PPS) with ESMTPS id 4jkwtxupj4-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
 	Wed, 16 Dec 2026 20:55:46 +0000 (GMT)
-Received: from p1lg14885.dc01.its.hpecorp.net (unknown [10.119.18.236])
+Received: from p1lg14886.dc01.its.hpecorp.net (unknown [10.119.18.237])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by p1lg14879.it.hpe.com (Postfix) with ESMTPS id 960A5131BB;
-	Wed, 16 Dec 2026 20:55:45 +0000 (UTC)
+	by p1lg14878.it.hpe.com (Postfix) with ESMTPS id 0382913142;
+	Wed, 16 Dec 2026 20:55:46 +0000 (UTC)
 Received: from owl.eag.rdlabs.hpecorp.net (unknown [16.231.227.39])
-	by p1lg14885.dc01.its.hpecorp.net (Postfix) with ESMTP id C3677804BC3;
-	Wed, 16 Dec 2026 20:55:44 +0000 (UTC)
+	by p1lg14886.dc01.its.hpecorp.net (Postfix) with ESMTP id A359D80162A;
+	Wed, 16 Dec 2026 20:55:45 +0000 (UTC)
 Received: by owl.eag.rdlabs.hpecorp.net (Postfix, from userid 200934)
-	id B0D2D27C05F; Wed, 16 Dec 2026 14:55:41 -0600 (CST)
+	id 8501327C06D; Wed, 16 Dec 2026 14:55:42 -0600 (CST)
 From: Steve Wahl <steve.wahl@hpe.com>
 To: Steve Wahl <steve.wahl@hpe.com>, Dave Hansen <dave.hansen@intel.com>,
         Justin Ernst <justin.ernst@hpe.com>, Kyle Meyer <kyle.meyer@hpe.com>,
@@ -79,9 +80,9 @@ To: Steve Wahl <steve.wahl@hpe.com>, Dave Hansen <dave.hansen@intel.com>,
         Peter Zijlstra <peterz@infradead.org>,
         Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
         platform-driver-x86@vger.kernel.org
-Subject: [PATCH 05/21] x86/platform/uv: Remove unused exports
-Date: Wed, 16 Dec 2026 14:55:25 -0600
-Message-ID: <20261216205541.11290-6-steve.wahl@hpe.com>
+Subject: [PATCH 19/21] x86/platform/uv: Remove unused GEO_MAX_LEN
+Date: Wed, 16 Dec 2026 14:55:39 -0600
+Message-ID: <20261216205541.11290-20-steve.wahl@hpe.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216205541.11290-1-steve.wahl@hpe.com>
 References: <20261216205541.11290-1-steve.wahl@hpe.com>
@@ -95,122 +96,64 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: 6f2FoG4IKEuPPgkYxtQj_bI3dnGNJ95p
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfXzdFMoapuw3uG
- Q3vcnfFTcC+iF5UYMtlr+/RXe+rmqh+8jBbAufd2+LAk3QgRALcbNraS0/x7vN4TXZCC7WHyAZL
- WXk0/qpYVu2swdkCRAr+ZEZLyToyYvGGv9s/ZLdvyhhtZnd4Sr0+Y3K2CkLwJHF9L8k7ms+55O/
- jioOtSoAQlHqoHy2JYccRaCR8oQYC6eDx9+U94gvHMtp5+VRYZahaN56Ah4cQrT1OGIJfqHnq6s
- 4D69fqWywUG9016+bk0P/4VZl9Dhb6hs3RCvkYS4+8uNufJvXSeU8NMHWqe/eT8Shf9EyfpdkPf
- rKkaIT5y+LmfKACv3FzB+0gXI9J4U1/j4YZchQ2wxdzI5cuID7HbhOJaWIksCAyND2+HlRkrNLF
- GX0j8+pY/loo9/DwbuEULqc1L6CxKpWDXViU/9ItSI0hw+AOsQ4z9eftwljPlcpUYXqKZ4eIzgX
- SGoPIFuenTxbu3+CPPw==
-X-Proofpoint-GUID: 6f2FoG4IKEuPPgkYxtQj_bI3dnGNJ95p
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX3MjR30HiMEoc
- lx59qdo0YtrFRbWx6U+Cml0SayEbwpNJFw7GdGSF5zP6e1yPWq0mPi5Dvf9denFXCBOn48ElF7Q
- D6LR+8Y6roFbg5PrwVL5Ljfzs73J900=
-X-Authority-Analysis: v=2.4 cv=DobDa2/+ c=1 sm=1 tr=0 ts=6b22fad2 cx=c_pps
- a=5jkVtQsCUlC8zk5UhkBgHg==:117 a=5jkVtQsCUlC8zk5UhkBgHg==:17
+X-Proofpoint-ORIG-GUID: BLUTbCD_FLc2lDZu1FFQM6NmhyIhX1Lt
+X-Authority-Analysis: v=2.4 cv=dqdOmFg4 c=1 sm=1 tr=0 ts=6b22fad2 cx=c_pps
+ a=UObrlqRbTUrrdMEdGJ+KZA==:117 a=UObrlqRbTUrrdMEdGJ+KZA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=gQcMVamqm3wCPoSYhaRC:22
- a=6_mrDcixewTG61oOsKN3:22 a=MvuuwTCpAAAA:8 a=-rlCrXu35nK94wXL7LcA:9
+ a=RtSn8ETxjE2H05FtM2s8:22 a=MvuuwTCpAAAA:8 a=k9uP02TtcqP8CXBqVNwA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX51AA8PVCZwTo
+ LSAbK7JX19/4+YYpal7QSb2kmDlxJLk4eEYo9lDWT9qdu25kLH2g5dfY5/d2uhr8oeiW0u9lnVL
+ fw8/Y+hRDzdwkhMfhc19IrxzmQgjbpixbdCBiI5mwJwziAfiwuN0gjx/VGVU9K/9vJkAj6GtdLd
+ YlTRNYHL1TdYqcLUT/a4eh5H4qm31L6GCW3Jr9fTbaxOJXbkwYlYP/O3ruo6oT3UaQwwlHyi650
+ M1QPb0VYLlpH8AGm+JffIJLNwbVe/BdU9t3Kk4oe16GWdN5MtREu/bN17poWGpzbkA6imQxFZ12
+ e180+oVvMTe8yidLsUJao4GalLcQGC2sryqCn2myE29nHRlCkl8w2tvWYzMv6u86RkwBThllGCK
+ yhpJwCXQYsNhKz4BXtUkW975AXNXYaxs7VdvU6mrjCL0WeeF4pCvGl3x3YIFtOZ8tT/+6QPI28O
+ Xe8JAQB5HtxfJ9E32Lw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfXzLxYmihHI19B
+ GOzpjEtF+j1IoUmDoKAWwdg48OktCy/qz904x2Y7hF/zPlKuGnTPQPq9asEHOL13iEzSR+avPb0
+ okHRRm0PYSzMFilTQq4oAVCKgy2laVI=
+X-Proofpoint-GUID: BLUTbCD_FLc2lDZu1FFQM6NmhyIhX1Lt
 X-HPE-SCL: -1
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 phishscore=0 adultscore=0 lowpriorityscore=0
- impostorscore=0 malwarescore=0 spamscore=0 suspectscore=0 clxscore=1015
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ priorityscore=1501 impostorscore=0 suspectscore=0 malwarescore=0
+ clxscore=1015 bulkscore=0 spamscore=0 phishscore=0 adultscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612160083
 
-The SGI UV BIOS message-queue watchlist, memory-protection and
-reserved-page calls, along with uv_setup_irq()/uv_teardown_irq(),
-existed purely to serve the sgi-xp and sgi-gru drivers.  Those drivers
-were removed by:
+GEO_MAX_LEN was the size of the buffer needed to format a geoid_u into a
+human readable location string.  No such formatting code has existed in the
+tree since the ia64 sn2 platform was removed, and the x86 uv_sysfs driver
+builds its location strings from geo_rack()/geo_slot()/geo_blade() without
+needing a fixed bound.
 
-  commit dbf69afe320eb ("misc: sgi-xp: Remove SGI XP drivers")
-  commit 85de4712bccfa ("misc: sgi-gru: Remove SGI GRU driver")
-
-which took the last callers with them.  Six functions are now exported
-with no caller anywhere in the tree - not even inside the files that
-define them.
-
-Remove the exports.  The functions themselves are left in place for
-now since they are still declared in the UV BIOS/IRQ headers, but they
-are dead code and will be removed by a later patch in this series.
-
-uv_irq.c loses its last export, so drop the now-unnecessary
-<linux/export.h> include too.
+The GEO_TYPE_* values and the geoid_u substructures are left alone: they
+describe the layout the UV BIOS fills in via uv_bios_get_geoinfo(), so they
+are an interface description rather than dead code.
 
 No functional change intended.
 
 Signed-off-by: Steve Wahl <steve.wahl@hpe.com>
 ---
- arch/x86/platform/uv/bios_uv.c | 4 ----
- arch/x86/platform/uv/uv_irq.c  | 3 ---
- 2 files changed, 7 deletions(-)
+ arch/x86/include/asm/uv/uv_geo.h | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/arch/x86/platform/uv/bios_uv.c b/arch/x86/platform/uv/bios_uv.c
-index bf31af3d32d6..ea157fc62755 100644
---- a/arch/x86/platform/uv/bios_uv.c
-+++ b/arch/x86/platform/uv/bios_uv.c
-@@ -122,7 +122,6 @@ uv_bios_mq_watchlist_alloc(unsigned long addr, unsigned int mq_size,
+diff --git a/arch/x86/include/asm/uv/uv_geo.h b/arch/x86/include/asm/uv/uv_geo.h
+index 027a9258dbca..6c00c69b0603 100644
+--- a/arch/x86/include/asm/uv/uv_geo.h
++++ b/arch/x86/include/asm/uv/uv_geo.h
+@@ -70,8 +70,6 @@ union geoid_u {
  
- 	return watchlist;
- }
--EXPORT_SYMBOL_GPL(uv_bios_mq_watchlist_alloc);
+ /* Defined constants */
  
- int
- uv_bios_mq_watchlist_free(int blade, int watchlist_num)
-@@ -130,7 +129,6 @@ uv_bios_mq_watchlist_free(int blade, int watchlist_num)
- 	return (int)uv_bios_call_irqsave(UV_BIOS_WATCHLIST_FREE,
- 				blade, watchlist_num, 0, 0, 0);
- }
--EXPORT_SYMBOL_GPL(uv_bios_mq_watchlist_free);
- 
- s64
- uv_bios_change_memprotect(u64 paddr, u64 len, enum uv_memprotect perms)
-@@ -138,7 +136,6 @@ uv_bios_change_memprotect(u64 paddr, u64 len, enum uv_memprotect perms)
- 	return uv_bios_call_irqsave(UV_BIOS_MEMPROTECT, paddr, len,
- 					perms, 0, 0);
- }
--EXPORT_SYMBOL_GPL(uv_bios_change_memprotect);
- 
- s64
- uv_bios_reserved_page_pa(u64 buf, u64 *cookie, u64 *addr, u64 *len)
-@@ -146,7 +143,6 @@ uv_bios_reserved_page_pa(u64 buf, u64 *cookie, u64 *addr, u64 *len)
- 	return uv_bios_call_irqsave(UV_BIOS_GET_PARTITION_ADDR, (u64)cookie,
- 				    (u64)addr, buf, (u64)len, 0);
- }
--EXPORT_SYMBOL_GPL(uv_bios_reserved_page_pa);
- 
- s64 uv_bios_freq_base(u64 clock_type, u64 *ticks_per_second)
- {
-diff --git a/arch/x86/platform/uv/uv_irq.c b/arch/x86/platform/uv/uv_irq.c
-index 4f200ac96ce0..9bcfb00fcf55 100644
---- a/arch/x86/platform/uv/uv_irq.c
-+++ b/arch/x86/platform/uv/uv_irq.c
-@@ -8,7 +8,6 @@
-  * Copyright (C) 2008 Silicon Graphics, Inc. All rights reserved.
-  */
- 
--#include <linux/export.h>
- #include <linux/rbtree.h>
- #include <linux/slab.h>
- #include <linux/irq.h>
-@@ -197,7 +196,6 @@ int uv_setup_irq(char *irq_name, int cpu, int mmr_blade,
- 	return irq_domain_alloc_irqs(domain, 1,
- 				     uv_blade_to_memory_nid(mmr_blade), &info);
- }
--EXPORT_SYMBOL_GPL(uv_setup_irq);
- 
- /*
-  * Tear down a mapping of an irq and vector, and disable the specified MMR that
-@@ -210,4 +208,3 @@ void uv_teardown_irq(unsigned int irq)
- {
- 	irq_domain_free_irqs(irq, 1);
- }
--EXPORT_SYMBOL_GPL(uv_teardown_irq);
+-#define GEO_MAX_LEN	48
+-
+ #define GEO_TYPE_INVALID	0
+ #define GEO_TYPE_MODULE		1
+ #define GEO_TYPE_NODE		2
 -- 
 2.43.0
 
