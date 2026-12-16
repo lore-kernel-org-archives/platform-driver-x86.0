@@ -1,90 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.143.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454695;
-	b=Oa4DJhbh1MQHuFi7BDhUJNykAMFlbKKCIUeQZ965MTq+JC//UhDiPyXfIfZ+9u6LL87H
-	 b5KFJx6ML9wvNZZRNRyl1We9hhJhauSd1h98p+KnXYUwGE+g+USscgxUy6yH01rm7OZhI
-	 e08SGVHeY32fEs4BZC1gHfk785rrj3BAa5ajT2w6VIfUGT4rdRlRezQS0oj5dlWNZ3+Fy
-	 3tucckmKy/dNv8s9YZ3r4a6Yocee5JtgkKfuICTHrN+bGHVObHaXPBTfVjY/epeulG10C
-	 E8nuQnYz85P9J4MV1NMWiMPYNcXVNJujCBET4OWJrP05AqeNnm9q14WGF0Q9fMBizLg==
+	t=1797457967;
+	b=U8dSHrxceAdOS/eFPMCMu3sBPaM7lfAq5N49v0wmQ4BE9X81S2TS/b3k2hjDDyoq3OZf
+	 lODXmau2UFDGXAiNX8HOmr6jiaj8upwbRY3BIuycKROTJxVxmjeJq6WevM+b0tb56cKWU
+	 JPBLH3FS7FBvOi/PTtCbU1Icbp7rg62aHm0MTbJd+qOsHn9TKq4hj5Dq66yIMr5yI3Ud3
+	 CsUCISRZh1Wn2/EBPs0QLZyd7UGJWPEg89xs9PN4lANE/gvXVH4jBKh0wm23CzKAJ9diT
+	 YL6d8F7vPwVT5Dm4bwmya6//59cjAlqEEuuO9x3FORqEMfPSZuGPCcgqKh9EirG0C0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454695;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:X-HPE-SCL:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=tuF5oZDJGXYrJ6cYUsuXJy3owdn9SazxuQykzILkiMc=;
-	b=W9QtG2H6Vv4jNxdyhmzSKhLABZXxcfpEuKoRBhEP8Tb0iqHbER4tUpWGWF+gMg6cdQna
-	 ALPYMt4PVHZHt/gbL3jKT7O+AMar9l4pOjjt33EtAl5GpuA9RDoMKfxTFs5L1ONvi8yrl
-	 kmc6Xl2P0FwB/zY4K/1QUX2HF0/T2r0uO2EIToWbKAhV12ilQB3PbdPgcp0oKhYJW/g5L
-	 u0SSqSmIeDj43U06hp7RwoShRDtJSTvObUGVYUDdfJEwV3HsVE4K8KyuptNN4lOlRy6h5
-	 fJTrF+W7kV4KuI47Cg11RD5OGR3hxqvWD7w2vrwWULL8D9vJ+qwgs+dki+hbKyxFEeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457967;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sWc5KlXxXYDIHPWHko2jE9PqTA5L1DGX0WRKxB+uPn4=;
+	b=3yrC4tz/vsWsvZZCPcib96CINLT3eY8Vrx6GJ8DmKjDkV4vs853b/oxpFh5woPkknD2E
+	 ZpV0sncZZCsTVR5kjzKqST359BpQRIDaIHef1+vkab2HMExNJYf9zHMVNqSlCgYynOno0
+	 1Dz9Yar21hALB8GgZj5mWpIGwBqZeLKTqvVjpxEPbjhY91ny9KOp1Ok4qNBahUmw68IvW
+	 tHBcOUXNCakWu8vG6xeZx58yhGwsACNVW3kSvAYYkEu7dylP75yV80YNtyXo0c0vBfIPL
+	 uOFpHmhB3kIas0bbSL9sF+Z9TpX8ldNqPgzVGGUmdYwvEyQN97Q5sW92kUUV07WL8vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hpe.com;
-	spf=pass smtp.mailfrom=hpe.com;
-	dkim=pass header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=kexWxUge;
-	arc=none smtp.remote-ip=148.163.143.35
-Received: from mx0b-002e3701.pphosted.com (mx0b-002e3701.pphosted.com [148.163.143.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqV1rtKi;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC8E0606A68C;
-	Wed, 16 Dec 2026 20:58:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC8E0606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hpe.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hpe.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE4E606A339
+	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 21:52:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AE4E606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=kexWxUge
-Received: from pps.filterd (m0134424.ppops.net [127.0.0.1])
-	by mx0b-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK64AA919671;
-	Wed, 16 Dec 2026 20:55:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hpe.com; h=
-	content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pps0720; bh=tuF5oZDJGXYrJ
-	6cYUsuXJy3owdn9SazxuQykzILkiMc=; b=kexWxUgeGURHI0SgBqk4DYKzEObpx
-	Z0g90MeLhShZ04p7aFuBqaC/ub6UtAbK5v56iPbCqoRrGHkB4+lGBQNJF50kRpo9
-	iWO2z/RkuJJuceG117TBBx9I+BogcBG1D8GS14X1NicIqeSEyhgwQ8s/x9GE5045
-	ej5y8qssvkqiyUCFroYj+zd59WHuTx7qHyeMj5J5x2Y4ljmGxyU5wuaFpI/eWeiy
-	/UL/bFpt9StkL92oQSFGaYZq4imDdiFirG6NqXM7F6tCINaOPykTDhEJS5/G56+W
-	xQ8ddDH7LzZCrUtkCEoVDSg0wJE4EuTqpL3W5DmkUxCMo5pHoPj9yJkXw==
-Received: from p1lg14878.it.hpe.com (p1lg14878.it.hpe.com [16.230.97.204])
-	by mx0b-002e3701.pphosted.com (PPS) with ESMTPS id 4jm12wruhh-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 20:55:45 +0000 (GMT)
-Received: from p1lg14885.dc01.its.hpecorp.net (unknown [10.119.18.236])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by p1lg14878.it.hpe.com (Postfix) with ESMTPS id 4ADFA131BE;
-	Wed, 16 Dec 2026 20:55:45 +0000 (UTC)
-Received: from owl.eag.rdlabs.hpecorp.net (unknown [16.231.227.39])
-	by p1lg14885.dc01.its.hpecorp.net (Postfix) with ESMTP id C63F0805E88;
-	Wed, 16 Dec 2026 20:55:44 +0000 (UTC)
-Received: by owl.eag.rdlabs.hpecorp.net (Postfix, from userid 200934)
-	id 0C45027C064; Wed, 16 Dec 2026 14:55:42 -0600 (CST)
-From: Steve Wahl <steve.wahl@hpe.com>
-To: Steve Wahl <steve.wahl@hpe.com>, Dave Hansen <dave.hansen@intel.com>,
-        Justin Ernst <justin.ernst@hpe.com>, Kyle Meyer <kyle.meyer@hpe.com>,
-        Dimitri Sivanich <dimitri.sivanich@hpe.com>,
-        Russ Anderson <russ.anderson@hpe.com>,
-        Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-        Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-        "H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
-        Hans de Goede <hansg@kernel.org>,
-        =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        Radu Rendec <radu@rendec.net>, Sohil Mehta <sohil.mehta@intel.com>,
-        Ihor Solodrai <ihor.solodrai@linux.dev>,
-        "Ahmed S. Darwish" <darwi@linutronix.de>,
-        Peter Zijlstra <peterz@infradead.org>,
-        Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
-        platform-driver-x86@vger.kernel.org
-Subject: [PATCH 10/21] x86/platform/uv: Remove unused global MMR accessors
-Date: Wed, 16 Dec 2026 14:55:30 -0600
-Message-ID: <20261216205541.11290-11-steve.wahl@hpe.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216205541.11290-1-steve.wahl@hpe.com>
-References: <20261216205541.11290-1-steve.wahl@hpe.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqV1rtKi
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f533bc59c2so526715ad.0
+        for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 13:52:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797457963; x=1798062763; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sWc5KlXxXYDIHPWHko2jE9PqTA5L1DGX0WRKxB+uPn4=;
+        b=ZqV1rtKikBt19Gr1qy/65IowjFbdS2uPU0JtqIOBsMI/wqgcou9PIGnXOwwyy2naQk
+         st1lXW7U1GKlhhCr6F3g6T3vbzSUWl9sCQa3FVNZcsxwNE10yiPBXrn0y1Y98XgAIoxF
+         hvWblBmXWXBIdma+KMNtNVgYB3dPa4MYSYB65gL1zS7wfT1bzOF7TF17tl0f+Fuk2LlX
+         Gbd1M+M4DyQ6Rm94GErUUKbwhwB74gGnGU68r+kZ/hOX+EfdEZa6DLaia/hpGYYdZH8q
+         ystP1Qs6GvKVFJa33W76cK2gxF12jx6Gli+ghgZ9pDtppcE7MexJus5tV8DHOKMTTHms
+         BBUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797457963; x=1798062763;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sWc5KlXxXYDIHPWHko2jE9PqTA5L1DGX0WRKxB+uPn4=;
+        b=ZOQvvoubMcAFyS+cx26bsuJ2kBiD9r6Gg6RskqpDz/85tVjCSpSX/9m9k/8YL/iJZA
+         q6WCPeSCntuXLuZ9HYKSKNaivcJeFwA7SEG1b9VgtyOxsoNfVTgIM739O3OP58PQsiol
+         wtmjncW6+Fivv79ERH8f1f/hYguRe7QMdAbmyHejf6UT2I07AZbfwGXtfWPOmQz0e/hZ
+         IsAuAWX4xSyyPZpXhWdKmXwIBjWxH+3Qz4aqLqVFzg5K+U+uFuY/LUZ8AB9K+G+dGnXQ
+         So6Wq0sv2PmqAEvpnNQHzvklub7HJjqJqCjK+NSXX8i6zDrZ6tsPYzcgIZpxDHwrE5Rm
+         z4ZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFynKd0/yBh7EQvQNXyldeK0JmRLrDae7vlgAQ65T/JNPXIMFSCEq9Okl4iXwuFMzZjZYJoTISJrw9V1j1+jYBZPxr2@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOUXjaCda4SgvnQuci0JTrBe0w4F9t8L2LruJWaK13+7QKXkhX
+	aMrHdU6VMLFUonu6qqd4Gy32K6DBVMt57pXvTf3r4KKOex8RY4hfWvNM
+X-Gm-Gg: AZFdTZd/h8yuLvChhSH2pp4tgdqEqrMK8MhjLJdWgtssk7SLSzyKKs6IT1lprZhmUPI
+	knEkHPE16f5XUG4tTX8j2WJLeRcciIA0z77nZf0UhPFocGxxKBKO5UKDgO4NVh1hG7x5Mmw1L4V
+	xJ/ubrgmdBDwGnUo/Z93vtPYfeA7a2LhmviEG+KK1jus7yU96Sxf3+YmmyY2ois4aV6TByF9Mcz
+	kUVNxSPgZinWiiejoskLazy8sqHhUoEfaRUD4HdAGvMhBhU4yr3VvvJ2wu0gGaUA/e6DdDZGcxA
+	XQI3kSYKqDumIAMxMGGEiyA7dLv9RobWi1p7wim/2Czqhn6zJ1Oo3u4Ax4ACUsQs2hxsFFXll80
+	WOvPHCDnxERzbrVnDcy2UX11rzpKfgyohMkB9se2rvSSSu4QCNpzmJ3g5rFw+WAZEsPImgHbhRs
+	XJYylw6Ur01ITdRRgeO1nYUIk5Zih2SuPHmqKhhqkVKU3rlUxIlIXK09SyECvZtiNGwoBqWJMU0
+	UN5MKtXHiau9Plq9WxeN3jUlHH7LNQymUD4s8JqSk6K0iOPAXocD8CwnYKCK9RKdt4FvUs6/4KB
+	5xsutvnsxkq1L31FVwDEG4iIB3c4Ua9XS7f+yCrQKzfdA7FduO3wmQp0hoLwKpLMDWPTWv8Ftoa
+	Rybvmjo4msddHsAbIP3y4rBG3WydVOkvgcyQgM0Jb4kbXocYjXCYEGuies9hvq8vEnQ3eWUYlrI
+	6dWR57dNlA
+X-Received: by 2002:a17:903:32c7:b0:2e8:4f3f:60dd with SMTP id d9443c01a7336-2f51f299a64mr33231215ad.37.1797457963372;
+        Wed, 16 Dec 2026 13:52:43 -0800 (PST)
+Received: from rahuls-x2elite ([14.139.157.21])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cfc028sm56060085ad.74.2026.12.16.13.52.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 13:52:42 -0800 (PST)
+From: Rahul Pon <theflyingrahul@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] platform: arm64: HP OmniBook 5 16 embedded controller
+Date: Thu, 17 Dec 2026 03:22:31 +0530
+Message-ID: <20261216215233.1962-1-theflyingrahul@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -95,119 +107,68 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX6VRnT2B4tn3+
- iUA4RcSP0JlZCModPmi6UuCXYJ8g3S/8Leu/6FQOnFgeouUGf7wmyAIx73Atl1de3z0HBoalI5T
- ABHQZQELkqkaP33hs4wh3RjtcrJBRYw=
-X-Authority-Analysis: v=2.4 cv=TfYDJhQh c=1 sm=1 tr=0 ts=6b22fad1 cx=c_pps
- a=UObrlqRbTUrrdMEdGJ+KZA==:117 a=UObrlqRbTUrrdMEdGJ+KZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=gQcMVamqm3wCPoSYhaRC:22
- a=3haJ9R1Aw3gUfsUHDaCR:22 a=MvuuwTCpAAAA:8 a=yclkPpD-f26-M4JwP8AA:9
-X-Proofpoint-GUID: 5u6WFdFUQtlMTpx6GnEekZWE5kAn-sPL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX9boLvARsx8fo
- B1boz5aI9wRIZuhtGNGZ1aa9eHH5uCOaF57IrJN86PcOY0+OJ9Uhhvq7eT2oOwVPkCEFAMXFGQK
- SqjDCdvoLKn46blX2FLV/d3SQytBE07EQoON1aeOBv7EAffVI1jdGnHqzCNJnZea5V6847P3i1t
- 922X9QwQ8PeMA0NakZj6PVkvSN6oB9dk3xSgZGlSSrKaDz+vpmKKIg2Aji4Ge5AEc+0siFcgEn/
- tOsEPrMnUmreZaadlRG51RmoBrsLag0hO3Knt6Fc/ntBbUOENJ6wZIJXlr5YvG7LkgcbgLJTutU
- Z8dtkDBUnMyZF67uLPTR4xKYWo2JGJ5v4RTN0SkBSii8+czWEmdhQeis/5sZZCyDBpJs0Yst6DU
- jikB2kku4JFdbRSzUPa8Jebb4Sei3RncEDcJkkdIktyuUtxmLAJuMMK1FhqgCWuVQK3YIM65hcW
- Kv85DKxWC88E7iiT37A==
-X-Proofpoint-ORIG-GUID: 5u6WFdFUQtlMTpx6GnEekZWE5kAn-sPL
-X-HPE-SCL: -1
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 malwarescore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
- bulkscore=0 priorityscore=1501 phishscore=0 impostorscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160083
 
-UV hub MMRs can be reached two ways: through the 64-bit global MMR window
-at the top of physical memory, or - on UV2/UV3 only - through a 32MB
-low-memory MMR32 window which is faster but does not expose every register.
-The MMR32 accessors, uv_read_global_mmr32() and uv_write_global_mmr32(),
-were used by the GRU driver and have had no callers since
+This series adds a binding and a driver for the embedded controller of
+the HP OmniBook 5 Laptop 16-bf1xxx, a laptop with the Snapdragon X2
+Plus/Elite SoC.
 
-  commit 85de4712bccf ("misc: sgi-gru: Remove SGI GRU driver")
+The EC sits on I2C at 0x76 and takes commands through a mailbox. Its
+protocol and its command and event codes follow HP's ACPI methods on
+this laptop. The driver exposes the fan speed and four thermistors
+through hwmon (the thermistors can also serve as thermal sensors for
+skin temperature zones), the mute and mic mute LEDs, the keyboard
+backlight level as a read-only LED and its timeout, the function-key
+lock, and the F9 and F11 hotkeys, which only the EC reports. On suspend
+and resume it tells the EC what HP's modern standby _DSM tells it.
 
-so uv_global_mmr32_address() and the UV_GLOBAL_MMR32_PNODE_BITS()/_SHIFT
-address arithmetic that only it used go with them.
+The hwmon device is registered from the platform driver, as the other
+EC drivers in drivers/platform/arm64/ do.
 
-uv_read_global_mmr8()/uv_write_global_mmr8() are byte-wide accessors for
-the 64-bit window and have no callers either.
+The board device tree that uses this binding will follow in a separate
+series to the Qualcomm maintainers.
 
-Remove the five accessors and the two address macros.  UV_GLOBAL_MMR32_BASE
-and UV_GLOBAL_MMR32_SIZE stay: map_low_mmrs() still creates the uncached
-mapping of the window at boot.
+I would like this to make 7.5 if it is not too late; the ABI entries
+say 7.5 and can move to 7.6 if it is.
 
-No functional change intended.
+Testing: the driver has run on the laptop daily since late September,
+on Qualcomm's qcom-next, including suspend and resume. The board device
+tree with the EC node passes dtbs_check against this binding.
 
-Signed-off-by: Steve Wahl <steve.wahl@hpe.com>
----
- arch/x86/include/asm/uv/uv_hub.h | 33 --------------------------------
- 1 file changed, 33 deletions(-)
+Changes in v2:
+- dt-bindings: describe the EC's event interrupt, make it required and
+  add it to the example
+- Drop the kbd_backlight_level attribute; register the level as a
+  read-only platform::kbd_backlight LED with LED_BRIGHT_HW_CHANGED,
+  notified on the EC's keyboard backlight events
+- Read the LED state through a named mask instead of "& 1"
+- Explain in a comment why commands without a reply do not read the
+  reply buffer, as HP's ACPI does not
+- Add a read-only fn_lock attribute, notified when Left Shift+Fn
+  switches the mode inside the EC
+- Add suspend and resume: display off and standby entry, then standby
+  exit and display on, as HP's modern standby _DSM; retry the standby
+  exit, since the first transfer after wake-up can fail
+- Retry the event read and clear in the interrupt handler: the EC holds
+  its event line until the event is cleared
+- Link to v1: https://lore.kernel.org/r/20261109104914.1534-1-theflyingrahul@gmail.com
 
-diff --git a/arch/x86/include/asm/uv/uv_hub.h b/arch/x86/include/asm/uv/uv_hub.h
-index 9f9d8683f9d1..432eb16821a9 100644
---- a/arch/x86/include/asm/uv/uv_hub.h
-+++ b/arch/x86/include/asm/uv/uv_hub.h
-@@ -333,12 +333,9 @@ union uvh_apicid {
- 
- #define UV_GLOBAL_GRU_MMR_BASE		0x4000000
- 
--#define UV_GLOBAL_MMR32_PNODE_SHIFT	15
- #define _UV_GLOBAL_MMR64_PNODE_SHIFT	26
- #define UV_GLOBAL_MMR64_PNODE_SHIFT	(uv_hub_info->global_mmr_shift)
- 
--#define UV_GLOBAL_MMR32_PNODE_BITS(p)	((p) << (UV_GLOBAL_MMR32_PNODE_SHIFT))
--
- #define UV_GLOBAL_MMR64_PNODE_BITS(p)					\
- 	(((unsigned long)(p)) << UV_GLOBAL_MMR64_PNODE_SHIFT)
- 
-@@ -478,26 +475,6 @@ static inline int uv_apicid_to_pnode(int apicid)
- 	return s2pn ? s2pn[pnode - uv_hub_info->min_socket] : pnode;
- }
- 
--/*
-- * Access global MMRs using the low memory MMR32 space. This region supports
-- * faster MMR access but not all MMRs are accessible in this space.
-- */
--static inline unsigned long *uv_global_mmr32_address(int pnode, unsigned long offset)
--{
--	return __va(UV_GLOBAL_MMR32_BASE |
--		       UV_GLOBAL_MMR32_PNODE_BITS(pnode) | offset);
--}
--
--static inline void uv_write_global_mmr32(int pnode, unsigned long offset, unsigned long val)
--{
--	writeq(val, uv_global_mmr32_address(pnode, offset));
--}
--
--static inline unsigned long uv_read_global_mmr32(int pnode, unsigned long offset)
--{
--	return readq(uv_global_mmr32_address(pnode, offset));
--}
--
- /*
-  * Access Global MMR space using the MMR space located at the top of physical
-  * memory.
-@@ -518,16 +495,6 @@ static inline unsigned long uv_read_global_mmr64(int pnode, unsigned long offset
- 	return readq(uv_global_mmr64_address(pnode, offset));
- }
- 
--static inline void uv_write_global_mmr8(int pnode, unsigned long offset, unsigned char val)
--{
--	writeb(val, uv_global_mmr64_address(pnode, offset));
--}
--
--static inline unsigned char uv_read_global_mmr8(int pnode, unsigned long offset)
--{
--	return readb(uv_global_mmr64_address(pnode, offset));
--}
--
- /*
-  * Access hub local MMRs. Faster than using global space but only local MMRs
-  * are accessible.
+Rahul Pon (2):
+  dt-bindings: embedded-controller: Add HP OmniBook 5 16 EC
+  platform: arm64: Add HP OmniBook 5 16 embedded controller driver
+
+ .../ABI/testing/sysfs-driver-hp-omnibook-5-ec |  26 +
+ .../hp,omnibook-5-16-bf1xxx-ec.yaml           |  54 ++
+ MAINTAINERS                                   |   8 +
+ drivers/platform/arm64/Kconfig                |  17 +
+ drivers/platform/arm64/Makefile               |   1 +
+ drivers/platform/arm64/hp-omnibook-5-ec.c     | 555 ++++++++++++++++++
+ 6 files changed, 661 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-driver-hp-omnibook-5-ec
+ create mode 100644 Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml
+ create mode 100644 drivers/platform/arm64/hp-omnibook-5-ec.c
+
+
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
 -- 
-2.43.0
+2.53.0
 
