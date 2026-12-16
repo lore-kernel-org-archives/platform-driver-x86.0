@@ -1,78 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.121.53.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458808;
-	b=nMdew+TS0cub6d2iMhvK7+5bXXKJA1Weh4UKmZONTL8Qt0iyZfzx4a8wjDgsnAlvDq1I
-	 pQVpBHJxZxb/TWN+xMPdamAIte6ghvpWe7lChufsZ+mFVvDsiT5ndHw4HDUF+ptbvh+BB
-	 7ihgttPew7gDsQ+d/pJjBdpWuQeOY7JRo3sEXfUoWNRq6zlsKsNy2JJmjo1ORzgbTLR0g
-	 gO3GWDD3fLJ66hNJ5av2IUG7WLvu2MYcUf3KmZEKkTdHWakUGFkHB+a6q4eYon2LPmAYU
-	 L7lrn9LLgz08P3KaUbFwSWwLmG9o6Mu1mPwEU5ponxE52hVUfUJDgVPj4Jw/6EgPCtg==
+	t=1797459781;
+	b=urrC2vSu6h/X/ctAqB1xdChcWbeuU/2KOg2L1pcNKwg2Zxy8QMc2/AgRHayHFeZ+VM+z
+	 +iqkyeKhSPC0b7tGIqiQsbuQVRh9e1Ma9wrFVvDHJliXm/STVCm7w8FrbciIOxekdex3z
+	 kmqdUl+teNJyxah3YdlXu0GEIKqXg9T3jSChWE71gM0n3v3nOwdiEyZWuB7LCZszOSPiN
+	 a/YniwnAckbelN0GFUuupCOKK/IqkucuBc80ZSu7+1kCntdINe0HIo2MPi79Ys0GUXQXc
+	 p/g9WW1OufqMD9cpOV2TGc/Q5h6Ua2OYvGiGI7LUdehYHh7nZbSW8tQUYZBHKUAOR2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458808;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=veSF2HVFnfVQvqCdLC84/XC03a9nwbSQ6tmweh/bQc0=;
-	b=XZq5TZY8CFH8atHqGkegJYp6QngK6/6CW7uY5P1n6bVE3QVJ0YTtReoC+8b83EAbNyRa
-	 URYaQtupmxixAVlU2xTUOlLY+vlaLIHlIPposcjrHFVsKBjLLrYcsVdUUMsNW5RTuIGEp
-	 UooNXts/+NX4Z/Kb0s630sq1+ubFP2HZQYF09vb8IRftYaeZmXQzQVwC5axXEWfFKyFqD
-	 mUrocBnP0qSGNa9GYp+tk5zpHvvRTVDUJRTZGUhZnuc0Eljx8nwH40KHgbfcvJopDTJ+9
-	 SMzEyc/JeKg8MAzYbHvcAKv6k37jP9IBZxPWA3hY3udW/obL3YvIJ+5PTVfo+hQF9Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459781;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:X-CMAE-Analysis:
+	 Feedback-ID:X-SECURESERVER-ACCT:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-CMAE-Envelope;
+	bh=EuEN2JV2TdHJxxcbg4351gYbj6r1HNG6ip1jDxbkmhg=;
+	b=mfGoNA1DKI4LOAsfjIzbwnivX8eV/CX0ZFGWUs8336x15uMKfXQsfniPirnDPUugIHva
+	 TVzOzVm5OAeAxmJzkKo/G444BAWtfocTrsDNZCkSb3T0d5sUJQthhywOb9gukl4roWeDS
+	 kzE263EHwbBVEywk+Jv1IiSr43g1fCWajeunwEbOOKyLKb6vaIpMvusndX/7g/9PhEVIS
+	 OF1XFk/x91MltaqqrHmO2uIsEM6oaVYk2Dzds2pctHkVvXZwpvpCDSwYhvn/3HNnRFvr0
+	 rLvSEIDpc5qtHKzveMUeitVdYHXoUnNKUb4vaNX3ifzUmxpB8Z8kMTT7EaEvC03TBRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T6oFdx5U;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=piie.net;
+	spf=pass smtp.mailfrom=piie.net;
+	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver1 header.b=PmGjKO4l;
+	dkim=pass header.d=piie.net header.i=@piie.net header.a=rsa-sha256 header.s=secureserver1 header.b=uOaZIdzh;
+	arc=none smtp.remote-ip=188.121.53.136
+Received: from sxplsmtpa04-13.prod.sxb1.secureserver.net (sxplsmtpa04-13.prod.sxb1.secureserver.net [188.121.53.136])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E7560A261A;
-	Wed, 16 Dec 2026 22:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27E7560A261A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99549606A320
+	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 22:23:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99549606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=piie.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=piie.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T6oFdx5U
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797458808; x=1828994808;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=veSF2HVFnfVQvqCdLC84/XC03a9nwbSQ6tmweh/bQc0=;
-  b=T6oFdx5UMKi6KAvXLOTBMjj0tlXSIDR+GI7WPCu/7x5GhEJmKrUWuZK3
-   KsHl9yjlozZ3bcVj3muoT/CTBFTVmkBi8TmxeNxxk1hk6r3qEonYTEUa9
-   wc0s3oBE/zs6ZI88eUnasJNSVCQoe+J9Atjtt9msm3o9195LQaOt63/Vf
-   AAOoqO2S1BIeT6rPgpoEEemj7G2XoZVyaVwOormZ2ofR98vy1SbTp/kFS
-   Czn2QL/fkyqY28qzps0YOYqCOvtX+8cl+BrEyo6OBmzaw1tCMZGbDnIJp
-   VzZvLvso3OoWA40pHxmBIER54swWsy1BO23lgEKoYThXeEGvnOIDbS6vv
-   A==;
-X-CSE-ConnectionGUID: dFx4SoFOQ6uNnUSgzwPabw==
-X-CSE-MsgGUID: 3CncSk/qQhW/gNwDgsJy7A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6576166"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6576166"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 14:06:48 -0800
-X-CSE-ConnectionGUID: 5+vYiZFZSDugCexRhTxtIA==
-X-CSE-MsgGUID: 2SAE3VpVTXOA7iirL05UKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17427186"
-Received: from debox1-desk4.jf.intel.com (HELO localhost) ([10.54.77.98])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 14:06:47 -0800
-From: "David E. Box" <david.e.box@linux.intel.com>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: "David E. Box" <david.e.box@linux.intel.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 7/8] platform/x86/intel/pmt: Validate telemetry regions against the BAR
-Date: Wed, 16 Dec 2026 14:06:39 -0800
-Message-ID: <d0dac5325e48177295220785476695a182aa941b.1797457966.git.david.e.box@linux.intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797457966.git.david.e.box@linux.intel.com>
-References: <cover.1797457966.git.david.e.box@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver1 header.b=PmGjKO4l;
+	dkim=pass (2048-bit key, unprotected) header.d=piie.net header.i=@piie.net header.a=rsa-sha256 header.s=secureserver1 header.b=uOaZIdzh
+Received: from localhost ([109.90.180.58])
+	by :SMTPAUTH: with ESMTPSA
+	id dxOSxflj4i6RrdxOVxivH4; Wed, 16 Dec 2026 22:22:44 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secureserver.net;
+	s=secureserver1; t=1797459766;
+	bh=EuEN2JV2TdHJxxcbg4351gYbj6r1HNG6ip1jDxbkmhg=;
+	h=From:To:Cc:Subject:Date;
+	b=PmGjKO4lPAkEL4XoCKPvc/JZ5QklD5qVPJ/nUCu/v9YxON89vabOq+QqrYnl4JbrO
+	 2SgvjPm9FTIumQwM+DhUsvPnE/ka+bEya2p93ebj7S88Sx/BvyX1urpwf3uc516UZd
+	 hZL0tD/BVssw2lpI2WUzitHvvyc/QIhS0xaMQVUHyb0y1sk1X27r5jxfBfw7iwpQj5
+	 /wJqXqhXMtYCuD1AQYq17aHKU22sVLtxbmGwZ2Q0noFVKfBJhp68xprDNCr+JR7Abj
+	 gcd9R7BvRoESe2b7ljEV3RWQo5V4d8GsFGKD+CK4aiAqJGcjCYfT8ShAPumism/n6U
+	 DGK6UptNGZhRw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=piie.net;
+	s=secureserver1; t=1797459766;
+	bh=EuEN2JV2TdHJxxcbg4351gYbj6r1HNG6ip1jDxbkmhg=;
+	h=From:To:Cc:Subject:Date;
+	b=uOaZIdzhHVHV1tgHh0ZDRMOMaVHPKgDRCyREbSaD/ynuMGllgKyRZMA93zr/bwG8C
+	 rtjJOJsRXMohexOehXBaR7qjWbidkG0TEILwm6oRQQx80vCvpFUUEMDV2HpTt9CTT0
+	 PVx6dQLEodmfpTzZxh2kd+z3kv6ZCAhdhawtRzaWCsW+ZjwywqbCSaZFb33gIcxoGj
+	 kJS+maAw7ZG7JcwRtUAky4N2aA/YTQCq90tjwj8KwVAtzjVzt/5xBg0BJQWAuLvLWZ
+	 qRDo9WlkokltON4uZTRmJ+qBEgmTeP95c0izAV66rkfeHA7+zOIbR2lrsXq5PwS0j8
+	 3iICv21hkRqAg==
+X-CMAE-Analysis: v=2.4 cv=A/v5rKWG c=1 sm=1 tr=0 ts=6b230f35
+ a=ujCVow8R4Y5jPCx6COW8WA==:117 a=ujCVow8R4Y5jPCx6COW8WA==:17
+ a=IkcTkHD0fZMA:10 a=VwQbUJbxAAAA:8 a=t3YNmgBSAAAA:8 a=ZX20Dp-AIql2__NtAogA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=ctH_qozkpUrkr3SVbfwb:22
+Feedback-ID: ae7a46c46cac8514ac876a0f33fcba65:piie.net:ssnet
+X-SECURESERVER-ACCT: peter@piie.net
+From: Peter Kaestle <peter@piie.net>
+To: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org,
+	rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	linux-pm@vger.kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	rafael@rcpassos.me
+Subject: [PATCH 0/7] Restore and test acerhdf fan control
+Date: Wed, 16 Dec 2026 23:22:29 +0100
+Message-ID: <20261216222238.58175-1-peter@piie.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -82,93 +92,57 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4xfAddOjqU8q9zuBY5HzD5UVuhzJVdnejqUS60CM8URiYYZ5Rpn+ZnMoQiRJPd5/DUyaukwF67sJKmyj3qfYelXUEIRPcveiOMJfqcWe5GBKqPrq6l7iiR
+ wh3+yEM0kqJPTVoHkhBNsSXHKE2ReKleN+CjKkMiQ8W3Oskg2sF7KneSkCSTTAEse4lQXK3xb8AFORhYH9rlON8Ge3vhi+sfkDb3WjakA+Hnu06sVXRfvkcB
+ VxnHTqBl+UUCta+OyEprFmNr28J+8cuQuSTpxQW+YbHgVXN4jCL4QmGKiUvDDqaI9Zu7QtCpL6EhUqpd3hq9fgpnvmrMTMChL/JdSCe1AJs/YejtvnpKRv52
+ 01SLanoqXAs2ejxgEH8TC2B2ziUDqueINbXmSHMubgjz4/taJRaOD0GJW4agszPBheJ3hG6vCJFiE6PvAznEv/C+dvmH59eDWGFJKeVQ1VVSkKHasu5NUA+f
+ Lo7kDb06cxKmbQxenW5V8wCOTADBy2mZDavThfsAAC9wpi7p3xxhZUWei7GhEcquu/NRlmCuD0Mt7PmEwhoOsGgQXDNqNr/syN2KBy7mNyIziwW2zqqsNb9u
+ yjg=
 
-pmt_resolve_access_pci() computes the base address of a telemetry or
-crashlog region from the base offset and BAR index in the device's
-discovery header, and the region size also comes from the device. The
-resulting range is ioremapped by intel_pmt_dev_register() and can be
-mmapped by userspace through sysfs, but it is never checked against the
-BAR it claims to be in. A malicious or broken device can therefore
-direct the driver at MMIO outside its BAR. For ACCESS_BARID the BAR
-index is three bits, so it may also select BAR 6 or 7, which are not
-standard BARs.
+From: Peter Kästle <peter@piie.net>
 
-Check the region against its BAR before it is mapped: the BAR holding the
-discovery table for ACCESS_LOCAL, or the BAR named in the header for
-ACCESS_BARID.
+This series restores periodic polling when acerhdf fan control is
+enabled through sysfs and applies the module parameters before
+registering the thermal zone. It handles EC write failures, fixes
+firmware handoff on unload, and completes the DMI aliases.
 
-Fixes: e2729113ce66 ("platform/x86: Intel PMT class driver")
-Signed-off-by: David E. Box <david.e.box@linux.intel.com>
----
-V2 - No changes
+The bang_bang change reapplies cooling targets on zone re-enable.
+The series includes an interactive Aspire One AOA110 test and ends
+with a change from Rafael Passos to silence probing on unrelated hardware.
 
- drivers/platform/x86/intel/pmt/class.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+The probe change was checked in QEMU. The AOA110 was used to
+exercise fan control, including re-enabling in the hysteresis band.
+Codex assisted with patch review, drafting, and simulated script tests.
 
-diff --git a/drivers/platform/x86/intel/pmt/class.c b/drivers/platform/x86/=
-intel/pmt/class.c
-index 2b11c4012f6a..8f87f8db3966 100644
---- a/drivers/platform/x86/intel/pmt/class.c
-+++ b/drivers/platform/x86/intel/pmt/class.c
-@@ -214,6 +214,10 @@ static int pmt_resolve_access_pci(struct intel_pmt_ent=
-ry *entry,
- 	struct device *dev =3D &ivdev->auxdev.dev;
- 	struct intel_pmt_header *header =3D &entry->header;
- 	struct resource *disc_res;
-+	struct resource res;
-+	/* BAR the region lives in, the discovery BAR unless the device names one=
- */
-+	unsigned int bar =3D ivdev->tbir;
-+	int ret;
- 	u8 bir;
-=20
- 	/*
-@@ -258,6 +262,7 @@ static int pmt_resolve_access_pci(struct intel_pmt_entr=
-y *entry,
- 				   (disc_res->start <=3D pci_resource_end(pci_dev, i))) {
- 					entry->base_addr =3D pci_resource_start(pci_dev, i) +
- 							   header->base_offset;
-+					bar =3D i;
- 					break;
- 				}
- 			if (!entry->base_addr)
-@@ -280,6 +285,7 @@ static int pmt_resolve_access_pci(struct intel_pmt_entr=
-y *entry,
- 		 */
- 		entry->base_addr =3D pci_resource_start(pci_dev, bir) +
- 				   GET_ADDRESS(header->base_offset);
-+		bar =3D bir;
- 		break;
- 	default:
- 		dev_err(dev, "Unsupported access type %d\n",
-@@ -287,6 +293,20 @@ static int pmt_resolve_access_pci(struct intel_pmt_ent=
-ry *entry,
- 		return -EINVAL;
- 	}
-=20
-+	/*
-+	 * The base offset and size come from the device. Make sure the region
-+	 * lies within the BAR it claims to be in before it is mapped.
-+	 */
-+	if (header->size) {
-+		res =3D DEFINE_RES_MEM(entry->base_addr, header->size);
-+
-+		ret =3D intel_vsec_check_bar_resource(ivdev, bar, &res);
-+		if (ret) {
-+			dev_err(dev, "Region %pR is outside of its BAR\n", &res);
-+			return ret;
-+		}
-+	}
-+
- 	return 0;
- }
-=20
-@@ -574,3 +594,4 @@ module_exit(pmt_class_exit);
- MODULE_AUTHOR("Alexander Duyck <alexander.h.duyck@linux.intel.com>");
- MODULE_DESCRIPTION("Intel PMT Class driver");
- MODULE_LICENSE("GPL v2");
-+MODULE_IMPORT_NS("INTEL_VSEC");
---=20
-2.53.0
+Original probe patch:
+https://lore.kernel.org/platform-driver-x86/20261206011404.595867-1-rafael@rcpassos.me/
 
+Peter Kaestle (6):
+  platform/x86: acerhdf: Restore polling and apply fan thresholds at
+    load
+  platform/x86: acerhdf: Handle EC fan write errors
+  platform/x86: acerhdf: Restore firmware fan control after teardown
+  platform/x86: acerhdf: Complete DMI module aliases
+  thermal: bang_bang: Reapply cooling targets when enabling a zone
+  tools/thermal: Add interactive acerhdf hardware test
+
+Rafael Passos (1):
+  platform/x86: acerhdf: Return -ENODEV silently on non-matching
+    hardware
+
+ Documentation/admin-guide/thermal/acerhdf.rst |  93 +++
+ Documentation/admin-guide/thermal/index.rst   |   1 +
+ MAINTAINERS                                   |   2 +
+ drivers/platform/x86/Kconfig                  |   2 +-
+ drivers/platform/x86/acerhdf.c                | 216 +++---
+ drivers/thermal/gov_bang_bang.c               |  13 +
+ drivers/thermal/thermal_core.c                |   3 +
+ tools/thermal/acerhdf/aoa110-test.sh          | 633 ++++++++++++++++++
+ 8 files changed, 852 insertions(+), 111 deletions(-)
+ create mode 100644 Documentation/admin-guide/thermal/acerhdf.rst
+ create mode 100755 tools/thermal/acerhdf/aoa110-test.sh
+
+
+base-commit: 0c96cc29d5403fd53da416cbb3689282fecf5b24
