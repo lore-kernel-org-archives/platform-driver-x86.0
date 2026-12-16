@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380934;
-	b=Q8i0aiy8L42CdPvykxyP0fLhI366kC6hhVs5Fld/2hB66EZ6L3U6++dOcM8QQWyT/dmW
-	 hinEBQx/5k3L1NO60NOAGSwUAmrz/buJUczsSbfcaD5oyjEJmoQB6E5FC4Ui4ZQ7/PK4p
-	 Y+tdmBvFyRLwQSisOaRvoAYC04UVi5JWUSiq1GOXz2xwgcNL8VEAF66dzikG8sActSOxW
-	 Dv00THN6cg5TizAYMX0yiKuulIxe46EzPNzLMLbAaEU4U0Hf9hGensgPEmFgpJPdVyCBz
-	 vJ8l0oXd3tkSTVqa7q3YjSxRaMlmrCzyKeZBQzydF7kUWJJkMvg8a0ZmvMCBgRLYjyw==
+	t=1797381329;
+	b=RDE2olShTDuym0i4YfyzYO5KAe0vVhU6whSvn1UeNmTXvQIkqnGgkUrswUOaz17C40W8
+	 a/8KMfJML/XeqaPnsv+4NN2WS6XeugzzdtQSylS3OCQf3O7dcJO8WcscORpPo1eq2/wBT
+	 8Tb0x6ciPRCeeGVkKxBWb+9Uzpq5NitTxRHPwGeFwDMb8bZo2TuhICkJVkkEWHQHVbPh9
+	 GxOb68MLQuiHLCSg6LaH81HrVvPCWKyupXG/e3URkMkScYUvQeMFemswyGWNPUEusLwOP
+	 16PVv3O4GmbqQXnDbDT5lxKJ+Y3uDonOPy2fS+LCz2Bz3fOV5p4Tn+yEuxEyVt59Ezg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381329;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
 	 Organization;
-	bh=24g4xlq1k/l4Dngo89tQ+ZrwQx4spIIcUvsL4F/g3ck=;
-	b=DiNBBr5s75qk5p2J5whkvmA0sEGrY83gCHlIZDtgHHe5obo/fqg9nGqRsKcWQqDVkPBn
-	 rc3EGDwiNxjf2SlM6GW9hqn6uRE2hLXdX1IzFTn7cSxGkAJdilPAKxXBVE8Z8oBCiXotA
-	 +1hD+yOx566X6Y7GVJj+j9le0ge7H/DTJM5tvsNj+cjEeiBzrso6y4dvnD2ILQTLnTNlU
-	 kLugiyEkMvnUmbcHluzXE3OJ9QUpv2ZFiQoV+y4hWBWaV0ht7rUN9eW58vvjzyxDmQK61
-	 2J5grxTX/dtIvskA1FbZ0upM+Q/i8/HxeT9eFZ8Wm9ITZlBXPBhvMu1rypUIm5jBiTw==
+	bh=WHecXn9QM1WggUwlCiKpXF2z90QlwDIBC64WpC2xd7o=;
+	b=BNJCvIjt6Nsx+WsURdvSq7724jlgzeeWgdZGDSWFVJbfCh7zKfjoHs/Z9tVSAD/p+aji
+	 PubWDz9ZuNuQVZr3zTJQOyKtZNbuFuIVfuZAkjEuA2Rsbm3CQfIdwbt0AM7T8qsMFTSuf
+	 zk6eVcjjftlsFAC5T1Ox+w2HzGhr3GYPEPgMmHspSrtyqMSipsd5DdJGxUXMDLBol7l47
+	 0LnQ+sx/9LcloN1G6I7k2uT3ylyrClWLgVMeGwu5M2DMviFNh2L2ZFv//+FeMynVeHNPP
+	 y0IL7M3GKCUxejoWFDLhqzXja+xUabT8j+4JnIfYchx+ip5NPkCRFiKzLOrY1329rxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gWYIKPoN;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PpX8RboJ;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A269606A31D;
-	Wed, 16 Dec 2026 00:28:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A269606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6831606A31D;
+	Wed, 16 Dec 2026 00:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6831606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gWYIKPoN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PpX8RboJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797380933; x=1828916933;
+  t=1797381329; x=1828917329;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:content-transfer-encoding:in-reply-to;
-  bh=24g4xlq1k/l4Dngo89tQ+ZrwQx4spIIcUvsL4F/g3ck=;
-  b=gWYIKPoNJzt377dYD7uweyN1xEezxzexcvOoLcd09pGTrPy5M4Tu5uk/
-   CnZHUtQgZcs0FVHpOuURtxMa0sbSLLl3IVMh+1YJClfWmn9+MnIguJSWR
-   2pfAQU8xbIWL2aIZArfG9gO7Bf/YMasSmALHLAvpM8Vk0TvaILXfvRx1T
-   SnJL4JeD/4hG9SzARWVEber7BtInZrtbiLgVJudsM30f7VRt18KZnYzf9
-   wYxaVPTHEk0P7yk9igVTHEpZQQ/C4+Qw6PELrJxElU8W4zP+tS2wyU/lJ
-   vPH+xMH3EvS+R0+rWZKKsCMhAWNtnAaoQnEu1sHHZXjseEjwJfjrYwnmA
-   A==;
-X-CSE-ConnectionGUID: 3jdeIDLvSTSe0Z2spXAWjA==
-X-CSE-MsgGUID: Hg2dwdGCRACt+TcznBsiCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6468236"
+  bh=WHecXn9QM1WggUwlCiKpXF2z90QlwDIBC64WpC2xd7o=;
+  b=PpX8RboJXFQ2g2ydYcOcDyAm94qWh9ASQC/P/zClIYp5CCopT6SF8iAk
+   ai9CkfOqgUuxX/DL1XglTPCs9nRVYxF+nW1WSBnMsRELBgSHgEp8qH4km
+   OW1MBYjM5x4D2X5gmrhjaWO+Qm0e2yplTHfNq1gFltPnyoguVwKrmIqJx
+   EfZNcGU+Z0yqAUFDLvwG020DinS8wkxlrgX804ZeaHDfcyHK96zD6Bx+W
+   xUnW+vI2Zjhmiw0prDDQtL/eY+M0opNtbqtJ7TATdYzOTKETPmy18yyUX
+   l0XRdTZvHV18Ro2MSja+70o6B/i5v1RUTyEHgLHW6ID7tq8oOkU7/NfEP
+   w==;
+X-CSE-ConnectionGUID: vYTZcSuXRjmG0NdoAtOw2A==
+X-CSE-MsgGUID: ZODNIPRhSn6+Y6ncu2uZJQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6372781"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6468236"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:28:53 -0800
-X-CSE-ConnectionGUID: G1eScKUIRZObHE5o04TtGg==
-X-CSE-MsgGUID: ZECFBGiyQUGOBU4/Hj5naQ==
+   d="scan'208";a="6372781"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:35:29 -0800
+X-CSE-ConnectionGUID: 3Lhh7woQTb6BYoAkFxwnww==
+X-CSE-MsgGUID: SZIfNDiqRzCgvmxqs+nmrg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="18902032"
+   d="scan'208";a="17125867"
 Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:28:51 -0800
-Date: Wed, 16 Dec 2026 02:28:48 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:35:26 -0800
+Date: Wed, 16 Dec 2026 02:35:24 +0200
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 To: Christoph =?iso-8859-1?Q?M=FCllner?= <christophm30@gmail.com>
 Cc: Hans de Goede <hansg@kernel.org>,
@@ -71,11 +71,11 @@ Cc: Hans de Goede <hansg@kernel.org>,
 	Guenter Roeck <linux@roeck-us.net>,
 	platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/5] platform/x86: huawei-wmi: Fix stale charge
- thresholds on MateBook 16s
-Message-ID: <ayHbQPB2i-pf8jdt@ashevche-desk.local>
+Subject: Re: [PATCH 2/5] platform/x86: huawei-wmi: Add keyboard backlight
+ support for MateBook 16s
+Message-ID: <ayHczPljwCTkABL4@ashevche-desk.local>
 References: <20261215232341.2420890-1-christophm30@gmail.com>
- <20261215232341.2420890-2-christophm30@gmail.com>
+ <20261215232341.2420890-3-christophm30@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -88,60 +88,119 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215232341.2420890-2-christophm30@gmail.com>
+In-Reply-To: <20261215232341.2420890-3-christophm30@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 16, 2026 at 12:23:37AM +0100, Christoph Müllner wrote:
-> On the Huawei MateBook 16s (CREF-XX), setting the charge thresholds to
-> 0-100 turns off the battery protection, but the firmware keeps returning
-> the previous values. So user space sees charge thresholds that are not in
-> effect. E.g. UPower picks up the stale end threshold on startup and uses
-> it the next time the battery protection is enabled.
+On Wed, Dec 16, 2026 at 12:23:38AM +0100, Christoph Müllner wrote:
+> The keyboard backlight of the Huawei MateBook 16s (CREF-XX) has three
+> levels, which the EC cycles through when Fn+F3 is pressed. There is no
+> LED device for it so far, and the key ends up as an unknown scancode in
+> atkbd.
 > 
-> This is what the battery_reset quirk is for, but that one doesn't help
-> here, as the firmware silently ignores setting the thresholds to 0-0.
+> Add an LED class device on top of the WMI commands 0x0602 (get level) and
+> 0x0702 (set level). The EC uses the values 0, 2 and 4 for setting the
+> level, but the level is returned in percent.
 > 
-> The values 0-99 are stored, so set these before turning off the battery
-> protection, and report 0-99 as 0-100. This means that 0-99 can't be used
-> as a limit any more, so treat it as "off", too. Also report 0-0 as 0-100,
-> as this is returned when the thresholds have never been set.
+> The EC doesn't send a WMI event when the level changes, so use an i8042
+> filter for the scancodes of Fn+F3 and report the new level with
+> led_classdev_notify_brightness_hw_changed(). This also gets rid of the
+> atkbd warnings about the unknown key.
 > 
-> Thresholds that became stale before this change can't be detected. They
-> are reported until the battery protection is turned off again.
+> Limit this to the tested model.
 
 ...
 
->  		.driver_data = &quirk_matebook_x
->  	},
-> +	{
-> +		.callback = dmi_matched,
-> +		.ident = "Huawei MateBook 16s",
-> +		.matches = {
-> +			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "HUAWEI"),
-> +			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "CREF-XX"),
-> +		},
-> +		.driver_data = &quirk_matebook_16s
+> +	depends on SERIO_I8042 || SERIO_I8042=n
 
-Yes, I see that previous entries missed trailing comma here, but can you add in
-your case?
-
-> +	},
+	depends on SERIO_I8042 if SERIO_I8042
 
 ...
 
->  static int huawei_wmi_battery_get(int *start, int *end)
->  {
->  	u8 ret[0x100];
-> -	int err, i;
-> +	int err, i, s, e;
+>  	help
+>  	  This driver provides support for Huawei WMI hotkeys, battery charge
+> -	  control, fn-lock, mic-mute LED, and other extra features.
+> +	  control, fn-lock, mic-mute LED, keyboard backlight, and other extra
+> +	  features.
 
-It's better not to mix semantically different variables. Since you touching
-this, I would rather see
+To make it scalable you can move to one item per line as a list
 
-	u8 ret[0x100];
-	int i, s, e;
-	int err;
+	  This driver provides support for the following and other extra
+	  features:
+	  - Huawei WMI hotkeys
+	  - battery charge control
+	  - fn-lock
+	  - keyboard backlight
+	  - mic-mute LED
+
+>  	  To compile this driver as a module, choose M here: the module
+>  	  will be called huawei-wmi.
+
+...
+
+> +#include <linux/workqueue.h>
+
++ blank line, while at it.
+
+>  #include <acpi/battery.h>
+
+...
+
+> +static enum led_brightness huawei_wmi_kbd_backlight_get(struct led_classdev *led_cdev)
+> +{
+> +	u8 ret[0x100] = { 0 };
+
+'0' is not needed.
+
+> +	int err;
+> +
+> +	err = huawei_wmi_cmd(KBD_BACKLIGHT_GET, ret, sizeof(ret));
+> +	if (err)
+> +		return err;
+> +
+> +	/* The level is returned in percent: 0, 50 or 100 */
+> +	return min(ret[2] / 50, KBD_BACKLIGHT_MAX);
+> +}
+
+...
+
+> +static bool huawei_wmi_i8042_filter(unsigned char data, unsigned char str,
+> +				    struct serio *port, void *context)
+> +{
+> +	struct huawei_wmi *huawei = context;
+
+> +	static bool extended;
+
+I was almost about to comment the below conditional, but now I see it's static.
+For better maintenance move it outside of the function and name in the global
+namespace like huawei_wmi_i8042_extended.
+
+> +
+> +	if (str & I8042_STR_AUXDATA)
+> +		return false;
+> +
+> +	if (data == 0xe0) {
+> +		extended = true;
+> +		return true;
+> +	}
+
+> +	if (!extended)
+> +		return false;
+> +
+> +	extended = false;
+> +
+> +	switch (data) {
+> +	case KBD_BACKLIGHT_KEYDOWN:
+> +		return true;
+> +	case KBD_BACKLIGHT_KEYUP:
+> +		schedule_work(&huawei->kbd_hotkey_work);
+> +		return true;
+> +	default:
+> +		/* Pass on the filtered 0xe0 before the current byte */
+> +		serio_interrupt(port, 0xe0, 0);
+> +		return false;
+> +	}
+> +}
 
 -- 
 With Best Regards,
