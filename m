@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433056;
-	b=QrXGnicW4JVlVEU+6iVvxM9xmKYTAaj1iAwrOUY4Nra1foHQf0Y5QBe4x0mZA3qF11TR
-	 obvNoUtOGu/NmDjIUsZWnV7DS6Q1vfdDsqpijroHNY/ZV2fgsCL7YtAlhKC5FSsg9RfmX
-	 UzuvNecF/Gzlbj9sQtp3T2RhOMv5Ev5b6R5rWsOMZ/PVuVMaXRJpdg13Y1x4UNVeeU/Do
-	 A36Z7i1DcvPwe82NEXJKAe2HPAFqyB0qbtFCkY9+bB6S2mdfixFji+6Q4HOIeV4wvHOk0
-	 wVYGykxY3X/4JTF/tJ6FYQYMOiysdCnQNE8OZgTG5XguaOyr/GsFDStodLwTOSTChKA==
+	t=1797433069;
+	b=mA8o4l9fwJYciZfcmawOAcWOS0ZGZVkkC4biUWUWIuuvFgCCtJV4bpLm/B5beL39wr2Y
+	 DaU0boveBUU8pE0zMZTgsAhzboqv+Et8fen2+ic/lkAfPJ9PshryZzSKB22Jal9/lMhVt
+	 CqYHfMPWNuBmcYwhWeO2Z26OmBgP3FYzLxgw8AZi19tiCpwxIDsSJ+JWC6fRw9dIKSox8
+	 uEItpmUVkQmg3+ipUsHDMch7DWt3uCLeH0fVDeWlSs+qmW2Ia/tm430Q3ACb4YSbw5TFM
+	 /GkFpaULvIX5uIkwVoB255JmU/m4fUvnM7Zn/1iiE+d07eELUJNTS4trN7PkerysI6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433069;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MSfaHKopm5Gz8mUB97CM34EDNGYTM3kVlFTPh8KYB+E=;
-	b=28sWGLmbJLzC7DyZ6780USgdzLYsvaExw2U5Gt4Mjdlh2gO3OSFl3FcUZ7J9cOgK/gU5
-	 0Z8amOMOMrKS9PJzqqTg9G9nwnuoSbGMl988pmx+k+RPYiCs+OOcfPXR4Z/DNVLeZ8gCI
-	 ijwbb5uX4PPk0ZIsixAT4XTzbN1o1zFjqpbDGBkA4cJmLZ20gXjGFaDoazvVS3imVcbZa
-	 ens+e5ZTkXuAKLd1Nl/rNz0MX+UEI9LNo2Obx7FFmjuCS28Vey55/IkQ9m+26KQ98ydll
-	 nktfzHwMH7M563uo7g7h02zeI+umTQu+GpOmA1zYdrgN9kTmaqWV/rxWvf/V2N27GTA==
+	bh=D5SwHLiu70A/SHRwNaMoTcpQr2b5wYG3MJxggXa1ARo=;
+	b=axYKXXqQoS02yr8hXi8n+VxKmvPWyYZyzZkl7LdWn4Moi6HXqHv1wjlnjko50ulpDIDH
+	 stcNFlXH68Xo+rAUl6XPZn0NLbc6rSCSSag9WdXP+Toq+SaG1qajh/vzYf1WlhlqVz3Av
+	 m73j5Y4XGyRL3P/cOuP4BPxIyZTGhtVHQ4LGkoWq35m0k7AwJ9sMpsH+RXd3Pl6o4haDN
+	 rh/yHMe4FPkW8gkVdGv1TQOyOaU7GqdqIUU/cdN6ON24s7SvSRkTxqjj8bhzb/ViT1OTK
+	 bQuDtKv8Qx7dhHqR+Hbd8+O9A7lcrCy//jBMJOOpYgpE2vV8XN1+YoB3b5UnzmMFmpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mumNdFKq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j451dW0Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF03E606A31D;
-	Wed, 16 Dec 2026 14:57:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9996606A31D;
+	Wed, 16 Dec 2026 14:57:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mumNdFKq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262491F01562;
-	Wed, 16 Dec 2026 14:57:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j451dW0Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E7C1F01562;
+	Wed, 16 Dec 2026 14:57:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433056;
-	bh=MSfaHKopm5Gz8mUB97CM34EDNGYTM3kVlFTPh8KYB+E=;
+	s=k20260515; t=1797433069;
+	bh=D5SwHLiu70A/SHRwNaMoTcpQr2b5wYG3MJxggXa1ARo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mumNdFKqRqUl+wNr1JKqEddynFiMorqlvj+JQVTkmcOA6Z2kb06i7kJnNMy02fQf4
-	 x5+DbNwHmlu7u/9+wh1O3wK2xe1nyMWffgbZjtiJgRQeAbZIUYevwG+NhxQZHkqPA4
-	 f0FHkWtOlsZLgoTVM/g7fOgY2JYh5KJfqexgdxpuAB0q/6PypSjOWPxM4gRx5Q3JY/
-	 H/U85xzoNKPuhX9Y9dqY0vFlJfv+WFRs4TQWpom/f06q79YR1zjHp6otUmxF703/xk
-	 6oVBkOS47WUPGBCorAvkZBBwmhW+0rU75bfzP49vDfmbvJDwWpI5P+AmY+riaKhjUi
-	 6Zuqn0H2wzD2g==
+	b=j451dW0ZVjmsuSebIhqO7Iwva5EDwcP0n7McKZ9buWBNQZaqFB5ckSVxfcNSd1Ohb
+	 ZM+w4bitHZD6CtNXg+MZaQTgGNznQAeXfZ9sZw1DMI2l4kkXrsTUahQ9hndOYRl71o
+	 U+0Q72n36JUs46oeUGCDNeQdgckFDxyU+PSq1cbVIIOjbsFmEIbr0gvWoHJFDPewtU
+	 bQzLIlgNAmLf3rlZJTIJ22dCMn0f8MhmTUlzACeiYW46BAww8CRuSE0t0TdDdxwHF9
+	 EU6gR9IsgVlpzUt62PCmmq2vR37Opoz77RQQ9jcpjwwcgSmHghl7uyrTfVFbgxJgmZ
+	 wDv9JT4HBJo3g==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jorge Lopez <jorge.lopez2@hp.com>,
@@ -46,12 +46,15 @@ To: lee@kernel.org,
 	Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
 	platform-driver-x86@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 04/10] platform/x86: hp-bioscfg: Avoid integer overflow in audit_log_entries_show()
-Date: Wed, 16 Dec 2026 14:55:46 +0000
-Message-ID: <20261216145656.2305738-5-lee@kernel.org>
+	stable@vger.kernel.org,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Rong Zhang <i@rong.moe>
+Subject: [PATCH v3 05/10] platform/x86: hp-bioscfg: Store sysfs kobj only after sysfs_create_group()
+Date: Wed, 16 Dec 2026 14:55:47 +0000
+Message-ID: <20261216145656.2305738-6-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
 References: <20261216145656.2305738-1-lee@kernel.org>
@@ -66,46 +69,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-audit_log_entries_show() checks (count * LOG_ENTRY_SIZE > PAGE_SIZE)
-where count is a firmware-supplied u32.  Large count values overflow
-32-bit multiplication and bypass the sysfs buffer size check, and values
-above LOG_MAX_ENTRIES (254) exceed the documented 1..254 WMI entry
-range (wrapping u8 audit_log_buffer[0] at 256 on 4 KiB systems).
+hp_populate_secure_platform_data() and hp_populate_sure_start_data()
+record attr_name_kobj before calling sysfs_create_group().  If
+sysfs_create_group() fails, the caller frees attr_name_kobj while the
+stored pointer remains dangling, causing use-after-free during cleanup.
+Furthermore, hp_exit_sure_start_attributes() passes
+bioscfg_drv.sure_start_attr_kobj unconditionally to sysfs_remove_group()
+even when it is NULL.
 
-Bound count against both LOG_MAX_ENTRIES and PAGE_SIZE / LOG_ENTRY_SIZE
-before iterating.
+Store the kobject pointers only after sysfs_create_group() succeeds and
+guard sysfs_remove_group() in hp_exit_sure_start_attributes() with a
+NULL check.
 
+Fixes: b2715aa2e135 ("platform/x86: hp-bioscfg: spmobj-attributes")
 Fixes: 63e8f906e94e ("platform/x86: hp-bioscfg: surestart-attributes")
-Closes: https://sashiko.dev/#/bug/linux-c48f85a6-47d1-4a91-a21e-4b3b833339f9
+Fixes: f40f939917b2 ("platform/x86: hp-bioscfg: Fix error handling in hp_add_other_attributes()")
+Closes: https://sashiko.dev/#/bug/linux-ce3cd227-2289-4501-b9c7-f442c15c7a81
 Cc: stable@vger.kernel.org
-Suggested-by: Muhammad Bilal <meatuni001@gmail.com>
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
+Reviewed-by: Rong Zhang <i@rong.moe>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v2 => v3:
- - Also bound firmware count by LOG_MAX_ENTRIES (254) per Muhammad Bilal
- - Point Fixes tag to commit 63e8f906e94e ("platform/x86: hp-bioscfg: surestart-attributes")
- - Drop prior v1/v2 Reviewed-by tags (Mario Limonciello, Rong Zhang, Muhammad Bilal) following rework and add Suggested-by from Muhammad Bilal
+ - Fold Reviewed-by tags from Mario Limonciello, Muhammad Bilal, and Rong Zhang
+ - Rebase onto latest linux-next
 
 v1 => v2:
  - Rebase onto latest linux-next (no functional change)
 
- drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../x86/hp/hp-bioscfg/spmobj-attributes.c         | 11 ++++++++---
+ .../x86/hp/hp-bioscfg/surestart-attributes.c      | 15 ++++++++++++---
+ 2 files changed, 20 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c
+index 343b2356943e..721185714ecb 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c
+@@ -366,9 +366,9 @@ void hp_exit_secure_platform_attributes(void)
+ 
+ int hp_populate_secure_platform_data(struct kobject *attr_name_kobj)
+ {
++	int ret;
++
+ 	/* Populate data for Secure Platform Management */
+-	bioscfg_drv.spm_data.attr_name_kobj = attr_name_kobj;
+-
+ 	strscpy(bioscfg_drv.spm_data.attribute_name, SPM_STR);
+ 
+ 	bioscfg_drv.spm_data.is_enabled = 0;
+@@ -380,5 +380,10 @@ int hp_populate_secure_platform_data(struct kobject *attr_name_kobj)
+ 	bioscfg_drv.spm_data.signing_key = NULL;
+ 	bioscfg_drv.spm_data.auth_token = NULL;
+ 
+-	return sysfs_create_group(attr_name_kobj, &secure_platform_attr_group);
++	ret = sysfs_create_group(attr_name_kobj, &secure_platform_attr_group);
++	if (ret)
++		return ret;
++
++	bioscfg_drv.spm_data.attr_name_kobj = attr_name_kobj;
++	return 0;
+ }
 diff --git a/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
-index d689ee844be2..ad80d62ca9e3 100644
+index ad80d62ca9e3..8556dab4733f 100644
 --- a/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
 +++ b/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
-@@ -67,7 +67,7 @@ static ssize_t audit_log_entries_show(struct kobject *kobj,
- 	 * The show() api will not work if the audit logs ever go
- 	 * beyond 4KB
- 	 */
--	if (count * LOG_ENTRY_SIZE > PAGE_SIZE)
-+	if (count > LOG_MAX_ENTRIES || count > PAGE_SIZE / LOG_ENTRY_SIZE)
- 		return -EIO;
+@@ -119,12 +119,21 @@ static const struct attribute_group sure_start_attr_group = {
  
- 	/*
+ void hp_exit_sure_start_attributes(void)
+ {
+-	sysfs_remove_group(bioscfg_drv.sure_start_attr_kobj,
+-			   &sure_start_attr_group);
++	if (bioscfg_drv.sure_start_attr_kobj) {
++		sysfs_remove_group(bioscfg_drv.sure_start_attr_kobj,
++				   &sure_start_attr_group);
++		bioscfg_drv.sure_start_attr_kobj = NULL;
++	}
+ }
+ 
+ int hp_populate_sure_start_data(struct kobject *attr_name_kobj)
+ {
++	int ret;
++
++	ret = sysfs_create_group(attr_name_kobj, &sure_start_attr_group);
++	if (ret)
++		return ret;
++
+ 	bioscfg_drv.sure_start_attr_kobj = attr_name_kobj;
+-	return sysfs_create_group(attr_name_kobj, &sure_start_attr_group);
++	return 0;
+ }
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
