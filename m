@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797443709;
-	b=h4VAvCzooHROBHBMMDUU2xy5wOKLAKTK7RkyUNaMI88gNzuVZvx3vFvAGynh1OkgFxa4
-	 T33bVrYVLbSz3thcJ+VT4PZc2iMuAilNfWeeXxEG4/aN4naUZynxB5VrUcgRX2H/SKSQJ
-	 LGJ/rDtnwGQIE8wkjf+GczUYjQgIB1nIGnUENA1ILJOEr7ywT5TArFI+7s0XpuQrPn2Zq
-	 VjqFh6IHyKHrXBHiOVgorxd8DskeOrwlCHUSuK/qRm2L9ux4Q7JseTOtOqtS/mf8oJpN/
-	 wqza516hCAiWTPd3ib/OmnxxgsvNwLpSfoJSFWEK/9jihSsujM6L8DezC8rP5avtl7A==
+	t=1797443717;
+	b=JY60XqnPK0byfgmX7DQYVIJmXdMIqW3R6rznFkUmhp3r2LzzcRgvpb4fH2jHVIwZKBtP
+	 tIzV0LDW9T/c2CVFU2pCUJPesHMayul1MfGfQLdKYIbfp+XC3OoV3gCiBgHb4dnziA7Iw
+	 hkYsf35QYFUtstPlUv+0NdqK5yZ9RO6YxqMx+5/4szaBGv0DqGvN8L2TN5Q0KSe8+8NOF
+	 Ohrwb1GrYObVlbJWO+d4M6IAWKupW0RpFQ/8Df6Tgiverl3q/S3SVW6hMzZwjCCoVV/uK
+	 UfaLbHWlqJkNC7mLhWGP2dBnyuZFFq9RrLy43PQ4X8+vPAaG50KFQCnUPH72vI+M3Vw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443717;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=Wt2Au0HZZw4LtTzISw6LmiI8ixR6EaWN3Wcjs0pvqSs=;
-	b=qqIRaZJzags2cckGH13yry37ncL1Xyrf6eNJqfZTps2OpvSI+tZ6x03lDUSdwVeSq9xx
-	 2nan8Zmo7D+G992AuIidLk9Y6+KlqXzki9GX4+b1oRHRZrx3fafuvC+Q9qRYFSRseZI1k
-	 Q1/kSBJWPASOChMBz5JD6D5QHvXUW9vgyTDa+mIubTSwYcUQQJ/eWQv8/mgWKjCIAX5sg
-	 yKI0Cmk1a7vUjZy4gej2F4zZ3B8+SiPH+RKQfFoEC7FFrpLzS+DMgrgTOGGJ9ot656yf9
-	 U3TqDACiVk/NVylo4Z+Ck6ihs690MqyEukd3OJCgvqtlagb5D5m4y5HV7UQYi8S4RLw==
+	bh=7ztpUxF3nP6lLN/bpotpUFO+1rnlKYK8BDaXCnzIbs4=;
+	b=UcJqFX/SFsDZX0/7IvVHd2oFQV1UCk/+8pFlbI/o1ElSS48QN2lGrDnnVXiKA0+9jOBa
+	 yNK4EM5lSsASQcnryjgSkgvcHm/Pg0Px9E+azKpfBQ2ZLqNys41xMCOzUHU7S42v0vqVi
+	 Z/YLRasCxNM64LX74sgVOsRrj345jw7lLNPPfXSlzwCeidn6ARQN2F9Az1TMp0dPk2nc/
+	 nIXFlNNwjjaGwPal40T7YUVyR8RQN+HJjFjCVbWNNZ2xI0Ba/iHxmLCA5PQpXnBNynuN5
+	 uuLyC/zumooYYu9Eo8ycGd6+aUaeubJDwdJinYlUywzqSNMz3/mSswP0TrToZ4S+Dhg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b="L9G/o5eF";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZqNuKSFN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16857606A320;
-	Wed, 16 Dec 2026 17:55:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16857606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73425606A32E;
+	Wed, 16 Dec 2026 17:55:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73425606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=L9G/o5eF
-ARC-Seal: i=1; a=rsa-sha256; t=1797443666; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZqNuKSFN
+ARC-Seal: i=1; a=rsa-sha256; t=1797443670; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=bWmNDUTCK3uFeyg9fKb8aIEerKkYunwljyv4Un0RcumMxu89epd1oVn80qCy6KGRhE3ptYX0BmBVmS727qmbs+5evMD85ZNUIfAtYSNXU9h1ITT5a3O5ERG9QjhYUXCY9MwfJivhhg13bupz2OCe4RPYg0qr6NPjnpSi+w4jShU=
+	b=la0kTSJNlXBWFrqCIOYn+7/d21bb3ZBUhVGs2ffhn3xK/LFvRmUTXevHYoFdnoKQz7P0ixCa3DrXFV3OeRBVupvX/mSArG+V+9F/gxUzMY0NPjoha05CTPXnerw20JLNFR4ODD2+SBr/sA30iif963Cz2KJ9K6gov9v7ZXHlT0Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797443666; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Wt2Au0HZZw4LtTzISw6LmiI8ixR6EaWN3Wcjs0pvqSs=; 
-	b=ZI85iCPfgd7s6jHwMB32FU740d6DN8Gm9RI5mn3wEjSgL3TrpkVgcfU3gTmbH4kmSNFqQ9aFERibI/FbGF4TlYolcHpaXFKF+xmLGFOjP+bE4UlaKrdwPscmrKgsbGYtYqbOyeKcaC+U/rmGDbfhc27uV2ZE4+NcH/RqZ0knM/M=
+	t=1797443670; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=7ztpUxF3nP6lLN/bpotpUFO+1rnlKYK8BDaXCnzIbs4=; 
+	b=NCIQ2ofDUdujrRC+26w+PyyqMHl5bb1Y9AOdfwCyRMIsRIHS5XvB6ucgEjCjid6RRyf8bduzMMUGO1FtjpbaeZP0DSLzL188YXC55JqlI/ksLghG8x5d+QSF6iXyflUz2sKVqy1sTZbmNn4NHTsAFHtEao+R37Dvi3YgbNG/Cwc=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=L9G/o5eF+uX9Gxra/OEWInGq4kuuiZ8fU28eE5igK+GD6Fy3tA2FzC18AUOq30CZZTdgSUJwt1+CgcDi5eqnv0EJQvlZBcqrIPlHIPLc14WE688OGuV16WToyLJWwR2Nkvy8d/18WPdLttEcnW6EpfNSysCw1uv8h02jE0gDDqghpQocmWEQG5HxT/L5Xcqxqq41mwVmRFp6vz8a/2HV3dI6UfjNkWxW5DZzWxDXhcuoInnhBlRSllubuy6Dl0yEBgn0dYPG7nV7sCct+AQdqiOx5oDU4yU0ZzP9qEcW7B6PdW6i7ws8WLD+EndK+TIepcPNYKNqLLkcIJd375f0Wg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=Wt2Au0HZZw4LtTzISw6LmiI8ixR6EaWN3Wcjs0pvqSs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797443665243769.1901118693914;
-	Wed, 16 Dec 2026 09:54:25 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=ZqNuKSFNz/LEItjTAUDONivxLr6gzbLbs0NBXvFmNH4ezJ6ol7XBMK6UzvZZx+kYhBsqiUeAw3X6onrrue400knFzyALZheYpfEtOCA/q56nh5VvW1O0u1AtBw9kZYSl+FC6ZCWad8u3oDzlPy9lMWyCUoCE25gi8FF9ml9Il0SM1zo9m5LElO3XiaFZq9P/7Esw2rPoiErIqY6GPlyYPMUyYEX2peYPehOveCdDemMoIVZlz63j+tpCvDh2fRY2nykVZ0MD17TfhlQdjMrH1ObMaydJngKn2ptGygvzo5iYAxQrmvN6aVtz5QxcPnel1ed/qCq/tPIfrhEOL+6gKw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=7ztpUxF3nP6lLN/bpotpUFO+1rnlKYK8BDaXCnzIbs4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797443667947189.34261340545356;
+	Wed, 16 Dec 2026 09:54:27 -0800 (PST)
 From: Rong Zhang <i@rong.moe>
-Date: Thu, 17 Dec 2026 01:53:44 +0800
-Subject: [PATCH v2 4/6] platform/x86: ideapad-laptop: Allow choosing
- battery extension properties
+Date: Thu, 17 Dec 2026 01:53:45 +0800
+Subject: [PATCH v2 5/6] platform/x86: ideapad-laptop: Report battery
+ temperature
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-ideapad-battery-temp-v2-4-c7378a8f3574@rong.moe>
+Message-Id: <20261217-ideapad-battery-temp-v2-5-c7378a8f3574@rong.moe>
 References: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe>
 In-Reply-To: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe>
 To: Ike Panhc <ikepanhc@gmail.com>, 
@@ -76,264 +76,266 @@ Cc: Sourajyoti Basak <wiz28@protonmail.com>,
 X-Mailer: b4 0.17-dev-a1972
 X-ZohoMailClient: External
 
-The battery power supply extension currently always uses the global
-ideapad_power_supply_props array and stores a single global extension
-pointer, which is extremely inconvenient when adding new conditional
-properties.
+From: Sourajyoti Basak <wiz28@protonmail.com>
 
-Replace the static extension definitions with per-feature descriptors
-and build a per-battery power_supply_ext at runtime, merging property
-lists for enabled features and tracking each registered extension in a
-per-battery list.
+Some IdeaPad firmware provides the battery temperature through the
+Lenovo-specific GSBI ACPI method. The ACPI battery driver only uses the
+standard ACPI battery methods which do not report it so Linux cannot
+show the temperature on these machines.
 
+Read the temperature from GSBI and expose it as the "temp" property of
+the battery, using the existing ideapad_laptop power supply extension.
+The firmware reports tenths of a kelvin with an offset of 273, e.g.,
+`BTMP = (B1AT + 273) * 10', so convert that to tenths of a degree
+Celsius.
+
+GSBI takes a battery index as an argument, which is the numeric suffix
+of the ACPI battery object name "BATx". Since the temp property depends
+only on the GSBI method while charge_types depends on GBMD and SBMC, add
+a separate feature descriptor that is merged into the per-battery
+extension. Probe the GSBI buffer per battery as long as the battery's
+object name follows the "BATx" convention.
+
+Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
+Co-developed-by: Rong Zhang <i@rong.moe>
 Signed-off-by: Rong Zhang <i@rong.moe>
 ---
-Changes in v2:
-- New patch.
+Sourajyoti Basak: tested on Lenovo IdeaPad 3 15ALC6 (82KU). The device's
+only battery is BAT0.
+Rong Zhang: tested on Lenovo ThinkBook 14 G7+ ASP (21Q4). The device's
+only battery is BAT1.
 ---
- drivers/platform/x86/lenovo/ideapad-laptop.c | 153 +++++++++++++++++++++------
- 1 file changed, 123 insertions(+), 30 deletions(-)
+Changes in v2:
+- Take over the patch.
+- Parse battery indexes and pass them to GSBI.
+- Add GSBI temperature as a feature descriptor merged into the per-battery
+  power supply extension.
+- Probe GSBI per battery, instead of only extending BAT0.
+- Access the GSBI buffer through a packed struct with an __le16 flexible
+  array member.
+- Use __free(kfree) and struct_size() to simplify GSBI buffer validation.
+- Reject zero GSBI words as stubbed.
+- Massage the commit message.
+---
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 98 +++++++++++++++++++++++++++-
+ 1 file changed, 97 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index 9e3366042292..91291b0cf75e 100644
+index 91291b0cf75e..297131de403a 100644
 --- a/drivers/platform/x86/lenovo/ideapad-laptop.c
 +++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -12,6 +12,7 @@
- #include <linux/array_size.h>
- #include <linux/backlight.h>
- #include <linux/bitfield.h>
-+#include <linux/bitmap.h>
+@@ -15,6 +15,7 @@
+ #include <linux/bitmap.h>
  #include <linux/bitops.h>
  #include <linux/bug.h>
++#include <linux/byteorder/generic.h>
  #include <linux/cleanup.h>
-@@ -22,6 +23,7 @@
- #include <linux/device.h>
- #include <linux/dev_printk.h>
- #include <linux/dmi.h>
-+#include <linux/err.h>
- #include <linux/i8042.h>
- #include <linux/init.h>
- #include <linux/input.h>
-@@ -29,6 +31,8 @@
- #include <linux/jiffies.h>
- #include <linux/kernel.h>
- #include <linux/leds.h>
-+#include <linux/limits.h>
-+#include <linux/list.h>
+ #include <linux/compiler.h>
+ #include <linux/container_of.h>
+@@ -35,6 +36,7 @@
+ #include <linux/list.h>
  #include <linux/module.h>
  #include <linux/mutex.h>
++#include <linux/overflow.h>
  #include <linux/platform_device.h>
-@@ -39,6 +43,7 @@
- #include <linux/seq_file.h>
- #include <linux/slab.h>
- #include <linux/spinlock.h>
-+#include <linux/string.h>
- #include <linux/string_choices.h>
- #include <linux/sysfs.h>
- #include <linux/types.h>
-@@ -223,7 +228,7 @@ struct ideapad_private {
- 	struct ideapad_dytc_priv *dytc;
- 	struct dentry *debug;
- 	struct acpi_battery_hook battery_hook;
--	const struct power_supply_ext *battery_ext;
-+	struct list_head battery_exts;
- 	unsigned long cfg;
- 	unsigned long r_touchpad_val;
+ #include <linux/platform_profile.h>
+ #include <linux/power_supply.h>
+@@ -204,6 +206,13 @@ enum kbd_bl_op {
+ 
+ #define KBD_BL_KBLC_CHANGED_EVENT	12
+ 
++struct ideapad_gsbi_data {
++	__le16 words[];
++} __packed;
++
++/* Word indexes in the GSBI buffer */
++#define IDEAPAD_GSBI_TEMP_INDEX 7
++
+ struct ideapad_dytc_priv {
+ 	enum platform_profile_option current_profile;
+ 	struct device *ppdev; /* platform profile device */
+@@ -244,6 +253,7 @@ struct ideapad_private {
+ 		bool ctrl_ps2_aux_port    : 1;
+ 		bool usb_charging         : 1;
+ 		bool ymc_ec_trigger       : 1;
++		bool gsbi                 : 1;
+ 	} features;
  	struct {
-@@ -264,6 +269,13 @@ struct ideapad_private {
- 	} tp_switch;
+ 		int initialized; /*  0: initializion pending/ongoing/failed
+@@ -273,6 +283,7 @@ struct ideapad_battery_ext_data {
+ 	struct list_head node;
+ 	struct power_supply *battery;
+ 	struct power_supply_ext ext;
++	u8 index;
+ 	enum power_supply_property properties[];
  };
  
-+struct ideapad_battery_ext_data {
-+	struct list_head node;
-+	struct power_supply *battery;
-+	struct power_supply_ext ext;
-+	enum power_supply_property properties[];
-+};
-+
- static bool no_bt_rfkill;
- module_param(no_bt_rfkill, bool, 0444);
- MODULE_PARM_DESC(no_bt_rfkill, "No rfkill for bluetooth.");
-@@ -2573,31 +2585,36 @@ static int ideapad_psy_prop_is_writeable(struct power_supply *psy,
- 	}
+@@ -444,6 +455,44 @@ static int eval_vpcr(acpi_handle handle, unsigned long cmd, unsigned long *res)
+ 	return eval_int_with_arg(handle, "VPCR", cmd, res);
  }
  
--static const enum power_supply_property ideapad_power_supply_props[] = {
--	POWER_SUPPLY_PROP_CHARGE_TYPES,
-+enum ideapad_battery_ext_feat {
-+	IDEAPAD_BAT_EXT_FEAT_CHARGE,
-+	IDEAPAD_BAT_EXT_FEAT_RAPID,
++static int eval_gsbi_word(acpi_handle handle, u8 index, unsigned int word_index, u16 *word)
++{
++	struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
++	union acpi_object in_obj[] = {
++		[0].integer = { ACPI_TYPE_INTEGER, index },
++	};
++	struct acpi_object_list params = {
++		.count = ARRAY_SIZE(in_obj),
++		.pointer = in_obj,
++	};
++	struct ideapad_gsbi_data *gsbi;
++	acpi_status status;
++	u16 raw;
 +
-+	NR_IDEAPAD_BAT_EXT_FEATURES,
++	status = acpi_evaluate_object_exclusive(handle, "GSBI", &params, &buffer);
++	if (ACPI_FAILURE(status))
++		return -EIO;
++
++	if (!buffer.pointer)
++		return -ENODATA; /* Stubbed. */
++
++	union acpi_object *out_obj __free(kfree) = buffer.pointer;
++
++	if (out_obj->type != ACPI_TYPE_BUFFER)
++		return -EPROTO;
++
++	gsbi = (struct ideapad_gsbi_data *)out_obj->buffer.pointer;
++	if (out_obj->buffer.length < struct_size(gsbi, words, word_index + 1))
++		return -EPROTO;
++
++	raw = le16_to_cpu(gsbi->words[word_index]);
++	if (!raw || raw == U16_MAX)
++		return -ENODATA; /* Stubbed. */
++
++	*word = raw;
++	return 0;
++}
++
+ static int eval_vpcw(acpi_handle handle, unsigned long cmd, unsigned long data)
+ {
+ 	union acpi_object in_obj[] = {
+@@ -2553,8 +2602,11 @@ static int ideapad_psy_ext_get_prop(struct power_supply *psy, const struct power
+ 				    void *ext_data, enum power_supply_property psp,
+ 				    union power_supply_propval *val)
+ {
++	struct ideapad_battery_ext_data *data =
++		container_of(ext, struct ideapad_battery_ext_data, ext);
+ 	struct ideapad_private *priv = ext_data;
+ 	unsigned long result;
++	u16 word;
+ 	int err;
+ 
+ 	switch (psp) {
+@@ -2567,6 +2619,15 @@ static int ideapad_psy_ext_get_prop(struct power_supply *psy, const struct power
+ 
+ 		return ideapad_get_charge_types(priv, result,
+ 						(enum power_supply_charge_type *)&val->intval);
++	case POWER_SUPPLY_PROP_TEMP:
++		err = eval_gsbi_word(priv->adev->handle, data->index,
++				     IDEAPAD_GSBI_TEMP_INDEX, &word);
++		if (err)
++			return err;
++
++		/* Deci-kelvin with a 273 offset to deci-degrees Celsius */
++		val->intval = word - 2730;
++		return 0;
+ 	default:
+ 		return -EINVAL;
+ 	}
+@@ -2588,6 +2649,7 @@ static int ideapad_psy_prop_is_writeable(struct power_supply *psy,
+ enum ideapad_battery_ext_feat {
+ 	IDEAPAD_BAT_EXT_FEAT_CHARGE,
+ 	IDEAPAD_BAT_EXT_FEAT_RAPID,
++	IDEAPAD_BAT_EXT_FEAT_TEMP,
+ 
+ 	NR_IDEAPAD_BAT_EXT_FEATURES,
+ };
+@@ -2614,6 +2676,9 @@ static const struct ideapad_battery_ext_desc ideapad_battery_ext_descs[] = {
+ 	[IDEAPAD_BAT_EXT_FEAT_RAPID] = {
+ 		.charge_types = BIT(POWER_SUPPLY_CHARGE_TYPE_FAST),
+ 	},
++	[IDEAPAD_BAT_EXT_FEAT_TEMP] = {
++		IDEAPAD_BAT_EXT_PROPS(POWER_SUPPLY_PROP_TEMP),
++	},
  };
  
--#define DEFINE_IDEAPAD_POWER_SUPPLY_EXTENSION(_name, _charge_types)			\
--	static const struct power_supply_ext _name = {					\
--		.name			= "ideapad_laptop",				\
--		.properties		= ideapad_power_supply_props,			\
--		.num_properties		= ARRAY_SIZE(ideapad_power_supply_props),	\
--		.charge_types		= _charge_types,				\
--		.get_property		= ideapad_psy_ext_get_prop,			\
--		.set_property		= ideapad_psy_ext_set_prop,			\
--		.property_is_writeable	= ideapad_psy_prop_is_writeable,		\
--	}
-+struct ideapad_battery_ext_desc {
-+	const enum power_supply_property *properties;
-+	size_t num_properties;
-+	u32 charge_types;
-+};
- 
--DEFINE_IDEAPAD_POWER_SUPPLY_EXTENSION(ideapad_battery_ext_v1,
--				      (BIT(POWER_SUPPLY_CHARGE_TYPE_STANDARD) |
--				       BIT(POWER_SUPPLY_CHARGE_TYPE_LONGLIFE))
--);
-+#define __IDEAPAD_BAT_EXT_PROPS(...) \
-+	((const enum power_supply_property []){ __VA_ARGS__ })
- 
--DEFINE_IDEAPAD_POWER_SUPPLY_EXTENSION(ideapad_battery_ext_v2,
--				      (BIT(POWER_SUPPLY_CHARGE_TYPE_STANDARD) |
--				       BIT(POWER_SUPPLY_CHARGE_TYPE_FAST) |
--				       BIT(POWER_SUPPLY_CHARGE_TYPE_LONGLIFE))
--);
-+#define IDEAPAD_BAT_EXT_PROPS(...)						\
-+	.properties = __IDEAPAD_BAT_EXT_PROPS(__VA_ARGS__),			\
-+	.num_properties = ARRAY_SIZE(__IDEAPAD_BAT_EXT_PROPS(__VA_ARGS__))	\
-+
-+static const struct ideapad_battery_ext_desc ideapad_battery_ext_descs[] = {
-+	[IDEAPAD_BAT_EXT_FEAT_CHARGE] = {
-+		IDEAPAD_BAT_EXT_PROPS(POWER_SUPPLY_PROP_CHARGE_TYPES),
-+		.charge_types = BIT(POWER_SUPPLY_CHARGE_TYPE_STANDARD) |
-+				BIT(POWER_SUPPLY_CHARGE_TYPE_LONGLIFE),
-+	},
-+	[IDEAPAD_BAT_EXT_FEAT_RAPID] = {
-+		.charge_types = BIT(POWER_SUPPLY_CHARGE_TYPE_FAST),
-+	},
-+};
- 
  static int ideapad_battery_check(struct ideapad_private *priv)
- {
-@@ -2646,19 +2663,97 @@ static int ideapad_battery_check(struct ideapad_private *priv)
+@@ -2660,6 +2725,23 @@ static int ideapad_battery_check(struct ideapad_private *priv)
+ 	return 0;
+ }
+ 
++static u8 ideapad_battery_parse_index(struct power_supply *battery)
++{
++	size_t offset = str_has_prefix(battery->desc->name, "BAT");
++	u8 index;
++
++	if (!offset)
++		return U8_MAX;
++
++	if (kstrtou8(battery->desc->name + offset, 10, &index))
++		return U8_MAX;
++
++	if (index > 9)
++		return U8_MAX;
++
++	return index;
++}
++
  static int ideapad_battery_add(struct power_supply *battery, struct acpi_battery_hook *hook)
  {
  	struct ideapad_private *priv = container_of(hook, struct ideapad_private, battery_hook);
-+	DECLARE_BITMAP(battery_features, NR_IDEAPAD_BAT_EXT_FEATURES) = {};
-+	const enum power_supply_property *static_properties = NULL;
-+	const struct ideapad_battery_ext_desc *desc;
-+	size_t num_properties = 0;
-+	u32 charge_types = 0;
-+	int err, i, j, k = 0;
+@@ -2669,6 +2751,8 @@ static int ideapad_battery_add(struct power_supply *battery, struct acpi_battery
+ 	size_t num_properties = 0;
+ 	u32 charge_types = 0;
+ 	int err, i, j, k = 0;
++	u8 index = U8_MAX;
++	u16 word;
  
--	return power_supply_register_extension(battery, priv->battery_ext,
--					       &priv->platform_device->dev, priv);
-+	if (priv->features.conservation_mode) {
-+		__set_bit(IDEAPAD_BAT_EXT_FEAT_CHARGE, battery_features);
-+		if (priv->features.rapid_charge)
-+			__set_bit(IDEAPAD_BAT_EXT_FEAT_RAPID, battery_features);
-+	} else {
-+		WARN_ON(priv->features.rapid_charge);
+ 	if (priv->features.conservation_mode) {
+ 		__set_bit(IDEAPAD_BAT_EXT_FEAT_CHARGE, battery_features);
+@@ -2678,6 +2762,14 @@ static int ideapad_battery_add(struct power_supply *battery, struct acpi_battery
+ 		WARN_ON(priv->features.rapid_charge);
+ 	}
+ 
++	if (priv->features.gsbi) {
++		index = ideapad_battery_parse_index(battery);
++
++		if (index != U8_MAX &&
++		    !eval_gsbi_word(priv->adev->handle, index, IDEAPAD_GSBI_TEMP_INDEX, &word))
++			__set_bit(IDEAPAD_BAT_EXT_FEAT_TEMP, battery_features);
 +	}
 +
-+	/* None of our business. */
-+	if (bitmap_empty(battery_features, NR_IDEAPAD_BAT_EXT_FEATURES))
-+		return 0;
-+
-+	for_each_set_bit(i, battery_features, NR_IDEAPAD_BAT_EXT_FEATURES) {
-+		desc = &ideapad_battery_ext_descs[i];
-+		if (WARN_ON(!!desc->properties != !!desc->num_properties))
-+			return -EINVAL;
-+
-+		charge_types |= desc->charge_types;
-+
-+		if (!desc->properties)
-+			continue;
-+
-+		num_properties += desc->num_properties;
-+
-+		/* Steal the unique one if there is no need to merge. */
-+		static_properties = static_properties ? ERR_PTR(-EAGAIN) : desc->properties;
-+	}
-+
-+	if (WARN_ON(!static_properties || !num_properties))
-+		return -EINVAL;
-+
-+	struct ideapad_battery_ext_data *data __free(kfree) =
-+		kzalloc_flex(*data, properties, IS_ERR(static_properties) ? num_properties : 0);
-+
-+	if (!data)
-+		return -ENOMEM;
-+
-+	if (IS_ERR(static_properties)) {
-+		for_each_set_bit(i, battery_features, NR_IDEAPAD_BAT_EXT_FEATURES) {
-+			desc = &ideapad_battery_ext_descs[i];
-+			for (j = 0; j < desc->num_properties; j++)
-+				data->properties[k++] = desc->properties[j];
-+		}
-+
-+		data->ext.properties = data->properties;
-+	} else {
-+		data->ext.properties = static_properties;
-+	}
-+
-+	data->ext.name = "ideapad_laptop";
-+	data->ext.charge_types = charge_types;
-+	data->ext.num_properties = num_properties;
-+	data->ext.get_property = ideapad_psy_ext_get_prop;
-+	data->ext.set_property = ideapad_psy_ext_set_prop;
-+	data->ext.property_is_writeable = ideapad_psy_prop_is_writeable;
-+
-+	data->battery = battery;
-+
-+	err = power_supply_register_extension(battery, &data->ext,
-+					      &priv->platform_device->dev, priv);
-+	if (err)
-+		return err;
-+
-+	list_add_tail(&data->node, &priv->battery_exts);
-+	retain_and_null_ptr(data);
-+	return 0;
- }
+ 	/* None of our business. */
+ 	if (bitmap_empty(battery_features, NR_IDEAPAD_BAT_EXT_FEATURES))
+ 		return 0;
+@@ -2727,6 +2819,7 @@ static int ideapad_battery_add(struct power_supply *battery, struct acpi_battery
+ 	data->ext.property_is_writeable = ideapad_psy_prop_is_writeable;
  
- static int ideapad_battery_remove(struct power_supply *battery,
- 				  struct acpi_battery_hook *hook)
- {
- 	struct ideapad_private *priv = container_of(hook, struct ideapad_private, battery_hook);
-+	struct ideapad_battery_ext_data *data, *tmp;
+ 	data->battery = battery;
++	data->index = index;
  
--	power_supply_unregister_extension(battery, priv->battery_ext);
-+	list_for_each_entry_safe(data, tmp, &priv->battery_exts, node) {
-+		if (data->battery == battery) {
-+			list_del(&data->node);
-+			power_supply_unregister_extension(battery, &data->ext);
-+			kfree(data);
-+			return 0;
-+		}
-+	}
- 
--	return 0;
-+	return -ENODEV;
- }
- 
- static int ideapad_check_features(struct ideapad_private *priv)
-@@ -2686,10 +2781,6 @@ static int ideapad_check_features(struct ideapad_private *priv)
- 			/* Continue with no battery hook or conservation_mode attribute. */
- 			priv->features.conservation_mode = false;
- 			priv->features.rapid_charge = false;
--		} else {
--			priv->battery_ext = priv->features.rapid_charge
--					    ? &ideapad_battery_ext_v2
--					    : &ideapad_battery_ext_v1;
+ 	err = power_supply_register_extension(battery, &data->ext,
+ 					      &priv->platform_device->dev, priv);
+@@ -2784,6 +2877,9 @@ static int ideapad_check_features(struct ideapad_private *priv)
  		}
  	}
  
-@@ -2898,6 +2989,8 @@ static int ideapad_acpi_add(struct platform_device *pdev)
- 	if (err)
- 		return err;
- 
-+	INIT_LIST_HEAD(&priv->battery_exts);
++	if (acpi_has_method(handle, "GSBI"))
++		priv->features.gsbi = true;
 +
- 	err = ideapad_check_features(priv);
- 	if (err)
- 		return err;
+ 	if (acpi_has_method(handle, "DYTC"))
+ 		priv->features.dytc = true;
+ 
+@@ -2825,7 +2921,7 @@ static int ideapad_check_features(struct ideapad_private *priv)
+ 		}
+ 	}
+ 
+-	if (priv->features.conservation_mode) {
++	if (priv->features.conservation_mode || priv->features.gsbi) {
+ 		priv->battery_hook.add_battery = ideapad_battery_add;
+ 		priv->battery_hook.remove_battery = ideapad_battery_remove;
+ 		priv->battery_hook.name = "Ideapad Battery Extension";
 
 -- 
 2.55.0
