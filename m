@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797443717;
-	b=JY60XqnPK0byfgmX7DQYVIJmXdMIqW3R6rznFkUmhp3r2LzzcRgvpb4fH2jHVIwZKBtP
-	 tIzV0LDW9T/c2CVFU2pCUJPesHMayul1MfGfQLdKYIbfp+XC3OoV3gCiBgHb4dnziA7Iw
-	 hkYsf35QYFUtstPlUv+0NdqK5yZ9RO6YxqMx+5/4szaBGv0DqGvN8L2TN5Q0KSe8+8NOF
-	 Ohrwb1GrYObVlbJWO+d4M6IAWKupW0RpFQ/8Df6Tgiverl3q/S3SVW6hMzZwjCCoVV/uK
-	 UfaLbHWlqJkNC7mLhWGP2dBnyuZFFq9RrLy43PQ4X8+vPAaG50KFQCnUPH72vI+M3Vw==
+	t=1797443730;
+	b=sTtFUOXNR0Ljr4XD/5Kk0s4DVd61B46C2V2XfkOhxua48VqD7th/K1iW0gc0K9GCyCI9
+	 tL/TZokfjA15WWS/S/uBmgLDo6h2H1+4zbhoBeAlcXBq5STy/aOVMsuNnoJvSX5UggOBA
+	 6HIrUnPtNJIZtvGNPRF2IHi/njrYGkHDweN3xEtDK7T4Hx4SorSiT8HVPNo6bF8MsTWl5
+	 ZksDMN299L9wWAF4rvYuxqtz3vbuMFDM4q+FdhoM/PRETXwcl7WE2dt80WA7x/ubWICPz
+	 tC8ibXkEwwr0KQPAMXikl8WlNOKejZS1GOtoNuG30ihgXR0Rcrcggr0droh6HdPxd9w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443717;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443730;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=7ztpUxF3nP6lLN/bpotpUFO+1rnlKYK8BDaXCnzIbs4=;
-	b=UcJqFX/SFsDZX0/7IvVHd2oFQV1UCk/+8pFlbI/o1ElSS48QN2lGrDnnVXiKA0+9jOBa
-	 yNK4EM5lSsASQcnryjgSkgvcHm/Pg0Px9E+azKpfBQ2ZLqNys41xMCOzUHU7S42v0vqVi
-	 Z/YLRasCxNM64LX74sgVOsRrj345jw7lLNPPfXSlzwCeidn6ARQN2F9Az1TMp0dPk2nc/
-	 nIXFlNNwjjaGwPal40T7YUVyR8RQN+HJjFjCVbWNNZ2xI0Ba/iHxmLCA5PQpXnBNynuN5
-	 uuLyC/zumooYYu9Eo8ycGd6+aUaeubJDwdJinYlUywzqSNMz3/mSswP0TrToZ4S+Dhg==
+	bh=b+dxwvTRgw6HgRj7KxsZA2stGMblYPmo0mPeURaD6Og=;
+	b=E2coL9hjmOv5Kvm5UBIuBwzIqKsxM2Mi7zbXDH/dwUsMZ/IxBazw6YA9QYl+FbYd4hwT
+	 SaOTaOIb8nliZXg9SpkCOacNXGsmFDA86rZIsAu68Lj+5h6kxWpT2pzK92fW8XSDgmvC8
+	 nsdkzQPTCsU8wF04J2VNCwB5FND2L7ox5rx6do2dqv8VY9KknZS7frh6AZmGANAOxcAq8
+	 eyHTqDOaUy48lZqmRMsnKivmxJzz/SqY3KF4H2C2dECQ0QqUXReJsVtnIRj+WP+KN/5D7
+	 xQvo+mnLKk2/PznSZAdkxSVyNkaIsJN9yTXjwomq+xtR2zWFpVXVkwsELa6cqE4KKnQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZqNuKSFN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=KPWG26Dp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73425606A32E;
-	Wed, 16 Dec 2026 17:55:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73425606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE8F606A338;
+	Wed, 16 Dec 2026 17:55:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBE8F606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZqNuKSFN
-ARC-Seal: i=1; a=rsa-sha256; t=1797443670; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=KPWG26Dp
+ARC-Seal: i=1; a=rsa-sha256; t=1797443672; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=la0kTSJNlXBWFrqCIOYn+7/d21bb3ZBUhVGs2ffhn3xK/LFvRmUTXevHYoFdnoKQz7P0ixCa3DrXFV3OeRBVupvX/mSArG+V+9F/gxUzMY0NPjoha05CTPXnerw20JLNFR4ODD2+SBr/sA30iif963Cz2KJ9K6gov9v7ZXHlT0Y=
+	b=nWDfKn40CZPyv1I95M3fHTO/luWKyXTbC3E0LabnGCy9HSXheDh+fbOcbgtbtWZ0D60nKqLdS+8WFfXbcWebCO5YFssaObD+bJJ4Ygv7rUnFg+nblMNCRlFjO88aVgHcWmb9A7UUHDPe017d2u5pNpJ6XUUBXk0WoD4bBFCvMKw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797443670; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=7ztpUxF3nP6lLN/bpotpUFO+1rnlKYK8BDaXCnzIbs4=; 
-	b=NCIQ2ofDUdujrRC+26w+PyyqMHl5bb1Y9AOdfwCyRMIsRIHS5XvB6ucgEjCjid6RRyf8bduzMMUGO1FtjpbaeZP0DSLzL188YXC55JqlI/ksLghG8x5d+QSF6iXyflUz2sKVqy1sTZbmNn4NHTsAFHtEao+R37Dvi3YgbNG/Cwc=
+	t=1797443672; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=b+dxwvTRgw6HgRj7KxsZA2stGMblYPmo0mPeURaD6Og=; 
+	b=e4uD58o6c+w7kkKMTjHrJHG5gqhkDYoSyNoObft4b3tG5p2j45FjiVosTrBgh8U0Vfu8sQWCubdeJPUV9XfhuUb231WO/Xi014kKoK5uY7cmt2mGdK6linPxqkWDBc3DK8RqpaJ4nf09qBvU5V8WEFt6fGfsz1uodlbSlQ1uDIE=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=ZqNuKSFNz/LEItjTAUDONivxLr6gzbLbs0NBXvFmNH4ezJ6ol7XBMK6UzvZZx+kYhBsqiUeAw3X6onrrue400knFzyALZheYpfEtOCA/q56nh5VvW1O0u1AtBw9kZYSl+FC6ZCWad8u3oDzlPy9lMWyCUoCE25gi8FF9ml9Il0SM1zo9m5LElO3XiaFZq9P/7Esw2rPoiErIqY6GPlyYPMUyYEX2peYPehOveCdDemMoIVZlz63j+tpCvDh2fRY2nykVZ0MD17TfhlQdjMrH1ObMaydJngKn2ptGygvzo5iYAxQrmvN6aVtz5QxcPnel1ed/qCq/tPIfrhEOL+6gKw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=7ztpUxF3nP6lLN/bpotpUFO+1rnlKYK8BDaXCnzIbs4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797443667947189.34261340545356;
-	Wed, 16 Dec 2026 09:54:27 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=KPWG26DpKIMlNx7jpDYTNTffUZjC+Nz4JYhUtZZrLPJ+KEDxjLgR0MgUeO8j90iuD26+plCxDkPhw2h7StNLasKTldXiOdbriMPKvDkFPaL/n+OkXIXdwwF2UKf0Nny07BEPZpNQYQbgZbh3mfich5+Ku4wTL9E7rwo84L8xSfn0OyYd2PEJiEw5a/oO/9hwrVhWhSP10OY+YvVDDYvnWtsiPeDwlD/a73a7IcQRqOFjN+gb3DZWIl5+jNJ7Yl3GSNEz7teWmM6ts6zLP7phXHtTJqiEkEgE3vSmgKzgCiGRR0Zo2kBE52D2sS3lcsbba+W/X5vaq+c9+8+VR/kL+A==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=b+dxwvTRgw6HgRj7KxsZA2stGMblYPmo0mPeURaD6Og=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797443670556891.2024718851548;
+	Wed, 16 Dec 2026 09:54:30 -0800 (PST)
 From: Rong Zhang <i@rong.moe>
-Date: Thu, 17 Dec 2026 01:53:45 +0800
-Subject: [PATCH v2 5/6] platform/x86: ideapad-laptop: Report battery
- temperature
+Date: Thu, 17 Dec 2026 01:53:46 +0800
+Subject: [PATCH v2 6/6] platform/x86: ideapad-laptop: Report battery
+ manufacture date
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-ideapad-battery-temp-v2-5-c7378a8f3574@rong.moe>
+Message-Id: <20261217-ideapad-battery-temp-v2-6-c7378a8f3574@rong.moe>
 References: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe>
 In-Reply-To: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe>
 To: Ike Panhc <ikepanhc@gmail.com>, 
@@ -78,23 +78,18 @@ X-ZohoMailClient: External
 
 From: Sourajyoti Basak <wiz28@protonmail.com>
 
-Some IdeaPad firmware provides the battery temperature through the
-Lenovo-specific GSBI ACPI method. The ACPI battery driver only uses the
-standard ACPI battery methods which do not report it so Linux cannot
-show the temperature on these machines.
+The GSBI buffer also holds the date the battery was manufactured. Expose
+it through the manufacture_year, manufacture_month and manufacture_day
+power supply properties.
 
-Read the temperature from GSBI and expose it as the "temp" property of
-the battery, using the existing ideapad_laptop power supply extension.
-The firmware reports tenths of a kelvin with an offset of 273, e.g.,
-`BTMP = (B1AT + 273) * 10', so convert that to tenths of a degree
-Celsius.
+The date is packed into one 16-bit word: the day in bits 4-0, the month
+in bits 8-5 and the years since 1980 in bits 15-9. Once extracted,
+validate the date with rtc_valid_tm(), which is always available on
+CONFIG_X86 builds. Years before 2016 are rejected.
 
-GSBI takes a battery index as an argument, which is the numeric suffix
-of the ACPI battery object name "BATx". Since the temp property depends
-only on the GSBI method while charge_types depends on GBMD and SBMC, add
-a separate feature descriptor that is merged into the per-battery
-extension. Probe the GSBI buffer per battery as long as the battery's
-object name follows the "BATx" convention.
+Probe the date word independently of the temperature word and add a
+separate date feature descriptor, so unsupported date properties are not
+advertised.
 
 Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
 Co-developed-by: Rong Zhang <i@rong.moe>
@@ -107,235 +102,142 @@ only battery is BAT1.
 ---
 Changes in v2:
 - Take over the patch.
-- Parse battery indexes and pass them to GSBI.
-- Add GSBI temperature as a feature descriptor merged into the per-battery
-  power supply extension.
-- Probe GSBI per battery, instead of only extending BAT0.
-- Access the GSBI buffer through a packed struct with an __le16 flexible
-  array member.
-- Use __free(kfree) and struct_size() to simplify GSBI buffer validation.
-- Reject zero GSBI words as stubbed.
+- Probe the GSBI date word independently of the temperature word.
+- Return -ENODATA if the word is missing and -EINVAL if the date is not
+  plausible.
+- Add manufacture date as a feature descriptor to the per-battery power
+  supply extension only when supported.
+- Validate dates with rtc_valid_tm() instead of open-coded checks.
+- Reject years before 2016.
 - Massage the commit message.
 ---
- drivers/platform/x86/lenovo/ideapad-laptop.c | 98 +++++++++++++++++++++++++++-
- 1 file changed, 97 insertions(+), 1 deletion(-)
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 64 ++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
 
 diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index 91291b0cf75e..297131de403a 100644
+index 297131de403a..bc10b56b1611 100644
 --- a/drivers/platform/x86/lenovo/ideapad-laptop.c
 +++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -15,6 +15,7 @@
+@@ -14,6 +14,7 @@
+ #include <linux/bitfield.h>
  #include <linux/bitmap.h>
  #include <linux/bitops.h>
++#include <linux/bits.h>
  #include <linux/bug.h>
-+#include <linux/byteorder/generic.h>
+ #include <linux/byteorder/generic.h>
  #include <linux/cleanup.h>
- #include <linux/compiler.h>
- #include <linux/container_of.h>
-@@ -35,6 +36,7 @@
- #include <linux/list.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/overflow.h>
- #include <linux/platform_device.h>
- #include <linux/platform_profile.h>
+@@ -42,6 +43,7 @@
  #include <linux/power_supply.h>
-@@ -204,6 +206,13 @@ enum kbd_bl_op {
+ #include <linux/printk.h>
+ #include <linux/rfkill.h>
++#include <linux/rtc.h>
+ #include <linux/seq_file.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+@@ -212,6 +214,12 @@ struct ideapad_gsbi_data {
  
- #define KBD_BL_KBLC_CHANGED_EVENT	12
+ /* Word indexes in the GSBI buffer */
+ #define IDEAPAD_GSBI_TEMP_INDEX 7
++#define IDEAPAD_GSBI_DATE_INDEX 8
++
++/* Manufacture date word in the GSBI buffer: day, month, year since 1980 */
++#define IDEAPAD_GSBI_DATE_YEAR GENMASK(15, 9)
++#define IDEAPAD_GSBI_DATE_MONTH GENMASK(8, 5)
++#define IDEAPAD_GSBI_DATE_DAY GENMASK(4, 0)
  
-+struct ideapad_gsbi_data {
-+	__le16 words[];
-+} __packed;
-+
-+/* Word indexes in the GSBI buffer */
-+#define IDEAPAD_GSBI_TEMP_INDEX 7
-+
  struct ideapad_dytc_priv {
  	enum platform_profile_option current_profile;
- 	struct device *ppdev; /* platform profile device */
-@@ -244,6 +253,7 @@ struct ideapad_private {
- 		bool ctrl_ps2_aux_port    : 1;
- 		bool usb_charging         : 1;
- 		bool ymc_ec_trigger       : 1;
-+		bool gsbi                 : 1;
- 	} features;
- 	struct {
- 		int initialized; /*  0: initializion pending/ongoing/failed
-@@ -273,6 +283,7 @@ struct ideapad_battery_ext_data {
- 	struct list_head node;
- 	struct power_supply *battery;
- 	struct power_supply_ext ext;
-+	u8 index;
- 	enum power_supply_property properties[];
- };
- 
-@@ -444,6 +455,44 @@ static int eval_vpcr(acpi_handle handle, unsigned long cmd, unsigned long *res)
- 	return eval_int_with_arg(handle, "VPCR", cmd, res);
+@@ -493,6 +501,46 @@ static int eval_gsbi_word(acpi_handle handle, u8 index, unsigned int word_index,
+ 	return 0;
  }
  
-+static int eval_gsbi_word(acpi_handle handle, u8 index, unsigned int word_index, u16 *word)
++static int ideapad_gsbi_get_date(struct ideapad_private *priv, u8 index,
++				 int *year, int *month, int *day)
 +{
-+	struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
-+	union acpi_object in_obj[] = {
-+		[0].integer = { ACPI_TYPE_INTEGER, index },
-+	};
-+	struct acpi_object_list params = {
-+		.count = ARRAY_SIZE(in_obj),
-+		.pointer = in_obj,
-+	};
-+	struct ideapad_gsbi_data *gsbi;
-+	acpi_status status;
-+	u16 raw;
++	struct rtc_time tm = {};
++	int err, y, m, d;
++	u16 word;
 +
-+	status = acpi_evaluate_object_exclusive(handle, "GSBI", &params, &buffer);
-+	if (ACPI_FAILURE(status))
-+		return -EIO;
++	err = eval_gsbi_word(priv->adev->handle, index, IDEAPAD_GSBI_DATE_INDEX, &word);
++	if (err)
++		return err;
 +
-+	if (!buffer.pointer)
-+		return -ENODATA; /* Stubbed. */
++	y = FIELD_GET(IDEAPAD_GSBI_DATE_YEAR, word) + 1980;
++	m = FIELD_GET(IDEAPAD_GSBI_DATE_MONTH, word);
++	d = FIELD_GET(IDEAPAD_GSBI_DATE_DAY, word);
 +
-+	union acpi_object *out_obj __free(kfree) = buffer.pointer;
++	/*
++	 * No rechargeable battery still working could be that old, and at that
++	 * time the GSBI method hasn't emerged.
++	 */
++	if (y < 2016)
++		return -EINVAL;
 +
-+	if (out_obj->type != ACPI_TYPE_BUFFER)
-+		return -EPROTO;
++	tm.tm_year = y - 1900;
++	tm.tm_mon = m - 1;
++	tm.tm_mday = d;
 +
-+	gsbi = (struct ideapad_gsbi_data *)out_obj->buffer.pointer;
-+	if (out_obj->buffer.length < struct_size(gsbi, words, word_index + 1))
-+		return -EPROTO;
++	err = rtc_valid_tm(&tm);
++	if (err)
++		return err;
 +
-+	raw = le16_to_cpu(gsbi->words[word_index]);
-+	if (!raw || raw == U16_MAX)
-+		return -ENODATA; /* Stubbed. */
++	if (year)
++		*year = y;
++	if (month)
++		*month = m;
++	if (day)
++		*day = d;
 +
-+	*word = raw;
 +	return 0;
 +}
 +
  static int eval_vpcw(acpi_handle handle, unsigned long cmd, unsigned long data)
  {
  	union acpi_object in_obj[] = {
-@@ -2553,8 +2602,11 @@ static int ideapad_psy_ext_get_prop(struct power_supply *psy, const struct power
- 				    void *ext_data, enum power_supply_property psp,
- 				    union power_supply_propval *val)
- {
-+	struct ideapad_battery_ext_data *data =
-+		container_of(ext, struct ideapad_battery_ext_data, ext);
- 	struct ideapad_private *priv = ext_data;
- 	unsigned long result;
-+	u16 word;
- 	int err;
- 
- 	switch (psp) {
-@@ -2567,6 +2619,15 @@ static int ideapad_psy_ext_get_prop(struct power_supply *psy, const struct power
- 
- 		return ideapad_get_charge_types(priv, result,
- 						(enum power_supply_charge_type *)&val->intval);
-+	case POWER_SUPPLY_PROP_TEMP:
-+		err = eval_gsbi_word(priv->adev->handle, data->index,
-+				     IDEAPAD_GSBI_TEMP_INDEX, &word);
-+		if (err)
-+			return err;
-+
-+		/* Deci-kelvin with a 273 offset to deci-degrees Celsius */
-+		val->intval = word - 2730;
-+		return 0;
+@@ -2628,6 +2676,12 @@ static int ideapad_psy_ext_get_prop(struct power_supply *psy, const struct power
+ 		/* Deci-kelvin with a 273 offset to deci-degrees Celsius */
+ 		val->intval = word - 2730;
+ 		return 0;
++	case POWER_SUPPLY_PROP_MANUFACTURE_YEAR:
++		return ideapad_gsbi_get_date(priv, data->index, &val->intval, NULL, NULL);
++	case POWER_SUPPLY_PROP_MANUFACTURE_MONTH:
++		return ideapad_gsbi_get_date(priv, data->index, NULL, &val->intval, NULL);
++	case POWER_SUPPLY_PROP_MANUFACTURE_DAY:
++		return ideapad_gsbi_get_date(priv, data->index, NULL, NULL, &val->intval);
  	default:
  		return -EINVAL;
  	}
-@@ -2588,6 +2649,7 @@ static int ideapad_psy_prop_is_writeable(struct power_supply *psy,
- enum ideapad_battery_ext_feat {
+@@ -2650,6 +2704,7 @@ enum ideapad_battery_ext_feat {
  	IDEAPAD_BAT_EXT_FEAT_CHARGE,
  	IDEAPAD_BAT_EXT_FEAT_RAPID,
-+	IDEAPAD_BAT_EXT_FEAT_TEMP,
+ 	IDEAPAD_BAT_EXT_FEAT_TEMP,
++	IDEAPAD_BAT_EXT_FEAT_DATE,
  
  	NR_IDEAPAD_BAT_EXT_FEATURES,
  };
-@@ -2614,6 +2676,9 @@ static const struct ideapad_battery_ext_desc ideapad_battery_ext_descs[] = {
- 	[IDEAPAD_BAT_EXT_FEAT_RAPID] = {
- 		.charge_types = BIT(POWER_SUPPLY_CHARGE_TYPE_FAST),
+@@ -2679,6 +2734,11 @@ static const struct ideapad_battery_ext_desc ideapad_battery_ext_descs[] = {
+ 	[IDEAPAD_BAT_EXT_FEAT_TEMP] = {
+ 		IDEAPAD_BAT_EXT_PROPS(POWER_SUPPLY_PROP_TEMP),
  	},
-+	[IDEAPAD_BAT_EXT_FEAT_TEMP] = {
-+		IDEAPAD_BAT_EXT_PROPS(POWER_SUPPLY_PROP_TEMP),
++	[IDEAPAD_BAT_EXT_FEAT_DATE] = {
++		IDEAPAD_BAT_EXT_PROPS(POWER_SUPPLY_PROP_MANUFACTURE_YEAR,
++				      POWER_SUPPLY_PROP_MANUFACTURE_MONTH,
++				      POWER_SUPPLY_PROP_MANUFACTURE_DAY),
 +	},
  };
  
  static int ideapad_battery_check(struct ideapad_private *priv)
-@@ -2660,6 +2725,23 @@ static int ideapad_battery_check(struct ideapad_private *priv)
- 	return 0;
- }
- 
-+static u8 ideapad_battery_parse_index(struct power_supply *battery)
-+{
-+	size_t offset = str_has_prefix(battery->desc->name, "BAT");
-+	u8 index;
-+
-+	if (!offset)
-+		return U8_MAX;
-+
-+	if (kstrtou8(battery->desc->name + offset, 10, &index))
-+		return U8_MAX;
-+
-+	if (index > 9)
-+		return U8_MAX;
-+
-+	return index;
-+}
-+
- static int ideapad_battery_add(struct power_supply *battery, struct acpi_battery_hook *hook)
- {
- 	struct ideapad_private *priv = container_of(hook, struct ideapad_private, battery_hook);
-@@ -2669,6 +2751,8 @@ static int ideapad_battery_add(struct power_supply *battery, struct acpi_battery
- 	size_t num_properties = 0;
- 	u32 charge_types = 0;
- 	int err, i, j, k = 0;
-+	u8 index = U8_MAX;
-+	u16 word;
- 
- 	if (priv->features.conservation_mode) {
- 		__set_bit(IDEAPAD_BAT_EXT_FEAT_CHARGE, battery_features);
-@@ -2678,6 +2762,14 @@ static int ideapad_battery_add(struct power_supply *battery, struct acpi_battery
- 		WARN_ON(priv->features.rapid_charge);
- 	}
- 
-+	if (priv->features.gsbi) {
-+		index = ideapad_battery_parse_index(battery);
+@@ -2768,6 +2828,10 @@ static int ideapad_battery_add(struct power_supply *battery, struct acpi_battery
+ 		if (index != U8_MAX &&
+ 		    !eval_gsbi_word(priv->adev->handle, index, IDEAPAD_GSBI_TEMP_INDEX, &word))
+ 			__set_bit(IDEAPAD_BAT_EXT_FEAT_TEMP, battery_features);
 +
 +		if (index != U8_MAX &&
-+		    !eval_gsbi_word(priv->adev->handle, index, IDEAPAD_GSBI_TEMP_INDEX, &word))
-+			__set_bit(IDEAPAD_BAT_EXT_FEAT_TEMP, battery_features);
-+	}
-+
++		    !ideapad_gsbi_get_date(priv, index, NULL, NULL, NULL))
++			__set_bit(IDEAPAD_BAT_EXT_FEAT_DATE, battery_features);
+ 	}
+ 
  	/* None of our business. */
- 	if (bitmap_empty(battery_features, NR_IDEAPAD_BAT_EXT_FEATURES))
- 		return 0;
-@@ -2727,6 +2819,7 @@ static int ideapad_battery_add(struct power_supply *battery, struct acpi_battery
- 	data->ext.property_is_writeable = ideapad_psy_prop_is_writeable;
- 
- 	data->battery = battery;
-+	data->index = index;
- 
- 	err = power_supply_register_extension(battery, &data->ext,
- 					      &priv->platform_device->dev, priv);
-@@ -2784,6 +2877,9 @@ static int ideapad_check_features(struct ideapad_private *priv)
- 		}
- 	}
- 
-+	if (acpi_has_method(handle, "GSBI"))
-+		priv->features.gsbi = true;
-+
- 	if (acpi_has_method(handle, "DYTC"))
- 		priv->features.dytc = true;
- 
-@@ -2825,7 +2921,7 @@ static int ideapad_check_features(struct ideapad_private *priv)
- 		}
- 	}
- 
--	if (priv->features.conservation_mode) {
-+	if (priv->features.conservation_mode || priv->features.gsbi) {
- 		priv->battery_hook.add_battery = ideapad_battery_add;
- 		priv->battery_hook.remove_battery = ideapad_battery_remove;
- 		priv->battery_hook.name = "Ideapad Battery Extension";
 
 -- 
 2.55.0
