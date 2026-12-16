@@ -1,80 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.81.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459833;
-	b=Wj0GbUfIFTTgdIMrfWXPadznMZyShGwc+hr0Quesf9CX9YHX2X8Nw0E0cL0NIrUhSZwi
-	 i8SuR5VxNs00Lr7fyyGatCuZ+KNDXZ9QxUC9vc5Suqkp8eWCGPaSMR3+f8SVR5jyPPgmS
-	 D9ZREmVyWtDCPkGoCdMdCk5cmmX7DdQ1K7cmDlWCOmz07oMx+oarsqFz2cPB2YItQ5bT/
-	 1m1/HFOhfrWVKFOhJ1w4Lp9BSwEyFauu0AFsM/DS40n5LmbtaGI+bcl+g7k/wMpuw1nYF
-	 t49C4MRJvqtNL+twzVadVorze2er88MdPAF6n4HJiYJ8JlozlO2oZpcKhGD501/Im7w==
+	t=1797464164;
+	b=s9tFRTx9qc7U7/0CYtXmgOQPWO22+u7stS37jtEAevxlSgOSbvhpuPPm3wbEuK78Q/Ai
+	 KzAqJksfG9BAwvGyia+jXTTseK6Tt6FFxlo2zEXU2yBCCnPoziJeljPXBT1F5Lbjy+TTQ
+	 3kAp1xlqcYRrR7K/BG4spf9rExyIdRedbXFIuJB6q56J3TfpGdh2gg8BCjFuDdQqTD3UL
+	 J/fOLm4+JZ3/d8SK5eCvLYaRWKjWNIeQZOyaXpc5zoeBkAtciU3UyiIsErncF9/2tE8ga
+	 oHtzfNHa4MHmM3jkWxoG2Tla1+yA/M1UXEPboY0DYYJJGUCP5miUq0Ht4etU3aKSWrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459833;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:X-CMAE-Analysis:
-	 Feedback-ID:X-SECURESERVER-ACCT:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=mvfyFZqTVHTnBO5sOrQrcO6RFC7FTiFr8d/YDRJqZ7g=;
-	b=BWVrXs+zaAsabgBjJwVzWIst56P/R+6nkaeOl/yxnlMu6MQ+ynBCG/vX3sX0r8MLxsTY
-	 dtyLt4n8Y78v7KwcrjVYKENw00ZnrtkjBBYUBzuRC46+nY0/hlPi+hjTe7YCDQW7LUnpB
-	 9OPLO991UDbqy5SZ4afgnK7QAo0lzx2ImARCCGTdOq3XS4Kj9Q6mQ1kIzUFOyoMjnSQyx
-	 B6/Fuofb/6I96vS5TIZNwKypDp5+C6fa+wxooMr0XI6nh79uXu6KZSeNmB830yFDziJom
-	 staaqUy25lNB78TFomT9WS4cXq0nSzcI06s/gSfUf8h461CcpnbU4G3z3gTcwe7XSSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464164;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-MIME-Autoconverted;
+	bh=m5ZQUkYwFkmrJpxdXHOdMpyHV6mQDHUndeFpVXBlFiU=;
+	b=K9iOO0bOCc6nU3qOoPP0Y53/BsdDW5xlHedGZeseqLB0iwlPYD7g9AkpQwGgA58LFF5I
+	 J3VmVX2RCyVZchRb0e6HjmH6rbHS7MeaxIp61Rhjd66sY1tWKl/MzhVTQBk3nBeKzAzWv
+	 h/E+QLKmbI3n6PLHRPRLvm4BN76IejVi873B1IVCXHeWZn6wnOK2wAUSUYAVMRopB5Dj4
+	 OVLDiH3TXdjKBTR4xqrebGcaMPzVjRjkSo6DVnp/W2WCaHJQm5f4OV1DubQr6Jh0HtXiy
+	 yCmwHDDwDfXgyfuXd8VAxo4H4P5A32xb2tXHqSvi5NE70a6J7ncmIzN463zL3j2HtrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=piie.net;
-	spf=pass smtp.mailfrom=piie.net;
-	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver1 header.b=NYS4va75;
-	dkim=pass header.d=piie.net header.i=@piie.net header.a=rsa-sha256 header.s=secureserver1 header.b="sNd1/FAa";
-	arc=none smtp.remote-ip=92.204.81.45
-Received: from sxplsmtpa04-04.prod.sxb1.secureserver.net (sxplsmtpa04-04.prod.sxb1.secureserver.net [92.204.81.45])
+	dmarc=pass header.from=tjozwik.eu;
+	spf=pass smtp.mailfrom=tjozwik.eu;
+	dkim=pass header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail2 header.b=xfzt37oU;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=YEeq4q5I;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87932606A31D
-	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 22:23:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87932606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=piie.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=piie.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBBF606A31D
+	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 23:36:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEBBF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tjozwik.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tjozwik.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver1 header.b=NYS4va75;
-	dkim=pass (2048-bit key, unprotected) header.d=piie.net header.i=@piie.net header.a=rsa-sha256 header.s=secureserver1 header.b=sNd1/FAa
-Received: from localhost ([109.90.180.58])
-	by :SMTPAUTH: with ESMTPSA
-	id dxPJxuVpzzOHydxPMxYyDA; Wed, 16 Dec 2026 22:23:37 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secureserver.net;
-	s=secureserver1; t=1797459818;
-	bh=mvfyFZqTVHTnBO5sOrQrcO6RFC7FTiFr8d/YDRJqZ7g=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NYS4va755aOqJGn9XLfX02pxI+ee4LuBnQNIpG4CQjL1kyqz9WgizttVcjK28kCyI
-	 8a9bR8Xo21wzYqorBL4AEMvPiPEZ728M5QUm1vW+du+r7CW6ckKjUgNTZp3SnCEn5q
-	 MsdNdqgb6vs5xzl8SXUm5axyoLVS0tjUOEaQb29IIrhaArCwLdCDwYIdZeUImDxB9c
-	 vD6ExHffGQyFoRAr2B6F5N54C/ozR8SMYDxzmig/oPrgxj1HCsrJe6urhi/y+hB9nm
-	 K5g9+9xlSA/khevith7tqYbAPCTrzdN8j2D8PtRNQ0Y5xlqLhBJMDDHK676LnLBsSf
-	 obi04tcxU/gzQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=piie.net;
-	s=secureserver1; t=1797459818;
-	bh=mvfyFZqTVHTnBO5sOrQrcO6RFC7FTiFr8d/YDRJqZ7g=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sNd1/FAaKOt+nv0SuHnwHtVrzqywMz/+AwBgcLXYuiNB87Q+Fl+V2Tw91i0NJCnDE
-	 bIUtvC270dgpe8uAtwepJ8WiKnJ6eCVRg6yxBp67rs44/mdVZrDHbbPgY7WInUU/0o
-	 MlPk+uNDvASh9ee4Jd3uImu2adjN/uWWA9F3t+Y6WPxbyl8qFwnoW9W38U+nYsCPwn
-	 b2sfub8lCA/1r2BvrRf1Bd9oeWLOS5Mt1rNyKkp5wX3t6aZgfgZ6jrVgrAe5NTEfBO
-	 vGSih6Vyrw9CKmBEWFR62/WQN9n83i/qoW44Xtusj2CbWluE9Y4+yQN7jjDORlvGK/
-	 VXIoD0NvTSUfQ==
-X-CMAE-Analysis: v=2.4 cv=avsnmiZV c=1 sm=1 tr=0 ts=6b230f69
- a=ujCVow8R4Y5jPCx6COW8WA==:117 a=ujCVow8R4Y5jPCx6COW8WA==:17 a=t3YNmgBSAAAA:8
- a=a2ZSgOErw5ENmdnQHwQA:9 a=ctH_qozkpUrkr3SVbfwb:22
-Feedback-ID: 74058cf8b74c567cc2994dd63cb37b33:piie.net:ssnet
-X-SECURESERVER-ACCT: peter@piie.net
-From: Peter Kaestle <peter@piie.net>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	rafael@rcpassos.me
-Subject: [PATCH 7/7] platform/x86: acerhdf: Return -ENODEV silently on non-matching hardware
-Date: Wed, 16 Dec 2026 23:22:36 +0100
-Message-ID: <20261216222238.58175-8-peter@piie.net>
+	dkim=pass (2048-bit key, unprotected) header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail2 header.b=xfzt37oU;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=YEeq4q5I
+DKIM-Signature: a=rsa-sha256; b=xfzt37oUznKpVjS9ONjJTubkFd2ePKdfQwZzMuUDDz67w2x1T6oCrJNXRTEDPfr5Ul36oGfZ7140SfSTCuaf//CDlgD345VAZjchyu7aoIR4LuY8UmgicKQS5sdV70Maxa7kXKgYDkx+l2NzIphyusykZbZ5SemRBCJuaiU9mchFnlRgYtiliR9/bkpKMnGNJqRRzy06d2Lkwo4SWBqGfNbFmEy89grzAWS40JmHYEajwd+f6/C6ymtSsK7ggbcME8FYzEq/VKkQeeMOPSrMB5a+1Jg7yyes7KE/hYDE9GYfAO1wVVfv28cJPfy5gT6tFa8LJ2VKkOAJLfvTT7DLdg==; s=purelymail2; d=tjozwik.eu; v=1; bh=m5ZQUkYwFkmrJpxdXHOdMpyHV6mQDHUndeFpVXBlFiU=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=YEeq4q5I7Eu7rwsX9Sz71A6XRmTqEvYvuDZ4z1D+xvXiFODam+wl5PLpS59a42n2VTUN4fWJydoFYrsKfO6Eo6DpnKIHPBJ2JS0BhEUpbo1WqKia47BU1l7Y4iP5TP8Zph1Cn3rNQaQIIyfUgwfucF0UfAw4X1E8wcDGktuLzXWfTDBj0Kxiz1LpfD02kmr5V6L0I7xod4dRS+xS1pKR6cxHIyaKPIPfOvCIwZJyS8nmOwjVb/QM7J9ScwvQgbxAxoBMqaV+EKpBZzAbECg3o6QdVuTtYOj213rzgZ2GPirP6pBhvA07GamFHAowxi3nHozR6kBf6pQ/HZrt4kHSdg==; s=purelymail2; d=purelymail.com; v=1; bh=m5ZQUkYwFkmrJpxdXHOdMpyHV6mQDHUndeFpVXBlFiU=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1868138:1540:null:purelymail
+X-Pm-Original-To: platform-driver-x86@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -787584612;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Wed, 16 Dec 2026 23:35:36 +0000 (UTC)
+From: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Daniel Gibson <daniel@gibson.sh>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted s2idle entry
+Date: Thu, 17 Dec 2026 00:33:10 +0100
+Message-ID: <20261216233326.38919-1-tj@tjozwik.eu>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216222238.58175-1-peter@piie.net>
-References: <20261216222238.58175-1-peter@piie.net>
+In-Reply-To: <1769e0b7-fda9-4d73-ba0a-a99131aa41ac@amd.com>
+References: <20261206230214.67295-1-tj@tjozwik.eu> <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info> <02befa6b-0137-8027-615f-b40ebe33e13d@linux.intel.com> <3396a2d0-13a8-4405-bb0d-4e4ed1b29b5c@leemhuis.info> <1769e0b7-fda9-4d73-ba0a-a99131aa41ac@amd.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,195 +72,39 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfPlPK+GLjW4C35IriwQek1yOe7CkNuDVtxQcDV1RmSWZ4JW2y2bm1JI6+7mqFR+BIugOcA23RxJf7+cUzPJurKL91IHWo6BlznTBmDQrzGiO8zDQHcgK
- cN1+Q/JBp/C8rGx9sUF9sZIoEImXsWIS3jeArkr6+YpF+088I6TTXJeG9P5Qg+xHfpvjv1ThNkNLFRU6X24B80BMiHlVOeRItyLnzuEqgPKCUNrD9ae2xCjZ
- wyDna1uSrBONEnFuP2rk2G4KxOHCrpTWId/gR//4+iMJGpiZbzTSM+LFes5CFjVn
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 
-From: Rafael Passos <rafael@rcpassos.me>
+On Wed, 16 Dec 2026, Mario Limonciello wrote:
+> IE why is the EC sending UCSI notifications every 0.6s? [...]
 
-When acerhdf is built in (CONFIG_ACERHDF=y), its initcall runs on every
-x86 machine, not only on Acer netbooks.
-The MODULE_ALIAS("dmi:...") entries limit only udev autoloading of
-the module, so they give a built-in driver no protection.
-acerhdf_check_hardware() prints the driver banner and then
-rejects the machine with an error that asks the user to report it:
+Thanks for looking at this. Here is what I know so far.
 
- acerhdf: Acer Aspire One Fan driver, v.0.7.0
- acerhdf: unknown (unsupported) BIOS version Dell Inc./Dell \
-             Pro 14 Plus PB14250/2.18.1, please report, aborting!
+The SCIs come from EC query _QC5, which does Notify(\_SB.UBTC, 0x80).
+CCI is 0x00000004, i.e. a connector change on connector 2, about every
+0.59s. GET_CAPABILITY reports one connector, but the SSDT declares two
+(\_SB.UBTC.CR01 and CR02), so ucsi_acpi logs "bogus connector number
+in CCI: 2" and never handles or acknowledges the change. I tried
+acknowledging it from the UCSI driver with ACK_CC_CI and the connector
+change bit, but the PPM never completed the command (10s timeout).
 
-On a machine from another vendor nothing should be reported.
-The message is a false positive: it shows up in error-level
-log scans and invites bug reports that cannot be acted on.
+It only happens with my USB-C hub attached (Genesys Logic hubs
+05e3:0610 and 05e3:0625, ASIX AX88179B Ethernet 0b95:1790). The laptop
+is never charged through it. From the journal, Nov 7 to Dec 13, with
+the hub attached: the notifications started in all 40 boots that had
+a suspend (in 38 of them only when resuming from a suspend), and in 2
+of the 21 boots without one, and continued until reboot. Dec 14 to 16,
+without the hub, on 7.3.8: not a single one in 8 suspends.
 
-Fix this by splitting the bios_tbl lookup into two steps.
-The first checks whether the vendor and product match
-a table entry; the second also checks the BIOS version.
-If the vendor and product do not match, the machine is not one this
-driver handles, so return -ENODEV without printing anything.
--ENODEV is the error code the driver core and modprobe treat
-as "hardware not present".
-The previous -EINVAL implied the user had passed a bad argument.
+It does get into HW sleep with them: once it's in HW sleep, they don't
+wake it up. With this patch on 7.3.7, three suspends spent 99.4% to
+99.9% of the time in HW sleep, with 1 to 5 intermediate wakeups, all
+right after entry. On 7.2.15 and 7.3.3, 10 completed suspends started
+with the notifications already running, and none of them reported
+"didn't reach deepest state". Since 0c2c928ea7d3, each intermediate
+wakeup is followed by a 2.5s delay, the next SCI arrives during it,
+and this repeats until the next real wakeup.
 
-The banner and the "forcing ..." and "BIOS info" messages move after
-the lookup so that they appear only when the driver is actually
-considering the machine.
-
-Keep the "unknown (unsupported) BIOS version ... please report" error
-for a supported model running a BIOS version that is not in the table.
-That report is still useful to find BIOS versions missing from the tbl.
-It now returns -ENODEV as well, since the hardware is also unusable.
-
-Do not take the silent path when
-force_bios, force_product or verbose is set.
-The user asked for the driver explicitly in those cases and
-needs to see why it refused to load.
-Users of an Acer model missing from bios_tbl who want the
-"please report" message can now get it by loading with verbose=1.
-
-Handle list_supported before reading DMI.
-Listing the table does not depend on the running machine,
-so it should not fail when DMI data is missing.
-
-When the DMI strings are missing, the driver cannot identify the
-machine, which might not be error worth logging.
-Return -ENODEV and log the error only when verbose is set.
-
-Add "depends on DMI" to Kconfig.
-Without DMI, dmi_get_system_info() always returns NULL,
-so the driver can never bind.
-The dependency avoids offering a driver that cannot work.
-
-Signed-off-by: Rafael Passos <rafael@rcpassos.me>
-Signed-off-by: Peter Kaestle <peter@piie.net>
----
- drivers/platform/x86/Kconfig   |  2 +-
- drivers/platform/x86/acerhdf.c | 62 ++++++++++++++++++++--------------
- 2 files changed, 38 insertions(+), 26 deletions(-)
-
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 9ce384e0475e..58b764bf6320 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -122,7 +122,7 @@ config BITLAND_MIFS_WMI
- 
- config ACERHDF
- 	tristate "Acer Aspire One temperature and fan driver"
--	depends on ACPI_EC && THERMAL
-+	depends on ACPI_EC && DMI && THERMAL
- 	select THERMAL_GOV_BANG_BANG
- 	help
- 	  This is a driver for Acer Aspire One netbooks. It allows to access
-diff --git a/drivers/platform/x86/acerhdf.c b/drivers/platform/x86/acerhdf.c
-index 67a347dea707..33953d195bb1 100644
---- a/drivers/platform/x86/acerhdf.c
-+++ b/drivers/platform/x86/acerhdf.c
-@@ -37,7 +37,7 @@
-  */
- #undef START_IN_KERNEL_MODE
- 
--#define DRV_VER "1.0.3"
-+#define DRV_VER "1.1.0"
- 
- /*
-  * According to the Atom N270 datasheet,
-@@ -542,21 +542,11 @@ static int __init acerhdf_check_hardware(void)
- {
- 	char const *vendor, *version, *product;
- 	const struct bios_settings *bt = NULL;
--	int found = 0;
--
--	/* get BIOS data */
--	vendor  = dmi_get_system_info(DMI_SYS_VENDOR);
--	version = dmi_get_system_info(DMI_BIOS_VERSION);
--	product = dmi_get_system_info(DMI_PRODUCT_NAME);
--
--	if (!vendor || !version || !product) {
--		pr_err("error getting hardware information\n");
--		return -EINVAL;
--	}
--
--	pr_info("Acer Aspire One Fan driver, v.%s\n", DRV_VER);
-+	bool product_found = false;
-+	bool found = false;
- 
- 	if (list_supported) {
-+		pr_info("Acer Aspire One Fan driver, v.%s\n", DRV_VER);
- 		pr_info("List of supported Manufacturer/Model/BIOS:\n");
- 		pr_info("---------------------------------------------------\n");
- 		for (bt = bios_tbl; bt->vendor[0]; bt++) {
-@@ -567,22 +557,27 @@ static int __init acerhdf_check_hardware(void)
- 		return -ECANCELED;
- 	}
- 
-+	/* get BIOS data */
-+	vendor  = dmi_get_system_info(DMI_SYS_VENDOR);
-+	version = dmi_get_system_info(DMI_BIOS_VERSION);
-+	product = dmi_get_system_info(DMI_PRODUCT_NAME);
-+
-+	if (!vendor || !version || !product) {
-+		if (verbose)
-+			pr_err("error getting hardware information\n");
-+		return -ENODEV;
-+	}
-+
- 	if (force_bios[0]) {
- 		version = force_bios;
--		pr_info("forcing BIOS version: %s\n", version);
- 		kernelmode = 0;
- 	}
- 
- 	if (force_product[0]) {
- 		product = force_product;
--		pr_info("forcing BIOS product: %s\n", product);
- 		kernelmode = 0;
- 	}
- 
--	if (verbose)
--		pr_info("BIOS info: %s %s, product: %s\n",
--			vendor, version, product);
--
- 	/* search BIOS version and vendor in BIOS settings table */
- 	for (bt = bios_tbl; bt->vendor[0]; bt++) {
- 		/*
-@@ -590,17 +585,34 @@ static int __init acerhdf_check_hardware(void)
- 		 * IDs start with the strings of BIOS table entry
- 		 */
- 		if (strstarts(vendor, bt->vendor) &&
--		    strstarts(product, bt->product) &&
--		    strstarts(version, bt->version)) {
--			found = 1;
--			break;
-+		    strstarts(product, bt->product)) {
-+			product_found = true;
-+			if (strstarts(version, bt->version)) {
-+				found = true;
-+				break;
-+			}
- 		}
- 	}
- 
-+	if (!product_found && !force_bios[0] && !force_product[0] && !verbose)
-+		return -ENODEV;
-+
-+	pr_info("Acer Aspire One Fan driver, v.%s\n", DRV_VER);
-+
-+	if (force_bios[0])
-+		pr_info("forcing BIOS version: %s\n", version);
-+
-+	if (force_product[0])
-+		pr_info("forcing BIOS product: %s\n", product);
-+
-+	if (verbose)
-+		pr_info("BIOS info: %s %s, product: %s\n",
-+			vendor, version, product);
-+
- 	if (!found) {
- 		pr_err("unknown (unsupported) BIOS version %s/%s/%s, please report, aborting!\n",
- 		       vendor, product, version);
--		return -EINVAL;
-+		return -ENODEV;
- 	}
- 
- 	/* Copy control settings from BIOS table before we free it. */
+Thanks,
+Tomasz
