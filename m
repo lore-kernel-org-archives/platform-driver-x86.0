@@ -1,68 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.143.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.147.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454607;
-	b=O+xw16qFe8+dS4Y2fyXpEM96/ARjItMFJ0H731tQblEj52f+8awW6zgIogmYmeJWLnIC
-	 orDgBQ5IH2GqyGkSetxaeGeexgDoM5157qu9TUC3kRzAe5jOWtUHqHcl3xpwUGFlo6nnq
-	 P0wtX/Yo8hkHYxuio+qy21ibZff14jXCSeHHQh0dpUu+/PUVCKy/zWheMqCk2sI86lCiZ
-	 DO67ylhzwliiFz0m2XXsApBbOOTvXRMKx183ob5HX6Okn+Z5VdjWVv9LupHWWlxZcShoZ
-	 v6UDR2FRXPy54BM8ADWrXpmsr8DjCEYOpml7xB2+Eod8fzMIiezkK1Y/IcpuXoDJmEA==
+	t=1797454694;
+	b=mtogAzuIr2tHcDI1NrYed4N3P/BnJ93t4pllrL7FDFBkT/iLbI5DWGc3maP8bh8Kih2J
+	 BnirupZsSDeAv5yAbyaXS6Q8RuFO63nGngmjeN3k3jF57VozdgBsyZHr+mrAIqEES8tJV
+	 GyJrOstGBQspTeZlF2AaPKk1x9hhE+KqttNvF5W8nzzjDegIy9Goo5jXLgqLxibR3z+FJ
+	 PCTJ7N2qh5BIuK+omu/31tqtK4McLeXcqNmlMrlgSMwWkLI0DyXZGjZRfkj7xmEBuJPEC
+	 LUKw1g440cZ+Q+vsYeiOdaSiGBQJsUBhVpoWhU/U1UhQfEJJLh+h4m/6HjU+eCEIqHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454694;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-HPE-SCL:X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=WyqIfmrlGEt4idJKeqXh/I9la0saeGJaTXxoVDYFqj4=;
-	b=QJ8+UcSKbZIliZBWgbTLUt9HdK0F7PpHhGlT8ZfOAt1ixNJD7UB82G6CxzA3DXNr2bVl
-	 ZqT0dPxB9Zhl2YPBSzB+wPySrSMhvZDNdkZr94dnAqTwjoE9RsVRQ+T2kO3YmcaCTU4x5
-	 BQgbOzaPTie1C8x3clX+hMXQuX31vsnRK9ULPh3c+2RxBMIQkhxFNWlAivLZJjxtQhhD3
-	 fUzFL3GpTDkmhDTA69wcDw+m6RV4fHvObzcOoFw9rTVoGbou6hvWCbTrZ7059nJ9L0Zvw
-	 /cFOy7d2VW7rVA1OUs7fJELNHfL5vZcUhWU+JjymJjWhxcjHzCRjdZBlHwEoOvwqiyA==
+	 X-Proofpoint-GUID:X-HPE-SCL:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=P0LzvMvsVnTlHvOTR51upIiAb4GIpHImyg6aPbrPTHQ=;
+	b=no/Sox6cdvWl8dMeQUk9p9x6C4YSetT6wIHZRpeAYcc6TnmOsT5Ocky/X8FZ0wmk8uev
+	 LbiX+gp2ZiuBXMb/sKY1mdT/RKy8QpHaXdKNM8D76BfkN79JciH1maJJzYNNeIvKMghpn
+	 Yeicy1nxvcuApDUw6BM7Y9XrZiyxqK+oyyxl+S/gV1zQ9q9N2ckMzwiQUOXVHI/9ZXAqj
+	 Xyou7FkjkXPcV3QGWmvdHxU1G0vfHMFvRtch45UJtnAKtVBzuicBj4hCWHF9deKHio4LM
+	 M0b8A8KhDlwmnKEDo6nE1aprZO1L+nAPPLDRjKwKeo1jNrPaKfC96Bz3SOvgMkboMLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hpe.com;
 	spf=pass smtp.mailfrom=hpe.com;
-	dkim=pass header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=BmV0mtVp;
-	arc=none smtp.remote-ip=148.163.143.35
-Received: from mx0b-002e3701.pphosted.com (mx0b-002e3701.pphosted.com [148.163.143.35])
+	dkim=pass header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=iTH19iU3;
+	arc=none smtp.remote-ip=148.163.147.86
+Received: from mx0a-002e3701.pphosted.com (mx0a-002e3701.pphosted.com [148.163.147.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D6560A2633;
-	Wed, 16 Dec 2026 20:56:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90D6560A2633
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB24606A31D;
+	Wed, 16 Dec 2026 20:58:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEB24606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hpe.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hpe.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=BmV0mtVp
-Received: from pps.filterd (m0150245.ppops.net [127.0.0.1])
-	by mx0b-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGKp2V71157513;
-	Wed, 16 Dec 2026 20:55:46 GMT
+	dkim=pass (2048-bit key) header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=iTH19iU3
+Received: from pps.filterd (m0134420.ppops.net [127.0.0.1])
+	by mx0b-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGKVtaA1525083;
+	Wed, 16 Dec 2026 20:55:45 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hpe.com; h=
 	content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pps0720; bh=WyqIfmrlGEt4i
-	dJKeqXh/I9la0saeGJaTXxoVDYFqj4=; b=BmV0mtVp/RHkydYoc6nt2qU8Vg1WB
-	Cp93w5zEcdRQAJqZ53kGTHBF6JcIIFMEL+5WinnrfoF09a97vEgxRUd1Wr9trRM9
-	dXIwkAYLXpOQ0wKhWm1NSakcZQos4NjTVB4glYLiJS5ICLTYO6e3sQXLqpSYB6y7
-	E8j1pqPnjBPdeiA2o4FMpU1QH8wrGsUeVoZH1r6odfqx7UmiynefBqTK0BJST4xt
-	POyT+J6lPjKUz2mRb2DCycWPO8b1WLEgf2OFP1XmtfHa/D6xUkDlV3VtY0ETbMxs
-	JvNl+uy3u5z1teZ3MemBZaGP+Uyz3m3bHNzyjHeNQ2fVedrLASnZ4OoPg==
-Received: from p1lg14878.it.hpe.com (p1lg14878.it.hpe.com [16.230.97.204])
-	by mx0b-002e3701.pphosted.com (PPS) with ESMTPS id 4jm21tg1jm-1
+	:mime-version:references:subject:to; s=pps0720; bh=P0LzvMvsVnTlH
+	vOTR51upIiAb4GIpHImyg6aPbrPTHQ=; b=iTH19iU3C76W/N8OlkmzYQXwOp2vC
+	5643SloT01QjlDiDISG2bsead8swfqZHnQb/54W7SvWiTK5Bn3bLiXboqg0wf/UP
+	KwPy87rmVwkZdldpag+OzARQ8sp46vpsYxdAQzyDt9m74BgHVSjBXq+XVTnY99Zr
+	Qmrafo8YARypyuKwsGDglo4k2YzM+sSoXAEqOQUkVKxubuE0ZeUXzSiZRagvbqnQ
+	H2WIaPYJ/XV8TmAoX67+dxImsVVcFf2hVmD0C0akj8Wq/Od4wSni+jT94zqTw3mK
+	T3wKm1Ag9TaPfyo6aFYoiRNpTdVGIcBl+k44X4MX7m8p+NmCgroDo1hIw==
+Received: from p1lg14880.it.hpe.com (p1lg14880.it.hpe.com [16.230.97.201])
+	by mx0b-002e3701.pphosted.com (PPS) with ESMTPS id 4jkwtxuphy-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
 	Wed, 16 Dec 2026 20:55:45 +0000 (GMT)
 Received: from p1lg14886.dc01.its.hpecorp.net (unknown [10.119.18.237])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by p1lg14878.it.hpe.com (Postfix) with ESMTPS id 3071A131B6;
+	by p1lg14880.it.hpe.com (Postfix) with ESMTPS id 248E6800465;
 	Wed, 16 Dec 2026 20:55:45 +0000 (UTC)
 Received: from owl.eag.rdlabs.hpecorp.net (unknown [16.231.227.39])
-	by p1lg14886.dc01.its.hpecorp.net (Postfix) with ESMTP id C4A5F80A815;
+	by p1lg14886.dc01.its.hpecorp.net (Postfix) with ESMTP id C240D801632;
 	Wed, 16 Dec 2026 20:55:44 +0000 (UTC)
 Received: by owl.eag.rdlabs.hpecorp.net (Postfix, from userid 200934)
-	id 3082727C067; Wed, 16 Dec 2026 14:55:42 -0600 (CST)
+	id 285A927C066; Wed, 16 Dec 2026 14:55:42 -0600 (CST)
 From: Steve Wahl <steve.wahl@hpe.com>
 To: Steve Wahl <steve.wahl@hpe.com>, Dave Hansen <dave.hansen@intel.com>,
         Justin Ernst <justin.ernst@hpe.com>, Kyle Meyer <kyle.meyer@hpe.com>,
@@ -79,9 +80,9 @@ To: Steve Wahl <steve.wahl@hpe.com>, Dave Hansen <dave.hansen@intel.com>,
         Peter Zijlstra <peterz@infradead.org>,
         Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
         platform-driver-x86@vger.kernel.org
-Subject: [PATCH 13/21] x86/platform/uv: Remove unused hub topology helpers
-Date: Wed, 16 Dec 2026 14:55:33 -0600
-Message-ID: <20261216205541.11290-14-steve.wahl@hpe.com>
+Subject: [PATCH 12/21] x86/platform/uv: Remove the unused online-cpu count and uv_cpu_init()
+Date: Wed, 16 Dec 2026 14:55:32 -0600
+Message-ID: <20261216205541.11290-13-steve.wahl@hpe.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216205541.11290-1-steve.wahl@hpe.com>
 References: <20261216205541.11290-1-steve.wahl@hpe.com>
@@ -95,167 +96,170 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfXxPxdHzEhItDS
- jHsEWGecvbeCTl6vL92vFaN86+gXu9BFKcdieuuJz/iporcEyewPPH56yN6Wn88ORT5ZsJvopGM
- U1M2SBxpjdX+nkDeHbML7oxo2dXhv4rFiu133jlX/voGnMfox8KvcxJ62Nsdbth4nPKBpG4oR4s
- /Lx+ybkXwkH42wQ13UJ1vj2fyP+6nDBUbxHO2mbE21E9wuzHcwT+UtAP5KQh0UGeRDBce/aZhtX
- 0PlJrHY3IHUEOTCus/0q2ZsCCdPNX0gOPZVT2GIfE+fF5IY3ao2KjMnWlSJ7ic0z3J9qinoRUHi
- cSwcM1diVHs63r74g+hdqA7EmWF+jukPTv6M8Iq+kuS9wMgCzbF+wLsS180N+GQ9ZGQVO/P0XoJ
- XkBOIUtg9cbli8q8iau65xuALT7hU9Xqp/PgdpL90B27WAVDNybrQMFna2XLc4fkDDSqbgBgHh2
- BYbQ7QNpejC43gCjjxg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX2C2MaEVS7zUJ
- Ut02+BZgWARdFIhn+HjwPV0/Crr4khBRrcVImH2Q8DTi2/U202ZFVqDn9P6+LNoGHQ81U7NjBVq
- 2s2IhIVl1cO9D6p1pxSg+FP7DXjEX1o=
-X-Proofpoint-ORIG-GUID: WXtt-ZhRan1loupBIwzXGtDGsimcWYxu
-X-Proofpoint-GUID: WXtt-ZhRan1loupBIwzXGtDGsimcWYxu
-X-Authority-Analysis: v=2.4 cv=es9KXYpX c=1 sm=1 tr=0 ts=6b22fad1 cx=c_pps
- a=UObrlqRbTUrrdMEdGJ+KZA==:117 a=UObrlqRbTUrrdMEdGJ+KZA==:17
+X-Proofpoint-ORIG-GUID: C7TiAp04zKVQcSpPO3jAZF0Tm9G8ol-r
+X-Authority-Analysis: v=2.4 cv=dqdOmFg4 c=1 sm=1 tr=0 ts=6b22fad1 cx=c_pps
+ a=A+SOMQ4XYIH4HgQ50p3F5Q==:117 a=A+SOMQ4XYIH4HgQ50p3F5Q==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=gQcMVamqm3wCPoSYhaRC:22
- a=6XKncaru_qjgLvANlS_8:22 a=MvuuwTCpAAAA:8 a=hHHiVOAG1ta4uApURi4A:9
+ a=RtSn8ETxjE2H05FtM2s8:22 a=MvuuwTCpAAAA:8 a=Sjalxch6h730UkZcmQYA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfXz6rFk+NaE4on
+ 7xkMBYrcRgj36AKUciBgXmHWgAN4+vEy1jr114w3kzUxft/bV1A66BQJg1PTHud2Jl9BfZFNPW7
+ vSh7ZmPd5+wDEy4xmM2KK1FW3lhJMS7IrMAYNGYFZdR7KdZrJOaSuAjRDynu7jEnyCXXn1/F5F6
+ 3+nP04sKWS4HgCP8JdHg0F5V5se6P7c4rtiPfrrLXcgIO6koFz3FJMZ5esQHVwyledSm7RC4MSs
+ gDzlodpgmwxJMoAhyriRWSlKevif33qy4euGwFGpQpuo8QWdTjApkAqkfWm0UvZ5823G8Pkcnry
+ 6t0FR9cECn8QKHFeDX9RzeSKxXIyCtp8ESPA/4gAyPKeboeOBHhQeL3C6BlR6EkN39ELZyP6k8f
+ PSn+GA/TetPM+mQjvXgtVfxzPjxO1c1C7LvJQ2CaKYbxOUHgBpayYGTvV8I0OhqhIpWepkQn6E9
+ k+sNzxqlaJrK2kKxrgA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX6ecpe8iHlKpe
+ LLIAUh2IFGM1mAUdV7YWHrTkP6+YQWuG+kuPFyTGisXWUsj1YCyuX8HRjpE9VH52i7T86VJXmLB
+ 9W+WC/5S6NNz1siUdjiwO2TzYm2acpE=
+X-Proofpoint-GUID: C7TiAp04zKVQcSpPO3jAZF0Tm9G8ol-r
 X-HPE-SCL: -1
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 bulkscore=0 adultscore=0 clxscore=1015
- phishscore=0 impostorscore=0 malwarescore=0 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160083
+ priorityscore=1501 impostorscore=0 suspectscore=0 malwarescore=0
+ clxscore=1015 bulkscore=0 spamscore=0 phishscore=0 adultscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160083
 
-More <asm/uv/uv_hub.h> surface that lost its users along with the SGI XP
-and GRU drivers:
+uv_hub_info->nr_online_cpus was there so that a driver could ask how many
+cpus on a blade were up, via uv_blade_nr_online_cpus().  Nothing has called
+that since the SGI XP and GRU drivers were removed:
 
- - uv_numa_blade_id() - the blade the current cpu is on.  Callers that
-   still need this ask for a specific cpu with uv_cpu_to_blade_id().
- - uv_node_to_pnode() - the PNODE behind a Linux node number.
- - uv_blade_to_memory_nid() - the node id of a blade's local memory, and
-   with it uv_hub_info->memory_nid, which was only ever set so that this
-   could report it.
- - UV_APIC_PNODE_SHIFT - a hardcoded APICID pnode shift.  The real shift
-   comes from CPUID and lives in uv_hub_info->apic_pnode_shift.
- - UV_MAX_NUMALINK_BLADES, UV_MAX_SSI_BLADES and UV_MAX_NASID_VALUE -
-   fabric sizing limits nothing checks against.  uv_num_possible_blades()
-   reports the actual count.
+  commit dbf69afe320e ("misc: sgi-xp: Remove SGI XP drivers")
+  commit 85de4712bccf ("misc: sgi-gru: Remove SGI GRU driver")
+
+Maintaining the counter was the only thing uv_cpu_init() did, so it becomes
+an empty function.  Drop it too, which removes the last UV-specific hook
+from cpu_init() and the <asm/uv/uv.h> include from
+arch/x86/kernel/cpu/common.c.
+
+Note that the counter was never accurate anyway: it was only bumped on the
+way up and never decremented on cpu offline, as the "hotplug not supported
+yet" comment on uv_cpu_init() admitted.
+
+The number of *possible* cpus per blade, nr_possible_cpus, is still
+computed and used and is unaffected.
 
 No functional change intended.
 
 Signed-off-by: Steve Wahl <steve.wahl@hpe.com>
 ---
- arch/x86/include/asm/uv/uv_hub.h   | 43 ------------------------------
- arch/x86/kernel/apic/x2apic_uv_x.c |  4 ---
- 2 files changed, 47 deletions(-)
+ arch/x86/include/asm/uv/uv.h       |  2 --
+ arch/x86/include/asm/uv/uv_hub.h   |  7 -------
+ arch/x86/kernel/apic/x2apic_uv_x.c | 15 ---------------
+ arch/x86/kernel/cpu/common.c       |  4 ----
+ 4 files changed, 28 deletions(-)
 
+diff --git a/arch/x86/include/asm/uv/uv.h b/arch/x86/include/asm/uv/uv.h
+index 648eb23fe7f0..b53c779d1cb0 100644
+--- a/arch/x86/include/asm/uv/uv.h
++++ b/arch/x86/include/asm/uv/uv.h
+@@ -26,7 +26,6 @@ static inline bool is_early_uv_system(void)
+ }
+ extern int is_uv_system(void);
+ extern int is_uv_hubbed(int uvtype);
+-extern void uv_cpu_init(void);
+ extern void uv_nmi_init(void);
+ extern void uv_system_init(void);
+ 
+@@ -36,7 +35,6 @@ static inline enum uv_system_type get_uv_system_type(void) { return UV_NONE; }
+ static inline bool is_early_uv_system(void)	{ return 0; }
+ static inline int is_uv_system(void)	{ return 0; }
+ static inline int is_uv_hubbed(int uv)	{ return 0; }
+-static inline void uv_cpu_init(void)	{ }
+ static inline void uv_system_init(void)	{ }
+ 
+ #endif	/* X86_UV */
 diff --git a/arch/x86/include/asm/uv/uv_hub.h b/arch/x86/include/asm/uv/uv_hub.h
-index 422e6ad01ffb..181e560744e5 100644
+index 801a507d6edf..422e6ad01ffb 100644
 --- a/arch/x86/include/asm/uv/uv_hub.h
 +++ b/arch/x86/include/asm/uv/uv_hub.h
-@@ -107,29 +107,6 @@
-  *	      processor APICID register.
-  */
- 
--/*
-- * Maximum number of bricks in all partitions and in all coherency domains.
-- * This is the total number of bricks accessible in the numalink fabric. It
-- * includes all C & M bricks. Routers are NOT included.
-- *
-- * This value is also the value of the maximum number of non-router NASIDs
-- * in the numalink fabric.
-- *
-- * NOTE: a brick may contain 1 or 2 OS nodes. Don't get these confused.
-- */
--#define UV_MAX_NUMALINK_BLADES	16384
--
--/*
-- * Maximum number of C/Mbricks within a software SSI (hardware may support
-- * more).
-- */
--#define UV_MAX_SSI_BLADES	256
--
--/*
-- * The largest possible NASID of a C or M brick (+ 2)
-- */
--#define UV_MAX_NASID_VALUE	(UV_MAX_NUMALINK_BLADES * 2)
--
- /* GAM (globally addressed memory) range table */
- struct uv_gam_range_s {
- 	u32	limit;		/* PA bits 56:26 (GAM_RANGE_SHFT) */
-@@ -173,7 +150,6 @@ struct uv_hub_info_s {
+@@ -173,7 +173,6 @@ struct uv_hub_info_s {
  	unsigned short		coherency_domain_number;
  	unsigned short		numa_blade_id;
  	unsigned short		nr_possible_cpus;
--	short			memory_nid;
+-	unsigned short		nr_online_cpus;
+ 	short			memory_nid;
  	unsigned short		*node_to_socket;
  };
- 
-@@ -335,7 +311,6 @@ union uvh_apicid {
- 	(((unsigned long)(p)) << UV_GLOBAL_MMR64_PNODE_SHIFT)
- 
- #define UVH_APICID		0x002D0E00L
--#define UV_APIC_PNODE_SHIFT	6
- 
- /* Loop through all installed blades */
- #define for_each_possible_blade(bid)		\
-@@ -527,12 +502,6 @@ static inline int uv_blade_to_node(int blade)
- 	return uv_socket_to_node(blade);
+@@ -572,12 +571,6 @@ static inline int uv_blade_nr_possible_cpus(int bid)
+ 	return uv_hub_info_list(uv_blade_to_node(bid))->nr_possible_cpus;
  }
  
--/* Blade number of current cpu. Numbered 0 .. <#blades -1> */
--static inline int uv_numa_blade_id(void)
+-/* Determine the number of online cpus on a blade */
+-static inline int uv_blade_nr_online_cpus(int bid)
 -{
--	return uv_hub_info->numa_blade_id;
+-	return uv_hub_info_list(uv_blade_to_node(bid))->nr_online_cpus;
 -}
 -
- /*
-  * Convert linux node number to the UV blade number.
-  * .. Currently for UV2 thru UV4 the node and the blade are identical.
-@@ -559,12 +528,6 @@ static inline int uv_blade_to_pnode(int bid)
- 	return s2p ? s2p[bid] : bid;
- }
- 
--/* Nid of memory node on blade. -1 if no blade-local memory */
--static inline int uv_blade_to_memory_nid(int bid)
--{
--	return uv_hub_info_list(uv_blade_to_node(bid))->memory_nid;
--}
--
- /* Determine the number of possible cpus on a blade */
- static inline int uv_blade_nr_possible_cpus(int bid)
+ /* Convert a cpu id to the PNODE of the blade containing the cpu */
+ static inline int uv_cpu_to_pnode(int cpu)
  {
-@@ -577,12 +540,6 @@ static inline int uv_cpu_to_pnode(int cpu)
- 	return uv_cpu_hub_info(cpu)->pnode;
- }
- 
--/* Convert a linux node number to the PNODE of the blade */
--static inline int uv_node_to_pnode(int nid)
--{
--	return uv_hub_info_list(nid)->pnode;
--}
--
- /* Maximum possible number of blades */
- extern short uv_possible_blades;
- static inline int uv_num_possible_blades(void)
 diff --git a/arch/x86/kernel/apic/x2apic_uv_x.c b/arch/x86/kernel/apic/x2apic_uv_x.c
-index 2d7a05683ef7..46a841471ba0 100644
+index 22dc31b29dc6..2d7a05683ef7 100644
 --- a/arch/x86/kernel/apic/x2apic_uv_x.c
 +++ b/arch/x86/kernel/apic/x2apic_uv_x.c
-@@ -1672,7 +1672,6 @@ static void __init uv_system_init_hub(void)
- 			new_hub->pnode = 0xffff;
+@@ -1093,19 +1093,6 @@ static int uv_set_vga_state(struct pci_dev *pdev, bool decode, unsigned int comm
+ 	return rc;
+ }
  
- 		new_hub->numa_blade_id = bid;
--		new_hub->memory_nid = NUMA_NO_NODE;
- 		new_hub->nr_possible_cpus = 0;
- 	}
- 
-@@ -1706,9 +1705,6 @@ static void __init uv_system_init_hub(void)
- 
- 		uv_cpu_info_per(cpu)->p_uv_hub_info = uv_hub_info_list_blade[bid];
- 		uv_cpu_info_per(cpu)->blade_cpu_id = uv_cpu_hub_info(cpu)->nr_possible_cpus++;
--		if (uv_cpu_hub_info(cpu)->memory_nid == NUMA_NO_NODE)
--			uv_cpu_hub_info(cpu)->memory_nid = cpu_to_node(cpu);
+-/*
+- * Called on each CPU to initialize the per_cpu UV data area.
+- * FIXME: hotplug not supported yet
+- */
+-void uv_cpu_init(void)
+-{
+-	/* CPU 0 initialization will be done via uv_system_init. */
+-	if (smp_processor_id() == 0)
+-		return;
 -
- 		if (uv_cpu_hub_info(cpu)->pnode == 0xffff)
- 			uv_cpu_hub_info(cpu)->pnode = pnode;
+-	uv_hub_info->nr_online_cpus++;
+-}
+-
+ struct mn {
+ 	unsigned char	m_val;
+ 	unsigned char	n_val;
+@@ -1687,7 +1674,6 @@ static void __init uv_system_init_hub(void)
+ 		new_hub->numa_blade_id = bid;
+ 		new_hub->memory_nid = NUMA_NO_NODE;
+ 		new_hub->nr_possible_cpus = 0;
+-		new_hub->nr_online_cpus = 0;
  	}
+ 
+ 	/*
+@@ -1749,7 +1735,6 @@ static void __init uv_system_init_hub(void)
+ 	uv_hub_info_list_blade = NULL;
+ 
+ 	uv_nmi_setup();
+-	uv_cpu_init();
+ 	uv_setup_proc_files(0);
+ 
+ 	/* Register Legacy VGA I/O redirection handler: */
+diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
+index 7e4eb704fe70..de1db1702959 100644
+--- a/arch/x86/kernel/cpu/common.c
++++ b/arch/x86/kernel/cpu/common.c
+@@ -65,7 +65,6 @@
+ #include <asm/intel-family.h>
+ #include <asm/cpu_device_id.h>
+ #include <asm/fred.h>
+-#include <asm/uv/uv.h>
+ #include <asm/ia32.h>
+ #include <asm/set_memory.h>
+ #include <asm/traps.h>
+@@ -2516,9 +2515,6 @@ void cpu_init(void)
+ 
+ 	doublefault_init_cpu_tss();
+ 
+-	if (is_uv_system())
+-		uv_cpu_init();
+-
+ 	load_fixmap_gdt(cpu);
+ }
+ 
 -- 
 2.43.0
 
