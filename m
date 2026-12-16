@@ -1,68 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.88.88
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424185;
-	b=AW+aAUkIICOdY4nHbeMVcB6387Ib4ye/ea9OabQ1QgCxE9lb+vn5V/XQFIBXAzTXXICv
-	 m55Xv7RaDmsaXLXE58/WPGx1sTI9I3oe4QphSEuQ4IasbrYTSpsISs7swXcsyeAgdfxp3
-	 5ugkrDpJT0OSuPZuisiB/fCWBL0ZBMj9QtrlQLSq7omgN2F1EVbj3NYoHjqfMMpCjg4Aw
-	 9Ls7s4Se1yyIW3Gz0rhLRGNAVwIv1wAkWfSv4xcdUU4ni1q0y7zfXa5OK20Q+EKRd8hVy
-	 TTStCtBGZYy64zR+WzX7x4vYUgBnh7uGyiQ7BbmMe18W/y3X/sdh5wW3bpnn1xhtUtg==
+	t=1797424459;
+	b=bATt4Tpp8OxKZcVLobglhlUmz4MzQsdNNNWl0yd2W/Bf6JIUJZNZxacxyJJJLcGqBwUb
+	 UoTn8fOBUyK2YSXKma2gjGNM2VupMLTNkuzV93+eSK8pYTNplZozXWduUz32PFkHKIyJE
+	 w2DPJ3nyu2HrKZP22y+7GXihdY4lvhA9CPOIeQh9U3rgxX9Dg5bdKoH5lLH0vy3xCNmJJ
+	 TWDEAAUQnOvSd5L7wMLz5hF2Mhx97aW9yCWOo8hk7lY38XaWmAv80emP93L67RU++3U1F
+	 aAW0sbijWO3WK1UKNd7CVkCT1v1isep6ymVT0qD/PQ21TuxGBs2wSm3ier0RBv42INg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424185;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-MIME-Autoconverted;
-	bh=exLgJLEduDFqGjVusC65ZCOvycjsSKCNm87w0kSUjLs=;
-	b=J6xwTxgCEaNMhiK45tznbjlGC2EAKWbioUrf/wwPKeKv0bhjP3UDtBaiOC2jdyrkK5SH
-	 /JKnay/cnDGg7W3xJOol9zCJjzYf2dYshtCK610KeQDOdTskWo34skM4EolF1+BX8B9uR
-	 0dPcLxIUSXMAouNiKtYdhuaVdvbRotcAPFRqA0trSGDAn9Il0SEIccYQEvh1DxkDg/io+
-	 BHYB1+8m/TSLc8Mlkg0EjHGHm9q9uB2YpJVgVoXnUeW53RSV13gumWTF9oXHsRmAcbkAE
-	 gC2/ouxsgUjSu0EggFnfHuUDryh0biROmbryDGtW+dp/WKdjEO56JUDoKhBctdFQTpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424459;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=MYSTwtdfpPwSd6IZc4MU1fhgIssVM5fL4u9rGc6VRGU=;
+	b=NuPkM3uqc0kUJ6keoQaFohK5nlxvr+mTYWuExtiw9iPzoh0ESOLTWDlQ38GBH5YqFY4/
+	 WT424MJg7aDZL/g+hYR8hSPKJcN4OgyQrPHfYcq4DL67MgWNsvjkPBsk1dK2qYPMLeDPg
+	 UVTsuN6+foAK2MMYWkMOb3PMtItGVvJgYXbR1MtyY5WqoGry3EQ20oOxN7shmyhsQLUS9
+	 i2IysV0Kx6xkxfMmn7whG7emQJzPmBXXmjCodtVWv0rW/WvhH+f1Z8jYcz7w6B+AIlNpz
+	 BDTtTk47xboznP+A7keBpQ0i9WfU31j4TxaGdOcbB58pQhRVW3lk+SNT7XXVgNZKY+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tjozwik.eu;
-	spf=pass smtp.mailfrom=tjozwik.eu;
-	dkim=pass header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail2 header.b=e1eaaYBs;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b="Vz/T3I64";
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	arc=none smtp.remote-ip=34.2.88.88
+Received: from sonic.asd.mail.yahoo.com (sonic-euwe9-0089.asd.mail.yahoo.com [34.2.88.88])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A9A606A320
-	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 12:29:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88A9A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tjozwik.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tjozwik.eu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail2 header.b=e1eaaYBs;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=Vz/T3I64
-DKIM-Signature: a=rsa-sha256; b=e1eaaYBsdNPxGTHJ5K76WnkVuktv0ygbc+NJo0Pk2rCLb8QNiXNW6nNvUr1EUbIwSuRVhsR1BBBFAp6nXcbiojO6SwGFzrecPttF8muevnWqbgOU7hWUnJSEaT+ya5QAXF9DMqQE9N9lqkg2k4t8bHEw8LWob03Q4UNY31V/c/83VMk/nVeHkJDI53UTRW1MF58s93mT1QxM9X8NkVgkdoYLQBvg8H+O8+2fQa7KohLctuXS8BrKf4Fx5lixFI04PmLwAOaYkkYteXR+efRE3Z7xCZ3tS8mg97IFEQ0B4TXzrT7NdvJp19kg8jNGgpFf6esW/Zp0s726WcITOYFhWw==; s=purelymail2; d=tjozwik.eu; v=1; bh=exLgJLEduDFqGjVusC65ZCOvycjsSKCNm87w0kSUjLs=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=Vz/T3I64BzgH7TZvv8YsI8QamUJhoDtIW8Nd2Xhxi8rYJAKoXTUJDF8pY6QFPwmL6UQhU1/zVupmnfCcKyRrEj++jI0vR5EN1/lScCN91G6pJLZ3v10Ut5MGqIpltM+TU27xy/sEbO33A00mkeZvawsEqkXHl6HcQXmqKAgU0WWhngXrptZQaTtNxV6zbzA98YYlrkB5mJlU0UbMOFa3a4hxfz/881bvu7nC9M9vY1o1JeQQYHqEwtSVjhMjTi073xj0bSPOGHScJZ1O9+0if1aleG9OtF+tsgfQvHVFMWl5kXtRz9aHX8ownyxKFoZ1gXwvnXMAxShf+86XIgymmw==; s=purelymail2; d=purelymail.com; v=1; bh=exLgJLEduDFqGjVusC65ZCOvycjsSKCNm87w0kSUjLs=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1868138:1540:null:purelymail
-X-Pm-Original-To: platform-driver-x86@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1675913429;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Wed, 16 Dec 2026 12:29:01 +0000 (UTC)
-From: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>
-To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
-	Daniel Gibson <daniel@gibson.sh>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted s2idle entry
-Date: Wed, 16 Dec 2026 13:24:13 +0100
-Message-ID: <20261216122734.70823-1-tj@tjozwik.eu>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <02befa6b-0137-8027-615f-b40ebe33e13d@linux.intel.com>
-References: <20261206230214.67295-1-tj@tjozwik.eu> <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info> <02befa6b-0137-8027-615f-b40ebe33e13d@linux.intel.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3B2606A326
+	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 12:34:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC3B2606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797424457; bh=MYSTwtdfpPwSd6IZc4MU1fhgIssVM5fL4u9rGc6VRGU=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=Q7eptWulQ9H2oRUddn5lYfSIlxTg2mOBIijJSUZ7s4NkEt3FKIZ5hpsWyQQHQZyASFTBezotyeA
+ QjbipjFM9zL7pHtnHI59UGZX6TvMq3yOObFc3HGCPeKR7i0yfMwzks79OaHlBdZV+WFQt8mOQInIL
+ twuCOyaEnnh6T8X6ZFi47iSp/mrq6Bb0PL90ZJs09jmFO58ku/Ef1KZvO97gEmFqNtm1WlBGL/xk/
+ wXtIkWnm15poyIoX4kxRSY1uxSKR2id7O3P4cdd1YZXpBTj+90uF1O0jxnwYp/AyMZB+/1kpTu/sn
+ C5QXUfP3v5bwZOSjI3/5E3Y98yb3wCYd9zBw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797424457; bh=k4QwuabTq/9x/YNHuvZBNYylRYVBG51CRxWSnRAgPM3=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=jzLZSsT/UeSAepmP53dX+/3kjWV
+ meEbcz0qkPgDGVRpfvlJrT2dJdO2Y5B76UOZNdQ/zhX3YrJepiG6xhCGxyTFI1M6wT7r5SXOhDTmA
+ i+lfsNB+2qUzHSD/nOwpy2tMluNcPPBGDG+GLD6NCUrA7hBOmIXNXA4iD0qDBMS72ZuTX/VyaBdKf
+ 7t9hxAQYmBeMnvVZfs7ouaLpGAjawvx7LNZNrdsSQ73FMbW7RiCaT06ugV9rvToi5TeWpaBaDJUV0
+ sfso13V5w+em1L+a5lkcZwCSh2VMgxOc3iC0VdUhvxXN7SqjWmiDwrg9qbCVchA2BN9DYYXjuqzU3
+ VuD2/JA==
+X-YMail-OSG: Ys2yISQVM1noc9tABpFejgqXVlTa7TjgHDOdvncKipa8d76IPR5Ql_Cd.SkpoUg
+ WQ0j4SktGgeZAVEsbnu.n4sf7V1OOKq0g9uC2nWR0z4.n3cBCgdn80WpHFEzzWwZZ92x58APufjt
+ Ahqgco3SfAPTRbH440vjuqhcPWX3Ju1X0ou8AY6TwkfdkLl5IktTJZ8D.VDeGyjeb2nZPVkJFOi.
+ XuECFiPG646soHVX31AFBg0ZTzYMqv2THSwJUY21J5MvTPzna5dSh0YBrRfDBqUWXRNMOLqhuhNu
+ YvWJ84CdLwqXpkYEIHjnanVJZRWm6GdJrEV1813OEA5OWA4uXQydKeQjYFIVevPj8DqdVH2XHB38
+ YFpyEnRJKyl0soZQALZ2exAvZD0tGa6K_HoSStMU7lT697B0iZ._k1Ey6OkgKAN8ICJ6fKoNbRRL
+ _NoyZ4.cOzGohmLnLDu6SHBvpmwn7K4bejtqbO0YP9a.DDU6lV0ZhadTKyMQRXNVGlZ4EnIHpGX1
+ scGITgdsdc_T.NnS.8DxLCKoCKos1HrKF2PfR0GhSOjESzt9DHpM_7m8zzGgkS7t3_e2JKVnDv75
+ qa_.2wsZAh1yLFDTSMYHBdJ_CAtRdiTuT9z7h0MudzQ0Q0CwBHcvd3zAXggyXKJvLtiuDbF_rGjv
+ VoY5r5S0uPfSSkBeBGN7St_XSyD_tq6poRx9KDI7pvFopMgtICSiLHfuJ2SoUofRYhDV0KqNu19x
+ WcP38fpMV8gdOtii9zpiuWcLG0_V0.HQ3CI1SOzjU8x7OrX54yt7S9pf8LlG9.OO7Ry9X6VKgjM7
+ z7wPIi6kDWitRQ1_R1hMlhJl6A6x5PZ18eWUfSfswN2vgeEvTRLh5NUGOg799FRp4yp8zzqgef5U
+ 6pSxKFEHm4.rjRATCk5I6yaA_f.oHF8vr0Cpmu42doIfQNfuKDfyng1DF8Gr6PtZnwqYZiqxo1zl
+ DFdbukyhtBuFE5G8y3DAHa.TRSm.2hkZ2pleZuMUB.6sVnz97_43u1nlmee95pWuPPfRfRavEuAZ
+ FdXSgvadr4v7p1ec1jemxeo.kC86pRiOFnnsJW6ttunszMHRdfcGhy6QlAeDN0QZPIOHbY2TkHUC
+ x62xJttab91yYJ3LbX4L5oU48Vh3t9yh74vGARaur2C1hejq0RZJ0oD37LMIV_5RcocmRcdmJK81
+ I_ev7SjwtQd8x8bLDbylUND6y2UefxAnTzU.UJejJXBjJQEp10L2cmSKoPfYwKydoSfGWT_kJATH
+ lAYfNNBMGOnHgHf37HIT5LU4PKIInaDHS42PVtYFxjJsOeb8emcxMYTNus86lUjN.hckIWgyUYEH
+ RzJdLJwYQ_lo13IHnC5.x7OGCnPeb2lnBUWpbj4yO054APMDawvzwtJWOLi9Knj74hSvOP8AVaYx
+ aoijsC1mr2JrYOppZ9FXDaP5hqdPdUYTQRWnSb8UwpWO2XqFdSplfjiUsZSMHWtk4C8zdp8IWQT5
+ sXWwWYi_Hg7.YC90wCKcStp9Atgnj2C5sZiCiFwRjSihPELx4LqOpVdqeSi8glNqET90RVlnveWq
+ omsNh717bQSgGWcheuMZGJz6Fzyff8.gWi9ffT2EXaXnv06roCkmogomHm2XW1dAds5EPW0NN0E.
+ RcL2YujLTKSH_hGv9.Y4AVmx7wwOabHGMbLtpwwiryFm1tAPQsIfFz1WNSGft0De6Iu_GejdS4vx
+ im7luRPwNpyK2nJjneIj7nuPti_HMDB_zL1Og7MHROx.aZPqrRQczA0_.foMkLuygztWMbiCsnO3
+ CXyICM2Phms6efds3EgBgC97SzqAxuHuft4APjgFHwfYu9VZW5ZEiEQjH8leJgBFtFi_kNTYAZd1
+ SskJZaCNuKprUOIyU_qEahl2QfiJjzOHcM4AHIb9fxsRaI0Yg9ISovw5zZ8rbdPuTuBNx2wscmjk
+ rLM8_PMsVk6xA605CsNtxjUS7mtmY2jOleGpceu5mg9GjMPvnUbqXu_fzQ1MWYQ6.Cz92Aq1Lk9i
+ USki5CkFBEef8QFZPKpTyXg--
+X-Sonic-MF: <serdeliuk@yahoo.com>
+X-Sonic-ID: a2fac144-5a62-4413-8449-2c1de0c2ada4
+Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe9-prod-sonicconsumer-svc-101 with HTTP; Wed, 16 Dec 2026 12:34:17 +0000
+Received: from dip104.lsn.ir2.yahoo.com ([87.248.99.113])
+          by hello (SMTP) with SMTP ID 29a77adcc9f21aececbfcf9e99c26ea7;
+          Wed, 16 Dec 2026 12:32:15 +0000 (UTC)
+Message-ID: <e6e83126-47cd-4884-ab88-e5ded4c72d1d@yahoo.com>
+Date: Wed, 16 Dec 2026 13:33:15 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -72,25 +92,50 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] platform: arm64: Add a driver for the EC of the ASUS
+ Zenbook A14 UX3407QA
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: platform-driver-x86@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+References: <20261216-b4-asus-hamoa-ec-v1-0-54a0ac6944de@yahoo.com>
+ <20261216-b4-asus-hamoa-ec-v1-2-54a0ac6944de@yahoo.com>
+ <f13ada18-ddbb-4135-8dab-b1653004a7ba@oss.qualcomm.com>
+Content-Language: en-US
+From: Alexandru Serdeliuc <serdeliuk@yahoo.com>
+In-Reply-To: <f13ada18-ddbb-4135-8dab-b1653004a7ba@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27227 mail.core.serving.mcws.prd.acl:role.token.mcws.jsmtp.yahoo
 
-On Wed, 16 Dec 2026, Ilpo J=C3=A4rvinen wrote:
-> On Wed, 16 Dec 2026, Thorsten Leemhuis wrote:
->> [...] it's best (or kinda required) to focus on mainline and next [...]
+Hi Konrad,
 
-Thanks, Thorsten, noted. I should have said so in the notes: the patch
-is against mainline, and before sending it I checked that the issue
-wasn't fixed in v7.4-rc5, linux-next or the pdx86 for-next branch. I
-tested on 7.3.7 only because that's where I hit it, after 0c2c928ea7d3
-was backported to 7.3.4. I can also test on current mainline if that
-helps.
+Thanks, that part of the commit message is wrong, the temperature page
+is there with a different layout. This series only does the backlight
+as the temperature part is not ready for submission, so in v2 I will
+just say that 0x76 is missing.
 
-Ilpo, understood. If Mario prefers a different approach, I'm happy to
-rework the patch or to test an alternative fix. The EC on this laptop
-sends an SCI about every 0.6s while awake, so it reproduces the problem
-reliably.
+Marc
+On 12/16/26 12:50, Konrad Dybcio wrote:
+> On 12/16/26 12:37 PM, Alexandru Marc Serdeliuc via B4 Relay wrote:
+>> From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+>>
+>> The Zenbook A14 with a Snapdragon X1 (UX3407QA) has an ITE embedded
+>> controller with ASUS firmware at 0x5b. It is the same custom ASUS
+>> interface that asus-glymur-ec uses on the Snapdragon X2 models, but the
+>> Qualcomm derived interface at 0x76 is missing. Its version, event, RAM
+>> and temperature reads return 0xff or wrong values on this machine, so
+>> asus-glymur-ec cannot be used.
+> 
+> Did you throw a clanker at the DSDT? The Hamoa ECs generally need
+> a temperature *input* from the OS as they don't have a side channel
+> (unless the manufacturer only relies on an external thermistor..)
+> 
+> Konrad
 
-Thanks,
-Tomasz
