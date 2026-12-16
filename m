@@ -1,68 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797445834;
-	b=BhEGwPD7hcoRyDUXjPvEscx/quUEnrI5QDMzLi0bEi25b8B5lXZkUdgK3iFvQ1sgaCzO
-	 XBEDj0ub4kqDJ84oXLZdym+nMrL8HUDNsIvbaJ1nfKeRfELmkw8PAOoMhjTpA7s7/4Ttj
-	 BE4YGRuCHuAqwcmLPSTucmJPl+ebGyhGwbnJ23bJ5r0yvfSsijYYUnPwskwXFk+8OeOAx
-	 xFV9CDjuI6BJVzxJfXhXXV4XuJhjaBvUXvY1DK0Ii658LKY17OK4AXhcLqH06YpBDTgFL
-	 Xr8awAvqjbZitSP1ugaMtBt7iPi1hLuJbjX91arKxXu6KRUskLtzkaPqe2moROnQPjg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445834;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=Bp/i3sk5XtT0QLmjNgDPRZK3ezKuWT2KhxTAqFF+H9k=;
-	b=RRjH22NWzyvYHMm2l4SEf7WOwQvT5T2YxmhjGcdASLC37ZeAbe7L2BNCgpOYNidr2kMv
-	 EsClFths+lAe7+Ib/oeuRsqc+qDvtSh6wni6LaDcojAQtSZDl0COcjIIFICSFn7nXiiyS
-	 X+mLVikagOTIq/E23TeUw+oyoqMlq/G4MsuUW1iSJOAur2dhZAP1JPeI1iRVC/PFiux9X
-	 THrH5vgKrc83JC58Mmg39ugFOLb80YzIwefff9KiYsiXNgvLtq4HgKPI/FBRt6Jwt8WUz
-	 Sp5RT4YQuA/Ghcyzyxj+6Ik8J+kuBvkSyViMBXfqeNfw5fDmtOFhStqJ1MY33CiqXAg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Gkxhn1B9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797446812;
+	b=3vodlv1pyvKO4WplgEA6SWDtxCQNdwYmiEwX6mhPsVMEtY+/NGdNi3tQG0F3thI0hav7
+	 +NsqfPujSmpSpr/4cWCwzihVlZ+b+JpChxbczaY9y4EZiagIsREZTXnwWEsFRJPMAtVuX
+	 /G6AHC9PKnJ74s79DbGSxGLu1zgP8eWlU6hfttSMAZjk0Ovaqs0zHoDJoJyKOxmqSniWq
+	 g2JCLcann+CdjA7lWS4joQqaYZqaEPz+LBK9TKFrerxvywZ510+O1r2ydHRK0W+sVhKGx
+	 Of3RVJVHdHFdCEywizi+1eorhNLf1Ll7PBKAamzSrjIq3jRd4XWyREdWgqOK/b3vhpA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446812;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=poflIgd/nddqI3xr+/1g/iT4/IraTDesStiX/PwOZ1g=;
+	b=tcC2UxfcZDLvKM0CXGR/UeAeaQXQnzI4YnMfhYDgo1Fsu99Yo0/W+l2RX3c3sJyv3YS0
+	 5xEH0yq9XrZn3yI649iCr3WUizLMX6gKleXOHHCTwUJjmaN9bL+iIrFLbUwtWhcs8CwFd
+	 6tju5DCpZd9+IlXtDnej+GL8HqPr8VBcVYzqXaM9Skmo4AO02fTZzb2eWAPcE4EVO0vWk
+	 RDfQelHroqOevGDKRoo6w0gDUTgfebndGr4/GR84d864H5sPEb/Sb8Y66F4UxvTgBBoF3
+	 qSLU3ayWsfbeL5Y66RvNjAadJd4p+AxXCgRM0nClL5ocpdqQcuRPtNB87ap8gpFu2pA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j0F3651e;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860E9606A321;
-	Wed, 16 Dec 2026 18:30:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 860E9606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A07606A320
+	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 18:46:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18A07606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Gkxhn1B9
-ARC-Seal: i=1; a=rsa-sha256; t=1797445821; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=oI7VXim3EQCWrO+P9g9vtcVttTf6E3dhCEtKhAhF7xRAH2WUWHtxD5TciZdu9bj/5mBVBNK28BW5FYm0QbdG7kY5oGuTkK04LZKLUoPsgAMyrhDfE/aJBf1Ccrj59Ferny8V/QOTTrhg2sHsLVfvBqoi22+BY+e5SVYV107gaCQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797445821; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Bp/i3sk5XtT0QLmjNgDPRZK3ezKuWT2KhxTAqFF+H9k=; 
-	b=VQMHYVlkXYj5fH2xpLMw5dz95EiYHOYkvJHNO+mQK/M6eWW8z0cliE7vDxxv5oaE3BUM0v9DH7AiSlWpHqGTilldwBP/D8U2bVkrHFisv3InzUVe+zBqBWtcIG7r7lbn/UihQxDKhQJlViWTzKTUP4OOHBWD++++CVKimI6mC7k=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=Gkxhn1B9Nos2DBeXbXlbPolqsMydETBTl3DLOVsatZSSpCuNq/n+eT4+3BNABY0zLk9DGUl3vnsUDoVv6vBGb1or/bSfoGvetbC6S4SLpdtBuyMi+Y7Kh6HIxl0t7aKX7i8TC/FCgc0MnNCB+wqBWFuBa5KpI9TT0V8U9BVfjrVQrV/MguJStu3QcVnOZq67bZwl4+thmkGhwmVQpOGh+cqNCSm0U8Ip8bS6oJUCvJN5qQ+PaX4BDU4NR56R3txxT/ymsDSbUj28PYA89Hwrwdh1Fr9H1XPUXv0tS0qqY58fMDfEQ6RTq3923KjkYokJ0bdnLKPvuOBvi41zEDcjxQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=Bp/i3sk5XtT0QLmjNgDPRZK3ezKuWT2KhxTAqFF+H9k=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797445818595695.6885857086143;
-	Wed, 16 Dec 2026 10:30:18 -0800 (PST)
-Message-ID: <fafcf9089ec8a313daa5adabb815279f05b80924.camel@rong.moe>
-Subject: Re: [PATCH v2 0/6] platform/x86: ideapad-laptop: Report battery
- temperature and manufacture date
-From: Rong Zhang <i@rong.moe>
-To: Ike Panhc <ikepanhc@gmail.com>, Mark Pearson
- <mpearson-lenovo@squebb.ca>,  "Derek J. Clark" <derekjohn.clark@gmail.com>,
- Hans de Goede <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=	
- <ilpo.jarvinen@linux.intel.com>
-Cc: Sourajyoti Basak <wiz28@protonmail.com>, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-In-Reply-To: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe>
-References: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 17 Dec 2026 02:25:13 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j0F3651e
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd81927addso20270905e9.2
+        for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 10:46:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797446810; x=1798051610; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=poflIgd/nddqI3xr+/1g/iT4/IraTDesStiX/PwOZ1g=;
+        b=j0F3651ePt0shbRIxe5IYxc4aoH3m9eCDq2HuySnoMR5tQaIDSl0DjvI73IXVEPqvb
+         Gq88+YhsYmanZEinpywMYic035wr2n+RiPBtV+5XNhThXwoGXWTgv+HeBNGwU1aakOzp
+         rm4FOEzc0U9GbhIuWtZFIREtjZNK+RQlAK7TeXnEWDU80Gthv0d52zq09pQwdkHIMxX7
+         UH8MeBpmuemwQQQAQ5WR/8eqg56aE5bqBjCOJCWgYpTZ7zo+I59JGgv78BI5Mp6bMksL
+         IKRPprx5KM5glHuKUGvGFQvLAY6XtcdmyFxPqrXTSUqPEKe1Hdj/+BUDWbKN/aM0ksO6
+         UYhA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797446810; x=1798051610;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=poflIgd/nddqI3xr+/1g/iT4/IraTDesStiX/PwOZ1g=;
+        b=esTpBj8c0S7TynsV95JVHPje23kYWgTLfEcTpc08tgMZEKpAirWXAFLrjLwPBPQA/5
+         P4JXYrAeSFM8RU0mKCnyjGxWGQ/Q9OU/e8RrdXoyU4kkAGrQJjL0jrUfiqhdBsR7m8an
+         6HYLG/t6pxCcb1OXAjymi9UPu/td3CMAF8U/Bpi/KSudvGa8CLVUNbAW08SKqLdu/Cus
+         CwuYEThxd6W4PS3OncI1FZX/txPrcZWGElWqzpSSyw/lAWs3qV4Mae+5mIXQuiXo4/TV
+         iQqDFW5KKv1HA+BLDVKCnL/1rtg5uPfEhnBZ/g4yBlUkgwe2sWCz6tDwC0Rd0adoE70i
+         IhIw==
+X-Gm-Message-State: AB4q+uGVD0COvqr8H7O4SjfbIJOoPr+7u9Ygw3CVce5oob0iwYYIOmMZ
+	Kf73zATVoKI/0lLRCudAyKJDYerapwh6Mi+gcTpf+XknEPkyvFA1t4Lv
+X-Gm-Gg: AZFdTZfO1c6HWtgxcYqu/MIBeBl+kWXgPvS8VsPKZ3Q0yIcqvHk+GsLJvLa2BzLDWPx
+	lRtN1//9Si0Z+Ji/j91Ri+D1XOP3qKOOx3uXVqxfE1RiOSYVcQyqOB9MqX683tbdLjEDGurIie0
+	eZQBD8UPjBfNET8XiBH0UTWAIEzlCiyvULWa7sJL1cvBxiSoNC9vRDIkkKrw/JPYv2zQaZfP8iG
+	ZWp0GvWQAzgBRQ0TDmrKgdDlxg4DDxtdXceVPkWy+T8A+kL/8ZPySUu4B0NkGqwMq+ZWd5EWn+m
+	rrUDkb/EIp+Yg4kVILT/e7RKYuABCQ7MrknQOPcYUyPOcKE4/0pBCdHQz73wUD8GrjjOeuFLWsw
+	nQ8gE//374wYpcPWRZ1tqsM25CpX3Ogl7Rfr2F5siF7BbwopRFdUFjDMmpygkkcN7uouGWbbzwZ
+	2gbsYW3DyEa0MNnNonHdHzVz9XGYQQ4fZ1rIMEVIj16ZhaDsbJFgGIIV8nXQuu3zZ3Ds5bxkc7C
+	6VoAa7UmjSKJ7p/+U2srIhvbYZXOuNecA00tgQJKhTDswM/IJacutbLrJtoOPiY16/soU6m6Xbl
+	eTzmQc1c5vyHo+QMOkI3/EMjM+iai1tWKUsMANUnGERuI5WDIUZ4LGrUaZ0fvS3ny1kBgYD+9ix
+	3Pe1x7qyZUNzc1Oht37nY2L9aoPTZaNSsHMeMHkYMWo2UaVs=
+X-Received: by 2002:a05:600c:4454:b0:4b7:6a8b:9df2 with SMTP id 5b1f17b1804b1-4bd92e614d6mr77067635e9.25.1797446810385;
+        Wed, 16 Dec 2026 10:46:50 -0800 (PST)
+Received: from bazzite.cable.virginm.net (cpc158825-hari22-2-0-cust258.20-2.cable.virginm.net. [86.18.133.3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm231966415e9.15.2026.12.16.10.46.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 10:46:50 -0800 (PST)
+From: David Melikidze <mezigore@gmail.com>
+To: Alex Hung <alexhung@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] platform/x86: intel-hid: Report 5-button array power button releases
+Date: Wed, 16 Dec 2026 18:46:32 +0000
+Message-ID: <20261216184633.81278-1-mezigore@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -72,81 +95,77 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 
-Hi All,
+On platforms with the 5-button array, intel-hid reports KEY_POWER as a
+press immediately followed by a release when the firmware sends 0xCE,
+and ignores the 0xCF that the firmware sends when the button is let go.
+User space cannot tell how long the button was held, so a long press
+never happens: systemd-logind's HandlePowerKeyLongPress= does not
+trigger, and Steam's power button daemon, which asks Steam for its
+power menu when the button is held for a second, always sees a short
+press, so the system suspends instead.
 
-On Thu, 2026-12-17 at 01:53 +0800, Rong Zhang wrote:
-> The GSBI ACPI method on some IdeaPads reports battery details which the
-> ACPI battery driver does not show. This series exposes the temperature
-> and the manufacture date through a power supply extension.
->=20
-> The leading patches build the battery power supply extension per battery
-> from pre-defined feature descriptors and merge property lists only for
-> supported features.
->=20
-> With them, call GSBI with the battery number parsed from the ACPI
-> battery object name "BATx" to probe and expose temperature and
-> manufacture date per battery.
+The firmware sends the release with the real timing. On an Acer
+Predator Atlas 8 (PA08-I51, BIOS V1.05) a kprobe on notify_handler()
+showed 0xCF 0.20 s and 1.17 s after 0xCE for two presses while awake,
+and 0.55 s and 1.94 s after it for two presses that woke the system
+from s2idle.
 
-Sashiko found several issues in the series.
+Report the power button as pressed on 0xCE and released on 0xCF, as
+the driver already does on platforms without the 5-button array. The
+other buttons of the array keep their automatic release. A key still
+pressed when the system suspends is released by the input core, 0xCE
+in wakeup mode still only wakes the system, and 0xCF in wakeup mode is
+still ignored.
 
-https://sashiko.dev/#/patchset/20261217-ideapad-battery-temp-v2-0-c7378a8f3=
-574%40rong.moe
+Tested on the Atlas 8 with 7.3.8, which has the same notify_handler(),
+in Steam's Game Mode: a 1.66 s hold opened Steam's power menu, presses
+of 0.21 s to 0.51 s suspended the system when the button was let go,
+and the presses that woke it reported no key event. Taps so short that
+the firmware sent only 0xCF reported nothing, as before.
 
-The first one is trivial but deserves a fix.
+This patch was prepared with an LLM coding assistant (opencode with
+Claude Opus 5.5 and Claude Sonnet 5.5); I reviewed it and tested it on
+the device.
 
-The second one should be a false positive as -fms-extensions is now
-always enabled. That being said, I will adopt DECLARE_FLEX_ARRAY() in the
-next revision as suggested, as it seems to be preferred in such a use
-case.
+Signed-off-by: David Melikidze <mezigore@gmail.com>
+---
+Steam's power button daemon is steamos-powerbuttond
+(https://gitlab.steamos.cloud/holo/powerbuttond). On a KEY_POWER press it
+starts a 1 s timer: a release before the timer fires is a short press
+(suspend), otherwise it is a long press (power menu). Its first version read
+only the i8042 keyboard (platform-i8042-serio-0-event-kbd), which is where
+the Steam Deck reports its power button.
 
-Given the timing, I plan to refresh the series tomorrow. I'd like to
-defer to Sourajyoti's feedback before that.
+The other 5-button array keys are left as they are.
 
-Thanks,
-Rong
+ drivers/platform/x86/intel/hid.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
->=20
-> Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
-> Signed-off-by: Rong Zhang <i@rong.moe>
-> ---
-> Changes in v2:
-> - Take over the patch.
-> - Add new patches to build per-battery power supply extensions
->   dynamically from feature descriptors and track registered extensions
->   per battery.
-> - Parse battery indexes and pass them to GSBI.
-> - Probe GSBI per battery, instead of only extending BAT0.
-> - Reject zero GSBI words as stubbed.
-> - Probe and expose GSBI temperature and manufacture date independently.
-> - Validate dates with rtc_valid_tm() instead of open-coded checks.
-> - Reject years before 2016.
-> - Link to v1: https://patch.msgid.link/20261213-ideapad-battery-temp-v1-0=
--af629d1e50ba@protonmail.com
->=20
-> ---
-> Rong Zhang (4):
->       platform/x86: ideapad-laptop: Register battery hook after checking =
-features
->       platform/x86: ideapad-laptop: Initialize ACPI method arguments duri=
-ng declaration
->       platform/x86: ideapad-laptop: Use switch statements for battery ext=
-ension properties
->       platform/x86: ideapad-laptop: Allow choosing battery extension prop=
-erties
->=20
-> Sourajyoti Basak (2):
->       platform/x86: ideapad-laptop: Report battery temperature
->       platform/x86: ideapad-laptop: Report battery manufacture date
->=20
->  drivers/platform/x86/lenovo/ideapad-laptop.c | 393 +++++++++++++++++++++=
-+-----
->  1 file changed, 331 insertions(+), 62 deletions(-)
-> ---
-> base-commit: e3a6a03b2eae1417a60aaf995e16191c47390ac5
-> change-id: 9fdba958-ideapad-battery-temp-0a524e75acc1
->=20
-> Thanks,
-> Rong
+diff --git a/drivers/platform/x86/intel/hid.c b/drivers/platform/x86/intel/hid.c
+index b48773912..612a5b1de 100644
+--- a/drivers/platform/x86/intel/hid.c
++++ b/drivers/platform/x86/intel/hid.c
+@@ -668,6 +668,18 @@ static void notify_handler(acpi_handle handle, u32 event, void *context)
+ 	if (report_tablet_mode_event(priv->switches, event))
+ 		return;
+ 
++	/*
++	 * The firmware sends the power button release (0xCF) when the button
++	 * is let go. Report it, instead of releasing the key right after the
++	 * press (0xCE), so that user space can tell a long press from a short
++	 * one.
++	 */
++	if (priv->array && (event == 0xce || event == 0xcf)) {
++		sparse_keymap_report_event(priv->array, 0xce, event == 0xce,
++					   false);
++		return;
++	}
++
+ 	/* 0xC0 is for HID events, other values are for 5 button array */
+ 	if (event != 0xc0) {
+ 		if (!priv->array ||
+-- 
+2.56.1
+
