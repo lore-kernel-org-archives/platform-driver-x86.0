@@ -1,76 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.81.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.121.53.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459806;
-	b=n7GmH+TjBG0U3AOWAAoeTnuUiUiLKqWtti3nShosasUTsS6OVOs6KJXUUkLtF6EYlqAU
-	 IusHXZH4Jup+KyMV41+BiUIQ5RJTqiVptl3OHSCC4WTw+W7/nhyje1wzVWl+nGheSZ80U
-	 s4VeNONfwhLx0ASz/uJPBRU+O3UaicZnJhN5U+So3tJ128TCfaZ7GmAGhzwVyTEAR3yTq
-	 kYAszkmpaPwSZ2D5NgWYLP1tEBO1WMR6YeWBd8pPQoF72dIGALtBsiVL+PxrGGXzrahVF
-	 YjEuFWAvrbv0BluVvJ8HO2fz8W42OEH7HKMdB+Fa+kVaywfJzd26R54PifsvKlh8olg==
+	t=1797459814;
+	b=x9TinfV+JnPbkF1YTcBUh6A0/Cx/ue/9jE3AEmfWyiNLfreTo8p2aolB988EpswI19Ly
+	 Ovl5ehmFf1B+b1zXE317TPB4ivw+0Bljf1InE827OmHKnoyzkz6Q9jY3Y0ZEUPzYGDZwO
+	 jnsIVIhWhhgzyQwVZvX+MzvH7zRrIxDh5y8MjBSavaQZWHFsnjEMbkzHi45dW4RX3AEQf
+	 pf9KQVSKl9ckDlp+dslnSBo9wGK/kGeOgBZijygpqhxK+b0ac/P7hgdsYPqtEYsaaJciL
+	 MWpHJISP5ZhabgxUx0f8mG2lQBQc2tInYS99GGPHmzQn+vnsVfJNHSYUArcd8x8/kDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459814;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:X-CMAE-Analysis:
 	 Feedback-ID:X-SECURESERVER-ACCT:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=Cj/LA/gaquCuKX6bm3PmwiZ4yckZVXDnrCDfD1cCC6Q=;
-	b=PiCRUalN1pkEqZYovnkoFNXHpmwTYut2u9X2Qvl/+JQXHx0kD3QruGQmiqKjH+ikILdc
-	 rIkk2EXK/ADE+iXeQMOqT+ED3HyS+qQxXZwX2ZpFyRWg9CUUjjFcrQpvFV5lNQKTWiDoW
-	 FSqHvp0ctaw+2Z5H0qIluv30DeMCzKLIsAxbcrXSWOS3fsYB0kvryZOEZPLRBS4/PX9+d
-	 jC31mYdpGDAZfk6NnJ5GmX77hKMPrSA4Nc/j89YSFtjPOVIdz2PWiJ36SvkHYt67eJbac
-	 M4Ux84c+MNOp3iPnTlcjMqT/r77vArT5V03t/fzN7h2oooJDuKeCsWuDaHFZNcdygog==
+	bh=eenFkZ8bmYRTsYiSfzENnv8PB2a4DFMgT8cyqTIab94=;
+	b=mHpIsekF48PhIxBB9qNH0jHIA0bMqotNrW33KOhaytydyiy95PJWOUObUxrLQszxJ6w+
+	 qmCE6yuhSgDlxgfrM6O/KXZiHRl014PzrTJPLy5ZfrFMcr0UfK7Q+wKfNZrSbLFOKlZ8+
+	 PoiIo2izFSTPX4kl8pOKMUFcPPhotFuYnDZgDOw9tCODLs4xonjU+vsRZdWpQOkY5D/Y7
+	 enkxo0y+l+Op8KGDB5bWwnMSJBkLepPYP27dL59RJTy9pBRVv2bQTKymGxIrwkc23r5ax
+	 w5xLx7dRtH8onU57lq6dmvrtTB3BDz3Oj/2RGS6AdVglKOsIU49s16weukvkZpwVkgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=piie.net;
 	spf=pass smtp.mailfrom=piie.net;
-	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver1 header.b=KoUkX3FA;
-	dkim=pass header.d=piie.net header.i=@piie.net header.a=rsa-sha256 header.s=secureserver1 header.b=PF1mCbMq;
-	arc=none smtp.remote-ip=92.204.81.222
-Received: from sxplsmtpa04-10.prod.sxb1.secureserver.net (sxplsmtpa04-10.prod.sxb1.secureserver.net [92.204.81.222])
+	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver1 header.b=hxew711C;
+	dkim=pass header.d=piie.net header.i=@piie.net header.a=rsa-sha256 header.s=secureserver1 header.b=vgei6XQ0;
+	arc=none smtp.remote-ip=188.121.53.96
+Received: from sxplsmtpa04-09.prod.sxb1.secureserver.net (sxplsmtpa04-09.prod.sxb1.secureserver.net [188.121.53.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC645606A31D
-	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 22:23:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC645606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF841606A31D
+	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 22:23:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF841606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=piie.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=piie.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver1 header.b=KoUkX3FA;
-	dkim=pass (2048-bit key, unprotected) header.d=piie.net header.i=@piie.net header.a=rsa-sha256 header.s=secureserver1 header.b=PF1mCbMq
+	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver1 header.b=hxew711C;
+	dkim=pass (2048-bit key, unprotected) header.d=piie.net header.i=@piie.net header.a=rsa-sha256 header.s=secureserver1 header.b=vgei6XQ0
 Received: from localhost ([109.90.180.58])
 	by :SMTPAUTH: with ESMTPSA
-	id dxOsxuAJ2Zqt2dxOwxbe8N; Wed, 16 Dec 2026 22:23:10 +0000
+	id dxP1x2f4xXoQtdxP4xPNHR; Wed, 16 Dec 2026 22:23:18 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secureserver.net;
-	s=secureserver1; t=1797459792;
-	bh=Cj/LA/gaquCuKX6bm3PmwiZ4yckZVXDnrCDfD1cCC6Q=;
+	s=secureserver1; t=1797459800;
+	bh=eenFkZ8bmYRTsYiSfzENnv8PB2a4DFMgT8cyqTIab94=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KoUkX3FAqwZu0ABn5aDEJ2abIQ9+v6jfiOWjhZ9rI2Fo4f9DLjGBthSsNXKdMNwd7
-	 Q7T66HNszII6G14LWfhbyu8Vlke15SFQAw3OEi0bw3H0Ak0q3RIK/SP8XbREEo4NGE
-	 2p/LifFiOTcYKtyBVV28ve9NY8QK7WQbymk5fMRqCfyV/zFGg3UmAHeAWd16enCUGL
-	 jJtkN89/Qq2JPk2HKI93PGTFotpzzv6agTGjIK+lUMUGC3iZ6KONgsvoxvWeHPoT/O
-	 2jUobELe8xrNQK1jXXYS86/quaWad9OYqytMRW7CJ6bFlN4EkYUKt/8g7C7bErVgvu
-	 9/kKBWbPibRVQ==
+	b=hxew711CWOuCf2ysolyiV9DhTRbvQbhMcuOoa6dlp8B2B5B0utrI1Yu6Ws8fHwHIw
+	 b570L/ApO0YjjK8MMda+2IMM+EDyrev5kXxfpMwN0JDZ5xCQQVzqHZQEkL4cJXD7pa
+	 ISpQKEZxSFxqZ8M99MlMMBSqpr6uUqe9oePzsMM7EZIa9aD5kg/pDg/yNMyMaydXcq
+	 /J7XLeBCSySGhFIeDwoeyoqCX90bH56F3jodzNphVroBx12aeKJa18bmZJgj/v4Qci
+	 bn8GUY2c8j1zgW4uYwtn7PCCrXXG+ZeWVzz2SVKqvSxK46taN45FQJJQ/AxgS51Ipz
+	 lCfxzfG+M4kKQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=piie.net;
-	s=secureserver1; t=1797459792;
-	bh=Cj/LA/gaquCuKX6bm3PmwiZ4yckZVXDnrCDfD1cCC6Q=;
+	s=secureserver1; t=1797459800;
+	bh=eenFkZ8bmYRTsYiSfzENnv8PB2a4DFMgT8cyqTIab94=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PF1mCbMq3NYsWkaHQ5tOgH6V6YoGK+u+L8IHwR+4XIOzntlCE8O8OLDlYC8IrQsNs
-	 V++hfK4l5wql4i4CHHmAM/xy31TwmWgi8BuNkG0+7nlBABMexYhUpqet2KMXUFiLVe
-	 zqe7EFtLNxSP3rOxApocsvqtok+PGEGNlkSSpu4ROKtyeE4ZnGLU8zLpputYGTJJI1
-	 1sCN20Jg859N2WANz+KfQBiTWJ2527KdqX5yMrn4ONGWmo4ZRh17qv5KDn1OqBET7d
-	 fsdXe850gOx2mHiE6N1ZR8NfeEVXdLSWkjoyjldJfENp5q/RYOZyqjh+7+DlPEQjO6
-	 K+D2UelYQ0zaw==
-X-CMAE-Analysis: v=2.4 cv=F7fC5ahN c=1 sm=1 tr=0 ts=6b230f4f
+	b=vgei6XQ00jFwGCZx9GUrNUh7cXFCXdYdiWosnKNrfNcOR6t4dYonmzowbimFlE9ha
+	 Cr0DHf6qTgIWao3nJCKd/Z0VtN1qXD16wBw1bl8pwTRXMEHbw8welNTP6t4tM6mQlI
+	 puoYVeoe10TGh9WPmYWAWKeW0frvKYveAkxIgm96UqPYWLcBngEJJ743X5QLZejSG+
+	 iCcmlhjLhBRBXsjERtIugBV/GA/HeJts77uO6KIvy8gnZTKyd7Wwtb2UVGb18Imy91
+	 CZFGJWK81fSkCqt4QW33WOH2oIqTk9EDmItw0IqIHpYVP/ikK0aN5jYYFfyVnwAMor
+	 6EWSJplk9SUxA==
+X-CMAE-Analysis: v=2.4 cv=IfUSymqa c=1 sm=1 tr=0 ts=6b230f57
  a=ujCVow8R4Y5jPCx6COW8WA==:117 a=ujCVow8R4Y5jPCx6COW8WA==:17 a=t3YNmgBSAAAA:8
- a=ZrOHdlpKL875tOYsq9cA:9 a=ctH_qozkpUrkr3SVbfwb:22
-Feedback-ID: 945f39e27011a0161deb30ad968335da:piie.net:ssnet
+ a=6HpN5O2_Ru_TbRtgFXsA:9 a=ctH_qozkpUrkr3SVbfwb:22
+Feedback-ID: df604d6481408e56a2ac1a6f20680d9a:piie.net:ssnet
 X-SECURESERVER-ACCT: peter@piie.net
 From: Peter Kaestle <peter@piie.net>
 To: hansg@kernel.org,
 	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org
-Subject: [PATCH 4/7] platform/x86: acerhdf: Complete DMI module aliases
-Date: Wed, 16 Dec 2026 23:22:33 +0100
-Message-ID: <20261216222238.58175-5-peter@piie.net>
+Cc: platform-driver-x86@vger.kernel.org,
+	rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	linux-pm@vger.kernel.org
+Subject: [PATCH 5/7] thermal: bang_bang: Reapply cooling targets when enabling a zone
+Date: Wed, 16 Dec 2026 23:22:34 +0100
+Message-ID: <20261216222238.58175-6-peter@piie.net>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216222238.58175-1-peter@piie.net>
 References: <20261216222238.58175-1-peter@piie.net>
@@ -84,61 +89,62 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfJG7tQJEm9JNUyb5Y4GNsCqkLIRK71NqIeVQ6G+/hVx076Ujttre+tUrMYaQ+i1YCx2t+Xt9F1BJLLwoXHHJttKs4wMYc2rJ5VA2jiPGSpnmILT+9BAn
- dLn4ntGHKfNubTH6YKClYCgGfddCwcMh2JxP8NMPLXoHo7+q8Qbl3OtVAwH6w4KpLmoYWHIFhTSBzLrL/rYYhMvkRipBKEGo7ILY/t00q4tOeT//2fbjXu6b
- 7+XJ4RM7mV00lvUEH5rwTvL+1al1FqKe9/Yt2anC5xM=
+X-CMAE-Envelope: MS4xfGOn4aG4Yw+ZBshfyFKnhYv7ZCFBSpCpazJNdLg9NnKH/lbJ0v+NB1Zr2uZyWay0lVMgGA9YUzY/6a2tZz/E2AsquYRV+mom3AXW5MSCLWjeu3RRAkVL
+ 5CVklBfVEmNZofuQi+BL57DTB22rmIyfYwQu7x83/CKgkkl51qyUQkAnbzsrwn5UsLloJbP0h4WSQfZ9rXg4zvspahXclbOO1yGY6En3+a/26AObH58A1fX6
+ jJSFwvmTwZWW4khUKlFBBnSr4CpaZkpMF5IqLKRXZ7eF6rRxQQ0/WV7PNHzmRXfpX1HRUoYwd76J7tXrzf8S0n1LpymKuiCU6GTNaKESf8ye9FIGZcRXaH1T
+ UnQ4TzhtBZfCblds8jSnlzK/o3sSRmax4khlju4uu0+iB3neWqeVaGWiAwcoIXDnpDnjwWEgQYxdEUsJOYdbkk2MpDS0Gg==
 
-Add the missing pn prefix to the TravelMate 7730G and TM8573T
-aliases. Add a trailing wildcard to exact product-name aliases so
-they also match when more DMI fields follow the product name.
+A thermal zone driver can change the hardware cooling state while the
+zone is disabled. On re-enable, bang_bang can skip programming the
+cooling device because its target is already initialized. On acerhdf
+this leaves the fan in firmware auto mode below the fan-off threshold.
 
-Add the missing alias for LT-10Q, which is already supported by
-the BIOS table.
+Notify the governor when enabling a zone, before the first temperature
+update. Mark bang_bang cooling instances uninitialized so the governor
+reapplies their targets even if no trip was crossed.
 
 Assisted-by: Codex (gpt-6.2-sol)
 Signed-off-by: Peter Kaestle <peter@piie.net>
 ---
- drivers/platform/x86/acerhdf.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ drivers/thermal/gov_bang_bang.c | 13 +++++++++++++
+ drivers/thermal/thermal_core.c  |  3 +++
+ 2 files changed, 16 insertions(+)
 
-diff --git a/drivers/platform/x86/acerhdf.c b/drivers/platform/x86/acerhdf.c
-index 39e8a9fa62a9..67a347dea707 100644
---- a/drivers/platform/x86/acerhdf.c
-+++ b/drivers/platform/x86/acerhdf.c
-@@ -37,7 +37,7 @@
-  */
- #undef START_IN_KERNEL_MODE
+diff --git a/drivers/thermal/gov_bang_bang.c b/drivers/thermal/gov_bang_bang.c
+index 51951967d67f..952c84ba2710 100644
+--- a/drivers/thermal/gov_bang_bang.c
++++ b/drivers/thermal/gov_bang_bang.c
+@@ -118,6 +118,19 @@ static void bang_bang_update_tz(struct thermal_zone_device *tz,
+ 	 */
+ 	if (reason == THERMAL_TZ_BIND_CDEV || reason == THERMAL_TZ_RESUME)
+ 		tz->governor_data = NULL;
++
++	/* Cooling state may have changed while the zone was disabled. */
++	if (reason == THERMAL_DEVICE_UP) {
++		const struct thermal_trip_desc *td;
++		struct thermal_instance *instance;
++
++		for_each_trip_desc(tz, td) {
++			list_for_each_entry(instance, &td->thermal_instances, trip_node)
++				instance->initialized = false;
++		}
++
++		tz->governor_data = NULL;
++	}
+ }
  
--#define DRV_VER "1.0.2"
-+#define DRV_VER "1.0.3"
+ static struct thermal_governor thermal_gov_bang_bang = {
+diff --git a/drivers/thermal/thermal_core.c b/drivers/thermal/thermal_core.c
+index e8d4da0aeac3..f83f9dfdcd83 100644
+--- a/drivers/thermal/thermal_core.c
++++ b/drivers/thermal/thermal_core.c
+@@ -613,6 +613,9 @@ static int thermal_zone_device_set_mode(struct thermal_zone_device *tz,
+ 	if (ret)
+ 		return ret;
  
- /*
-  * According to the Atom N270 datasheet,
-@@ -728,18 +728,19 @@ MODULE_AUTHOR("Peter Kaestle");
- MODULE_DESCRIPTION("Aspire One temperature and fan driver");
- MODULE_ALIAS("dmi:*:*Acer*:pnAOA*:");
- MODULE_ALIAS("dmi:*:*Acer*:pnAO751h*:");
-+MODULE_ALIAS("dmi:*:*Acer*:pnLT-10Q:*");
- MODULE_ALIAS("dmi:*:*Acer*:pnAspire*1410*:");
- MODULE_ALIAS("dmi:*:*Acer*:pnAspire*1810*:");
--MODULE_ALIAS("dmi:*:*Acer*:pnAspire*5755G:");
--MODULE_ALIAS("dmi:*:*Acer*:pnAspire*1825PTZ:");
-+MODULE_ALIAS("dmi:*:*Acer*:pnAspire*5755G:*");
-+MODULE_ALIAS("dmi:*:*Acer*:pnAspire*1825PTZ:*");
- MODULE_ALIAS("dmi:*:*Acer*:pnAO521*:");
- MODULE_ALIAS("dmi:*:*Acer*:pnAO531*:");
--MODULE_ALIAS("dmi:*:*Acer*:pnAspire*5739G:");
--MODULE_ALIAS("dmi:*:*Acer*:pnAspire*One*753:");
--MODULE_ALIAS("dmi:*:*Acer*:pnAspire*5315:");
--MODULE_ALIAS("dmi:*:*Acer*:TravelMate*7730G:");
--MODULE_ALIAS("dmi:*:*Acer*:pnAspire*7551:");
--MODULE_ALIAS("dmi:*:*Acer*:TM8573T:");
-+MODULE_ALIAS("dmi:*:*Acer*:pnAspire*5739G:*");
-+MODULE_ALIAS("dmi:*:*Acer*:pnAspire*One*753:*");
-+MODULE_ALIAS("dmi:*:*Acer*:pnAspire*5315:*");
-+MODULE_ALIAS("dmi:*:*Acer*:pnTravelMate*7730G:*");
-+MODULE_ALIAS("dmi:*:*Acer*:pnAspire*7551:*");
-+MODULE_ALIAS("dmi:*:*Acer*:pnTM8573T:*");
- MODULE_ALIAS("dmi:*:*Gateway*:pnAOA*:");
- MODULE_ALIAS("dmi:*:*Gateway*:pnLT31*:");
- MODULE_ALIAS("dmi:*:*Packard*Bell*:pnAOA*:");
++	if (mode == THERMAL_DEVICE_ENABLED)
++		thermal_governor_update_tz(tz, THERMAL_DEVICE_UP);
++
+ 	__thermal_zone_device_update(tz, THERMAL_EVENT_UNSPECIFIED);
+ 
+ 	if (mode == THERMAL_DEVICE_ENABLED)
