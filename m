@@ -1,76 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430667;
-	b=Hv15CLN5P+DIPGjSLKCvnG3GXis4ma8ZSU11idlR9qZn9BazF839buYdWQXej/kByRc/
-	 FI4AbQjxMd9FvqLICevHkGmp4tKrMl2fWECOl74D+iqv/QPHMd1soE1fGFw69W8So+0W/
-	 OlXs2KNwamuaMOdx6vrJv8ch+UfUiiEe0xVbmSCkXh1RXfLFvyqA4A7pE59f92ADR/nJ5
-	 wEzaRBg5IblRzQ0BQR5qO0zidv80CsTtt5ZqIYoYSOfieq+kweL/jBdHGgDBbAjqcu/Bn
-	 s2Q7Ptq2HdHR2304tlbZEX8wizl9nj1h1GHMWwxFtgjskrS1h+wGGTRcn3xhWgLb79w==
+	t=1797430676;
+	b=R2tBptFRRPHPXuPj7vucOAqeOsdt7nFuY2cMP5SMVRb2lUyn/iROYg+FNbFG182ScsOI
+	 yd3CEJ3GNTSqjJGUjat/+YGq+V/Nieb6bKTrimReCafAJBhlzhB3+tSPQHTzk/xN+ZMpf
+	 ErTdWEj56SPO7yVKTFjECFsX3337MyiAB1iCnfrbmyEl7OvOlpEMPsdcctmVAC++j1o/+
+	 yx2xRfDeXARWbexBUXmax+z5oTGnCVTP2uV+ZsSHQrILo/LRe4dNTnMAr9gqUdO5wse5f
+	 y0XnZ+ZYH6mrJWGPznZ/F0TFvtDuWhx7vg00BoYGnkWnpeEGsJZlFGTpOK6l7ReFekw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430676;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=cgBtN1Fx6wIbCFd72owocMGTQjJok1AuJ0J84Ahae3U=;
-	b=ql64IxfoY4VXWloe1+Py3uQql9PIvUbE/PNGoH8nHksZT8xb5cRkikUc53m3f9VzUJnz
-	 arw2NktcJG7fT5bN+jM3OyNGDt790CvHEmiyHifrnsFU7n8TT7cWxvS9A5Blbs4rXrgO9
-	 kSrMFtna3hHbLs91P9zYGxxnMmKrr1LGvngODWwEhuYSqDvB02B/BvrI0OxZEF2nD/elo
-	 c/UXfeWogkxcXmeWy8JljQhgzt+xVhpXMfmjd9O/xw5P0HHvHoHSMG8dhHJJe1l1DSmhH
-	 38yC1Mp7cwAVdzLkEDcGx3ydT+XF3Jrp6ffGSFABmI1FfyxMIiLycw6H7iGHD3X2z0A==
+	bh=yjiuzXCyMFWIGyM7KviOBRTFx2UX+WcmJ+T3KdlGwxA=;
+	b=tcfP+tYGe7EzB5E7ficgfcd3ei23G6EU2xezqafn3S+esMKYTulj3epkqX0o6d0qIpl/
+	 GhChxDO9vNJ9Z4hMiO2IWN1oPfqPNHDe7cShjgzlC+VDEwJh2LusgxVr8PzRWnCkAndFr
+	 BoHe7woS30aUwoD3waBMC5LpY5iuvqIgID5W537TcFZGswnJUr7Ca2p7XmzVjenjuFoJr
+	 6OoxCp2aZ+80GN/QeQzmS029MuMzrQb84gHY4N3rOQm6WcCqX1n3WfkCNnHxQv6mB+PQE
+	 Efz9LF4WS5o8iI7k+ESw8vY1WtwF8JX8/hsv3gSSL+F34MGjlYxauLjPoEY1ioqvPrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="OVDP/5vO";
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YJH8Rh1c;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D020606A320
-	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 14:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D020606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD00606A33A;
+	Wed, 16 Dec 2026 14:17:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FD00606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OVDP/5vO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YJH8Rh1c
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797430668; x=1828966668;
+  t=1797430676; x=1828966676;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=cgBtN1Fx6wIbCFd72owocMGTQjJok1AuJ0J84Ahae3U=;
-  b=OVDP/5vORQTGL1PKUE+DgURmvIYeu2n/0pM4EEG52dxfpAbASSbfOoUv
-   n+zGLmsfGXNCyL23yrFD0EK5yL1mz/SWSIfuDUUNcmx4h+vJNTdJvgb3c
-   c06JxQWRegCrCLbUvzuPNglb1sknWSsee41q3dMPkoOET+5W9PgzH1EDh
-   Bo4+yiNdJSGud6I0hzC+eMz8JKHLkrEqzkh1sxnaH5S1lX9Mr/Iof3YCy
-   ryNSFswxTF35qcRGuF28aq2epyVO42LPkfSXv9pHbOtCQ5mbxScBcHQwU
-   xIWOMXKxcnEu2DFa45kHUcnHb2XEuLM80y/DLAIQhlHg4lD0fAP5LQccp
-   A==;
-X-CSE-ConnectionGUID: f9WDa3NYSmu2ce0o5AV/dw==
-X-CSE-MsgGUID: 2JHZrVsKRyyXoOYiZILKzw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6559611"
+  bh=yjiuzXCyMFWIGyM7KviOBRTFx2UX+WcmJ+T3KdlGwxA=;
+  b=YJH8Rh1cCYTbck8fbiJSA0oD/gKhjFvNGI1JG7JFkb/pz9/eM6gOENfN
+   e/dOK7UN4RBrgAPYSWm+V/qo+SBTMc/2Y+7tnI+JoncaHsjyHBSbvYpUX
+   dqt+JvLRSom18qubE6Lqfuc+VfQQaAGV/pEP0qDiiPpdbRdBmKdK3LuOP
+   unqkn2/dsmE+o/fBcN81/2aDFNJHuSuhHGnRST4xd5GzS2tmE1M+89icF
+   uJxxWAdoduMhDkJ3hH55WwVC5QnoWObKBcpanB+yrkYHo0uSb4dzYyPtD
+   4B6m8aw07U53ubHyARvHWeONtYlvxXp6Oz8H/HXhWQ/ORSy7ZHC/dgNb0
+   Q==;
+X-CSE-ConnectionGUID: ZfMMO4oUSBaQUzw/AZaN5Q==
+X-CSE-MsgGUID: RG1LoTXlSE+ANYn2QiW4OA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6380042"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6559611"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:17:47 -0800
-X-CSE-ConnectionGUID: Iiy6aAKzTFy76gakRvr+lg==
-X-CSE-MsgGUID: HeYhniYbQ6q98hwCG0azHA==
+   d="scan'208";a="6380042"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:17:55 -0800
+X-CSE-ConnectionGUID: kjB6BWneTuutNUKJnY28DA==
+X-CSE-MsgGUID: 9uORKZrmRtW6qW1LuvaiIg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17603106"
+   d="scan'208";a="17121029"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:17:44 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:17:51 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Alex Hung <alexhung@gmail.com>, Hans de Goede <hansg@kernel.org>, 
- Mateus Seiboth <mateusseiboth@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org
-In-Reply-To: <20261215170502.1546579-1-mateusseiboth@gmail.com>
-References: <20261215170502.1546579-1-mateusseiboth@gmail.com>
-Subject: Re: [PATCH] platform/x86: intel-hid: Enable 5-button array on
- Huawei MateBook HZ-W19
-Message-Id: <179743065248.6729.2411018821537488747.b4-ty@b4>
-Date: Wed, 16 Dec 2026 16:17:32 +0200
+To: Hans de Goede <hansg@kernel.org>, 
+ Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
+ Ahmed Yaseen <yaseen@ghoul.dev>
+Cc: Mario Limonciello <mario.limonciello@amd.com>, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ kernel@lists.opengamingcollective.org, 
+ asusctl@lists.opengamingcollective.org
+In-Reply-To: <20261216-asus-armoury-grouped-notify-v2-0-ac455582615f@ghoul.dev>
+References: <20261216-asus-armoury-grouped-notify-v2-0-ac455582615f@ghoul.dev>
+Subject: Re: [PATCH v2 0/2] platform/x86: asus-armoury: fix notifications
+ for grouped attributes
+Message-Id: <179743066625.6729.6871722727356555979.b4-ty@b4>
+Date: Wed, 16 Dec 2026 16:17:46 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,17 +89,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Tue, 15 Dec 2026 13:05:02 -0400, Mateus Seiboth wrote:
+On Wed, 16 Dec 2026 05:19:25 +0000, Ahmed Yaseen wrote:
 
-> The volume rocker of the Huawei MateBook (2016, HZ-W19, Core m5-6Y54)
-> is wired to the Intel HID 5-button array, but intel-hid does not create
-> that input device by default, so pressing the rocker produces no events
-> on any input device.
+> Both fixes are the same mistake: the code identifies an attribute by
+> attr->attr.name, but callers always pass a current_value attribute, and
+> that name is always "current_value". sysfs_notify() therefore resolves
+> nothing, and asus_bios_requires_reboot() never matches.
 > 
-> Loading intel-hid with enable_5_button_array=Y creates the "Intel HID 5
-> button array" device and the rocker reports KEY_VOLUMEUP and
-> KEY_VOLUMEDOWN, with the keyboard, the touchpad and the other hotkeys
-> unaffected.
+> Patch 1 threads the group name down to the notify calls; patch 2 uses
+> it for the reboot check, so it needs patch 1.
 > 
 > [...]
 
@@ -109,8 +112,10 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/1] platform/x86: intel-hid: Enable 5-button array on Huawei MateBook HZ-W19
-      commit: fdd40df813cead043f6a0f243537c0ccd8eadc6a
+[1/2] platform/x86: asus-armoury: fix sysfs_notify() of grouped attributes
+      commit: 5d20da4add8fffc18966ee1337580b648bfab728
+[2/2] platform/x86: asus-armoury: fix pending_reboot for grouped attributes
+      commit: 9b8d100a461c51be940bc47bd36dd7febf4731c2
 
 --
  i.
