@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.124.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398392;
-	b=AJ+UdUE5Ei9YRTrmRbWBJo2A4wLYfUJE7jb4ShByIC2iUeRj8Ossm4iizhWBRvJWAdqW
-	 vLXUA6eSC0Bed2YzB6Oyd94NRdhcdtEVWm7yKu6eM4KYWNSXZFB4ibmwuiFrCyzKqIlyc
-	 pQMWG9t8Ao5eX7K3aG+RGQuN7yJ/YgaQ90xezOT8j/6w0i465DIzmEj3foT7Z0t/wJcCV
-	 PrIJrZj1K4h/ZQ+ShlZEWtFG8UG2m8KrMfAkrs1ETQg4iMoMEQDQNRwnhnxDI9DLl0uRZ
-	 cH+6BZVabLC6isoIHcHq+9ut5aFFJoDeNH4HMSafF6BmH2Fn45hldpaZlwneTZDLqKw==
+	t=1797399070;
+	b=FhV+86BZzWLu8/5i0kqM4cYMa9LAXKBKQEpbvEg3YDUSbKum+fVnivT1I7EzPBH1UHhU
+	 VhNt8MNBbq27kc734FZhvgtHGQp4oP2ImGu7L5oKKvQTKc5gWXhdsgxwfqgst0XodlEkJ
+	 LSRSbUEgyU1J0UkM/bANU55jGqZDpJszqDqHKrIdKeQMbKMGyCrUzu6CqsSEYl8fw29o7
+	 R2rWdzggKtmx1XXnEh8sjFfQmrj2/E7AM6jD/xJ1KagveicU9aFimubhKvQdCqeaxUG5o
+	 HwGMJCQgUngkhGYPwBPM21xNB+L/EYnjbqXTPeEEltoik+LCOzkXFDaisAY/L5yghrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398392;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8mzPsMDlrR6TEzkJYGeEXcIEMDjBJdrgSBX7qt2GRJA=;
-	b=Eld+jp/3FaJA78dtiyu94lGg6qvwh1m+a2DCCFIefkEQOlWlFcxpHdTxNMkD94O70HCw
-	 kw8YN2L9htUXNVVg/iciHHoKHTBL6JeXqo8FdjGPUn0DN7+JegHoaIAxLRRflH7j+RmOd
-	 DRKEjuYJRZ+xRevTQmwcrsY1HhZn7TOEMJHRv9JWPGYVb8SCtUF1vNZyXr9/1+iOmzw8f
-	 zRMBB8pnPDj+hfQaXHVrPc3OBPOaAgob93FkZPBqSknm68WWtUYH6MOtysurVT4b3iLvL
-	 DxJVDaDbeEzcpXFN/m1FY1G6Lrlg+8ZDR6Km82cNRRsOagXmTK2IMaQ3dHrnIRHdxZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399070;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wI4d9AKqv6ka8a+DZ5Zlo1knHZplCNllnS5NLANi0KE=;
+	b=1GXuuH1O1cBWg/sWhvy2pC7Dw8wwEe2rZzgLPsLHlzxN5h9hm3CdmLJGxAIE/vuV+XCr
+	 gsIrXFIrxxCwbee+zQzgn/psLFVfaSu/yBYd8BcnEeQg2csCIpbCCJegDbaKb3vHchgcX
+	 z0A+cczdDacB32KnOlWeW6DJTfjJFAPq5hCRfAYCF1ZXA57xkiNWfecnHR0wB/G6cvRHN
+	 gV3ES647AEpIgmxha8FvhlojtFgLEY3wqDZibAk8mzDYcEhtUwMNgstEmkYLPI3aiHpAo
+	 rXocUKShGK5gZ/f05Hwmy44r2i5zxe25GHZRYJguP7JKLkMC72wu6+8sPY5K61apRlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ghoul.dev;
-	spf=pass smtp.mailfrom=ghoul.dev;
-	dkim=pass header.d=ghoul.dev header.i=@ghoul.dev header.a=rsa-sha256 header.s=protonmail2 header.b=KiH+EhEH;
-	arc=none smtp.remote-ip=79.135.106.24
-Received: from mail-10624.protonmail.ch (mail-10624.protonmail.ch [79.135.106.24])
+	dmarc=none header.from=mfthesun.ru;
+	spf=pass smtp.mailfrom=mfthesun.ru;
+	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b="iq/ZIWfF";
+	arc=none smtp.remote-ip=51.250.124.100
+Received: from forward104a.mail.yandex.net (forward104a.mail.yandex.net [51.250.124.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5828A606A321
-	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 05:19:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5828A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ghoul.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ghoul.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E9A606A31D;
+	Wed, 16 Dec 2026 05:31:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0E9A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ghoul.dev header.i=@ghoul.dev header.a=rsa-sha256 header.s=protonmail2 header.b=KiH+EhEH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ghoul.dev;
-	s=protonmail2; t=1797398390; x=1797657590;
-	bh=8mzPsMDlrR6TEzkJYGeEXcIEMDjBJdrgSBX7qt2GRJA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=KiH+EhEHIDWcujoyXvAaXoscT6H/7Te44roacvvY+AVagCl3x/K58foblFlysnYbY
-	 6hZaVB5nsSJmqDoRSS6AtwFF7sgTtg17FzOBKhYg4DOeZCUSzXB9KhEkV4w1ezmZ03
-	 N+AvrejXd+Q74UyTXL7X5uhb6TQ82Wl+Otso25AoQxk9QPsJK7TBYl0ttwzWxkoXYF
-	 /RgRIej1Mq6m1qFBfg457ZUo6AT15pfiTfiu0vGpaZiGGixr9dosjvu/CbOpwwM90H
-	 YZUPtDWL/XJ3893j3ObnYCUo/Euo+x7aCWri/jDGtyRXS8DRqfhO8Pwp5sUhoXu4Lm
-	 gAPVPSaAFwrkg==
-Date: Wed, 16 Dec 2026 05:19:43 +0000
-To: =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Hans de Goede <hansg@kernel.org>, Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>
-From: Ahmed Yaseen <yaseen@ghoul.dev>
-Cc: Mario Limonciello <mario.limonciello@amd.com>, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, kernel@lists.opengamingcollective.org, asusctl@lists.opengamingcollective.org, Ahmed Yaseen <yaseen@ghoul.dev>
-Subject: [PATCH v2 2/2] platform/x86: asus-armoury: fix pending_reboot for grouped attributes
-Message-ID: <20261216-asus-armoury-grouped-notify-v2-2-ac455582615f@ghoul.dev>
-In-Reply-To: <20261216-asus-armoury-grouped-notify-v2-0-ac455582615f@ghoul.dev>
-References: <20261216-asus-armoury-grouped-notify-v2-0-ac455582615f@ghoul.dev>
-Feedback-ID: 177610485:user:proton
-X-Pm-Message-ID: e5c70003faa21e2a875043215b2e2198d64c8d81
+	dkim=pass (1024-bit key, unprotected) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=iq/ZIWfF
+Received: from mail-nwsmtp-smtp-production-main-67 (mail-nwsmtp-smtp-production-main-67.yp-c.yandex.net)
+	by forward104a.mail.yandex.net (postfix) with ESMTPS id 024D6100490;
+	Wed, 16 Dec 2026 08:30:58 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-67 with ESMTPSA id rURVqeNd4Cg0-jd4S4lDC;
+	Wed, 16 Dec 2026 08:30:57 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
+	t=1797399057; bh=wI4d9AKqv6ka8a+DZ5Zlo1knHZplCNllnS5NLANi0KE=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=iq/ZIWfF5G7unRjsUl88DujwaV9Lljv9R4ujwNJ6t2sg9vf5WiIcG8Lk/DcBDFpZ2
+	 qLMTlWO9DdXV/9+hGGx2aQNcNbjQhP8wCbBQClzdAESXJLct0G/t3kNzTnXoKLHZmW
+	 lfxWrgWX2VAR1UO+X4w9XyXe+4Czv8iB9ODpPvFE=
+Authentication-Results: mail-nwsmtp-smtp-production-main-67; dkim=pass header.i=@mfthesun.ru
+From: Denis Yakovlev <denis@mfthesun.ru>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Nikita Dubrovskih <testname142@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v9 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
+Date: Wed, 16 Dec 2026 08:30:48 +0300
+Message-ID: <20261216053053.22756-1-denis@mfthesun.ru>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -64,58 +70,83 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-asus_bios_requires_reboot() matches attr->attr.name against
-"gpu_mux_mode" and "panel_hd_mode", but callers hand it a current_value
-attribute, and that name is always "current_value". The match never
-hits, so panel_hd_mode never sets pending_reboot or emits the
-KOBJ_CHANGE uevent. gpu_mux_mode gets away with it because its
-hand-written store signals the event itself.
+From: Denis Yakovlev <mfthesun@vivaldi.net>
 
-Match on the group name instead, which armoury_attr_uint_store() now
-has at hand.
+This series adds support for the HONOR MagicBook Pro 16 (2024, DRA-XX)
+WMI/ACPI features in huawei-wmi and honor-fmi:
 
-Fixes: f99eb098090e ("platform/x86: asus-armoury: move existing tunings to =
-asus-armoury module")
-Signed-off-by: Ahmed Yaseen <yaseen@ghoul.dev>
----
- drivers/platform/asus/asus-armoury.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+1. Reorder probe and error cleanup without changing existing behavior.
+2. Map EC touchpad toggle events (0x283 / 0x2a3) to KEY_TOUCHPAD_ON
+   and KEY_TOUCHPAD_OFF.
+3. Register the platform::kbd_backlight LED class device (\GKBM/\SKBM)
+   with hardware-change notifications (0x2b1-0x2b4) and the stop_timeout
+   sysfs attribute (\GKBT/\SKBT) with ABI documentation.
+4. Map Fn+R refresh-rate toggle event (0x2a7) to KEY_REFRESH_RATE_TOGGLE.
+5. Add DRA-XX to the existing drivers/hwmon/honor-fmi.c driver, using
+   the direct ACPI \GFNS interface shared with FMI-XX.
 
-diff --git a/drivers/platform/asus/asus-armoury.c b/drivers/platform/asus/a=
-sus-armoury.c
-index a4a63bf70338..4bb19dcfe71b 100644
---- a/drivers/platform/asus/asus-armoury.c
-+++ b/drivers/platform/asus/asus-armoury.c
-@@ -124,10 +124,10 @@ static ssize_t pending_reboot_show(struct kobject *ko=
-bj, struct kobj_attribute *
-=20
- static struct kobj_attribute pending_reboot =3D __ATTR_RO(pending_reboot);
-=20
--static bool asus_bios_requires_reboot(struct kobj_attribute *attr)
-+static bool asus_bios_requires_reboot(const char *fsname)
- {
--=09return !strcmp(attr->attr.name, "gpu_mux_mode") ||
--=09       !strcmp(attr->attr.name, "panel_hd_mode");
-+=09return !strcmp(fsname, "gpu_mux_mode") ||
-+=09       !strcmp(fsname, "panel_hd_mode");
- }
-=20
- /**
-@@ -311,7 +311,7 @@ ssize_t armoury_attr_uint_store(struct kobject *kobj, s=
-truct kobj_attribute *att
- =09=09*store_value =3D value;
- =09sysfs_notify(kobj, fsname, attr->attr.name);
-=20
--=09if (asus_bios_requires_reboot(attr))
-+=09if (asus_bios_requires_reboot(fsname))
- =09=09asus_set_reboot_and_signal_event();
-=20
- =09return count;
+Changes in v9:
+- Split probe/error-cleanup rearrangement into a separate prep patch.
+- Name the keyboard event range and the raw value/argument offsets.
+- Use get_unaligned_le16()/put_unaligned_le16() for timeout values.
+- Replace the custom timeout parser with sscanf(), preserve strict
+  trailing-input validation and reject the unreachable day suffix.
+- Add the required includes, remove unnecessary initializations and use
+  longer brightness variable names.
+- Set LED_RETAIN_AT_SHUTDOWN on platform::kbd_backlight so shutdown/unbind
+  leaves the EC backlight state untouched.
 
---=20
-2.56.1
+Changes in v8:
+- Drop LED_CORE_SUSPENDRESUME and leave the keyboard EC state untouched
+  during suspend/resume. Testing showed that the firmware itself preserves
+  HIGH, OFF and the raw AUTO mode across s2idle.
 
+Changes in v7:
+- Let LED core manage suspend/resume through LED_CORE_SUSPENDRESUME.
+- Do not touch led_access or cached brightness from the WMI notification
+  handler.
+
+Changes in v6:
+- Use the public led_classdev_suspend() and led_classdev_resume() helpers
+  instead of direct workqueue access.
+- Preserve the raw EC mode through the LED brightness callback.
+
+Changes in v5:
+- Add DRA-XX to Documentation/hwmon/honor-fmi.rst.
+- Add Nikita Dubrovskih, the honor-fmi maintainer, to Cc.
+- Replace the malformed standalone Webmail messages with a complete series
+  sent using git send-email.
+
+Changes in v4:
+- Move GFNS fan support to the existing drivers/hwmon/honor-fmi.c and
+  preserve the honor_fmi chip name, avoiding a competing hwmon ABI.
+
+The platform_profile patch remains separate from this series in favor of
+Fuwei Xie's v5 implementation, which has been tested on DRA-XX.
+
+The v9 series has been compile-tested against pdx86/for-next. The timeout
+parser passed 20 valid/invalid test cases. The unchanged PM behavior was
+previously tested on DRA-XX with HIGH, OFF and raw AUTO across s2idle.
+
+Link: https://lore.kernel.org/all/20261212190600.370177-1-denis@mfthesun.ru/
+
+Denis Yakovlev (5):
+  platform/x86: huawei-wmi: reorder probe and error cleanup
+  platform/x86: huawei-wmi: add touchpad toggle keys
+  platform/x86: huawei-wmi: add keyboard backlight LED and timeout
+  platform/x86: huawei-wmi: add refresh rate toggle key
+  hwmon: honor-fmi: add DRA-XX fan support
+
+ .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
+ Documentation/hwmon/honor-fmi.rst             |   3 +-
+ drivers/hwmon/Kconfig                         |   4 +-
+ drivers/hwmon/honor-fmi.c                     |  10 +-
+ drivers/platform/x86/huawei-wmi.c             | 277 +++++++++++++++++-
+ 5 files changed, 293 insertions(+), 13 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+
+-- 
+2.53.0
 
