@@ -1,95 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446813;
-	b=vb/mZDJkeIEZxSjNo07dFZfJw6rgP06c7a8rmqaWePZap6SCzHW6J1/3xDR5By7L0wYr
-	 1m0LpYoPBerZqBZfCMkbR3ppucGAmjni2qvgQmm6IIFoX8j3uJmE7U4QwIldVGavYba84
-	 lmjk+V/QiGx5ZrHt0mrzqvq5XQiRBYlYDJ33UHFeR6KoxuEGoTcgpXrpv51ibdsRVwlq0
-	 l0d4wlbHCeklahxMPSPwuovOjqUH+3UOroHIRVmDzrb4Bfr9znvMFO+yArPCg54MPX4fs
-	 p2gxVQRBrwbvSEVR6C2VMUsPIJIpHm5P57tb7FqKyzlsjappAoPOgC7P7t3lAo0ZE7w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446813;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UDtAbFrMJZzA9r3R31rwc21TRPejyPjaqq1b07Ct4tg=;
-	b=L0tF9hT90TlY6P+t/cxfh7FzEFik/mNdCeHxyXmUqo3yXBQIikO3vePtpOrB7VIXwSW8
-	 qt4iK+g9xRtKTxXYaZJuZKMzT7U6mvXn1hyI4PNzmiemnL5AWqyN46DfZBzQ61XJ1WZ4+
-	 YWS4JJO0ZlQ6cHQvrCLOY8+loTkfJGd0AhtlZSG3Ex6wJczxm9SX0ljgB8lilt0ukyZ+T
-	 LzepyhhLGEIbqM2qpJ4HuIHxm5D11mmVz+eqygMF1eaakr9z/CoqZqYQXZ/S0ISRvVaha
-	 MjXbIsDHBm9oa2sxVP2kAbxZLY4st2+9qQ+ZuHmM3Vv9Bz9ELCVSYA0g+unTv/npkOA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MfdDHOrx;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797449316;
+	b=GWPEMFoi8GwSEMeysYyyCpPfqVMiPXnlKTZfirHkU8kki8i+H6HPPxJ5BqQyWVnWmVuM
+	 kKz+8Af58+S0no3QAjE2AxR/rAjNuVfYrxIdmV4DHrPizelyWTdjr1/xBCdnX9rZoKZCD
+	 7nkuzStUOrHJthrEjNOPlIZfMvH/IpsjzX500BPPGhXoegkvILlD8Q4J/sRKQkc5D/EY8
+	 2821xiGh0XCgDdH34KD4d0p2XtpmmW6SCvBg82DMykmSR7CxO5I3bt+MCz3VRBj6PNClM
+	 /YBngV1NWMcSIap6Mr1eYAwYeBwyKs+Sk/lP828Ly9p+17P2H0CKx8S96/4JX4L1jhQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449316;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=A5D+VpoexA4sN33lO+haPH8YpruV5wA2dXMB09WjbY4=;
+	b=fTW209v2Z4nzs1WwK9P/53jbnLJEmeGu/OUGd+E36FDCPJbN0kfyaPWWw5qeFslvZAYl
+	 KyOrdougawI8AJbP4b+mpaNO9B/tuzsU30QnakBkGtdYy8W7wxcp6pAt5vaR+C8eBsrtz
+	 9iBIG7+SLQ1IX4d1UAylKUsWgWRClzb73lSdY3hEIrFTSM03Y+y27Ex0ahaL2ymmzebP2
+	 l5CpvKgh/A70WYJE5sd+f4qemOUE+GJRs0rdWu8WCX6B/xzGg9d3TYXXHTEBZy61NrY6c
+	 QA/9UikQsmg11IOFKbJZdSevhZBk445e9+XFZWOBRGcvPT+BvbEDIz0P4zUoMrhjgSw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=AV4JZcjk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75612606A326
-	for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 18:46:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75612606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7719606A321;
+	Wed, 16 Dec 2026 19:28:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7719606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MfdDHOrx
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so16846935e9.3
-        for <platform-driver-x86@vger.kernel.org>; Wed, 16 Dec 2026 10:46:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797446811; x=1798051611; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UDtAbFrMJZzA9r3R31rwc21TRPejyPjaqq1b07Ct4tg=;
-        b=MfdDHOrxn+p4aXHAHaU78HFSu9nuD0ZhLdVUYKQUgFfoK1Ak1GaiMf+jeQZdjxrPti
-         LWJQmKnQANzrO8MrNR9jkgujopYt8UTucRPDoLzgt8L1+i7KcJ3htGF0zSMa4daGG9hy
-         9hPVAwwxkUlOtBFqPqQJTk29Atirl0Qkdk+UuG3NutN3XbEeYSmk30fPF4IltPPGoqli
-         L0O6H/ex6tkWUhuI8K+Av8SopgbKRhzaVhXoBkC5Mr3zveTKIpg/Wgj81GOqxVVA07mb
-         5IfdirfxIAlDxk561WJdNkTUVYNKydsJn3+ddYQZc/iJbmdCt35ve39TNtZ8pLibdPI0
-         chHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797446811; x=1798051611;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UDtAbFrMJZzA9r3R31rwc21TRPejyPjaqq1b07Ct4tg=;
-        b=uLiY0bUMNni4H2C5jFFau9/N3ospq2gvQvXyTgknnmqBGTh0HgPb+Blzd6/+AwSEod
-         jp/vYPN3EVQ9IhD9kkkDj6jCymcbwhG7iKODm6E5PG9PG1Sb76o1hsuVfMtqkBbRLgQg
-         Cs1aJM0dUT8+byo0VWGlxGw8/hqzzsgAiC1Xblpo0W2RMA1YtYfe0Yrqt8Q/G9RsHF6E
-         gJjbUooMg3MLA1e3zDogedke7JtZHpYLr9n/jXeh1szrAyCEmKxEZpLhQfCiKw/DEv2N
-         NdKq07aJp9taUK/ZBSE1AamGV+OWJvCgSHG2o4UHPPt8js6ritPkx66/X/zjh4o95ElG
-         mwFQ==
-X-Gm-Message-State: AB4q+uFhC6jfJYLOEFXzhkfxtbgnsqjF7Zuboyrmwgg5PHKp/YMGcxjw
-	0SRRqCshjxopagwubq15BdOPfOdcfLV2c5m7O7EyvmGP+4TiOZShXmOEq9WPhip0xd4=
-X-Gm-Gg: AZFdTZeaWppIU9ifqA5Gyu1GGep6rZ9QQCmZhbT9DwHO9qdLscTgIAseSCpffCXHGfv
-	HxuS1doromw7u2S5BJMufiN7Uj6tyVZBzgoXfFuS9i7bibrwokNlGI1SgpzQA7sD7btdS4Jl6kb
-	7a1zM+4zql44fl6kgEZ1KIKcpdaPF8xoNVxe/N0R8QLXB4WGpd+CdL9jeGQJcGoCBDQ2bLYlfMm
-	8CtQjjqNodGQDIuu4JChH8GJEiaEhDFRM3f5hWZjPd12mX6jeARX+QpjUk/71Vjsx0WP/+gr4vA
-	REl+TZ5qetvHk8ZqKCNtQNbbKViX5Z9Roy9zLejq+ORAyohheiTZuzWZ3v2ynBJ0k+nDh4XIP7F
-	EKAFQaWH22ktrvut1c+c/Yv+2bSM0uCwSJLWAf9lx/J8v6ToqFFGGzQNutbEwRgjr7+nVrfQNEk
-	jqQ0PSjhXEYVQfscBcL//kMtg8otiflr81w2i6YoitxkkDNMfB64eRYr3rfu0RIkCZG5UgYaiKa
-	5nhhfe7i3H1AY/8TwsNSc9Ie+rZPgryfVqutQ53XaSCNYKoJqyelbZoEOpzptCNv55bk/x9ucNl
-	nTTbiU9+c5SpMWsczNgUYweT/uKhY10HOSq4vTudUhSG1dTjl8S0S3tvrcNQ50Jpi+3M+1I7K1k
-	pwKP136TJM9dcTjza6dftpg2INoDgV7pdAXf+7Z3qHpvd+Cs=
-X-Received: by 2002:a05:600c:64c7:b0:4bd:8348:62ab with SMTP id 5b1f17b1804b1-4bd936c0edfmr56774175e9.34.1797446810948;
-        Wed, 16 Dec 2026 10:46:50 -0800 (PST)
-Received: from bazzite.cable.virginm.net (cpc158825-hari22-2-0-cust258.20-2.cable.virginm.net. [86.18.133.3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm231966415e9.15.2026.12.16.10.46.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:46:50 -0800 (PST)
-From: David Melikidze <mezigore@gmail.com>
-To: Alex Hung <alexhung@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] platform/x86: intel-hid: Report power button taps on Acer Predator Atlas 8
-Date: Wed, 16 Dec 2026 18:46:33 +0000
-Message-ID: <20261216184633.81278-2-mezigore@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216184633.81278-1-mezigore@gmail.com>
-References: <20261216184633.81278-1-mezigore@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=AV4JZcjk
+ARC-Seal: i=1; a=rsa-sha256; t=1797449286; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=QXdDcwlqIYagar4QLI1fiBcIGTkeFlHeXDufCqNSm3PBAwp7R0GB+iALZqxYWb4H745xN0e102S8fBknVrgUWIw5XJybO555oefi+DwcAgJZXmd5q7fqfqXkHjxrL3Fx0MrbYj4dID90xGdxW3b3/gYdG2xZhzyh0sUhgh/9p3A=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797449286; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=A5D+VpoexA4sN33lO+haPH8YpruV5wA2dXMB09WjbY4=; 
+	b=EE/+2W7evpCzoK/JZaiL2AIAsciJ5WSM0SoSZJbKa5QL2Rr0eweMKBDgN7/5eRGQRQ7cZ0cumXUxKOFTrW3tOMzZoYjWVImbX+gkttXkoTs8iPoHEUOWxsubQzrIpYqVWIM7JaWzkL6KWS/xlWWmucDrUClsPbKEX0Cq9nrJB+8=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=AV4JZcjkcSwbuDDRVcmy4V6KHGtvpP9pUSxPkZFg55o0xJKJMHe/w8fRgOlQkZ9RZFfGObpxqEhyt2obxRX0qlln29P1o+ajQXwuOOlS77r2z16k5DqKlcFudOEmK1N84v+sXs311sFoXHYX2ZhRCWAotggNQQVm3We3wMNlxsb4BcoOsA2x5feD3TnBJ1A4wZYE61xiZyKN82RS1+ixuNWLSSH6CSRj13jPWFGiXMcDeHJeblb57//h21AKI42FqFi/XVG12SXsS3wZbeRHN/8vx3LOT5xeDhbkVNaMerFdG+NDfZ+/8oMYvl1DXTqGKcO0sFS5vXFxCBV2cfyahQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=A5D+VpoexA4sN33lO+haPH8YpruV5wA2dXMB09WjbY4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797449285153838.3661149666247;
+	Wed, 16 Dec 2026 11:28:05 -0800 (PST)
+Message-ID: <0cc77016c10761c7c007507eaf996df4b8a6a669.camel@rong.moe>
+Subject: Re: [PATCH 0/6] platform/x86: lenovo-wmi-other: Improve fan
+ reporting and add simulated PWM control
+From: Rong Zhang <i@rong.moe>
+To: Punnay Sharma <punnaysharma805@gmail.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark"	
+ <derekjohn.clark@gmail.com>, Hans de Goede <hansg@kernel.org>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, Armin Wolf
+ <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan	
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Vladyslav Karpenko <karpenkovladyslav227@gmail.com>,
+ platform-driver-x86@vger.kernel.org, 	linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, Gabriele	 <rocchiagabriele@proton.me>, Aditya
+ Dash <mradityadash@gmail.com>, Antheas Kapenekakis <lkml@antheas.dev>
+In-Reply-To: <20261214044540.215275-1-punnaysharma805@gmail.com>
+References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
+	 <20261214044540.215275-1-punnaysharma805@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Dec 2026 03:22:58 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -99,138 +76,121 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-On the Acer Predator Atlas 8 the firmware sends no power button press
-(0xCE) when the button is only tapped, just the release (0xCF): five
-quick taps in a row gave five 0xCF and no 0xCE, and a tap while
-suspended gives a lone 0xCF too. Such a release is ignored, so a quick
-tap neither suspends nor wakes the system; the button has to be held
-for a moment instead.
+Hi Punnay,
 
-On this machine, report a release that follows no press as a tap, a
-press immediately followed by a release, and wake the system on it in
-suspend-to-idle. The release of a press that began before the system
-suspended, or of the press that woke it, is not a tap, so the system
-does not wake up or suspend again on its own. On other platforms the
-key events and wakeups stay as they are.
+Thanks for working on this.
 
-Tested on the Atlas 8 with 7.3.8 in Steam's Game Mode: three quick taps
-each suspended the system and three quick taps each woke it, after
-which it stayed awake; a 2.06 s hold still opened Steam's power menu,
-and a 0.12 s press still suspended the system when the button was let
-go. Touching the fingerprint reader in the power button without
-pressing it sent no event.
+On Mon, 2026-12-14 at 10:15 +0530, Punnay Sharma wrote:
+> Hi Rong,
+>=20
+> I'm working on read-only custom fan curve support for Legion/LOQ
+> machines. Your series overlaps with it, so I'd like your input before
+> sending mine.
+>=20
+> My series is based on review-ilpo-next (98cb5733b225). It adds
+> lenovo-wmi-fan, bound to the Fan Method GUID
+> 92549549-4BDE-4F06-AC04-CE8BF898DBAA. It only reads the curve:
+> temperatures from Fan Table Data (87FB2A6D-D802-48E7-9208-4576C5F5C8D8),
+> fan levels from Fan Method method 5 (Fan_Get_Table), and the active
+> thermal mode from GameZone method 55.
+>=20
+> The series modifies wmi-capdata.[ch], wmi-gamezone.c, wmi-helpers.[ch],
+> lenovo-wmi-gamezone.rst and lenovo-wmi-other.rst, and adds wmi-fan.c
+> and lenovo-wmi-fan.rst, along with the build and maintainer files. It
+> doesn't touch wmi-other.c.
+>=20
+> The overlap is with your patch 6/6. My driver exposes read-only
+> pwm1_auto_point*_pwm and tempN_auto_point*_temp on its own hwmon
+> device, while yours exposes pwm1 and pwm1_enable for the same fan
+> through lenovo_wmi_other.
+>=20
+> This causes three issues: the curve points and their PWM controls end
+> up on different hwmon devices; your PWM scale (0-255 mapped to
+> fanX_min..fanX_max from Fan Test Data) isn't available to my driver
+> because Fan Test Data belongs to lenovo-wmi-other's aggregate, giving
+> the same fan two PWM scales; and in your manual mode, the curve is
+> inactive but a separate driver can't see that state.
+>=20
+> Derek suggested putting curve support in lenovo-wmi-other:
+> https://lore.kernel.org/all/CAFqHKT=3Dozs1i1GwTwhh_A3DQauvn78cL8GHvJJGz+a=
+rRsZ=3D1Vg@mail.gmail.com/
+>=20
+> I chose a separate driver because the Other Mode dumps I checked
+> expose no Fan_Get_Table method (newer ones handle at most 17, 18, 19
+> and 99; on older ones, id 5 is a different function). So something
+> needs to bind the Fan Method device either way. Antheas also suggested
+> a standalone driver:
+> https://lore.kernel.org/all/CAGwozwFNanrMj4TG1LuxQmRzVXfqc-3Veridf_Xy73De=
+OO8k8g@mail.gmail.com/
+>=20
+> I see two options:
+>=20
+> (a) Keep lenovo-wmi-fan standalone, with its own hwmon device and no
+>     pwm1_enable.
 
-This patch was prepared with an LLM coding assistant (opencode with
-Claude Opus 5.5 and Claude Sonnet 5.5); I reviewed it and tested it on
-the device.
+It can't be standalone from the very beginning. Two separate drivers
+controlling the same thing are by no mean standalone. It's mandatory to
+deconflict them in this case.
 
-Signed-off-by: David Melikidze <mezigore@gmail.com>
----
-Only the Atlas 8 is listed, as it is the only machine I could test.
+OTOH, supporting pwmX_auto_point* with no pwmX[_enable] channels is very
+weird, so I believe my series should also help the driver achieve better
+semantics.
 
- drivers/platform/x86/intel/hid.c | 58 +++++++++++++++++++++++++++++---
- 1 file changed, 54 insertions(+), 4 deletions(-)
+>=20
+> (b) Expose the curve as auto points on your lenovo_wmi_other pwm1.
+>     lenovo-wmi-fan would read method 5 and pass the levels to your
+>     driver through a notifier (like the thermal-mode path) or a
+>     component. Fan Table Data would join your aggregate too.
 
-diff --git a/drivers/platform/x86/intel/hid.c b/drivers/platform/x86/intel/hid.c
-index 612a5b1de..db1e8ca2c 100644
---- a/drivers/platform/x86/intel/hid.c
-+++ b/drivers/platform/x86/intel/hid.c
-@@ -175,6 +175,21 @@ static const struct dmi_system_id button_array_table[] = {
- 	{ }
- };
- 
-+/*
-+ * On these platforms the firmware sends no power button press (0xCE) for a
-+ * short tap, only the release (0xCF).
-+ */
-+static const struct dmi_system_id power_button_tap_table[] = {
-+	{
-+		.ident = "Acer Predator Atlas 8",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Predator PA08-I51"),
-+		},
-+	},
-+	{ }
-+};
-+
- /*
-  * Some convertible use the intel-hid ACPI interface to report SW_TABLET_MODE,
-  * these need to be compared via a DMI based authorization list because some
-@@ -257,6 +272,9 @@ struct intel_hid_priv {
- 	struct input_dev *array;
- 	struct input_dev *switches;
- 	bool wakeup_mode;
-+	bool power_tap;
-+	bool power_down;
-+	bool power_woke;
- };
- 
- #define HID_EVENT_FILTER_UUID	"eeec56b3-4442-408f-a792-4edd4d758054"
-@@ -610,8 +628,22 @@ static void notify_handler(acpi_handle handle, u32 event, void *context)
- 		 * send notifies with the power button event code to this
- 		 * device object on power button actions while suspended.
- 		 */
--		if (event == 0xce)
-+		if (event == 0xce) {
-+			/* Its release (0xCF) is not a tap */
-+			priv->power_woke = true;
- 			goto wakeup;
-+		}
-+
-+		if (event == 0xcf) {
-+			/* A tap too short for the firmware to send 0xCE */
-+			bool tap = priv->power_tap && !priv->power_down &&
-+				   !priv->power_woke;
-+
-+			priv->power_down = false;
-+			priv->power_woke = false;
-+			if (tap)
-+				goto wakeup;
-+		}
- 
- 		/*
- 		 * Some devices send (duplicate) tablet-mode events when moved
-@@ -674,9 +706,24 @@ static void notify_handler(acpi_handle handle, u32 event, void *context)
- 	 * press (0xCE), so that user space can tell a long press from a short
- 	 * one.
- 	 */
--	if (priv->array && (event == 0xce || event == 0xcf)) {
--		sparse_keymap_report_event(priv->array, 0xce, event == 0xce,
--					   false);
-+	if (priv->array && event == 0xce) {
-+		priv->power_down = true;
-+		priv->power_woke = false;
-+		sparse_keymap_report_event(priv->array, 0xce, 1, false);
-+		return;
-+	}
-+
-+	if (priv->array && event == 0xcf) {
-+		if (priv->power_down) {
-+			priv->power_down = false;
-+			sparse_keymap_report_event(priv->array, 0xce, 0, false);
-+		} else if (priv->power_woke) {
-+			/* The release of the press that woke the system */
-+			priv->power_woke = false;
-+		} else if (priv->power_tap) {
-+			/* A tap too short for the firmware to send 0xCE */
-+			sparse_keymap_report_event(priv->array, 0xce, 1, true);
-+		}
- 		return;
- 	}
- 
-@@ -785,6 +832,9 @@ static int intel_hid_probe(struct platform_device *device)
- 			pr_err("Failed to setup Intel 5 button array hotkeys\n");
- 	}
- 
-+	priv->power_tap = priv->array &&
-+			  dmi_check_system(power_button_tap_table);
-+
- 	/* Setup switches for devices that we know VGBS return correctly */
- 	if (enable_sw_tablet_mode == TABLET_SW_AT_PROBE) {
- 		dev_info(&device->dev, "platform supports switches\n");
--- 
-2.56.1
+Hence, I prefer this approach.
 
+I believe it's not viable to implement it as a notifier, as doing so
+prevents us from testing the sanity of the fan curve before hwmon
+registration.
+
+With wmidev_exists(), we can get rid of the DMI quirk table and register
+lenovo-wmi-fan as a component. In this manner, lenovo-wmi-other can call
+lwmi_fan_method_get_curve() to determine the sanity of the fan curve
+before exposing relevant attributes.
+
+>=20
+> I'm fine with either. If you prefer (b), should I wait for your series
+> to land and base mine on it?
+
+Yes, you'll need to rebase yours on top of mine.
+
+Note that you don't need to wait for mine to *land* as long as yours
+properly declares mine as a prerequisite. You may want to use `b4' for
+this use case.
+
+Thanks,
+Rong
+
+>=20
+> The work builds on Aditya's RFC:
+> https://lore.kernel.org/all/20260821214728.87773-1-mradityadash@gmail.com=
+/
+>=20
+> Aditya's family survey:
+> https://lore.kernel.org/all/53842308-7AA5-4885-94D9-527F6140CA6C@gmail.co=
+m/
+>=20
+> Rodrigo's method 6 capture on a LOQ 15IAX9:
+> https://lore.kernel.org/all/DS0PR18MB5477DEB7537E814909B41586DBB22@DS0PR1=
+8MB5477.namprd18.prod.outlook.com/
+>=20
+> Your RFC reviews:
+> https://lore.kernel.org/all/f0a05df88c4e0ea2f9b7680b24a94c227e5375e1.came=
+l@rong.moe/
+> https://lore.kernel.org/all/3dca1e1efa285d8644b8ac681a5fb41742ce06a6.came=
+l@rong.moe/
+>=20
+> Vladyslav's series:
+> https://lore.kernel.org/all/20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99=
+106e414897@gmail.com/
+>=20
+> Thanks,
+> Punnay
