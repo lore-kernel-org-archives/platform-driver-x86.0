@@ -1,87 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426818;
-	b=P4aE4RanDTqIvMJBEtmkCKIii1rT1jXp/jeXzFeiT1Bq1ZHWMvypUwVmjAT8iiH7chD2
-	 xgwkBqtGPxzF/3sGt4UVDdLAXVRNMdxufacakDMeBPNZguTPRBGBnmLKEpDRhPSXqdW/f
-	 o9H8oScXUNRCbtZH2Cz0X7V70Q0Yjd8v0Xp//zaUSiLtWvZt8M5PKwNDL0mlNWf1vyngz
-	 54NCuPDznzdzGOsd4vWQXgJWRWt3YO19cKkksxfDVtmBeHxTP0EftSlGawrJhTT1OVHiL
-	 lchH5mRl8traF2ieiPmIEMgtmXsyB5qraL7T1+eqPHAbqmHktyU5nQ0BLaBcKD9vQxA==
+	t=1797427130;
+	b=WvTrCzRPEb6eDw9PJO9bI773HVsLhIyaZWrDQMgo5hX7tQUIBzVKFOq6TwswDcmUTMYA
+	 G3lk9fN3Puf0UJH0EQYnXM+pS1Po6fGPUyBzHT6+WCTyAIBO9sryWxPHnf5zE/wce8bJB
+	 gdX0j+x7biP5MH9wVbH0eVurj3ok8SV740f7foiVPtvgWJsqYrjY+LMpDyfAxz7nyfT5G
+	 dgEdwf+x/g2J+eNSUorXFJNPCGmVsdPSDgf/tZMyUpuWdk2hil5y87Old/AE9Z/qrWIyo
+	 Ik+NaFRbrFam6VsWsQNgdH291bGjEUdTcBEleBSgVxuoAXM6jH7pMJNynegxzE8CW+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426818;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
-	b=g2xDhMxyH5+7o8bhG9XDrD3Y3qL2undP9H9oo+4kAj0dqejghfLyBrq85P+tPCRSkjl9
-	 FWP4Dl2eHOwormTLBO1w2Di8UGee89BLAq+2hjs2geIh9GjWu4Ad+hZoS8JR4Ji1O0/Rr
-	 ZgirScYLTPgWUhyVp4n0p3Z8Iz0/6szA+BwdSWi3Ppx/7O9iaiF2Uoz9FheGsTQwWu6Ho
-	 ET/njc0SHiYyM5HA3ue5rE370A4JICoT0Ec87Oqhm1h49zzldn5uKb15IkiyvhBKJf5Mq
-	 S0cDovKh6EykDPtLUSl2kr4DvaCWqXKovJjaca6c0FnjJZtp7vaUtRncy20vDSsaNAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427130;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=P+xtJ4DpcIKpUA4GJTLoE6kjyMbXxt4pwSR7grL0NYY=;
+	b=EPUAuuindPRrxzuU8+wo2chm/Ti2j/JYVEX04aC5T6KUahCi2m6NvMR3KgtuIP9xGU+3
+	 aK1CRp286JUMGd7nHA8rJJjEyhq5DRZB2M7b7WM7D1mH1Go0O2y/OtfDRfgfnjFznRsd0
+	 T1fv4yAv7E3CD9/BwiWPUyYE+fJ5PT544Hyw2HacjmFuDPNL92SAiPpSA9NZ+xcx33eEf
+	 F4bYRFS2/CQ+jZ5RogR11IEnYQ1PH2ea4TEYFAu+ewZjnzLBnD8jfpKwBkDEY0xPCZGUG
+	 NcjYdu6+ef9NTvRqckx76XnBodc39CG8nFJaRByuAWHbHhoM/Uy/Z19FbgU5vEEA72Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=tuxedocomputers.com;
+	spf=pass smtp.mailfrom=tuxedocomputers.com;
+	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=LLRmhh3q;
+	arc=none smtp.remote-ip=157.90.84.7
+Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64122606A32D;
-	Wed, 16 Dec 2026 13:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75919606A322;
+	Wed, 16 Dec 2026 13:18:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75919606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FAA1F00936;
-	Wed, 16 Dec 2026 13:13:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426817;
-	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HcuZJfotq3W6EGNafS3kXEu4Ztj4OqYkBIOleB6WAoOwMN9e2n39Y1K9fqIrb74w4
-	 Iao0UAYLBY28Z8CA84A5GsbeBCBdHYrsxhjEvfRHrvBNnHBnjM4G9FAw3DyaPPW2b1
-	 Gi/iPUz3/dWqaoVZE+fWKbv5GjS2Gsr9KI0K187/5IxyxhSJkXkQn+qaw4GqMIi7wy
-	 wa2Cj735hzW8SWiVJGiMCvS15NrOq6UHXXaeCE6RfUn5gBH4jo+3bOFXTDwfuFw9uB
-	 Goy8KF/kawnQe2chTb/K7RJZYO1jFCJ8cEwg777WCRAzMUbOoTnVWHmkArDIrbRV6Z
-	 C4WUBfEOxvIPQ==
-Date: Wed, 16 Dec 2026 13:13:25 +0000
-From: Lee Jones <lee@kernel.org>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 06/14] leds: add support for macsmc kbl
-Message-ID: <179681566585.43862.9041056175331497097@kernel.org>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=LLRmhh3q
+Received: from [127.0.1.1] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
+	(Authenticated sender: a.erhardt@tuxedocomputers.com)
+	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id 8255B2FC0063;
+	Wed, 16 Dec 2026 14:18:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
+	s=default; t=1797427127;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=P+xtJ4DpcIKpUA4GJTLoE6kjyMbXxt4pwSR7grL0NYY=;
+	b=LLRmhh3qjhAM/njiQo0OuBVtBXhJ8YfGz+UzoMdqniNPZLF6VZDXQjpHV7T1vVw6xQpGvv
+	avtQtFsH9MNUuOPU35UeDUyfTNraITUWV1HKZ1Lwik4S8tuKWZqAIjeYObfBJh2EuyUn6a
+	T3JEP042Mk2EPAc0bSFJgg0Lm+dVHsw=
+Authentication-Results: mail.tuxedocomputers.com;
+	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
+From: Aaron Erhardt <aer@tuxedocomputers.com>
+Date: Wed, 16 Dec 2026 14:18:38 +0100
+Subject: [PATCH] platform/x86/tuxedo: Implement hotkeys on TUXEDO NB04
+ devices
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -91,230 +61,226 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-nb04-v1-1-b94975c298d6@tuxedocomputers.com>
+X-B4-Tracking: v=1; b=H4sIAK2PImsC/yXMQQ5AMBSE4avIW2vSNkW4ilgog2dR0iIScXfF8
+ kv+mYsCPCNQlVzkcXDgxUWoNKFuat0IwX00aalzpVUmnJVGWKCUA4wsjKGYrh4Dn99N3fwOu53
+ Rbe+W7vsBg7Blo2gAAAA=
+X-Change-ID: 20261215-nb04-bee90fe40744
+To: Werner Sembach <wse@tuxedocomputers.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ Christoffer Sandberg <cs@tuxedo.de>, 
+ Aaron Erhardt <aer@tuxedocomputers.com>
+X-Mailer: b4 0.16.0
 
-Please review, explain or fix the Sashiko review(s).
-If this is a set, this request includes the other patches too.
+Add support for hotkeys of TUXEDO NB04 devices that produce only WMI
+events upon being pressed. In particular, add support for the TUXEDO
+Sirius 16 Gen1 and Gen2.
 
-> Add a LED class driver to control the keyboard backlight.
->
-> This replaces the keyboard backlight support in applesmc.
->
-> Tested-by: Ihor Odainyi <pv4k@odayny.com>
-> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-> ---
->  drivers/leds/Kconfig       | 11 +++++
->  drivers/leds/Makefile      |  1 +
->  drivers/leds/leds-macsmc.c | 91 ++++++++++++++++++++++++++++++++++++++
->  drivers/mfd/macsmc-core.c  | 11 +++++
->  4 files changed, 114 insertions(+)
->  create mode 100644 drivers/leds/leds-macsmc.c
->
-> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-> index 7ec2c8d78..30cd64d41 100644
-> --- a/drivers/leds/Kconfig
-> +++ b/drivers/leds/Kconfig
-> @@ -729,6 +729,17 @@ config LEDS_ADP5520
->  	  To compile this driver as a module, choose M here: the module will
->  	  be called leds-adp5520.
->
-> +config LEDS_MACSMC
-> +	tristate "Keyboard Backlight support for Intel-Macs"
-> +	depends on LEDS_CLASS
-> +	depends on MACSMC_ACPI
-> +	help
-> +	  This option enables support for the Keyboard backlight in
-> +	  Intel-Macs using macsmc.
-> +
-> +	  To compile this driver as a module, choose M here: the module will
-> +	  be called leds-macsmc.
-> +
->  config LEDS_MAX5970
->  	tristate "LED Support for Maxim 5970"
->  	depends on LEDS_CLASS
-> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
-> index 4d4b08915..1ef8b970d 100644
-> --- a/drivers/leds/Makefile
-> +++ b/drivers/leds/Makefile
-> @@ -63,6 +63,7 @@ obj-$(CONFIG_LEDS_LP8864)		+= leds-lp8864.o
->  obj-$(CONFIG_LEDS_LT3593)		+= leds-lt3593.o
->  obj-$(CONFIG_LEDS_LTC3208)		+= leds-ltc3208.o
->  obj-$(CONFIG_LEDS_LTC3220)		+= leds-ltc3220.o
-> +obj-$(CONFIG_LEDS_MACSMC)		+= leds-macsmc.o
->  obj-$(CONFIG_LEDS_MAX5970)		+= leds-max5970.o
->  obj-$(CONFIG_LEDS_MAX77650)		+= leds-max77650.o
->  obj-$(CONFIG_LEDS_MAX77705)		+= leds-max77705.o
-> diff --git a/drivers/leds/leds-macsmc.c b/drivers/leds/leds-macsmc.c
-> new file mode 100644
-> index 000000000..095653765
-> --- /dev/null
-> +++ b/drivers/leds/leds-macsmc.c
-> @@ -0,0 +1,91 @@
-> +// SPDX-License-Identifier: GPL-2.0 OR MIT
-> +/*
-> + * Apple SMC Keyboard backlight driver
-> + *
-> + * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-> + *
-> + * Based on drivers/hwmon/applesmc.c
-> + * Copyright (C) 2007 Nicolas Boichat <nicolas@boichat.ch>
-> + * Copyright (C) 2010 Henrik Rydberg <rydberg@euromail.se>
+This driver maps these to key events so that userspace can react
+accordingly.
 
-Most new drivers have origins in others.
+Co-developed-by: Christoffer Sandberg <cs@tuxedo.de>
+Signed-off-by: Christoffer Sandberg <cs@tuxedo.de>
+Co-developed-by: Werner Sembach <wse@tuxedocomputers.com>
+Signed-off-by: Werner Sembach <wse@tuxedocomputers.com>
+Signed-off-by: Aaron Erhardt <aer@tuxedocomputers.com>
+---
+ drivers/platform/x86/tuxedo/nb04/Kconfig      |  12 +++
+ drivers/platform/x86/tuxedo/nb04/Makefile     |   3 +
+ drivers/platform/x86/tuxedo/nb04/wmi_notify.c | 144 ++++++++++++++++++++++++++
+ 3 files changed, 159 insertions(+)
 
-This is not generally required.
+diff --git a/drivers/platform/x86/tuxedo/nb04/Kconfig b/drivers/platform/x86/tuxedo/nb04/Kconfig
+index 9e7a9f9230d1..b6153d1a7cf6 100644
+--- a/drivers/platform/x86/tuxedo/nb04/Kconfig
++++ b/drivers/platform/x86/tuxedo/nb04/Kconfig
+@@ -15,3 +15,15 @@ config TUXEDO_NB04_WMI_AB
+ 	  virtual HID LampArray device.
+ 
+ 	  When compiled as a module it will be called tuxedo_nb04_wmi_ab.
++
++config TUXEDO_NB04_WMI_NOTIFY
++	tristate "TUXEDO NB04 WMI Notify Platform Driver"
++	depends on ACPI_WMI
++	depends on INPUT
++	select INPUT_SPARSEKMAP
++	help
++	  This driver implements the WMI notify events found on TUXEDO
++	  notebooks with board vendor NB04. This is necessary to support
++	  all hotkeys available on the keyboard.
++
++	  When compiled as a module it will be called tuxedo_nb04_wmi_notify.
+diff --git a/drivers/platform/x86/tuxedo/nb04/Makefile b/drivers/platform/x86/tuxedo/nb04/Makefile
+index c963e0d60505..7999dc7e5343 100644
+--- a/drivers/platform/x86/tuxedo/nb04/Makefile
++++ b/drivers/platform/x86/tuxedo/nb04/Makefile
+@@ -8,3 +8,6 @@
+ tuxedo_nb04_wmi_ab-y			:= wmi_ab.o
+ tuxedo_nb04_wmi_ab-y			+= wmi_util.o
+ obj-$(CONFIG_TUXEDO_NB04_WMI_AB)	+= tuxedo_nb04_wmi_ab.o
++
++tuxedo_nb04_wmi_notify-y		:= wmi_notify.o
++obj-$(CONFIG_TUXEDO_NB04_WMI_NOTIFY)	+= tuxedo_nb04_wmi_notify.o
+diff --git a/drivers/platform/x86/tuxedo/nb04/wmi_notify.c b/drivers/platform/x86/tuxedo/nb04/wmi_notify.c
+new file mode 100644
+index 000000000000..56e4ed2bf36f
+--- /dev/null
++++ b/drivers/platform/x86/tuxedo/nb04/wmi_notify.c
+@@ -0,0 +1,144 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * This driver implements keyboard hotkeys found on TUXEDO notebooks with
++ * board vendor NB04.
++ *
++ * Copyright (C) 2023-2024 Christoffer Sandberg <cs@tuxedo.de>
++ * Copyright (C) 2024-2025 Werner Sembach <wse@tuxedocomputers.com>
++ * Copyright (C) 2026 Aaron Erhardt <aer@tuxedocomputers.com>
++ */
++
++#include <linux/device.h>
++#include <linux/device/devres.h>
++#include <linux/dmi.h>
++#include <linux/input.h>
++#include <linux/input/sparse-keymap.h>
++#include <linux/module.h>
++#include <linux/wmi.h>
++
++static const struct wmi_device_id tux_device_ids[] = {
++	{ .guid_string = "96A786FA-690C-48FB-9EB3-FA9BC3D92300" },
++	{ }
++};
++MODULE_DEVICE_TABLE(wmi, tux_device_ids);
++
++struct tux_drv_data {
++	struct input_dev *idev;
++};
++
++enum tux_wmi_notify_event {
++	TUX_WMI_NOTIFY_EVENT_TOUCHPAD			= 0x06,
++	TUX_WMI_NOTIFY_EVENT_MICROPHONE_MICMUTE		= 0x07,
++	TUX_WMI_NOTIFY_EVENT_KB_BRIGHTNESS_UP		= 0x08,
++	TUX_WMI_NOTIFY_EVENT_KB_BRIGHTNESS_DOWN		= 0x09,
++};
++
++static const struct key_entry tux_key_map[] = {
++	{ KE_KEY, TUX_WMI_NOTIFY_EVENT_MICROPHONE_MICMUTE,	{ KEY_MICMUTE } },
++	{ KE_KEY, TUX_WMI_NOTIFY_EVENT_TOUCHPAD,		{ KEY_TOUCHPAD_TOGGLE } },
++	{ KE_KEY, TUX_WMI_NOTIFY_EVENT_KB_BRIGHTNESS_DOWN,	{ KEY_KBDILLUMDOWN } },
++	{ KE_KEY, TUX_WMI_NOTIFY_EVENT_KB_BRIGHTNESS_UP,	{ KEY_KBDILLUMUP } },
++	{ KE_END, 0 }
++};
++
++static int tux_probe(struct wmi_device *wdev, const void *context __always_unused)
++{
++	struct tux_drv_data *drv_data;
++	struct input_dev *idev;
++	int ret;
++
++	drv_data = devm_kzalloc_obj(&wdev->dev, *drv_data);
++	if (!drv_data)
++		return -ENOMEM;
++
++	dev_set_drvdata(&wdev->dev, drv_data);
++
++	idev = devm_input_allocate_device(&wdev->dev);
++	if (!idev)
++		return -ENOMEM;
++
++	drv_data->idev = idev;
++	idev->name = "TUXEDO NB04 WMI notify";
++	idev->phys = "tuxedo_nb04_wmi_notify/input0";
++	idev->id.bustype = BUS_HOST;
++
++	ret = sparse_keymap_setup(idev, tux_key_map, NULL);
++	if (ret)
++		return ret;
++
++	return input_register_device(idev);
++}
++
++static void tux_notify(struct wmi_device *wdev, const struct wmi_buffer *data)
++{
++	struct tux_drv_data *drv_data = dev_get_drvdata(&wdev->dev);
++	const u8 *payload = data->data;
++	struct key_entry *entry;
++	/* min_event_size = 2 prevents invalid access. payload[0] is not relevant. */
++	u8 code = payload[1];
++
++	entry = sparse_keymap_entry_from_scancode(drv_data->idev, code);
++
++	if (!entry) {
++		dev_dbg(&wdev->dev, "Unknown event: %x\n", code);
++		return;
++	}
++
++	sparse_keymap_report_entry(drv_data->idev, entry, 1, true);
++}
++
++static struct wmi_driver tuxedo_nb04_wmi_notify_driver = {
++	.driver = {
++		.name = "tuxedo_nb04_wmi_notify",
++		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
++	},
++	.id_table = tux_device_ids,
++	.probe = tux_probe,
++	.min_event_size = 2,
++	.notify_new = tux_notify,
++	.no_singleton = true,
++};
++
++/*
++ * We don't know if the WMI API is stable and how unique the GUID is for this
++ * ODM. To be on the safe side we only run this driver on tested devices defined
++ * by this list.
++ */
++static const struct dmi_system_id tux_tested_devices_dmi_table[] __initconst = {
++	{
++		/* TUXEDO Sirius 16 Gen1 */
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "TUXEDO"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "APX958"),
++		},
++	},
++	{
++		/* TUXEDO Sirius 16 Gen2 */
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "TUXEDO"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "AHP958"),
++		},
++	},
++	{ }
++};
++
++static int __init tuxedo_nb04_wmi_notify_init(void)
++{
++	if (!dmi_check_system(tux_tested_devices_dmi_table))
++		return -ENODEV;
++
++	return wmi_driver_register(&tuxedo_nb04_wmi_notify_driver);
++}
++module_init(tuxedo_nb04_wmi_notify_init);
++
++static void __exit tuxedo_nb04_wmi_notify_exit(void)
++{
++	wmi_driver_unregister(&tuxedo_nb04_wmi_notify_driver);
++}
++module_exit(tuxedo_nb04_wmi_notify_exit);
++
++MODULE_DESCRIPTION("Virtual keyboard for hotkeys of TUXEDO NB04 devices");
++MODULE_AUTHOR("Christoffer Sandberg <cs@tuxedo.de>");
++MODULE_AUTHOR("Werner Sembach <wse@tuxedocomputers.com>");
++MODULE_AUTHOR("Aaron Erhardt <aer@tuxedocomputers.com>");
++MODULE_LICENSE("GPL");
 
-> + */
-> +
-> +#include <linux/leds.h>
-> +#include <linux/mfd/macsmc.h>
-> +#include <linux/platform_device.h>
-> +
-> +struct macsmc_led {
-> +	struct led_classdev cdev;
-> +	struct apple_smc *smc;
-> +	u8 brightness;
-> +};
+---
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+change-id: 20261215-nb04-bee90fe40744
 
-The LED core already maintains 'cdev->brightness' and uses it as the
-default when 'brightness_get' is not provided.  Can we drop this field
-and macsmc_led_get_brightness() completely?
+Best regards,
+--  
+Aaron Erhardt <aer@tuxedocomputers.com>
 
-> +
-> +static enum led_brightness macsmc_led_get_brightness(struct led_classdev *cdev)
-> +{
-> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
-> +
-> +	return drv->brightness;
-> +}
-> +
-> +static int macsmc_led_set_brightness(struct led_classdev *cdev, enum led_brightness value)
-> +{
-> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
-> +	int ret;
-> +
-> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (value & 0xFF));
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	drv->brightness = value & 0xFF;
-> +
-> +	return 0;
-> +}
-
-Since 'max_brightness' is 255, 'value' will never exceed 0xFF.  With
-'drv->brightness' removed, this can simply be:
-
-    return apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), value);
-
-> +
-> +static int macsmc_led_probe(struct platform_device *pdev)
-> +{
-> +	struct macsmc_led *drv;
-
-This should be called ddata or led everywhere, depending on what it is.
-
-It looks like it's per-led to me, so 'led' is fine.
-
-> +	drv = devm_kzalloc(&pdev->dev, sizeof(*drv), GFP_KERNEL);
-> +	if (!drv)
-> +		return -ENOMEM;
-> +
-> +	drv->smc = dev_get_drvdata(pdev->dev.parent);
-> +
-> +	drv->cdev.name = "smc::kbd_backlight";
-> +	drv->cdev.max_brightness = 255;
-> +	drv->cdev.brightness_get = macsmc_led_get_brightness;
-> +	drv->cdev.brightness_set_blocking = macsmc_led_set_brightness;
-> +	drv->cdev.dev = &pdev->dev;
-
-devm_led_classdev_register() allocates and sets 'cdev.dev' internally.
-Setting it here will just be overwritten.  Also, could you set
-'LED_CORE_SUSPENDRESUME' in 'cdev.flags' so the LED core handles suspend
-and resume for you, allowing you to drop macsmc_led_resume() and
-'macsmc_led_pm'?
-
-> +
-> +	platform_set_drvdata(pdev, drv);
-
-Ah so 'drv' isn't per-led?  In which case it should be ddata.
-
-> +
-> +	return devm_led_classdev_register(&pdev->dev, &drv->cdev);
-> +}
-> +
-> +static int macsmc_led_resume(struct device *dev)
-> +{
-> +	struct macsmc_led *drv = dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (drv->brightness));
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	return 0;
-> +}
-> +
-> +static DEFINE_SIMPLE_DEV_PM_OPS(macsmc_led_pm, NULL, macsmc_led_resume);
-> +
-> +static struct platform_driver macsmc_led_driver = {
-> +	.probe = macsmc_led_probe,
-> +	.driver = {
-> +		.name = "macsmc-led",
-> +		.pm = pm_sleep_ptr(&macsmc_led_pm),
-> +	},
-> +};
-> +module_platform_driver(macsmc_led_driver);
-> +
-> +MODULE_AUTHOR("Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>");
-> +MODULE_DESCRIPTION("LED keyboard backlight driver for Intel-macs using macsmc");
-> +MODULE_LICENSE("Dual MIT/GPL");
-> +MODULE_ALIAS("platform:macsmc-led");
-> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
-> index 6567d2f1f..bc4200f57 100644
-> --- a/drivers/mfd/macsmc-core.c
-> +++ b/drivers/mfd/macsmc-core.c
-
-This does not belong in this patch. Please break it out.
-
-> @@ -33,6 +33,10 @@ static const struct mfd_cell apple_smc_acpi_common[] = {
->  	MFD_CELL_NAME("macsmc-power"),
->  };
->
-> +static const struct mfd_cell apple_smc_acpi_led[] = {
-> +	MFD_CELL_NAME("macsmc-led"),
-> +};
-> +
->  static const struct mfd_cell apple_smc_acpi_light[] = {
->  	MFD_CELL_NAME("macsmc-light"),
->  };
-> @@ -179,6 +183,13 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
->  			if (ret < 0)
->  				return ret;
->  		}
-> +
-> +		if (apple_smc_key_exists(smc, SMC_KEY(LKSB))) {
-> +			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_led,
-> +				ARRAY_SIZE(apple_smc_acpi_led), NULL, 0, NULL);
-
-Please use 'PLATFORM_DEVID_NONE' instead of magic '-1'.
-
-> +			if (ret < 0)
-
-if (ret)
-
-> +				return ret;
-> +		}
->  	} else
->  		ret = devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
->  			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
-> -- 
-> 2.55.0
->
->
-
--- 
-Lee Jones
