@@ -1,83 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503322;
-	b=q1tQ41VgM6KBNhraicxARqgMkwsz03QAvBxRcAVC9lYDXxqkdWCy0/2vzppqNqyZfv7e
-	 juGrf0MlfZXZf6bBKnQIOGrit+qIYKpn8Yl/IuH0WAHw+hCYAUecaK/HE5o2w2NJebYmW
-	 XkXWuTHqGZM/lrJZZWLLu6fiHAO+YZeSJrMBy2zDk4vXDZ6LI+C1ZDv38AAoRFs316e/N
-	 2lgOV4Af70xjAg90Uc06TxpLTkS7UZKkIb8jWj/c9FYHoJxuMO1mAdqNWq7K7NQvpwAyH
-	 3I7asyMcreijC79SqICW9KcDLp7b9Vj59uE4aHxZ2myFoRKVeEyYu//6tskrl/bJ2Bw==
+	t=1797513380;
+	b=VKfcIrTHTkXrSlmEe556abDFRVQJKaB8FKxRf18mUY4eajs83XqhbXuc1UabZLJ6hCYr
+	 7n42o06T5PRM69QSkOPi1TdolwJzgJemVx3aRgkYGNoXOSBtDLsFWxvqq4nvXJl3kO0+7
+	 cmQOH1t3Pwx66PZZxKaYW+XQrTCMq7YOOXZpSzTs9rSDPblhnnh2ZugHekfYS044fMhFR
+	 iJklojtHEUdLrr2yZgkGsi6GmD/VxEm64hH0Wcj2O3OSkRdF3CuWQjaUd189MaQh5X4/J
+	 scyTgfUD0ht8QoKshcAup8Mex0q+bOvhUUOhNOS2XI7UtYliGF95VPE4mIAsfuOBlSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503322;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=mvYPCculnVqNla5O4lIabhEPNrw5e1+LhQpkRCGGj18=;
-	b=f115/jRFaok9kWdP4SK4XoOt3XoFPNGDMnXv9wfxM8mz8nQ9XaobYoIyXSP7DhmVQTX1
-	 rPpelPTFaKUXf+YuTTq+3U5hcDLbRn0+EHVFQAG0SjgwmqW3t0vHtbgI8/WURCjwhT8Id
-	 v/RrSXdcJJbMzyV+Yytar0sjx3YvCL+Rd1Nc6ftISlf/spYs+36ywCKst8qgJZI13GcHY
-	 14ad3UsM1McgCyCd0II1EuCs3gpYJWZ1uHyc8MYqW7PddpKDw0+dQ7xwplDRAoKkadKqF
-	 k8nMg6jLeyNLD8lDhIkwRb+Lm8epDyrpTTEVYDFQ5jTI4uRAmUKAprjt3DtHNHtf5Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513380;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=54uboOSCbYpILj3lLLzbR6AP8Y9F5doy9ypq06xlk/A=;
+	b=H/ZvtGdoQBc8PQfOF7aX7XLuJZIaKEgSxWJKjpqVoNbakhbaUgKxE+08C7696lrfJjkl
+	 ypTwnoCBxcj+1lbCvD7WPwnEpPSSRpButrfvWSbaXJa8s6ztOLGOk5/dPqkUM3OqFS86J
+	 +w5rAYu6owge+lxbe7F0N6Ns9pwk2BrXQrW1ZXIgvPT2H54DxDbZslXIKssPT/CU15rN+
+	 itgnfvxYXBaQ5yunsGdA4VHWgQTqESjHPB2YyEnr8f27EJ9QogfwLGQzwqHqOVuYEw9Wa
+	 aDGkd+n+3vwOhoTsWLckBuhHQxa9bUy/HcQ8cqyWrhpuYAo0sNwbQCyWQXPQOCCTH2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HawjMP5o;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T6DIvZIH;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A957606A332;
-	Thu, 17 Dec 2026 10:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A957606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4765D606A32C
+	for <platform-driver-x86@vger.kernel.org>; Thu, 17 Dec 2026 13:16:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4765D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HawjMP5o
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T6DIvZIH
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so5486505e9.0
+        for <platform-driver-x86@vger.kernel.org>; Thu, 17 Dec 2026 05:16:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797503322; x=1829039322;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=mvYPCculnVqNla5O4lIabhEPNrw5e1+LhQpkRCGGj18=;
-  b=HawjMP5oHNGNC2gnJpacGeQ3tA/1uAARfhDId+Qacubn+5IftgYYRRpA
-   j8l38NiVFPg3jidbHIt3tDLi+hVtN+MtU31rPZU5c4bJ+9RMhZM38eBpu
-   4bbP3dJfgwePssyCisAOgno2qzlia1ysR9zuo1UJd0eIHUrOJ9mmU2g0A
-   LOJslzxylv2dk45VJLuty2zjdyplL49HCQ8JG7zu88y3GNE0yxT3n3pLK
-   F0gU5W3eNq+ZWPFzhfOKwU/jN/bBIxvEVDzjE5onew1B99dZfFGqrxa81
-   MbzT+HTRCGeL1UNB+M6U3Ch6K6i0IdjB7O60NNHiydXT2ZzF6kdYhLFQ/
-   w==;
-X-CSE-ConnectionGUID: M/nzooUBTymmMDueza4hYg==
-X-CSE-MsgGUID: mSxfRThuQsyvyPWyhOUs7Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6648069"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6648069"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 02:28:41 -0800
-X-CSE-ConnectionGUID: vF9ugTXqRninykeCx5sIfg==
-X-CSE-MsgGUID: b8gpMTK1QyCSpcNKLXAJIA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17497861"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.243])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 02:28:38 -0800
-Date: Thu, 17 Dec 2026 12:28:35 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Christoph =?iso-8859-1?Q?M=FCllner?= <christophm30@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ayman Bagabas <ayman.bagabas@gmail.com>,
+        d=gmail.com; s=20260707; t=1797513378; x=1798118178; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=54uboOSCbYpILj3lLLzbR6AP8Y9F5doy9ypq06xlk/A=;
+        b=T6DIvZIH11/GJnT8n9r4uYcLYiuGebsGilUAIoH6OBUB4uA4+egklQpbTj0fo0qFwv
+         oZQDPeacrfFvEVF+x7E5Iq2Q5VxETI9kGcrzotYvI0V1R69XhkfDm8klhao6V4opeSix
+         Yy5ad6aGDzVtaY7dNHs7K8duoxEX3X4Xy5UBIooRyGsYlWdQvRPqddSrZ137nwSyyfPW
+         E7dUv7r7Lf1bBJS3mJ6lSXOVt6BRswuUQ+T1Qs0+UfQxoLbtQGg5FKpDQRaPkOQYb093
+         h7OE+DC2bq5+wSkL+g3KkiyCFZLZEHpocRIH7wk+oXXWMINFvbrshAp7zky0T8xAaUFI
+         eHZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797513378; x=1798118178;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=54uboOSCbYpILj3lLLzbR6AP8Y9F5doy9ypq06xlk/A=;
+        b=QotCs95IEKkvsyyrTfMgvOwkV5zaGqAnkzT2LfAZQrb0Ff4tzleibRpk2uG+6TBRXB
+         lpHQmcplEvAd75ZqKOXsnQXy5zYaczuJbTbcK44rk+MxrNK8AeekKXLqzwhtU3T0RTvR
+         hW0XWYJVS0056jdHcnaUfTvHh39wQJVOHOKMT0SZdmJgerug6blVSQopzsXZECFLURLI
+         A9IXLHpQQZbhr8YiIudoSh3wCS+naUMqdhK1Cf5kazMvkGPi7lnJ9Aw/r1+dsN+yaSZE
+         JO8GwiZtx/0bhjar6eOb78FJXcWvH7fSQUT6BqCZUDH2T0z181B7Fw6p1IWRIKiUDQNA
+         rM8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHXys9rs+iCfEUEysp8xG2hZx5Gj9NUHsFtlP+q/ICao//Aye9uEhSkQwt1vwyvhDF7gdDkvAhogaQI8qXIsAM4tFVq@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPJP7pe2n6lM22QD0ESzesOfqi2icpbjdMxeYLjXdyxMEc389i
+	A8mEYDdi3pdM7CNTwF9RklU3auFjRpsQ1LD+moHPuPY61QEZOiAhHVG3
+X-Gm-Gg: AZFdTZdRzuD05g/IhAnO0CQpCOVHzEG2nxQVLfkcsxuCf+sfIIVxaXrdafUD8zLJdqA
+	InFiDEvlpd05eXce/F9g1Wtu7IFuixFnjbdv1woQlDKLejTNqB1FZ7thVNNNYD/h593hR64MWis
+	ALoIHxd5KtmhBEV9oi60vb7lr4ASyzl9eSEPBQuSC7UCWRVyY/5ocp6+0YI+ivl1iU2tueeuF28
+	hBMjbJdOS49Oo6M95RYhJNBiq6E+X5l7G+hIUQ8im3JtoMmH1TyOHKxL1jvEPADAuGma0jTyE3g
+	v3IRwcoI1812thW6hle6wifZn537kBWSlnf7P09lPboDBHjpOYJHXi/1NE4TpTJ48NFUSBfbrY9
+	73I2J8ppILWSHol5uqGlZ9NjLaqUI8wtmKXRlwIQYqpYM82NsI4vfnK8gBBie35r6hInAW81BUS
+	XDsncNDXQ7vKMC71LnYaA0iHM6xYSo0tHhfIHvBHChPQ5iL7IqasoFcRnQCA0JBPUtYv7Tu+04H
+	Ca+/64EdcEsnJWXm/xak5pjejNrt7vF7ARc1lHXe3NUDwmJj0aU9Z2ZD7LxYQnE4FdEPkPvTuqA
+	/d3MinqEolFh28MHHgTxpJZSraWwEl1pRJV+jxpf+woi5My22mMmVtI8MicXIF/qvGY22le7kN/
+	xupp2dOSshAefPnMSBnnv0amFND3In7s=
+X-Received: by 2002:a05:600c:5246:b0:4bb:e7b4:31e8 with SMTP id 5b1f17b1804b1-4bd9dee8b68mr35861005e9.0.1797513378347;
+        Thu, 17 Dec 2026 05:16:18 -0800 (PST)
+Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8a50d642sm199797395e9.5.2026.12.17.05.16.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 05:16:17 -0800 (PST)
+From: Darren Horrocks <killallthehumans@gmail.com>
+To: Bartu Alev <bartualev@gmail.com>
+Cc: Corentin Chary <corentin.chary@gmail.com>,
+	"Luke D. Jones" <luke@ljones.dev>,
+	Denis Benato <denis.benato@linux.dev>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/5] platform/x86: huawei-wmi: Add keyboard backlight
- support for MateBook 16s
-Message-ID: <ayO5Uyq5-K5pPpoF@ashevche-desk.local>
-References: <20261215232341.2420890-1-christophm30@gmail.com>
- <20261215232341.2420890-3-christophm30@gmail.com>
- <ayHczPljwCTkABL4@ashevche-desk.local>
- <CAHB2gtRpA0YaxmAO8iP8GhisYhgP2tNn3jFQj849awbC=cMtMA@mail.gmail.com>
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org
+Subject: Re: [PATCH 0/7] platform/x86: asus-wmi: expose the firmware fan floor tables
+Date: Thu, 17 Dec 2026 13:16:16 +0000
+Message-ID: <20261217131616.694807-1-killallthehumans@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261101-asus-fan-floors-v4-v1-0-b8d1c31a99a9@gmail.com>
+References: <20261101-asus-fan-floors-v4-v1-0-b8d1c31a99a9@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -87,40 +106,28 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHB2gtRpA0YaxmAO8iP8GhisYhgP2tNn3jFQj849awbC=cMtMA@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 16, 2026 at 10:52:36PM +0100, Christoph Müllner wrote:
-> On Wed, Dec 16, 2026 at 1:35 AM Andy Shevchenko
-> <andriy.shevchenko@linux.intel.com> wrote:
-> > On Wed, Dec 16, 2026 at 12:23:38AM +0100, Christoph Müllner wrote:
+On 11/1/26 10:46, Bartu Alev wrote:
+>  3. Registration API: floor attributes are added to the existing
+>     asus_custom_fan_curve device via devm_hwmon_device_register_with_groups(),
+>     matching existing auto_point attributes. The with_info API has no
+>     auto_point channel, while hwmon.h marks with_groups deprecated.
+>     Is extending the current group acceptable, or would you prefer
+>     converting the device to with_info with auto_point attributes carried
+>     in extra_groups?
 
-...
+On the with_info question: the other hwmon device in asus-wmi ("asus")
+would convert without any trouble. It's just fan1-3_input/label, pwm1,
+pwm1-3_enable and temp1_input, all standard attributes, so it wouldn't
+need extra_groups. The fan curve device could stay as it is.
 
-> > > +static bool huawei_wmi_i8042_filter(unsigned char data, unsigned char str,
-> > > +                                 struct serio *port, void *context)
-> > > +{
-> > > +     struct huawei_wmi *huawei = context;
-> >
-> > > +     static bool extended;
-> >
-> > I was almost about to comment the below conditional, but now I see it's static.
-> > For better maintenance move it outside of the function and name in the global
-> > namespace like huawei_wmi_i8042_extended.
-> 
-> Agreed that it should not be a static in the function. Would a member
-> of struct huawei_wmi be fine with you as well? The filter already gets
-> that struct as its context, and the flag would then be reset when the
-> driver is bound again, which was the second point of the Sashiko review.
+I've just done the same conversion for nct6683, and I'm happy to send a
+patch for the "asus" device once this series is in, to stay out of your
+way. I've got a Vivobook X712DA here to test it on, though it only has
+the one fan.
 
-This sounds even better.
+Hans, Ilpo, would you want that, or would you rather leave it alone?
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Thanks,
+Darren
