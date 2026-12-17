@@ -1,68 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.44.14.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539759;
-	b=w/eBxdJPz7kxAO9casXJefZL4OI/2QKyRg8/hfA4RlL4dMXe5OUpBxq9Qs8P+v6h6mY1
-	 w53BgvuJaEQYcEdJzRwzaOiXX3/mEdzuFnIwX9v9BPgvI2/DWvpYcqDuTp8dncGOa2DFS
-	 M197TPDHIaEhDBvCmQ/gfcBQZCvQYZD/Q6/AKsUyMkMJia/pQjcBOL+gCrZVdGwBEVnBz
-	 lLDfpts+4Zrgdz1u25uxU7k9OYgwIE0tRbQ1EjS1+E/zKYL1YCKNYBr0abqWajru+6nzK
-	 EkkgAHgtv8LceIAWULfxX14RzDF5IdQSJd72Yoo/gUCaeE26dq8Ll7Gj8dmNeZ1RHVQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539759;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5D74Il5+iVnUUklrYaDcXQf6+UXUe6siVI+aCtwXsdw=;
-	b=GL1Ph/oTgqW65EM4hZTczcgcVlTW4udkLTaevgy5zKhT2Lk2Pp3LML0Adup2wWgtoY/L
-	 CUWA0FuvD5Uce5CQzfrlimuPgIXznuYx9UojbmZWrH9rb8l5qRUN2yJMb1I6oUhyl9iD0
-	 qlZ2e2DbJbc3vjuRU0r96xbBSwG3hbQ5nFTDGmP8w6erGCH3dS100X6bcNawNPbWMFG4f
-	 QmfVdlccpfy/JH+3dX25/85RiC5Un9JxszuT3NwGlrztkpNKDGO1Mfo/5BqxsD/RsAQVU
-	 z4pngoO1ZugCcPGIurNnqoFhK08hhEt2mQAUfclzWZian3p5F3XP/zJJ0wqZ/6kHfFA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mfthesun.ru;
-	spf=pass smtp.mailfrom=mfthesun.ru;
-	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=RCzBYVs6;
-	arc=none smtp.remote-ip=31.44.14.19
-Received: from forward503d.mail.yandex.net (forward503d.mail.yandex.net [31.44.14.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797541046;
+	b=rdECM0PaxXWFQyR89ReOdvSNpNn7m/DLyax8PMpT7oeF3fPtrNkUC64q5S4gR/ejzZB8
+	 obM+yq7zVJVsshoWtFvu5HgHMJfmyELll+04J+TcSS26+A5FLyhVRFTKNao1YIZZ2ARyc
+	 2vAr3BRj5Cg4oxYjCpE1goeXEHf2e/JNMcxZjRE13z7xFbXLw0KAkM+J5MIodlh1y5jNY
+	 oc3xx//PpWSfqjB7ZGjgOxOLqIAGTcoenFE+JxiD/kMSG6eK7aWkVDSlOJO3nabbQDMw/
+	 6doCt7/TPO6yBR0mNP7gSuEcRQD/zIMKzLbjlm5cBPYF0FnafM/HSr5bTdXs3x68Qig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541046;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=W+GPtyUsph/nzPzJR/BgPpchOG96cc4tejMa4p15sHs=;
+	b=SPBhl3LISTIaTu3A6tfdq2owTq5eX4JVZsjE2cEcxGF0d8kFl74gR/R2n+7YuRs2DW7C
+	 du9C5g1nyEijX7264oIP6oYMld6YafUM4ASBEMU82ljLzhiXX1XI8h9MOXMmPRWCvcTg+
+	 LmPtEPCmsNfiJrSuAuxfapvPA2iUyb8pSS00WI3KpSJnCezR6IXnUt4Qi3iqJdRKR/LU8
+	 EdDim4zJizV4mS9xBkgsfALrWALnrJYLKkjK7GYhvi/LgOxG7W6woO/MFAmwOKX7FZADa
+	 WqTF/FieHsn5keD5hGfi39McBZzcJXnJ2CsvlPkag6nUR5pDVQcZoDSAgUXWLg+rcjw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JqfKkXgO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0860606A31D;
-	Thu, 17 Dec 2026 20:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0860606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44135606A31D
+	for <platform-driver-x86@vger.kernel.org>; Thu, 17 Dec 2026 20:57:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44135606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=RCzBYVs6
-Received: from mail-nwsmtp-smtp-production-main-14 (mail-nwsmtp-smtp-production-main-14.yp-c.yandex.net)
-	by forward503d.mail.yandex.net (postfix) with ESMTPS id AC499100065;
-	Thu, 17 Dec 2026 23:35:45 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-14 with ESMTPSA id eZhl9e6g7iE0-sUR09R7I;
-	Thu, 17 Dec 2026 23:35:44 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
-	t=1797539744; bh=5D74Il5+iVnUUklrYaDcXQf6+UXUe6siVI+aCtwXsdw=;
-	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=RCzBYVs6kzppnQ67wnQq9FG9bifGiY3B/SIWqBYXf8EPHDvrCrtA4RqgCPS4mha3f
-	 7Ql+ARflpLR7KCUJ4AzZoaawFplZAXZsqILoFUo5MfJds7hCCbGAsEsamrSebTP436
-	 +Fm7Jo3bk7cOCUpzrW/BGiDAil2q34c+4InmmDYE=
-Authentication-Results: mail-nwsmtp-smtp-production-main-14; dkim=pass header.i=@mfthesun.ru
-From: Denis Yakovlev <denis@mfthesun.ru>
-To: Fuwei Xie <12313607@mail.sustech.edu.cn>
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Armin Wolf <W_Armin@gmx.de>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zheng Shuyang <yhshzh0@gmail.com>,
-	=?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>,
-	Cian Ruane <cian.ruane1@gmail.com>,
-	=?UTF-8?q?Ren=C3=A9=20Fritz?= <rf@colorcube.de>
-Subject: Re: [PATCH v6 0/6] platform/x86: huawei-wmi: Expose native firmware power profiles
-Date: Thu, 17 Dec 2026 23:35:40 +0300
-Message-ID: <20261217203540.346246-1-denis@mfthesun.ru>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <39A69CF5840A09EE+20261217082746.230332-1-12313607@mail.sustech.edu.cn>
-References: <39A69CF5840A09EE+20261217082746.230332-1-12313607@mail.sustech.edu.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JqfKkXgO
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8eeedbd7ae3so538113b3a.2
+        for <platform-driver-x86@vger.kernel.org>; Thu, 17 Dec 2026 12:57:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797541046; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rpyhvAdRb6rmHyOAoHJZMEUJto0qryFt3pWYDieVOcXmZfaBvjYbJHqpAiiq7eNafR
+         i0zNijzqPNkrNgmZrlReY37tvu3i4G00yvUcQfs3sY/KqFdsQ//9OYu0Tt3bYlb5ZuPP
+         eLcVHZVm26lDfX+ZHB2gs3AsOxaM22Z3l3wFC/AbAcPVk8S59Zwqyau+piF667DjhI3J
+         NuldAQnxzTGkL0n70c0mnE300ALnLeM09NdYJW1+aLkDVEp5y+WDriTCB1W+54exK9uL
+         X3tqM3VOC4t+hdGOatOIFacWi19+ZZ2PQgZWz1xbFVZl6RYm8QrzcmRskqDut+//1vhp
+         7/5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=W+GPtyUsph/nzPzJR/BgPpchOG96cc4tejMa4p15sHs=;
+        fh=3NLEs/tgq5xhkX2E9LORw3lhoA5vMW+jHFX90ZiiJJk=;
+        b=Hhj1OUaC/I+rJQZbBZcA73Pv+PJdeYFioZBwN/wAJzO02jry47SUTdfCB6P4JQg4mK
+         o3MPoksl5AgXqu7BtLyEei3EuWqkoSoq6KFoCPX3TuzwZJIXOHE48Y2lvjIvSdjpnSEn
+         WrsReDxbhbA1ELc73pHaRV6BsKBYiWHCP8GHwZNwMKJfDZHfBm30xvA7ys7mWNsT02gZ
+         H4jSl9tL6Tp5ZKIirsAzmPZTaNMzTN/aFbgUcUZt3U70uz9CtxJ9TiTXsz8MU8/qjqIn
+         BvxOpGpdmr+Yk4vonO55/UUaPmUGJXIxk64Ks2N0AKqlQYh92mFMXnyd226HdaoBMccy
+         F1OQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797541046; x=1798145846; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=W+GPtyUsph/nzPzJR/BgPpchOG96cc4tejMa4p15sHs=;
+        b=JqfKkXgOEc4TNy0WcqCW0DlLhjoZsNrszILnLVGybBd4SRbeP8zpcczBomgYpmioqY
+         xWQm39b9LRn+HiiznGyYylC3+oG0XY7U42d15Ye6K73s1bUljls/kiOE8Z8vE3kc4HYk
+         r/H9H0yXVwxjRT632bTBpx7mrqJ4GyGZ3kTwYbZAZ6K1FOqCuTKjIewAAYxMOZY70tI1
+         alhVBi+E75P1sX8vd5gZPAnF4X4YXisi+gIiCeyWwW25LNMn30EytmtMufCjgYAgOvGl
+         w3FtwlrLwF0a5UXRiZ6unxsa8Ku+TpeVZ+KvVulblvnI8EWRqN1u0eqWlGpbDZvIV/A6
+         UZjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797541046; x=1798145846;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W+GPtyUsph/nzPzJR/BgPpchOG96cc4tejMa4p15sHs=;
+        b=w/Cc/M6dftxRfZGjYjBrLoZ7QLJmAE2WJL3wAutvZzlyPEzY6Hr4pnbW/ymVu6E09o
+         YbTa8gb4DWIS6dh9AldU7KuUpraxCnPb5Seqz/grI9aL/heXCYs23UYQrtw/nODTj+YS
+         9NFUpsNJ+l5Kv5+goUpnwG7hYlPw/th26LQ67YxWaGA4RHWMeAnLX6VokFEw9Ga5uhJ5
+         T/txtdK2HwF2mkR7LtsoloQ7rb7pcfw+ur5kfrUWCbvmtFNeVDeuAGPLCNKY82bQ/ZaI
+         eD/0cIEsAfb40xhVZZs/NxX5Ov22X9SMK/JenJLsOqztLgzsNc+iq/Ry8HNV+j5UWrzk
+         J5XA==
+X-Gm-Message-State: AB4q+uGTYYcJHb3o5hzi4mAlUzxlZay38sn6E20L/NBX3qhyhtxLRqa8
+	KqK27YiVzZYuOtnSZEBm31T83jurUVAr1sycHLnESiGM/aG2RKiMf50qBzsz5mWqNPp4jKFpRbP
+	3GyMDgzyTIkhUjR5YGkzs8ZYlOXk4whlfil/Y7u8=
+X-Gm-Gg: AZFdTZejLIc3+yu5Cetxdp/uXv09pmhZCbxRsEUUENVgMUXgLis6O4T8WovrcbaHNaJ
+	Jd1PWreUeE+bqMwXpHQk5Wezn4E+hrZoJu9jiGuZdvL0lvybJ4HyBpVSGzDz6e7M9+0o8iaL8Dz
+	ztm3PyuWY5BX1cO8Fw3P+9SLIj8VBsmUsuPLgKgPdC2mi7KZJ2kSQYBNW3D/mzmeyUFyxtbIv3G
+	L63hI1pSSukbCOAB0fBXCEVySdfGf4bkq3UdCqnzKQ9h5deq2t4fADdlzztn2MzMjkBuACUDHdz
+	Vm41uBb0AFX6wZMVQ2b+RQYrmIW0MmQZ7hPD1LdB+FSbtJDNzDnOvVtHJHQAgI97fpBLkuan06l
+	mKZxjqpj1xF6LLT3woDL0jspXN5Gw0Kepdf/rG+xVGHdExbzD/y84zJBaw4c8w/DDdQpB2SXEr4
+	cRXAXOm7wlSu617Ck=
+X-Received: by 2002:a17:90b:1642:b0:3ac:ea3b:f28b with SMTP id
+ 98e67ed59e1d1-3b96fe6fc30mr2334826a91.24.1797541045561; Thu, 17 Dec 2026
+ 12:57:25 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -72,26 +104,75 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <CAP2PDzOKxjVfLKfd=kePqLqwyoscESvLrCvb6Dow4oBC2u=WCQ@mail.gmail.com>
+ <010601a27c1c7395-b4d7ee28-0c7d-4554-9ff7-2ef60477e189-000000@ap-northeast-1.amazonses.com>
+In-Reply-To: <010601a27c1c7395-b4d7ee28-0c7d-4554-9ff7-2ef60477e189-000000@ap-northeast-1.amazonses.com>
+From: Curcble Forceps <mqf080@gmail.com>
+Date: Thu, 17 Dec 2026 21:57:12 +0100
+X-Gm-Features: Aa3M54oa5loOLBGfaTyegYdw9ufaWyK4XnVFVhUXvpOo-Gu7Wqmxu9qffJv62EU
+Message-ID: <CAP2PDzMNgtLLHRswrsLYHKvyHjKg4OPxRNgweJYtq5FCzT+TyA@mail.gmail.com>
+Subject: Re: [BUG] MECHREVO Yilong15Pro (GM5HG7A): keyboard dead after s2idle
+To: Tom Song <cucumber@salad.best>
+Cc: platform-driver-x86@vger.kernel.org, linux-input@vger.kernel.org, 
+	linux-pm@vger.kernel.org, Shyam-sundar.S-k@amd.com, mario.limonciello@amd.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Fuwei,
+Hi Tom,
 
-Tested v6 on HONOR MagicBook Pro 16 (2024, DRA-XX, iGPU-only):
-- platform_profile_choices reports "balanced performance"; switching
-  balanced <-> performance via sysfs and Fn+P on AC works cleanly.
-- Fn+P on battery is handled cleanly (0x2a6 is no longer logged as an
-  unknown key) and keeps the profile at balanced.
-- Writing performance via sysfs on battery returns 0 on DRA-XX (the
-  firmware does not return -ENODEV from \STUB), and the profile
-  immediately syncs back to balanced via the EC event rather than
-  leaving the cache stale.
-- When the EC is in HUNTER (mode 3), platform_profile reads
-  performance, and writing performance again keeps raw \GTUB at 0x03
-  (does not downgrade it to 0x01).
-- One minor note: entering HUNTER (mode 3) emits WMI event 0x02a8
-  ("Unknown key pressed, code: 0x02a8"), which isn't currently handled
-  alongside 0x2a0/0x2a1/0x2a5/0x2a6.
-- Existing fn_lock_state, charge_control_thresholds, platform::micmute
-  LED, and hotkeys continue to work with no regressions.
+Please feel free to go ahead and prepare/send the patch -- combining
+`spurious_8042` and `need_suspend_delay` into a single `quirk_entry`
+makes complete sense.
 
-Tested-by: Denis Yakovlev <mfthesun@vivaldi.net>
+You can use `Qingfei Meng` with this email address for the `Reported-by:`
+tag (rather than the display name on the From header). Once the patch is
+posted, I'll be glad to test it and follow up with a `Tested-by:`.
+
+As an extra data point from daily use since my last message: I'm now at
+33/33 consecutive s2idle cycles over two days across two boots with
+`amd_pmc.delay_suspend=3D1`, with zero unresponsive keyboards and zero
+`Failed to enable keyboard` errors (just occasional non-fatal
+`Failed to deactivate keyboard` lines, none affecting input).
+
+Best regards,
+Qingfei Meng
+
+Tom Song <cucumber@salad.best> =E4=BA=8E2026=E5=B9=B412=E6=9C=8816=E6=97=A5=
+=E5=91=A8=E4=B8=89 00:49=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On 12/16/26 03:16, Curcble Forceps wrote:
+> > Hi Tom,
+> >
+> > Thanks for the follow-up and for pointing me to amd_pmc.delay_suspend=
+=3D1.
+> >
+> > I tested it on my machine (MECHREVO Yilong15Pro Series GM5HG7A, kernel
+> > 7.3.8-arch1-1, BIOS N.1.09MRO19) and it resolves the dead keyboard issu=
+e
+> > here as well:
+> [...]
+> > That confirms `need_suspend_delay` in `amd_pmc` works across both
+> > N.1.09MRO19 and N.1.10MRO28 for this DMI.
+> >
+> > Best regards,
+> > Qingfei Meng
+>
+> Hi Qingfei,
+>
+> Thank you for running those thorough tests on N.1.09MRO19 so quickly!
+> That gives clear confirmation across both BIOS versions.
+>
+> Looking at `drivers/platform/x86/amd/pmc/pmc-quirks.c`, "MECHREVO
+> Yilong15Pro Series GM5HG7A" already has an entry using
+> `quirk_spurious_8042`, so instead of adding a second DMI entry, we'll
+> want a combined `quirk_entry` with both `spurious_8042 =3D true` and
+> `need_suspend_delay =3D true`.
+>
+> If you don't already have a patch in the works (and if the amd_pmc /
+> pdx86 maintainers agree with this approach), I'd be happy to prepare
+> and send it with your `Reported-by` and `Closes` tags. Once it's
+> posted, a `Tested-by` on the patch would be very welcome. Or please let
+> me know if you'd prefer to submit it yourself.
+>
+> Best regards,
+> Tom
