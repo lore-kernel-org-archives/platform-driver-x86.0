@@ -1,86 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.98
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532498;
-	b=mGl/vwNjKOhSkP1x2TkVpR6MR0JkCcwg1HZCh2TEYT7in0XabexVy+A3/ovyQrt5F4su
-	 pxxo9nAThIK6Br7AFs9OkUy+DEa/7QdpzrJ8QuAbg6680bBV2easfSLRRTuiFJNhlib4w
-	 iDgDjHT3N78hD85sTNcgyCx8QhLI7cQ/fNLZ4NGAU2h1sEAsZnRvu2rQwn7l7MS2iBohV
-	 P0ddpeYGgyOEZlv1IbzzOE+k2M1/cRJfyEZWaxwl5qJdYCXoF3TBFyvmnRu+157jm/QZ9
-	 Ht0uCkJuIt6lTb5YDNwAvkYjXLkSYQ7EyMsNzCyBwBtTn98s9oP66Kqm3rrbYodpkoA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532498;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:Organization:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-PPP-Message-ID:X-NC-CID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id;
-	bh=sFPkqxpXgZfHIzz/o/EOjoyvIS1kB1Rs8L+IkW/lVZk=;
-	b=T+35tibLxprhotYYygd2JAoZX9IxE6EqKwBO7IxFdQid7vO3IL1bBlEXgnAAyrlicQQL
-	 g143VYw4GeShGn5VtGWI3TJTjUZ2ejoQ4CxYmvFzomB4/Dlh2YzUSRji+UEmVQP4KYhKr
-	 Nrz9sWgYJYE8tT07cLe0+61WBObmYAEWTu8IFeziDa9goHq9kQ9TXIAxiOBnUdfQP27WE
-	 3y+v19DzFpLaoxOI48Hf413abItiDNAfYipFKPHX8EanTgUgdpI69YrXBu57V+rG4JjC8
-	 KcbCCyniUCXECFIL/xXhXyYXS2XabmJ3cp2CrGTg5pIVSB27hxwH3vHpRhg1GqQD3Aw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=colorcube.de;
-	spf=pass smtp.mailfrom=colorcube.de;
-	dkim=pass header.d=colorcube.de header.i=@colorcube.de header.a=rsa-sha256 header.s=key2 header.b=jjCBkqdR;
-	arc=none smtp.remote-ip=188.68.63.98
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.98])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797534749;
+	b=eTHOdNY8ikF3LxyoyzlTl5ZphWyrfsnyrXngUem3uHj75AWkwdvDuwAg+pEySNrSHgJH
+	 Wq+NlckNkUQ61xSAVl1EZ6xjQYLDBaa9/+hs7mS0EWgmQm9wtBX1Qtmgdcq0sHfkULzNy
+	 nf5XdDaJOOETk4VqKeWRvQZ6a9uAUNu8o8Gf+dwcwPUjAGIXs8WBEkFGwgTt3B3I8a8Zv
+	 Qcydv4Da8UAfxxc4kP+bA24iK+ZEOulF8C9jn3sB6SnVXYsY0kn19zLMXDSkzE0WKJzFJ
+	 doVRRDyZ/4QTaHeWzbfRaE16+UsF5/kt+w0tddJ2K3NnezJwpr1IwXjWtEDr2VDDf2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534749;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=lWBM1I9TRrmhRkiojnDGEAYVMTfWtJyFmXnwX3FJ3zA=;
+	b=siIxnUM1CCnjkr8V7/2hoi1BgshjnUf4a5qDJySnollIT5FKuQm6hzSfQ4v/xeqz4Whe
+	 ENs+8BpWgLVxfKNpfxWu0kVAyxvKIKtcJhdh1QUtenwxJxc79deh6i0vJLFm5TC9lbvUe
+	 1Hmy+5640zOBDiXRaXlg1QqGIfeUFo05RPG5zZl+VEX1TEqJGjA8GLXziTZAdQWtSyQnU
+	 3n9DFpjFHhKB5zsXoBa7BC/9xfHDQ50oAzoYCzcg8fV/jt0AsV4HIACk3LCN9jUoY/Htc
+	 vhTv6US9HgBLw3yssV4jOEZX+3Lf6gCWp3P0lRd3aPRgRXTPy66Ejf6eyfHrPXs94Mw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=SI6W4Kwk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14FE0606A31D;
-	Thu, 17 Dec 2026 18:34:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14FE0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=colorcube.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=colorcube.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B51E0606A31D;
+	Thu, 17 Dec 2026 19:12:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B51E0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=colorcube.de header.i=@colorcube.de header.a=rsa-sha256 header.s=key2 header.b=jjCBkqdR
-Received: from mors-relay-2501.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2501.netcup.net (Postfix) with ESMTPS id 4jqzvg6VWSz6QWP;
-	Thu, 17 Dec 2026 19:34:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=colorcube.de; s=key2;
-	t=1797532447; bh=Ceb4IHfXop51m4b9dcShriTH9hadomjssar+Ry6JS68=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=jjCBkqdRAAhQgdLF0nQk4aYxzOmTEu13PlHJlz1t2VycM/CHWtOX4d9SCnu54nfBP
-	 OzUY5tX4GkLapxLClCrp1BD3KAXSN/ExYMY0w4QNq0BjxIP8kUNWSnss4GA1RTSjLc
-	 lDiU/oubgkDKQ9ws9RIt6pQpccN2933CasnllbRyhIo7pTKTThvG+r9TLS54MNTAEQ
-	 ZcOge3++Nvhv8wB6S4v2XsQCHwUbCn+jpGJROr5qve1qzLnljrzX7LqORosIm4iPOY
-	 RvCeq265Q4duZaC2QTIWG5pqiMy+r3xTZOBFmPOyfA4dRrr6Z+NMJQ8d0VJ+nt2RN9
-	 f9nA632LZRI8A==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2501.netcup.net (Postfix) with ESMTPS id 4jqzvf6qRwz4yRc;
-	Thu, 17 Dec 2026 19:34:06 +0100 (CET)
-Received: from mxe8c3.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jqzvX5KdMz8sZd;
-	Thu, 17 Dec 2026 19:34:00 +0100 (CET)
-Received: from eiron.localnet (unknown [IPv6:2001:9e8:6c69:3200:93d8:b8d9:876b:2da0])
-	by mxe8c3.netcup.net (Postfix) with ESMTPSA id 010091C4CAF;
-	Thu, 17 Dec 2026 19:33:55 +0100 (CET)
-Authentication-Results: mxe8c3;
-        spf=pass (sender IP is 2001:9e8:6c69:3200:93d8:b8d9:876b:2da0) smtp.mailfrom=rf@colorcube.de smtp.helo=eiron.localnet
-Received-SPF: pass (mxe8c3: connection is authenticated)
-From: =?UTF-8?B?UmVuw6k=?= Fritz <rf@colorcube.de>
-To: Ilpo =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
- Hans de Goede <hansg@kernel.org>, Fuwei Xie <12313607@mail.sustech.edu.cn>
-Cc: Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Eren =?UTF-8?B?w5Z6ZW4=?= <erenozen@protonmail.com>,
- Zheng Shuyang <yhshzh0@gmail.com>,
- Christoph =?UTF-8?B?TcO8bGxuZXI=?= <christophm30@gmail.com>,
- Denis Yakovlev <mfthesun@vivaldi.net>, Cian Ruane <cian.ruane1@gmail.com>
-Subject: 
- Re: [PATCH v6 0/6] platform/x86: huawei-wmi: Expose native firmware power
- profiles
-Date: Thu, 17 Dec 2026 19:33:55 +0100
-Message-ID: <G01kECeiQLChnOp7LBAwtQ@colorcube.de>
-Organization: Colorcube
-In-Reply-To: 
- <39A69CF5840A09EE+20261217082746.230332-1-12313607@mail.sustech.edu.cn>
-References: 
- <39A69CF5840A09EE+20261217082746.230332-1-12313607@mail.sustech.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=SI6W4Kwk
+ARC-Seal: i=1; a=rsa-sha256; t=1797534722; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=HNveZzQG9GTa95rqL2h6vc0C7dTBXwMvD0De6KJ1JGVl+F3Et/eXE/WSfsRDtPmc+WJohlmv4jkdUBLKFG+cuFB/7ssLzVPX3vPsk4ErH38EC3aXi358KoFUrxuYEbZ+zMRuU4ZRQRbqx5JmqZytKk9S3G8O0ZElctxxG61KYZM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797534722; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=lWBM1I9TRrmhRkiojnDGEAYVMTfWtJyFmXnwX3FJ3zA=; 
+	b=K0hODTIvlNbcWcG4tTGjFmp8U4O9Tq4Z6RMVVSbiKoAEff3k46ZeYLEwRUE4XZ+BWVKq6ydWeaNYAAEi9LA8w1lK6E+YsU4bqckeczb1okYaedbK2/zdSlxKgKSVf9NfKS+lo30pRQUOuCn9ZZSqYsasf9oulzlIUmGsNqAWuPs=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=SI6W4Kwk/ciq4PRoYtA9M0bDQGVSxBNXOgsQC7tjx4F7uB44XOnUUDOxvFvVU8MmvclTxm5fbF3fE+sni2EadtFRxqxJCOHAvFn7me6ePjQ/xp41bjRN1PXt3mbkibKIiVPHgV1jbQCwdT11a7XUTG/lTwpER29eahaepvjRRIDKlveMIAHgCvTrCTxSY8Qt0HJhzRN20QEGa7fF2V/fu8rQ+CMG/J4WD6yryCbrZFaG4Avko8stP3BBWgwDSAhOaHOq+h0bioPXj2JIWBEg8mn2t1fgKw3nBwUwYC4KGu87L4L0mI0y2CGr7fD6/sQVjbLxVqT8lOhLa8B5+fljJw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=lWBM1I9TRrmhRkiojnDGEAYVMTfWtJyFmXnwX3FJ3zA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179753472019045.645942745571915;
+	Thu, 17 Dec 2026 11:12:00 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Subject: [PATCH v2 0/6] platform/x86: lenovo-wmi-other: Improve fan
+ reporting and add simulated PWM control
+Date: Fri, 18 Dec 2026 03:11:20 +0800
+Message-Id: <20261218-lwmi-fan-pwm-v2-0-f2546bdfa010@rong.moe>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -90,44 +61,101 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-X-PPP-Message-ID: <179753243632.15280.12349535495092178462@mxe8c3.netcup.net>
-X-NC-CID: sE2Qn8kduVQdIOpBC6ZZH1tVuCpNa0BQ4laqkVPGkQ==
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 010091C4CAF
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1WNQQ6CMBBFr0Jm7Zi2qQ248h6GBaUDjJGWtAgaw
+ t0FXLl8yfvvL5AoMiW4ZgtEmjhx8BuoUwZ1V/mWkN3GUDVkzIUsPueesak8DnOPNrdSi6Kwwij
+ YJkOkht9H7l7+OL3sg+pxb+xGx2kM8XP8TXL3QAllpJL6Pz1JFGi1M86oXErrbjH49twHgnJd1
+ y+vshOHuQAAAA==
+X-Change-ID: afe665eb-lwmi-fan-pwm-b8b14099b062
+To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, 
+ Punnay Sharma <punnaysharma805@gmail.com>, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Gabriele <rocchiagabriele@proton.me>, 
+ Rong Zhang <i@rong.moe>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-106ec
+X-ZohoMailClient: External
 
-Hi Fuwei,
+Fan monitoring and tuning through lenovo-wmi-other is of limited use in
+practice. Fan channels are hidden unless the firmware provides
+LENOVO_FAN_TEST_DATA, even on devices that advertise working RPM
+attributes in LENOVO_CAPABILITY_DATA_00 and return live values. The RPM
+constraints from Fan Test Data are consumed as-is, so meaningless values
+produce nonsensical fanX_min/fanX_max and confusing tuning behavior.
+Some firmware uses U32_MAX to signal that a reading is invalid, which
+the driver reports as a real RPM. Finally, the only tuning interface is
+fanX_target, which common fan control tools do not support, and its
+0=auto ABI is somewhat confusing.
 
-I retested v6 on the same FMB-P (global unit, Core Ultra 9 285H,
-BIOS 1.13), Fedora 45, kernel 7.3.8. huawei-wmi.c from
-pdx86/review-ilpo-next at bc1e05a16227 with v6 1-6 applied, built out
-of tree with W=3D1 (no warnings). No extra keymap this time.
+This series fixes these problems and adds simulated pwmX/pwmX_enable
+channels, so that standard userspace fan control tools can drive the
+fans. pwmX is linearly mapped onto the fan's RPM range, and pwmX_enable
+provides the usual full-speed/manual/auto modes.
 
-=2D platform_profile_choices is "balanced performance" (handler
-  huawei-wmi)
-=2D direct writes of balanced and performance, also repeated ones,
-  return 0 and switch the EC (\GTUB 0x00/0x01, PL1 65/75 W)
-=2D with tuned-ppd and honor-fmbp-perf 0.1.4, the KDE power applet,
-  tuned-ppd, Fn+P and \GTUB stay in sync, with one desktop notification
-  per change
-=2D s2idle on AC in performance: still performance after resume
-  (\GTUB 0x01)
-=2D on battery (89%): writing performance returns 0, the EC stays in
-  Smart Mode and platform_profile reads balanced, as Zheng saw. Fn+P
-  is refused and nothing changes
-=2D debugfs: call returns the flat list, e.g. GTUB
-  {0x00,0x00,0x00,0x00,0x00,0x01,...} and GBCM
-  {0x00,0x00,0x00,0x00,0x00,0x02,0x00,0x46,0x5a,...}. honor-fmbp-perf
-  0.1.4 and the install script of our FMB-P fix collection read it
-  without errors
-=2D charge_control_thresholds and the BAT0 thresholds read 70 90,
-  fn_lock_state reads 1
-=2D no unknown keys, no warnings in dmesg
+Patch 1 fixes visibility of firmware attributes that are reported as
+supported but return 0 at probe time. Visibility is decided once from a
+runtime value, so attributes such as gpu_nv_cpu_boost are currently
+hidden forever depending on the active thermal profile. Prefer a mode
+that returns a non-zero value to keep the existing behavior, and fall
+back to a zero-returning mode only when capdata01 reports full
+VALID|GET|SET support and a valid zero-based range.
 
-Tested-by: Ren=C3=A9 Fritz <rf@colorcube.de>
+Patches 2 and 3 harden RPM handling: Fan Test Data is sanity-checked
+and rounded to the RPM divisor before it is used or reported, and
+readings above the maximum representable RPM are turned into -EIO
+instead of being passed through to userspace.
+
+Patch 4 keeps fan RPM telemetry available on devices without Fan Test
+Data: readable channels are probed once at registration and exposed
+read-only, while channels absent from a delivered Fan Test Data list
+remain hidden by default so dummy fans stay hidden.
+
+Patch 5 is a mechanical cleanup that replaces the open-coded HWMON
+channel arrays with a helper macro based on a designated range
+initializer. Patch 6 builds on it to add the PWM channels.
+
+The PWM interface was requested in [1]. Patch 1 and the fan reporting
+fixes (patches 3 and 4) were picked from Vladyslav Karpenko's series
+[2][3], with commit messages and documentation reworked. The rest is
+new in this series.
+
+Reported-by: Gabriele <rocchiagabriele@proton.me>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221347 [1]
+Link: https://msgid.link/20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99106e414897@gmail.com [2]
+Link: https://msgid.link/20261212-fix-lenovo-wmi-other-zero-valued-attr-v2-1-ff2ea7bdb8ab@gmail.com [3]
+Signed-off-by: Rong Zhang <i@rong.moe>
+---
+Changes in v2:
+- Update documentaion and commit message (thanks Sashiko)
+- Only warn about "fan tuning disabled due to missing RPM constraint"
+  when fan tuning would be enabled if the RPM constraint existed (ditto)
+- Link to v1: https://patch.msgid.link/20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe
+
+---
+Rong Zhang (3):
+      platform/x86: lenovo-wmi-other: Reject bogus RPM constraint
+      platform/x86: lenovo-wmi-other: Repeat HWMON channels with designated initializer
+      platform/x86: lenovo-wmi-other: Simulate HWMON PWM channels
+
+Vladyslav Karpenko (3):
+      platform/x86: lenovo-wmi-other: Don't hide zero-valued attributes
+      platform/x86: lenovo-wmi-other: Return -EIO on invalid fan RPM
+      platform/x86: lenovo-wmi-other: Expose fan sensors without Fan Test Data
+
+ Documentation/wmi/devices/lenovo-wmi-other.rst |  24 ++
+ drivers/platform/x86/lenovo/wmi-other.c        | 341 ++++++++++++++++++++-----
+ 2 files changed, 304 insertions(+), 61 deletions(-)
+---
+base-commit: e3a6a03b2eae1417a60aaf995e16191c47390ac5
+change-id: afe665eb-lwmi-fan-pwm-b8b14099b062
 
 Thanks,
-Ren=C3=A9
-
+Rong
 
