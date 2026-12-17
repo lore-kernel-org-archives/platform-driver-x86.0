@@ -1,52 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797527708;
-	b=09ycGTV3X5VRga4keuvQtuCw1Mq/cQZGGY0aR2KYromaujLY0QdSSTQpcjyCtQmyNNWU
-	 3eEE9qpObANQPTdTbv1UGwoQNV6WCOkQGCvSZtljV7oIwMgUkfqkLmcAS9SHIgdOBGU6k
-	 Qihxs5HPASt7CS18/hA8y8Q2R/wFYz+5IzZ77PgUv10ZoZ4pt1deSfFBWUVcY7lsClw0/
-	 7QWNjbMT65ViJt/Qf58JDpnibIxUF05k1fEil395D1AoqICeyGweaFwuWXcGwFojqsSXu
-	 emFSxXh/CKoZ5WKDy4ghXreHTjEkM3WGuPlPXLGOWU5NVrCDzB9v/x7pQtEky5T02qA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527708;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
-	bh=utLFDjRJ9z68Pl+8rVBPencttCJxdr/Y+B5046qJDvo=;
-	b=fjaGjz0smR3CFgiEPFatzZK0XxJJxQQywQF+JoN6qZSTt4XA0n3htmpBXHjA7lpaF6Ac
-	 3ibcHfQND0OyRBt2p5/jchH0/JG3NYVEfexKCHE/ABsMx/2R7BILCY8kjTMVKOtAhzgsg
-	 +y1Dz0IZvXsQPbdS1oyxG3PHPbfIpJik0ZyzTcy9tYj+1gKHPhAMmZowMhAR6Ze/x9yat
-	 IqkdjDsQK307VtvVmTixM5S1fMKLzFu2mBiRGhf3mEMJHgfgtAB2OUAiXHHUkNeKI/AO+
-	 BEV+pnbPvPv6wxyFzWm/0GK5C8/5oruGCAz094JxJBEbvYrLWup68SN4kJjUXjqqZ+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=rKDrgDJh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797528716;
+	b=JelJNS2S8KirIdRJbBODtz8teisG8M7HhUPyIEIvzQb0FOrdwpnJubgdL6BUTuC+DI5W
+	 J4kJMcbwGkkqcuzY2H3VKDD/pZchtYWcNzH43lcfVJOGQaD/286O/C7L+Te5MXAUonXsO
+	 dxocxyx81X5D/dpC1VJPTNcpRoOErD0BUjb0+6Ri8ixOsK+sLHfjObOtBeipakocT2KaY
+	 xxFY1lHIYw0i1Z2EdvhOPTXWQ1vtqT9W+9px/9tPgLFbzb/OwTvqoejmrvwl2d0uLR7du
+	 WN5sLMwYTmHzHYSz1X/jfypjdpDerpBCtrQ3BrPcZffnybKzg6FuDT0KHyP10NlT+LA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528716;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=D8XjmU5Om6BcZH5Hk4RzQDc1Cj+YG01EZO6QrOCdKME=;
+	b=YkzKSCV51VNAcCSNbPz1Q3ga/Kfd4+ncoi8eJHYTHjpE5qFPE1yPallvrREXZiXzpOz4
+	 c/EKuIJNGVoB4lPoQmoG/SSTD0PA3gSLqRKVEyhnz+8kqRbN1Wx6VDymrYznN6n/ptucf
+	 5/i0c8OuRfMD+FILh+wbJebYfYYTEKMnnDGAlrfGoOCn8o3f7Zb6mgF9XsojbvUgpaTQD
+	 icQ0aMlji5p3HURzo+GPsCcsNO3AnfcsILNNptxydpEJ0FkUHfsD5ak59YvAiTM3fdiE/
+	 QAuZmUf0NZ7SNYJbIgme3gKX0O/WPqPCiRHWVcgbvsZmszSnnyOS6Ak/1wQG15PmQfg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rgqveNuW;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBBE3606A687;
-	Thu, 17 Dec 2026 17:15:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBBE3606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20702606A695
+	for <platform-driver-x86@vger.kernel.org>; Thu, 17 Dec 2026 17:31:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20702606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=rKDrgDJh
-ARC-Seal: i=1; a=rsa-sha256; t=1797527637; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=n0h4ellxlPYYN1uuFsdgMRtw1Ukk1dMiKopu7mcMs7yrZB2Elk0uwM0/9/JZNh7Bnbx/DxzdF8uJ4PAssKnAIAW4e/ySyOFfNF583LgRvih+hfL0cwaNDHH9E+fOMaGrWbS/JQLF1RvZt3DXJC1BJsnxbivF6Xuf9SUOzs8++HQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797527637; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=utLFDjRJ9z68Pl+8rVBPencttCJxdr/Y+B5046qJDvo=; 
-	b=OYts8yQP1dFKf9LvpARhFeK69DSx0KIIEdIX7W9TkaTi5Wh0o5NBp7LY/6j0trYRsEzvHWlZhxu1cPn7hWNF0uKVQgkO7dBnaylEODiLdG1b434F/S6GWo1iMFl5ZQqyVkg3M1Ab8H2o1r8YmAtMI4jPLgrmUMn27vO0HOrFCCU=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=rKDrgDJh1Yvyeqe7s6Z/0T5fDNMSyc8QlToX0ejTmTlLGp2dVLKL6OtR1KdZr9P2Bw79+AuuUkhJfCPaUZMt3+5LlSQ0mIDghCXAqJh+9lPbmESqL3OLutq9fAzlzwguC+m6WnDTN87mDc730Qu0t8e8jKIiyvzjSX/Sad/uIDtTlvostVBgneV8qyxCHjBJ/4pPko3yh7U+iOgH/Sdh7+Mo4FOvgehvn8fn0An8wPZbVtqEswlyI3Xphnlt5EuRsJLvd3JXPoiwfkQlcnAAHK1Tpz3qeW6r/8/Sm1hcQ8GfJkQjIkPG+KZ7MjY3odbtqgKKisymoyJE6pz3vwqBIw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=utLFDjRJ9z68Pl+8rVBPencttCJxdr/Y+B5046qJDvo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797527635269472.01220474566276;
-	Thu, 17 Dec 2026 09:13:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rgqveNuW
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48e09aa5264so656826f8f.2
+        for <platform-driver-x86@vger.kernel.org>; Thu, 17 Dec 2026 09:31:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797528714; x=1798133514; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D8XjmU5Om6BcZH5Hk4RzQDc1Cj+YG01EZO6QrOCdKME=;
+        b=rgqveNuWEqxQRwT/s0v9+VQ89A6/3+XTVurEJcUC/aeLDSxODfdcNJw7iE12LcXoyf
+         iSOfI7yehUC6NhYd7DskLHtOmgXpyPzFTTEviXipw+moPZ0Udg1BoY2nKlGqhXakhA/2
+         8wkW9hkJKO4Vky9KnkTcQKJF85n+xu90NRg7qMO3deDH4KW2eWtRkEvVtipZvxdsEmuw
+         FCnrJGuUY5u4/keLxi3+8yqCX5y6bWreViO+u8H1+VFXL85NZEG+jQKVcF3hVMBWPEuF
+         fIpnLzv7CRPd1+LaLEUd2JzJvQnaIIo0t/NQIrYWIX6LGnlBDuIAMX451sbHpJrdjxkI
+         I+Gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797528714; x=1798133514;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D8XjmU5Om6BcZH5Hk4RzQDc1Cj+YG01EZO6QrOCdKME=;
+        b=vlc/6hT6sCbvdkjUnNP2Pvbd3HmG5rXurXfBqAaqQuaYlgr3wkmTrVy+FjOxOqo2AZ
+         xYl1BkGKbAbtUIEh3SuITPB7EM0J/n/wwp/ODWUrsZ2TMtM6a7f5zrjYIrjxzJdBGksp
+         EmRll5ZTeFsjSfA9jwsjVL/dTZjHwgLkgIJkP3+XkHBXbjGOCysRhwB9Fo6ipTt339HK
+         gh1qvUPLZJfcYEMF5eLj41GU7T41WaE7cnuOpVfEROaR1o4qxuceb39gs/2RS7inury1
+         oi9KLuWK4NaqO64UBixHX8RIpFM4104dvKYf232JF6xTCTqAg9BiBKgtAxkB6q7F7g/Y
+         z8sg==
+X-Forwarded-Encrypted: i=1; AL+hErHfsZUmiSK3+fkXI2IVUA4+XGv5RtZwhn2RbhAM0wdQAi6RS6eLysiJfx3qQLxRYjlfN0SXx36UKN6nBijWGOLTN6Pg@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiAZZzQBq89rpfOAmCtPJ5LD7QAEB/tXBs/4vQAUhRL3bQh6hv
+	T/Gn/m1cWExibr/2sn1/JJt/dNamSsGM0jcQmf1FrSnQVSuESupkzLgs
+X-Gm-Gg: AZFdTZdkVpP8s8/SABfjfReXMHzDIsrKXArCeRc1k04s0Lpebgj2RjcHW5v20K4VXEB
+	vK/kQ48q0j3syaPvtdI4TPl1yWkgEUGnF//nFkFogGAvZwLNMi9L9VZql5SIcYKfxWJI0cqM6ky
+	Zv9b090WbmCM+VLZdrHTbj/agxW0t8u1qIrAaR1J0VfW/3zVLfr3Q/dtMblhY7ovtx9ciSEElHa
+	O320YtxHk+hcgCv6hT7nZhK7KFUuUspVczX/mgu+kZVvFoIbw3/EDhvmMM07VyjgUWp6VE5cgrC
+	Ns4vOvzln5QXNb6FCl+qyekFbKkm+m6YGE0ImUumMp6HRNTxI+Fha3VpOHlFF/45vYSBF4b++7a
+	TMiJeXH0sg5ecmStm8fXvsgFVMDWIL7/S6PcWq9bknRTr5KVr0lzHZeY53kLt+8DxieDPWo6ljt
+	1bch38b6DjgyKnbN0HLZ4GOXEaY9hk2o/kLdUaAwgntlCqRMRpU1b0IbqznjEwWlmVJJo+qgJzX
+	2HVAYwFG1SOfXKZQU2XEdTbOuOBe5g7FqkHtxKr5X8YX4lbNNWTbmDO7IKE9mClZr2XNZr4sCGL
+	2yZMn1ztqkGcfWDTc3yRRT/4yAk5AOUcIeiuoPJbiKjQerJBARY0FQ7hzlWv1c+TG6Hy9LnuXSR
+	pg+ymRZA5Z455I3OREo6G3MhkmI4WRJxiDG0lkvTX02FwL49qcUb6l71yDTsIcMM=
+X-Received: by 2002:a05:6000:45ca:b0:4a4:6f81:ca15 with SMTP id ffacd0b85a97d-4ec1e70a006mr3584009f8f.15.1797528714052;
+        Thu, 17 Dec 2026 09:31:54 -0800 (PST)
+Received: from dev.tailad3858.ts.net ([158.47.184.26])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm13927914f8f.41.2026.12.17.09.31.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:31:53 -0800 (PST)
+From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+To: Rong Zhang <i@rong.moe>
+Cc: Punnay Sharma <punnaysharma805@gmail.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Armin Wolf <W_Armin@gmx.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Antheas Kapenekakis <lkml@antheas.dev>,
+	Aditya Dash <mradityadash@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] platform/x86: lenovo-wmi-other: Expose fan full speed via pwm1_enable
+Date: Thu, 17 Dec 2026 18:31:52 +0100
+Message-ID: <20261217173152.992378-1-karpenkovladyslav227@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179752762327.969794.12324754289861664185.b4-review@b4>
+References: <20261216-feat-lenovo-wmi-other-fullspeed-v1-1-2eaf4edbcd16@gmail.com> <179752762327.969794.12324754289861664185.b4-review@b4>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -56,397 +112,49 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] platform/x86: lenovo-wmi-other: Expose fan full speed
- via pwm1_enable
-From: Rong Zhang <i@rong.moe>
-To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Antheas Kapenekakis <lkml@antheas.dev>, 
- Aditya Dash <mradityadash@gmail.com>, 
- Punnay Sharma <punnaysharma805@gmail.com>, 
- Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org, 
- linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261216-feat-lenovo-wmi-other-fullspeed-v1-1-2eaf4edbcd16@gmail.com>
-References: <20261216-feat-lenovo-wmi-other-fullspeed-v1-1-2eaf4edbcd16@gmail.com>
-Date: Fri, 18 Dec 2026 01:13:43 +0800
-Message-Id: <179752762327.969794.12324754289861664185.b4-review@b4>
-X-Mailer: b4 0.17-dev-a1972
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 
-Hi Vladyslav,
+Hi Rong,
 
-Thanks for working on this.
-
-> The Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) has no LENOVO_FAN_TEST_DATA
-> and its per-fan RPM setters are no-ops, so its fans are exposed
-> read-only. Its LENOVO_CAPABILITY_DATA_00 still advertises the global Fan
-> Full Speed switch, which toggles all fans between automatic control and
-> full speed.
-> 
-> When no fan channel is tunable and the switch is advertised with GET and
-> SET support and an initial read succeeds, expose pwm1_enable without
-> pwm1. Accept 0 (full speed) and 2 (auto) and return -EINVAL otherwise.
-> Per-channel control already owns pwmX_enable with 0 simulated through
-> the RPM setter, so prefer per-channel control whenever it is exposed.
-> 
-> SetFeatureValue() gives no reliable confirmation that a write took
-> effect (the no-op RPM setters on this laptop return 0), so read the
-> switch back after each write and return -EIO on a mismatch.
-> 
-> On the tested laptop, the EC retains the switch across platform profile
-> changes but acts on it only on AC power in the custom profile, where
-> both fans ramp to 5200 RPM. In other profiles or on battery, pwm1_enable
-> still reads 0 while the switch is set, even though the fans follow the
-> automatic curve. Do not gate writes on the GameZone thermal mode: the
-> HWMON code works without lenovo-wmi-gamezone, and GameZone still reports
-> custom on battery.
-> 
-> Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-> ---
-> Based on Rong Zhang's "Improve fan reporting and add simulated PWM
-> control" series [1]. 
-
-The timing is not very good. We are close to the v7.4 final release. I
-don't want to introduce more non-trivial changes this late.
-
-Meanwhile, Punnay Sharma is also working on adding support for Fan
-Method, i.e., custom fan curves. I'd suggest you coordinate with them
-and add Fan Fullspeed + Fan Method support in the same series.
-
-See https://msgid.link/20261214044540.215275-1-punnaysharma805@gmail.com
-
-I will continue reviewing your changes though, see below.
-
-> Unlike the earlier Legion Go RFC [2], this probes
-> the switch through LENOVO_CAPABILITY_DATA_00 rather than a DMI table and
-> only exposes it when no fan channel has per-channel control.
-> 
-> Additional checks on AC power: tested all five platform profiles
-> (low-power, balanced, performance, max-power, custom); writing 2 clears
-> the switch in all of them, the fans still ramp on the automatic curve
-> under CPU load in balanced with the switch set, 
-
-> and pwm1_enable works
-> with lenovo-wmi-gamezone unloaded.
-
-What if the device boots with balanced mode selected?
-
-> 
-> On this model the EC retains the switch in every profile but acts on it
-> only in custom on AC, so pwm1_enable can read 0 while the fans follow
-> the automatic curve. Is reporting the stored switch state acceptable, or
-> should writes be refused outside custom?
-
-I suppose the limitation only exists on some devices, i.e., not all. I
-don't want to introduce more DMI quirk tables, so it's acceptable as
-long as the behavior is documented.
-
-> 
-> AI coding assistants (Gemini, Claude, and Codex) helped with code
-> drafting, review, and changelog editing; all changes were verified and
-> hardware-tested on the target laptop by the author.
-> 
-> [1] https://lore.kernel.org/platform-driver-x86/20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe/
-> [2] https://lore.kernel.org/platform-driver-x86/20260821214728.87773-2-mradityadash@gmail.com/
-> ---
->  Documentation/wmi/devices/lenovo-wmi-other.rst |  15 ++-
->  drivers/platform/x86/lenovo/wmi-other.c        | 126 +++++++++++++++++++++++++
->  2 files changed, 138 insertions(+), 3 deletions(-)
+On Fri, Dec 18, 2026 at 01:13:43AM +0800, Rong Zhang wrote:
+> The timing is not very good. We are close to the v7.4 final release. I
+> don't want to introduce more non-trivial changes this late.
 >
-> diff --git a/Documentation/wmi/devices/lenovo-wmi-other.rst b/Documentation/wmi/devices/lenovo-wmi-other.rst
-> index 3e3723b19b4b..cc58440cd2df 100644
-> --- a/Documentation/wmi/devices/lenovo-wmi-other.rst
-> +++ b/Documentation/wmi/devices/lenovo-wmi-other.rst
-> @@ -48,9 +48,9 @@ The following HWMON attributes are implemented:
->   - pwmX: simulated PWM
->   - pwmX_enable: fan speed control method
->  
-> -When LENOVO_FAN_TEST_DATA is unavailable, only read-only attributes (fanX_div
-> -and fanX_input) are exposed by default; other attributes remain hidden unless
-> -both expose_all_fans and relax_fan_constraint are set.
-> +When LENOVO_FAN_TEST_DATA is unavailable, fanX_div and fanX_input are exposed
-> +by default; per-channel tuning attributes remain hidden unless both
-> +expose_all_fans and relax_fan_constraint are set.
+> Meanwhile, Punnay Sharma is also working on adding support for Fan
+> Method, i.e., custom fan curves. I'd suggest you coordinate with them
+> and add Fan Fullspeed + Fan Method support in the same series.
 
-I will pick this hunk into my v2.
+Makes sense, I will hold off on v2 until the next cycle.
 
->  
->  Due to the internal RPM divisor, the current/target RPMs are rounded down to
->  its nearest multiple. The divisor itself is not necessary to be a power of two.
-> @@ -67,6 +67,15 @@ Writing 0 (no fan speed control) to pwmX_enable sets the fan to the maximum
->  mapped RPM, but reading back in this case will return 1 (manual) because the
->  full speed behavior is simulated using manual control.
->  
-> +If no fan channel is tunable and the firmware advertises a readable and
-> +writable global Fan Full Speed switch that can be read at registration,
-> +pwm1_enable is exposed without pwm1 and controls all fans at once. Writing 0
-> +requests full speed and writing 2 restores automatic control; other values
-> +return -EINVAL. Reading returns the switch state (0 or 2), which may differ
-> +from actual fan behavior: on Lenovo LOQ 16IRH8 the EC retains the switch
-> +across platform profile changes and honors it only on AC power in the custom
-> +profile.
+> > and pwm1_enable works with lenovo-wmi-gamezone unloaded.
+>
+> What if the device boots with balanced mode selected?
 
-You don't need to mention the specific model here, or else it could
-become an endless list in the future.
+Then writing 0 still succeeds and reads back 0, but the fans stay on the
+automatic curve: on 82XW the EC acts on the switch only in custom on AC,
+and without lenovo-wmi-gamezone there is no platform_profile path to
+select custom. In my unloaded test, custom was already active before
+unloading the module, so it only showed that the HWMON path itself does
+not depend on gamezone.
 
-> +
->  LENOVO_CAPABILITY_DATA_01
->  -------------------------
->  
-> diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
-> index c8e6a46fc267..d959113f8b0b 100644
-> --- a/drivers/platform/x86/lenovo/wmi-other.c
-> +++ b/drivers/platform/x86/lenovo/wmi-other.c
-> @@ -86,6 +86,7 @@ enum lwmi_feature_id_psu {
->  	LWMI_FEATURE_ID_PSU_CHARGE_BEHAVIOUR =	0x02,
->  };
->  
-> +#define LWMI_FEATURE_ID_FAN_FULLSPEED 0x02
->  #define LWMI_FEATURE_ID_FAN_RPM 0x03
->  
->  #define LWMI_TYPE_ID_CROSSLOAD	0x01
-> @@ -114,6 +115,10 @@ enum lwmi_feature_id_psu {
->  #define LWMI_CHARGE_TYPE_STANDARD	0x00
->  #define LWMI_CHARGE_TYPE_LONGLIFE	0x01
->  
-> +#define LWMI_ATTR_ID_FAN_FULLSPEED                                      \
-> +	lwmi_attr_id(LWMI_DEVICE_ID_FAN, LWMI_FEATURE_ID_FAN_FULLSPEED, \
-> +		     LWMI_GZ_THERMAL_MODE_NONE, LWMI_TYPE_ID_NONE)
-> +
->  #define LWMI_ATTR_ID_FAN_RPM(x)                                   \
->  	lwmi_attr_id(LWMI_DEVICE_ID_FAN, LWMI_FEATURE_ID_FAN_RPM, \
->  		     LWMI_GZ_THERMAL_MODE_NONE, LWMI_FAN_ID(x))
-> @@ -215,6 +220,8 @@ struct lwmi_om_priv {
->  		bool capdata00_collected : 1;
->  		bool capdata_fan_collected : 1;
->  		bool has_fan_test_data : 1;
-> +		bool fullspeed_supported : 1;
-> +		bool fullspeed_exposed : 1;
+> I suppose the limitation only exists on some devices, i.e., not all. I
+> don't want to introduce more DMI quirk tables, so it's acceptable as
+> long as the behavior is documented.
 
-Why two flags? You can multiplex the same one at probe-time and at
-run-time. Let's call the unified one "expose_fullspeed".
+Good, I will document the behavior without naming the specific model,
+and drop the first .rst hunk once your v2 is out.
 
->  	} fan_flags;
->  
->  	enum power_supply_charge_behaviour charge_behaviour;
-> @@ -245,6 +252,10 @@ struct lwmi_om_priv {
->   * 4. expose_all_fans skips the probe and keeps channels without a usable constraint;
->   *    relax_fan_constraint makes fanX_target tunable, but only for channels kept by
->   *    expose_all_fans.
-> + * 5. When no fan channel is tunable and capdata00 advertises LWMI_ATTR_ID_FAN_FULLSPEED,
-> + *    a single pwm1_enable (0=full speed, 2=auto) is exposed as a device-wide fallback.
-> + *    Per-channel tuning (including via expose_all_fans + relax_fan_constraint) takes
-> + *    precedence.
->   */
->  static bool expose_all_fans;
->  module_param(expose_all_fans, bool, 0444);
-> @@ -314,6 +325,64 @@ static int lwmi_om_fan_get_set(struct lwmi_om_priv *priv, int channel, u32 *val,
->  	return (retval == 0 || retval == 1) ? 0 : -EIO;
->  }
->  
-> +/**
-> + * lwmi_om_fan_fullspeed_get() - Get global fan Full Speed switch state
-> + * @priv: Driver private data structure
-> + * @enable: Output pointer for the current switch state
-> + *
-> + * Return: 0 on success, or an error code.
-> + */
-> +static int lwmi_om_fan_fullspeed_get(struct lwmi_om_priv *priv, bool *enable)
-> +{
-> +	struct wmi_method_args_32 args = {
-> +		.arg0 = LWMI_ATTR_ID_FAN_FULLSPEED,
-> +	};
-> +	u32 retval;
-> +	int err;
-> +
-> +	err = lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_GET,
-> +				    (unsigned char *)&args, sizeof(args), &retval);
-> +	if (err)
-> +		return err;
-> +
-> +	if (retval > 1)
-> +		return -EIO;
-> +
-> +	*enable = retval;
-> +	return 0;
-> +}
-> +
-> +/**
-> + * lwmi_om_fan_fullspeed_set() - Set global fan Full Speed switch state
-> + * @priv: Driver private data structure
-> + * @enable: True to enable Full Speed, false to restore automatic control
-> + *
-> + * Updates the firmware's global fan Full Speed switch and reads it back to
-> + * verify that the firmware latched the switch.
-> + *
-> + * Return: 0 on success, or an error code.
-> + */
-> +static int lwmi_om_fan_fullspeed_set(struct lwmi_om_priv *priv, bool enable)
-> +{
-> +	struct wmi_method_args_32 args = {
-> +		.arg0 = LWMI_ATTR_ID_FAN_FULLSPEED,
-> +		.arg1 = enable,
-> +	};
-> +	bool readback;
-> +	int err;
-> +
-> +	err = lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_SET,
-> +				    (unsigned char *)&args, sizeof(args), NULL);
-> +	if (err)
-> +		return err;
-> +
-> +	err = lwmi_om_fan_fullspeed_get(priv, &readback);
-> +	if (err)
-> +		return err;
-> +
-> +	return readback == enable ? 0 : -EIO;
-> +}
-> +
->  /**
->   * lwmi_om_hwmon_is_visible() - Determine visibility of HWMON attributes
->   * @drvdata: Driver private data
-> @@ -333,6 +402,9 @@ static umode_t lwmi_om_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_t
->  	bool visible = false;
->  
->  	if (type == hwmon_pwm) {
-> +		if (priv->fan_flags.fullspeed_exposed)
-> +			return (attr == hwmon_pwm_enable && channel == 0) ? 0644 : 0;
+> Why two flags? You can multiplex the same one at probe-time and at
+> run-time. Let's call the unified one "expose_fullspeed".
 
-Please utilize the switch statements below. For example:
+Will do, and I will fold in the switch-statement integration, inlined
+fullspeed set calls, and the comment on the valid == 0 check.
 
-> +
->  		switch (attr) {
->  		case hwmon_pwm_input:
+Punnay, my LOQ 16IRH8 exposes both Fan Method and Fan Table Data WMI
+devices (without Fan Test Data), so I can test your series on it as
+well. Once Rong's v2 is out, I can rebase the reworked Full Speed patch
+and send it for you to carry in your series, or post it on top of yours,
+whichever you prefer.
 
-		if (priv->fan_flags.expose_fullspeed)
-			return 0;
-
-		fallthrough;
-
->  		case hwmon_pwm_enable:
-
-		if (priv->fan_flags.expose_fullspeed)
-			return channel == 0 ? 0644 : 0;
-
-> @@ -416,6 +488,18 @@ static int lwmi_om_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
->  	u32 retval = 0;
->  	int err;
->  
-> +	if (priv->fan_flags.fullspeed_exposed && type == hwmon_pwm &&
-> +	    attr == hwmon_pwm_enable && channel == 0) {
-
-Ditto.
-
-> +		bool fullspeed;
-> +
-> +		err = lwmi_om_fan_fullspeed_get(priv, &fullspeed);
-> +		if (err)
-> +			return err;
-> +
-> +		*val = fullspeed ? LWMI_FAN_PWM_ENABLE_FULL : LWMI_FAN_PWM_ENABLE_AUTO;
-> +		return 0;
-> +	}
-> +
->  	if (type == hwmon_fan) {
->  		switch (attr) {
->  		/*
-> @@ -495,6 +579,24 @@ static int lwmi_om_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
->  	u32 raw, min_rpm, max_rpm;
->  	int err;
->  
-> +	if (priv->fan_flags.fullspeed_exposed && type == hwmon_pwm &&
-> +	    attr == hwmon_pwm_enable && channel == 0) {
-
-Ditto.
-
-> +		bool fullspeed;
-> +
-> +		switch (val) {
-> +		case LWMI_FAN_PWM_ENABLE_FULL:
-> +			fullspeed = true;
-> +			break;
-> +		case LWMI_FAN_PWM_ENABLE_AUTO:
-> +			fullspeed = false;
-> +			break;
-> +		default:
-> +			return -EINVAL;
-> +		}
-> +
-> +		return lwmi_om_fan_fullspeed_set(priv, fullspeed);
-
-This should be inlined to eliminate the fullspeed variable.
-
-> +	}
-> +
->  	lwmi_om_fan_get_constraint(priv, channel, &min_rpm, &max_rpm);
->  
->  	if (type == hwmon_pwm) {
-> @@ -632,6 +734,7 @@ static bool lwmi_om_fan_probe_ro(struct lwmi_om_priv *priv, int channel)
->   */
->  static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
->  {
-> +	bool has_tunable = false;
->  	int i, valid;
->  
->  	if (WARN_ON(priv->hwmon_dev))
-> @@ -658,6 +761,8 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
->  			continue;
->  
->  		if (priv->fan_info[i].min_rpm >= 0 && priv->fan_info[i].max_rpm >= 0) {
-> +			if (priv->fan_info[i].supported & LWMI_SUPP_SET)
-> +				has_tunable = true;
->  			valid++;
->  			continue;
->  		}
-> @@ -674,6 +779,8 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
->  			continue;
->  		}
->  
-> +		if (tunable && (priv->fan_info[i].supported & LWMI_SUPP_SET))
-> +			has_tunable = true;
->  		valid++;
->  
->  		if (!tunable) {
-> @@ -689,6 +796,17 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
->  		return;
->  	}
->  
-> +	if (priv->fan_flags.fullspeed_supported && !has_tunable) {
-> +		bool fullspeed;
-> +		int err;
-> +
-> +		err = lwmi_om_fan_fullspeed_get(priv, &fullspeed);
-> +		if (err)
-> +			dev_dbg(&priv->wdev->dev, "failed to probe fan full speed: %d\n", err);
-> +		else
-> +			priv->fan_flags.fullspeed_exposed = true;
-> +	}
-
-	[Severity: Medium]
-	Should the fullspeed_supported probe run before the early return on
-	valid == 0?
-	
-	Right above this block, lwmi_om_hwmon_add() returns early when valid == 0.
-	If firmware advertises LWMI_ATTR_ID_FAN_FULLSPEED with no valid per-fan RPM
-	channels, this exits before lwmi_om_fan_fullspeed_get() and skips hwmon
-	registration, leaving pwm1_enable unexposed.
-	
-	Probing fullspeed_supported first and returning early only when
-	valid == 0 && !priv->fan_flags.fullspeed_exposed would expose pwm1_enable
-	whenever no fan channel is tunable, matching the documentation.
-	
-I believe you can shut Sashiko up by adding a comment. It's meaningless
-and fragile to expose pwm1_enable when fan reporting is unavailable.
-
--- 
 Thanks,
-Rong
-
+Vladyslav
