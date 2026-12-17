@@ -1,77 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797544321;
-	b=ZmRclkuYgYt6v+dMsv66QfvlWACNKg+PthT5I/ovzIQBwhdUDwC6OR+JwNfz5y+EPXqC
-	 n6JCIp7AKHexD+DVtApehxTGaS5/IA9jVUHiaJ6Wz6liSGIxQUCxoKR9g823qLfAnproq
-	 M6ybtqI6lLqr4Ca5n05fd6j2CWpIf3jOQyr0WibpbNhx/k3noJSRC3mhkJk2MPOmvvaQm
-	 2WuM6DL0eZSBqwmNz0O7TVBt+n5Ld/bW01Oy/umZej9cXSGjjQoqklfHPStPFD+FtId2N
-	 6cw+DNmi31megvKC++w/kGWNIAN2xodqavysGXLb8alU2LPcR5C+UayZUPGNi73hpvA==
+	t=1797544553;
+	b=xU3LUnN10cq86a9M/F+uQSZB5l3G1Y5GyG3S3wgHLK5sijpI7MnvaZFtMXm67OaGCsvd
+	 gazVuQwTThBE9HU+YylX+d8RZwMe2EIdJusjTDjEkWDq2M6hIREYakf+FIhqd+EvLbeYp
+	 a+CEX0TkFuaImXaotngLGnHsbbQJ+odY+cZPy0JXX5hbMEuuRDRMO8QP2eRUN7dGBgC5V
+	 /Y57dTez11DaUOgGpdr9f1N6zXO3yWx+AArxSlheIYh/doIdnx5kjtC+IVFNie4MZgZVS
+	 zOD0EVvLm9FyoqT+gsxMFsmoOKuW4ILNKlKpBNXg46ILdSpFhfrVpp0CKW0U+08++EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797544321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797544553;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
 	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
 	 UI-OutboundReport;
-	bh=1gxyEyusYzOKNKr8nSDWHcoOAH1thneYx9Azbwf6qVE=;
-	b=KIngZo+EWsZyiDHv/HpQ99XHEGs+xqczzq6xIZGzB5Gc1/ZObXWSffoAhkYpcSferXn1
-	 gUMm/NLSWpaGQEdaexVgfm8OoAFPW2WRV6vrHYmwYSHyzrAbnTg+ebI6zrZQDLwAAUyro
-	 jQnFELUQaGXmSK3wnljJL1huGKcLTBqq2cOqdJH3Igs3SCowlbVk+U0oGRlSMt7id/hnN
-	 IzoXq1wERwEu5TFKvhNM2WHmD1y3l/28fkFv/6UzQKXebKt3VC4HJ+nN07dvl0e7JbgHk
-	 X0urDaIeUbXLZO03wutcA7K4nBJs+ywQXsZnMAuBEciDlTiqvbmsuNlMrbj0x95dixg==
+	bh=VtU5Ilmsfi6f7Nzi0ffufBoXg1sb9PLEfaC32KWZqMU=;
+	b=5qy23+ycNeQNhT9nYVTr2zdF8ZG8ouAHINfO+MQR/vjGX7Rx9MoGn3NZwbSbsj/cDyST
+	 UglUvdDluMGeAr5KQp8JetqIzr/m7+5FjQ1xT0+uCgTuduN/pyA7vBLj1U1NGhI1LgQ6W
+	 J0w6SCXqcFeEBSytb81p57wsmmF6p8rmY5y/a9/uBEAAHNV4AqSI37qSs9rONX+MCbZ3o
+	 Ks+g2NSHeRj5y/MbDIUbg7iFJgQyvVUQgMVC1f83Q20X/FKv+JGnkXnUR+4ZR+DpMs+Kj
+	 W0KICz/X8P+XCMIOccyl+OdCOf6/kT8T1qTXNYUymmq4vfuu+BNGGC4u3H22L85Vb2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmx.de;
 	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=KKS9eUB9;
+	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b="CxZt/Vp3";
 	arc=none smtp.remote-ip=212.227.17.22
 Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CDBA606A32E
-	for <platform-driver-x86@vger.kernel.org>; Thu, 17 Dec 2026 21:52:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CDBA606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46997606A33C
+	for <platform-driver-x86@vger.kernel.org>; Thu, 17 Dec 2026 21:55:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46997606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=KKS9eUB9
-DKIM2-Signature:  i=1; m=1; t=1797544318;
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=CxZt/Vp3
+DKIM2-Signature:  i=1; m=1; t=1797544550;
  mf=PFdfQXJtaW5AZ214LmRlPg==;
  rt=PHBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnPg==;
  d=gmx.de;
- s=s31663417:rsa-sha256:tn3WxaHC7b5oRmEncezmQPXIsTV2
-   +XpyiaLMywJhaVzP/kr9t2eK2kfawQRzXsJjE17WtlHHz1z5tuhPkANp7lOkQ+DMkQpp93wZ3v7
-   MSw+lQf7YSE7eQq+qBEqteOzOtGjufMyIDEbY+ZzsD5pI1ZV48G8dI9NsbSwdiyq/E3mlh/1nAN
-   Uzj8QXcb+30qTtKdMVuXdDgtSC+wGE83Sab6TEKWDZAvizoHcOxXioW/r4qyA8Ce89Kr0iub/wu
-   UHU+GTzlc4l0wB18UH6uMmnGbIFOr5iiRkkhDz4+uVzRtumEnBv0+b06PtYGkyLEyJT376Qi5r5
-   O7VIoyEAHGVX5w==;
+ s=s31663417:rsa-sha256:VY/b74RnE1PfTVa20gimxqDnRrxs
+   4O+KaL1LaCsntW8eLZRuqUIk3gxHJZzWPkI8uRFMieMC3JQZXNFxhfuXzavepAeTPoNOG35Q1LV
+   HlnQFRFYtbucGJOSaHMpuv5fyJM9ImKaHR/SMbqOD7cgxrZwnoaO4jLnApcahs/e/CJrXS2UHcr
+   IPHVcRoGp4wSuHq05I0rGU/Vw4iz+9uNl4iiWT69HTR1I6D9PBd42s2Plclk8VuGTakQ2WvDK1U
+   0/D0LdiGP48HELT485n4faVVQHqlOCe5EcbgisRL6Un4XFJxaN5D2dcXR5ckU5khpPbDDtEa0k6
+   t8pipjr2gmrn6g==;
 Message-Instance:  m=1;
  h=sha256:
-   7WI91M6vBoy1xaNXgSBDFQUDNJKJuTRwZQ5R49XWZrc=:
-   i2kQuGrtkmB2grtjcoafNApzs/FNUCvhfSluboo0aWo=,
+   o9bX13vkyGrstay/C6y9Ck0CC4vqK+dyr9315+d70Mk=:
+   yoJzWIPXVyBDqSDamUyW5qdLEzU/ANfIz0vF0II1Thc=,
   sha512:
-   b1Y9I8vsZS+EnCIlPDzGL6yZpuMe/v6JrNBuPG6aAn/PBHA/74l4vl3L1AXl/4UAo6TaEsMb1Yy0gzpJNzqmYg==:
-   OLjTkkjmpPEoyzEUErAdN8nG9q9uOxZc0MSUdOE6AkUYRhkvSslbvB0fA+QbSFiJ9sS2rOkB2z36TVT87URtow==;
+   eKZc7XfCFRpW/7JCQi9tHvaPlBjcGQrCfhvMUoyTjabuiNeOEkJQKg1Y+QamgJX5wp8uQRtCHNlluJO70SJUWQ==:
+   tbzSuudHfc+UQaXu63Ix/xcWxFzzrVT9YDiMFmM7w4YLW9qzaXghLGp9U7YOtCHGUryfEF6GFzrkn7/kwM9a9w==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1797544283; x=1798149083; i=w_armin@gmx.de;
-	bh=1gxyEyusYzOKNKr8nSDWHcoOAH1thneYx9Azbwf6qVE=;
+	s=s31663417; t=1797544472; x=1798149272; i=w_armin@gmx.de;
+	bh=VtU5Ilmsfi6f7Nzi0ffufBoXg1sb9PLEfaC32KWZqMU=;
 	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
 	 References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:cc:content-transfer-encoding:
 	 content-type:date:from:message-id:mime-version:reply-to:subject:
 	 to;
-	b=KKS9eUB9j8sjf040YDnlmWv+4tnzJYFib2zMRDC7Q7omeeZc9JGalMHTidqOaHMR
-	 Khte7uDcCx223Vd01xKiVqYmqpmT1Q9YPYd57y7Qm765yABGcvl1Ll06si/IVJ+wu
-	 3/+WyTh5Nb3SJO0de5lyk/M1bearul+Sp+Ikp04XZLZj7yR4J8TlF/xdiJjg066Bp
-	 bNiB2sgDRnWu+wqjFV1ebxbXpzpuo6Ou9S6ksZ4pQvDJ6Svzx1eap32cQBnKA8Z23
-	 EhjXXXw48sJAgl2Wg3NIdSwIXOlY4UE5X4185T+UyM2ITbEbiQi2bsm+Yfgr1PAj/
-	 y1hhrVkCrKfWGSIQ6Q==
+	b=CxZt/Vp3kZTz3A6ARLV222F36KgG+vsJ/cy7twjZuRTsRzaHxmMl0FbRZgMnDy78
+	 tEsx/IqfRkaSc218LeoVhwwbCNxpSMVTTDxxlH36dvqehf453bg678NP1ZFP+37QW
+	 3AMouUadrMk07NVWKVFZUmTJNWM4/8Ali2KxIfPoS1dhfJ34rKOat5eln3zvfpKTL
+	 fYjJLMPYufk4qXgu9v2eqd99PunSMBVAQabuMzO3GycXpayGKkMz9G61d5DikkAtu
+	 lrtoRdXByffnW/OcMwvi3V+AmYYGW3XZNe0luNoaqZrI+q+tUljIVwyPLAM1Z1AXw
+	 /gtFKPZV7GP2nBCYCw==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1N9Mtg-1yPhPS3Mua-016GxN; Thu, 17
- Dec 2026 22:51:22 +0100
-Message-ID: <b8b79e8f-81cf-4a54-99b9-ccbe37f52876@gmx.de>
-Date: Thu, 17 Dec 2026 22:51:19 +0100
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MZTmY-1xqudV45xu-00MM7Y; Thu, 17
+ Dec 2026 22:54:32 +0100
+Message-ID: <4013c42f-2be3-4d9a-8e43-bdbf9f8c4b78@gmx.de>
+Date: Thu, 17 Dec 2026 22:54:30 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -82,240 +82,725 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 9/9] platform: dell: laptop: Don't load if SMBIOS
- replies are too short
-To: =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, Brian Mak <bmak@nvidia.com>
-Cc: Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- David Cemin <dcemin@nvidia.com>, Lucas De Marchi <ldemarchi@nvidia.com>,
+Subject: Re: [PATCH v3 3/9] platform: dell: Move out of x86 directory
+To: Brian Mak <bmak@nvidia.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: David Cemin <dcemin@nvidia.com>, Lucas De Marchi <ldemarchi@nvidia.com>,
  Kurt Borja <kuurtb@gmail.com>, Stuart Hayes <stuart.w.hayes@gmail.com>,
- Matthew Garrett <mjg59@srcf.ucam.org>, Lyndon Sanche <lsanche@lyndeno.ca>,
+ Matthew Garrett <mjg59@srcf.ucam.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, Lyndon Sanche <lsanche@lyndeno.ca>,
  Prasanth Ksr <prasanth.ksr@dell.com>, Jonathan Corbet <corbet@lwn.net>,
  Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- "Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
- "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+ <rdunlap@infradead.org>, platform-driver-x86@vger.kernel.org,
+ Dell.Client.Kernel@dell.com, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 References: <20261207221954.74225-1-bmak@nvidia.com>
- <20261207221954.74225-10-bmak@nvidia.com>
- <20261214215326.kz7bfj6fkrwmigrx@pali>
- <bf54a232-4704-4a5c-990a-03891d9466d5@nvidia.com>
- <20261216130458.apugwgjzekzsgehi@pali>
+ <20261207221954.74225-4-bmak@nvidia.com>
 Content-Language: en-US
 From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <20261216130458.apugwgjzekzsgehi@pali>
+In-Reply-To: <20261207221954.74225-4-bmak@nvidia.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:m0L+euO9eaWP5v40U+DEGxwRQpQiaQT4P/NXVgIucW56hDq9vfe
- HWSdeIlNll50U+K7mEkKIAOQ6JjD4xSBZzBchJ9Q5VoJE/02gjbD4efKT+51KBXJR9GIB7M
- hv28/sLEMubwNB2axQBPoywD0KtKW0LeNIshY+ZoNyg53rnw0ckRjpNFSOA8v6XY6y/MLZY
- 8a4v0rp9HUWb2J5raQrsw==
+X-Provags-ID: V03:K1:9Tg33n9UCi/oII7CNX5tX2TnATlP/K5wK8ha1uAGOFLq4ie3YQv
+ ADn7wVaaFsiO6sxrSWA1G/g8ZsV71RfEhoPrX+95qdC9zVMPGhhfINjv2mjtKLmCVgjmGAe
+ O14MUg6LAQlkZ+0sOKBv8oFrFl++06Ssgp0icEz/6VkQUSFUkTvTAZQMfoLYn48F/BGhGdx
+ 8/yENKku0LLwadd02G6+g==
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:PVl95/96lJI=;8U0MUMkJOvFzbztSRjjmhwU8cAW
- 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
+UI-OutboundReport: notjunk:1;M01:P0:nSKxpyaSNyk=;C0ZH203IPRSdNnsybbLxGtw6nCk
+ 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
 
-Am 16.12.26 um 14:04 schrieb Pali Roh=C3=A1r:
-> On Tuesday 15 December 2026 01:02:06 Brian Mak wrote:
->> On 12/14/26 13:53, Pali Roh=C3=A1r wrote:
->>> On Monday 07 December 2026 14:19:49 Brian Mak wrote:
->>>> Since commit 6f918e3d95c9 ("platform/x86: dell-smbios-wmi: Use new
->>>> buffer-based WMI API"), the WMI core rejects SMBIOS call replies that
->>>> are shorter than the request buffer, and the call fails with -ENODATA=
-.
->>>> On the Dell XPS 16 Creator Edition, the firmware returns short buffer=
-s,
->>>> so every SMBIOS call fails.
->>>>
->>>> dell-laptop still registers the mute and mic-mute LEDs and the batter=
-y
->>>> charge control attributes, because they only depend on their tokens
->>>> being present in the DMI table. Every access to them then fails.
->>>>
->>>> Before registering anything, send the keyboard backlight information
->>>> request that kbd_init() already sends, and refuse to load if it fails
->>>> with -ENODATA. Skip this on machines with quirks, as SMBIOS calls are
->>>> presumed to be working on those machines.
->>>>
->>>> Signed-off-by: Brian Mak <bmak@nvidia.com>
->>>> ---
->>>>    drivers/platform/dell/dell-laptop.c | 18 ++++++++++++++++++
->>>>    1 file changed, 18 insertions(+)
->>>>
->>>> diff --git a/drivers/platform/dell/dell-laptop.c b/drivers/platform/d=
-ell/dell-laptop.c
->>>> index 514449fa6e05..e1089284c2a5 100644
->>>> --- a/drivers/platform/dell/dell-laptop.c
->>>> +++ b/drivers/platform/dell/dell-laptop.c
->>>> @@ -2480,6 +2480,24 @@ static int __init dell_init(void)
->>>>    	/* find if this machine support other functions */
->>>>    	dmi_check_system(dell_quirks);
->>>>   =20
->>>> +	/* Send a dummy kbd LED info request to make sure SMBIOS calls work=
-. On some
->>>> +	 * ARM64 platforms, this may fail, leading to broken devices being
->>>> +	 * registered. If it fails with -ENODATA, SMBIOS calls are not work=
-ing, as
->>>> +	 * the return buffer has failed validation.
->>>> +	 *
->>>> +	 * If the machine has quirks set, we don't need to send the request=
-, as the
->>>> +	 * device is presumably known to have SMBIOS calls working. This is=
- also to
->>>> +	 * protect against running the dummy SMBIOS call on machines that h=
-ave the
->>>> +	 * kbd_led_not_present quirk set.
->>>> +	 */
->>>> +	if (!quirks) {
->>>> +		dell_fill_request(&buffer, 0, 0, 0, 0);
->>>> +		ret =3D dell_send_request(&buffer,
->>>> +					CLASS_KBD_BACKLIGHT, SELECT_KBD_BACKLIGHT);
->>>> +		if (ret =3D=3D -ENODATA)
->>>> +			return -ENODEV;
->>>> +	}
->>>> +
->>>>    	ret =3D platform_driver_register(&platform_driver);
->>>>    	if (ret)
->>>>    		goto fail_platform_driver;
->>>> --=20
->>>> 2.53.0
->>>>
->>>
->>> IMHO, this does not look correct. If the CLASS_KBD_BACKLIGHT does not
->>> work then only the kbd_led interface should be skipped, not the whole
->>> platform driver.
->>
->> The assumption here is that if the FW gives back a shorter reply than
->> the request size for this SMBIOS call, then all SMBIOS calls will be
->> broken. -ENODATA is only given when the FW gives back a shorter reply
->> than the request size for this call, not necessarily when the kbd led
->> interface is not supported.
->>
->> Did you have a different way in mind to check for broken SMBIOS calls?
->>
->> Thanks,
->> Brian
+Am 07.12.26 um 23:19 schrieb Brian Mak:
+> With the introduction of the Dell XPS 16 Creator Edition, Dell platform
+> drivers are no longer just applicable to x86, but also ARM64. Move Dell
+> platform drivers out of the x86 directory, so they can be reused for
+> ARM64.
 >=20
-> I see what you mean. The point here is that this platform driver is not
-> strictly bound to the SMBIOS but provides also features which use
-> different APIs like PS/2. So it is quite misleading if the kbd led API
-> test is used for checking if the whole platform driver should be
-> registered or not. Right now I do not have an idea, will try to think
-> about it a bit more...
->=20
-> If somebody else has some idea here, please let us know.
->=20
+> Rename CONFIG_X86_PLATFORM_DRIVERS_DELL to CONFIG_DELL_PLATFORMS, and
+> add a transitional config.
 
-Maybe we could use the dell_quirks mechanism to abort probing if a given=
-=20
-model is known to be generally broken.
-
-We can then remove the associated quirk entries once Dell as fixed their=
-=20
-ACPI implementation _or_ when we finally find out what kind of interface=
-=20
-Dell uses on those devices to issue SMBIOS calls.
+Looks good to me, but please drop the transitional config. Having a=20
+dangling Kconfig symbol might otherwise create confusion in the future.
 
 Thanks,
 Armin Wolf
+
+>=20
+> Signed-off-by: Brian Mak <bmak@nvidia.com>
+> ---
+>   .../admin-guide/laptops/alienware-wmi.rst     |  4 +--
+>   MAINTAINERS                                   | 30 +++++++++----------
+>   drivers/platform/Kconfig                      |  2 ++
+>   drivers/platform/Makefile                     |  1 +
+>   drivers/platform/{x86 =3D> }/dell/Kconfig       | 18 +++++++----
+>   drivers/platform/{x86 =3D> }/dell/Makefile      |  4 +--
+>   .../{x86 =3D> }/dell/alienware-wmi-base.c       |  0
+>   .../{x86 =3D> }/dell/alienware-wmi-legacy.c     |  0
+>   .../{x86 =3D> }/dell/alienware-wmi-wmax.c       |  0
+>   .../platform/{x86 =3D> }/dell/alienware-wmi.h   |  0
+>   drivers/platform/{x86 =3D> }/dell/dcdbas.c      |  0
+>   drivers/platform/{x86 =3D> }/dell/dcdbas.h      |  0
+>   .../{x86 =3D> }/dell/dell-dw5826e-reset.c       |  0
+>   drivers/platform/{x86 =3D> }/dell/dell-laptop.c |  0
+>   .../platform/{x86 =3D> }/dell/dell-lis3lv02d.c  |  0
+>   drivers/platform/{x86 =3D> }/dell/dell-pc.c     |  0
+>   drivers/platform/{x86 =3D> }/dell/dell-rbtn.c   |  0
+>   drivers/platform/{x86 =3D> }/dell/dell-rbtn.h   |  0
+>   .../{x86 =3D> }/dell/dell-smbios-base.c         |  0
+>   .../platform/{x86 =3D> }/dell/dell-smbios-smm.c |  0
+>   .../platform/{x86 =3D> }/dell/dell-smbios-wmi.c |  0
+>   drivers/platform/{x86 =3D> }/dell/dell-smbios.h |  0
+>   .../{x86 =3D> }/dell/dell-smo8800-ids.h         |  0
+>   .../platform/{x86 =3D> }/dell/dell-smo8800.c    |  0
+>   .../{x86 =3D> }/dell/dell-uart-backlight.c      |  2 +-
+>   .../platform/{x86 =3D> }/dell/dell-wmi-aio.c    |  0
+>   .../platform/{x86 =3D> }/dell/dell-wmi-base.c   |  0
+>   .../platform/{x86 =3D> }/dell/dell-wmi-ddv.c    |  0
+>   .../{x86 =3D> }/dell/dell-wmi-descriptor.c      |  0
+>   .../{x86 =3D> }/dell/dell-wmi-descriptor.h      |  0
+>   .../platform/{x86 =3D> }/dell/dell-wmi-led.c    |  0
+>   .../{x86 =3D> }/dell/dell-wmi-privacy.c         |  0
+>   .../{x86 =3D> }/dell/dell-wmi-privacy.h         |  0
+>   .../{x86 =3D> }/dell/dell-wmi-sysman/Makefile   |  0
+>   .../dell/dell-wmi-sysman/biosattr-interface.c |  0
+>   .../dell/dell-wmi-sysman/dell-wmi-sysman.h    |  0
+>   .../dell/dell-wmi-sysman/enum-attributes.c    |  0
+>   .../dell/dell-wmi-sysman/int-attributes.c     |  0
+>   .../dell/dell-wmi-sysman/passobj-attributes.c |  0
+>   .../dell-wmi-sysman/passwordattr-interface.c  |  0
+>   .../dell/dell-wmi-sysman/string-attributes.c  |  0
+>   .../{x86 =3D> }/dell/dell-wmi-sysman/sysman.c   |  0
+>   drivers/platform/{x86 =3D> }/dell/dell_rbu.c    |  0
+>   drivers/platform/x86/Kconfig                  |  2 --
+>   drivers/platform/x86/Makefile                 |  3 --
+>   .../x86/dell-uart-backlight-emulator/README   |  4 +--
+>   46 files changed, 37 insertions(+), 33 deletions(-)
+>   rename drivers/platform/{x86 =3D> }/dell/Kconfig (96%)
+>   rename drivers/platform/{x86 =3D> }/dell/Makefile (93%)
+>   rename drivers/platform/{x86 =3D> }/dell/alienware-wmi-base.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/alienware-wmi-legacy.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/alienware-wmi-wmax.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/alienware-wmi.h (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dcdbas.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dcdbas.h (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-dw5826e-reset.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-laptop.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-lis3lv02d.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-pc.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-rbtn.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-rbtn.h (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-smbios-base.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-smbios-smm.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-smbios-wmi.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-smbios.h (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-smo8800-ids.h (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-smo8800.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-uart-backlight.c (99%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-aio.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-base.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-ddv.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-descriptor.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-descriptor.h (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-led.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-privacy.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-privacy.h (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-sysman/Makefile (100=
+%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-sysman/biosattr-inte=
+rface.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-sysman/dell-wmi-sysm=
+an.h (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-sysman/enum-attribut=
+es.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-sysman/int-attribute=
+s.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-sysman/passobj-attri=
+butes.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-sysman/passwordattr-=
+interface.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-sysman/string-attrib=
+utes.c (100%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell-wmi-sysman/sysman.c (100=
+%)
+>   rename drivers/platform/{x86 =3D> }/dell/dell_rbu.c (100%)
+>=20
+> diff --git a/Documentation/admin-guide/laptops/alienware-wmi.rst b/Docum=
+entation/admin-guide/laptops/alienware-wmi.rst
+> index e532c60db8e2..2156d46e4b74 100644
+> --- a/Documentation/admin-guide/laptops/alienware-wmi.rst
+> +++ b/Documentation/admin-guide/laptops/alienware-wmi.rst
+> @@ -40,8 +40,8 @@ parameters:
+>  =20
+>   If the module loads successfully with these parameters, consider submi=
+tting a
+>   patch adding your model to the ``awcc_dmi_table`` located in
+> -``drivers/platform/x86/dell/alienware-wmi-wmax.c`` or contacting the ma=
+intainer
+> -for further guidance.
+> +``drivers/platform/dell/alienware-wmi-wmax.c`` or contacting the mainta=
+iner for
+> +further guidance.
+>  =20
+>   Status
+>   ------
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 2f49dfb82fa2..2cdb876fd2f4 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -868,7 +868,7 @@ F:	Documentation/ABI/testing/debugfs-alienware-wmi
+>   F:	Documentation/ABI/testing/sysfs-platform-alienware-wmi
+>   F:	Documentation/admin-guide/laptops/alienware-wmi.rst
+>   F:	Documentation/wmi/devices/alienware-wmi.rst
+> -F:	drivers/platform/x86/dell/alienware-wmi*
+> +F:	drivers/platform/dell/alienware-wmi*
+>  =20
+>   ALLEGRO DVT VIDEO IP CORE DRIVER
+>   M:	Michael Tretter <m.tretter@pengutronix.de>
+> @@ -7452,17 +7452,17 @@ M:	Matthew Garrett <mjg59@srcf.ucam.org>
+>   M:	Pali Roh=C3=A1r <pali@kernel.org>
+>   L:	platform-driver-x86@vger.kernel.org
+>   S:	Maintained
+> -F:	drivers/platform/x86/dell/dell-laptop.c
+> +F:	drivers/platform/dell/dell-laptop.c
+>  =20
+>   DELL LAPTOP FREEFALL DRIVER
+>   M:	Pali Roh=C3=A1r <pali@kernel.org>
+>   S:	Maintained
+> -F:	drivers/platform/x86/dell/dell-smo8800.c
+> +F:	drivers/platform/dell/dell-smo8800.c
+>  =20
+>   DELL LAPTOP RBTN DRIVER
+>   M:	Pali Roh=C3=A1r <pali@kernel.org>
+>   S:	Maintained
+> -F:	drivers/platform/x86/dell/dell-rbtn.*
+> +F:	drivers/platform/dell/dell-rbtn.*
+>  =20
+>   DELL LAPTOP SMM DRIVER
+>   M:	Pali Roh=C3=A1r <pali@kernel.org>
+> @@ -7475,32 +7475,32 @@ DELL PC DRIVER
+>   M:	Lyndon Sanche <lsanche@lyndeno.ca>
+>   L:	platform-driver-x86@vger.kernel.org
+>   S:	Maintained
+> -F:	drivers/platform/x86/dell/dell-pc.c
+> +F:	drivers/platform/dell/dell-pc.c
+>  =20
+>   DELL REMOTE BIOS UPDATE DRIVER
+>   M:	Stuart Hayes <stuart.w.hayes@gmail.com>
+>   L:	platform-driver-x86@vger.kernel.org
+>   S:	Maintained
+> -F:	drivers/platform/x86/dell/dell_rbu.c
+> +F:	drivers/platform/dell/dell_rbu.c
+>  =20
+>   DELL SMBIOS DRIVER
+>   M:	Pali Roh=C3=A1r <pali@kernel.org>
+>   L:	Dell.Client.Kernel@dell.com
+>   L:	platform-driver-x86@vger.kernel.org
+>   S:	Maintained
+> -F:	drivers/platform/x86/dell/dell-smbios.*
+> +F:	drivers/platform/dell/dell-smbios.*
+>  =20
+>   DELL SMBIOS SMM DRIVER
+>   L:	Dell.Client.Kernel@dell.com
+>   L:	platform-driver-x86@vger.kernel.org
+>   S:	Maintained
+> -F:	drivers/platform/x86/dell/dell-smbios-smm.c
+> +F:	drivers/platform/dell/dell-smbios-smm.c
+>  =20
+>   DELL SMBIOS WMI DRIVER
+>   L:	Dell.Client.Kernel@dell.com
+>   L:	platform-driver-x86@vger.kernel.org
+>   S:	Maintained
+> -F:	drivers/platform/x86/dell/dell-smbios-wmi.c
+> +F:	drivers/platform/dell/dell-smbios-wmi.c
+>   F:	tools/wmi/dell-smbios-example.c
+>  =20
+>   DELL SYSTEMS MANAGEMENT BASE DRIVER (dcdbas)
+> @@ -7508,7 +7508,7 @@ M:	Stuart Hayes <stuart.w.hayes@gmail.com>
+>   L:	platform-driver-x86@vger.kernel.org
+>   S:	Maintained
+>   F:	Documentation/userspace-api/dcdbas.rst
+> -F:	drivers/platform/x86/dell/dcdbas.*
+> +F:	drivers/platform/dell/dcdbas.*
+>  =20
+>   DELL WMI DDV DRIVER
+>   M:	Armin Wolf <W_Armin@gmx.de>
+> @@ -7516,24 +7516,24 @@ S:	Maintained
+>   F:	Documentation/ABI/testing/debugfs-dell-wmi-ddv
+>   F:	Documentation/ABI/testing/sysfs-platform-dell-wmi-ddv
+>   F:	Documentation/wmi/devices/dell-wmi-ddv.rst
+> -F:	drivers/platform/x86/dell/dell-wmi-ddv.c
+> +F:	drivers/platform/dell/dell-wmi-ddv.c
+>  =20
+>   DELL WMI DESCRIPTOR DRIVER
+>   L:	Dell.Client.Kernel@dell.com
+>   S:	Maintained
+> -F:	drivers/platform/x86/dell/dell-wmi-descriptor.c
+> +F:	drivers/platform/dell/dell-wmi-descriptor.c
+>  =20
+>   DELL WMI HARDWARE PRIVACY SUPPORT
+>   L:	Dell.Client.Kernel@dell.com
+>   L:	platform-driver-x86@vger.kernel.org
+>   S:	Maintained
+> -F:	drivers/platform/x86/dell/dell-wmi-privacy.c
+> +F:	drivers/platform/dell/dell-wmi-privacy.c
+>  =20
+>   DELL WMI NOTIFICATIONS DRIVER
+>   M:	Matthew Garrett <mjg59@srcf.ucam.org>
+>   M:	Pali Roh=C3=A1r <pali@kernel.org>
+>   S:	Maintained
+> -F:	drivers/platform/x86/dell/dell-wmi-base.c
+> +F:	drivers/platform/dell/dell-wmi-base.c
+>  =20
+>   DELL WMI SYSMAN DRIVER
+>   M:	Prasanth Ksr <prasanth.ksr@dell.com>
+> @@ -7541,7 +7541,7 @@ L:	Dell.Client.Kernel@dell.com
+>   L:	platform-driver-x86@vger.kernel.org
+>   S:	Maintained
+>   F:	Documentation/ABI/testing/sysfs-class-firmware-attributes
+> -F:	drivers/platform/x86/dell/dell-wmi-sysman/
+> +F:	drivers/platform/dell/dell-wmi-sysman/
+>  =20
+>   DELTA AHE-50DC FAN CONTROL MODULE DRIVER
+>   M:	Zev Weiss <zev@bewilderbeest.net>
+> diff --git a/drivers/platform/Kconfig b/drivers/platform/Kconfig
+> index 312788f249c9..92a395bbd9ab 100644
+> --- a/drivers/platform/Kconfig
+> +++ b/drivers/platform/Kconfig
+> @@ -15,6 +15,8 @@ source "drivers/platform/olpc/Kconfig"
+>  =20
+>   source "drivers/platform/surface/Kconfig"
+>  =20
+> +source "drivers/platform/dell/Kconfig"
+> +
+>   source "drivers/platform/x86/Kconfig"
+>  =20
+>   source "drivers/platform/arm64/Kconfig"
+> diff --git a/drivers/platform/Makefile b/drivers/platform/Makefile
+> index fa322e7f8716..385c33c94f24 100644
+> --- a/drivers/platform/Makefile
+> +++ b/drivers/platform/Makefile
+> @@ -12,6 +12,7 @@ obj-$(CONFIG_GOLDFISH)		+=3D goldfish/
+>   obj-$(CONFIG_CHROME_PLATFORMS)	+=3D chrome/
+>   obj-$(CONFIG_CZNIC_PLATFORMS)	+=3D cznic/
+>   obj-$(CONFIG_SURFACE_PLATFORMS)	+=3D surface/
+> +obj-$(CONFIG_DELL_PLATFORMS)	+=3D dell/
+>   obj-$(CONFIG_ARM64_PLATFORM_DEVICES)	+=3D arm64/
+>   obj-$(CONFIG_BCM2835_VCHIQ)	+=3D raspberrypi/
+>   obj-$(CONFIG_ACPI_WMI)		+=3D wmi/
+> diff --git a/drivers/platform/x86/dell/Kconfig b/drivers/platform/dell/K=
+config
+> similarity index 96%
+> rename from drivers/platform/x86/dell/Kconfig
+> rename to drivers/platform/dell/Kconfig
+> index 4c28d4c008fc..7030f817b6af 100644
+> --- a/drivers/platform/x86/dell/Kconfig
+> +++ b/drivers/platform/dell/Kconfig
+> @@ -1,18 +1,20 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   #
+> -# Dell X86 Platform Specific Drivers
+> +# Dell Platform Specific Drivers
+>   #
+>  =20
+> -menuconfig X86_PLATFORM_DRIVERS_DELL
+> -	bool "Dell X86 Platform Specific Device Drivers"
+> +menuconfig DELL_PLATFORMS
+> +	bool "Dell Platform Specific Device Drivers"
+> +	depends on X86 || ARM64 || COMPILE_TEST
+> +	default X86_PLATFORM_DRIVERS_DELL
+>   	help
+>   	  Say Y here to get to see options for device drivers for various
+> -	  Dell x86 platforms, including vendor-specific laptop extension drive=
+rs.
+> +	  Dell platforms, including vendor-specific laptop extension drivers.
+>   	  This option alone does not add any kernel code.
+>  =20
+>   	  If you say N, all options in this submenu will be skipped and disab=
+led.
+>  =20
+> -if X86_PLATFORM_DRIVERS_DELL
+> +if DELL_PLATFORMS
+>  =20
+>   config ALIENWARE_WMI
+>   	tristate "Alienware Special feature control"
+> @@ -282,4 +284,8 @@ config DELL_DW5826E_RESET
+>   	depends on ACPI
+>   	help
+>   	  This adds support for the Dell DW5826e PLDR reset via ACPI
+> -endif # X86_PLATFORM_DRIVERS_DELL
+> +endif # DELL_PLATFORMS
+> +
+> +config X86_PLATFORM_DRIVERS_DELL
+> +	bool
+> +	transitional
+> diff --git a/drivers/platform/x86/dell/Makefile b/drivers/platform/dell/=
+Makefile
+> similarity index 93%
+> rename from drivers/platform/x86/dell/Makefile
+> rename to drivers/platform/dell/Makefile
+> index 470874c6e6e6..115511258924 100644
+> --- a/drivers/platform/x86/dell/Makefile
+> +++ b/drivers/platform/dell/Makefile
+> @@ -1,7 +1,7 @@
+>   # SPDX-License-Identifier: GPL-2.0
+>   #
+> -# Makefile for linux/drivers/platform/x86/dell
+> -# Dell x86 Platform-Specific Drivers
+> +# Makefile for linux/drivers/platform/dell
+> +# Dell Platform-Specific Drivers
+>   #
+>  =20
+>   obj-$(CONFIG_ALIENWARE_WMI)			+=3D alienware-wmi.o
+> diff --git a/drivers/platform/x86/dell/alienware-wmi-base.c b/drivers/pl=
+atform/dell/alienware-wmi-base.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/alienware-wmi-base.c
+> rename to drivers/platform/dell/alienware-wmi-base.c
+> diff --git a/drivers/platform/x86/dell/alienware-wmi-legacy.c b/drivers/=
+platform/dell/alienware-wmi-legacy.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/alienware-wmi-legacy.c
+> rename to drivers/platform/dell/alienware-wmi-legacy.c
+> diff --git a/drivers/platform/x86/dell/alienware-wmi-wmax.c b/drivers/pl=
+atform/dell/alienware-wmi-wmax.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/alienware-wmi-wmax.c
+> rename to drivers/platform/dell/alienware-wmi-wmax.c
+> diff --git a/drivers/platform/x86/dell/alienware-wmi.h b/drivers/platfor=
+m/dell/alienware-wmi.h
+> similarity index 100%
+> rename from drivers/platform/x86/dell/alienware-wmi.h
+> rename to drivers/platform/dell/alienware-wmi.h
+> diff --git a/drivers/platform/x86/dell/dcdbas.c b/drivers/platform/dell/=
+dcdbas.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dcdbas.c
+> rename to drivers/platform/dell/dcdbas.c
+> diff --git a/drivers/platform/x86/dell/dcdbas.h b/drivers/platform/dell/=
+dcdbas.h
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dcdbas.h
+> rename to drivers/platform/dell/dcdbas.h
+> diff --git a/drivers/platform/x86/dell/dell-dw5826e-reset.c b/drivers/pl=
+atform/dell/dell-dw5826e-reset.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-dw5826e-reset.c
+> rename to drivers/platform/dell/dell-dw5826e-reset.c
+> diff --git a/drivers/platform/x86/dell/dell-laptop.c b/drivers/platform/=
+dell/dell-laptop.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-laptop.c
+> rename to drivers/platform/dell/dell-laptop.c
+> diff --git a/drivers/platform/x86/dell/dell-lis3lv02d.c b/drivers/platfo=
+rm/dell/dell-lis3lv02d.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-lis3lv02d.c
+> rename to drivers/platform/dell/dell-lis3lv02d.c
+> diff --git a/drivers/platform/x86/dell/dell-pc.c b/drivers/platform/dell=
+/dell-pc.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-pc.c
+> rename to drivers/platform/dell/dell-pc.c
+> diff --git a/drivers/platform/x86/dell/dell-rbtn.c b/drivers/platform/de=
+ll/dell-rbtn.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-rbtn.c
+> rename to drivers/platform/dell/dell-rbtn.c
+> diff --git a/drivers/platform/x86/dell/dell-rbtn.h b/drivers/platform/de=
+ll/dell-rbtn.h
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-rbtn.h
+> rename to drivers/platform/dell/dell-rbtn.h
+> diff --git a/drivers/platform/x86/dell/dell-smbios-base.c b/drivers/plat=
+form/dell/dell-smbios-base.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-smbios-base.c
+> rename to drivers/platform/dell/dell-smbios-base.c
+> diff --git a/drivers/platform/x86/dell/dell-smbios-smm.c b/drivers/platf=
+orm/dell/dell-smbios-smm.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-smbios-smm.c
+> rename to drivers/platform/dell/dell-smbios-smm.c
+> diff --git a/drivers/platform/x86/dell/dell-smbios-wmi.c b/drivers/platf=
+orm/dell/dell-smbios-wmi.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-smbios-wmi.c
+> rename to drivers/platform/dell/dell-smbios-wmi.c
+> diff --git a/drivers/platform/x86/dell/dell-smbios.h b/drivers/platform/=
+dell/dell-smbios.h
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-smbios.h
+> rename to drivers/platform/dell/dell-smbios.h
+> diff --git a/drivers/platform/x86/dell/dell-smo8800-ids.h b/drivers/plat=
+form/dell/dell-smo8800-ids.h
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-smo8800-ids.h
+> rename to drivers/platform/dell/dell-smo8800-ids.h
+> diff --git a/drivers/platform/x86/dell/dell-smo8800.c b/drivers/platform=
+/dell/dell-smo8800.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-smo8800.c
+> rename to drivers/platform/dell/dell-smo8800.c
+> diff --git a/drivers/platform/x86/dell/dell-uart-backlight.c b/drivers/p=
+latform/dell/dell-uart-backlight.c
+> similarity index 99%
+> rename from drivers/platform/x86/dell/dell-uart-backlight.c
+> rename to drivers/platform/dell/dell-uart-backlight.c
+> index bbb270ae3697..da43e25200cd 100644
+> --- a/drivers/platform/x86/dell/dell-uart-backlight.c
+> +++ b/drivers/platform/dell/dell-uart-backlight.c
+> @@ -21,7 +21,7 @@
+>   #include <linux/types.h>
+>   #include <linux/wait.h>
+>   #include <acpi/video.h>
+> -#include "../serdev_helpers.h"
+> +#include "../x86/serdev_helpers.h"
+>  =20
+>   /* The backlight controller must respond within 1 second */
+>   #define DELL_BL_TIMEOUT		msecs_to_jiffies(1000)
+> diff --git a/drivers/platform/x86/dell/dell-wmi-aio.c b/drivers/platform=
+/dell/dell-wmi-aio.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-aio.c
+> rename to drivers/platform/dell/dell-wmi-aio.c
+> diff --git a/drivers/platform/x86/dell/dell-wmi-base.c b/drivers/platfor=
+m/dell/dell-wmi-base.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-base.c
+> rename to drivers/platform/dell/dell-wmi-base.c
+> diff --git a/drivers/platform/x86/dell/dell-wmi-ddv.c b/drivers/platform=
+/dell/dell-wmi-ddv.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-ddv.c
+> rename to drivers/platform/dell/dell-wmi-ddv.c
+> diff --git a/drivers/platform/x86/dell/dell-wmi-descriptor.c b/drivers/p=
+latform/dell/dell-wmi-descriptor.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-descriptor.c
+> rename to drivers/platform/dell/dell-wmi-descriptor.c
+> diff --git a/drivers/platform/x86/dell/dell-wmi-descriptor.h b/drivers/p=
+latform/dell/dell-wmi-descriptor.h
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-descriptor.h
+> rename to drivers/platform/dell/dell-wmi-descriptor.h
+> diff --git a/drivers/platform/x86/dell/dell-wmi-led.c b/drivers/platform=
+/dell/dell-wmi-led.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-led.c
+> rename to drivers/platform/dell/dell-wmi-led.c
+> diff --git a/drivers/platform/x86/dell/dell-wmi-privacy.c b/drivers/plat=
+form/dell/dell-wmi-privacy.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-privacy.c
+> rename to drivers/platform/dell/dell-wmi-privacy.c
+> diff --git a/drivers/platform/x86/dell/dell-wmi-privacy.h b/drivers/plat=
+form/dell/dell-wmi-privacy.h
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-privacy.h
+> rename to drivers/platform/dell/dell-wmi-privacy.h
+> diff --git a/drivers/platform/x86/dell/dell-wmi-sysman/Makefile b/driver=
+s/platform/dell/dell-wmi-sysman/Makefile
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-sysman/Makefile
+> rename to drivers/platform/dell/dell-wmi-sysman/Makefile
+> diff --git a/drivers/platform/x86/dell/dell-wmi-sysman/biosattr-interfac=
+e.c b/drivers/platform/dell/dell-wmi-sysman/biosattr-interface.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-sysman/biosattr-interface=
+.c
+> rename to drivers/platform/dell/dell-wmi-sysman/biosattr-interface.c
+> diff --git a/drivers/platform/x86/dell/dell-wmi-sysman/dell-wmi-sysman.h=
+ b/drivers/platform/dell/dell-wmi-sysman/dell-wmi-sysman.h
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-sysman/dell-wmi-sysman.h
+> rename to drivers/platform/dell/dell-wmi-sysman/dell-wmi-sysman.h
+> diff --git a/drivers/platform/x86/dell/dell-wmi-sysman/enum-attributes.c=
+ b/drivers/platform/dell/dell-wmi-sysman/enum-attributes.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-sysman/enum-attributes.c
+> rename to drivers/platform/dell/dell-wmi-sysman/enum-attributes.c
+> diff --git a/drivers/platform/x86/dell/dell-wmi-sysman/int-attributes.c =
+b/drivers/platform/dell/dell-wmi-sysman/int-attributes.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-sysman/int-attributes.c
+> rename to drivers/platform/dell/dell-wmi-sysman/int-attributes.c
+> diff --git a/drivers/platform/x86/dell/dell-wmi-sysman/passobj-attribute=
+s.c b/drivers/platform/dell/dell-wmi-sysman/passobj-attributes.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-sysman/passobj-attributes=
+.c
+> rename to drivers/platform/dell/dell-wmi-sysman/passobj-attributes.c
+> diff --git a/drivers/platform/x86/dell/dell-wmi-sysman/passwordattr-inte=
+rface.c b/drivers/platform/dell/dell-wmi-sysman/passwordattr-interface.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-sysman/passwordattr-inter=
+face.c
+> rename to drivers/platform/dell/dell-wmi-sysman/passwordattr-interface.c
+> diff --git a/drivers/platform/x86/dell/dell-wmi-sysman/string-attributes=
+.c b/drivers/platform/dell/dell-wmi-sysman/string-attributes.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-sysman/string-attributes.=
+c
+> rename to drivers/platform/dell/dell-wmi-sysman/string-attributes.c
+> diff --git a/drivers/platform/x86/dell/dell-wmi-sysman/sysman.c b/driver=
+s/platform/dell/dell-wmi-sysman/sysman.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell-wmi-sysman/sysman.c
+> rename to drivers/platform/dell/dell-wmi-sysman/sysman.c
+> diff --git a/drivers/platform/x86/dell/dell_rbu.c b/drivers/platform/del=
+l/dell_rbu.c
+> similarity index 100%
+> rename from drivers/platform/x86/dell/dell_rbu.c
+> rename to drivers/platform/dell/dell_rbu.c
+> diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
+> index 9ce384e0475e..42ffe63d0a39 100644
+> --- a/drivers/platform/x86/Kconfig
+> +++ b/drivers/platform/x86/Kconfig
+> @@ -392,8 +392,6 @@ config EEEPC_WMI
+>   	  If you have an ACPI-WMI compatible Eee PC laptop (>=3D 1000), say Y=
+ or M
+>   	  here.
+>  =20
+> -source "drivers/platform/x86/dell/Kconfig"
+> -
+>   config AMILO_RFKILL
+>   	tristate "Fujitsu-Siemens Amilo rfkill support"
+>   	depends on RFKILL
+> diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefi=
+le
+> index 229057234d00..3bb983a641ca 100644
+> --- a/drivers/platform/x86/Makefile
+> +++ b/drivers/platform/x86/Makefile
+> @@ -44,9 +44,6 @@ obj-$(CONFIG_AYANEO_EC)		+=3D ayaneo-ec.o
+>   # Cisco/Meraki
+>   obj-$(CONFIG_MERAKI_MX100)	+=3D meraki-mx100.o
+>  =20
+> -# Dell
+> -obj-$(CONFIG_X86_PLATFORM_DRIVERS_DELL)		+=3D dell/
+> -
+>   # Fujitsu
+>   obj-$(CONFIG_AMILO_RFKILL)	+=3D amilo-rfkill.o
+>   obj-$(CONFIG_FUJITSU_LAPTOP)	+=3D fujitsu-laptop.o
+> diff --git a/tools/arch/x86/dell-uart-backlight-emulator/README b/tools/=
+arch/x86/dell-uart-backlight-emulator/README
+> index c0d8e52046ee..d38d91abcf8c 100644
+> --- a/tools/arch/x86/dell-uart-backlight-emulator/README
+> +++ b/tools/arch/x86/dell-uart-backlight-emulator/README
+> @@ -13,8 +13,8 @@ With the DELL0501 indicating that we are dealing with =
+an UART with
+>   the backlight controller board attached.
+>  =20
+>   This small emulator allows testing
+> -the drivers/platform/x86/dell/dell-uart-backlight.c driver without acce=
+ss
+> -to an actual Dell All In One.
+> +the drivers/platform/dell/dell-uart-backlight.c driver without access t=
+o
+> +an actual Dell All In One.
+>  =20
+>   This requires:
+>   1. A (desktop) PC with a 16550 UART on the motherboard and a standard =
+DB9
+
