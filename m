@@ -1,54 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464954;
-	b=GUXAvAmJYAI10PhVFY07GCD+bqG/Zr43Kh/NO5OZmkECN5bRCF4Pxctzwi1RleTGS+tI
-	 yLa+lNsZ65UoDno2PWKLt/qkgEMWADiQfrFzPaYjO4Y6plywsahm5zP6v2e1CWOnUQd71
-	 +lV40CpALFVFB281FtoxEr33KFwT0hp5TMBRfYNND94XdEkv4iOicCBKC/JF8vJ5AR8N8
-	 U+JWKvMTRmXWCxrOmVJJ7svs7/Z7HmsmnvLSD/IbhKuAl2cqDZ8QeJb477BMkQD/F3VGr
-	 REwyaqTESDsS1tZNhIOBNCNpqW5R9SntrxL2bamO0fCUV4Ede/g7wXc8lcAccriGxMg==
+	t=1797477466;
+	b=CYX/Q/eM3wxKHiSiYZbDZjUgcOzNdPBVE3dWee63TKU5Q8QdUxC9V9ZsXFJzCDBQ5uhy
+	 twcFCvTiAFUkpg0hnXF914zJg6b1cE4RtBvy5BtO7ouP8L62NutNDXabHX3ICyVSzdwn0
+	 LpS2mJy8zLcyR5OK2DkGSFKfOdJ3RaqJfsprIu8Z0h78zHj0uJJkMAQT3PWORgN0rHBkE
+	 ZmhHY7VfVUbtA+DcziOQkUkDBJIypJMlnWkyvOKmGprzsi+FyzK1KKVOJrQ2DUy4Su8Ae
+	 fS+sTGL6SZHq8R7g9kJYMtqdzGN7LeViRY3S/5y/tvuEXTXj6kQcH6pJ2k2uZ3MJMBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464954;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bu391wIf6yDBjg0Ms0bRMcW7PYcxAyAQpM3jHRMcihE=;
-	b=SNJb1G+anzDDGnuWKnxfIWy/SbLhZ/PZSe/EByhJhbjNNxkiD2Su+RJPCVOeqiVWkuoF
-	 doxPcjPG9kZO2jrr5xzyzt+i4ELPUif3+8lzsDnppg6Sv0yFZSZF41nw0y9EUoNn6jhiC
-	 jWmuLgIseAlTD187W5/R9PW6TfiPEL1lb3ytKgzT1v7xxRgDWUh0Ic4FZvsrUF1KSN+sl
-	 Fre4W13am5CfV2bSceAVNUgneDARllfSlCMmWT6MAN/ILMxT0mYkORHt51oMpuIxeQWQM
-	 iGQWCoR3X3mlXPsbh8Ss+p2qg0JIreL8oh+KrXMgdMgd1uBaLu/ZwMwdXCpx90OZ+iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477466;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=DOjVwuwTkF9OGx8pO1Fr4BcUU92iHOXTx9wNop5VxP4=;
+	b=FmV2UkR0XMn2pVcM8+DxRGRCmbqBJYj2RYhOV7FIVV4gyKcTUqJG2w70XX4vlQhBmI/v
+	 Er+eerFIKX+5LsqGMDzRZ7RgOPliL3uU8COSplzAjUuP7liQcH5SyTcBKNOMZEfIA0Oml
+	 fuRwR+hZTM95FfbpACaS5VuXdARqEzYMCXWjMFoNSeNB0O4+ddZ4/N92YmNHUa5+fARxP
+	 40tgMFc4V79o/LRjx/IUFgvetXbF7hfO17WPAcCkzyBTL8A8IJVCvbDfzPpNzPOOh0HAz
+	 zLWIsgAnrmBk6oPUolVJTf+j5VkQXBL0tgX15jZNJoCQ/SrjQ2vAPulsBcvpL1zGvCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H4vYD1d9;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="n/LY1h2b";
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB6A606A321;
-	Wed, 16 Dec 2026 23:49:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAB6A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E9A5606A31D;
+	Thu, 17 Dec 2026 03:17:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E9A5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H4vYD1d9
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=bu391wIf6yDBjg0Ms0bRMcW7PYcxAyAQpM3jHRMcihE=; b=H4vYD1d9VntK+Pcsbk3RfGpq1I
-	pSnCQS59qUQq6A63WzZcefJ6vAYg0MdDhPuDPnHah9U/2lA1x2jPAYZZjhyWh3sinMcAeqTSS0ZYL
-	UVZo3Z8rP/kr08Xabv5C6b1lw1zXh7H4LEZZoLqubmXqtfVxLKCvR99h+1N1TAhqh6boJmwdbUtNT
-	TNYfNFRKSxLewSa/XNmq8zCq7ZpKl48787z3ssi6sGTyPHMo0pCO5kmhUu8oPlcPKeu3ZfSGUZ8A1
-	WctcEvMBhEuhEi0dicJwiYqtkR//Fqn4ewovVn/OySdM320AhU3xaPJB8xj3zOzMFtKOSCxWRR2vt
-	LWNg7aOw==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdyjK-0000000FLdd-1O3u;
-	Wed, 16 Dec 2026 23:48:18 +0000
-Message-ID: <5f040aff-41e0-41e0-a763-b30098cdea75@infradead.org>
-Date: Wed, 16 Dec 2026 15:48:17 -0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n/LY1h2b
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797477466; x=1829013466;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=DOjVwuwTkF9OGx8pO1Fr4BcUU92iHOXTx9wNop5VxP4=;
+  b=n/LY1h2bZ2TZqjjV5ncexdqAUT3xRQT58L/kZSTXIcLp6FOeM4HTQ3hQ
+   XyiiGKvEnx82m4Zl56KKuG+p/oO3jH/Oyfh6W/LGedPNzTT9+C6yV8Fi+
+   J2QIOOphD7jIcpkqdrTif4t8RYO35yZbIjlEIIsIOhwEWqI8HjcT1a58i
+   9BY7FseDsFX7XeAr5LBCBYMZo19zZ60lZZH5RgYMTZw/8B6rnnAQuAy/J
+   rGqxladWTd7LVp3BLCNo3Lz1Omw5sN2SCM+A5aHRojpmiKWlCtIKZoqTl
+   sfzxdibcTwI1wnJ1x9fT+gTlnd0tAEmQ8ylWBVPs1TigPZSuBBU6cv4mx
+   w==;
+X-CSE-ConnectionGUID: b5yqyttnQY6qaB9mP5BuPQ==
+X-CSE-MsgGUID: VwTegv3NSjKCeUuzd4mauA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6449952"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6449952"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 19:17:46 -0800
+X-CSE-ConnectionGUID: yJmVSI9PTMSCQFRpTyF6wQ==
+X-CSE-MsgGUID: /0r7ptiqTuaNXmq7t7xv3w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18056711"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa006.fm.intel.com with ESMTP; 16 Dec 2026 19:17:43 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xe1zw-00000000MGZ-1mgq;
+	Thu, 17 Dec 2026 03:17:40 +0000
+Date: Thu, 17 Dec 2026 11:17:01 +0800
+From: kernel test robot <lkp@intel.com>
+To: Rong Zhang <i@rong.moe>, Ike Panhc <ikepanhc@gmail.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, Sourajyoti Basak <wiz28@protonmail.com>,
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Rong Zhang <i@rong.moe>
+Subject: Re: [PATCH v2 5/6] platform/x86: ideapad-laptop: Report battery
+ temperature
+Message-ID: <20261217110438.sX5J2O7t-lkp@intel.com>
+References: <20261217-ideapad-battery-temp-v2-5-c7378a8f3574@rong.moe>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -58,62 +88,108 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/7] tools/thermal: Add interactive acerhdf hardware test
-To: Peter Kaestle <peter@piie.net>, hansg@kernel.org,
- ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org, rafael@kernel.org,
- daniel.lezcano@kernel.org, rui.zhang@intel.com, lukasz.luba@arm.com,
- linux-pm@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- linux-doc@vger.kernel.org
-References: <20261216222238.58175-1-peter@piie.net>
- <20261216222238.58175-7-peter@piie.net>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261216222238.58175-7-peter@piie.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-ideapad-battery-temp-v2-5-c7378a8f3574@rong.moe>
+
+Hi Rong,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on e3a6a03b2eae1417a60aaf995e16191c47390ac5]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Rong-Zhang/platform-x86-ideapad-laptop-Register-battery-hook-after-checking-features/20261217-015341
+base:   e3a6a03b2eae1417a60aaf995e16191c47390ac5
+patch link:    https://lore.kernel.org/r/20261217-ideapad-battery-temp-v2-5-c7378a8f3574%40rong.moe
+patch subject: [PATCH v2 5/6] platform/x86: ideapad-laptop: Report battery temperature
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261217/20261217110438.sX5J2O7t-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217110438.sX5J2O7t-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261217110438.sX5J2O7t-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/platform/x86/lenovo/ideapad-laptop.c:210:16: error: flexible array member in a struct with no named members
+     210 |         __le16 words[];
+         |                ^~~~~
+   In file included from include/linux/cleanup.h:5,
+                    from include/linux/acpi.h:11,
+                    from drivers/platform/x86/lenovo/ideapad-laptop.c:11:
+   drivers/platform/x86/lenovo/ideapad-laptop.c: In function 'eval_gsbi_word':
+   include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+         |                                                                                  ^
+   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/overflow.h:420:50: note: in expansion of macro '__must_be_array'
+     420 |                 (count) * sizeof(*(p)->member) + __must_be_array((p)->member),  \
+         |                                                  ^~~~~~~~~~~~~~~
+   include/linux/overflow.h:436:32: note: in expansion of macro 'flex_array_size'
+     436 |                 sizeof(*(p)) + flex_array_size(p, member, count),       \
+         |                                ^~~~~~~~~~~~~~~
+   drivers/platform/x86/lenovo/ideapad-laptop.c:485:38: note: in expansion of macro 'struct_size'
+     485 |         if (out_obj->buffer.length < struct_size(gsbi, words, word_index + 1))
+         |                                      ^~~~~~~~~~~
+   include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+         |                                                                                  ^
+   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/overflow.h:421:57: note: in expansion of macro '__must_be_array'
+     421 |                 size_mul(count, sizeof(*(p)->member)) + __must_be_array((p)->member))
+         |                                                         ^~~~~~~~~~~~~~~
+   include/linux/overflow.h:436:32: note: in expansion of macro 'flex_array_size'
+     436 |                 sizeof(*(p)) + flex_array_size(p, member, count),       \
+         |                                ^~~~~~~~~~~~~~~
+   drivers/platform/x86/lenovo/ideapad-laptop.c:485:38: note: in expansion of macro 'struct_size'
+     485 |         if (out_obj->buffer.length < struct_size(gsbi, words, word_index + 1))
+         |                                      ^~~~~~~~~~~
+   include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+         |                                                                                  ^
+   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/overflow.h:420:50: note: in expansion of macro '__must_be_array'
+     420 |                 (count) * sizeof(*(p)->member) + __must_be_array((p)->member),  \
+         |                                                  ^~~~~~~~~~~~~~~
+   include/linux/overflow.h:437:40: note: in expansion of macro 'flex_array_size'
+     437 |                 size_add(sizeof(*(p)), flex_array_size(p, member, count)))
+         |                                        ^~~~~~~~~~~~~~~
+   drivers/platform/x86/lenovo/ideapad-laptop.c:485:38: note: in expansion of macro 'struct_size'
+     485 |         if (out_obj->buffer.length < struct_size(gsbi, words, word_index + 1))
+         |                                      ^~~~~~~~~~~
+   include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+         |                                                                                  ^
+   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/overflow.h:421:57: note: in expansion of macro '__must_be_array'
+     421 |                 size_mul(count, sizeof(*(p)->member)) + __must_be_array((p)->member))
+         |                                                         ^~~~~~~~~~~~~~~
+   include/linux/overflow.h:437:40: note: in expansion of macro 'flex_array_size'
+     437 |                 size_add(sizeof(*(p)), flex_array_size(p, member, count)))
+         |                                        ^~~~~~~~~~~~~~~
+   drivers/platform/x86/lenovo/ideapad-laptop.c:485:38: note: in expansion of macro 'struct_size'
+     485 |         if (out_obj->buffer.length < struct_size(gsbi, words, word_index + 1))
+         |                                      ^~~~~~~~~~~
 
 
+vim +210 drivers/platform/x86/lenovo/ideapad-laptop.c
 
-On 12/16/26 2:22 PM, Peter Kaestle wrote:
-> Exercise acerhdf fan thresholds, mode switching, and suspend and resume
-> on an Acer Aspire One AOA110. Log thermal readings and cooling states
-> and prompt the operator to report whether the fan is audible.
-> 
-> Document how to run the test with a matching kernel and module.
-> 
-> Assisted-by: Codex (gpt-6.2-sol)
-> Signed-off-by: Peter Kaestle <peter@piie.net>
-> ---
->  Documentation/admin-guide/thermal/acerhdf.rst |  93 +++
->  Documentation/admin-guide/thermal/index.rst   |   1 +
->  MAINTAINERS                                   |   2 +
->  tools/thermal/acerhdf/aoa110-test.sh          | 633 ++++++++++++++++++
->  4 files changed, 729 insertions(+)
->  create mode 100644 Documentation/admin-guide/thermal/acerhdf.rst
->  create mode 100755 tools/thermal/acerhdf/aoa110-test.sh
-> 
-> diff --git a/Documentation/admin-guide/thermal/acerhdf.rst b/Documentation/admin-guide/thermal/acerhdf.rst
-> new file mode 100644
-> index 000000000000..d9041317c99e
-> --- /dev/null
-> +++ b/Documentation/admin-guide/thermal/acerhdf.rst
-> @@ -0,0 +1,93 @@
-> +.. SPDX-License-Identifier: GPL-2.0
-> +
-> +Acer Aspire One fan control
-> +==========================
-
-docs build warning:
-
-Documentation/admin-guide/thermal/acerhdf.rst:4: WARNING: Title underline too short.
-
-Acer Aspire One fan control
-========================== [docutils]
-
-
+   208	
+   209	struct ideapad_gsbi_data {
+ > 210		__le16 words[];
+   211	} __packed;
+   212	
 
 -- 
-~Randy
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
