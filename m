@@ -1,70 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797611252;
-	b=cWIVPqQPdiiJJVnkE8zUdGQBqU2MFeElVBQVm1muCfE8Ri9ZEE97XJWd6W+q38RRlopu
-	 cZbnfxhwZ4hPky5y3n1D4Y9C9p4n/CNRLNPrzbi01OcY2LfKJsaBqADcFneGEg5eC7F+j
-	 KGl4ogTLte1dOhKCxjCA7DEyML9YXnpTTHz+Xf9G+5GMeXqlHLvhrU8K7wJk6yy/TprBo
-	 XCSaajPGE7ZzoRjFzIFqySoymIYPfsVFsXrDOBRWN3p1Sq4lnNIixEQlNNBUAcDfO/Bnt
-	 +Mfw3vcYpaTngTgBEYrJDmfP+p39B2SPtgGlzZOG2YCe3NiHokF4xqCjkJHjPlELIHA==
+	t=1797611624;
+	b=T1HcfrTiT6BzkZLXtiadXNALytcqOayRNiCeSaaH2duqqbkYSHIRrAF1QfB1ejxKK3kJ
+	 ycySmE7VmGL8qkSIsZzJOxTCsUXlzYiZdhS3PJbOvAwDKKRVjIW0V0c1nni4Rw1YpUpol
+	 uUFV9tXsiGQi0sxgId22nhJ0s0hbd8brvoCY7F/koQ/7HBVniBkqFSKwHlpD4czMLI518
+	 Yf5P107Eqw8bNtgblR52GZViUZwnlPgHj0uoT2css7EmMmyR6zyT/7i7WrHBtE0K2vx6A
+	 y6JzJfU7UwmUpU+L9LYHON5AWYkUNxsyBscRyulzInrbQtA5H4aCZ/r/opPaevghh4w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611624;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
 	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=S57vrf9fn6fRIxINAC65gDEvF4/pdsK50EFkxKZiz+k=;
-	b=nIqEzGHoxuMOJEDlQrRoeL1bBrieIufqX4WrPqvqyDKGW8HrWIvNtrEZFhW24ldW3rxD
-	 AE6v+fyznve0+dSOpt6z1qQHhl66B2ZIKRHN5oouTkhkvwaMLwH33vk0X+N9CR26mYrs9
-	 srIbv4CFe7f4sQGrJJxRKdpBqCJNynjzNgE6hA20a3JA9Ux9NE3Y/YHvHl/x2cPPJmzki
-	 0yMSnb+nSIh5pfUDXHs3tArxnBiwxTST3z6FNXrMNWLXwbjvvu2KWPBgeIJgixTBWjO6k
-	 R46a0dszQG52vSqNJxIoSmZ0I+HyOuFWSXah0GBX2XPrEaipm3mIafxZfYZ8SCsSEpA==
+	bh=SAEfkYFy/J47S6d9H0pQR5IMO+BaiYw5xlC5A3rAIDY=;
+	b=hRbD08K9ouClLGE1EWNHi1y5cFFjZZ6uMBac2AXHKVWfEqVvhDJVtmEqbnFddQ6B67Tp
+	 hT1RJ0c4uLnlAedMFkV0DL04OxbFc3JJvoj/fs4ryo8K9GGamBXpmIY2Gzisl1V5Kteod
+	 AJl/vPsLfHX4zai3PXmsJAPfxwNAnDc1DMxs63ikjodad+EDxfPfUOHyhwNBJJ7P8ES56
+	 lcAVdE+B+YC7Pb0x6Zf6IugTTSST3dN8GIek/wViQpWfrABCs8ofvbI3DkAS9hVTulcuR
+	 8N+G08MVKLpt0EvpzJHc9ge4ULPcg132L/GO2nSjv4zBA05ybcHewchin1EcWCvMcmw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=F9WUzt7E;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Ia64Jvo1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47833606A683;
-	Fri, 18 Dec 2026 16:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47833606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D8C1606A32D;
+	Fri, 18 Dec 2026 16:33:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D8C1606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=F9WUzt7E
-ARC-Seal: i=1; a=rsa-sha256; t=1797611240; cv=none; 
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Ia64Jvo1
+ARC-Seal: i=1; a=rsa-sha256; t=1797611610; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=ZbPtqRRW8+31oRVK5jy2Alpi1m1WKBYe1KHivzzUqoVfDV/0kv5tTyS45fRR3pyN90pLUy2ds0Y1Dp7m0UeT0vYca2u0vog5r59/Gpp0lKDFREz9J8HURaR1sbji/0L9tQrNZdc+hhdGTwOHsoNbisdwTOd/dUXeSwGsClOyohs=
+	b=cIvlrRTQbbhQ38cbmjzozegIR+QIFtEkJ48vzj+x9uzARt0LX5XyA9AbN+crerZqv9A3ySXsJIuUUl883jOk/5fbxBT5KuBTk0v4UHpf+DP9oCiBtoSYN+WAL9RW61HASrne5N9g6KoMKPuIwTiWmyMmn4JtcqAM8Ze0rvCg8DM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797611240; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=S57vrf9fn6fRIxINAC65gDEvF4/pdsK50EFkxKZiz+k=; 
-	b=MGUgSVQEJ0aa5eCVjVpkVgzTnQRTzetlcM90PoruF2mofXoIVqvPj8jOB2QN/4zQBx8fs+ns3H6aJDZidYVj+5QWhyAql9mA2xKHMG3N+dPgxej5y97FH/HLTmGvYTQPzVCQJ0KpMNnb7XBytAI/7NZnnwe467WeSAS9JtMyNrM=
+	t=1797611610; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=SAEfkYFy/J47S6d9H0pQR5IMO+BaiYw5xlC5A3rAIDY=; 
+	b=WpsBs5nfrOc88peRZ+HxdxOhxaK2fqKKP4kw1U90re1bBFaYdksHIiKsb8OTa3lokuhPg2nK8rZX1G8PKDGhnMJ2SwiKryYitTuGY9BisPkkr3pUy9jseBhhqxIxkV5CSMrLG7yk4iUbcQ0Hm1MBmRZyp33ad5ktpkd7t6mag04=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=F9WUzt7EaSkPVZ8GDg4B6S8TZUUxITwSIPxnJIePn7329trkRbczxFVupJmEsZRC+KRih6uRtoLeiVbbLz5i+6Zw8gRy62WqT8RoA2TzyW8NTNsUpH/4yoxwYve711V2pDzIGTWlE155IiVwHcY7t6K5Jb57wS7qDLHr7e9HCbEX22J94MRjejGGnW3BwXCNCldrVDdZBKuNnkpGGX9WcjPIvqVt0RjI0VblS+qGKPMwZlNsdqTKX3NlPVI3gvsDVIgA230i0uVaBhX7okOEQO7sWWghp6XaAYrAaK3aZvoiJLc5Mp9FCeYR6n6oU7CuY5aPnNNyWw3V8J8JfKiYBA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=S57vrf9fn6fRIxINAC65gDEvF4/pdsK50EFkxKZiz+k=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179761123990470.22389439180483;
-	Fri, 18 Dec 2026 08:27:19 -0800 (PST)
-Message-ID: <70f23ffbe516d84d07449f289428ba60fc4f915e.camel@rong.moe>
-Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan
- curve support
+DKIM-Signature: a=rsa-sha256; b=Ia64Jvo1XGXon9JkUt2u9RHq0ST8Ib+Y2NmfhveThwsgWG+txDkPqdQxVHNGLWvbTiU8oEFSYkixksuNmd0ZyB0O46Q81PxsJuGGvGbnJaOvrBLn3Ynd2Doj4IbDAJ0A1L/E49HQZgbJygfNhsApQw2d0e4wqAMYbrzlBgi9WhCxSswaCeIyOZBpN/IBjeppCPLYmvbqPRc5OXO7XRkSldmClBZGVe1eWc+L+Ec1YXMeETHhLyPyqKKL83g9rjuckNj7tziPLnd2nwYrN8eg9/RVEsmA01Tp679PdB4M+Zm6h60bNtuAYE2bD9xpaY7JMgDiB6wzrSQCeggfQRFz9g==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=SAEfkYFy/J47S6d9H0pQR5IMO+BaiYw5xlC5A3rAIDY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797611609049960.5589545478467;
+	Fri, 18 Dec 2026 08:33:29 -0800 (PST)
+Message-ID: <bc1e66a919d6e21febb82480a317e5c241873611.camel@rong.moe>
+Subject: Re: [PATCH v6 0/4] platform: lenovo: architecture independent home
+ for the Lenovo WMI drivers
 From: Rong Zhang <i@rong.moe>
-To: Jia Ston <ston.jia@outlook.com>, Mark Pearson
- <mpearson-lenovo@squebb.ca>,  "Derek J.Clark" <derekjohn.clark@gmail.com>,
- Hans de Goede <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=	
- <ilpo.jarvinen@linux.intel.com>
-Cc: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, Punnay Sharma
-	 <punnaysharma805@gmail.com>, Aditya Dash <mradityadash@gmail.com>, 
- "platform-driver-x86@vger.kernel.org"
-	 <platform-driver-x86@vger.kernel.org>, "linux-hwmon@vger.kernel.org"
-	 <linux-hwmon@vger.kernel.org>
-In-Reply-To: <179757393008.187073.10858116710642468145@outlook.com>
-References: <179757393008.187073.10858116710642468145@outlook.com>
+To: David Cemin <dcemin@nvidia.com>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=	
+ <ilpo.jarvinen@linux.intel.com>, Hans de Goede <hansg@kernel.org>, Armin
+ Wolf	 <W_Armin@gmx.de>
+Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com,
+ xy-jackie@139.com, 	marco_giunta@outlook.it, ciro.pedrini@gmail.com,
+ ldemarchi@nvidia.com, 	platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261218005230.1161361-1-dcemin@nvidia.com>
+References: <20261208003109.1218014-1-dcemin@nvidia.com>
+			 <20261218005230.1161361-1-dcemin@nvidia.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 19 Dec 2026 00:22:09 +0800
+Date: Sat, 19 Dec 2026 00:27:40 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -77,126 +76,71 @@ MIME-Version: 1.0
 User-Agent: Evolution 3.62.2-1 
 X-ZohoMailClient: External
 
-Hi Jia,
+Hi David,
 
-On Fri, 2026-12-18 at 06:05 +0000, Jia Ston wrote:
-> Hi Mark, Derek, Rong, Hans, and Ilpo,
+On Thu, 2026-12-17 at 16:52 -0800, David Cemin wrote:
+> Hi Ilpo,
 >=20
-> We are working on transitioning LenovoLegionLinux (LLL) to use the
-> mainline drivers/platform/x86/lenovo/wmi-* interfaces on modern WMI-based
-> Legion laptops so that users on recent kernels no longer need an
-> out-of-tree kernel module.
+> A gentle ping on this series. v6 has the fix for the race that you
+> asked me to check on v5 2/4: the report was valid, and the event
+> handling is serialized with a mutex again.
 >=20
-> Looking at pdx86 for-next, lenovo-wmi-gamezone, lenovo-wmi-other,
-> lenovo-wmi-capdata, and lenovo-wmi-events already cover thermal profiles,
-> CPU/GPU power limits (firmware-attributes), battery extensions, and
-> per-fan RPM monitoring/targets (hwmon).
->=20
-> The two remaining WMI features that still force Legion users to keep the
-> out-of-tree legion-laptop module are:
->=20
->   1. Fan full-speed toggle via WMAE (DC2A8805-3A8C-41BA-A6F7-092E0089CD3B=
-)
+> Is there anything else you would like changed before it can go in? If
+> it no longer applies to review-ilpo-next, I will rebase and resend.
 
-Please do not reference a WMI method with its ACPI object name. It's not
-guaranteed to be the same on different firmware. Referencing them with
-MOF class names is preferred.
-
->   2. Multi-point fan curve table via WMAB
->      (92549549-4bde-4f06-ac04-ce8bf898dbaa) paired with
->      LENOVO_FAN_TABLE_DATA (87FB2A6D-D802-48E7-9208-4576C5F5C8D8)
-
-AFAIK, there is already ongoing work for them.
-
->=20
-> Before preparing and testing patches against pdx86/for-next, we would
-> appreciate your feedback on the preferred architecture and hwmon ABI:
->=20
-> 1. Fan full-speed (WMAE feature 0x04020000)
-> -------------------------------------------
-> In drivers/platform/x86/lenovo/wmi-other.c, LWMI_DEVICE_ID_FAN (0x04)
-> currently implements LWMI_FEATURE_ID_FAN_RPM (0x03). Many Legion firmware=
-s
-> (e.g. Q7CN, Q6CN, QNCN, S2CN, N0CN, NRCN, KWCN) also expose feature 0x02
-> (attribute ID 0x04020000) via LENOVO_CAPABILITY_DATA_00 and WMAE methods
-> 17/18 (GetFeatureValue / SetFeatureValue) to read and toggle EC full-spee=
-d
-> mode (EC FNST/FFON).
->=20
->   - Would exposing this in wmi-other.c via standard hwmon pwm1_enable
->     (0 =3D full-speed, 2 =3D automatic EC control), gated by
->     lwmi_cd00_get_data(cd00_list, 0x04020000), fit the existing hwmon
->     design?
->   - On several firmwares (e.g. NRCN20WW, Q7CN, QNCN), enabling full-speed
->     only takes effect in Custom mode (0xFF), while disabling works in all
->     modes. Should the driver reject enabling outside Custom mode (via the
->     lenovo-wmi-gamezone thermal mode notifier) while always allowing
->     disabling?
-
-(+CC Vladyslav)
-
-See the thread at
-https://msgid.link/20261216-feat-lenovo-wmi-other-fullspeed-v1-1-2eaf4edbcd=
-16@gmail.com
-
->=20
-> 2. Multi-point fan curve (LENOVO_FAN_TABLE_DATA + WMAB)
-> -------------------------------------------------------
-> Modern Legion Zone v3 firmwares expose:
->   - LENOVO_FAN_TABLE_DATA (GUID 87FB2A6D-D802-48E7-9208-4576C5F5C8D8):
->     per-(mode, fan_id, sensor_id) rows containing a 10-entry RPM ladder,
->     temperature axis, and current_fan_{min,max}_speed. Custom mode rows
->     use mode 0x100 (for GameZone 0xFF) and Extreme mode rows use 0xE1
->     (for GameZone 0xE0).
->   - LENOVO_FAN_METHOD / WMAB (GUID 92549549-4bde-4f06-ac04-ce8bf898dbaa):
->     Method 6 (Fan_Get_Table, taking two zero bytes) and Method 5
->     (Fan_Set_Table, 64-byte buffer with thermal mode at byte 0, FSID=3D0 =
-at
->     byte 1, length at bytes 2..5, and 10 speed values at offsets 6+2*i).
-
-(+CC Punnay, Aditya)
-
-See the thread at
-https://msgid.link/20261214044540.215275-1-punnaysharma805@gmail.com
-
->=20
-> One critical safety detail observed on hardware (e.g. LPCN59WW, Q7CN):
-> these firmwares interpret the 10 table entries as discrete level indices
-> (1..10) into LENOVO_FAN_TABLE_DATA, NOT percentages (0..100). Writing a
-> percentage value above 10 can trigger an immediate thermal power-off, and
-> firmware enforces per-point minimum floors (1,1,1,1,1,1,1,1,3,5).
-
-What about other devices? Do they expect percentage values?
-
->=20
-> Questions on architecture and ABI:
->   - Should LENOVO_FAN_TABLE_DATA be added as a new component type in
->     wmi-capdata.c (alongside LENOVO_FAN_TEST_DATA)?
-
-Yes. In this manner, it shares most infrastructures used to pair wmi-
-capdata with wmi-other, many of which are necessary for faulty devices.
-
->   - Should WMAB (92549549-...) live as a separate WMI driver (e.g.
->     lenovo-wmi-fan) bound as a component, or extend wmi-other.c?
-
-See my reply to the thread above.
-
->   - For userspace ABI, is hwmon pwm1_auto_point[1-10]_pwm (mapped safely
->     to levels 1..10, gated on Custom mode + valid LENOVO_FAN_TABLE_DATA)
->     acceptable, and is there a preferred way to expose the per-level RPM
->     ladder to userspace (or should hwmon expose RPM auto-points directly)=
-?
-
-It makes more sense to map the target RPM of each level, instead of each
-level index, to pwm 0-255. See also my recent series
+FWIW, the series=C2=A0can apply (w/ 3way merge) on top of review-ilpo-next
+currently, but somehow fails to apply on top of my
+https://msgid.link/20261218-ideapad-battery-temp-v3-0-b6f5feef30da@rong.moe
+and
 https://msgid.link/20261218-lwmi-fan-pwm-v2-0-f2546bdfa010@rong.moe
+with the errors below:
+
+   Applying: platform: lenovo: move the architecture independent WMI driver=
+s out of x86
+   Applying: platform: lenovo: add WMI Fn keys driver and use it from ideap=
+ad-laptop
+   error: sha1 information is lacking or useless (MAINTAINERS).
+   error: could not build fake ancestor
+   Patch failed at 0002 platform: lenovo: add WMI Fn keys driver and use it=
+ from ideapad-laptop
+
+It probably hits the limitation of Git's 3way merge due to recent changes
+to MAINTAINERS in review-ilpo-next, plus your series has no base-commit
+record.
+
+I tested rebasing the series on top the current review-ilpo-next (no code
+change, only src/dst sha1 is updated) with an appropriate base-commit
+record, and the new patches successfully applied on top of mine.
+
+Therefore, you may either:
+
+- Rebase the series on top of mine with proper prerequisite and base-
+commit records. While git-format-patch is capable to do the job by
+selecting a subset since the base commit, I'd suggest you use b4 as it
+makes prerequisites far more easy to declare, track and check. The
+prerequisite declaration is like:
+
+   change-id: 9fdba958-ideapad-battery-temp-0a524e75acc1:v3
+   change-id: afe665eb-lwmi-fan-pwm-b8b14099b062:v2
+   base-commit: 14d4d49ed486
+   base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platfor=
+m-drivers-x86.git review-ilpo-next
+
+- Rebase the series on top the the current review-ilpo-next and send a v7
+with an appropriate base-commit record (you should always do so when
+submitting patches). It's also a good chance to adopt b4 into your
+workflow, as it always adds one.
+
+Note that please send the next revision in a separate thread so it won't
+mess up maintainers' mailboxes. See also
+Documentation/process/submitting-patches.rst. In this case you should
+include links to previous revisions in the cover letter. B4 does these
+for you, too.
 
 Thanks,
 Rong
 
 >=20
-> We are happy to implement, hardware-test, and submit the patches once we
-> align on the direction.
->=20
-> Best regards,
-> Ston Jia
+> Thanks,
+> David
+
