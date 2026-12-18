@@ -1,85 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621671;
-	b=qrUT1vlnwF9YbodHTC1lCxZiYgAZVhiTQhR4MNI7jlFLkzCFBh71c+PJP3ABHtPqSNfw
-	 O+yPRUMME4fT1plaOCp6B6cR5Y6tSDuBJQMBrPDUJnNFLYDpqI3I97p0ndM8iqhYJ0WeF
-	 lHkYy9LVBKuhFxF/HAOFejSmf+S+mJkLW5Bpr5UxRpc1Z3ZKgJ7GjSQbYifmHdF1yqcNQ
-	 Mx+C/tcGxmkgvzQ/XXQi7eRkfkOyXC5JqLj8iYFFPlaWetjFE8fn6uUhM91XstHX74foD
-	 wsAG3dWyJqu8RLmWHGKZoz2cYP8Z9TFYU9NiBTz3I1HcQB26Jumi9hX+JxwH8kO13Tg==
+	t=1797621675;
+	b=obgtTBShniSlKPd3v+WLGjdVX6zMqA5Wjt33WsNNylwKbvQ4DQrxlcbRl4DEzmiRkLLO
+	 fOL7/sFuFWK7jRxhpoCRdbLSjRSqhyzUyZzGJLSGD4op2uv4cE/4oy+/XqKh6fvDAgkir
+	 1crPF0Rib25ZLkHNW/iNc3R00f0A4qH3IVddauH/6z5dLtS46Zhcr05EFKJqETFkHnIb0
+	 Fyp9uOogiNzm0WkgtiVlnY/I/dWZ06GCwx3IEh6+AH+yPMWC+LtrsoRL/uBWJYATPfC/9
+	 iBMVvdmOW9hep2CLQGWDnzGUSipMYxwh69jR2WpZdjA2LyLMoTABdQfRnw938GOvw1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621675;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
 	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=QWr9e7xwwzOIjycyXAYmQElox3Ri7OadYWSSx5O7eCw=;
-	b=C1K1r97tmeiUQrd21le0OU32q/oyHCq27gWfxMJC1HnGTvF1oNgWJFbMC8G65n4m1YpM
-	 aYUK6Z3z3r9Csyymb88OSnfMPIZ0WhtqVjNdivoTy6iqeVYh7yms8dtbnSxDPus9h8gak
-	 0G4eqV5JAydK84lU1m726wK6kV0vAM8zUdhkEr+py+ySGZIsSo9x4ZbTNB6rLWWBa+u4F
-	 33FqZzCY5oZQsFmD3XLlShgPdLPfrISCroh39jlgdqbffjjDE9krDy3zSP8ilwHtAsyj6
-	 c0XzhuwcMu/u1rF8JdHaGGo2VL3WK7vcq677Kz7r55QtD/HdQxQl35Xuo4nOYbUDI3Q==
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=BS1z6lLPlPt9UySvwm/T6ylFekCSrPAY+Q2V9tMrsn4=;
+	b=n75E36395R7G7UTLpSDzSrH0KzD9m6KCSXpRzAa9K6/D0JPUwz5DaJq8+BUqbPoHQs/Y
+	 iKE8GTCGJksVfOBFkGCu+cnjg0mWMPicIH4QvkDMl0qaghWgaaKmY9w48MfSO/26DiaeU
+	 nTIjW5P2UbNuRdPxp3gp4XbkPLvkAZTPsFhuU4kNI+1FtahOZ/HuWq//lNc6y6yzKAwzt
+	 JhVLpNTRIyt6U7nw8we+4yM8MbMpo7ZhYsgqZV7Na65lZ5Nb0UczGJ2GuWovvQX5NS8LF
+	 0oLRmNtClBJdoz2RW3qfJezff0h+TcWxPwWI4v3J1f9gG4Ie+IPjrfa0jQJPA0fgBCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmx.de;
 	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=nJv1x53Z;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=YPTDG0HA;
+	arc=none smtp.remote-ip=212.227.15.18
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF6C60A3808
-	for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 19:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AF6C60A3808
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5DA5606B9C8
+	for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 19:21:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5DA5606B9C8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=nJv1x53Z
-DKIM2-Signature:  i=1; m=1; t=1797621668;
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=YPTDG0HA
+DKIM2-Signature:  i=1; m=1; t=1797621672;
  mf=PFdfQXJtaW5AZ214LmRlPg==;
  rt=PHBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnPg==;
  d=gmx.de;
- s=s31663417:rsa-sha256:pddEo5DKAzEoBhqbo1XczZvgSMOL
-   nlaZmfhF3AGOM1r2iX1BLg+WALVmRh/k/nPCrpyDVtz96YrwUtbT9xSKSJ6KbY4VzrjLaf5yGh3
-   fS2EfGZsCyoNK6p0Nurc0pehFFfyYr5S5jsVhsleDn+NykasAyxhgs0QIuwqnTu/MByvLnEkcLF
-   E+gFfoj8Z8A5flLje4wnjzGNmNwdI9Y60I7y98MzDsEtMc5mYXaaFb5yh7wbyrupM3C28b7ImiK
-   c+qj5qjKfnFSOwtWArww2EOYUMeR1drnNquO6padJG5/QM9ErnuqEuGKGXTUSuLCKETM6XcB9mY
-   YUtgMLufFxlndA==;
+ s=s31663417:rsa-sha256:tGt8S2OqD1px0sDo1nJWpUplGYk+
+   Ec86BUGO08o02799siagp9esXiPsc5EzTA8huYRJRvaE5Ir+xIuO9Uzjll9VCL4D09OAfvbkkh4
+   Mt3kv9A3xPdB+lTWFznzVoXhJIRi3TjOSGgDtZ0mQAE9YaFhYrPHKnfiScyTv6xy24fjGI/ETCZ
+   d8rTtw7HB2FJCTylU90EIGWzFfFxDybJ2OS2PHAOkaK3t7Dzk4hMJqR5EWm+F9oZjn0n5YU2ZwJ
+   M3H1mTftw50LHGYE7EzsPefTf9QEcK93kT8H+9jBxBbHTcKNCmKPQ1FF/8c/EbZ7uLktQzIRkhW
+   zwyvWyDySV0C5A==;
 Message-Instance:  m=1;
  h=sha256:
-   BScAc2ruiGzaG35PSNhzY25nRVHCKA/IwbNkKj+0zVc=:
-   pNNNm+4ks2MQkvYQCnl8xkCMjyQbMmQ83V33sR5UGGY=,
+   yCjK/8/pYc94EndU2tGeyClVXgDARvege5dv6MGcJzw=:
+   iQvXI1krV2k7V1fXz41ht1wS9exjTH0dusxtFA4MCT0=,
   sha512:
-   FFVNYL1F2N3TNpvDTysbVBRrNBqvMX6yKzW/mxbotIFZ4edWFrjJ5zsDU+YTkG6OeZKf/zrzv5/Ssqr0G08sqw==:
-   agGEZs7LBOgGhZPEP5qme7XLP0ri7W/A8Q/y4/h7Ma85+51e8vaa+W6qwTZFY0Udxeaoz6GCVuzMwNjGAYBL9A==;
+   bYHKOx9D1Dg4+Uvs8ZVncVowr5X1C2ajhwZnWBFLOsF/BoKDDA39dh+TykHvq+F83qNGPgV2R5TlCNdwiaV7lw==:
+   ay6uZzW09kWIM+XiU3IRRH3fGfK6ZJinQIIqihMWiUbw/vgCeAmxTt8S80S+L12rwVhi0441NM3tdv5fuIPelQ==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1797621664; x=1798226464; i=w_armin@gmx.de;
-	bh=QWr9e7xwwzOIjycyXAYmQElox3Ri7OadYWSSx5O7eCw=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:cc:
+	s=s31663417; t=1797621663; x=1798226463; i=w_armin@gmx.de;
+	bh=BS1z6lLPlPt9UySvwm/T6ylFekCSrPAY+Q2V9tMrsn4=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:cc:
 	 content-transfer-encoding:content-type:date:from:message-id:
 	 mime-version:reply-to:subject:to;
-	b=nJv1x53Znk/9KF1BIcqAd5sx4oPdm4Hk3OnrvrBfSvGk+n1vruZ//4M1FMih8q/K
-	 Q9xIQBPU6MqTgZKhDJdnEbWcPgMuhE+NFUBfJgak7Xfp+7RioLy4HeSREmeoLDFyN
-	 SSLVRyiozEe7YaSoUZY8RlMY5ElNmdLkfF21yhC83s7nViKf4XozCxBdzRbISqd/U
-	 5fldyXLhg9jFX3n9pMnQwP1DtSQC0aFoENTh+J6ly7f4V1kyzPk2MYNY8ysC6l1b8
-	 kTF3SUvTPcFo4SZXlZIHreG+LvQUESibZxRMitKFVC35OejxWw87xkdybJii78E/O
-	 XkKWwZj6iYoyqAk5Rg==
+	b=YPTDG0HAmVUkqZWbROmaKyW9ZDRN3/UuQfyrBtFNGjnzum6DKPnLTgh8lz5g79p7
+	 7bIvAE//VdBEv3SfqWPm0yDv0DRzET5++Vz/fy7L7uL4Ve8uLwZkiKdwL0Y59JQcw
+	 rrJnktgsOMWle+wjzZSOk1jaPqqX412wcZ2u3yGDj+eSMcDEAE0B5TEb4VxQGkGTu
+	 v4FOGtmWRzQD3GbTGQ9yC9+8sCvZ16LVC+uHOoVyFxh4RU7bzQcFF2vXSnB4JLFhj
+	 A19HRiLj98eWg1hS6SaXI9/4x5RTO+zHaGYKVPdUOX1VyopUkH321Wai1JcrNh8fT
+	 vJT6DpWtevX9K0qJvg==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
 Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1N1Obh-1yP4xP0HF5-00tBC5; Fri, 18
- Dec 2026 20:21:04 +0100
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MiacH-1yHHRZ3S9H-00ngA7; Fri, 18
+ Dec 2026 20:21:02 +0100
 From: Armin Wolf <W_Armin@gmx.de>
 To: hansg@kernel.org,
 	ilpo.jarvinen@linux.intel.com
 Cc: teolyub@gmail.com,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] platform/x86: dell-wmi-aio: Ignore HDMI Input event
-Date: Fri, 18 Dec 2026 20:19:30 +0100
-Message-ID: <20261218192053.26426-2-W_Armin@gmx.de>
+Subject: [PATCH v3 1/2] platform/x86: dell: Add new dell-wmi-pega driver
+Date: Fri, 18 Dec 2026 20:19:29 +0100
+Message-ID: <20261218192053.26426-1-W_Armin@gmx.de>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218192053.26426-1-W_Armin@gmx.de>
-References: <20261218192053.26426-1-W_Armin@gmx.de>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -89,140 +87,427 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:bQSUfhoF0wWFCkoQm9h5By4DKgvi/vXpdyFE79NXbJ0srBKjtAH
- byRdg0fv9xYlxDaSO1GWZkyB+MeqAy2FvF+JKdZb5vu5d932frzUh30UoOHIdnpxBSNq5nt
- 2o9Tdbri5elkBXzHKZTyAk9FvWjrNzcaUbkZYDUoYKtrCfe4Ei2cHhx0HyCgFX5kmul/fw/
- E5YG2UIb1D5FUc4pPiKSA==
+X-Provags-ID: V03:K1:K/8tB9quL4LbX4kDehdBgVsTznbSJdQ4aoq7lez1/h97Mfhou8F
+ Dgs6LWLDkcQutlu6pj/aKrCDmDEqduwVaxszKF/uPCx7dkv1XB0sfei/LqrY8PfRlNpjvNw
+ 8Tbvj8RYzK8/hRmxavBAK9pyc2D1aA2wgjODbc8/vFGNxfzB5XxN1GJ4x/lbBvw88IhhD3j
+ QI7EXX3p0cKyYyMnD9ePg==
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:ERqyw/T3tRs=;EkRh72PUD0X++uGiyIyKjlcuKwQ
- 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
- Pym+0XuRgiPGD11
+UI-OutboundReport: notjunk:1;M01:P0:6WTjY/g22Pk=;Usx/V6vH2A6mb9saUjRNdAKIvU4
+ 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
 
-Event 0xDDF2 is used to signal that the HDMI input was enabled.
-Ignore this event since the feature seems to work fine without
-any userspace interaction required.
+Many Dell All-In-One machines contain a second WMI device called
+"AcpiOSD_WMBC_method" that seems to be connected to the WMI event
+device used by the dell-wmi-aio driver. Usually said WMI event device
+works by default, except on the Dell OptiPlex 7400 All-in-One where
+the HDMI Input key only works after calling a special WMI method
+on the "AcpiOSD_WMBC_method" WMI device.
 
+Add a small driver for handling the "AcpiOSD_WMBC_method" WMI device.
+
+Reported-by: Teodora <teolyub@gmail.com>
+Closes: https://lore.kernel.org/platform-driver-x86/0TZENT.54P2IBFQRED22@g=
+mail.com
+Tested-by: Teodora <teolyub@gmail.com>
 Signed-off-by: Armin Wolf <W_Armin@gmx.de>
 =2D--
- drivers/platform/x86/dell/dell-wmi-aio.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes since v2:
+- fix error in WMI interface documentation
 
-diff --git a/drivers/platform/x86/dell/dell-wmi-aio.c b/drivers/platform/x=
-86/dell/dell-wmi-aio.c
-index cea50ccac7ea..277fccb0acca 100644
-=2D-- a/drivers/platform/x86/dell/dell-wmi-aio.c
-+++ b/drivers/platform/x86/dell/dell-wmi-aio.c
-@@ -53,6 +53,7 @@ static const struct key_entry dell_wmi_aio_keymap[] =3D =
-{
- 	{ KE_KEY, 0xe006, { KEY_BRIGHTNESSUP } },
- 	{ KE_KEY, 0xe005, { KEY_BRIGHTNESSDOWN } },
- 	{ KE_KEY, 0xe00b, { KEY_SWITCHVIDEOMODE } },
-+	{ KE_IGNORE, 0xddf2, { KEY_UNKNOWN } }, /* HDMI Input enabled */
- 	{ KE_END, 0 }
- };
+Changes since v1:
+- drop unnecessary includes (linux/byteorder/generic.h does not work?!)
+- fix coding style issues
+- reword commit message
+=2D--
+ Documentation/wmi/devices/dell-wmi-pega.rst | 83 +++++++++++++++++++
+ MAINTAINERS                                 |  6 ++
+ drivers/platform/x86/dell/Kconfig           | 13 +++
+ drivers/platform/x86/dell/Makefile          |  1 +
+ drivers/platform/x86/dell/dell-wmi-pega.c   | 92 +++++++++++++++++++++
+ 5 files changed, 195 insertions(+)
+ create mode 100644 Documentation/wmi/devices/dell-wmi-pega.rst
+ create mode 100644 drivers/platform/x86/dell/dell-wmi-pega.c
+
+diff --git a/Documentation/wmi/devices/dell-wmi-pega.rst b/Documentation/w=
+mi/devices/dell-wmi-pega.rst
+new file mode 100644
+index 000000000000..408a47c3a944
+=2D-- /dev/null
++++ b/Documentation/wmi/devices/dell-wmi-pega.rst
+@@ -0,0 +1,83 @@
++.. SPDX-License-Identifier: GPL-2.0-or-later
++
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++Dell All-In-One Series Platform Integration (dell-wmi-pega)
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++
++Introduction
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++
++Many Dell All-In-One devices contain a WMI device for notifying the under=
+lying
++platform of various OS-specific events like power up, shutdown and backli=
+ght
++brightness control.
++
++Not implementing support for this WMI device might prevent hotkeys expose=
+d over
++WMI from working on some models.
++
++WMI interface description
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D
++
++The WMI interface description can be decoded from the embedded binary MOF=
+ (bmof)
++data using the `bmfdec <https://github.com/pali/bmfdec>`_ utility:
++
++::
++
++ [WMI, Dynamic, Provider("WmiProv"), Locale("MS\\0x409"),
++  Description("Class used to operate method - WMBC"),
++  guid("{2D703EE8-36AC-4F88-BDB5-7556CE6B2946}") : ToInstance]
++ class AcpiOSD_WMBC_method : WMIMethod {
++
++   [key, read]
++   string InstanceName;
++
++   [read]
++   boolean Active;
++
++   [WmiMethodId(1), Implemented, read, write,
++    Description("Invoked by AP when system up.")]
++   void PegaOemNotificationStartUp([out, Description("Return Value")] uin=
+t32 RetVal);
++
++   [WmiMethodId(2), Implemented, read, write,
++    Description("Invoked by AP when system is going to off state.")]
++   void PegaOemNotificationStop([out, Description("Return Value")] uint32=
+ RetVal);
++
++   [WmiMethodId(3), Implemented, read, write,
++    Description("Invoked by Application to tune up brightness.")]
++   void PegaOemNotificationBrightnessUP([out, Description("Return Value")=
+] uint32 RetVal);
++
++   [WmiMethodId(4), Implemented, read, write,
++    Description("Invoked by Application to tune down brightness.")]
++   void PegaOemNotificationBrightnessDown([out, Description("Return Value=
+")] uint32 RetVal);
++
++   [WmiMethodId(5), Implemented, read, write, Description("Reserved.")]
++   void PegaOemNotificationRSVD1([out, Description("Return Value")] uint3=
+2 RetVal);
++
++   [WmiMethodId(6), Implemented, read, write, Description("Reserved.")]
++   void PegaOemNotificationRSVD2([out, Description("Return Value")] uint3=
+2 RetVal);
++ };
++
++The return value of each WMI method should be equal to the WMI method ID.
++
++WMI method PegaOemNotificationStartUp()
++---------------------------------------
++
++Notifies the platform that the OS is operational. On some models this WMI=
+ method
++also enables reporting of hotkey events over WMI.
++
++WMI method PegaOemNotificationStop()
++------------------------------------
++
++Notifies the platform that the OS is shutting down.
++
++WMI method PegaOemNotificationBrightnessUP()
++--------------------------------------------
++
++Notifies the platform that the user wants to increase the backlight brigh=
+tness.
++This WMI method usually only forwards this request to the acpi-video driv=
+er, so
++the dell-wmi-pega driver does not use it.
++
++WMI method PegaOemNotificationBrightnessDown()
++----------------------------------------------
++
++Notifies the platform that the user wants to decrease the backlight brigh=
+tness.
++See ``PegaOemNotificationBrightnessUP()`` for details.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 7f2897d6ec30..27cc493a3087 100644
+=2D-- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -7534,6 +7534,12 @@ M:	Pali Roh=C3=A1r <pali@kernel.org>
+ S:	Maintained
+ F:	drivers/platform/x86/dell/dell-wmi-base.c
 =20
++DELL WMI PEGA DRIVER
++M:	Armin Wolf <W_Armin@gmx.de>
++S:	Odd Fixes
++F:	Documentation/wmi/devices/dell-wmi-pega.rst
++F:	drivers/platform/x86/dell/dell-wmi-pega.c
++
+ DELL WMI SYSMAN DRIVER
+ M:	Prasanth Ksr <prasanth.ksr@dell.com>
+ L:	Dell.Client.Kernel@dell.com
+diff --git a/drivers/platform/x86/dell/Kconfig b/drivers/platform/x86/dell=
+/Kconfig
+index 9f0016056d7e..289379383ccb 100644
+=2D-- a/drivers/platform/x86/dell/Kconfig
++++ b/drivers/platform/x86/dell/Kconfig
+@@ -228,6 +228,7 @@ config DELL_WMI_AIO
+ 	depends on ACPI_WMI
+ 	depends on INPUT
+ 	select INPUT_SPARSEKMAP
++	imply DELL_WMI_PEGA
+ 	help
+ 	  Say Y here if you want to support WMI-based hotkeys on Dell
+ 	  All-In-One machines.
+@@ -262,6 +263,18 @@ config DELL_WMI_LED
+ 	  This adds support for the Latitude 2100 and similar
+ 	  notebooks that have an external LED.
+=20
++config DELL_WMI_PEGA
++	tristate "Dell WMI AIO Platform Support"
++	default m
++	depends on ACPI_WMI
++	help
++	  This option adds support for WMI-based platform integration on Dell Al=
+l-In-One machines.
++	  This driver is necessary for enabling the delivery of hotkey events to=
+ the dell-wmi-aio
++	  driver on some machines.
++
++	  To compile this drivers as a module, choose M here: the module will be=
+ called
++	  dell-wmi-pega.
++
+ config DELL_WMI_SYSMAN
+ 	tristate "Dell WMI-based Systems management driver"
+ 	default m
+diff --git a/drivers/platform/x86/dell/Makefile b/drivers/platform/x86/del=
+l/Makefile
+index 470874c6e6e6..46c91c240a2c 100644
+=2D-- a/drivers/platform/x86/dell/Makefile
++++ b/drivers/platform/x86/dell/Makefile
+@@ -27,5 +27,6 @@ obj-$(CONFIG_DELL_WMI_AIO)			+=3D dell-wmi-aio.o
+ obj-$(CONFIG_DELL_WMI_DESCRIPTOR)		+=3D dell-wmi-descriptor.o
+ obj-$(CONFIG_DELL_WMI_DDV)			+=3D dell-wmi-ddv.o
+ obj-$(CONFIG_DELL_WMI_LED)			+=3D dell-wmi-led.o
++obj-$(CONFIG_DELL_WMI_PEGA)			+=3D dell-wmi-pega.o
+ obj-$(CONFIG_DELL_WMI_SYSMAN)			+=3D dell-wmi-sysman/
+ obj-$(CONFIG_DELL_DW5826E_RESET)		+=3D dell-dw5826e-reset.o
+diff --git a/drivers/platform/x86/dell/dell-wmi-pega.c b/drivers/platform/=
+x86/dell/dell-wmi-pega.c
+new file mode 100644
+index 000000000000..930212697d77
+=2D-- /dev/null
++++ b/drivers/platform/x86/dell/dell-wmi-pega.c
+@@ -0,0 +1,92 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * WMI platform integration for Dell All-In-One series.
++ *
++ * Copyright (C) 2026 Armin Wolf <W_Armin@gmx.de>
++ *
++ * Based on earlier work by Teodora <teolyub@gmail.com>.
++ */
++
++#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
++
++#include <linux/cleanup.h>
++#include <linux/device/driver.h>
++#include <linux/dev_printk.h>
++#include <linux/module.h>
++#include <linux/slab.h>
++#include <linux/types.h>
++#include <linux/wmi.h>
++
++#define PEGA_GUID	"2D703EE8-36AC-4F88-BDB5-7556CE6B2946"
++
++enum dell_pega_method {
++	DELL_PEGA_NOTIFICATION_STARTUP		=3D 0x01,
++	DELL_PEGA_NOTIFICATION_STOP		=3D 0x02,
++	DELL_PEGA_NOTIFICATION_BRIGHTNESS_UP	=3D 0x03,
++	DELL_PEGA_NOTIFICATION_BRIGHTNESS_DOWN	=3D 0x04,
++	DELL_PEGA_NOTIFICATION_RESERVED_1	=3D 0x05,
++	DELL_PEGA_NOTIFICATION_RESERVED_2	=3D 0x06,
++};
++
++static int dell_wmi_pega_invoke(struct wmi_device *wdev, enum dell_pega_m=
+ethod method)
++{
++	struct wmi_buffer input =3D { };
++	struct wmi_buffer output;
++	int ret;
++
++	ret =3D wmidev_invoke_method(wdev, 0x0, method, &input, &output, sizeof(=
+__le32));
++	if (ret < 0)
++		return ret;
++
++	__le32 *result __free(kfree) =3D output.data;
++	/* The return value should always be equal to the WMI method ID */
++	if (le32_to_cpu(*result) !=3D method)
++		return -EIO;
++
++	return 0;
++}
++
++static int dell_wmi_pega_probe(struct wmi_device *wdev, const void *conte=
+xt)
++{
++	int ret;
++
++	ret =3D dell_wmi_pega_invoke(wdev, DELL_PEGA_NOTIFICATION_STARTUP);
++	if (ret < 0) {
++		dev_err(&wdev->dev,
++			"Failed to notify platform of startup, some hotkeys might not work\n")=
+;
++	}
++
++	return ret;
++}
++
++static void dell_wmi_pega_shutdown(struct wmi_device *wdev)
++{
++	int ret;
++
++	ret =3D dell_wmi_pega_invoke(wdev, DELL_PEGA_NOTIFICATION_STOP);
++	if (ret < 0)
++		dev_warn(&wdev->dev, "Failed to notify platform of shutdown\n");
++}
++
++static const struct wmi_device_id dell_wmi_pega_id_table[] =3D {
++	{ PEGA_GUID, NULL },
++	{ }
++};
++MODULE_DEVICE_TABLE(wmi, dell_wmi_pega_id_table);
++
++static struct wmi_driver dell_wmi_pega_driver =3D {
++	.driver =3D {
++		.name =3D "dell-wmi-pega",
++		.probe_type =3D PROBE_PREFER_ASYNCHRONOUS,
++	},
++	.id_table =3D dell_wmi_pega_id_table,
++	.probe =3D dell_wmi_pega_probe,
++	.remove =3D dell_wmi_pega_shutdown,
++	.shutdown =3D dell_wmi_pega_shutdown,
++	.no_singleton =3D true,
++};
++module_wmi_driver(dell_wmi_pega_driver);
++
++MODULE_AUTHOR("Armin Wolf <W_Armin@gmx.de>");
++MODULE_DESCRIPTION("Dell All-In-One series platform integration");
++MODULE_LICENSE("GPL");
 =2D-=20
 2.56.1
 
