@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601066;
-	b=kOxkgL6V+3TKn20/QacntL329LaatDm4mfKsRQACZFTDzW8P/ChVoOjhu7oS9HJ4f84i
-	 5ffZkugypZK2JcFBWM/FrSYpaS+2Vun04m14tGN4shqeJugrdOchyEmPdVBDPVePzA7My
-	 azqgF4rCHktwxzVSivPcLgf1k0qkzuhXX8Ii+w66f1A/Yax6wfF9SXCBkSuxSyW/mmgen
-	 r2N9wxdEhVtrEKMn7SBqKkrvpwm20OCvktha6jrEVl0KlxBmzO4pUoNZqamgy6CyUz5G4
-	 8X8f+2ynzN/1HMckPLrAcmTtIEY/g+xg28xJZXIXrv9PR0vjHPkGhdtRUIAVQHxM4TA==
+	t=1797602331;
+	b=CCFtjdH1CZkU8OKGPeW/R3N4aRBGVQjun7E8Yg5gsiqTVGUhQUuTZCGctQQYAsmeZju3
+	 jATEO1jqZerpqXODNgNCWzzG9WXNgpd6u9oNKAnhFRbiJUW1XMgXh/HYPPBaQZ477v85A
+	 y0yii/LeQxqfi0vTEQw3xDVbuw6vhsYjADxIUE7NKVzdmgF0aLwIhnUpiuY9EPgUiWXZd
+	 5Ul8oQh3oLOOrF8BpxqXDn8kRaxVPcFsG5xOs5TEDezO31fvjsYdf6HOhVoRKWfOL+4x3
+	 UNR2hv8ZH564EmaCvVNuucMM6+rXISII5iaBr17MBVXFNjlBbwfycEo4vvqpk786PNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601066;
-	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
-	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
-	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
-	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
-	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
-	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
-	bh=0xrNmvgqrj1ThXMC9fLmCxYUtDxtKf1YTc9SxS5AZRg=;
-	b=r8WJksUwmGMPKYlSHswmG+CbMC2cPnEAH1GX3Js1DKo6Q+/gZvbLh4FhQ0Qe/cK0D92A
-	 UFhyYcVqC/GDrVow4xVghiUUKlrtHtlfGbCKXJcGmAAP86GKD9mpR2zSXjIDQrTdCJPGa
-	 bdRkUTNSyF5k0wE9Dj90coVNrsHE4Lzp4jtkCbfBCgSnwH2vGOLMqxfesCo7AUaZ6LHGJ
-	 K4OWi+8sZ1IvSr9DuOwZ1y0CMOotelNh2BR0VA08Y8uaiiEfGLtBpO9zjhy3n/De9k3A/
-	 XS18PRyiy3AEtzHphpC+kODt+CfVUZrUlRp4/IHtJ1p7ehn9fVGo36nYIj0NrUedlTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602331;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IUAIZ3oE4KNFkGHLgNjaoIWG6p31oNFHffPOVtlIfvo=;
+	b=FDBmSIsln+9y1nwgNGcRhLhnrtzWJ9ntS9TC+HM3nmB0B/F49obet0hur7nkdw0Qcb8u
+	 hnXv5E6kaJNiE2fVOi0gnOEXonKZQMXmwl/hrQDgg/6cfMT5V21YKGCswZttnFmRi1H44
+	 55b6QXJmqWBAzOV7OcPeqnV+uwRWmy6wLdpYWikFnOgjmYETXsQKHkulCDxPuBHkHAgJ7
+	 wHZ1fquWjK6+gQSdEzaLRcXDbYHc0k1nSFuneSkJixgVBHF/OVMzPGDZHP5yQDwFv3r3d
+	 n0JCxMCUTVHGW+xNZOfZoD/qFDwoDnv0swZq75fDPGoUk6OnKH1fTtk6U0FSOI7PLtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M/499ZhC";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOZF89O4;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5610606A32E
-	for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 13:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98D33606A32D
+	for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 13:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98D33606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M/499ZhC
-Received: by smtp.kernel.org (Postfix) with ESMTPS id 862161F000E4
-	for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 13:37:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797601065;
-	bh=0xrNmvgqrj1ThXMC9fLmCxYUtDxtKf1YTc9SxS5AZRg=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=M/499ZhCTpc9D9ji6MVIv6aZH5p8kP3JlCBEk9RFWeiFnX3EmFkF32nQ6QU6f5DH0
-	 Vuc9zvfX9DYcaN9vEUzfyvrvhYKKU3dCghZttYMeNXSv7xgZcmxyJ3cAcUbHZ9jTSj
-	 5t9IP0ItpJaq6Xhgc93GbSKKd6BK0nz5DiFsoHTTQhvxMI1eLsEdWyQlNB+rgyRaur
-	 ckU1qu1JkhySRfuPS9Fsy+5l3EdH/Ygsc/26bycwnGEhGhVEv1PH8wLpIY3scAAFSm
-	 xN2kQVVkr6/WXE/ZF2A4i8mlgBa2hFkFL3czFFq0MGEhznAKKiCPy7+qqECfcYIZez
-	 FPhlsjQFJzDww==
-Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id 7968A24006A0; Fri, 18 Dec 2026 13:37:45 +0000 (UTC)
-From: bugzilla-daemon@kernel.org
-To: platform-driver-x86@vger.kernel.org
-Subject: [Bug 221430] nvidia_wmi_ec_backlight: brightness writes silently
- dropped on HP OMEN 16 (2025)
-Date: Fri, 18 Dec 2026 13:37:45 +0000
-X-Bugzilla-Reason: None
-X-Bugzilla-Type: changed
-X-Bugzilla-Watch-Reason: AssignedTo drivers_platform_x86@kernel-bugs.osdl.org
-X-Bugzilla-Product: Drivers
-X-Bugzilla-Component: Platform_x86
-X-Bugzilla-Version: 2.5
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: nellensten@gmail.com
-X-Bugzilla-Status: NEW
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: P3
-X-Bugzilla-Assigned-To: drivers_platform_x86@kernel-bugs.osdl.org
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: cc attachments.created
-Message-ID: <bug-221430-215701-QCAc8VoRAg@https.bugzilla.kernel.org/>
-In-Reply-To: <bug-221430-215701@https.bugzilla.kernel.org/>
-References: <bug-221430-215701@https.bugzilla.kernel.org/>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Bugzilla-URL: https://bugzilla.kernel.org/
-Auto-Submitted: auto-generated
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOZF89O4
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso887635a91.3
+        for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 05:58:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797602330; x=1798207130; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IUAIZ3oE4KNFkGHLgNjaoIWG6p31oNFHffPOVtlIfvo=;
+        b=XOZF89O4MXWwyBuWYsU2woVDPrU779nri+Ean+mab2uTQzTbV4E1CfHJ5yj2pKbRE8
+         NThhoElNFbAIhj+y+8DADohw+rBUqHUZe2updd0S8X+ZZFTjYkqaTEer5na2jM+XepA6
+         ImIHNCWNeP8n8aKP0v8TMqgC36wBlF+wDbVrL5+BfobJewkMcqnGivzP5K6vk9DaxKCO
+         VZrXKTzlVjbeU+uKzIjC2uTqldo1BK15pJU4eEtjO6a3V7vTGBtwLDaButyj0A32QalT
+         MweLgXNXhlepzz/i2pTebC22YMlHknpbRCXiHf3RzlX2gnDqQyf9CY0pdmhdj+sfbELW
+         KOkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797602330; x=1798207130;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IUAIZ3oE4KNFkGHLgNjaoIWG6p31oNFHffPOVtlIfvo=;
+        b=zzwhgyMI17ZGhGqAW2bMNKWCuahQSV7Ny9ywNetYr4s8VnSGoQd+BkDOncgmdvg59X
+         z8oiyunMajhVQEfG0hQbl8JNvafBYSLDmy3dinsl7o5dAiHHIBMijntX9p5tk3uELLXR
+         nFdK4H64p9/SwIo5ZEjF1AM4nNLpHrI3hZRXECWzJmOmSdWGIpiDfsdZ3AfGSZa6tY03
+         2ysUHJ0OWmQZV9iDtXmZ6rFiThHnj0Uo952Jdt6ZqSGCHMiX9Sk6E6FcSPaZ5ZRTerqQ
+         7MoqmIZHltT/geo7cArDk+MTWACBMx+1QfZKnn7/AAJ7M4xe5JTMZ8627cTyOVxMPeJx
+         lWsA==
+X-Forwarded-Encrypted: i=1; AL+hErEIgVZito7m8rdTu+tffC0YT9dGelLp7iE3rRsF/Qu1im6TApJeebD9J2yKhWWP0IAjmnhgMNY4zOas0vxnvsQ7OZDG@vger.kernel.org
+X-Gm-Message-State: AB4q+uHclrkZDxKir3yVltqcE7j+hrdPPsoB6qeu7rFZ5bG5LDwNLZF/
+	1uD/pZGqUUyAABVuUkmUye2TV9/OFCAi6dnWEhHN/YCbn1fnwazYIAkI
+X-Gm-Gg: AZFdTZdq02tdoQ5yP8Cg1rpNaPwEZbWfCEcUw/JfPmMlTwc56i9Xf7MMCDw8Wgw1OUt
+	HeWUHYthJjvcznEVpUppblSB3AqxSwlFdW17uyk7Pyk5INevLccwf7f8ACttJvNbXBUMslauHGm
+	wTgnQfdGmeT9PGMqyzKXbeTDH+4s9nvBoQXOwYwV/2FOiqbLreNePysNNkKVxx8YVXoAYJrrJo+
+	IgxFthpilLyK/JNeZwB6zWa+PlnySdDzs7rnSpFGdhrqo2MGBYfU176LFVriF7rOXGZ1goS6sPW
+	cxDLtYTd6AQfejOrKGS6h8/DKOzZzLvZgGioLLByru/omC39rd7PuiOJWoAkPsVodXTtUc0S+5r
+	rcaMfh5wiRIo1cGDpXLlQF+xiLTjugkMMmwPOvYH3wko+GUHeT7GpRncgokWsIUsol5uNiefRwL
+	jqIqIKRrrlizMhWpWIlxKbVI8owmEDbSpOCaf0cfDUC4YxAv7cazuyVDkAdZy24JjomJsyA06HD
+	Wpoe/jhVASnRTSXyLA104dAdBEOR7bEUiRleL6hpjpgwRcZZrgayX/044EY+s9DXtTgXGyWSf1+
+	Vhpc/tTsfD28KVqNz59XsuG4PyIxTrOQ/aXZ1Ap45nlYhxm2b65qxUraBRuXKNV4sxa+PG9F3FC
+	pLJZto0FfDOtdVOmC
+X-Received: by 2002:a17:90b:5886:b0:3b9:4d63:6c12 with SMTP id 98e67ed59e1d1-3b97016cd4emr4275895a91.29.1797602329857;
+        Fri, 18 Dec 2026 05:58:49 -0800 (PST)
+Received: from localhost ([2401:4900:1c2b:832e:fb63:f8f5:763d:2867])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f8337sm11435659b3a.21.2026.12.18.05.58.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 05:58:49 -0800 (PST)
+From: Punnay Sharma <punnaysharma805@gmail.com>
+To: ston.jia@outlook.com
+Cc: derekjohn.clark@gmail.com,
+	hansg@kernel.org,
+	i@rong.moe,
+	ilpo.jarvinen@linux.intel.com,
+	linux-hwmon@vger.kernel.org,
+	mpearson-lenovo@squebb.ca,
+	platform-driver-x86@vger.kernel.org,
+	Punnay Sharma <punnaysharma805@gmail.com>
+Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan curve support
+Date: Fri, 18 Dec 2026 19:28:23 +0530
+Message-ID: <20261218135823.1832099-1-punnaysharma805@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179757393008.187073.10858116710642468145@outlook.com>
+References: <179757393008.187073.10858116710642468145@outlook.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,106 +104,41 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-https://bugzilla.kernel.org/show_bug.cgi?id=3D221430
+Hi Ston,
 
-Sten (nellensten@gmail.com) changed:
+Thanks for researching. Moving LenovoLegionLinux onto the
+mainline drivers would be great.
 
-           What    |Removed                     |Added
-----------------------------------------------------------------------------
-                 CC|                            |nellensten@gmail.com
+Rong answered a very similar design question on 16 December, in
+reply to my mail:
 
---- Comment #14 from Sten (nellensten@gmail.com) ---
-Created attachment 311773
-  --> https://bugzilla.kernel.org/attachment.cgi?id=3D311773&action=3Dedit
-Reference diff: write OpRegion CBL1 on SET (not for merge)
+  https://lore.kernel.org/all/0cc77016c10761c7c007507eaf996df4b8a6a669.camel@rong.moe/
 
-I'm emailing Daniel Dadap about this, as Hans suggested in comment 13, sinc=
-e he
-has no account here.
+I'm working on that series now, read-only first, on top of Rong's
+PWM series:
 
-I have a related model with the same symptom. I can confirm the analysis in=
- the
-description, add the missing piece, and report a fix that works.
+  https://lore.kernel.org/all/20261218-lwmi-fan-pwm-v2-0-f2546bdfa010@rong.moe/
 
-Hardware: HP OMEN MAX Gaming Laptop 16-ah0xxx, board 8D41, BIOS F.23, Core
-Ultra 9 275HX + RTX 5080 Laptop, hybrid mode, Fedora 44, kernel 7.3.9. With
-nvidia_wmi_ec selected, writes to brightness are accepted but the panel sta=
-ys
-at full brightness, and reading actual_brightness fails.
+For fan full speed, Vladyslav has a patch that exposes it through
+pwm1_enable, the same way you describe:
 
-The missing piece is that CBL1 is the backlight field of mailbox #2 in the
-Intel graphics OpRegion, and i915 never writes it.
+ https://lore.kernel.org/all/20261218-feat-lenovo-wmi-other-fullspeed-v2-1-63d0446ed3f1@gmail.com/
 
-The firmware is the same as in the description. The WMAA method of
-\_SB.PC00.AWMI (an HPQOEM SSDT), method 1 (WMI_BRIGHTNESS_METHOD_LEVEL),
-decompiled:
+On the write path, this is what I found in the BMOF of R3CN44WW and
+the AML of R3CN44WW and LZCN32WW. Method 5 and 6 are the other way
+round from your mail, so it may be worth checking on your firmware:
 
-    If ((MODF =3D=3D Zero))                       // MODE_GET
-    {
-        Return (\_SB.PC00.GFX0.CBL1)
-    }
-    ElseIf ((MODF =3D=3D One))                    // MODE_SET
-    {
-        Sleep (0x64)
-        Local1 =3D \_SB.PC00.GFX0.CBL1
-        Local3 =3D (Local1 * 0x02)
-        If ((Local3 =3D=3D Zero))
-        {
-            Local3 +=3D 0x02
-        }
-        \_SB.PC00.LPCB.ECPW =3D Local3
-        Return (Zero)
-    }
-    ElseIf ((MODF =3D=3D 0x02))                   // MODE_GET_MAX_LEVEL
-    {
-        Return (0x64)
-    }
+- method 5 is Fan_Get_Table (read) and method 6 is Fan_Set_Table
+  (write). Method 5 also writes a default table to the EC if none
+  is stored yet;
+- the mode is byte 0 of the payload. SFAN accepts 1, 2, 3, 0xFF
+  (custom) and 0xE0 (extreme), and has no branch for any other
+  value.
 
-As noted in the description, the passed-in brightness value is never read. =
-CBL1
-is the dword at offset 0x208 of the IGD OpRegion (IGDM at ASLB), in mailbox=
- #2,
-the OpRegion 3.x backlight mailbox. Bit 31 is the valid flag and the low bi=
-ts
-hold the level, 0-100. i915 only logs that mailbox #2 is present ("Mailbox =
-#2
-for backlight present"). On this laptop it stays at 0x80000064 whatever the
-brightness:
+Thanks also for the warning about level indices. That will matter
+when write support comes.
 
-    # od -A x -t x4 -j 0x200 -N 16
-/sys/kernel/debug/dri/0000:00:02.0/i915_opregion
-    000200 000000ff 000000ff 80000064 80000064
-
-So every SET writes 100 % to the EC, and GET returns 0x80000064, which the
-driver passes back as a negative int, so reading actual_brightness fails.
-
-I tested a reference fix. Writing CBL_VALID | level to CBL1 before each SET=
- and
-masking bit 31 on GET makes nvidia-wmi-ec-backlight work. The diff finds the
-OpRegion through PCI config 0xfc of 00:02.0, the way i915 does it. With no
-acpi_backlight=3D option, video_detect.c selects nvidia_wmi_ec on its own, =
-and
-nvidia_wmi_ec_backlight is the only backlight device. intel_backlight and
-nvidia_0 are gone. The slider, Fn keys and resume all work, with
-BL_CORE_SUSPENDRESUME added to re-apply the level after suspend.
-
-The diff against v7.3.9 is attached. It writes CBL1 on every machine and fa=
-ils
-probe without an Intel GPU at 00:02.0, so it only demonstrates the mechanis=
-m.
-It is not a patch submission, since writing i915's OpRegion from this driver
-may well be the wrong layer.
-
-I'm happy to test patches on this laptop.
-
-To the original reporter: the od command above is a read-only check. If your
-CBL1 is also stuck at 0x80000064, it's the same firmware behaviour.
-
-Disclosure: I did this analysis (ACPI decompile, reading the i915 and
-video_detect.c source) and wrote the diff with Claude Code. I ran every
-measurement and test above on the laptop myself.
-
---=20
-You are receiving this mail because:
-You are watching the assignee of the bug.=
+Thanks,
+Punnay
