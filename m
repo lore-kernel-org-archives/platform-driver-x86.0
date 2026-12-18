@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797587239;
-	b=HFOEroD4Z3rEmVe02Ip0fZx6DslrtnoNKpRjHpLXhj3Oon09yJioaxdWEz4Ipg6JtxVj
-	 TJQT+XcpV1GD9hUhz3LkoSmtF3QFdLnZI9K2g7yylch2ZVtDYswpnVvBSFz9ucvmfwlaj
-	 k9SVfg6VIfCRfSKdqeugAKOV+Ai7FbEB/sB43WcKpnngZ+/EEJSYLX9H9/cF1JMD5GmfM
-	 dx+IL7PuJFIyEl5f8mOq6r+y5AAxsxMq2T7OE0WC+Zq7cRJLX1JCzFm/A7si4NUdLMz0a
-	 eG0B/vIIILAKPLeUaWJrCPnQXLEGsdqxmDwQ5FsVZDwGhEgc9NcqFsSG63E02dnWPmw==
+	t=1797589026;
+	b=Yj0JGdJdNbSf/iOV6DjNflV9E1BJd5ty3E1HCl6OciF1G7qZQh63Sgnyl60Cd28UMkWe
+	 nvemA2iJQHdZSC8mHjUv2kignn4Shb9GCm820Lgu+P9583zJ7SH5QfRKPo0GRtGORIENx
+	 xf74GaniCfOAWnR9AOEXMk1HCMNSvGfqwih7wcZhNmvkkvyytZZUm/5T41uGae8/Ji1Jl
+	 XRKh8nKwm9Vfq6srBcCEfkTvuczJ+9xiFiDWS8Nv7DQZQS9xXF5sQkvvCSfScMYtnxMlE
+	 vpAeMyibW1I1w+xdlVsHzStgxvK4lxxiXdBS0mv6R5ONjxvdaxUTj3OxC9LUlGMNHxw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589026;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=H2bcygSgI978j/S/+J7CPRqIWgXndGiqE1ZRfLjIycs=;
-	b=wiB6/dP4X0histEC2g9xxfwNJS5OJaqqwLZPo6HEFSc9kir4BSclrIxh5E+xyKpThyUl
-	 JmYhI738bEnxpjXVsALhbN1Q3LkilAwkFatfRexALUSV/2MQn5owZ4rnh5ciuOSPLt4cN
-	 Mgn+OWmwCkZu3ikAFX+T5dY8/UYV3AthF+H/51pDNk+KxawMrKc5K5QhkPx0f9eBtAWbU
-	 qW/aAUTESJzpIqJA2JO+4EbLveZoP+s9vjzbk2O5Hgh4Z1sIYIkyB2Qi+uRy6P/G5Bpdd
-	 RtvF3omphyFll07bIm0vmwUQtzG6OGxkq3OhdVq/WSfdvX8/9xECxSSPlh1Vm6BN4Ig==
+	bh=SWiNfZPE3XL9iqsSc6ZGEuB1QLLFxYP7TrHF+EDSZfA=;
+	b=P1Mq7BBWv41lWHTKr7CwZnzvV0DlbEPa67oKtNCfPYqO2+yHLXDAtva57J0cCE4S7l3/
+	 ujYW1OcUs7cwUuVt5zv4uFMqIQEVV1wzYlW//yxpube8qRkBspMyjWxmwN8Z8S/P3pcNs
+	 IggHXEMLmL/FVwFxOgJeGwAzQ0IkbCHhldyDuDEN6DjPn/fqp/8HS2HTMsm8ouDMNhYFS
+	 hgvt9R8qdhCI1nMNtmQ6lSqxY7QidX4sBV5bjWQE1K/0ScW0pWfsqXfjgBtDg+DzN0z+O
+	 LghrE4hqdFf1RVaJHNaPrOh2hJ2Okz9Oepb8R6DziZWdEGaLq6hNH+9b9CvyCyZlgAA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xmf8sqsF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3sDo1XA;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9821A606A32D;
-	Fri, 18 Dec 2026 09:47:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF04A606A32F;
+	Fri, 18 Dec 2026 10:17:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xmf8sqsF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3sDo1XA
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797587239;
-	b=qzx6G+y8wYTqZJdeBaqPSD4/0JyZCcmiM/+CvR7RHS6PpbyePHA/LJicRVtFKbSs1KQi
-	 9K6Ez9PL2NO5aoFk/b229HPe5tbOfTIBk0HYZmAvX6JWS654dNGHxArgQzKblIFLgfZMS
-	 mkOoAy+x0a9zcYsuen/y40B5Lm1mlbt/TLVRdQ6fRRbn9jem1KnYA8G+oBD6a71ol7YPh
-	 feJp0LGdFpcynnjcv2ruI1ngXqRngeA321N2V2odJNYd7B+mieglKWvmX6siUzt1bdlNe
-	 u8CRaieqRWRlQu9GsGyi0gRB2mRw/L0MZEDGQzCQQQ+w9CKhoNGIrVcE1tWaZa/x3mQ==
+	t=1797589026;
+	b=cnkck5b5L2aPPLRqC+S9547THAim0bj1YS6CuZKw1zy6H0z+gXSL1ci70qDHSYikhkcP
+	 teEo5BV+I3rDziIpjM9pL3/Vwmka8kyA66Gooaju0z79IeVMevUg+j5wTUR+Xh5rXbqQU
+	 8CVR7TvxKyYqSxgKVfc3q+Lc7RxavhNWfnSywFZteMJ1zky16Fp/g49Fx7IVVhnkVWTMG
+	 qEcX+JpcqnGxA53vu0MmSvvB7H5eqZS6+/RgH+RSOdiS9c70eLXjECTSHkHwULqMHUhxo
+	 NCYF9EOn18MF+oRF1NQUNem5x4v7RN3DpMvM0eRoH+DkqmDmtTzgrpkPIpusQ9vbvgw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797587239;
+	c=relaxed/relaxed; t=1797589026;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=H2bcygSgI978j/S/+J7CPRqIWgXndGiqE1ZRfLjIycs=;
-	b=FLqr6fzarP4YZJCf8czEI1fsE0DsBOhokZ743MqBIpZXqvGC7dQTbms8XPyZzn9UlHrd
-	 awL3SGdqBnoSW2lEa0jr7fils67Py+owFVYMFSM30mPJpeYCCgNlIJFgFXAe2un4eS3zo
-	 nxHhDxSDJ52CcTPie+MbLKqAaTRACJf9r+YEMKnQkHqDtvKv4HR1axP5fKdwO6dciHdgb
-	 bmsq5dIfPQXke+eHJG4DtPg3ixFQnpRWOrGes99PHoZgEdR3N9iK9hKkghWs1jfL/RNJn
-	 sdU4Jl5pZDl6nymMe1K0FtAVTi4Ihzpp3B7M7dndHhAq9U1aEcG4vNX7XH8bk04ps0A==
+	bh=SWiNfZPE3XL9iqsSc6ZGEuB1QLLFxYP7TrHF+EDSZfA=;
+	b=EIsGXvqTQMwRACvCexWJYC0/JNwHE7phKo8KDShrhR+bwKYqnw6sM4C5AI8Chnh5bKGs
+	 OOhbmVLsYYr9utO+Y6epqRK7XzIDslhu1cjXNxLnxoaOM2vOBVWFwzkK6TvmvJJQFi5C7
+	 Zh0KWKYKCzlPbzbOEuPKjt4wSUpovwXJExghzet9Oxk5Dt7um7KcJ7T7NR9tjsW2ra0KR
+	 GS7f3WxLpem5DxS8nh/QLOCkgyrymD6oIWtPXCHhuu5fQ76Rdlpcp4QXnWwYKJqtEYLB9
+	 QaxMSKw0mCjmeJOTu83l6b4UOmOKxsr0dTEXv7Sz9Cq1bFZEJgtyYQrSAfgdgw5wgHA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 88CB71F000D9;
-	Fri, 18 Dec 2026 09:47:18 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CF4D51F000DC;
+	Fri, 18 Dec 2026 10:17:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797587239;
-	bh=H2bcygSgI978j/S/+J7CPRqIWgXndGiqE1ZRfLjIycs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Xmf8sqsFRdaCGAn2DiXPdgZoWDBfXFOKP9P87IEeAlWNTBtftm7PjdOjtrPHfpoqC
-	 UZoTXRhG4XFjyyKnnW14YCdbwh8F7m9nlIziCXlDbqpt7LRNCJwIIg+R2nkK5dy8oo
-	 Gakk7NvFG4QgBWQ3SgcBBHz1jxLP6eV1emBYglpoD9gmggvP4ZAZqI5naGfrRqvKS5
-	 MNCsin85sYNU9bULdynn/TzpTeRjzd13aZdgUiEniXKtdX0Samp6l7IEkVkniaDr7M
-	 S3NZY4VpVPjzpCXPx43+R+8z77sAIsow/UedamrxJRlNkeKhV44t9AbGIzkWsFREu1
-	 J85X4JgT1cSYQ==
+	s=k20260515; t=1797589026;
+	bh=SWiNfZPE3XL9iqsSc6ZGEuB1QLLFxYP7TrHF+EDSZfA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Y3sDo1XAMuYvYE9Rw2569QSwDJ7QDuFD5OOx3MhSYMu00e8vYsltpqMl6lIJKhaJQ
+	 YbA/F0HVTkVnqi/B34Y6WTC66+VmMRg+Te+DFZNGAXwLL4P7RdUoSzFHviSfmv4Eql
+	 o2NXkfPwbUe0bHSGG7n+QMraGUFSnLitPEORXNNpiMNZLSSTGJmprBEq9kYJ+PmKBW
+	 GkGDrmLt86oXwrwkBRcByxK2eHz7UL6YKX09XcUliMhmFnKkM6HeRbTNVX2Hs63XLh
+	 zVLF+6+ZTfSrwwkhDpiXYm+XvM2Ea66UAq4q4K7lifP9ppkTZMJjKyqYvx6bsbGxgP
+	 lRMseBkBkKzGQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 05145537D1;
-	Fri, 18 Dec 2026 09:47:18 +0000 (UTC)
-From: Kristian via B4 Relay <devnull+kristianism.pm.me@kernel.org>
-Date: Fri, 18 Dec 2026 17:47:17 +0800
-Subject: [PATCH] platform/x86: lenovo-wmi-hotkey-utilities: Add quirk for
- 83AY mic-mute LED
+	by lkml.kernel.org (Postfix) with ESMTP id 58A3355210;
+	Fri, 18 Dec 2026 10:17:05 +0000 (UTC)
+From: Alexandru Marc Serdeliuc via B4 Relay <devnull+serdeliuk.yahoo.com@kernel.org>
+Date: Fri, 18 Dec 2026 11:18:09 +0100
+Subject: [PATCH 1/2] platform: Move platform_profile out of drivers/acpi
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,163 +83,148 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-yoga-13irp8-micmute-led-v1-1-e1994feb72f2@pm.me>
-X-B4-Tracking: v=1; b=H4sIACUBJWsC/yXMTQqDMBBA4avIrDvQiShTryJdpMlop9QfEi2Ke
- HejXX6L9zaIElQiVNkGQX4adegT6JaBe9u+FVSfDOZuSjLEuA6tRco1jIydum6eBL/ikRz7gos
- HebaQ6jFIo8t1rp9/x/n1ETedO9j3A77lqIF7AAAA
-X-Change-ID: 20261218-yoga-13irp8-micmute-led-1c8d58591d8a
-To: Jackie Dong <xy-jackie@139.com>
-Cc: Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797587237; l=4799;
- i=kristianism@pm.me; s=default; h=from:subject:message-id;
- bh=xh1mJgfmeX1YnldoO+8BqtzKHAsqtkk5tWL9Wz+rJHU=;
- b=1SxPPKIXJTQAAvLihhN95/3ybZPaSgiEyB804nOEt2jHxgQQV4QQYjNUkM41kFl9nqc+JLQT1
- yUb8XeAxckCCVbjk/dYga0Raw+yhn7Z5Sd9f33YqJzquREJC69quPtS
-X-Developer-Key: i=kristianism@pm.me; a=ed25519;
- pk=oREU8V9BgqmHD83SZ3Lr1E/NVgJpglUX5IWjxIkgBjo=
-X-Endpoint-Received: by B4 Relay for kristianism@pm.me/default with
- auth_id=1922
-X-Original-From: Kristian <kristianism@pm.me>
-Reply-To: kristianism@pm.me
+Message-Id: <20261218-platform-profile-generic-v1-1-5740bee32e4c@yahoo.com>
+References: <20261218-platform-profile-generic-v1-0-5740bee32e4c@yahoo.com>
+In-Reply-To: <20261218-platform-profile-generic-v1-0-5740bee32e4c@yahoo.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Len Brown <lenb@kernel.org>, Armin Wolf <W_Armin@gmx.de>, 
+ Mario Limonciello <superm1@kernel.org>, Janne Grunau <j@jannau.net>, 
+ linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589088; l=4732;
+ i=serdeliuk@yahoo.com; s=20240326; h=from:subject:message-id;
+ bh=fdHsxSrLysgohf6STFQC3sFRjlo6MVz6klNjqhtI0fI=;
+ b=axp8CdYnzYRb5N3bktafjJg9Vuy82mWLncWxi4qhJ4DnGZURZnjWKOJKXnQhpD1MAiWNuYxRb
+ kw16V9AZ7MiBW/vOL/r+U4jj29vMXaXXE79xu/nYcq2y6TLkWJx8zCo
+X-Developer-Key: i=serdeliuk@yahoo.com; a=ed25519;
+ pk=aWyveUE11qfDOOlRIFayXukrNn39BvZ9k9uq94dAsgY=
+X-Endpoint-Received: by B4 Relay for serdeliuk@yahoo.com/20240326 with
+ auth_id=147
+X-Original-From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+Reply-To: serdeliuk@yahoo.com
 Content-Transfer-Encoding: 7bit
 
-From: Kristian <kristianism@pm.me>
+From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
 
-The Lenovo Yoga Slim 7 Carbon 13IRP8 (DMI product name 83AY) has a
-microphone mute LED controlled through the Lenovo Utility Data WMI
-SET_FEATURE command. The ACPI WMSK method implements SET_FEATURE ids
-1 and 2 as SGOV(0x09070015, 0) and SGOV(0x09070015, 1), which drive
-PCH GPIO line 661 (pin IMGCLKOUT_2, active low).
+platform_profile is used by laptop drivers on every architecture, and
+apart from the legacy /sys/firmware/acpi/platform_profile file it does
+not use ACPI. Laptops that boot with a devicetree, like the Snapdragon
+based ones, cannot use it while it lives in drivers/acpi.
 
-However, the firmware's GET_SUPPORT response for the mic-mute LED
-version query (20) is 0, so the driver treats the LED as unsupported
-and does not register platform::micmute. Toggling the GPIO directly
-confirms that it drives the mic-mute LED.
+Move it to drivers/platform/, next to the platform drivers that use it,
+under the new symbol PLATFORM_PROFILE. ACPI_PLATFORM_PROFILE stays and
+selects it, so the drivers that select ACPI_PLATFORM_PROFILE need no
+change. PLATFORM_PROFILE still depends on ACPI, the next patch removes
+that. The file stays with the ACPI maintainers.
 
-Add a DMI quirk for 83AY to register the mic-mute LED despite the
-zero version response. The existing SET_FEATURE path then lets the
-audio-micmute LED trigger control the hardware.
+drivers/platform/ links after drivers/cpufreq/, and amd-pstate registers
+a profile from a device_initcall when built in. Register the class from
+a subsys_initcall, so it is there before any user. acpi_init() is a
+subsys_initcall too and links first, so acpi_kobj is still set up in
+time.
 
-Signed-off-by: Kristian <kristianism@pm.me>
+Signed-off-by: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
 ---
-Add a DMI quirk for the Lenovo Yoga Slim 7 Carbon 13IRP8 (83AY) so the
-mic-mute LED is registered even though the firmware returns 0 from the
-mic-mute LED version GET_SUPPORT query.
+ MAINTAINERS                                   | 2 ++
+ drivers/acpi/Kconfig                          | 2 ++
+ drivers/acpi/Makefile                         | 1 -
+ drivers/platform/Kconfig                      | 4 ++++
+ drivers/platform/Makefile                     | 1 +
+ drivers/{acpi => platform}/platform_profile.c | 2 +-
+ 6 files changed, 10 insertions(+), 2 deletions(-)
 
-Testing notes:
-- Verified on Lenovo Yoga Slim 7 Carbon 13IRP8, BIOS LDCN22WW,
-  Linux 7.0.0-44-generic.
-- The LED is on PCH GPIO 661 (pin IMGCLKOUT_2). Exporting gpio661 and
-  writing 0 lit the LED; writing 1 turned it off. The pin was restored
-  to value 1.
-- PipeWire source mute toggles ALSA numid 42 (Dmic0 Capture Switch),
-  which /sys/class/sound/ctl-led/mic/card0/list binds to the
-  audio-micmute trigger.
-- The patched module path was not executed in-kernel because Secure
-  Boot lockdown rejects unsigned modules on this machine. The change
-  was compile-tested against the running 7.0 headers and passes
-  checkpatch.
----
- drivers/platform/x86/lenovo/wmi-hotkey-utilities.c | 36 ++++++++++++++++++++--
- 1 file changed, 33 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/platform/x86/lenovo/wmi-hotkey-utilities.c b/drivers/platform/x86/lenovo/wmi-hotkey-utilities.c
-index b3a2549..2967eb0 100644
---- a/drivers/platform/x86/lenovo/wmi-hotkey-utilities.c
-+++ b/drivers/platform/x86/lenovo/wmi-hotkey-utilities.c
-@@ -8,6 +8,7 @@
- #include <linux/cleanup.h>
- #include <linux/dev_printk.h>
- #include <linux/device.h>
-+#include <linux/dmi.h>
- #include <linux/leds.h>
- #include <linux/module.h>
- #include <linux/wmi.h>
-@@ -42,9 +43,29 @@ enum hotkey_set_feature {
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 38fdab4554c68108289c910b8ba1d336a1d8237a..84f9a49c74b6ee39f300444ace580b77b5779515 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -291,11 +291,13 @@ F:	arch/x86/pci/acpi.c
+ F:	drivers/acpi/
+ F:	drivers/pci/*/*acpi*
+ F:	drivers/pci/*acpi*
++F:	drivers/platform/platform_profile.c
+ F:	drivers/pnp/pnpacpi/
+ F:	include/acpi/
+ F:	include/linux/acpi.h
+ F:	include/linux/fwnode.h
+ F:	include/linux/fw_table.h
++F:	include/linux/platform_profile.h
+ F:	lib/fw_table.c
+ F:	rust/kernel/acpi.rs
+ F:	tools/power/acpi/
+diff --git a/drivers/acpi/Kconfig b/drivers/acpi/Kconfig
+index fa3eb52b22cd84045ceb1e305d99b7e600d2ab2e..8423165b9cca1969c4765111c4576f8e0bc7e006 100644
+--- a/drivers/acpi/Kconfig
++++ b/drivers/acpi/Kconfig
+@@ -351,8 +351,10 @@ config ACPI_THERMAL
+ 	  To compile this driver as a module, choose M here:
+ 	  the module will be called thermal.
  
- #define LSH_ACPI_LED_MAX 2
++# The platform_profile drivers select this, it pulls in the generic code
+ config ACPI_PLATFORM_PROFILE
+ 	tristate
++	select PLATFORM_PROFILE
  
-+/*
-+ * Firmware on some Ideapad models implements the mic-mute LED through the
-+ * WMI SET_FEATURE command, but returns 0 from GET_SUPPORT for the mic-mute
-+ * LED version query.
-+ */
-+#define LSH_QUIRK_MICMUTE_LED	BIT(0)
+ config ACPI_CUSTOM_DSDT_FILE
+ 	string "Custom DSDT Table file to include"
+diff --git a/drivers/acpi/Makefile b/drivers/acpi/Makefile
+index 91584a3c1e0169483b24e8b3682cdb6fb6e791b5..4cf9500830b2f162f7f073a6a34e5d4ff55c6fc5 100644
+--- a/drivers/acpi/Makefile
++++ b/drivers/acpi/Makefile
+@@ -91,7 +91,6 @@ obj-$(CONFIG_ACPI_PROCESSOR)	+= processor.o
+ obj-$(CONFIG_ACPI)		+= container.o
+ obj-$(CONFIG_ACPI_THERMAL_LIB)	+= thermal_lib.o
+ obj-$(CONFIG_ACPI_THERMAL)	+= thermal.o
+-obj-$(CONFIG_ACPI_PLATFORM_PROFILE) 	+= platform_profile.o
+ obj-$(CONFIG_ACPI_NFIT)		+= nfit/
+ obj-$(CONFIG_ACPI_NHLT)		+= nhlt.o
+ obj-$(CONFIG_ACPI_NUMA)		+= numa/
+diff --git a/drivers/platform/Kconfig b/drivers/platform/Kconfig
+index 312788f249c950c1284b1d6beb3f1ac7a4c4bd54..b3c2ee948d24eec633a5847fdab9dab3bc0b6811 100644
+--- a/drivers/platform/Kconfig
++++ b/drivers/platform/Kconfig
+@@ -1,4 +1,8 @@
+ # SPDX-License-Identifier: GPL-2.0-only
++config PLATFORM_PROFILE
++	tristate
++	depends on ACPI
 +
-+static const struct dmi_system_id lsh_wmi_dmi_quirks[] = {
-+	{
-+		/* Lenovo Yoga Slim 7 Carbon 13IRP8 */
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83AY"),
-+		},
-+		.driver_data = (void *)LSH_QUIRK_MICMUTE_LED,
-+	},
-+	{}
-+};
-+
- struct lenovo_super_hotkey_wmi_private {
- 	struct led_classdev cdev[LSH_ACPI_LED_MAX];
- 	struct wmi_device *led_wdev;
-+	unsigned long quirks;
- };
+ source "drivers/platform/mips/Kconfig"
  
- enum mute_led_type {
-@@ -102,6 +123,7 @@ static int lenovo_super_hotkey_wmi_led_init(enum mute_led_type led_type, struct
- 	struct acpi_buffer input;
- 	int led_version, err = 0;
- 	unsigned int wmiarg;
-+	bool force_micmute_led;
- 	acpi_status status;
+ source "drivers/platform/loongarch/Kconfig"
+diff --git a/drivers/platform/Makefile b/drivers/platform/Makefile
+index fa322e7f8716561493aefcdbc344c9ab4a949e22..9327217400b74a7c3be334b4e637e878a427e8f3 100644
+--- a/drivers/platform/Makefile
++++ b/drivers/platform/Makefile
+@@ -3,6 +3,7 @@
+ # Makefile for linux/drivers/platform
+ #
  
- 	switch (led_type) {
-@@ -131,13 +153,16 @@ static int lenovo_super_hotkey_wmi_led_init(enum mute_led_type led_type, struct
- 	 * Output parameters define: 0 means mute LED is not supported, Non-zero means
- 	 * mute LED can be supported.
- 	 */
--	if (led_version == 0)
--		return 0;
-+	force_micmute_led = led_type == MIC_MUTE && led_version == 0 &&
-+			    (wpriv->quirks & LSH_QUIRK_MICMUTE_LED);
++obj-$(CONFIG_PLATFORM_PROFILE)	+= platform_profile.o
+ obj-$(CONFIG_X86)		+= x86/
+ obj-$(CONFIG_LOONGARCH)		+= loongarch/
+ obj-$(CONFIG_MELLANOX_PLATFORM)	+= mellanox/
+diff --git a/drivers/acpi/platform_profile.c b/drivers/platform/platform_profile.c
+similarity index 99%
+rename from drivers/acpi/platform_profile.c
+rename to drivers/platform/platform_profile.c
+index b4c91d57f3d486508010293779c06ff6f153c0e7..5212a5dea1433f629c73618c046f3d99cdb59a90 100644
+--- a/drivers/acpi/platform_profile.c
++++ b/drivers/platform/platform_profile.c
+@@ -725,7 +725,7 @@ static void __exit platform_profile_exit(void)
+ 	sysfs_remove_group(acpi_kobj, &platform_profile_group);
+ 	class_unregister(&platform_profile_class);
+ }
+-module_init(platform_profile_init);
++subsys_initcall(platform_profile_init);
+ module_exit(platform_profile_exit);
  
-+	if (led_version == 0 && !force_micmute_led)
-+		return 0;
- 
- 	switch (led_type) {
- 	case MIC_MUTE:
--		if (led_version != WMI_LUD_SUPPORT_MICMUTE_LED_VER) {
-+		if (led_version != WMI_LUD_SUPPORT_MICMUTE_LED_VER &&
-+		    !force_micmute_led) {
- 			pr_warn("The MIC_MUTE LED of this device isn't supported.\n");
- 			return 0;
- 		}
-@@ -190,11 +215,16 @@ static int lenovo_super_hotkey_wmi_leds_setup(struct device *dev)
- static int lenovo_super_hotkey_wmi_probe(struct wmi_device *wdev, const void *context)
- {
- 	struct lenovo_super_hotkey_wmi_private *wpriv;
-+	const struct dmi_system_id *dmi_id;
- 
- 	wpriv = devm_kzalloc_obj(&wdev->dev, *wpriv);
- 	if (!wpriv)
- 		return -ENOMEM;
- 
-+	dmi_id = dmi_first_match(lsh_wmi_dmi_quirks);
-+	if (dmi_id)
-+		wpriv->quirks = (unsigned long)dmi_id->driver_data;
-+
- 	dev_set_drvdata(&wdev->dev, wpriv);
- 	wpriv->led_wdev = wdev;
- 	return lenovo_super_hotkey_wmi_leds_setup(&wdev->dev);
+ MODULE_AUTHOR("Mark Pearson <markpearson@lenovo.com>");
 
----
-base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
-change-id: 20261218-yoga-13irp8-micmute-led-1c8d58591d8a
-
-Best regards,
---  
-Kristian <kristianism@pm.me>
+-- 
+2.51.0
 
 
