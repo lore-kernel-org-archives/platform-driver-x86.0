@@ -1,83 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797634295;
-	b=n6xXbIWpES3qDUgMxBrG8+A839KjbM3Bu5OLhcOzuMp3qRHX/XyAUcQ1HcWRQryrpFEI
-	 oUuYanV22KVeq8+pwhKUU/5mVaRKiscx4QZ5SoCYpXhQLmPNSXgnuobu/ZoGS5ps1KLdK
-	 zWi/YmBchXRBuVuvD5iFtCWBIFRCMdQRMKXFKBnx9i2hIm5FLgbpdBhrQhMbTW0kcEv7Q
-	 w1ujJ6gsQ7tsyjZJ/wWdQDBukSq/tAqsmopV3yTnBYHyKRNm1pXSUnbX76ca0OtqPN4ma
-	 3tf/7v1tKUV6GCW77mDrKdmVYFrLsvHQC+/od0JTJmd18WfmKVXOLQwP9pdwnuL00qw==
+	t=1797634669;
+	b=GNwmP99394vX6D/F9HDby8bRhh9eyeOf+5sLSop4dYJgBZSYJm+gkGwJTuXDzMqDo/Xa
+	 4SK92oEIJ9LU+4FkisQolMxfC+tqs5O0raSucgZWQuq1yZuF9rPkeiuK1hdQ3AOw8SVrb
+	 179hhztGxHZqwYonHii+JDcfyi1qvHDdtC6hV+RPJunI6r/3XbIHPNVNc4+82XQV0JnSQ
+	 OA21GRfKHBXFEPlEm6RbDYI95dwXgiRtVJqzIeGDRZRMyfmVsgiA7TxeqQlIW0oLBvHA+
+	 HVTi1xSUcA4oEas0heRV34ppvu9XSw9QknFpWuavdXNojZX+aHSZo1W0Dpyj8gxQOLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797634295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797634669;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=MnaaxLu/OM7Z+Re06iFqsHgSdfsWn8/jprwsUfSWU3c=;
-	b=101BpJ84/Bitr6ie+34/MFX10jJL8kAbrERdN4j0NiW//DmQNFAGd7jNt4iUMHiEAS2P
-	 0oLKmeY32xJUOGbebtiuyUTfOXXehhnssaHoKq66FBXGif5FyWVMeD7kAk2gTOBlkkuiC
-	 FrB7wgWovg+lfrq5RguRT/UL2GuBad/6fY0xOHj1H67SvDQmKEuYHy+g8EmXFDqyvkZpD
-	 2K5sZn6sb61LNtNviTSqrdmIFdvto1hzz4tcFCyLq2JayDo48AMuEY/7AlvuV54aEZc/s
-	 yTNiI/0475UTosTplZ6qPfiaLt/Jux6Kvsy/LOBMd17yobHKTA1wpofvPRn7oSm41Kw==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=Y6TtVO90DqNwW7TK5G9MM7EUqOT9sYERqyNEzjdNs7s=;
+	b=3G8Uech5Qr29hE8JkGN4kOjG0MCwUGbnSw9/SHOySIHxUhwDaQSGRd2JPE3js7a9NHG0
+	 rB110yK4KP07Sxwhewz1yuUYqAJwV0zB9/scv4bTD5jk74WBCnaRvBA2IEBxvGnsaLmkc
+	 tCQQ7dxNBJKfXlGFEs+M4Yzq31RmDtrT2wmj+dwgDUUhrJGLNPMWcxuwrDp4pirsB2pmn
+	 kMEVDXUMl53qlOL6IOjPxn6K0tD4wTQEYJE3iuLJL51CxfIieWA3UUs1Wxz4HZXjqZzWn
+	 yDNHZYZRP5g5LRl1FrEyyPLFyQDfEq/eNEm1/fmO6MS5gzsz8Dqx/TbqN4JJahDyS4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NIoUxzWu;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LpfGmnhG;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B122606A32D;
-	Fri, 18 Dec 2026 22:51:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B122606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7061606A685;
+	Fri, 18 Dec 2026 22:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7061606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NIoUxzWu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LpfGmnhG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797634295; x=1829170295;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=MnaaxLu/OM7Z+Re06iFqsHgSdfsWn8/jprwsUfSWU3c=;
-  b=NIoUxzWu3/iZazW2LO2b+0Kq/FRI/0M9onH2957aEmgmi67ERsMi0LVx
-   udKTKwKkeJg6ij+zpNvAmS59rZDlaYvSn5OHl43xmaVl6SAdTD1zVct8j
-   HCIONy/nbOV8YMKGt3bh3Mj+55Kt8+LLDC871f4/3wmS5YsHSBr+c2lCz
-   SBDr+2NBgh7IVzMTsD+SQHHdIvgYlL6G75ZZyO3zuh4sEYY4gXmOuy+1P
-   jYh+8IX93otIxMc0W2IDtVus3gECvnUhHKKgAoLe93Rx+zJ2rj+5L3jpK
-   7iN9EwFDl91x1dGHZa/dK9xA9zHEuX8p7cLSJpc/5wx8IAhxAQLm1fDf/
-   g==;
-X-CSE-ConnectionGUID: ZrFtoTg3T46HDWKMgUB8/Q==
-X-CSE-MsgGUID: /wo5p2PjQAqUYNbBjEVKzw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6935793"
+  t=1797634669; x=1829170669;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=pJR0nACw3oPt+V0mzI1y2a1NC/2P6tJQ651yeZ84+H0=;
+  b=LpfGmnhGAo+Ywv0Obeh94c/OqStZqVt1++BhpS7V0Ov2DCzLSbCuQYJ2
+   +v1K0emIcsGUlQOt17JLB0uKnIRbNrfOOrp9ENvrYz5IAhvhy5dROK7IQ
+   9ug6iDOrbSfGPihYF8Ww7SMWq0oRze+WTKehQJWY0TBSyGSAvXnZjCYHs
+   Oh+VziPTYK2KjjEcbQmtW6icEVV/gW6Ca6seF2/nK6VQ2VSnYon/lo0iu
+   dTvXbX1k/Ktd5Muto2+sbwWmYDnElMfiNT8k3YxW0cc9UvnvGCfZqTsfX
+   ntEAfjTxRUWD6ppiCppY/S8Gde1434U7UU9hS5tze5FVJ1I24DK97R7ip
+   A==;
+X-CSE-ConnectionGUID: n/q+Pim0TFGamNWDiCBf9Q==
+X-CSE-MsgGUID: h3+4qL7mTU6vTC0lhRYQIA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="192844"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6935793"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:51:35 -0800
-X-CSE-ConnectionGUID: ls4DT1uUTNe5fKpIqxkhFw==
-X-CSE-MsgGUID: QwHzVK+7TnW4gDDhqwCOSg==
+   d="scan'208";a="192844"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:57:48 -0800
+X-CSE-ConnectionGUID: Ke1EG5WSRIymcwD1xjCNNw==
+X-CSE-MsgGUID: ggoFJqG6TDiqyqpjhlEtaA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18176361"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:51:33 -0800
-Date: Sat, 19 Dec 2026 00:51:30 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Christoph =?iso-8859-1?Q?M=FCllner?= <christophm30@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Eren =?iso-8859-1?Q?=D6zen?= <erenozen@protonmail.com>,
-	Cian Ruane <cian.ruane1@gmail.com>,
-	Denis Yakovlev <denis@mfthesun.ru>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/6] platform/x86: huawei-wmi: Use bitfields for the
- quirk flags
-Message-ID: <ayW48gwJw3i8W_vE@ashevche-desk.local>
-References: <20261217194236.15777-1-christophm30@gmail.com>
- <20261217194236.15777-3-christophm30@gmail.com>
+   d="scan'208";a="18037572"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.243])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:57:46 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Sat, 19 Dec 2026 00:57:42 +0200 (EET)
+To: Yogesh Gaur <yogesh.gaur@intel.com>
+cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
+    Xi Pardee <xi.pardee@linux.intel.com>, 
+    Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>, 
+    "David E . Box" <david.e.box@linux.intel.com>, 
+    LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2 0/5] platform/x86/intel/pmc: Put devices in D3 during
+ suspend
+In-Reply-To: <20261210040929.1016763-1-yogesh.gaur@intel.com>
+Message-ID: <68dc7848-4071-7415-0a69-15ed8b2ef8bc@linux.intel.com>
+References: <20261209053109.981058-1-yogesh.gaur@intel.com> <20261210040929.1016763-1-yogesh.gaur@intel.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -87,22 +82,68 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217194236.15777-3-christophm30@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=US-ASCII
 
-On Thu, Dec 17, 2026 at 08:42:32PM +0100, Christoph Müllner wrote:
-> The quirk flags are set when the module is loaded and only read after
-> that, so they don't need a byte each. Turn them into bitfields before
-> more of them are added.
+On Thu, 10 Dec 2026, Yogesh Gaur wrote:
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> The MTL, ARL, LNL, NVL and WCL PMC drivers put driverless devices
+> (GNA, IPU, NPU/VPU) in D3hot only at init and on resume. A runtime
+> resume, for example writing "on" to power/control as TLP does on AC
+> power, brings them back to D0, and the PCI core does not lower the power
+> state of unbound devices on suspend. The next s2idle cycle then misses
+> PC10 and S0ix (Ubuntu LP 2173730 on MTL).
+> 
+> Each patch calls the platform's D3 fixup from the suspend callback too.
+> 
+> Reproduction on MTL (GNA 8086:7e4c at 00:08.0, from LP 2173730; no TLP
+> needed):
+> 
+>   # after boot or a resume, 00:08.0 is in D3hot
+>   echo on   > /sys/bus/pci/devices/0000:00:08.0/power/control
+>   echo auto > /sys/bus/pci/devices/0000:00:08.0/power/control
+>   cat /sys/bus/pci/devices/0000:00:08.0/power_state      # D0
+>   echo Y > /sys/module/intel_pmc_core/parameters/warn_on_s0ix_failures
+>   systemctl suspend                                      # wake after ~2 min
+>   cat /sys/power/suspend_stats/last_hw_sleep             # 0
+> 
+> With patch 1 applied, the device should be back in D3hot on suspend and
+> last_hw_sleep non-zero.
+> 
+> Testing: the series is built with W=1 and applies on v7.4-rc5 and
+> next-20261207. Runtime-tested on MTL.
+> Reporter's. ARL, LNL, NVL and WCL follow the same code pattern.
+> 
+> Changes in v2:
+> - Cover letter: add the reproduction steps.
+> - Patches 3-5: drop Cc: stable. NVL support is new in v7.2, and on LNL,
+>   NVL and WCL the NPU/IPU is normally bound to its driver.
+> - Use the documented Assisted-by format.
+> - v1: https://lore.kernel.org/all/20261209053109.981058-1-yogesh.gaur@intel.com/
+> 
+> Yogesh Gaur (5):
+>   platform/x86/intel/pmc/mtl: Put devices in D3 during suspend
+>   platform/x86/intel/pmc/arl: Put devices in D3 during suspend
+>   platform/x86/intel/pmc/lnl: Put devices in D3 during suspend
+>   platform/x86/intel/pmc/nvl: Put the NPU in D3 during suspend
+>   platform/x86/intel/pmc/wcl: Put the NPU in D3 during suspend
+> 
+>  drivers/platform/x86/intel/pmc/arl.c | 24 ++++++++++++++++++++++--
+>  drivers/platform/x86/intel/pmc/lnl.c | 12 +++++++++++-
+>  drivers/platform/x86/intel/pmc/mtl.c | 12 +++++++++++-
+>  drivers/platform/x86/intel/pmc/nvl.c | 14 ++++++++++++--
+>  drivers/platform/x86/intel/pmc/wcl.c | 12 +++++++++++-
+
+Hi,
+
+Thanks. I've applied this series into the review-ilpo-next branch.
+
+Sashiko seemed to suggest generalizing this so that the D3 device IDs 
+would be stored in an array so we don't need to add function everytime but 
+can reuse core function to do these fixups. And I agree as it looks we 
+will otherwise keep adding these functions ad infinitum, so if you could 
+look into refactoring these function into one core function and per arch 
+arrays (on top of these changes or what's in pdx86 repo in general).
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+ i.
 
