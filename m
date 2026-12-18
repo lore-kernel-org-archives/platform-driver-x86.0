@@ -1,91 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.165
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797605715;
-	b=ibXIXO8rthA5slperZ4wpJDdJWWr0VwkhQiF0rnDnxLoGOWbaUOLmwqdQ6jtuH8OZcIT
-	 zJcyNFXsbhlZk3GSIiso9b1weaiF4XorkJ04ew6g6pyrP0M4McdV3PhxsaLGVF86CQN44
-	 NAyxEP6fWXHcPaxJ3l0UhQU+TI5/y6xheUUU4dXD0+Z8jY8lLdzt/uZZ/unN1jBOPCD6T
-	 aZDzNX3JX9SkF869n3f9lQ0B1TGWwxG0k68ibJtqq0MIjNQBIYy+pRj9UUs8VUeSMGgdJ
-	 3bE1Fmy0n2iUMqEZg/LIH1cRnULPFjEWyfh8tb2rC32aEft2xPbK2KSOEQrdq33YVVg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605715;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:
-	 Subject:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=j36GLU2vFxN9OQ+zyZvQGOc8FTbXiCYAdcywfKHbblk=;
-	b=tYWamkf5ddOu7SKnwidRPmvjLb1FP5XIVRTXb0WQvoHo12QngssNK/SwVLRRpmAVzec+
-	 mi/fub9TpNg8RBhW29DS1YqZT1WyI+VoyeBp18w9czzCZFthClSwg3CSW0xUvyoFKPpps
-	 6T64FG/DEp4/yJD9U5Og7pzvPFnEJbEfukXrEM9pterRGyBeeZEBASHj+ArM4MrschmWY
-	 7jwL7nLYr/ZkJU+d0XAPzt/5GIxYKaW6ZLM17/xxZmliD/6MMwNX9MEmcV4pHyC64kLfD
-	 yMF98/Gu3O53j7GO1PX9U9eCC/rfA6k/2UFJhvc608zP3cuyjboxjOOqNX0sqOpWN2g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vortex2d.net;
-	spf=none smtp.mailfrom=vortex2d.net;
-	dkim=pass header.d=vortex2d.net header.i=@vortex2d.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b="s6Z4/RjC";
-	dkim=pass header.d=vortex2d.net header.i=@vortex2d.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=72Y4pBdf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.165
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.165])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797607633;
+	b=XmtfOdyF5QkKH0Pj8rvW5/yo38d39AXNaA3qOIr6KowMpzMIh9vxR+8w4sGPeRMzNhcj
+	 gc5Ls6J4hAf2Cu9xHWjNcLcoVRGSaZ13MzE5QM+opoJOhJp+tlDLTQWFGZYDSLQDM1P3d
+	 b7YzT76+aBG36XJh5CnWOZY29sB9mtoQvjlDH2wSICvJ2xFc7vcgP7NATEDq5M8j60R0N
+	 In7z3yDjJSCjq0551Iox3Ty2mzNJORGzeRaPI3f9oiAwvdSFhJptLzm9j1BlHW4SE1bD/
+	 AnbyLZdKpPDna/C0R9CkKqNB17+cTWjWTzMechfyIJ+QUIDUcNgq2hmxmHJ3OsmdKAQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607633;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0BG2fI0bVd1NnsGWho+iemdpGTuIQMaI0gLB2JfJxok=;
+	b=Hm2SuQ+bkUjMqGf3BrVjJo6+Jh3jmDOesCbu6UiskwLZnhJuIWLXE61u9txl106e2ohu
+	 QqRcsqnJ6mHQ1M7p8WdeffodPURjlDzuUDlIC/fD3SSUr9xlo6EbIoSsBj+BeeMLvNMH+
+	 DoW5IZ8w6h7lwiXnGcSwf7fHTcxnYd2wMuDKrx4z9F85++MhxjIvp6gEvsxbm437T4mZI
+	 39OFqHgDafQENjExL3KFrxfRtFBmEYyLoR9nbsruSRH+/DnsTKC7ZkGn2Qv14p+jDBulS
+	 S/OLvGq52K9LBQT+ILBciW7oN3788QxE5k7VjoeJv00wYuh5hTivUaeLSgivEbl29ug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X8/94+Bg";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EFF606A32D;
-	Fri, 18 Dec 2026 14:55:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34EFF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vortex2d.net
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=vortex2d.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09716606A684
+	for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 15:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vortex2d.net header.i=@vortex2d.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=s6Z4/RjC;
-	dkim=pass header.d=vortex2d.net header.i=@vortex2d.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=72Y4pBdf
-ARC-Seal: i=1; a=rsa-sha256; t=1797605698; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=DrydpsHUxxvD71TOn3+I8YHkzi16KyJf+77SbWIqgmErLr1MMevRexvZ4IjSdxEh0i
-    xXfwUPTrrpf+dikEp80Vp/r4SIVvFxxs3npMK4BDWaFqoTRig1mwu+bjA2/XrakUlE2U
-    ARFfpc4DwlBlaND+HI3z2H18e7AwFqtIAU3es2l4o4Uzau6wstc86c+crgWxQCo0uJxD
-    xh6iYLkH3FGao2kNqZhd48TDz/ddnOZpSN9L5YzKNVAALLycmi5Y9aBVfRrqm7877axD
-    wIX+GkQpWMZUw2+/nv5NiEuStBV7Q5i0rq5/SWubhYHX9QOBNhoaiZbdTxpGDd4KzndS
-    uKiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797605698;
-    s=strato-dkim-0002; d=strato.com;
-    h=In-Reply-To:From:Subject:References:Cc:To:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=j36GLU2vFxN9OQ+zyZvQGOc8FTbXiCYAdcywfKHbblk=;
-    b=QOvLD1cQ0tBLT9HtvU1DYWxTmlB9rUu2OYVs+soiyKZ3ZYY7canJoumysAn64wShLV
-    QpRTXcg+ZL2LPhRkBJzHtTFarhgochucYdVkRCfkP1Lk3oo2JuUaG6WCua9Z9VU1TFsh
-    ooLcR1E7VvpxBImDNGsYhFc3qoYE+sj+qEP9w8jK9RWy6osX/747cjiQOY2rJCO441/B
-    XGRhHZ4QSM/Yh7GOOk9V64KYH6mtQCxv9N9cgWx/DoFcF4cl2jScH7BxvZpCiV5xd7Bs
-    BJG26plS+liNbqV8gk3hGurLywDg0Gp3hhG7L0aGO5v2181TmBSyg6r+DuBYgpTaSAUK
-    Lx3Q==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797605698;
-    s=strato-dkim-0002; d=vortex2d.net;
-    h=In-Reply-To:From:Subject:References:Cc:To:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=j36GLU2vFxN9OQ+zyZvQGOc8FTbXiCYAdcywfKHbblk=;
-    b=s6Z4/RjC6GFCXNtLKGpOgb181AvpiebsSM2d+JBs9q/MC7yy52zFLAMtoXALgjNhNp
-    tswwBgiKIF5I56v9XBwRo7f5QWq2wFRwDSHodo7fAqmJNiRhXm3SoaKSm9nPwgPNvWV3
-    c5jqlFU8i94ojj9F7mmr+6h6BKFVJwRo/Eizg5nRqFOoi6/vpaOPs2yTVm36rjWwPB/g
-    GwUqNVq3V/GygFtTCb/PIhrwUvrOher9lpXiiCvDwYi3cmofFXXhcAfO4ViuXVMc8y1Y
-    7qQmsAAU8c2fs4ZE9MJsaYyUyRqlv8bNwuacWPuSFY4FnQWS4qnntAFTjDG/Sfg/TvY5
-    t3gA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797605698;
-    s=strato-dkim-0003; d=vortex2d.net;
-    h=In-Reply-To:From:Subject:References:Cc:To:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=j36GLU2vFxN9OQ+zyZvQGOc8FTbXiCYAdcywfKHbblk=;
-    b=72Y4pBdfqJ6hlLFD0l/Ny17KoUQ8HuypQpm3jQ4wtUCXEbHNhbsTZ5lyHtQ8tmpplE
-    G3tYjXj8lhdaQBxQM/Cg==
-X-RZG-AUTH: ":KCIAfEW8afYfW22Wbx5CTDge+cEQ0plyV0FK1n4HUbQb+vMND0T1zpfAPCyYwzLn9YOYU+U="
-Received: from [10.0.0.2]
-    by smtp.strato.de (RZmta 55.6.3 DYNA|AUTH)
-    with ESMTPSA id kb373b2BIEsvtGR
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Fri, 18 Dec 2026 15:54:57 +0100 (CET)
-Message-ID: <b1a0be4d-5c20-4eb0-845f-95c897edb102@vortex2d.net>
-Date: Fri, 18 Dec 2026 15:54:57 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8/94+Bg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B2911F000DB;
+	Fri, 18 Dec 2026 15:27:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797607632;
+	bh=0BG2fI0bVd1NnsGWho+iemdpGTuIQMaI0gLB2JfJxok=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=X8/94+BgjAhMlVQ0fXJaRRhkXJ5qjXrHDOxrsQpQxyleUM7Gpt3ZEu0lQDeoXQgC7
+	 opXMwfwG8H6yQQVil3A6e2JgPBQGMLGmkBSJjYZCG9/I1HFPhUF4QpLX+Xe0q8P6g4
+	 PgxJ1iPr/J7sP3Le3FKuHGKX/M0xWAh6OVfMAn8T3wZockfdY57D7LNmvOIoyrsVv4
+	 4xjjnq13J2YsZhhS3umprgK1lxJIO9vWjY3KZi+zd6QWdF3wxt1w2DgQ6Nkv2XN2Ip
+	 7zUoVBu+CfsOjt+g1dq5sUsdCoYaWBrOGtSjFXNmE9tkV3n0QDUJ+JRfUPJDeC7Qm4
+	 r98W9MNq7Q2Aw==
+Message-ID: <75113c87-6d9f-40b5-bf28-5fa82a5638a3@kernel.org>
+Date: Fri, 18 Dec 2026 16:27:09 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -96,42 +52,63 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: devnull+frederic.aime.gmail.com@kernel.org
-Cc: corentin.chary@gmail.com, denis.benato@linux.dev,
- frederic.aime@gmail.com, hansg@kernel.org, ilpo.jarvinen@linux.intel.com,
- linux-kernel@vger.kernel.org, luke@ljones.dev,
- platform-driver-x86@vger.kernel.org
-References: <20261123-proart-thermal-policy-v1-1-396374f9e1d8@gmail.com>
-Subject: Re: [PATCH] platform/asus: asus-wmi: Detect Vivobook thermal policy
- without presence bit
-From: David Dietrich <d.dietrich@vortex2d.net>
-Content-Language: en-US
-In-Reply-To: <20261123-proart-thermal-policy-v1-1-396374f9e1d8@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v2] platform/x86: serial-multi-instantiate: Do not request
+ IRQ for AW88399
+To: Marco Giunta <marco_giunta@outlook.it>, guanlan@awinic.com
+Cc: ilpo.jarvinen@linux.intel.com, platform-driver-x86@vger.kernel.org
+References: <20261218104813.725033-1-guanlan@awinic.com>
+ <SN6PR19MB2303050B35E14C57E13333C6FC5C2@SN6PR19MB2303.namprd19.prod.outlook.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <SN6PR19MB2303050B35E14C57E13333C6FC5C2@SN6PR19MB2303.namprd19.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Frédéric,
+Hi,
 
-I independently encountered the same firmware issue on my ASUS ZenBook 
-Pro Duo UX582LR (BIOS UX582LR.305).
+On 18-Dec-26 12:46, Marco Giunta wrote:
+> Hi Tao, thanks for the v2.
+> 
+>> The aw88399_hda nodes use IRQ_RESOURCE_AUTO, but on the Lenovo
+>> machines shipping AW88399 in HDA mode (e.g. Lenovo Hudson) the
+>> interrupt configured by the BIOS cannot be resolved: both
+>> acpi_dev_gpio_irq_get() and platform_get_irq() fail. Without the
+>> IRQ_RESOURCE_OPT flag, smi_get_irq() then falls through to
+>> dev_err_probe() and smi_i2c_probe() aborts before
+>> i2c_acpi_new_device() is called. No I2C client is created, the
+>> amplifiers are never instantiated and speaker audio is completely
+>> dead.
+> 
+> Nit: all 6 currently supported Lenovo Legion laptops don't have this
+> problem; the IRQ resolves just fine. As I said in my original reply,
+> on my own 16AFR10H, I simply get "Using gpio irq". More generally,
+> no user on any BIOS version ever reported problems with smi device
+> instantiation.
+> This issue is specific to Lenovo Hudson, so "on some machines" or just
+> "on Lenovo Hudson" would be more accurate.
+> 
+>> IRQ_RESOURCE_AUTO | IRQ_RESOURCE_OPT,
+>> as used by tas2781_hda, is meant for drivers that can optionally
+>> consume an IRQ; here there is nothing to consume it, so NONE is the
+>> accurate description of the hardware.
+> 
+> I believe the tas2781 HDA driver doesn't actually use the IRQ either
+> (it's stored in the i2c/spi drivers but never actually used in the base
+> HDA driver), so AUTO|OPT there is in the same situation. So I don't think
+> this argument fully holds.
+> It is true that NONE describes the current state of the aw88399 HDA
+> driver accurately; however, I still have a slight preference for AUTO|OPT:
+> it preserves the resolved IRQ on machines where it works (even if the
+> driver doesn't consume it today), and on machines where it fails it still
+> prints "No irq" in dmesg, which helps with diagnostics.
+> However, I'm not necessarily opposed to using NONE either, so I defer to
+> Ilpo here.
 
-The DSTS response for device 0x00110019 is 0x00060000 in balanced mode, 
-with the USER and BIOS bits set but the PRESENCE bit missing.
++1 for using AUTO|OPT here. This way if the driver does ever grow
+the possibility to take advantage of an IRQ if one is provided then
+that will just work.
 
-I tested your patch on Linux 6.18.68 (Gentoo), backported without 
-functional changes.
+Regards,
 
-The patch successfully registers all three platform profiles. Switching 
-between balanced and performance through KDE Plasma works correctly, and 
-the fans dynamically adjust their speed.
-
-This confirms that the issue also affects the UX582LR and is not limited 
-to the H7604JV.
-
-Tested-by: David Dietrich <d.dietrich@vortex2d.net> 
-<mailto:d.dietrich@vortex2d.net>
-
-Best regards,
-David Dietrich
-
+Hans
 
