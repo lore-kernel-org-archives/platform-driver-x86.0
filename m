@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797584401;
-	b=4XIJjI0ZfeKxvPvCnnmUkOSP+Aygat8mW2ywxvuFToc32Idse09CYYrRHCANJ8dGSNZZ
-	 dbkdLm4PBC58KjKg4wBXWSSFInCDzBh0AsFy7wq97gVwlrwX8eEuKvxuMoAa0EG+A/VA+
-	 WdjJZhPhUqpKiLy1ChSTT6jhxtGkDhv7K9NKbBjPkhFu+r/XgXohbPaCU8VPoysKAiPls
-	 fo0nYsmYXrSj083bXKpPn0enmkT7TNWlJ0gUeeG3NuFxtKoZ60tTevVLZJqoLqw6Ay8Vc
-	 iO84yOPmZ5188LSc9TLPG3ITyFaLXuPbx4OW5FSwXcjbsK6IOwx+4p4nCHu0sV3QH9Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584401;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rlB/z3vV6EwprE71vHFzO7rcQkqvzsTYTrmCzZReeYQ=;
-	b=2zCrDfzhzUNr1fKdhfmWJH3QgHMr5LPJu3fj0VjTVqSk6GDPJ7h57v6FbPWhpFy/PdEJ
-	 DOWIeHqUqmnNaEzbjZSwTpuQhrLQq5J4eGd1R+eC1F/kSamWTmU2FSZr6BPyBW10h6t4w
-	 OAbjwSdTKPBN67sY3uiVqOe9XfB/jwsHUEi3LNOwj6XGAb74V+ZW8iH7kwQ5J5j6vUApK
-	 VashKQ/ECJE+mjkDe6RePxRaeS49lJV4xBv7vOXgGzk8UpF1c1Xrrv1WTizEFNXURKAH3
-	 eYXLUvYzDFFv+GhAMbztOZez3qNJmkBMZbWDL7TI3MsW1ncLYfuAcCPIUBYBEb32cCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBdk6Mp1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049A0606A32F;
-	Fri, 18 Dec 2026 09:00:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBdk6Mp1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797584400;
-	b=hocH88KgCCX5iWwqTmrkQJNepou4u7lKv+XMtveQW1I0ENof3ETPBE5B8nXFpZuSkLBo
-	 2ym5qk6NwjxtbJ/25IMefwsjRJRvnyU92jrJxuzkOi/it6KUm6IttTIMi8uHjrLMZBkiB
-	 3LrE4T/o9zPG38wJRtPLGGfwKLffY60Upjn1h4Zg1jLwafPrwTVOtPUTmriT4E6vslxEo
-	 SHVX8Xxq3dsEczNVn/M9IEwg8c30WgqtXmASkU2LuecuVhLUXV4wX2giYMpxZE7zpMEwP
-	 rdeR0+aB/PtqglNfzrBPsGiV0oYDPUVKsP4fvJsYVSHpMw5KwW2T1k9lvIrZC3Hd7VA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797584400;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rlB/z3vV6EwprE71vHFzO7rcQkqvzsTYTrmCzZReeYQ=;
-	b=CXW8UbARxahuwhSJqHiIdGLxB9XewCw8u64OUivH0QAyQsV4GtT4XrsyQWTgMK4GBoRa
-	 oN6W5TM+0jyog4zPA7ly4c+45wa/PxziIHfk9dBCnQEfq6JLdQzObCdBEtKlHBfP6eDSh
-	 G7nReBMNOmaSYzhWwRPFu657bQ/3SR/S80H6ye71TPrNxK8/Z5tOVQk3Ra2FSZ7pQIjT9
-	 jcMG/6TQiK128hJ/QYIQg1n5/GMtKTdAydcywGVd63efaPq227aQ3Tob0JIx5tpJireay
-	 TifjjtmbWvZYpNWhLnOP/Vlw7088VtKKvqHJiH6v9AN34oA64jE2R8MU9CONwIuBwWA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.25.134.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797586414;
+	b=xNFiwHvguiEtu1wHCNp+7O+3J/or3fAY8i3I5YvR6OnNZ/eAaIN56UzKF1lxS+4uQFZt
+	 Q2ttj1dR3JBslTpWi8rgst8YPwB8m9xa1lim56CVSfnWddfX+eNa5An2eFoKOOeF9Pwl3
+	 G11DfmYrIkgobVpy/qGxZo9r/Exqq2r3rXWder90Twza1ZxXl6xWf8IAC6DB3vLRda/9B
+	 jTl/DEKyYh8uidaG06JCREHktkN6yUtmuMRNq/eoWyT3JldB7zyZ4AJU2lel/wRhxiGTk
+	 Mcm8IEdbh4nC39HBo9M0vDZJwW2c4F5vVs/z4Wxj4pvNIJpUaA5WR2aWVDdIqelHb4A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586414;
+	h=DMARC-Filter:Received:Received:Content-Type:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:To:From:Subject:
+	 X-TOI-EXPURGATEID:X-TOI-MSGID:DKIM-Signature;
+	bh=ZEHtg1ot3bkcgHbAaH/qPCES2zChdACzw9dpVHHSV0k=;
+	b=Fk5yMoOFNSizdB6X65hmfbbmd8HKxPo4BX/JCGaNbH3HRpbZ7dWv3qHX0lJCGvrzlkVo
+	 ZCVuooErkUQQawPfwozP38SdLLGAqMoLOGzS8H4zVbjE1RYaqUdW6xbDJl/0KmVTeBVr7
+	 SReuaTQidtMfB9PEm+h80NqJyn0fDhMvgSaX12kjnC7sWqT8a0u0W5q8fJRSHFMGOdMVm
+	 eT0qGZXNk57rvOTHdRtvmDX/ABtgyIySXR1CTCZFDGrB+ri+Ri6rm3qnpYcOG7p7WrXXY
+	 2idNK7hbdxEb8WxbmVT73WdINmtU/1Di4jYmbcvGgrCVZW3ngpCg3OsrXznXfyqv4SQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=t-online.de;
+	spf=pass smtp.mailfrom=t-online.de;
+	dkim=pass header.d=t-online.de header.i=holger.magnussen@t-online.de header.a=rsa-sha256 header.s=20260216 header.b=M1GKRnR1;
+	arc=none smtp.remote-ip=194.25.134.18
+Received: from mailout04.t-online.de (mailout04.t-online.de [194.25.134.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D86601F000D9;
-	Fri, 18 Dec 2026 08:59:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584400;
-	bh=rlB/z3vV6EwprE71vHFzO7rcQkqvzsTYTrmCzZReeYQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dBdk6Mp1ug+xi+sACjNVm8/3i5lRgqBWDOaRlWt9gNPWBNErkg5jnNapT8zgGLOoO
-	 r2hyxvii/n+6WndKjRjhT7IWF0mw5ePSRYluCBvsVjVObg9ZCHrfzwacxSZvNFirBa
-	 Tbror9jtEEiWTWEyR0dgeYWdPPFQqv7sRMZhOR71iYx8fJzsDUCOMWNtU1JoDZPvi+
-	 yd8uAnG+HUuWzFumVQgBtMQECUGCjjOF1vnieyDXRR2hscTsYbdgDbvwbZQsAWFtHK
-	 BA/73l5j0Hf3BSlIWKz8oApOSbkCfPD0M0g3ckrVYbbldaxdUYpgcKRXIIFxRqYNbD
-	 Oqs7+tI1LTwMA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 372B0496C7;
-	Fri, 18 Dec 2026 08:59:59 +0000 (UTC)
-From: Tom Song via B4 Relay <devnull+cucumber.salad.best@kernel.org>
-Date: Fri, 18 Dec 2026 16:58:24 +0800
-Subject: [PATCH] platform/x86/amd/pmc: Enable need_suspend_delay for
- MECHREVO GM5HG7A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1307D606A32D
+	for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 09:33:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1307D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=t-online.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t-online.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=t-online.de header.i=holger.magnussen@t-online.de header.a=rsa-sha256 header.s=20260216 header.b=M1GKRnR1
+Received: from fwd71.aul.t-online.de (fwd71.aul.t-online.de [10.223.144.97])
+	by mailout04.t-online.de (Postfix) with SMTP id D34D688D
+	for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 10:33:24 +0100 (CET)
+Received: from [192.168.1.88] ([91.5.111.41]) by fwd71.t-online.de
+	with (TLSv1.3:TLS_AES_256_GCM_SHA384 encrypted)
+	esmtp id 1xeUL6-3zxzMW0; Fri, 18 Dec 2026 10:33:24 +0100
+Content-Type: multipart/mixed; boundary="------------35sJFTnrTZNhTzu1vRnxWoey"
+Message-ID: <4d568bb4-3529-4f49-9523-f47d8cc6f1fb@t-online.de>
+Date: Fri, 18 Dec 2026 10:33:24 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,89 +51,130 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-amd-pmc-gm5hg7a-v1-1-2a367118e419@salad.best>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDuQBI3iVUoXYzLGKcRKoqUg3
- t1ol2/x/w6Zk3CGvtoh8VeyfOYC/ajATTQHRvHFYJSx2ugOKXpcosMQmym0hGPtrSPlrWoJSrU
- kHuV3H5+vv/M2vNmt1waO4wQrwnMocwAAAA==
-X-Change-ID: 20261218-amd-pmc-gm5hg7a-f4d6ca0d607a
-To: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, 
- Mario Limonciello <mario.limonciello@amd.com>, 
- Qingfei Meng <mqf080@gmail.com>, stable@vger.kernel.org, 
- Tom Song <cucumber@salad.best>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797584353; l=2056;
- i=cucumber@salad.best; s=20261214; h=from:subject:message-id;
- bh=ljeYIg6TU0l2yvxwSE57dPQPSs3ixSoCeTLHY6S9ai4=;
- b=xcmTuEhqMQ0T5Z/Mj7jHH/wDi3GXTFPOvoiuKGYxwD4AnEhV5LetdOl2XludftUoWYHLTrVit
- sIpSKiii6PbDrHBBO4GDDpeweqgLfrTFF9mgl9rOgF4GMrg5lc3URkV
-X-Developer-Key: i=cucumber@salad.best; a=ed25519;
- pk=wmL+1yTeHzEssrS8V/vcw2BjIcXQd2bphy2nHlK8c6I=
-X-Endpoint-Received: by B4 Relay for cucumber@salad.best/20261214 with
- auth_id=1872
-X-Original-From: Tom Song <cucumber@salad.best>
-Reply-To: cucumber@salad.best
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Content-Language: de-DE
+To: platform-driver-x86@vger.kernel.org
+From: Holger Magnussen <holger.magnussen@t-online.de>
+Subject: [PATCH] Add capability to set SW_TABLET_MODE on HP OmniBook Flip X 14
+X-TOI-EXPURGATEID: 150726::1797586404-F4FF2967-82FA46F0/0/0 CLEAN NORMAL
+X-TOI-MSGID: 22a4b046-9176-42e2-8adc-04b006fc5c73
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=t-online.de;
+	s=20260216; t=1797586404; i=holger.magnussen@t-online.de;
+	bh=ZEHtg1ot3bkcgHbAaH/qPCES2zChdACzw9dpVHHSV0k=;
+	h=Date:To:From:Subject;
+	b=M1GKRnR135Lv9b6GVEF7lLfk7dbDxc2/h3e5Lo/IHPxmdjZG1S8eJitmltullDuJH
+	 gez5sUjPBIvMTRhCJGm42Bnim/TgH2xTYAU1cWqSqtYQ+q8ksI9IslDS92K0GaA0hU
+	 1BB9he7r2a+iqQZaTPtKZu9napeCDXee4sLhkdw/r6HKc9c0X6/w6tY6RA2Svz7Ik3
+	 yEOY0qcWYeE/+F8peRKqHBopBKRAYI7NQfsBDAe5D3zfmnyuLuUQIsDpM4/bUcQWD3
+	 UeQQQaWT3L7bJMTJH2GwbOo56TjGmtMdt7zaFb2K5lGcLxsz/z+prtywd3csKaPlfa
+	 XAsbpYccKbTnQ==
 
-From: Tom Song <cucumber@salad.best>
+This is a multi-part message in MIME format.
+--------------35sJFTnrTZNhTzu1vRnxWoey
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-The MECHREVO Yilong15Pro Series GM5HG7A laptop suffers from an
-unresponsive internal PS/2 keyboard after resuming from s2idle,
-reporting `atkbd serio0: Failed to enable keyboard on isa0060/serio0`
-and `Spurious ACK`.
+Hi list,
 
-This model already has an entry in `fwbug_list` using
-`quirk_spurious_8042` to avoid spurious IRQ1 wakeups. Combine
-`spurious_8042` and `need_suspend_delay` into a new quirk entry
-`quirk_spurious_8042_need_suspend_delay` and switch this laptop to it.
+Here is a patch for the drivers/platform/x86/hp/hp-wmi.c kernel module.
 
-Tested with `amd_pmc.delay_suspend=1` on both BIOS N.1.09MRO19
-(Arch Linux 7.3.8) and BIOS N.1.10MRO28 (Fedora 7.3.8) after cold
-EC power resets.
+This is what this patch is about:
 
-Reported-by: Qingfei Meng <mqf080@gmail.com>
-Closes: https://lore.kernel.org/all/f8889b684bd17ba939427d1b83861850@gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Tom Song <cucumber@salad.best>
----
- drivers/platform/x86/amd/pmc/pmc-quirks.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+I bought a quite new HP OmniBook Flip X 14 2-in-1 convertible (came out 
+in Summer 2026, board type is 0x8EA1), and I run Debian Testing (forky) 
+on the machine, which works flawlessly out of the box with one exception.
 
-diff --git a/drivers/platform/x86/amd/pmc/pmc-quirks.c b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-index 26a9388319af..24aa3e085ee7 100644
---- a/drivers/platform/x86/amd/pmc/pmc-quirks.c
-+++ b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-@@ -38,6 +38,11 @@ static struct quirk_entry quirk_s2idle_need_suspend_delay = {
- 	.need_suspend_delay = true,
- };
- 
-+static struct quirk_entry quirk_spurious_8042_need_suspend_delay = {
-+	.spurious_8042 = true,
-+	.need_suspend_delay = true,
-+};
-+
- static const struct dmi_system_id fwbug_list[] = {
- 	{
- 		.ident = "L14 Gen2 AMD",
-@@ -368,7 +373,7 @@ static const struct dmi_system_id fwbug_list[] = {
- 	},
- 	{
- 		.ident = "MECHREVO Yilong15Pro Series GM5HG7A",
--		.driver_data = &quirk_spurious_8042,
-+		.driver_data = &quirk_spurious_8042_need_suspend_delay,
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "MECHREVO"),
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Yilong15Pro Series GM5HG7A"),
+The exception is that the desktop environment (in my case KDE) does not 
+notice when the laptop is in TABLET_MODE (i.e. lid rotated more than 180 
+degrees). Looking at the kernel modules in drivers/platform/x86, I 
+realized that this has been implemented for some vendors/models, but for 
+HP this functionality was still missing.
 
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-amd-pmc-gm5hg7a-f4d6ca0d607a
+When rotating the lid, I noticed that the hp_wmi kernel module is 
+sending messages like
+   "hp_wmi: Unknown event_id - 36 - 0x4"
+I found out that the lid position is coded in the event_data field and 
+could therefore be used to trigger the SW_TABLET_MODE via libinput.
 
-Best regards,
---  
-Tom Song <cucumber@salad.best>
+NB: In the original code, the capability SW_TABLET_MODE is set only if 
+the laptop is capable of tablet mode (checked via 
+dmi_get_system_info(DMI_CHASSIS_TYPE)). My patch will therefore only be 
+relevant for laptops that can do tablet mode.
 
+BR
 
+-holger
+
+--------------35sJFTnrTZNhTzu1vRnxWoey
+Content-Type: text/x-patch; charset=UTF-8;
+ name="0001-PATCH-Add-capability-to-set-SW_TABLET_MODE-on-HP-Omn.patch"
+Content-Disposition: attachment;
+ filename*0="0001-PATCH-Add-capability-to-set-SW_TABLET_MODE-on-HP-Omn.pa";
+ filename*1="tch"
+Content-Transfer-Encoding: base64
+
+RnJvbSAwMTFkOTcxMDFhZGI4MjgxZGE1ZGQzNzVmNDNkZDNmYWU1ODdiMjg3IE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBIb2xnZXIgTWFnbnVzc2VuIDxob2xnZXJAcmVpc2Vt
+YW5uLm11c2NhdGUtbWFnbnVzc2VuLmRlPgpEYXRlOiBGcmksIDE4IERlYyAyMDI2IDA5OjUx
+OjQyICswMTAwClN1YmplY3Q6IFtQQVRDSF0gW1BBVENIXSBBZGQgY2FwYWJpbGl0eSB0byBz
+ZXQgU1dfVEFCTEVUX01PREUgb24gSFAgT21uaUJvb2sKIEZsaXAgWCAxNCAgSSBoYXZlIGEg
+bmV3IChjYW1lIG91dCBpbiBTdW1tZXIgMjAyNikgSFAgT21uaUJvb2sgRmxpcCBYIDE0CiBs
+YXB0b3AgKGJvYXJkICAweDhFQTEpLiBUaGUgZXhpc3Rpbmcga2VybmVsIG1vZHVsZSBpcyBu
+b3QgYWJsZSB0byBub3RpZnkgS0RFCiB0aGF0IHRoZSBtb2RlICBjaGFuZ2VzIHRvL2Zyb20g
+VEFCTEVUX01PREUgd2hlbiB0aGUgbGlkIGlzIG9wZW5lZCA+IDE4MAogZGVncmVlcy4gIEkg
+bm90aWNlZCBrZXJuZWwgbWVzc2FnZXMgImhwX3dtaTogVW5rbm93biBldmVudF9pZCAtIDM2
+IC0gMHg0IiBpbgogZG1lc2cuICBTb21lIGV4cGVyaW1lbnRzIHNob3dlZCB0aGF0IGV2ZW50
+X2RhdGEgZm9yIGV2ZW50X2lkIDM2IGRlc2NyaWJlcyB0aGUKICBwb3NpdGlvbiBvZiB0aGUg
+bGlkOiAgLSAweDAwOiBsaWQgb3BlbmVkIDM2MCBkZWdyZWVzICh0YWJsZXQpICAtIDB4MDE6
+IGxpZCAKIG9wZW5lZCA+IDE4MCBkZWdyZWVzLCBkaXNwbGF5IHVwc2lkZSBkb3duICAtIDB4
+MDI6IGxpZCBvcGVuZWQgPiAxODAgZGVncmVlcywKIGRpc3BsYXkgaW4gbm9ybWFsIG9yaWVu
+dGF0aW9uICAtIDB4MDM6IGxpZCBvcGVuIDE4MCBkZWdyZWVzICAtIDB4MDQ6IGxpZCBvcGVu
+CiBpbiBub3JtYWwgbGFwdG9wIG1vZGUgIC0gMHgwNTogZGlzcGxheSByb3RhdGVkIDkwIGRl
+Z3JlZXMgbGVmdCBvciByaWdodCAgLQogMHgwODogbGlkIGNsb3NlZCAgVGhpcyBwYXRjaCBz
+ZW5kcyBhIGlucHV0X3JlcG9ydF9zd2l0Y2goKSBmb3IgU1dfVEFCTEVUX01PREUKIHZpYSBs
+aWJpbnB1dCAgYmFzZWQgb24gdGhlIHJlY2VpdmVkIGV2ZW50X2RhdGEsIHNvIHRoYXQgS0RF
+IChhbmQgcHJvYmFibHkKIG90aGVycykga25vdyAgd2hlbiB0aGUgbGFwdG9wIGlzIGluIFRB
+QkxFVF9NT0RFIGFuZCB3aGVuIG5vdC4gIE5COiB0aGlzCiBmdW5jdGlvbmFsaXR5IGlzIG9u
+bHkgYWN0aXZlIGZvciBsYXB0b3BzIHRoYXQgcmVwb3J0IHZpYSAKIGRtaV9nZXRfc3lzdGVt
+X2luZm8oRE1JX0NIQVNTSVNfVFlQRSkgdGhhdCB0aGV5IHN1cHBvcnQgVEFCTEVUX01PREUu
+CgotLS0KIGRyaXZlcnMvcGxhdGZvcm0veDg2L2hwL2hwLXdtaS5jIHwgMjAgKysrKysrKysr
+KysrKysrKy0tLS0KIDEgZmlsZSBjaGFuZ2VkLCAxNiBpbnNlcnRpb25zKCspLCA0IGRlbGV0
+aW9ucygtKQoKZGlmZiAtLWdpdCBhL2RyaXZlcnMvcGxhdGZvcm0veDg2L2hwL2hwLXdtaS5j
+IGIvZHJpdmVycy9wbGF0Zm9ybS94ODYvaHAvaHAtd21pLmMKaW5kZXggMDA2OWFmODY4MDBl
+Li5mOWVjOWE2MGI1ZmQgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvcGxhdGZvcm0veDg2L2hwL2hw
+LXdtaS5jCisrKyBiL2RyaXZlcnMvcGxhdGZvcm0veDg2L2hwL2hwLXdtaS5jCkBAIC00MTAs
+NiArNDEwLDcgQEAgZW51bSBocF93bWlfZXZlbnRfaWRzIHsKIAlIUFdNSV9GTl9QX0hPVEtF
+WQkJPSAweDFCLAogCUhQV01JX09NRU5fS0VZCQkJPSAweDFELAogCUhQV01JX1NNQVJUX0VY
+UEVSSUVOQ0VfQVBQCT0gMHgyMSwKKwlIUFdNSV9MSURfQU5HTEUgCQk9IDB4MjQsCiB9Owog
+CiAvKgpAQCAtMTczNSw2ICsxNzM2LDE5IEBAIHN0YXRpYyB2b2lkIGhwX3dtaV9ub3RpZnko
+dW5pb24gYWNwaV9vYmplY3QgKm9iaiwgdm9pZCAqY29udGV4dCkKIAkJYnJlYWs7CiAJY2Fz
+ZSBIUFdNSV9TTUFSVF9FWFBFUklFTkNFX0FQUDoKIAkJYnJlYWs7CisJY2FzZSBIUFdNSV9M
+SURfQU5HTEU6CisJCS8vIGV2ZW50X2RhdGEgZGVzY3JpYmVzIGxpZCBhbmdsZTogMCAob3Bl
+bmVkIDM2MCBkZWdyZWVzKSwKKwkJLy8gMSAob3BlbmVkID4gMTgwIGRlZ3JlZXMgYW5kIGRp
+c3BsYXkgdXBzaWRlIGRvd24pLAorCQkvLyAyIChvcGVuZWQgPiAxODAgZGVncmVlcyBhbmQg
+ZGlzcGxheSBpbiBub3JtYWwgb3JpZW50YXRpb24pLAorCQkvLyAzIChvcGVuIDE4MCBkZWdy
+ZWVzKSwgNCAob3BlbiBpbiBub3JtYWwgbGFwdG9wIG1vZGUpLAorCQkvLyA1IChkaXNwbGF5
+IHJvdGF0ZWQgOTAgZGVncmVlcyBsZWZ0IG9yIHJpZ2h0KSwgOCAoY2xvc2VkKQorCQlpZiAo
+aHBfd21pX2lucHV0X2RldiAmJiB0ZXN0X2JpdChTV19UQUJMRVRfTU9ERSwgaHBfd21pX2lu
+cHV0X2Rldi0+c3diaXQpICYmIGV2ZW50X2RhdGEgIT0gMHgwNSkgeworCQkJaW5wdXRfcmVw
+b3J0X3N3aXRjaChocF93bWlfaW5wdXRfZGV2LCBTV19UQUJMRVRfTU9ERSwgZXZlbnRfZGF0
+YSA8IDMgPyAxIDogMCk7CisJCQlpbnB1dF9zeW5jKGhwX3dtaV9pbnB1dF9kZXYpOworCQl9
+CisJCWVsc2UKKwkJCXByX2luZm8oIlVua25vd24gZXZlbnRfaWQgLSAlZCAtIDB4JXhcbiIs
+IGV2ZW50X2lkLCBldmVudF9kYXRhKTsKKwkJYnJlYWs7CiAJZGVmYXVsdDoKIAkJcHJfaW5m
+bygiVW5rbm93biBldmVudF9pZCAtICVkIC0gMHgleFxuIiwgZXZlbnRfaWQsIGV2ZW50X2Rh
+dGEpOwogCQlicmVhazsKQEAgLTE3NTQsMTkgKzE3NjgsMTcgQEAgc3RhdGljIGludCBfX2lu
+aXQgaHBfd21pX2lucHV0X3NldHVwKHZvaWQpCiAJaHBfd21pX2lucHV0X2Rldi0+cGh5cyA9
+ICJ3bWkvaW5wdXQwIjsKIAlocF93bWlfaW5wdXRfZGV2LT5pZC5idXN0eXBlID0gQlVTX0hP
+U1Q7CiAKLQlfX3NldF9iaXQoRVZfU1csIGhwX3dtaV9pbnB1dF9kZXYtPmV2Yml0KTsKLQog
+CS8qIERvY2sgKi8KIAl2YWwgPSBocF93bWlfZ2V0X2RvY2tfc3RhdGUoKTsKIAlpZiAoISh2
+YWwgPCAwKSkgewotCQlfX3NldF9iaXQoU1dfRE9DSywgaHBfd21pX2lucHV0X2Rldi0+c3di
+aXQpOworCSAgCWlucHV0X3NldF9jYXBhYmlsaXR5KGhwX3dtaV9pbnB1dF9kZXYsIEVWX1NX
+LCBTV19ET0NLKTsKIAkJaW5wdXRfcmVwb3J0X3N3aXRjaChocF93bWlfaW5wdXRfZGV2LCBT
+V19ET0NLLCB2YWwpOwogCX0KIAogCS8qIFRhYmxldCBtb2RlICovCiAJdmFsID0gaHBfd21p
+X2dldF90YWJsZXRfbW9kZSgpOwogCWlmICghKHZhbCA8IDApKSB7Ci0JCV9fc2V0X2JpdChT
+V19UQUJMRVRfTU9ERSwgaHBfd21pX2lucHV0X2Rldi0+c3diaXQpOworCSAgCWlucHV0X3Nl
+dF9jYXBhYmlsaXR5KGhwX3dtaV9pbnB1dF9kZXYsIEVWX1NXLCBTV19UQUJMRVRfTU9ERSk7
+CiAJCWlucHV0X3JlcG9ydF9zd2l0Y2goaHBfd21pX2lucHV0X2RldiwgU1dfVEFCTEVUX01P
+REUsIHZhbCk7CiAJfQogCi0tIAoyLjUzLjAKCg==
+
+--------------35sJFTnrTZNhTzu1vRnxWoey--
