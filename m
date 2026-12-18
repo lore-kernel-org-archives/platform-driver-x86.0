@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608722;
-	b=uIh7I4UKS8NrNgBXQ/xMc07KTON+S4yUNiDbIk1lda/7UgjtT17/7MVSVXw3ulAQdoyv
-	 vZYwCoMTelSuCItTAQVUUgshC6n9/1mz+wra1PB5CbwztG3vcGiHWYY6GgNY3K4qTdXMM
-	 DnglD/HZr10qXxsqKPtTMgWE3HIZiYjxAINdujARLFdjGfmFi8hTADWQ1PAGAksDpMHk+
-	 enKCz4Yt7Ah6l80YN67WjBSDvJ5bbQ0HfY3j56Kt3MgkI8S1LJiEZDUVpOSPwNui5G2G4
-	 bECxPmDxxO9ftwUpTvXNbo5sE8wWM5PDKHIQcnTGp80MvUUrqC/SMhNP5c8Ux5zcLNA==
+	t=1797608917;
+	b=QMx2+tQIVpYfD1LIQiEA35VntgUCEsInhaumc4YQH69OFIHjMw4RIDaHFBVWh4Q64yXK
+	 4o5fkGWyhCnkudZoxrEzY6TX57jOjUNiTOV/1DUJKp+0s/2S7ycUmdq5jR6mF4F7yYFP0
+	 RnrYbR+e9UIaXwYAYwa1af0zFIz27YkPtCDzyG0wG7VItv98XFWgvnKsDbVL8VnrJ+L0g
+	 saPDB9bdhM+VWK0eOy7/X9bB/0cDR/LdsUUg9Dhknmik3Z5TBmKt7mxqlpCHFWKIqYbEY
+	 d5mLn9L2rB8at5OAxKvZh+9EQi9IIzn14pvaULWcpanND99vWoEHKhEMMiXrhTpFGgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608917;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Lt4DUWgtvLZUp0VedWKAAoFf6rZvDUoxEmOESKorp80=;
-	b=5U1hhDWIU4jPV6JwdG4+QZceRQFTkTVuLVQOQNT5KoWT+ljkFT2/YbisvKYJMBrSCkRq
-	 Wlaz+sAQCEfaQdp1YWvJYX6Nk8hhCL8AoqzaiS7qGKehPChE+9m8uQyytnOxD6n+9z4MW
-	 BzaVPCJ2GOgr/YGA5T2LyM3sWFy4XUkoiWeAE1XngRm5IzRPtCbVGTet4SxxOawu9bKxU
-	 Om2Jt+ponhl0Z+Q/ScH0xjBT+uGjkICvk8gvg/aAQKSga6Jr5cEejPNIP0py0HBpZqIMf
-	 j2M3+ucWdW/1vasfmrV4kbxcNOcHVe6wwrnfmC681WJeYYmcd4HIqLg6wh25DmgC7Xw==
+	bh=e7+TOa1v6bCRgL4pG6wS7OR8OPw2qq+JI9zRwGG8RI8=;
+	b=0LUDwow7qWkwsdO23e6fzXEvXGg3wGDilThaeR8F7m5goGaU7YNo8Jml188yl5GCxPjG
+	 1wCBSYQHUtdPBnfPweRqYMNuiNS7fpe6PK9RIB7Aufw3mQgYoR3mEX1BdiWpyN0ux3LhX
+	 QhHf8jxegvAt2BN6N1RV7gqf+Y7AK2WKdJxycfihxIWWo2pGTCtk4wYgDWa7wq06B2ECO
+	 9txBkfWUtJeZ3vQknjKYpFWU9PjEojoC5k1umnLLgfO66pMlWqhBovSRU7ylcd42whSL+
+	 W+b05K0lwtqYYI11ibSMjn2grJ+hA9mnE+yRZtfqCCWNLntNOliYSPYoLEhZ4Mqjj7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DMsxMPq5;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QF9vIpHN;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4D7606A32F
-	for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 15:45:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F4D7606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9436F60A3831
+	for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 15:48:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9436F60A3831
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DMsxMPq5
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so363724066b.1
-        for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 07:45:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QF9vIpHN
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so364217466b.1
+        for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 07:48:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797608720; x=1798213520; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797608915; x=1798213715; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Lt4DUWgtvLZUp0VedWKAAoFf6rZvDUoxEmOESKorp80=;
-        b=DMsxMPq5diJMgG0ro91JYY8g3ij0ZVHVWcfRB7r+1GW0wLS/UvE8emjvf839pzTj7I
-         xiU4H6YbRtMlozTQZo04O4SytnEod6yS0jboAKV07OC3hltEp9fEKm2M+MjJNnHPlpLD
-         01Nz/rXK6rQOhHARIA5BdPRBEu6axNWNlj0oCfwQZZQNCUVTkB04MWP6235tFkOLB9+X
-         Tv663SJMF5S/dc4yvvdsIkdEep4/cxI0qWkbO+DDFitzWgEd3XfC157D2RI+woOtTg+F
-         aWebCObSFsbLKZKgZZF3MdLuVNf5UNU7d7F9DCyy/sC4UzU8Voli1eoKQtlKyYmfc+Y3
-         N5Dg==
+        bh=e7+TOa1v6bCRgL4pG6wS7OR8OPw2qq+JI9zRwGG8RI8=;
+        b=QF9vIpHNZ5g9lKX0OTdwPinexLPROXF+4jj2eQWC7dp1Gv15C/T09AWIAyRo1iuec/
+         9BvUPwfjixn//AW/CQ2HR5m2mu/v02DJQXI26dffMrUliKxPTFR4S7r5TGr5JfIJDRKW
+         EnncyDFLl9imqF9WdeTrzwjM0C4fFQTjdWMuRGOtjYvrQoPoiIGDGfuqL9xcZLV3k8q5
+         tN5h8uEHkMu75/gcgSo7WyPx6RttVRmH9/3H1aeTxkR2uyyBIObBNbA/jrGz7zNz98rF
+         KsnuMah0rwW4fQWlDJrNH4PHmp8iMwuZYpz6Xkm8Ceu9w5zL3aVhCpbq0V+Cx7ZN8ety
+         Z7nw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797608720; x=1798213520;
+        d=1e100.net; s=20260707; t=1797608915; x=1798213715;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Lt4DUWgtvLZUp0VedWKAAoFf6rZvDUoxEmOESKorp80=;
-        b=T1FmwqOPLpC7u7nz1DXE1NxgRAFym18vlFFEgZAt9tOH4xJcjau2BzGrQtfifC4cwR
-         q4CrikI+0Sy6Lcyb3+gGj8ToqfuNxKrrw4V1L6I5VUtO5qjFsKzNv0OCr54LTYyLLWWQ
-         tSj/GdOCC7n5HgVt8hewt8NhVIw7Hn50yb6aiI2Wxh/5P10eUC4NgMuDxP/f61mVZVmQ
-         jK4HQl+ZDZJQSiRxjH5USRXxlIooUgxU8/8zcUFIuirtYX+FkHdaHN8lrszmEZKSFG21
-         5QugvT8J529Q3RwW+DzfkP7bNsHVpL9i/g1iCgulWcJBXv+nH9ObFLaPAHurW0Cw3qoc
-         oQEg==
-X-Forwarded-Encrypted: i=1; AL+hErHL0Pjlka36VYSp0cnIXh5/m0rkl1oaamGKbV4POlZCQuJ8UeYUdAkr3uIXUFSYkHRLduNF2u9tz52gR/TqmwIFFVCB@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuMKW4hNIAWch1mIyacsxHDVlif6/9jGJAfqV2AGsmqdXAplqE
-	FDuSYDjRI/RTcRF9G423HzAU4EWa879dM6gHbAliNTKgiJgu+a1nIxyE
-X-Gm-Gg: AZFdTZeeUEiLwuGZeLFjqE+HyUr10RLk6+eIK4fCAaR3cKv7IG3yVawiob/I/qUBENt
-	+hB2f+a8KfotIXZvX4HiclU2e6lmRyJiHQxZbiy5C+g6MODMxwf3WXwJPiu2Bxw47O+M5BkzJok
-	3wjU2nfTYBj28m+DxKdKzGgmpFkUi5jOy1UI0HNTaEorbva7OwSB0XAt86Vou2jRrKVCwfOpH+c
-	hYsz7iLZb52uHcQZxiySp8Mwsa2rQWx8q5fJxCwVFJiH4ljbKvxs0SWvtj7dedy2u0+yl/SJOlA
-	FbScAvfYTWLi74aX9epQTYTbNaWUhvQkLrIxnCE5MIGRJ3ZHozheW82/+uKyBxW4oCHYaixWrok
-	h+GzD2hACktkYjhuuu9rw6EEO2Ug/GTyFx3cd8IKj8RcwMzuRLeDDDtZKtmLDGTzKpit4q9Dn0+
-	F3M3EWDw1fOHQG5E+QHLssCF6g8WUDjYyXYGegxzTVa/0Iijn+VADkvNwzNOpSMFs3Hr2fd5N7S
-	eKaQY0PQHKj04oDslEL3MI81U+r43AGV2ugIFt8HwW5BvuiyCCOSpptoAOKl3VNnJUCSowY/kca
-	SweoOFlqPd0TQ7w/ua6RihpR/F/hwmC6i503dGvlkUsS2SttHWCk9Qu+wblSUqsP8Cg+YQBR0i0
-	a
-X-Received: by 2002:a17:907:8908:b0:c55:410f:73a1 with SMTP id a640c23a62f3a-c56bfbc6ac1mr225244566b.14.1797608720390;
-        Fri, 18 Dec 2026 07:45:20 -0800 (PST)
+        bh=e7+TOa1v6bCRgL4pG6wS7OR8OPw2qq+JI9zRwGG8RI8=;
+        b=2SUfCTTet2EEL64THD8esiBEyg0gjpA1VPQ4R4ZllVPGibB6PHlZepf0AqloOY6U7w
+         GPLekXSCndLB1LD+6kxEwp//h/5VyPbb/cYaFFvfcirNnPUfapNBbgFfg9Kjyuk2XBAz
+         vlOR2UN8QujKAo0AkDD32wToyqENGF6KfRBytN4vNdJKOurUHlAEjNy8FwH57G/9DdPW
+         xC24nCcK1YcF7cnw5rF9CbUi4KfDjM/EKayKNmkE8hdNnJzQsoo0vv2TJYJq0InD46UJ
+         G11bV5b11rbQgs2mlqBvouyD5iuCrn4vHNyMHnyDef/p8JaP5FYzTbx7JzDYzkOweUsa
+         XKxA==
+X-Forwarded-Encrypted: i=1; AL+hErF3JfCeiCciLtL2mHucelzcMZOhcTvviiw7jzVphsN8lTAlArwXjKKyyfHfcS4I1uB250BDMjDc7EWCT5VC/sUo0aNU@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqrDy+sA/zABE18y+VOAcYGWDgujxxiglWwUfVNVsyEbNOtBLX
+	krD/ldIB+dKSAglGPuaovA6yhStCObZjEdSg5AencRuczXoPgWGoOnM1
+X-Gm-Gg: AZFdTZc70QQ4ISsKYtJCEyFH4949s8XouZpIA89zSoK3ZlKywZUeQsTd45YYxKOlZwG
+	M0OmIMTgvlmsFkWavLHP9l+IoGNfyKgm24HoBmMLr70sCTOJEeplF6QZtoFNkdlFGEWS5G+n2k/
+	kWS5SfFiSJeqTztyCQMjS0wZOyJsW/dm7L7Iwgww1Jvmi3MdoEegxeneurV9EXN7y1rUveTfAWB
+	vmzRa25H4UeFtPgeQEdcLc9CbXbYHTmi20VjSExdHXZcDPxsONEernwDnu2fkA82NTQYeIHlkR3
+	ngjlp2aRVywVX4xnG4IN5n+NNnS3Yk2WeWHtpgNmCSp712MFkHhOLu5jpp8RXfgG/Sli93Rjb5u
+	HxJXRHjbtBtVwvEvIAh+FDVxdOVBsDM6VU0MdWV8u1nc75te2s9/GjSCsFkF7YwwCOqkEpvPEzq
+	bYTdv/mDCkzGqQtkKMWwwC1RSXdOYQsbRtoqUm8VQDEIbHAyc2JJPbx360MiNucrxK12N/9vMNZ
+	z9Z3RWrMFMYdU9n3duqW+HskIHj9xft1dGdzn4ezU48mqyvNHsUClhm3WkEi2eDgDBL2b16dWRT
+	y3NgKa6ZtGkMPu9g9xw8u/Y+L+8O8IhuslQL7ww7kUOvm/UkYgM8Kw0FUYq+1YJS3CkEUF1OA9q
+	vwA==
+X-Received: by 2002:a17:907:8dcd:b0:c56:42e0:c2db with SMTP id a640c23a62f3a-c56bfcb807cmr207440866b.44.1797608914723;
+        Fri, 18 Dec 2026 07:48:34 -0800 (PST)
 Received: from lfs508-Zenbook (iitdrt.iitd.pan.wroc.pl. [156.17.90.253])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56c1cf8386sm62549066b.60.2026.12.18.07.45.17
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e93546sm271564766b.26.2026.12.18.07.48.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:45:19 -0800 (PST)
+        Fri, 18 Dec 2026 07:48:34 -0800 (PST)
 From: =?UTF-8?q?=C5=81ukasz=20Sobala?= <lsobala1@gmail.com>
-To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Hans de Goede <hansg@kernel.org>
+To: Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>
 Cc: Ahmed Yaseen <yaseen@ghoul.dev>,
 	Corentin Chary <corentin.chary@gmail.com>,
 	"Luke D. Jones" <luke@ljones.dev>,
 	Denis Benato <denis.benato@linux.dev>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?=C5=81ukasz=20Sobala?= <lsobala1@gmail.com>
-Subject: [PATCH 2/2] platform/asus: asus-nb-wmi: Map hibernate request event 0x6D to KEY_SLEEP
-Date: Fri, 18 Dec 2026 16:44:56 +0100
-Message-ID: <20261218154456.1745097-3-lsobala1@gmail.com>
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	=?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Aime?= <frederic.aime@gmail.com>,
+	David Dietrich <d.dietrich@vortex2d.net>,
+	platform-driver-x86@vger.kernel.org
+Subject: Re: [PATCH] platform/x86: asus-wmi: support Vivobook full-speed fan via pwm1_enable
+Date: Fri, 18 Dec 2026 16:48:20 +0100
+Message-ID: <20261218154822.1756868-1-lsobala1@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218154456.1745097-1-lsobala1@gmail.com>
-References: <20261218154456.1745097-1-lsobala1@gmail.com>
+In-Reply-To: <CAPb8o-Dcx2H8MYaUCytom6d4VCDMbmkX1YXaGKnfFD6zK4AjBQ@mail.gmail.com>
+References: <20261210-asus-wmi-vivo-fullspeed-v1-1-e637b66da9ee@gmail.com> <7e8b178e-64c7-47ff-b91e-2446bf5b96f9@ghoul.dev> <CAPb8o-Dcx2H8MYaUCytom6d4VCDMbmkX1YXaGKnfFD6zK4AjBQ@mail.gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -108,49 +109,97 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the ASUS Zenbook S 14 (UX5406SA), the embedded controller switches
-the laptop off when the lid is closed and the CPU stays at or above
-75 C (70 C in the silent profile) for about five minutes. Two minutes
-in, the firmware sends ATK event 0x6D as a warning. The DSDT sends the
-same event on battery over-temperature and on a temperature sensor
-alert. ASUS's Windows service handles 0x6D as "Request Hibernate".
+Hi Jaroslav, Yaseen,
 
-asus-nb-wmi has no entry for 0x6D, so Linux only logs "Unknown key
-code 0x6d" and keeps running. If the desktop does nothing on lid
-close, as is common on AC power, the power is cut three minutes later.
-That happened to me. The event was logged about 2 min after the lid was
-closed, and afterwards the EC reported its lid-closed overheat code
-(0xB3) as the reason for the shutdown.
+I have a data point from a different model that may help.
 
-Map 0x6D to KEY_SLEEP, as asus-laptop already does, so that userspace
-suspends the laptop. Suspend is enough to stop the heat and, unlike
-hibernation, does not depend on swap being set up.
+On Mon, 14 Dec 2026 12:06:10 +0000, Jaroslav Hejtmanek wrote:
+> I did notice GQFS() returns different upper bits in a couple of dumps:
+>   K6602VV (3 modes):       0x00030000 | (QFAN & 0x0F)
+>   H7606WP (has Case 0x03): 0x0A070000 | mode
+>   M1807HA (4 modes):       0x2A070000 | (CMMV & 0x0F)
+>
+> Both 4-mode models have bit 18 (0x00040000) and bits 25/27 set, though I
+> haven't checked enough models to know if that's actually a capability
+> flag or just firmware noise.
 
-An AI coding assistant (Claude Code, Claude Opus 5.5) did most of the
-firmware analysis (EC firmware, DSDT, and a decompile of the ASUS
-service) and wrote the change. I reviewed it and tested it on the
-UX5406SA (BIOS 309): injecting the event through the ACPI debugger
-logged "Unknown key code 0x6d" without the patch. With it,
-systemd-logind reports "Suspend key pressed short." and the laptop
-suspends.
+They are capability flags. ASUS's Windows service (AsusOptimization.exe,
+installed with MyASUS) reads DSTS(0x00110019) and decides from it
+which fan modes to offer:
 
-Signed-off-by: Łukasz Sobala <lsobala1@gmail.com>
----
- drivers/platform/asus/asus-nb-wmi.c | 1 +
- 1 file changed, 1 insertion(+)
+  bit 16         Whisper (mode 1)
+  bit 17         Performance (mode 2)
+  bits 18 and 27 Full speed (mode 3), offered only if both are set
+  bit 28         the low 16 bits hold the current mode
 
-diff --git a/drivers/platform/asus/asus-nb-wmi.c b/drivers/platform/asus/asus-nb-wmi.c
-index 756e3ab23d3a..cdbb4c0fbd17 100644
---- a/drivers/platform/asus/asus-nb-wmi.c
-+++ b/drivers/platform/asus/asus-nb-wmi.c
-@@ -685,6 +685,7 @@ static const struct key_entry asus_nb_wmi_keymap[] = {
- 	{ KE_KEY, 0x66, { KEY_SWITCHVIDEOMODE } }, /* SDSP CRT + TV */
- 	{ KE_KEY, 0x67, { KEY_SWITCHVIDEOMODE } }, /* SDSP LCD + CRT + TV */
- 	{ KE_KEY, 0x6B, { KEY_TOUCHPAD_TOGGLE } },
-+	{ KE_KEY, 0x6D, { KEY_SLEEP } }, /* Hibernate request, e.g. hot with lid closed */
- 	{ KE_IGNORE, 0x6E, },  /* Low Battery notification */
- 	{ KE_KEY, 0x71, { KEY_F13 } }, /* General-purpose button */
- 	{ KE_IGNORE, 0x79, },  /* Charger type dectection notification */
--- 
-2.53.0
+Other bits (20, 21, 24, 25, 29) gate features I haven't traced yet. This
+fits all three of your dumps: K6602VV has only bits 16 and 17, and both
+4-mode models have bits 18 and 27.
 
+Bits 16 to 18 are also the generic presence, user and BIOS bits that
+asus-wmi checks (ASUS_WMI_DSTS_PRESENCE_BIT and the next two), but for
+this device the service reads them as mode flags. That fits Frédéric's
+ProArt H7604JV (0x02060002) and David's UX582LR (0x00060000): the
+device works on both, yet bit 16 is clear, which is why asus-wmi does
+not detect it there today [1].
+
+I found this while reverse engineering the firmware of an ASUS Zenbook
+S 14 (UX5406SA, Lunar Lake). It uses the same device, so this is not
+limited to Vivobooks. DSTS(0x00110019) reads 0x2a070000 here in
+balanced mode (the DSDT returns 0x2A070000 | FANF), the same as your
+M1807HA, and its BIOS does implement mode 3:
+
+- Setting a mode goes through the ACPI method FANL. It passes the mode
+  to Intel's thermal framework (DTT, via ODV0), saves it (in FANF), and
+  then hands over to BIOS code that runs in System Management Mode
+  (software SMI 0xA3). That code gives the EC one fan profile per mode,
+  for modes 0 to 3. In the mode 3 profile the two fans go up to
+  9000/9500 RPM, against 8000/8500 RPM in Performance.
+
+- If the mode is 4 or higher, the SMM code rejects it and the fans stay
+  as they were. But FANL has already saved the value, and the WMI call
+  reports success anyway, so DSTS reads back 4 although nothing
+  changed. Yaseen's concern applies here too: reading the mode back
+  does not prove it exists. Only the capability bits do.
+
+- On this machine DSTS reports the current mode as the same number
+  that was written with DEVS, so it uses the Vivobook numbering (1 =
+  Whisper, 2 = Performance). Your M1807HA reports it in the ROG
+  numbering (1 = Performance, 2 = Whisper) instead. So the number read
+  back means different things on different models, one more reason not
+  to rely on it.
+
+> So yeah, mode 3 does raise all four limits up to performance levels even
+> from quiet. I agree pwm1_enable=0 is probably not the right place for it
+> if it's changing power limits behind platform_profile's back.
+
+It is the same on the Intel side, just by a different path. The EC
+does not set the CPU limits here. The BIOS's DTT policy picks them from
+ODV0, and on Linux thermald applies them. Mode 3 has its own entry in
+that policy: PL1 28-33 W against 24-28 W for Performance, PL2 37 W for
+both. So mode 3 is a power mode here as well, but also a fan setting.
+
+> Would something like
+> platform_profile (maybe max-power, though I'm not sure it fits the
+> battery-draw wording in the docs), a separate attribute in asus-armoury,
+> or just dropping mode 3 until cross-model detection is clearer make more
+> sense to you?
+
+Detection looks possible: offer mode 3 only when DSTS(0x00110019)
+has bits 18 and 27 set, as the ASUS service does. Because the mode
+changes both the fans and the power limits, max-power in
+platform_profile seems a better fit to me than pwm1_enable. For
+comparison, the Lenovo full-speed patch posted on Dec 18 [2] does use
+pwm1_enable, but there the firmware switch only drives the fans. Either
+way, that is for you and the maintainers to judge. I can test a patch
+on the UX5406SA.
+
+[1] https://lore.kernel.org/platform-driver-x86/20261123-proart-thermal-policy-v1-1-396374f9e1d8@gmail.com/
+[2] https://lore.kernel.org/platform-driver-x86/20261218-feat-lenovo-wmi-other-fullspeed-v2-1-63d0446ed3f1@gmail.com/
+
+The BIOS SMM modules and the ASUS service were decompiled with Ghidra.
+An AI coding assistant (Claude Code, Claude Opus 5.5) helped me with
+the reverse engineering and with writing this summary.
+
+Thanks,
+Łukasz
