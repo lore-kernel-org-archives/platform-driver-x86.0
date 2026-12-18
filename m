@@ -1,79 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.244
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603203;
-	b=0O8Z0nRSXkPQkbKy9gITbPH0qNV/E+p6/Pe89AHBlYxk7qiD9tPC+MfEKHV3GHod9Lg/
-	 IbhjreG4B+DiBk2I7ku02qA978wJbA5WZGDwXMh0XLk4z7NsqS+sG3xgJufTJCpbCsXgA
-	 XxHyychojEztEdk2ASFylKsjKwn0O+ZTl9kAhQuBaA0EO/hk2is/E1DiXB/ur9ohlwMBz
-	 H0Q1qMK4UFfFCZWO8MtohniZN9aQ5XOmrjTJ84G0poQnWXbgCruBAtf+wVPG1J8Tw+D3P
-	 YlRUnYGvd2gnhCqEjkiE9kglYuMNkR6dwnXQJ0RyYIRysBg824X4yk3E2wS6DUFg//A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603203;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.165
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797605715;
+	b=ibXIXO8rthA5slperZ4wpJDdJWWr0VwkhQiF0rnDnxLoGOWbaUOLmwqdQ6jtuH8OZcIT
+	 zJcyNFXsbhlZk3GSIiso9b1weaiF4XorkJ04ew6g6pyrP0M4McdV3PhxsaLGVF86CQN44
+	 NAyxEP6fWXHcPaxJ3l0UhQU+TI5/y6xheUUU4dXD0+Z8jY8lLdzt/uZZ/unN1jBOPCD6T
+	 aZDzNX3JX9SkF869n3f9lQ0B1TGWwxG0k68ibJtqq0MIjNQBIYy+pRj9UUs8VUeSMGgdJ
+	 3bE1Fmy0n2iUMqEZg/LIH1cRnULPFjEWyfh8tb2rC32aEft2xPbK2KSOEQrdq33YVVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605715;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:
+	 Subject:From:Content-Language:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2+27kkFouEPfgsaIVBmVoA2ZCuoOdLTEhAMO8FehEmE=;
-	b=grorLcqfthYV+UsiPpqezSFPAhQjXsHxYHJL3KA7nJ3rQUG63UDepSsxpjtJ5/2UN3yB
-	 8mntRhGHY9jlombES94wvTQ9VW72Pz/VOOoZSUXuDQQ5MIQphRJWjAGmwTwWj1kEEE8HI
-	 giCV6TU3lREEViVplFYhs5sUiB2OZBkRVigwgcMVI9Rc+BxEdmQnQZ6oILDwLRtOSQPpY
-	 EQuRn+0SSiymGshblIfkr45k9lZjDiFwTFigJspoCuOmu6cWyCuKGbQOdr3uJmkSpB8Eo
-	 b7FhYAyz1x+bWUSHwe4ZgUX9ol2xrbfyEweEUvh7lCeSkxPZa89qCKjujrSaBaqsG2w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ONVcSuW0;
-	arc=none smtp.remote-ip=91.218.175.244
-Received: from mta0.migadu.com (out-244.mta0.migadu.com [91.218.175.244])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	bh=j36GLU2vFxN9OQ+zyZvQGOc8FTbXiCYAdcywfKHbblk=;
+	b=tYWamkf5ddOu7SKnwidRPmvjLb1FP5XIVRTXb0WQvoHo12QngssNK/SwVLRRpmAVzec+
+	 mi/fub9TpNg8RBhW29DS1YqZT1WyI+VoyeBp18w9czzCZFthClSwg3CSW0xUvyoFKPpps
+	 6T64FG/DEp4/yJD9U5Og7pzvPFnEJbEfukXrEM9pterRGyBeeZEBASHj+ArM4MrschmWY
+	 7jwL7nLYr/ZkJU+d0XAPzt/5GIxYKaW6ZLM17/xxZmliD/6MMwNX9MEmcV4pHyC64kLfD
+	 yMF98/Gu3O53j7GO1PX9U9eCC/rfA6k/2UFJhvc608zP3cuyjboxjOOqNX0sqOpWN2g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=vortex2d.net;
+	spf=none smtp.mailfrom=vortex2d.net;
+	dkim=pass header.d=vortex2d.net header.i=@vortex2d.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b="s6Z4/RjC";
+	dkim=pass header.d=vortex2d.net header.i=@vortex2d.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=72Y4pBdf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.165
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.165])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F0A606A680
-	for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 14:13:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F0A606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EFF606A32D;
+	Fri, 18 Dec 2026 14:55:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34EFF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vortex2d.net
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=vortex2d.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ONVcSuW0
-X-Envelope-To: platform-driver-x86@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6aLpVG5DJfcCtkQo0YMG2D42IrCh20zpZziGVPiFwc0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797603201; v=1; x=1798208001;
- b=ONVcSuW0xPKalJbES4G87/trd4BeTW8XQohliKS2T4DBDsr3GbMirVOLy1FoGRWmr/9v4mc9
- nOd0xtNkxx57gEFz1QIMv+/7FzaBbQ/hWi9KxdHQ2be4lJmNNgWyLcPEc3piZaUn0J98Gd3hAPk
- f8BuDP//qSjdFOYZ5h9pM+44=
-X-Envelope-To: platform-driver-x86@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3c0cc84115d4bd52;
-	Fri, 18 Dec 2026 14:13:20 +0000
-X-Mizu-Trace-ID: 3c0cc84115d4bd52
-X-Migadu-Flow: FLOW_OUT
-From: Denis Benato <denis.benato@linux.dev>
-To: linux-kernel@vger.kernel.org
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	"Benjamin Tissoires" <bentiss@kernel.org>,
-	"Jiri Kosina" <jikos@kernel.org>,
-	"Luke D . Jones" <luke@ljones.dev>,
-	"Mateusz Schwartz" <matthew.schwartz@linux.dev>,
-	"Denis Benato" <benato.denis96@gmail.com>,
-	"Jonathan LoBue" <jlobue10@gmail.com>,
-	"Khamunetri Clark" <khamunetriclark@gmail.com>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	"Joshua Leivenzon" <hacker1024@users.sourceforge.net>,
-	"Nathan Chancellor" <nathan@kernel.org>,
-	=?UTF-8?q?Rebecca=20Mara=20M=C3=BCller?= <rebecca.mara@posteo.de>,
-	"Ivan Levchenko" <me@livan.pro>,
-	"Corentin Chary" <corentin.chary@gmail.com>,
-	"Hans de Goede" <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v20 20/20] MAINTAINERS: add maintainer for the ASUS HID driver
-Date: Fri, 18 Dec 2026 14:11:59 +0000
-Message-ID: <20261218141159.123734-21-denis.benato@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218141159.123734-1-denis.benato@linux.dev>
-References: <20261218141159.123734-1-denis.benato@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=vortex2d.net header.i=@vortex2d.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=s6Z4/RjC;
+	dkim=pass header.d=vortex2d.net header.i=@vortex2d.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=72Y4pBdf
+ARC-Seal: i=1; a=rsa-sha256; t=1797605698; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=DrydpsHUxxvD71TOn3+I8YHkzi16KyJf+77SbWIqgmErLr1MMevRexvZ4IjSdxEh0i
+    xXfwUPTrrpf+dikEp80Vp/r4SIVvFxxs3npMK4BDWaFqoTRig1mwu+bjA2/XrakUlE2U
+    ARFfpc4DwlBlaND+HI3z2H18e7AwFqtIAU3es2l4o4Uzau6wstc86c+crgWxQCo0uJxD
+    xh6iYLkH3FGao2kNqZhd48TDz/ddnOZpSN9L5YzKNVAALLycmi5Y9aBVfRrqm7877axD
+    wIX+GkQpWMZUw2+/nv5NiEuStBV7Q5i0rq5/SWubhYHX9QOBNhoaiZbdTxpGDd4KzndS
+    uKiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797605698;
+    s=strato-dkim-0002; d=strato.com;
+    h=In-Reply-To:From:Subject:References:Cc:To:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=j36GLU2vFxN9OQ+zyZvQGOc8FTbXiCYAdcywfKHbblk=;
+    b=QOvLD1cQ0tBLT9HtvU1DYWxTmlB9rUu2OYVs+soiyKZ3ZYY7canJoumysAn64wShLV
+    QpRTXcg+ZL2LPhRkBJzHtTFarhgochucYdVkRCfkP1Lk3oo2JuUaG6WCua9Z9VU1TFsh
+    ooLcR1E7VvpxBImDNGsYhFc3qoYE+sj+qEP9w8jK9RWy6osX/747cjiQOY2rJCO441/B
+    XGRhHZ4QSM/Yh7GOOk9V64KYH6mtQCxv9N9cgWx/DoFcF4cl2jScH7BxvZpCiV5xd7Bs
+    BJG26plS+liNbqV8gk3hGurLywDg0Gp3hhG7L0aGO5v2181TmBSyg6r+DuBYgpTaSAUK
+    Lx3Q==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797605698;
+    s=strato-dkim-0002; d=vortex2d.net;
+    h=In-Reply-To:From:Subject:References:Cc:To:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=j36GLU2vFxN9OQ+zyZvQGOc8FTbXiCYAdcywfKHbblk=;
+    b=s6Z4/RjC6GFCXNtLKGpOgb181AvpiebsSM2d+JBs9q/MC7yy52zFLAMtoXALgjNhNp
+    tswwBgiKIF5I56v9XBwRo7f5QWq2wFRwDSHodo7fAqmJNiRhXm3SoaKSm9nPwgPNvWV3
+    c5jqlFU8i94ojj9F7mmr+6h6BKFVJwRo/Eizg5nRqFOoi6/vpaOPs2yTVm36rjWwPB/g
+    GwUqNVq3V/GygFtTCb/PIhrwUvrOher9lpXiiCvDwYi3cmofFXXhcAfO4ViuXVMc8y1Y
+    7qQmsAAU8c2fs4ZE9MJsaYyUyRqlv8bNwuacWPuSFY4FnQWS4qnntAFTjDG/Sfg/TvY5
+    t3gA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797605698;
+    s=strato-dkim-0003; d=vortex2d.net;
+    h=In-Reply-To:From:Subject:References:Cc:To:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=j36GLU2vFxN9OQ+zyZvQGOc8FTbXiCYAdcywfKHbblk=;
+    b=72Y4pBdfqJ6hlLFD0l/Ny17KoUQ8HuypQpm3jQ4wtUCXEbHNhbsTZ5lyHtQ8tmpplE
+    G3tYjXj8lhdaQBxQM/Cg==
+X-RZG-AUTH: ":KCIAfEW8afYfW22Wbx5CTDge+cEQ0plyV0FK1n4HUbQb+vMND0T1zpfAPCyYwzLn9YOYU+U="
+Received: from [10.0.0.2]
+    by smtp.strato.de (RZmta 55.6.3 DYNA|AUTH)
+    with ESMTPSA id kb373b2BIEsvtGR
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Fri, 18 Dec 2026 15:54:57 +0100 (CET)
+Message-ID: <b1a0be4d-5c20-4eb0-845f-95c897edb102@vortex2d.net>
+Date: Fri, 18 Dec 2026 15:54:57 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,37 +95,43 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+To: devnull+frederic.aime.gmail.com@kernel.org
+Cc: corentin.chary@gmail.com, denis.benato@linux.dev,
+ frederic.aime@gmail.com, hansg@kernel.org, ilpo.jarvinen@linux.intel.com,
+ linux-kernel@vger.kernel.org, luke@ljones.dev,
+ platform-driver-x86@vger.kernel.org
+References: <20261123-proart-thermal-policy-v1-1-396374f9e1d8@gmail.com>
+Subject: Re: [PATCH] platform/asus: asus-wmi: Detect Vivobook thermal policy
+ without presence bit
+From: David Dietrich <d.dietrich@vortex2d.net>
+Content-Language: en-US
+In-Reply-To: <20261123-proart-thermal-policy-v1-1-396374f9e1d8@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-I already maintain the ASUS drivers in platform/x86, know these
-devices well, have contributed in reviewing and bugfixing and have a
-lot more work pending so I volunteer on helping making this driver
-better: give hid-asus.c and its sysfs ABI file a dedicated entry
-and list me as its maintainer.
+Hi Frédéric,
 
-Signed-off-by: Denis Benato <denis.benato@linux.dev>
----
- MAINTAINERS | 7 +++++++
- 1 file changed, 7 insertions(+)
+I independently encountered the same firmware issue on my ASUS ZenBook 
+Pro Duo UX582LR (BIOS UX582LR.305).
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 08f70fe7acaa..e7535258a60e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4329,6 +4329,13 @@ L:	linux-hwmon@vger.kernel.org
- S:	Maintained
- F:	drivers/hwmon/asus-ec-sensors.c
- 
-+ASUS HID DRIVER
-+M:	Denis Benato <denis.benato@linux.dev>
-+L:	linux-input@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/ABI/testing/sysfs-driver-hid-asus
-+F:	drivers/hid/hid-asus.c
-+
- ASUS NOTEBOOKS AND EEEPC ACPI/WMI EXTRAS DRIVERS
- M:	Corentin Chary <corentin.chary@gmail.com>
- M:	Luke D. Jones <luke@ljones.dev>
--- 
-2.47.3
+The DSTS response for device 0x00110019 is 0x00060000 in balanced mode, 
+with the USER and BIOS bits set but the PRESENCE bit missing.
+
+I tested your patch on Linux 6.18.68 (Gentoo), backported without 
+functional changes.
+
+The patch successfully registers all three platform profiles. Switching 
+between balanced and performance through KDE Plasma works correctly, and 
+the fans dynamically adjust their speed.
+
+This confirms that the issue also affects the UX582LR and is not limited 
+to the H7604JV.
+
+Tested-by: David Dietrich <d.dietrich@vortex2d.net> 
+<mailto:d.dietrich@vortex2d.net>
+
+Best regards,
+David Dietrich
+
 
