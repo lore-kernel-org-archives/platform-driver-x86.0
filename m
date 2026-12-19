@@ -1,77 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638960;
-	b=iM/b7HArVSjbY+Es9f8dIvRctif89KOjB3WlSbG0DO0TU3X7t6Zzh8U/5kosa2qtMOQK
-	 V4g4EoexRV8AEnoOex3UJ8MGiMHjN8CrwkRR0Y0x/GiDMe4sqcCzzgGF03Fp6egK9xffW
-	 p47Z4bMfVb0dA7zlZgRoVnArZU371AiLQr109SgycAJagp4kWA9hasYR33IDdRLsQgtXm
-	 mkR8v0BOoIsRyHBIfXsmAUr8bb9s9E5nMMavA+KiG6y1Aqd3kmvlRHY2Oqwf9gprs6wqc
-	 MmU+RMpeckfhEnncrIm5nIQCcrOcQhPKg/jfmUTsDwOwiCGow88w7K52FXwsXWXO2PQ==
+	t=1797638972;
+	b=Ex80OAgg4Ya+X8Ba05nQGZPfYQhcjOA8MXh5nT94Vr1f05mZ1QdqZA2ZouXcAYWmPSD7
+	 Yg1wk1gbia99Hnfx4X/HaiVcNSSSPikRVzy5p5n5DqNc85stdxF13xpiAUHTo/mCHNSrg
+	 izpuNBLxrLAjkWahW7ZEE/DU56wfjE2uWQ68DoCQfqVH7p33Ae937cQLpzlGhSXxZ5ZL4
+	 Wt7e8tqIvHsocRwJOwqCyze+8ynnD65eKBQ0JO6WcVtZFSGKZd1Svo3wAoCnwqvphvnQL
+	 nvSgiO0mSVTE8wv9AMmeAxGlp38r4dY21LY2rJ6b4W8FG+BP+KLhmfBNey5v60789QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797638972;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=pY1MBK0YtAsHK7Fdw7g61YPgThu/1Gjm/13tmEVY6jc=;
-	b=T4wiOczcK7Oqv+HB6NtajIhuAo4HUHmq54KaIkFYU0FNKab794+govXd6oayPCv6hlQE
-	 3ZpCtf5VDD2EHr7QlsJUFkVbkMYh5G125oDRClsAFyNfPt9AI96gFaHUQIp57I6hOVwad
-	 e4w9S1WHuBZkqRS/AuiS8c5jlNQYshKBZuHoeXIS1+aouS8elGE16fAw4mVPj11oaIhzQ
-	 gjFkv0G+vntKBFaU/ocipCMxApo8oWPpNjjxw2yrRsDbn8jY2E933MvyglQbuparak3f1
-	 GiTcEry73bI7JPJv1N9cni+d2cAG0sTrvDp+lXjQKKC8ce/aeR6L5nN4Ve32aqwmUTA==
+	bh=50r6D37A9JA854TKv3jhCPFY8Z3c7dTzSV5HpIk63dw=;
+	b=pr3WDFRwccZ9NjLMIa59jzVi6jjxW/N/nRRBXGpXj7OeIVmApwA3OLc41POjPPqyBjpM
+	 Jc3+kyQRcJFlOimIPYDZoawNxVWcw5gljkSTpvbYWTC+ogspLNF5gvbm5ulkP7DkZPNNR
+	 mE0WNby7ESGsFB97nUEgX0m+cjxeD4/R6zhv4xwTJeMCbczSc9710GlupkMt40GTjAwbZ
+	 541OAaCwIyfWvy5wq/j55yi5GKFtsHRrs0FJmJUrQ3FFHw36K2e3WZY+Bs0nsCq+b18O4
+	 aJHdWhV1YNkFnbbm3Aj1gEyT6dShmORYimA7f1/PW1bTFFPG1w9ZpL3EauNyzkSxJ9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bsg7sYxq;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Sea/NioQ";
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE7E7606A32E;
-	Sat, 19 Dec 2026 00:09:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE7E7606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D990606A334;
+	Sat, 19 Dec 2026 00:09:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D990606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bsg7sYxq
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sea/NioQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797638960; x=1829174960;
+  t=1797638972; x=1829174972;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=pY1MBK0YtAsHK7Fdw7g61YPgThu/1Gjm/13tmEVY6jc=;
-  b=bsg7sYxqXz7QH+WFYIoA6EjGXY2JDkkzjec7TATQI6T+jPiidWQf5Prb
-   UpVeIZEjAn1kXywRy0oJZRqINvrHWtToTFUAA5drDD/lOQOHdvzRyd6rl
-   CLjW98xqwDUqnQrKQcNG+uPecPAu4cxR0C6x1lZGQIG9/u3FPFQTBYskq
-   Q00zrNFIItZR7JNPVJV/nX62184LPOIHcxV3A2VAj9haLo01az38wo+25
-   B+qTpDRXxGt7e/6dICDr0mPHPHttHM7rlGU9D+YMivqvVidE420HtFidL
-   ZkJeUfZJ96ONRxQsTBQjvUijhQHQO7KRhoUdpnKWw38xHN217cSD3NRTc
+  bh=50r6D37A9JA854TKv3jhCPFY8Z3c7dTzSV5HpIk63dw=;
+  b=Sea/NioQ92x4xrl2ujkBQYTOdg+1V8MtPX4/69JQHCW2PaNuJ8SDb2wB
+   jO8pimqFgHsEbce363dpmFW5uYk5f4LxXfljRhMjVcycA7NZRzRXYylZh
+   NWHCmceKshe0zh6DnTZzvUO26pqDuf7g7IL1PnWa8GYEw1PB/eGumlKNh
+   SmZ/vAFzzum1126AfiF9kYH6Kw5teGDZn9WtnZazKr240dtw8V177Tt+y
+   nGzVf0BeBbrtgvMLxt1WwWbkaNZAXJVubUQnYz75dcH7d0ZEDVHx51aN5
+   AkZrD8rl5SFnRWHdrBeloH2NaoEu8BzXA5JWpuI+IRjJFSQO8jDY9zK3f
    Q==;
-X-CSE-ConnectionGUID: vHlEY4p/QaysRuylPpzNdg==
-X-CSE-MsgGUID: 66c55wHZQGOcfKZIQWa/CQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6817751"
+X-CSE-ConnectionGUID: K3bYO9qkSGSD51RnzVEUFQ==
+X-CSE-MsgGUID: BPNR3LFvRAyt9Ue5tPIkDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6817767"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6817751"
+   d="scan'208";a="6817767"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:09:20 -0800
-X-CSE-ConnectionGUID: WWTsLFl5SlGcTl6zWIs06A==
-X-CSE-MsgGUID: liqp+mcYQbC/mYIvyhBMqw==
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:09:32 -0800
+X-CSE-ConnectionGUID: 12GPED5xSjeg7jyt8Vy7xw==
+X-CSE-MsgGUID: 7XdqYmPUSpSqNoB1tBuBHA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18194292"
+   d="scan'208";a="18194427"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.243])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:09:17 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:09:25 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: platform-driver-x86@vger.kernel.org, 
- Javier <javier.devega.ruiz@gmail.com>
-Cc: Nikita Kravets <teackot@gmail.com>, Hans de Goede <hansg@kernel.org>, 
+To: Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D . Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
+ Hans de Goede <hansg@kernel.org>, Nikita Ivannikov <www.nextry@gmail.com>
+Cc: Chipang Kao <chipang_kao@asus.com>, platform-driver-x86@vger.kernel.org, 
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261203110658.1673720-1-javier.devega.ruiz@gmail.com>
-References: <20261203110658.1673720-1-javier.devega.ruiz@gmail.com>
-Subject: Re: [PATCH] platform/x86: msi-ec: Add MSI Pulse GL76 11UEK EC
- firmware
-Message-Id: <179763895253.7007.796278871156230859.b4-ty@b4>
-Date: Sat, 19 Dec 2026 02:09:12 +0200
+In-Reply-To: <20261125215431.120307-1-www.nextry@gmail.com>
+References: <20261125215431.120307-1-www.nextry@gmail.com>
+Subject: Re: [PATCH 0/2] platform/asus: asus-armoury: GA403GM power limits
+ and a MAINTAINERS fix
+Message-Id: <179763895969.7007.6213399489015986065.b4-ty@b4>
+Date: Sat, 19 Dec 2026 02:09:19 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -85,17 +86,16 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Thu, 03 Dec 2026 12:06:58 +0100, Javier wrote:
+On Thu, 26 Nov 2026 00:54:29 +0300, Nikita Ivannikov wrote:
 
-> Add the firmware string '17L1EMS1.103' to the ALLOWED_FW_13 array.
+> This series adds power limits for the ASUS ROG Zephyrus G14 (2026)
+> GA403GM and fixes a MAINTAINERS gap left by the move of the ASUS
+> drivers to drivers/platform/asus/, which I noticed while preparing
+> patch 1: get_maintainer.pl returned only linux-kernel@vger.kernel.org
+> for a change to asus-armoury.h.
 > 
-> The MSI Pulse GL76 11UEK uses the same MS-17L1 board as the Katana
-> GF76 11UEK, whose 17L1EMS1.107 firmware is already handled by CONF13.
-> An EC dump of 17L1EMS1.103 matches the CONF13 layout: charge control
-> at 0xd7 (0x80 while unset), shift mode at 0xd2 (0xc1, comfort), fan
-> mode at 0xd4 (0x0d, auto), keyboard backlight state at 0xd3 (0x83) and
-> CPU temperature at 0x68. The out-of-tree msi-ec driver already handles
-> this firmware with the same layout.
+> The two patches are independent. Patch 1 was tested on my GA403GM as
+> described in its changelog.
 > 
 > [...]
 
@@ -110,8 +110,10 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/1] platform/x86: msi-ec: Add MSI Pulse GL76 11UEK EC firmware
-      commit: da0063ae5db277d77efc2aa3a43061b287d2c8f7
+[1/2] platform/asus: asus-armoury: add power limits quirk for GA403GM
+      commit: f161cd961a464cbbf2e19b9195401d10956e9123
+[2/2] MAINTAINERS: cover all files in drivers/platform/asus/
+      commit: 83dceb390fb55d2d28d17dd27f0cc566c0fbe4a9
 
 --
  i.
