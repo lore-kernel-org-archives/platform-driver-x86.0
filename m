@@ -1,91 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797702030;
-	b=PKvlWalWKvbfwwjvWQ5w/3DMAbuCjGbXPzRTP3/CVMwjOzDZmm0qJq49pNG0r5hQU0mZ
-	 IHQlkXR/W2176HObQZOVJUyfnKJsFUZMlNMQ2OWujyUude/dkRsPxGk5q82fdBgXJF88m
-	 ajo/JgWwOJNcaPOL7C7XTiLOqdM7SpkeOqvaBAIHEvLiMqgbGK+HyDcsKYFZixPwFtW19
-	 ZgXKO8JbKDz1utWvcFwTgG35eMrL5Du9V5jdi3aLyPHagD6QZp/1nmAysZdEGzySxyycF
-	 gpgQFuvcd+a+WiUMB5te3au1wD5emrM6CrYn7V5f6uVY0rdiTVSNT3+u4s61jcbNepQ==
+	t=1797702031;
+	b=elvTybgfpjMlWwbcJV/yJ2R9fRpfWSEAL9XkTtYhuwKPM11uuSqr8ZeE6za8pdwTFAma
+	 jfxYbiVXwHoQ518oNFR1Tvw6ZYlKx2H2AOtHLSOPCdzfAboP4lwjMo+udwYD+phte8Otp
+	 asc15o6Cl9jB39vXupH7lPKdNHEyFc146729asDjFXf/zlgwJ431MtfrwL7yVrHIsi4ve
+	 XBCcKwjLNXzgkOivWsZf/VHCQ8D/CXWVyiSRHyWP+S/tFX1+YM/17r6yRw36sfGSV7rk2
+	 ggF82gmJ+GtYnZSzLn33TFQmCHakUjz5D8faLWHXWV78Ze/0K3lXcCSTZ82zB1FnmjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797702030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702031;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=1rJb2B+1T5rDbjrsIr8NMLE5DaeCZ9I5aRAIU/bkjUQ=;
-	b=S0JYUhHiVRbm1hpCPeeFu4aDpeVn4p91SXxgJSsvMIe4NyMVsyUtE97T+YX7i+IARee5
-	 Hl6Edaq2cuCNlK8pRBY9j7fmpmQRAI1WCW4LlOqHL7AQhgpiIAaYODvcZzSjUTf3gT8A4
-	 tjBd3cstS+WNgih5BLixnk9Y8NeMezuP1NQ870yCDUSTHX+wQXMdD5MmaSsyaEQm1iXAp
-	 SO04UG7RK7VnI6pYCG28tbh8wt8/fEXmfjhwk4qNQ9yk/yeuoPcX67vz5XiYFLPgvQbJw
-	 mTZOLw6KC3sK8Dwzl6EH60C8Ew9E3LRGlTTpTMznfmHe8cCAFap6ZUq02bYb0xxwsig==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DPNcvVWss9YebWS8gtbEXFmuEBgJ9UTdwm74U0e5Svk=;
+	b=257Vif3B0auS7DfrRsYo8540abavXZ6VK2tIVPINTAoBXQ9U4bJX7CaecyjdXjxNk/GV
+	 rhDDbYPpc0pTs2RE+ICL41jAp/JLQujfXI4LA+qp/RQKNosmN8SmbPt6lMC+gBHj6KcEl
+	 WusawjGQfOzmAvfdsLg5mLE+CwjlM8Mp4KBRtpezyAn+j9sY69z1LPGMRl18r7vfaqzzv
+	 jwK+UE1vRHANSwadJ4jc3vjJs1s6u5ChnLt7+rutbkaPKbkwZQC0BTQfwO08qL9FGB4Sb
+	 qVgm9jG48kI1DZoALDh11mLtJ+ExNDUFOEEBt3+Xl/9+VgL+lTYyhEtSAXPYGEm05cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDCrm1e5;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjyd8CfE;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB06606A333
-	for <platform-driver-x86@vger.kernel.org>; Sat, 19 Dec 2026 17:40:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BB06606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213F9606A339
+	for <platform-driver-x86@vger.kernel.org>; Sat, 19 Dec 2026 17:40:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 213F9606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDCrm1e5
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ed488691d9so1162138f8f.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjyd8CfE
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ebf0a48c3aso1725866f8f.0
         for <platform-driver-x86@vger.kernel.org>; Sat, 19 Dec 2026 09:40:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797702029; x=1798306829; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1rJb2B+1T5rDbjrsIr8NMLE5DaeCZ9I5aRAIU/bkjUQ=;
-        b=IDCrm1e5OaqKdriW9KIbU9Yp1kOoXt3WRKgEqqj9FpO8A+Jir72LoWvSOgcKy+v+9u
-         6u5XD34oJo1p+YjX98XfgaXOeLllWurTzZsNMKJcY4UWVXOW5IvrtdbhkbMf9c911JGw
-         SqzOmsYWhEELBDAk+D0VTFC6SxmTdlKAwv50DmXowZcWHatOLgBAa4AbgkwTWPTw5NzY
-         g4stdcyFbCkg2fdNg1EKZA1fUgZDk/aXusatv7nSC103XGIqnc/wXYiKEgOxo+dVn+3T
-         AaXcocCDvIOdYwSdt0dEkNWl8ys/6G2KVcMeMwJaznaQ/qX2Rq96xujBj6toLPqaEUE1
-         RKEw==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DPNcvVWss9YebWS8gtbEXFmuEBgJ9UTdwm74U0e5Svk=;
+        b=Zjyd8CfEqLPSagmdg5y0oUkt5gLF/rX+wkX4CN52PaZ3HcbcJBom5RVPeSv8oec3e6
+         gC2Sk6KpDmeiE2Sy2zM7oqZ84K3DRpYOaS4iB16vrV+qRGeCu020qGglykeA9MqSLN/7
+         nt3s1Q63VzdMGfE1SI24g0r5YzEFpAOUyPGalpAISTnCvk/4JBj/YJLfNoPm8PCLnvrd
+         MHqRkXYZvy1GGMRuV8NRhiUogJ/rtqJh0ozyCAVI75fA9jM5DxD5fUaL9cdlhZyx6iZp
+         G3QbP+w+xmHF0aqLGvjMwvKBG38S46Tuv6mHC5w7BqKKEGIs8yTPlFrVq72o8fYVY4dE
+         h0fA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797702029; x=1798306829;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1rJb2B+1T5rDbjrsIr8NMLE5DaeCZ9I5aRAIU/bkjUQ=;
-        b=Pqu/EaEhHP6CJbtCM3A0lkVDtN3iphJdQzYwnuL+cIF5eCMyUjE8Ro8/RPEqwQAtFs
-         EMHXOG+hTO8lrG9/Q2AmoGN+aWCptoaNMX6TiVeW/0uHD0xCAzEUDWWo5kp+8QG5mPa/
-         hQzOQtqkOzHDWHizS5J64toCVoXECEsc9Rpa3lLw9Yj2QL/uM4ir7A/wdTRdfzYnqGls
-         ZGMzGCrOSxSRsCP4qqA3rrtIq/IQK+c1INEzlmnlKqtKoWayircYR4O7kxU549jEZzFM
-         GxhZFDdSJfPG3kixhfhwGlT1UASU1DevKtE1hYRJD+0iSkSY2XioTISVrsxeg15QpMye
-         /Tnw==
-X-Gm-Message-State: AB4q+uEbS+N2QmnT5sPwNfM7EL1svCf+5xJlfWrDQ5a93wwKxNpxyX8J
-	6N2J77jEJDiCpcM9QCYDTgkUSe9mwsQe0jp3wjffbFIQvPaLHgGUuRrdxIEjyQ+k9lE=
-X-Gm-Gg: AZFdTZc8cH+cQvb0FO3inisvsAziH+67jYnlFytC4HTtjKr/mgpb/mkEUtZJ+mKYfwm
-	Zi0zyFwEIpltTqt/jZ1EDU82WFEli/PYxvh3vJxUiaNhBklTRCHYc24jf0djsv2Goy9hnZ0iJCA
-	MKwYb68A0egkB4+SyrYdh3r7eWIxurfSqyWQqLZn7QSIrE94If9tbTQ6zmy+jQCuogN6tXenO1N
-	TsaBEcdafCKgSJxQBE2MSheTNdZnPsYyYlmiUxHDJv3Lkr1JFqxRe9Sg447QkMK77Q1GAArJjwH
-	MrdVwcTwXAG8g0Dn5tWuUdfAI8FPG/ZksD3CV3dLHvNmYeFFS2GnlKQ5wWsglOXc83CiouFytl0
-	9rtoWRnlDcTa7fwVG3rNgRV4Wk7yTdIOV3P31atNrttmWRZce6ddToAn/7dw7drCdaRYUA4N7pn
-	e841+9tLmX/SSd7PUAmSOT22v7+za7UKH5uFvT7oJH/xIbFVyTEo8HfSmkgmQ6yRj2ajpjh7ROX
-	mV5fBjldMOWjtUe3PSlmKzKc1/ITcnei9GcNb4T8wHB0CokaDjpHo43VMk8P3O1sSgQCMQ8QovN
-	RfW4gQo8PJthD150MlCTyR2bY1GKZ1hpKsbpwwgIZlzicIhAO55doNNRynnULCd/8rvo4L23PTt
-	AtsHGuXJoh1ejwNdPsoDpU17mIg8VwIVNQ8j1HXx0SUkUkXA=
-X-Received: by 2002:a05:6000:178a:b0:4e2:b959:d45 with SMTP id ffacd0b85a97d-4eee3c8d27amr4165760f8f.29.1797702028722;
-        Sat, 19 Dec 2026 09:40:28 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DPNcvVWss9YebWS8gtbEXFmuEBgJ9UTdwm74U0e5Svk=;
+        b=2R9r1ymia32dOV4vuHAVToVUlO4q5EQp9hdMSDsurQjyVYvvAcnfJ86l1cUnAPoeaI
+         gEWxUd5tAeU3S6ryH+HgTvrQbFPHaczz6IpFk17vKUKz/euh4Z1rkN8Rp5bzlBsG/EXy
+         bkbAoAIGjkienOInLCCyPGdamn5nTVkiUahzRK/vVklo4h/VNQj5S0Jc2CIu+9n050Uv
+         93As0BUUhYtIbIBUxKVAIJcQ4rBJNbOJfYHEjqxxt7VLNh4Ntm5NcSPkX2lzLTErxRaO
+         04opvOhGlcKx4yLKttaCKLyLbBAssAAd3T/HxKrPjzqgi65IHnX6XnNfIGMxRo10A0/x
+         FdzQ==
+X-Gm-Message-State: AB4q+uGf7E2Kcflet/G6M/epbN+u7qa6wRb2RKrLcGXa3RnnT+YBz1EY
+	bPJV8WXI4KD4bVykCBqpX8i0k+zKzBRiFK0s6fUUOHzD98Zr1R9S1Dw+
+X-Gm-Gg: AZFdTZeReVR5scJ0nmkt2C4MmjO905pn85/a+d4M2AjeMXuUShEoqFHColMUy4B3XqJ
+	zSbx4pvULFSTMGzoQcAlgEAtSMWUn0zl7cjHFKh/JYarIhOO1yuq/hxhlhUIqGlgYsfOJfLmRf2
+	KY+B/djbH9/nDiJqdLxhjLEb/Cu58P6linwd4nGt9BVc3qJ/bRe1JPsxECuWj6WtcJFr9PsWv9q
+	2AHfE5U6f5C8VVqcoQ4dXprY47GgGk3/1xn8xJxdtVg8IP3FnS9DwZDmhKdGCuO/9cZIBFTmnG1
+	Vg2FJxwJrmnz2sAAEStnoyeTTWuu7MdOGTT5Tl+UGGnCU83QKC7R6omq6AagKwprmTZCDkWsjjS
+	9zBw4PSIf+2/W3KF9vC7+v1RGfOHiEpr/geHcJB3GcWq3MSaLZksTWL996TVadmfNM/PjyjVRYW
+	YnFxDQCHmUH1Ru99VTwS8IDBrywix4AXKvwCT7PjheWnncL2jNSAZ+YM2KwmRr+DV5A1J5ZX+K0
+	038WxbWK0y9+jJkttDfkdiFQwxwzbWJ9m1fpcmrSD+cjCw8waOejoMQ6vRQLruk/IZOiEkmIa4Q
+	GDgVtK/zIMuDSG/3MDljLa75anRJumQWXsza11S8yv67QOO3D3TIFNnfYH78o30CrdEQlcr8EWm
+	UTi+1o6TXiq/Oc2BqQLVsja+/a5jb0TRV1Wtzt5hkYhE8g+w=
+X-Received: by 2002:a05:6000:40da:b0:4ed:5ab3:b04f with SMTP id ffacd0b85a97d-4eef7b792damr3543003f8f.56.1797702029376;
+        Sat, 19 Dec 2026 09:40:29 -0800 (PST)
 Received: from bazzite.cable.virginm.net (cpc158825-hari22-2-0-cust258.20-2.cable.virginm.net. [86.18.133.3])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eeeeffdd1dsm4610878f8f.54.2026.12.19.09.40.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:40:28 -0800 (PST)
+        Sat, 19 Dec 2026 09:40:29 -0800 (PST)
 From: David Melikidze <mezigore@gmail.com>
 To: Alex Hung <alexhung@gmail.com>,
 	Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 Cc: platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] platform/x86: intel-hid: Report 5-button array power button releases
-Date: Sat, 19 Dec 2026 17:40:23 +0000
-Message-ID: <20261219174024.240430-1-mezigore@gmail.com>
+Subject: [PATCH v2 2/2] platform/x86: intel-hid: Report power button taps on Acer Predator Atlas 8
+Date: Sat, 19 Dec 2026 17:40:24 +0000
+Message-ID: <20261219174024.240430-2-mezigore@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261219174024.240430-1-mezigore@gmail.com>
+References: <20261219174024.240430-1-mezigore@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -97,44 +101,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On platforms with the 5-button array, intel-hid reports KEY_POWER as a
-press immediately followed by a release when the firmware sends 0xCE,
-and ignores the 0xCF that the firmware sends when the button is let go.
-User space cannot tell how long the button was held, so a long press
-never happens: systemd-logind's HandlePowerKeyLongPress= does not
-trigger, and Steam's power button daemon, which asks Steam for its
-power menu when the button is held for a second, always sees a short
-press, so the system suspends instead.
+On the Acer Predator Atlas 8 the firmware sends no power button press
+(0xCE) when the button is only tapped, just the release (0xCF): five
+quick taps in a row gave five 0xCF and no 0xCE, and a tap while
+suspended gives a lone 0xCF too. Such a release is ignored, so a quick
+tap neither suspends nor wakes the system; the button has to be held
+for a moment instead.
 
-The firmware sends the release with the real timing. On an Acer
-Predator Atlas 8 (PA08-I51, BIOS V1.05) a kprobe on notify_handler()
-showed 0xCF 0.20 s and 1.17 s after 0xCE for two presses while awake,
-and 0.55 s and 1.94 s after it for two presses that woke the system
-from s2idle.
+On this machine, report a release that follows no press as a tap, a
+press immediately followed by a release, and wake the system on it in
+suspend-to-idle. The release of a press that began before the system
+suspended, or of the press that woke it, is not a tap, so the system
+does not wake up or suspend again on its own. On other platforms the
+key events and wakeups stay as they are.
 
-Report the power button as pressed on 0xCE and released on 0xCF, as
-the driver already does on platforms without the 5-button array. The
-other buttons of the array keep their automatic release. A key still
-pressed when the system suspends is released by the input core, 0xCE
-in wakeup mode still only wakes the system, and 0xCF in wakeup mode is
-still ignored.
+A release lost while the notifications were off (S3, hibernation) would
+leave a press pending after resume and swallow the next tap, so forget
+the pending press and wake on resume from such a suspend. A new press
+in wakeup mode ends an older one.
 
-The firmware's release (0xCF) is dropped in wakeup mode, which is set
-while the system prepares to suspend, and the input core releases the
-keys only when the input device suspends. If the suspend is aborted in
-between, or the press comes in after the freeze of a hibernation,
-nothing would release the key, so release it in the complete callback,
-which also runs on resume and thaw.
-
-Tested on the Atlas 8 with 7.3.9, which has the same notify_handler(),
-in Steam's Game Mode together with the next patch: a 1.73 s hold opened
-Steam's power menu, the presses that woke the system reported no key
-event, and after seven suspend/resume cycles, three of them RTC wakes,
-no key was left pressed on the 5 button array, the HID events device or
-the ACPI power button (EVIOCGKEY). An earlier version of this patch
-alone, on 7.3.8: presses of 0.21 s to 0.51 s suspended the system when
-the button was let go, and taps so short that the firmware sent only
-0xCF reported nothing, as before.
+Tested on the Atlas 8 with 7.3.9 in Steam's Game Mode: a quick tap
+suspended the system, and one quick tap woke it after 12 s, 28 s,
+24 min and 2 h 20 min of sleep, after which it stayed awake each time;
+a 1.73 s hold still opened Steam's power menu. An earlier version on
+7.3.8: three quick taps each suspended the system and three quick taps
+each woke it, a 0.12 s press suspended the system when the button was
+let go, and touching the fingerprint reader in the power button without
+pressing it sent no event.
 
 This patch was prepared with an LLM coding assistant (opencode with
 Claude Opus 5.5 and Claude Sonnet 5.5); I reviewed it and tested it on
@@ -143,77 +136,145 @@ the device.
 Signed-off-by: David Melikidze <mezigore@gmail.com>
 ---
 Changes in v2:
-- Release KEY_POWER in intel_hid_pm_complete(), which runs on resume,
-  thaw and when a suspend is aborted. A release (0xCF) that arrives in
-  wakeup mode is dropped, so a suspend aborted after intel_hid_pm_prepare(),
-  or a press after the freeze of a hibernation, left the key pressed.
-  (Sashiko, whose review was not mailed to the list:
-  https://sashiko.dev/#/patchset/20261216184633.81278-1-mezigore@gmail.com)
-- Not changed: Sashiko notes that the ACPI notifications are queued on an
-  unordered workqueue, so 0xCF could in theory be handled before 0xCE.
-  The firmware sends them as the button goes down and up, at least 0.12 s
-  apart in my tests (the shortest press I measured), and nothing in this
-  driver orders other notifications either. I did not add handling for it;
-  tell me if you would rather have it.
+- A press (0xCE) in wakeup mode also ends a pending press, so the
+  release of the waking press is not mistaken for a tap after a missed
+  release. (Sashiko)
+- Forget the pending press and wake when the system resumes from a
+  suspend that turned the notifications off (S3, hibernation): a release
+  sent meanwhile is lost, and the next tap would have been swallowed.
+  (Sashiko)
+- A power button stuck pressed after an aborted suspend is released by
+  1/2 now. (Sashiko)
+- Not changed: the out-of-order notification case Sashiko describes, see
+  1/2.
 
-v1: https://lore.kernel.org/r/20261216184633.81278-1-mezigore@gmail.com
+v1: https://lore.kernel.org/r/20261216184633.81278-2-mezigore@gmail.com
 
-Steam's power button daemon is steamos-powerbuttond
-(https://gitlab.steamos.cloud/holo/powerbuttond). On a KEY_POWER press it
-starts a 1 s timer: a release before the timer fires is a short press
-(suspend), otherwise it is a long press (power menu). Its first version read
-only the i8042 keyboard (platform-i8042-serio-0-event-kbd), which is where
-the Steam Deck reports its power button.
+Only the Atlas 8 is listed, as it is the only machine I could test.
 
-The other 5-button array keys are left as they are.
-
- drivers/platform/x86/intel/hid.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ drivers/platform/x86/intel/hid.c | 70 +++++++++++++++++++++++++++++---
+ 1 file changed, 65 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/platform/x86/intel/hid.c b/drivers/platform/x86/intel/hid.c
-index b487739129..7e0b507394 100644
+index 7e0b507394..fb7e3da0da 100644
 --- a/drivers/platform/x86/intel/hid.c
 +++ b/drivers/platform/x86/intel/hid.c
-@@ -448,7 +448,20 @@ static void intel_hid_pm_complete(struct device *device)
+@@ -175,6 +175,21 @@ static const struct dmi_system_id button_array_table[] = {
+ 	{ }
+ };
+ 
++/*
++ * On these platforms the firmware sends no power button press (0xCE) for a
++ * short tap, only the release (0xCF).
++ */
++static const struct dmi_system_id power_button_tap_table[] = {
++	{
++		.ident = "Acer Predator Atlas 8",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Predator PA08-I51"),
++		},
++	},
++	{ }
++};
++
+ /*
+  * Some convertible use the intel-hid ACPI interface to report SW_TABLET_MODE,
+  * these need to be compared via a DMI based authorization list because some
+@@ -257,6 +272,9 @@ struct intel_hid_priv {
+ 	struct input_dev *array;
+ 	struct input_dev *switches;
+ 	bool wakeup_mode;
++	bool power_tap;
++	bool power_down;
++	bool power_woke;
+ };
+ 
+ #define HID_EVENT_FILTER_UUID	"eeec56b3-4442-408f-a792-4edd4d758054"
+@@ -484,10 +502,19 @@ static int intel_hid_pl_freeze_handler(struct device *device)
+ 
+ static int intel_hid_pl_resume_handler(struct device *device)
  {
- 	struct intel_hid_priv *priv = dev_get_drvdata(device);
++	struct intel_hid_priv *priv = dev_get_drvdata(device);
++
+ 	intel_hid_pm_complete(device);
  
-+	guard(mutex)(&priv->mutex);
+-	if (!pm_suspend_no_platform())
++	if (!pm_suspend_no_platform()) {
++		/* Releases sent while the notifications were off were lost */
++		scoped_guard(mutex, &priv->mutex) {
++			priv->power_down = false;
++			priv->power_woke = false;
++		}
 +
- 	priv->wakeup_mode = false;
-+
-+	/*
-+	 * The release of the power button (0xCF) is dropped in wakeup mode, and
-+	 * the input core releases the keys only when the input device
-+	 * suspends. Release the key here, so that it does not stay pressed
-+	 * when the system did not suspend after all.
-+	 */
-+	if (priv->array) {
-+		input_report_key(priv->array, KEY_POWER, 0);
-+		input_sync(priv->array);
+ 		intel_hid_set_enable(device, true);
 +	}
- }
  
- static int intel_hid_pl_suspend_handler(struct device *device)
-@@ -668,6 +681,18 @@ static void notify_handler(acpi_handle handle, u32 event, void *context)
- 	if (report_tablet_mode_event(priv->switches, event))
- 		return;
+ 	intel_button_array_enable(device, true);
+ 	return 0;
+@@ -623,8 +650,23 @@ static void notify_handler(acpi_handle handle, u32 event, void *context)
+ 		 * send notifies with the power button event code to this
+ 		 * device object on power button actions while suspended.
+ 		 */
+-		if (event == 0xce)
++		if (event == 0xce) {
++			/* A new press; its release (0xCF) is not a tap */
++			priv->power_down = false;
++			priv->power_woke = true;
+ 			goto wakeup;
++		}
++
++		if (event == 0xcf) {
++			/* A tap too short for the firmware to send 0xCE */
++			bool tap = priv->power_tap && !priv->power_down &&
++				   !priv->power_woke;
++
++			priv->power_down = false;
++			priv->power_woke = false;
++			if (tap)
++				goto wakeup;
++		}
  
-+	/*
-+	 * The firmware sends the power button release (0xCF) when the button
-+	 * is let go. Report it, instead of releasing the key right after the
-+	 * press (0xCE), so that user space can tell a long press from a short
-+	 * one.
-+	 */
-+	if (priv->array && (event == 0xce || event == 0xcf)) {
-+		sparse_keymap_report_event(priv->array, 0xce, event == 0xce,
-+					   false);
+ 		/*
+ 		 * Some devices send (duplicate) tablet-mode events when moved
+@@ -687,9 +729,24 @@ static void notify_handler(acpi_handle handle, u32 event, void *context)
+ 	 * press (0xCE), so that user space can tell a long press from a short
+ 	 * one.
+ 	 */
+-	if (priv->array && (event == 0xce || event == 0xcf)) {
+-		sparse_keymap_report_event(priv->array, 0xce, event == 0xce,
+-					   false);
++	if (priv->array && event == 0xce) {
++		priv->power_down = true;
++		priv->power_woke = false;
++		sparse_keymap_report_event(priv->array, 0xce, 1, false);
 +		return;
 +	}
 +
- 	/* 0xC0 is for HID events, other values are for 5 button array */
- 	if (event != 0xc0) {
- 		if (!priv->array ||
++	if (priv->array && event == 0xcf) {
++		if (priv->power_down) {
++			priv->power_down = false;
++			sparse_keymap_report_event(priv->array, 0xce, 0, false);
++		} else if (priv->power_woke) {
++			/* The release of the press that woke the system */
++			priv->power_woke = false;
++		} else if (priv->power_tap) {
++			/* A tap too short for the firmware to send 0xCE */
++			sparse_keymap_report_event(priv->array, 0xce, 1, true);
++		}
+ 		return;
+ 	}
+ 
+@@ -798,6 +855,9 @@ static int intel_hid_probe(struct platform_device *device)
+ 			pr_err("Failed to setup Intel 5 button array hotkeys\n");
+ 	}
+ 
++	priv->power_tap = priv->array &&
++			  dmi_check_system(power_button_tap_table);
++
+ 	/* Setup switches for devices that we know VGBS return correctly */
+ 	if (enable_sw_tablet_mode == TABLET_SW_AT_PROBE) {
+ 		dev_info(&device->dev, "platform supports switches\n");
 -- 
 2.56.1
 
