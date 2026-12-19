@@ -1,100 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797687431;
-	b=rjk+oF8hHJ3Dn6iYXhlDXOON/+crdhjGRIg4zcozO/5t5/FII0txZ6XDSCn61fjPiNw7
-	 OesyyEmKD1wN6bMZplWIoW8bNLwnr3oDxG+BFUtPVFF/EbVw9JXV5mqYJZdc+67317UrA
-	 XgYJ8coAtnyaXobv4ClssrDelTDLtcfc2+DCtCi+Ikjwugfk4cCSV0IYouVA1Y8lTSdt+
-	 lSrQ4AFpZi9Ld53i0iEDIoVHFB9zPS2TQ1ciD+6knxUWGN4OY2RzZNcxudMx40luPLCad
-	 O16EbwYSbJ+04QN7LITKgxfmLHVW4Fw2qeSQ3Ez1rMIAtyj26VhL45aebQpqox6aUIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687431;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797702030;
+	b=PKvlWalWKvbfwwjvWQ5w/3DMAbuCjGbXPzRTP3/CVMwjOzDZmm0qJq49pNG0r5hQU0mZ
+	 IHQlkXR/W2176HObQZOVJUyfnKJsFUZMlNMQ2OWujyUude/dkRsPxGk5q82fdBgXJF88m
+	 ajo/JgWwOJNcaPOL7C7XTiLOqdM7SpkeOqvaBAIHEvLiMqgbGK+HyDcsKYFZixPwFtW19
+	 ZgXKO8JbKDz1utWvcFwTgG35eMrL5Du9V5jdi3aLyPHagD6QZp/1nmAysZdEGzySxyycF
+	 gpgQFuvcd+a+WiUMB5te3au1wD5emrM6CrYn7V5f6uVY0rdiTVSNT3+u4s61jcbNepQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702030;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=4jZPSuYAJZ3l8W4XCjI/owubCnxqLVY1ETg8nb6QVRk=;
-	b=frO6ITx2paw1zL3JNH/gnSoYo5W1Y+IqE2rqXts8vAoQxcNb6i2nCaE/wJjaoedfrqE7
-	 z/J+BeyGhDmGtcMZ0Qb5mU024txqfD+m91J1YFC3y+qp3lJ/iJVQxHzs+VWQ9PO85gyca
-	 8TWXRCFAM8VwHbS426zAujXlVKn4ZQGi3Ont0iKb/i5Dxu2Zaji1D/BWUTWxxu/abqH6b
-	 56xwBn8LjTdOX9/G/pFqWWGNYUKPTpbaK6qy+tpmZ5WsG0dtuWdTfmMNmhKbXVCITWCtU
-	 MqmCir2leTGjKQ4tkAtffL3E2loVjysIq/6ufyohe9RIzNdEdrL+dTSrTGcS8Z7eASw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1rJb2B+1T5rDbjrsIr8NMLE5DaeCZ9I5aRAIU/bkjUQ=;
+	b=S0JYUhHiVRbm1hpCPeeFu4aDpeVn4p91SXxgJSsvMIe4NyMVsyUtE97T+YX7i+IARee5
+	 Hl6Edaq2cuCNlK8pRBY9j7fmpmQRAI1WCW4LlOqHL7AQhgpiIAaYODvcZzSjUTf3gT8A4
+	 tjBd3cstS+WNgih5BLixnk9Y8NeMezuP1NQ870yCDUSTHX+wQXMdD5MmaSsyaEQm1iXAp
+	 SO04UG7RK7VnI6pYCG28tbh8wt8/fEXmfjhwk4qNQ9yk/yeuoPcX67vz5XiYFLPgvQbJw
+	 mTZOLw6KC3sK8Dwzl6EH60C8Ew9E3LRGlTTpTMznfmHe8cCAFap6ZUq02bYb0xxwsig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sg0s0g8Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDCrm1e5;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB866606A332
-	for <platform-driver-x86@vger.kernel.org>; Sat, 19 Dec 2026 13:37:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB866606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB06606A333
+	for <platform-driver-x86@vger.kernel.org>; Sat, 19 Dec 2026 17:40:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BB06606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sg0s0g8Y
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67db23d8892so2413578d50.2
-        for <platform-driver-x86@vger.kernel.org>; Sat, 19 Dec 2026 05:37:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797687430; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ci1kWM55mblZLKNviTha/GKeqCKQD5WYxSfcbS6BZuTfTf9qSKHwWqE/GFEeg02I/L
-         FuRQhA8qd7maYLueMgBgkvsI9Cwp2hgkGR8IFIl/CgUamYyA8CRwU8HvU8GttZ8Zt3c3
-         7mH/asKAHv6baNDdw/CpaTgvomExM0RpYgn0zghwUq3gv5tb0nyh5xXZtgTRUeekpMzl
-         gxltL/5ffM9+/5JhDog05ric4SM+DIoSP+M/HoJ8bNQj984IGg1gfN8qiB9tU7kS3rp5
-         M2qqBznrhubT1ZVkbTSmcXfi6FzIlr4FoMx+yp/tbyJGEIFLAg9UQ4TRhNb76arcqtxN
-         DRWQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=4jZPSuYAJZ3l8W4XCjI/owubCnxqLVY1ETg8nb6QVRk=;
-        fh=AnExOQzr9T4lumQJiuiHab6UsNms6Pw0sOrFzu5iKvI=;
-        b=r9iHb3rlFTm1TiCQsRCZEa75Rvg2ZxfZJrSGlcH6ZKc9AQI7O/yKMxI3UxqNrpWC87
-         5K7kJdWeYTzq+VpGbTQGxfgFMQFOFd6OXfWN26oTo7tP4yIdzMN0LhPTi35S6R0NmkcG
-         qgha/+F3Nkux3iyVLfo010VwFqteNvuj0bXpDLiDKUxuKHcQfPP1fe8PWnEX41H1I8f1
-         YDDJdrTYFfzYPKCCA9oAcHvmbSk3E/51MZkig1iI/uI8WU0Dcpigs5+4oM+pPD8h75y9
-         tmUBx9F/TeAkSmwe1YAcvnp0SDgO895Vm2OOKUhsgYqGXWhvspOZbLdnnSqB/wrDR5Hc
-         wFqg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDCrm1e5
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ed488691d9so1162138f8f.1
+        for <platform-driver-x86@vger.kernel.org>; Sat, 19 Dec 2026 09:40:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797687430; x=1798292230; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4jZPSuYAJZ3l8W4XCjI/owubCnxqLVY1ETg8nb6QVRk=;
-        b=sg0s0g8Y4VVRJEWBqh4R/F6WNwa6xNLBlU+ZfjBKXVSIfDeTXEt9IOd+QLkUns3lfZ
-         afPoBgQpzT2RiI0JXtnzbFmCvrB7vtNxA2SCOe8X1+9blfATZ5oCPSKroKdDOgC8z+nO
-         sjnKKClvQwCLS/U1PUNZC+nUqDtsaBRfAd3ZSsOvG1CEw1AdWQPebW9l0/eSBmpQkVFc
-         N7FrWF3XJDrKzhbPhcWVBthMDejqqCtfqxV4lSaJKAAj0Ma11goKBVBTqqyZhGpVaACu
-         UoFHK8jnkvrIRT1sUp6piHjnuzDzPrEmxd6L/XhzJTnn6NHAqY1RPg+n1qb8gktrnlrV
-         KSlw==
+        d=gmail.com; s=20260707; t=1797702029; x=1798306829; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1rJb2B+1T5rDbjrsIr8NMLE5DaeCZ9I5aRAIU/bkjUQ=;
+        b=IDCrm1e5OaqKdriW9KIbU9Yp1kOoXt3WRKgEqqj9FpO8A+Jir72LoWvSOgcKy+v+9u
+         6u5XD34oJo1p+YjX98XfgaXOeLllWurTzZsNMKJcY4UWVXOW5IvrtdbhkbMf9c911JGw
+         SqzOmsYWhEELBDAk+D0VTFC6SxmTdlKAwv50DmXowZcWHatOLgBAa4AbgkwTWPTw5NzY
+         g4stdcyFbCkg2fdNg1EKZA1fUgZDk/aXusatv7nSC103XGIqnc/wXYiKEgOxo+dVn+3T
+         AaXcocCDvIOdYwSdt0dEkNWl8ys/6G2KVcMeMwJaznaQ/qX2Rq96xujBj6toLPqaEUE1
+         RKEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797687430; x=1798292230;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=4jZPSuYAJZ3l8W4XCjI/owubCnxqLVY1ETg8nb6QVRk=;
-        b=ZMxRteH4+p33NIOL5BYj5K+5eySnwjklyNwTG5d3xbo24A5YbXPbhiXaL8DFrl8PQC
-         bLQTXERtTeUR065gUPR0791I4CYarig40J6op+beWtUF+Xg9yI4WSNC3ApqdXWzD+6KT
-         WiVfTdLIua18HGtTDGPnsZ3ziC6EqSaEMlrpAV6wP5WgLKnEnTZ0Va+jOZBPrJA8hbdT
-         Il0t1eWrZJ5o9L03U2v4qZVWDKzvdJk4cFi6cJ3Ovz+TWYxoeAjR3gr8KBmBJUSTCcBL
-         2moe5Prt++pAkoO3ea6wJnJASKtqRLES8aCilBXoNDn5PX53+t6LA86AfJXq88d1a8mf
-         7+2w==
-X-Forwarded-Encrypted: i=1; AL+hErGDvC3huejVXdYcZO/9Oc61uwW9rnTxmUDFhCbSOh4hOS+BvU6XNxvyC8wETwumB/GAGXyOP4z7+pfEp1wIRplWMyoB@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9KEHeKzHWSaQTTNHSCvTHO9R4qLkAjJOwcTigbTnHUhBKGJG9
-	tlkI49D7JSUTPYIwCkUdppJ4FMZEFL3lv3h1dViac5rUREKOLH+00xYl+arq5zsIAjNuMm32tAX
-	x65z2uLfsUwqGSEvSLvxTJdawU74iH88=
-X-Gm-Gg: AZFdTZdnvBHhIIXqbSOMqqe233WB/U+ly8unsJvH/WUYbzxT2AsVMFmzJc4OPsW1PoS
-	/z2wDWX7FAWZ1ASIvIKvmEaRvital5FkvECovCT/RsSRIzZkZloTjDsfif+EQdjPJcAPE/vzaiV
-	3su7yO1nVzUxJN5C3kOkD/tMBK0nV+eiqUHLHeZb9fGfk+dfsWYC8ma5Xw942GgMwpqR1pqlFgk
-	HQKWqFhLQHdXRuU3NJGPO5LPG5/O/dwMLODUIA6jgwixi9swL7I30x0zMYZwn9y6Jde6HcFiNy4
-	b0dGN61TAKx4kkCt6Rvb5Jffea8Pbdphh7R5GwRTEkdtAJ1V4jGROTCyD9wHF+ETPH54pwgU0xn
-	hLkofQz/1rQSKo0EyRKF8gvCn5mYEkLtJrZlGYjD1tNfiWd3CQbc2roVaHa3vuO2gWzfzFoD6FA
-	lQMxYUvB+4rligX/8FXWtfcJghdYwZ0yWplpNhq700ERpl9u4EsE6ce1ZkxucEAtkBvtm8
-X-Received: by 2002:a05:690e:d55:b0:680:95b2:887a with SMTP id
- 956f58d0204a3-681d9ed4720mr462404d50.53.1797687429896; Sat, 19 Dec 2026
- 05:37:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797702029; x=1798306829;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1rJb2B+1T5rDbjrsIr8NMLE5DaeCZ9I5aRAIU/bkjUQ=;
+        b=Pqu/EaEhHP6CJbtCM3A0lkVDtN3iphJdQzYwnuL+cIF5eCMyUjE8Ro8/RPEqwQAtFs
+         EMHXOG+hTO8lrG9/Q2AmoGN+aWCptoaNMX6TiVeW/0uHD0xCAzEUDWWo5kp+8QG5mPa/
+         hQzOQtqkOzHDWHizS5J64toCVoXECEsc9Rpa3lLw9Yj2QL/uM4ir7A/wdTRdfzYnqGls
+         ZGMzGCrOSxSRsCP4qqA3rrtIq/IQK+c1INEzlmnlKqtKoWayircYR4O7kxU549jEZzFM
+         GxhZFDdSJfPG3kixhfhwGlT1UASU1DevKtE1hYRJD+0iSkSY2XioTISVrsxeg15QpMye
+         /Tnw==
+X-Gm-Message-State: AB4q+uEbS+N2QmnT5sPwNfM7EL1svCf+5xJlfWrDQ5a93wwKxNpxyX8J
+	6N2J77jEJDiCpcM9QCYDTgkUSe9mwsQe0jp3wjffbFIQvPaLHgGUuRrdxIEjyQ+k9lE=
+X-Gm-Gg: AZFdTZc8cH+cQvb0FO3inisvsAziH+67jYnlFytC4HTtjKr/mgpb/mkEUtZJ+mKYfwm
+	Zi0zyFwEIpltTqt/jZ1EDU82WFEli/PYxvh3vJxUiaNhBklTRCHYc24jf0djsv2Goy9hnZ0iJCA
+	MKwYb68A0egkB4+SyrYdh3r7eWIxurfSqyWQqLZn7QSIrE94If9tbTQ6zmy+jQCuogN6tXenO1N
+	TsaBEcdafCKgSJxQBE2MSheTNdZnPsYyYlmiUxHDJv3Lkr1JFqxRe9Sg447QkMK77Q1GAArJjwH
+	MrdVwcTwXAG8g0Dn5tWuUdfAI8FPG/ZksD3CV3dLHvNmYeFFS2GnlKQ5wWsglOXc83CiouFytl0
+	9rtoWRnlDcTa7fwVG3rNgRV4Wk7yTdIOV3P31atNrttmWRZce6ddToAn/7dw7drCdaRYUA4N7pn
+	e841+9tLmX/SSd7PUAmSOT22v7+za7UKH5uFvT7oJH/xIbFVyTEo8HfSmkgmQ6yRj2ajpjh7ROX
+	mV5fBjldMOWjtUe3PSlmKzKc1/ITcnei9GcNb4T8wHB0CokaDjpHo43VMk8P3O1sSgQCMQ8QovN
+	RfW4gQo8PJthD150MlCTyR2bY1GKZ1hpKsbpwwgIZlzicIhAO55doNNRynnULCd/8rvo4L23PTt
+	AtsHGuXJoh1ejwNdPsoDpU17mIg8VwIVNQ8j1HXx0SUkUkXA=
+X-Received: by 2002:a05:6000:178a:b0:4e2:b959:d45 with SMTP id ffacd0b85a97d-4eee3c8d27amr4165760f8f.29.1797702028722;
+        Sat, 19 Dec 2026 09:40:28 -0800 (PST)
+Received: from bazzite.cable.virginm.net (cpc158825-hari22-2-0-cust258.20-2.cable.virginm.net. [86.18.133.3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eeeeffdd1dsm4610878f8f.54.2026.12.19.09.40.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 09:40:28 -0800 (PST)
+From: David Melikidze <mezigore@gmail.com>
+To: Alex Hung <alexhung@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/2] platform/x86: intel-hid: Report 5-button array power button releases
+Date: Sat, 19 Dec 2026 17:40:23 +0000
+Message-ID: <20261219174024.240430-1-mezigore@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -104,62 +95,125 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <179757393008.187073.10858116710642468145@outlook.com>
- <70f23ffbe516d84d07449f289428ba60fc4f915e.camel@rong.moe> <179761362567.524388.7867011146823368110@outlook.com>
- <d4fc64eefbd820d20b16b7bdf0d537ec3ad2c8a4.camel@rong.moe>
-In-Reply-To: <d4fc64eefbd820d20b16b7bdf0d537ec3ad2c8a4.camel@rong.moe>
-From: Punnay Sharma <punnaysharma805@gmail.com>
-Date: Sat, 19 Dec 2026 19:06:58 +0530
-X-Gm-Features: Aa3M54r_xFvbB2u_v2PtCZMzJbLTr8x5-MSoJTIDmLE29ErVsbojhwpeNX874jY
-Message-ID: <CANw-i3mEg8V62-M0Has5BA3c4qLY1Pbc1KYcv7=++xs-ncx0Dw@mail.gmail.com>
-Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan curve support
-To: Rong Zhang <i@rong.moe>
-Cc: Jia Ston <ston.jia@outlook.com>, 
-	Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, Aditya Dash <mradityadash@gmail.com>, 
-	Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-	Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>, 
-	"linux-hwmon@vger.kernel.org" <linux-hwmon@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Rong,
+On platforms with the 5-button array, intel-hid reports KEY_POWER as a
+press immediately followed by a release when the firmware sends 0xCE,
+and ignores the 0xCF that the firmware sends when the button is let go.
+User space cannot tell how long the button was held, so a long press
+never happens: systemd-logind's HandlePowerKeyLongPress= does not
+trigger, and Steam's power button daemon, which asks Steam for its
+power menu when the button is held for a second, always sees a short
+press, so the system suspends instead.
 
-On Sat, 2026-12-19 at 05:38 +0800, Rong Zhang wrote:
-> Hmm, IIUC this implies that such devices do not provide per-fan control.
->
-> In this case we should only expose pwm1_auto_point* and use it to control
-> all fans, like Vladyslav's fan full speed patch does.
->
-> We can calculate the mean of all fans' RPMs per-level and expose it to
-> pwm1_auto_pointX_pwm.
+The firmware sends the release with the real timing. On an Acer
+Predator Atlas 8 (PA08-I51, BIOS V1.05) a kprobe on notify_handler()
+showed 0xCF 0.20 s and 1.17 s after 0xCE for two presses while awake,
+and 0.55 s and 1.94 s after it for two presses that woke the system
+from s2idle.
 
-OK, Sounds good. In the 35 ACPI dumps I collected, Fan_Get_Table never uses
-the fan or sensor ID, so I'll always send zeros for both: {0, 0}
+Report the power button as pressed on 0xCE and released on 0xCF, as
+the driver already does on platforms without the 5-button array. The
+other buttons of the array keep their automatic release. A key still
+pressed when the system suspends is released by the input core, 0xCE
+in wakeup mode still only wakes the system, and 0xCF in wakeup mode is
+still ignored.
 
-I still have some questions, and I think it is better to ask you:
+The firmware's release (0xCF) is dropped in wakeup mode, which is set
+while the system prepares to suspend, and the input core releases the
+keys only when the input device suspends. If the suspend is aborted in
+between, or the press comes in after the freeze of a hibernation,
+nothing would release the key, so release it in the complete callback,
+which also runs on resume and thaw.
 
-1. The fans don't share one RPM range. e.g., On SMCN19WW, the
-   custom ladder of the 3rd fan goes up to 6500 RPM and that of fan 1
-   to 5200. Should the mean RPM of a level map onto the mean of the
-   fans minimum and maximum, or onto pwm1's own range?
-   In the two-fan tables I have, the ranges are equal,
-   so both yield the same values there.
+Tested on the Atlas 8 with 7.3.9, which has the same notify_handler(),
+in Steam's Game Mode together with the next patch: a 1.73 s hold opened
+Steam's power menu, the presses that woke the system reported no key
+event, and after seven suspend/resume cycles, three of them RTC wakes,
+no key was left pressed on the 5 button array, the HID events device or
+the ACPI power button (EVIOCGKEY). An earlier version of this patch
+alone, on 7.3.8: presses of 0.21 s to 0.51 s suspended the system when
+the button was let go, and taps so short that the firmware sent only
+0xCF reported nothing, as before.
 
-2. Which fans should be counted in the mean? I'd leave out a fan that has no
-   pwmX because its limits are missing or bogus. Also, there are some
-ladders that
-   are not sorted. On NXCN19WW, the custom ladder of fan 3 is 0, 3000,
-   2500, 2900, 0, 3600, 3800, 4100, 5200, 9000, so the speed drops at
-   levels 3 and 5. Should such a fan be left out, or should the whole
-   curve be hidden? If fan 1 has no pwm1, the curve stays hidden in any
-   case.
+This patch was prepared with an LLM coding assistant (opencode with
+Claude Opus 5.5 and Claude Sonnet 5.5); I reviewed it and tested it on
+the device.
 
-3. In extreme mode, many firmware families return a fixed 1..10 table
-   from Fan_Get_Table instead of the stored one. So that this isn't shown
-   as the curve, I'd return -ENODATA from the auto points unless the
-   current thermal mode is custom. lenovo-wmi-other already gets the
-   thermal mode from lenovo-wmi-gamezone for its firmware attributes. Is
-   that OK?
+Signed-off-by: David Melikidze <mezigore@gmail.com>
+---
+Changes in v2:
+- Release KEY_POWER in intel_hid_pm_complete(), which runs on resume,
+  thaw and when a suspend is aborted. A release (0xCF) that arrives in
+  wakeup mode is dropped, so a suspend aborted after intel_hid_pm_prepare(),
+  or a press after the freeze of a hibernation, left the key pressed.
+  (Sashiko, whose review was not mailed to the list:
+  https://sashiko.dev/#/patchset/20261216184633.81278-1-mezigore@gmail.com)
+- Not changed: Sashiko notes that the ACPI notifications are queued on an
+  unordered workqueue, so 0xCF could in theory be handled before 0xCE.
+  The firmware sends them as the button goes down and up, at least 0.12 s
+  apart in my tests (the shortest press I measured), and nothing in this
+  driver orders other notifications either. I did not add handling for it;
+  tell me if you would rather have it.
 
-Thanks,
-Punnay
+v1: https://lore.kernel.org/r/20261216184633.81278-1-mezigore@gmail.com
+
+Steam's power button daemon is steamos-powerbuttond
+(https://gitlab.steamos.cloud/holo/powerbuttond). On a KEY_POWER press it
+starts a 1 s timer: a release before the timer fires is a short press
+(suspend), otherwise it is a long press (power menu). Its first version read
+only the i8042 keyboard (platform-i8042-serio-0-event-kbd), which is where
+the Steam Deck reports its power button.
+
+The other 5-button array keys are left as they are.
+
+ drivers/platform/x86/intel/hid.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/drivers/platform/x86/intel/hid.c b/drivers/platform/x86/intel/hid.c
+index b487739129..7e0b507394 100644
+--- a/drivers/platform/x86/intel/hid.c
++++ b/drivers/platform/x86/intel/hid.c
+@@ -448,7 +448,20 @@ static void intel_hid_pm_complete(struct device *device)
+ {
+ 	struct intel_hid_priv *priv = dev_get_drvdata(device);
+ 
++	guard(mutex)(&priv->mutex);
++
+ 	priv->wakeup_mode = false;
++
++	/*
++	 * The release of the power button (0xCF) is dropped in wakeup mode, and
++	 * the input core releases the keys only when the input device
++	 * suspends. Release the key here, so that it does not stay pressed
++	 * when the system did not suspend after all.
++	 */
++	if (priv->array) {
++		input_report_key(priv->array, KEY_POWER, 0);
++		input_sync(priv->array);
++	}
+ }
+ 
+ static int intel_hid_pl_suspend_handler(struct device *device)
+@@ -668,6 +681,18 @@ static void notify_handler(acpi_handle handle, u32 event, void *context)
+ 	if (report_tablet_mode_event(priv->switches, event))
+ 		return;
+ 
++	/*
++	 * The firmware sends the power button release (0xCF) when the button
++	 * is let go. Report it, instead of releasing the key right after the
++	 * press (0xCE), so that user space can tell a long press from a short
++	 * one.
++	 */
++	if (priv->array && (event == 0xce || event == 0xcf)) {
++		sparse_keymap_report_event(priv->array, 0xce, event == 0xce,
++					   false);
++		return;
++	}
++
+ 	/* 0xC0 is for HID events, other values are for 5 button array */
+ 	if (event != 0xc0) {
+ 		if (!priv->array ||
+-- 
+2.56.1
+
