@@ -1,104 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797711342;
-	b=qe0WExXDDZJ84Ilgxo9U6fuMA6EwZ92ONrLiGOl7xoSdpM9Huv5yjAvL/XNhrEXj4oZz
-	 WGGG2UVlTRx3wyL06cP08NmyCXAPImx9fMJ/Ia83J2zLqp/1cMLJyRB+LAXOMI2E6AkZY
-	 Omh+J5Lsyx6zeC7mCy8Te4sXqzTwMWA+8vGBMhvUCAfOtem+ix7F2m7k1SmQE1sazS098
-	 1fV6qO03xmwwRNk8DAmzsrfkpU2K4PstLfrpSOSR368M9TL1dClo0fojIRW5LMce59cdp
-	 k1NNmmU/Vn9vovv/txz36HJJYN34mQkpT6rPXEEB0t+vvxKPkSN95OrI9RSBJqP9MDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797711342;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=nnz5GdUuEUIOJRqbJfYIrNS3YCgHQDkvRMUlwh8hy6E=;
-	b=oQTXeYYwDmgWzvhMX051GnO3EPbtSU2NKni3/SwfgVDsXPvV7XvZpbq8gf6ASMqLORJH
-	 lB+huJPOW4DbFUDlfs9Y7zVPd+EPoPNMcJYb/DaNXpGX1D6YFIJQUqvIoTnw2AbMzf9ab
-	 gi7Vm9wv7Qa0I2nxGMFJg9e4Kt2WPrtWzDbie0sA92ygYLRrxZ9xW1vzMmFiGFAlrVjIR
-	 UzRTwH+1uCt4zYxD9hhkL4Row2MkbGDYA5Sz5ZBa3RvvpMAHe+WV3vafN1luLLFWAKfed
-	 p0BHU7WEv27Gn0vNaFKmqigE42chW6mw2Z9drVcxnLIChqzI2R1KRHk9mn42tjcvt9g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyZkW1Wj;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797713649;
+	b=KV/dxsLTdwdENd7vGG3XsBXxhQx546Jq7Dx5gUqXv1s0e2t0e2JpuJaZ7YIr9XB1I8nY
+	 AR08E2gWQEGHw4WczJPMZ2jqO0Q8kcCi2EuyL1BFhLchtb5aB8vlcqkr3lxzPHDL0xegX
+	 m3f5l70oeO36J6ZseVl/4XvVulfuf93FXD3n8C+l9WR0Ok3L3QQBl2q+pnT5eNM2ss7z9
+	 R3H12YCG3mObtiTpvqMUUJ1gpRx0myXJAU9K+2+xC9lj1svTbDZVyjczIKykeLrYeTLWB
+	 G75jBD+HWK9NmjncfxliUeTV0ZXZHBg+mo+8x0/34eFO7Zyuste2PXuu560vqhNJrOQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797713649;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=LgDWhvHWsyBgF9+9oMnsjI41aFGy8bWOyPiDr4pQxYo=;
+	b=b5ykr1U0RiApXiBWkvnfO5vElCP7e9zeS95Co3aySu/NF5TLz/nSPzyIIIGQynmyElG8
+	 lQVKD9AeMqYtAE4/j++ILm2iu+Ry8msYGF2liZNRN/tlvBotr8J5hJleDauWQ4C5mDbta
+	 YaznfQgYvDNQWKRJemA8P5+ykdlFAIFVA+R9TTZFhzwTbeISGenClAAmzkmbBavIGWKSY
+	 TBdbow5eiyOwU3de7ag1bIbefC5uQaYf0z2bkgrOYvCV0a3H2mjoZLDyDrW8Yjoft0a9I
+	 edFx6qtnEdAazCwxuHCsRRAvBwlREA0KHMrN+EPFAW+Je1ekNo4LRWCRjmGDkW0E0vw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QeHGtwCK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94542606A334
-	for <platform-driver-x86@vger.kernel.org>; Sat, 19 Dec 2026 20:15:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94542606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0AA2606A333;
+	Sat, 19 Dec 2026 20:54:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0AA2606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyZkW1Wj
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c56ac34384bso432969866b.0
-        for <platform-driver-x86@vger.kernel.org>; Sat, 19 Dec 2026 12:15:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797711340; x=1798316140; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nnz5GdUuEUIOJRqbJfYIrNS3YCgHQDkvRMUlwh8hy6E=;
-        b=dyZkW1WjKoXY3/mgFHm0XTXtSBAufms/+yUXG1ULeFRNpy5RcfEhN0hU3EJOxgbrBK
-         eYrblP9cfGUh8dHftZJ30dENTX81UfsMeKRt1p4p6OQhyuMSylayaKmzp486ZAZ8KjJm
-         hNA1SmhqNQp3pVPKmxg7tcBKCqpVw8CXQ4GRD7np2QDpE9+5FnE0Y6i5px3XwHGMHeYS
-         OfXhH6eh0fi4yU8kpoRVhjjiZCi8+jWpFLq3Ozono016k/LxfgLzV2x9k0k6Q2/Uvp0k
-         tsZa/KkMPmukI7BYZBpWHJUZUaGzdI7tOC4r1m/q1QJsA1dFgJJrTpux994+Frnoaeq3
-         alBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797711340; x=1798316140;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nnz5GdUuEUIOJRqbJfYIrNS3YCgHQDkvRMUlwh8hy6E=;
-        b=loWGKihhg9u3r5EOOyZeikFJKW1TE1uKtIngbeej4DU/+8ZddF5hJ34TmUeCoJkn9+
-         yKD7deRYbB0K95YHPFLX7he1PHs2JwamGO5X+RQIu7M0/Nx/DD520wSf/107zyeDzG0Y
-         cYmffNeYdHnxAE3jyekOJ7jkC+SUN7yFqsKh7HYjlDzsN1BkSWaWMkPGGUMQQIPDtHKO
-         KX5xVF34kNgaG8J/Ix9mfql1UWvLcLq88dg7fFV7Ayy32gnhvF7knZdM70WxYMi9W896
-         /hep7i9OzPAkU6kQ1UNg/7d32sZWis0ru/9ebkj8qWMj8/pUibzKIizmdy+OtNZZCyxv
-         8J7g==
-X-Forwarded-Encrypted: i=1; AL+hErFpo/i5Vlm/qQR5Q8/tShZ0mfcBdNn3Qogwnbo7gNzEDVgP4q8kYlEc/uEqJANknDiE/vRQRIMCLFqwlLl+C2oFeHcg@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtk33Y52snzmaeWT1zJQeIc3N1W3eYMKqQ65O9xGjr5yK7bEwZ
-	HBNk0MB1+hF3Kd6+/C0ThXmOMWctx4MjyVyDMbft2faUYT5aD5kTNs6D
-X-Gm-Gg: AZFdTZdMKtVFjaksdcuIRoryXKOrfEci5x10ijtGFXRpOYW2A1liYTBWcMqtATDJqAM
-	yQfFURQIGQW8NDlEA0BB4H9khIdwOA3fXKTpAqSsCTDeN2SCiu4p/lzTbi0NFAJsIkHvsZF9m0n
-	wnNVdEEv+bSZ4NZGQGXWyof046YjPjyVZRwm/9XAJk+DRatjqp7u3SzUewcgr5M5Qe8jEgaFG1t
-	/hvI3ZBgE3cp0Wc4a7HKWMWYHA2IMdA3/6Kc5K5H7ZYyjtUaHcnMwDjESLNUMdduPahqiEhBHkm
-	FZKr/DW08by3TqgSvUvyBaMd/pwhEQDBW1plSYN+XdJU8JOL4+DIA7+4Ip3A3m4Ftryt9nbdo1H
-	L+1uY8a26dYZptLx7UYl3iOhtpSDGXPiqMOFagAHsZODxo9mTpgFzFAXbwTHYYSwsmEt6lt2AZF
-	l+VYmQtobaTVQB6dE/sddsGCLAx/P/Hslgoaq9IJYemuxUSzp6YL9dde60rKWRTI/PO+U4uTjRj
-	TH4qyILddAMFQIXzfNXYcSOuxF1ssq/LAEIFOJCh9Z4/jruVFKZiSY2CO+X6hSu68YPBWK6YSep
-	VAooNQVPWgCPYg9Y/k+dj1gIZBo0IUtlTmYEGsc7zdRifdaI0ClXrkN1x2kQnoP8Ew/6J8KgYtb
-	HWUKv3I4NVsV0p+RLazh28LibGyjlZzt3LoDAvJhMQg==
-X-Received: by 2002:a17:907:72cb:b0:c59:90be:189d with SMTP id a640c23a62f3a-c599c6e17d9mr128485866b.27.1797711339649;
-        Sat, 19 Dec 2026 12:15:39 -0800 (PST)
-Received: from lfs508-Zenbook (83-238-211-118.static.ip.netia.com.pl. [83.238.211.118])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ddd0sm59596666b.71.2026.12.19.12.15.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 12:15:38 -0800 (PST)
-From: =?UTF-8?q?=C5=81ukasz=20Sobala?= <lsobala1@gmail.com>
-To: Ahmed Yaseen <yaseen@ghoul.dev>
-Cc: Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Mario Limonciello <superm1@kernel.org>,
-	Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D. Jones" <luke@ljones.dev>,
-	Denis Benato <denis.benato@linux.dev>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	=?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Aime?= <frederic.aime@gmail.com>,
-	David Dietrich <d.dietrich@vortex2d.net>,
-	platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH] platform/x86: asus-wmi: support Vivobook full-speed fan via pwm1_enable
-Date: Sat, 19 Dec 2026 21:15:32 +0100
-Message-ID: <20261219201532.2864245-1-lsobala1@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <470e6fbf-9488-4c4a-871e-0fbfac0ddbde@ghoul.dev>
-References: <20261210-asus-wmi-vivo-fullspeed-v1-1-e637b66da9ee@gmail.com> <7e8b178e-64c7-47ff-b91e-2446bf5b96f9@ghoul.dev> <CAPb8o-Dcx2H8MYaUCytom6d4VCDMbmkX1YXaGKnfFD6zK4AjBQ@mail.gmail.com> <20261218154822.1756868-1-lsobala1@gmail.com> <470e6fbf-9488-4c4a-871e-0fbfac0ddbde@ghoul.dev>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QeHGtwCK
+Received: from dude05.red.stw.pengutronix.de (dude05.red.stw.4.pengutronix.de [10.17.1.19])
+	(Authenticated sender: relay-from-dude05.red.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id EC3892019BD;
+	Sat, 19 Dec 2026 21:54:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797713645;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=LgDWhvHWsyBgF9+9oMnsjI41aFGy8bWOyPiDr4pQxYo=;
+	b=QeHGtwCKnQ2Dk5w7D2DbccQTSl8ZUGA7VbkBg3DaWEsIzOwNmVLRaSCEurQFL+YlUAD6yu
+	i3tmf3gD1fnpGPfCtvmOISLBlbxVb+bR5VxBMdVryvcQNlMB/LSfLUqZHJSmofCg2TMY9J
+	kfdqewz76ZIC5KN+2otpySxyhOIzT1Rc+U2dIdkYrEP2R2J+faFF9RYNbKtVyKIRKCMpJ6
+	WHOEjcFWpgQr9N1y0S3j0Oo5n1YktUevl400/kXHxxNe2LbnBjrI7ZMBa5KDkovhH+xIUZ
+	oLwyhPdTykwpBWrwuOY4QywUroDMj3sZs9y7G2YVGURYypQKnw7mQxNVgFB8ug==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797713645; a=rsa-sha256;
+	cv=none;
+	b=gCvyxCCnynShHv7pag8RrA0C0CCr1MACBB0b3DOp8ugE4HV0yDTvKIvzGl5sHuEW1z8+ss
+	X+2yGk1ActzHwmxlqgnGKfcu1LCw4QnIRZ0/sE+EblxQnByu6VATHMH1DipIsPEwyCSHOu
+	Quu1jCDZJtv8uCnyPvbKjL6lr7A7T6cdt8wixV/qUhPFafhJi6rLiUTcQIr/Vy5yUYWM2x
+	b5Gzz+QF5fN10SyEuNLPwbFnRN1k/PyYzcAuCRmE8u7cSavO+HJ/eMK/2eXpa8M8dT/v9q
+	cXUxSbY0LzUknI9+xDsYLPkNlCH4yInVlcJwRv3TlY0MsDjRyaIWuhmxmasy0w==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-dude05.red.stw.pengutronix.de smtp.mailfrom=s.kerkmann@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797713645;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=LgDWhvHWsyBgF9+9oMnsjI41aFGy8bWOyPiDr4pQxYo=;
+	b=KzuVRTnqpA3BUIRTuHM87j/fupacyLSKn6mMH+FiTtcheR7QFQZk1W5lSKkcPb/emaGjDR
+	Oj90p/98ldKyyMzLnYlVB4XAdh9PEhbyd5d8Bp3st8pVqS9zEHMqLpc5cYNb3HKvmn/XVq
+	9UANmrZ8RZhitRUlWtBqRK5fwdCXJeuQ7CKPObVlxc6OHJ1Q1R7vBfWT/Udyr1HnwKiw1f
+	NGhvZdINI64j3V3M7wK6ed0MkPBKXBmvrftCu6gbhGBSMYDJvJiB2xAqS6tugjMcSNQDDO
+	MFTU1DwkL2r8DkV93HtcLA7Vv9O2Q4Qilr6ERMPqmDnCJjr1Xk3uECASkLXmzg==
+Received: from dude05.red.stw.pengutronix.de (localhost [IPv6:::1])
+	by dude05.red.stw.pengutronix.de (Postfix) with ESMTP id E07CA7425A5;
+	Sat, 19 Dec 2026 21:54:05 +0100 (CET)
+From: Stefan Kerkmann <s.kerkmann@pengutronix.de>
+Subject: [PATCH 0/2] platform/x86: add it5570 hwmon and platform_profile
+ drivers
+Date: Sat, 19 Dec 2026 21:53:46 +0100
+Message-Id: <20261219-v7-4-topic-it5570-v1-0-0a70e8a9b234@pengutronix.de>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -108,57 +86,53 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANvuJmsC/yXMQQ6DIBBA0auYWTsJQ0WiVzFdFBzsdKEGqGliv
+ HtRl2/x/w6Jo3CCvtoh8iZJlrmA6gr8+zVPjDIWg1a6JU0dbhYbzMsqHiUbYxWqR+O0dxQCMZR
+ ujRzkdz2H5+30dR/2+RzBcfwBR8ZH53UAAAA=
+X-Change-ID: 20261219-v7-4-topic-it5570-034b2cb1ff1e
+To: kernel@pengutronix.de, Armin Wolf <W_Armin@gmx.de>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Guenter Roeck <linux@roeck-us.net>
+Cc: platform-driver-x86@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+ Stefan Kerkmann <s.kerkmann@pengutronix.de>
+X-Mailer: b4 0.16.0
 
-Hi Yaseen,
+This series adds support for hwmon sensors and platform_profile
+selection for a subset of ITE IT5570 embedded controller implementations
+found on several x86 boards.
 
-On Sat, 19 Dec 2026 11:36:06 +0000, Ahmed Yaseen wrote:
-> I agree with the max-power approach in this case, and it would cover
-> both your devices, assuming UX5406SA also ties power profile to fan
-> curve settings the same way. Correct me if I'm wrong on that.
+As the EC/WMI interface used is defined by the EC firmware and BIOS
+combo these are not universal drivers. The _ami_ec and _ami_wmi suffix
+was chosen to reflect the access pattern and the AMI-based BIOS
+firmware.
 
-It does. I set mode 3 on the UX5406SA through the asus-nb-wmi
-debugfs interface:
+Signed-off-by: Stefan Kerkmann <s.kerkmann@pengutronix.de>
+---
+Stefan Kerkmann (2):
+      platform/x86: it5570_ami_wmi: add support for power profiles
+      hwmon: it5570_ami_ec: add support for ite it5570 sensors
 
-  # cd /sys/kernel/debug/asus-nb-wmi
-  # echo 0x00110019 > dev_id; echo 3 > ctrl_param; cat devs
-  DEVS(0x110019, 0x3) = 0x1
+ Documentation/hwmon/index.rst                |    1 +
+ Documentation/hwmon/it5570_ami_ec.rst        |  119 +++
+ Documentation/wmi/devices/it5570_ami_wmi.rst |   70 ++
+ MAINTAINERS                                  |   16 +
+ drivers/hwmon/Kconfig                        |   15 +
+ drivers/hwmon/Makefile                       |    1 +
+ drivers/hwmon/it5570_ami_ec.c                | 1066 ++++++++++++++++++++++++++
+ drivers/platform/x86/Kconfig                 |   19 +
+ drivers/platform/x86/Makefile                |    3 +
+ drivers/platform/x86/it5570_ami_wmi.c        |  315 ++++++++
+ 10 files changed, 1625 insertions(+)
+---
+base-commit: a7074f67f842e58e67310f62c9c6cf7f575798ec
+change-id: 20261219-v7-4-topic-it5570-034b2cb1ff1e
 
-and checked:
+Best regards,
+--  
+Stefan Kerkmann <s.kerkmann@pengutronix.de>
 
-- The EC switched to its full-speed fan profile.
-- The CPU power limits (MMIO RAPL) changed to PL1 33 W / PL2 37 W.
-  In balanced they are 22/37 W.
-
-One difference from Jaroslav's description: on this Intel machine the
-firmware does not set the power limits itself. Mode 3 selects an entry
-in the BIOS's Intel DTT policy, and on Linux thermald applies it.
-Without thermald, only the fans would change.
-
-Also, "full speed" isn't a fixed fan speed. At 43 C the fans
-stayed off in mode 3. It is a fan curve with higher RPM targets (9000
-and 9500 RPM at the top, against 8000 and 8500 RPM in Performance),
-which the EC regulates to.
-
-One more detail from the ASUS service that may matter for max-power.
-In my last mail I listed some DSTS(0x00110019) bits as not traced yet.
-Bit 24 is relevant: on models that set it, the service
-refuses Performance and Full speed on battery, or at or below a charge
-threshold (40 % by default), and switches back to Standard when that
-happens. That fits the max-power wording about AC power, so on such
-models a driver could offer max-power only on AC. None of the six
-models mentioned so far sets bit 24, and the UX5406SA allows
-Full speed on battery. The other bits are for the Windows UI: the
-name of mode 0, the default mode, the Fn+F hint, and separate fan
-modes on AC and battery.
-
-I can also read the EC state live on this machine (active fan
-profile, fan RPM and duty, CPU power limits), so I can check what a
-v2 does beyond sysfs.
-
-As before, an AI coding assistant (Claude Code, Claude Opus 5.5) helped
-me with the reverse engineering and with drafting this reply.
-
-Thanks,
-Łukasz
