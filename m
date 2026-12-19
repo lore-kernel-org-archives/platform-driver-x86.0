@@ -1,87 +1,166 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797640696;
-	b=AZurURGamKIwCGs5OXJkl37tY+unCC/kFkXB8AS67vn43jpqwjwaLvNxIql8mlOrI1Xt
-	 UTfHy34ogG98URZG+D/Dn6Dla1H5wqekmI/t75JYOnrW7t/I4sxl2BEs7yWeXX6uSl6iX
-	 3Humm9MOMN/GIeH/fVQkOr84IomxrMYkrtTu3a4Yzas61AMS0HzKqkknO/GO6V+ZMS/UP
-	 dWwdeaeuXbB4Ycr9WwI/G0mYpI6cnNV+EsGbQO+v16rCIhrC/0WLV0DOEa+nQjjehfNGM
-	 5ZC2daX/uNU/sqpkWJGD17iqLujd+Do0i+YMc1Ty/D94VLf0IEm/efLIMJ8Pg2+G3cg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797640696;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=I+U9/+m7QjDmrK4nfyZpQv4kUQwe+v3jPgeSZnq8uF4=;
-	b=WTL2ccum4vX+qF8lXYpix1hs/UEt/Ajys6KCEA9NQsvBrdsKpHuFtu38BhgoTnzAIDUY
-	 GudB2cvk03hHChby9oJteR00fctH1XTQc5rssZPT3UuSuu+ZHSv6UXpsA+Tb70hxW1EnO
-	 XcjDn8LYgR91sEF5/UwuF7CLK0zztWsupF+uJb0r9gqEX+axX2TwXObzyIMCB2InK3WHV
-	 hraKhg7nmGQzFFVBsSdAv3CmcG+5Jnl4pyXfkwERdRqHgJoj6ibTQw78h5D3UKECPJWLa
-	 Mju963/hhsh+6RrLoW1m0xwBXp7h4cTzKR9INJiB2wLZ3C19YhW++HuO7XJDQZFOzOQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pTmouU9v;
-	arc=none smtp.remote-ip=209.85.160.50
-Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797664855;
+	b=0eGYiJMYpPkyeybdMmfqQ3RKiKBPMF5XP+IO1XCF/nXQYH5QXBVNMaWYXh2ZqD42WBZk
+	 0/lHM26RB1Zir+9pgNnzbUB+Z359EhRu/j2PWRle4RGtk9P/sqGS5JwWrEoOFUKWHHlQw
+	 YypPU5T3q62il3SrOYpoX4oQZJ8WDfKw7peBQIqWOWKhKxCFhQBOP36H12NMjSfJCkYDl
+	 yr8SYO8wTiovtflVfxwou/Thx4ZrpIN30TJZtYt+ZBDamMhCPZdEJ76J2G8SwaXzYKbqm
+	 6dAr7Myoapwzo5UHKvDKUNwat73+9j7nL19KKZyjvojZ8DF6F/6Yf1B8JIB6FP20r1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797664855;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=nWnXWo+rHaarstW7tBczMnBlx4FeIQsLahWOQWLdoYs=;
+	b=WgXFqtlnAxXabqeX3R7UKiHoGp5+O/97q5AraYT2j6q0C11UXiAk4IKpotT1+kz6v39L
+	 O4gtYmHGvdbmKRud6UCynZAxNJ2KSNzD7dQI70lG44T59DQmftythtLcloCiV31SnMoYl
+	 jpDKe83Aog177KhlxhENKLa+nLcuYJDBqOC5Fy+9AoABq0WAtYVh5iyAljPWIiQmM1Dcu
+	 tL/jjM09dFl/RcXRwegibwPa+iRTEKdw22fY2dj5UZ3QxwgBD5ao7HvxqNSYfSnzql/WU
+	 d1X2UCd9BjU/Gz7gGl8G1cWWXcz7G5Lqsu5pyCAgqVrqf18B76CGPTFi6MSE/U0wQXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=oUlnL7nJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.32
+Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazolkn19011032.outbound.protection.outlook.com [52.103.43.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911F0606A32F
-	for <platform-driver-x86@vger.kernel.org>; Sat, 19 Dec 2026 00:38:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 911F0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6EC606A32D;
+	Sat, 19 Dec 2026 07:20:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA6EC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pTmouU9v
-Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-50a3033c316so1560850fac.0
-        for <platform-driver-x86@vger.kernel.org>; Fri, 18 Dec 2026 16:38:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797640693; x=1798245493; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=I+U9/+m7QjDmrK4nfyZpQv4kUQwe+v3jPgeSZnq8uF4=;
-        b=pTmouU9vHmbkxMkHCgPyQ4ctiTlHE5Xc40FSDJcds1DQ2e9hFqaHa/FudJ2+DaNbzr
-         k9nJUR3VuqeQLNKusRIdbu64FHgfqoYph0LzMsftgthlJko1v7rO8xlx73eDP7tGRVrI
-         3846jUra6w5QrUdmyl0hJlPTVE7PCklDCeYEMIcZ/KP/tqa9PoKRsS/J7AbglSBllnI+
-         JLnTO5ow0U5HAL16ZQVWfm3Md7DzrJvJiUU0H6yc5vvRUr8G1F4tZyFgegofFSxUF+jk
-         BwOLzELKQasnIsgtiTzRvlVllnJHcPrgFuS5kaN7LfTWyhmQ1c/uK5DIdZcqkQfPA303
-         LcjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797640693; x=1798245493;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=I+U9/+m7QjDmrK4nfyZpQv4kUQwe+v3jPgeSZnq8uF4=;
-        b=TxUBwxZgY+y9bg7r/zgcjs/nSzFWpiOxv2T6fkFQqhN/c7iILwiioFtx6mD7sKl3VU
-         xouDioMgAhM2XSK5jcX5Ru3AQrGdmqPPvO7SVkuqARTsDudrlZQ3nqvZ+E8m5MyOBsDQ
-         XNsIs9BBziz3AwatlqCkUsdhLiCJqRG+U5sm8lbmvFwJLI0bj768TKymZYcOdgNHoRVy
-         1gEFXjXnvgstTfyEaDCcZtmP36VzQV+rZVq10b7UlMbxOBShyX1RJQOCxuRyxmpgAElr
-         SWCrkzQObtfdKYhCyPE8/QfMrAjnhWRGVoG9vMcVMNvgXJjrNIF+5QZBj1ty8nARkRxK
-         ur1w==
-X-Forwarded-Encrypted: i=1; AL+hErF7pObDXpVE+Jxm1L/qWy4wOPsHW/uhvyXhxi1NW0ANgQb2UA31wJcXurjE/zWRk4OSHEOMh6r7rvksNf2RhX3RBO+M@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkqz1wRHNEeTr/am3zh2IDgOJT1bFl3r5TlOPUvkV67R8vuHIN
-	1OYHq42oSqpPP4tBNRGpp1vPvXstTEhlDThB5Hqpf2PAgDsfoZ2eNBIeCbSUwQfRL8Q=
-X-Gm-Gg: AZFdTZe1dwFV8vH2Sx13JmgxkglPZJXBKLmM2G4vLKtHYFEHWDybdDSGv80fspze92M
-	C1C1FLGQXhVUfdSCJUFd3mzpKt9RXykldYjr793S5aN8M2SkVSyEgqfIyP7HsL24AzKdv2Hh3lB
-	kOISb4qzO9bA5fDpqwt1rPx9NPVahxamaw6VW/vAYwxlehQ/p0yoeFh0t+HNoieC5RqmZ6ElKxi
-	MYzrBmnPGmULRW1dOHkZxE9PmyczqjxyqEui3cFsdXRYF3u5vKpB3CQflzvS2F8eIKyNFIRbHjB
-	In3KD+C7yGRTvUUYqMT4gB73InH1RuiUUpedyWmDq62Kjf7jSBk3XzBYHprL5z4H5lKa9IlkpDo
-	0eMAhmeHPtldVVBIKQE6XvfSbwSLpcCdb3mJN2uiRqfdXMJ5dQCs7kuq465D8lMiyS83fBoadP9
-	ixWnOW4oeK+DDgmxgkzIBW7SsNZ0gzKz21hOU3Ba6Eu6/ixwV2c+UsWKJmYNV/BGZy3s2g1KDhq
-	3SIzVivME2tvhBpo5o/zNwm9zCIbZ5P8rWlOW8dfAOD3fvNHilCCSBVLvGUq8TUPt9fSLAm/dQk
-	Ax1C/rcj2+cOiTK0N8NSGLa9Z0tWqVtbO+wF6zkwu8GZoEgplNwfVRI=
-X-Received: by 2002:a05:6808:4f06:b0:4f5:e12:b47c with SMTP id 5614622812f47-58542f1d9e0mr288744b6e.48.1797640693269;
-        Fri, 18 Dec 2026 16:38:13 -0800 (PST)
-Received: from [127.0.1.1] ([2600:8803:e7e4:500:acae:9385:7eab:d88e])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58566e1103csm55410b6e.17.2026.12.18.16.38.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 16:38:11 -0800 (PST)
-From: David Lechner <dlechner@baylibre.com>
-Date: Fri, 18 Dec 2026 18:37:56 -0600
-Subject: [PATCH] platform/x86: intel: wmi: Add NUC LED driver
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=oUlnL7nJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=epTO2XECEq5Ir0ApnHp+LnCa2xxmFaZ2moqTpBvHtWE+/d6Zonr5DZmvEcAfUI0HD5wvMDA2Qc9APtO9zEig9BAUvfaIbl2ifRGu9YkYzz/ySiUff430b5NJ6URBwhrp0FoL63Nsntxk0IdDU8qvH1aSohMN++o8ofL9FMo2BohaX8z1gflV0JmW5YKzjiclvYlENSSQ7kpscRBnowdEi6Z8ob5KCwKZS+lk4jbEx/GuTuk7Ae4YteKJXLeQbv/ojzDWAImxOlZDCDWpRfmBKkEKeeIh3/GYh+yTTQRuVd/LOLI4TLLwsEjvkDu52zbQyteyTC82GMmmqVsU9jKbjw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nWnXWo+rHaarstW7tBczMnBlx4FeIQsLahWOQWLdoYs=;
+ b=Qj7G/qmgvVmOHjd+kqbp86uKJTnkD7GnFUUL/CAAQSMLhdkJY7a49WckOshRl32k/LCaCrt8W232Ojq/UYdDXORzrlt9dTdQd/FvOSVYqLLZvd8p5dzMyfGSP6kLk3RTD4G1z+UjpUApM7vcgiivd8CCywSA3KXh+JMraqK3/GN7l1I/DrtqDkEJUiskG8FsgD4kv/qPnUkA08JbOIBIXAMiEbJZ4tWwTL5RX0jNEvm+sbMoDwtLO8GdTscJyvhkRC0yQ64jZ8n+mMidqgB9QCc6eCKcyRlhoPCMdH7XtfIBerC6945uJmLZ2vtW0EQ9iIFwBorVNwN0iN16JpNnRg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nWnXWo+rHaarstW7tBczMnBlx4FeIQsLahWOQWLdoYs=;
+ b=oUlnL7nJM2bJRlzkRzxtBsZuaO5aseLsdut7d2/yrD2zbvvYCHGbdQb3S8cmWR/0mSuppX6mYs91YIs05lFEK5R70fhnERpvy3iIGd4VBzeDp632X3t3MaLtYM+A9C6uoeF5lUt6f8zKwQNqPwtUQBhP9IYH+bE2x5HAKSgQcATSl/MXB+/A1Jirwwjwaayj+qOmlIq58ag7rsFgd2j+suGj1pRcFXJ3asY1z7Qhiiv/QZcUaWWxQpuSXfZ0tZVb72uezJCz6ChsepxWcUfGiKV3P+oXUNu41cJP27Se//yh4uUF/hfU6MDviooE1RsaeiDwMDH/jz6+w8mrWY73pQ==
+Received: from TYCPR01MB10038.jpnprd01.prod.outlook.com (2603:1096:400:1ea::9)
+ by OS9PR01MB17914.jpnprd01.prod.outlook.com (2603:1096:604:447::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Sat, 19 Dec
+ 2026 07:20:50 +0000
+Received: from TYCPR01MB10038.jpnprd01.prod.outlook.com
+ ([fe80::faab:468d:d266:12b1]) by TYCPR01MB10038.jpnprd01.prod.outlook.com
+ ([fe80::faab:468d:d266:12b1%5]) with mapi id 15.21.0731.009; Sat, 19 Dec 2026
+ 07:20:50 +0000
+From: Jia Ston <ston.jia@outlook.com>
+To: Rong Zhang <i@rong.moe>
+CC: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, Punnay Sharma
+	<punnaysharma805@gmail.com>, Aditya Dash <mradityadash@gmail.com>, Mark
+ Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark"
+	<derekjohn.clark@gmail.com>, Hans de Goede <hansg@kernel.org>,
+	=?utf-8?B?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>,
+	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+	"linux-hwmon@vger.kernel.org" <linux-hwmon@vger.kernel.org>
+Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan curve
+ support
+Thread-Topic: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan
+ curve support
+Thread-Index: AQHdjrXRPwQGb/Otu0GZmukBbpaEOLdi+nCAgAAMjoCAAEvPgIAAoqkA
+Date: Sat, 19 Dec 2026 07:20:50 +0000
+Message-ID: <179766483640.696560.5163132851603718041@outlook.com>
+References: <179757393008.187073.10858116710642468145@outlook.com>
+ <70f23ffbe516d84d07449f289428ba60fc4f915e.camel@rong.moe>
+ <179761362567.524388.7867011146823368110@outlook.com>
+ <d4fc64eefbd820d20b16b7bdf0d537ec3ad2c8a4.camel@rong.moe>
+In-Reply-To: <d4fc64eefbd820d20b16b7bdf0d537ec3ad2c8a4.camel@rong.moe>
+Accept-Language: zh-CN, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYCPR01MB10038:EE_|OS9PR01MB17914:EE_
+x-ms-office365-filtering-correlation-id: ab80bf69-ecd0-47b3-4a77-08df5da09bef
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|25031999004|38102599003|8060799015|8062599012|24021099003|31061999003|25010399006|15080799012|19110799012|51005399006|440099028|3412199025|102099032|18061999006|40105399003;
+x-microsoft-antispam-message-info:
+ =?utf-8?B?QjBVUWFTN1liNGZib2Z3ZEh2WDdwNGRlWmhSZFdsQk0zMzdIQ1hGR045K1Rn?=
+ =?utf-8?B?b1dvdDBOYTBtVE14eWk5MVA4QUtEN1FtSEJMSlFQZ0hVdzMyL1Zkc29XVm5G?=
+ =?utf-8?B?L3Z3WkZTTDVYc01aTWhjdjdGeE0wN0FMaENtV2ZPc09FSE9mYmltZ1FSYzEr?=
+ =?utf-8?B?cWdEU0lXa0hVNGNLYjArNEtGemd0eDgxeXlWVXY2NW0rTklBbll1T3RaS202?=
+ =?utf-8?B?a1JWV09zQ3ZXS0hCaFlydXJueTVJUXpxV2trTDl5L0ZpNFFmMFNaelhFbUxv?=
+ =?utf-8?B?YWxkOGlobjVwSnBqTlRFVXFSbUxpc2JpRlBmckxnWjZJQ3dMclk2NFVTWjhG?=
+ =?utf-8?B?Y3FRV1lHNzZidk5hNnQ3ZytGQklDZS9zbk81RncybDJiTzRsSmh1LzByQ2tt?=
+ =?utf-8?B?dnljd21FUDQ5Tk9Mb2NBMWtMQzVoZEU4Q3BPQndQbFAzdGlKUWNYRE9GMFR6?=
+ =?utf-8?B?a0VEWHc1V0ZBU0N4MnlySExuc1k3allJYXBScE1Gc2VNVGRYNG5tYWNOZXlE?=
+ =?utf-8?B?UkFIMm9QbU1FRGJ4UUM2Mmg2ait1bGIwM2F3L3ZQVHl2Q0N3cWxRRGtPMmpx?=
+ =?utf-8?B?UFRSbytCUWtROVZtUWNIcU01b281Y2Y0dTJ5VlIrNTJUY1FpNW1qNkZQUHBx?=
+ =?utf-8?B?NGE5aGZLWGRCL0xDRmJ1MWlJQklqL0E5MEN6dEhDeVF4ZU1KNThmMjhPeThk?=
+ =?utf-8?B?dm1XdTBBWC9rQThmcGJ3bDZPYUlYa2VpNGlsZ29hQ0JjSHZZTGg1OTNESWRU?=
+ =?utf-8?B?d2JOSnFUNndDRzM2VHhPRlJsRmJ4NFNIdU5UcXJ0WExzY3RqMlR2Zi9xeS9q?=
+ =?utf-8?B?Vnp0ZS91MkxHM3c3ajZZYWNPMVNCdERXTHJrM3VlL3N1bkxIRXVjY1pjSW1t?=
+ =?utf-8?B?RnBiQzZzdTdQMllEV2ZiME40bExVQjdZeGlJV2ZGQWJGK2xZWmRacGtXTFZE?=
+ =?utf-8?B?STlZNnlVd1ZoS1dBa0hFMjVSaEFoaWtUYklLNzVOWFpFN3cyQUlHZmlWd1do?=
+ =?utf-8?B?VDMyNVVPNUJUZVZEazZjOHh0ck03VHNUOGZxY2Q1ZnRVSzRTakRIYWtLODVm?=
+ =?utf-8?B?QWx3a25FZkkvRmxRU2N3L1UweWtQQTN0QUdFZGYwa3pBZkYrTGZWdXNoODIx?=
+ =?utf-8?B?TnB5UW9jK1N1anpkVzBqbmlzNk1XaHZ0OUNsTExpeG1LNWJiZUhKVlJOelQ5?=
+ =?utf-8?B?aERPQ2lsUkl6eDQ2YnlXMFNkUE1IOGpZWlFXSW1XU0IvN0xCOXA1ZWtVV0VR?=
+ =?utf-8?B?UU5JQWRUVVltbDR1NWRpN1V5cGRzM05xNW0zMnBaWkxWMWtGakIybkJkZndK?=
+ =?utf-8?B?NzA4T1h2N0pWMFlyZVBGcVI0aFUzSndhZkN5NFNaYnJYclRxNDlYQnBSVGk0?=
+ =?utf-8?Q?QGj3z3S3khJCgk6WAGuGI/loeeYR8Iok=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?eVc2RjJzck5UelowVVh5Q2FlUDFDcVQ4a0RvbUR4VTBRWC9MWit4cEZkOExI?=
+ =?utf-8?B?a1FxbEI2ZlNhRExLRUFpa1ZwaWVhdTFjSGVDempBSTNTNTV6dGJNMldDNHhN?=
+ =?utf-8?B?Zk5JdUE3MW5Wb25hN0pvMlA0ZEtmTjdlRGlxMWpQaG1FNnllR29vWXRxVmxK?=
+ =?utf-8?B?UFZoUWZDeTVJcEd6cDUra04vV0JDWGFkMGlzQjdpcUF4Y0wvTG03eXphL0hx?=
+ =?utf-8?B?UXBPTDZIbXMrVFBiVjB0L3RpU0FibDl2dEQ2RWRENlBqRjJXZy9BaFNzTkZY?=
+ =?utf-8?B?TFZsQ2NDMTUwZkdGWnFIN0dOK0pXeE5qc0pUVlJqbmJjYmYxYTI5bkZKem1o?=
+ =?utf-8?B?NFFuZTZNUWErZk1oR3NIT1g2cDZLRzI3V1lWWmcrM2pjWk1zcktOdURrc0VX?=
+ =?utf-8?B?TGg3TGJkN2E5S1lsRTVWL2ZtQng2QmR2Q05aY1FMU2plSnFBK3Zxb1ZYYjNa?=
+ =?utf-8?B?NW1CT1NibGxUa1FSUHo2UFRMa01nSEFMTDA5czJVbU5vM1RYalQyT3c0dExY?=
+ =?utf-8?B?UUNkZkRlcmV5Y01pMXA2dUZnbkJpa1lCSUc3Q3J6T0ZZSUpJazBaTTBBY0lV?=
+ =?utf-8?B?M21hZVZQbmJQWjY4OWRwUmM0S2wvbkRCdlRZYnI3SmFLZjJhMkNVSWRvc3Ni?=
+ =?utf-8?B?Y0xrTEJXM0ZYb1lESTNXN2d6WGl3OUtCaGs5OTAzTmlQajRBWC9aNWRMZFRY?=
+ =?utf-8?B?VStLaTlYUzZKeHZpcnJWVVVpdDROOXFSYTNYYXpqZ3l6TlhaZmpFS3p4Nzlh?=
+ =?utf-8?B?emFCcmhhdkZDQWZQdnpwMlU4ZXJ1VEtLa1VucEdreUdQWU9uSzRGeWRxZEV4?=
+ =?utf-8?B?SFRQazk2UitRSURub1hFczlqNzhud253b1pPdytYVndab3VHR2xJREJKdWZs?=
+ =?utf-8?B?Z09nNVozQU43eWlrang0Y3NBR3NCVjhPV3FTMktkNk9TMW4xOGVDRXBTa3lI?=
+ =?utf-8?B?Y3R5R3B5Rnp6QTY5T01aSDlZY1U5dmZTbVpnN3JnejMxS3BTQ3RXQysxUzlw?=
+ =?utf-8?B?NnlyYU15Y1Jmemdod0pXS1BGamF2eHArNXVBbWZLU3NlSnh5YWNlV21HMHJl?=
+ =?utf-8?B?N3pDU1JpdXBoU1FlckE4dzgzdE16WG1qK3NTWlo2bEMwcEN5b3hXVHY0UHhY?=
+ =?utf-8?B?Y3g2V2lXODhEaTVqaHkzTnBsS2RqKzZPRUh2NmFkVUVHVnluSW1QQ2JOcHpr?=
+ =?utf-8?B?ZStIV2RwekU0a0ZFTEVHNzJxZW9DdUlsY2xnSnlHVG4yaXcxMnU2Zmp3c05S?=
+ =?utf-8?B?eFdjaGNhY2pNMXJURkRTeFk2R0JKR0ZIQ0hXZDVkZ2phdUh3UUpOeEk2V0VN?=
+ =?utf-8?B?emxzcTQrV00vdnJvTFRzMHY1UUs3WXBNTXEzNlZGRVA5SFMwZ1JETGdmc0hH?=
+ =?utf-8?B?TWdEZ0NNWmhqM04vQUxVbzBQQWZMMlRaUHlzZDl3MFQwRUQzek0vcGRSZllo?=
+ =?utf-8?B?dStFeVV3WlM2TFFIL3E2L3hUcm94UEttWXVUOHp5M2sraE84aXA0bjg0NlhC?=
+ =?utf-8?B?NTQ4TVhXSytzVU4valhBNEdiTlJmcEJZVGo1NG53aWdaNFhXajRzTlhjRDVH?=
+ =?utf-8?B?VDVGdFBib0Y0SXdZZXFXay9TSExXZXE2WlRwUjhQYUNFblpJajRxT0lhalE4?=
+ =?utf-8?B?R0IvYkEvSCtBcW5SZ2Rjc09nMmNiUHh0YjRQMFVoRkdBOWVyaTdFNXBNTEdY?=
+ =?utf-8?B?Z3pseC9UYldCeUdFTEtSVitVQWtpYWFndFJZdDM5MC9xTW5OVnVwWWliRlZn?=
+ =?utf-8?B?N3N1d1BROGRDdURibVYrNDY4bVlSZEpVT0tOZy9KNmMwc3RLbnY3VjdkdE1K?=
+ =?utf-8?Q?pm4vSOUuInGBkUZJO/pmKTihXmFl3MNPTNIww=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <A7960ADBDA26B643B5CA920AE7DD9514@jpnprd01.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -91,936 +170,96 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-nuc-led-v1-1-ea49c5eb1174@baylibre.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqAIBCF4VeJWSfoEN1eJVqUTjURFloRSO+e1
- fKD/5wAnhyThzoJ4Ohkz6uNUGkCeursSIJNNKDEXKEqhT20WMgINNQVCitZZD3EenM08PU9Ne1
- vf/Qz6f2dw30/VVTHBGsAAAA=
-X-Change-ID: 20261218-nuc-led-2dea7129074b
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, David Lechner <dlechner@baylibre.com>, 
- Armin Wolf <W_Armin@gmx.de>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: linux-leds@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=29579;
- i=dlechner@baylibre.com; h=from:subject:message-id;
- bh=juvBlkQ6qfULOSfm28uopaItAna/vPVjtsk7jE1RvJA=;
- b=owEBbQGS/pANAwAKAcLMIAH/AY/AAcsmYgBrJdHshyx+JhUSxlpvb4L228XivxQ6JrC5wxkM1
- gOJ0Lrl/RSJATMEAAEKAB0WIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCayXR7AAKCRDCzCAB/wGP
- wNJsB/4rPUbAfOwhC5pspHoQg16sajDGIZ8n3lFP8JqpXkZiCKQTBenTmuDIOucOkgfZweucR4n
- kxzClq5F6pR2I6H9CepKQIprJSooCn4+7kpd9WGPSx1YwCQ3aa5wTs8r1+sxL22KxxVZ3dCRvoF
- GQ8MMCVDpbLxwwLSgcGmufQSuIQ4uut5/K5snVObE4DVcpLXHFdUhBpmvVEcByty2Irerht0byk
- I+5/zgxt/QN75JetUokPf4KanKV/pFXETeJJGOBGUjoRWKalKkdrzMJvUcZTWPjOLzXNBPH+A94
- FtReucxkz++uvfqnJ7VjyyUUTetnYCjouo9GKfLwR5pKQ1oM
-X-Developer-Key: i=dlechner@baylibre.com; a=openpgp;
- fpr=8A73D82A6A1F509907F373881F8AF88C82F77C03
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYCPR01MB10038.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: ab80bf69-ecd0-47b3-4a77-08df5da09bef
+X-MS-Exchange-CrossTenant-originalarrivaltime: 19 Dec 2026 07:20:50.1636
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB17914
 
-Add a driver for the power button LED and the ring LED of the Intel NUC
-Kit NUC6CAY, which the firmware lets the OS control through WMI when an
-LED is set to "SW control" in the BIOS setup.
-
-Both LEDs are registered as multicolor LEDs with on/off channels: blue
-and amber for the power button LED, red, green and blue for the ring LED,
-mapped to the colors the firmware can show. The firmware's blink rates
-are used for blink_set, and its fades are offered as a hw_pattern.
-
-The firmware rejects every command for an LED that isn't in "SW control",
-so only the LEDs that answer at probe are registered. It also keeps each
-LED's setting through reboots and while the system is off, so the driver
-reads the setting at probe and doesn't turn the LEDs off when it is
-removed.
-
-Other NUCs use the same WMI GUID with a different interface, and the
-firmware's replies can't tell them apart, so the driver only binds on
-boards matched by DMI.
-
-Signed-off-by: David Lechner <dlechner@baylibre.com>
----
-The Intel NUC6CAY has a power button LED and a ring LED that can be
-controlled via WMI once they are set to "SW control" in the BIOS setup.
-This adds a driver for them using the LED class, including the hardware
-blink and fade modes.
-
-There was an attempt at this back in 2021 [1], but it used a custom sysfs
-interface and wasn't merged. This one starts over and sticks to the
-standard LED ABI.
-
-Tested on a NUC6CAY.
-
-[1]: https://lore.kernel.org/all/cover.1621349813.git.mchehab+huawei@kernel.org/
----
- Documentation/leds/index.rst                    |   1 +
- Documentation/leds/leds-intel-wmi-nuc.rst       |  66 +++
- Documentation/wmi/devices/intel-wmi-nuc-led.rst | 142 ++++++
- MAINTAINERS                                     |   9 +
- drivers/platform/x86/intel/wmi/Kconfig          |  13 +
- drivers/platform/x86/intel/wmi/Makefile         |   2 +
- drivers/platform/x86/intel/wmi/nuc-led.c        | 556 ++++++++++++++++++++++++
- 7 files changed, 789 insertions(+)
-
-diff --git a/Documentation/leds/index.rst b/Documentation/leds/index.rst
-index 23fa9ff7aaf4b..de72834072d60 100644
---- a/Documentation/leds/index.rst
-+++ b/Documentation/leds/index.rst
-@@ -19,6 +19,7 @@ LEDs
-    leds-blinkm
-    leds-cht-wcove
-    leds-el15203000
-+   leds-intel-wmi-nuc
-    leds-lm3556
-    leds-lp3944
-    leds-lp5521
-diff --git a/Documentation/leds/leds-intel-wmi-nuc.rst b/Documentation/leds/leds-intel-wmi-nuc.rst
-new file mode 100644
-index 0000000000000..f0f76ebef2c78
---- /dev/null
-+++ b/Documentation/leds/leds-intel-wmi-nuc.rst
-@@ -0,0 +1,66 @@
-+.. SPDX-License-Identifier: GPL-2.0-only
-+
-+====================================
-+Kernel driver for Intel NUC Kit LEDs
-+====================================
-+
-+The intel-wmi-nuc-led driver controls the power button LED and the ring LED
-+of the Intel NUC Kit NUC6CAY. See
-+Documentation/wmi/devices/intel-wmi-nuc-led.rst for the firmware interface.
-+
-+Each LED is registered only if it is set to "SW control" in the BIOS setup
-+(Advanced > Power > Secondary Power Settings). In the other modes the
-+firmware drives the LED itself and rejects commands from the OS.
-+
-+Both LEDs are multicolor LEDs with a brightness from 0 to 100. Each channel
-+is either on or off (``max_intensity`` is 1):
-+
-+- ``multi:power``, the power button LED, has blue and amber channels. It
-+  can't show both at once; if both channels are on, it shows amber.
-+- ``rgb:indicator``, the ring LED, has red, green and blue channels. Every
-+  combination is a color the firmware can show: for example red and blue
-+  together show pink.
-+
-+The firmware keeps an LED's setting through reboots and while the system is
-+off, so the driver reads the current setting at probe and doesn't turn the
-+LEDs off when it is removed. As for any LED, removing the driver while a
-+trigger is set turns that LED off.
-+
-+Blinking
-+--------
-+
-+The firmware can blink an LED at 1, 0.5 or 0.25 Hz, on for half of each
-+period. The LED core uses these for a ``delay_on`` and ``delay_off`` of 500,
-+1000 or 2000 ms, both the same; for any other timing it blinks the LED in
-+software.
-+
-+/sys/class/leds/<led>/hw_pattern
-+--------------------------------
-+
-+The only supported pattern is a fade up to brightness B and back down::
-+
-+    "0 2000 B 2000"
-+
-+	^
-+	|
-+      B-|     ---
-+	|    /   \
-+	|   /     \
-+	|  /       \     /
-+	| /         \   /
-+    Min-|-           ---
-+	|
-+	0------2------4--> time (sec)
-+
-+B is 1 to 100, and the rise and fall times must be the same: 500, 1000 or
-+2000 ms, for fade frequencies of 1, 1/2 and 1/4 Hz. As with blinking, the
-+brightness can be changed by writing the brightness attribute while the LED
-+fades.
-+
-+The firmware's fade is not exact: at the bottom the LED is dim rather than
-+off, and on a NUC6CAY the fade periods measured 6% to 18% longer than
-+nominal.
-+
-+According to Intel, BIOS versions before AY0038 have only 1 Hz and 1/4 Hz
-+blinking and a single fade, with no stated frequency. The driver hasn't been
-+tested with those versions.
-diff --git a/Documentation/wmi/devices/intel-wmi-nuc-led.rst b/Documentation/wmi/devices/intel-wmi-nuc-led.rst
-new file mode 100644
-index 0000000000000..0734acde128b7
---- /dev/null
-+++ b/Documentation/wmi/devices/intel-wmi-nuc-led.rst
-@@ -0,0 +1,142 @@
-+.. SPDX-License-Identifier: GPL-2.0-only
-+
-+========================================
-+Intel NUC LED driver (intel-wmi-nuc-led)
-+========================================
-+
-+Introduction
-+============
-+
-+The Intel NUC Kits NUC6CAY and NUC7i[x]BN have a power button LED and a
-+ring LED on the front panel. In the BIOS setup (Advanced > Power > Secondary
-+Power Settings), each LED can show the power state, disk activity and other
-+states, or be set to "SW control". In "SW control" the firmware leaves the
-+LED to the OS, which sets it through a WMI interface that Intel documented in
-+its support article 000023426, "Use WMI Explorer to Program the Ring LED and
-+Button LED".
-+
-+The driver registers each LED that is in "SW control" as a multicolor LED;
-+see Documentation/leds/leds-intel-wmi-nuc.rst. It only binds on the NUC6CAY
-+(board NUC6CAYB), the only one tested so far.
-+
-+WMI interface description
-+=========================
-+
-+The WMI interface description can be decoded from the embedded binary MOF (bmof)
-+data using the `bmfdec <https://github.com/pali/bmfdec>`_ utility:
-+
-+::
-+
-+  [WMI, Locale("MS\0x409"),
-+   Description("This class contains the definition of the package used in other classes"),
-+   guid("{53FAF357-C2BE-44f3-AF46-7A7A6AA9ADAE}")]
-+  class CISD_Package {
-+    [WmiDataId(1), read, write, Description("128 bytes of data")] uint8 Bytes[128];
-+  };
-+
-+  [WMI, Dynamic, Provider("WmiProv"), Locale("MS\0x409"), Description("CISD WMI - EC"),
-+   guid("{8C5DA44C-CDC3-46b3-8619-4E26D34390B7}")]
-+  class CISD_WMI {
-+    [key, read] string InstanceName;
-+    [read] boolean Active;
-+
-+    [WmiMethodId(1), Implemented, read, write, Description("Return the contents of a package")]
-+    void GetState([in, Description("Command")] uint32 Cmd,
-+                  [out, Description("Package Data")] CISD_Package Data);
-+
-+    [WmiMethodId(2), Implemented, read, write, Description("Return the contents of a package")]
-+    void SetState([in, Description("Command")] uint32 Cmd,
-+                  [out, Description("Package Data")] CISD_Package Data);
-+  };
-+
-+``GetState`` reads an LED's setting and ``SetState`` changes it. The 4 bytes
-+of ``Cmd`` hold the arguments, and only the first 4 bytes of the returned
-+package are used.
-+
-+GetState
-+--------
-+
-+Input byte 0 selects the LED: 1 for the power button LED, 2 for the ring LED.
-+Bytes 1 to 3 are reserved.
-+
-+The output is ``[status, brightness, behavior, color]``.
-+
-+SetState
-+--------
-+
-+The input is ``[led, brightness, behavior, color]``. The output has a status
-+for each field, ``[brightness status, behavior status, color status, 0]``.
-+The firmware checks and stores each field on its own: if one field is out of
-+range, the other two are still applied.
-+
-+Values
-+------
-+
-+Status:
-+
-+==== ==========================================================
-+0x00 Success
-+0xE1 Function not supported (also returned for an unknown LED)
-+0xE2 Undefined device: the LED isn't set to "SW control"
-+0xE3 The embedded controller doesn't respond
-+0xE4 Invalid parameter
-+0xEF Unexpected error
-+==== ==========================================================
-+
-+Brightness: 0 to 100 (percent).
-+
-+Behavior:
-+
-+==== =================
-+0x01 Blink at 1 Hz
-+0x02 Blink at 0.25 Hz
-+0x03 Fade at 1 Hz
-+0x04 Always on
-+0x05 Blink at 0.5 Hz
-+0x06 Fade at 0.25 Hz
-+0x07 Fade at 0.5 Hz
-+==== =================
-+
-+According to Intel, BIOS versions before AY0038 (NUC6CAY) and BN0043
-+(NUC7i[x]BN) have only behaviors 1 to 4, and behavior 3 is just "Fade".
-+
-+Color, power button LED:
-+
-+==== =======
-+0x00 Off
-+0x01 Blue
-+0x02 Amber
-+==== =======
-+
-+The firmware also accepts 0x03, which shows amber.
-+
-+Color, ring LED:
-+
-+==== =======
-+0x00 Off
-+0x01 Cyan
-+0x02 Pink
-+0x03 Yellow
-+0x04 Blue
-+0x05 Red
-+0x06 Green
-+0x07 White
-+==== =======
-+
-+Behavior 0 is rejected, so an LED is turned off with brightness 0 or color 0.
-+
-+Things to keep in mind
-+======================
-+
-+- Right after an LED is switched to "SW control" in the BIOS setup,
-+  GetState returns 0 for the brightness, behavior and color, which isn't a
-+  valid setting.
-+- Other NUCs use the same GUID: the NUC8 and later for a different
-+  interface, and some (e.g. the NUC6i7KYB) answer with all zeros. Zeros are
-+  also what ``GetState`` returns for an LED that was just switched to
-+  "SW control", so the interface can't be probed, and the driver matches
-+  the board with DMI instead.
-+- The firmware keeps an LED's setting through reboots, through the BIOS setup
-+  and while the system is off (S5).
-+- On the NUC6CAY (BIOS 0076), the ``WMAA`` method only stores the values in
-+  memory shared with the embedded controller. It doesn't call into SMM.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 7545efddd014c..65a7a182edc77 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -13895,6 +13895,15 @@ S:	Maintained
- T:	git git://linuxtv.org/media.git
- F:	drivers/media/pci/intel/ivsc/
- 
-+INTEL WMI NUC LED DRIVER
-+M:	David Lechner <dlechner@baylibre.com>
-+L:	linux-leds@vger.kernel.org
-+L:	platform-driver-x86@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/leds/leds-intel-wmi-nuc.rst
-+F:	Documentation/wmi/devices/intel-wmi-nuc-led.rst
-+F:	drivers/platform/x86/intel/wmi/nuc-led.c
-+
- INTEL WMI SLIM BOOTLOADER (SBL) FIRMWARE UPDATE DRIVER
- S:	Orphan
- W:	https://slimbootloader.github.io/security/firmware-update.html
-diff --git a/drivers/platform/x86/intel/wmi/Kconfig b/drivers/platform/x86/intel/wmi/Kconfig
-index 8e159f712179d..149218b68a362 100644
---- a/drivers/platform/x86/intel/wmi/Kconfig
-+++ b/drivers/platform/x86/intel/wmi/Kconfig
-@@ -6,6 +6,19 @@
- config INTEL_WMI
- 	bool
- 
-+config INTEL_WMI_NUC_LED
-+	tristate "Intel NUC LED WMI driver"
-+	depends on ACPI_WMI
-+	depends on LEDS_CLASS_MULTICOLOR
-+	select INTEL_WMI
-+	help
-+	  Say Y here to control the power button LED and the ring LED of the
-+	  Intel NUC Kit NUC6CAY. Each LED must be set to "SW control" in the
-+	  BIOS setup to be controlled by this driver.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called intel-wmi-nuc-led.
-+
- config INTEL_WMI_SBL_FW_UPDATE
- 	tristate "Intel WMI Slim Bootloader firmware update signaling driver"
- 	depends on ACPI_WMI
-diff --git a/drivers/platform/x86/intel/wmi/Makefile b/drivers/platform/x86/intel/wmi/Makefile
-index c2d56d25dea0b..3ab8bd0891878 100644
---- a/drivers/platform/x86/intel/wmi/Makefile
-+++ b/drivers/platform/x86/intel/wmi/Makefile
-@@ -3,6 +3,8 @@
- # Intel x86 Platform Specific Drivers
- #
- 
-+intel-wmi-nuc-led-y					:= nuc-led.o
-+obj-$(CONFIG_INTEL_WMI_NUC_LED)		+= intel-wmi-nuc-led.o
- intel-wmi-sbl-fw-update-y				:= sbl-fw-update.o
- obj-$(CONFIG_INTEL_WMI_SBL_FW_UPDATE)	+= intel-wmi-sbl-fw-update.o
- intel-wmi-thunderbolt-y					:= thunderbolt.o
-diff --git a/drivers/platform/x86/intel/wmi/nuc-led.c b/drivers/platform/x86/intel/wmi/nuc-led.c
-new file mode 100644
-index 0000000000000..2c3c95bd327f8
---- /dev/null
-+++ b/drivers/platform/x86/intel/wmi/nuc-led.c
-@@ -0,0 +1,556 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Intel NUC LED WMI driver
-+ *
-+ * Controls the power button LED and the ring LED of the Intel NUC Kit
-+ * NUC6CAY, using the WMI interface that Intel documented in its support
-+ * article 000023426, "Use WMI Explorer to Program the Ring LED and Button
-+ * LED".
-+ *
-+ * The firmware only accepts commands for an LED that is set to "SW control"
-+ * in the BIOS setup (Advanced > Power > Secondary Power Settings), so only
-+ * those LEDs are registered.
-+ *
-+ * The firmware keeps the last setting of an LED through reboots and while
-+ * the system is off, so this driver reads the LEDs' setting at probe and
-+ * doesn't turn them off when it is removed.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/container_of.h>
-+#include <linux/device.h>
-+#include <linux/dmi.h>
-+#include <linux/errno.h>
-+#include <linux/led-class-multicolor.h>
-+#include <linux/leds.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/types.h>
-+#include <linux/wmi.h>
-+
-+#define NUC_LED_GUID "8C5DA44C-CDC3-46B3-8619-4E26D34390B7"
-+
-+#define NUC_LED_METHOD_GET_STATE	1
-+#define NUC_LED_METHOD_SET_STATE	2
-+
-+/*
-+ * Both methods take 4 bytes: the LED ID, then for SetState its brightness,
-+ * behavior and color. GetState returns a status code followed by the
-+ * brightness, behavior and color. SetState returns one status code each for
-+ * the brightness, behavior and color; the firmware applies every valid field
-+ * even if another one is rejected.
-+ */
-+#define NUC_LED_ARGS_SIZE		4
-+#define NUC_LED_ARG_ID			0
-+#define NUC_LED_ARG_BRIGHTNESS		1
-+#define NUC_LED_ARG_BEHAVIOR		2
-+#define NUC_LED_ARG_COLOR		3
-+#define NUC_LED_SET_STATUS_COUNT	3
-+
-+#define NUC_LED_STATUS_OK		0x00
-+#define NUC_LED_STATUS_NOT_SUPPORTED	0xe1
-+#define NUC_LED_STATUS_UNDEFINED_DEVICE	0xe2	/* LED not in SW control */
-+#define NUC_LED_STATUS_EC_NO_RESPONSE	0xe3
-+#define NUC_LED_STATUS_INVALID_PARAM	0xe4
-+
-+#define NUC_LED_ID_POWER		1
-+#define NUC_LED_ID_RING			2
-+
-+/* Firmware behaviors: always on, or a hardware blink or fade */
-+enum nuc_led_behavior {
-+	NUC_LED_BLINK_1HZ	= 1,
-+	NUC_LED_BLINK_0_25HZ	= 2,
-+	NUC_LED_FADE_1HZ	= 3,
-+	NUC_LED_ALWAYS_ON	= 4,
-+	NUC_LED_BLINK_0_5HZ	= 5,
-+	NUC_LED_FADE_0_25HZ	= 6,
-+	NUC_LED_FADE_0_5HZ	= 7,
-+};
-+
-+#define NUC_LED_MAX_BRIGHTNESS		100
-+#define NUC_LED_MAX_CHANNELS		3
-+
-+/*
-+ * The firmware selects colors by number. Each LED is a multicolor LED whose
-+ * channels are either on or off; a mask with one bit per channel, in
-+ * channel order, maps to the firmware's color number and back.
-+ */
-+struct nuc_led_desc {
-+	u8 id;
-+	const char *label;
-+	unsigned int num_channels;
-+	unsigned int channels[NUC_LED_MAX_CHANNELS];
-+	/* channel mask -> firmware color, indexed by mask */
-+	const u8 *mask_to_color;
-+	/* firmware color -> channel mask, indexed by color */
-+	const u8 *color_to_mask;
-+	unsigned int num_colors;
-+	/* channel mask to use while the firmware reports the LED as off */
-+	u8 default_mask;
-+};
-+
-+/* Channel mask bits, in the channel order of nuc_led_descs[] */
-+#define NUC_LED_POWER_BLUE		BIT(0)
-+#define NUC_LED_POWER_AMBER		BIT(1)
-+
-+#define NUC_LED_RING_RED		BIT(0)
-+#define NUC_LED_RING_GREEN		BIT(1)
-+#define NUC_LED_RING_BLUE		BIT(2)
-+#define NUC_LED_RING_ALL		(NUC_LED_RING_RED | NUC_LED_RING_GREEN | \
-+					 NUC_LED_RING_BLUE)
-+
-+/*
-+ * Power button LED: blue or amber. The firmware accepts color 3 as well,
-+ * which shows amber like color 2. Blue and amber can't be lit together,
-+ * so amber wins when both channels are on.
-+ */
-+static const u8 nuc_led_power_mask_to_color[] = {
-+	[0] = 0,
-+	[NUC_LED_POWER_BLUE] = 1,
-+	[NUC_LED_POWER_AMBER] = 2,
-+	[NUC_LED_POWER_BLUE | NUC_LED_POWER_AMBER] = 2,
-+};
-+
-+static const u8 nuc_led_power_color_to_mask[] = {
-+	[0] = 0,
-+	[1] = NUC_LED_POWER_BLUE,
-+	[2] = NUC_LED_POWER_AMBER,
-+	[3] = NUC_LED_POWER_AMBER,
-+};
-+
-+static const u8 nuc_led_ring_mask_to_color[] = {
-+	[0] = 0,						/* off */
-+	[NUC_LED_RING_RED] = 5,					/* red */
-+	[NUC_LED_RING_GREEN] = 6,				/* green */
-+	[NUC_LED_RING_RED | NUC_LED_RING_GREEN] = 3,		/* yellow */
-+	[NUC_LED_RING_BLUE] = 4,				/* blue */
-+	[NUC_LED_RING_RED | NUC_LED_RING_BLUE] = 2,		/* pink */
-+	[NUC_LED_RING_GREEN | NUC_LED_RING_BLUE] = 1,		/* cyan */
-+	[NUC_LED_RING_ALL] = 7,					/* white */
-+};
-+
-+static const u8 nuc_led_ring_color_to_mask[] = {
-+	[0] = 0,
-+	[1] = NUC_LED_RING_GREEN | NUC_LED_RING_BLUE,
-+	[2] = NUC_LED_RING_RED | NUC_LED_RING_BLUE,
-+	[3] = NUC_LED_RING_RED | NUC_LED_RING_GREEN,
-+	[4] = NUC_LED_RING_BLUE,
-+	[5] = NUC_LED_RING_RED,
-+	[6] = NUC_LED_RING_GREEN,
-+	[7] = NUC_LED_RING_ALL,
-+};
-+
-+static const struct nuc_led_desc nuc_led_descs[] = {
-+	{
-+		.id = NUC_LED_ID_POWER,
-+		.label = "multi:" LED_FUNCTION_POWER,
-+		.num_channels = 2,
-+		.channels = { LED_COLOR_ID_BLUE, LED_COLOR_ID_AMBER },
-+		.mask_to_color = nuc_led_power_mask_to_color,
-+		.color_to_mask = nuc_led_power_color_to_mask,
-+		.num_colors = ARRAY_SIZE(nuc_led_power_color_to_mask),
-+		.default_mask = NUC_LED_POWER_BLUE,
-+	},
-+	{
-+		.id = NUC_LED_ID_RING,
-+		.label = "rgb:" LED_FUNCTION_INDICATOR,
-+		.num_channels = 3,
-+		.channels = { LED_COLOR_ID_RED, LED_COLOR_ID_GREEN, LED_COLOR_ID_BLUE },
-+		.mask_to_color = nuc_led_ring_mask_to_color,
-+		.color_to_mask = nuc_led_ring_color_to_mask,
-+		.num_colors = ARRAY_SIZE(nuc_led_ring_color_to_mask),
-+		.default_mask = NUC_LED_RING_ALL,
-+	},
-+};
-+
-+struct nuc_led_priv;
-+
-+struct nuc_led {
-+	struct led_classdev_mc mc_cdev;
-+	struct mc_subled subleds[NUC_LED_MAX_CHANNELS];
-+	const struct nuc_led_desc *desc;
-+	struct nuc_led_priv *priv;
-+	/* behavior to use while lit */
-+	enum nuc_led_behavior behavior;
-+};
-+
-+struct nuc_led_priv {
-+	struct wmi_device *wdev;
-+	/* The firmware method uses a single buffer for every call. */
-+	struct mutex lock;
-+	struct nuc_led leds[ARRAY_SIZE(nuc_led_descs)];
-+};
-+
-+static int nuc_led_status_to_errno(u8 status)
-+{
-+	switch (status) {
-+	case NUC_LED_STATUS_OK:
-+		return 0;
-+	case NUC_LED_STATUS_NOT_SUPPORTED:
-+		return -EOPNOTSUPP;
-+	case NUC_LED_STATUS_UNDEFINED_DEVICE:
-+		return -ENODEV;
-+	case NUC_LED_STATUS_EC_NO_RESPONSE:
-+		return -ETIMEDOUT;
-+	case NUC_LED_STATUS_INVALID_PARAM:
-+		return -EINVAL;
-+	default:
-+		return -EIO;
-+	}
-+}
-+
-+static int nuc_led_call(struct nuc_led_priv *priv, u32 method_id,
-+			const u8 in[NUC_LED_ARGS_SIZE], u8 out[NUC_LED_ARGS_SIZE])
-+{
-+	u8 args[NUC_LED_ARGS_SIZE];
-+	const struct wmi_buffer input = { .length = sizeof(args), .data = args };
-+	struct wmi_buffer output;
-+	int ret;
-+
-+	memcpy(args, in, sizeof(args));
-+
-+	scoped_guard(mutex, &priv->lock)
-+		ret = wmidev_invoke_method(priv->wdev, 0, method_id, &input, &output,
-+					   NUC_LED_ARGS_SIZE);
-+	if (ret)
-+		return ret;
-+
-+	memcpy(out, output.data, NUC_LED_ARGS_SIZE);
-+	kfree(output.data);
-+
-+	return 0;
-+}
-+
-+static int nuc_led_get_state(struct nuc_led_priv *priv, u8 id,
-+			     u8 state[NUC_LED_ARGS_SIZE])
-+{
-+	const u8 in[NUC_LED_ARGS_SIZE] = { [NUC_LED_ARG_ID] = id };
-+	int ret;
-+
-+	ret = nuc_led_call(priv, NUC_LED_METHOD_GET_STATE, in, state);
-+	if (ret)
-+		return ret;
-+
-+	return nuc_led_status_to_errno(state[0]);
-+}
-+
-+static int nuc_led_set_state(struct nuc_led *led, u8 brightness,
-+			     enum nuc_led_behavior behavior, u8 color)
-+{
-+	const u8 in[NUC_LED_ARGS_SIZE] = {
-+		[NUC_LED_ARG_ID] = led->desc->id,
-+		[NUC_LED_ARG_BRIGHTNESS] = brightness,
-+		[NUC_LED_ARG_BEHAVIOR] = behavior,
-+		[NUC_LED_ARG_COLOR] = color,
-+	};
-+	u8 out[NUC_LED_ARGS_SIZE];
-+	int i, ret;
-+
-+	ret = nuc_led_call(led->priv, NUC_LED_METHOD_SET_STATE, in, out);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < NUC_LED_SET_STATUS_COUNT; i++) {
-+		ret = nuc_led_status_to_errno(out[i]);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static struct nuc_led *to_nuc_led(struct led_classdev *cdev)
-+{
-+	return container_of(lcdev_to_mccdev(cdev), struct nuc_led, mc_cdev);
-+}
-+
-+/* The firmware color for the channels that are currently on */
-+static u8 nuc_led_color(struct nuc_led *led)
-+{
-+	unsigned int i;
-+	u8 mask = 0;
-+
-+	for (i = 0; i < led->mc_cdev.num_colors; i++)
-+		if (led->subleds[i].intensity)
-+			mask |= BIT(i);
-+
-+	return led->desc->mask_to_color[mask];
-+}
-+
-+static int nuc_led_update(struct nuc_led *led, enum led_brightness brightness)
-+{
-+	u8 color = nuc_led_color(led);
-+
-+	/*
-+	 * Brightness 0 ends any hardware blink or fade, as the LED core
-+	 * expects. With every channel off, the blink or fade resumes once a
-+	 * channel is turned back on.
-+	 */
-+	if (!brightness)
-+		led->behavior = NUC_LED_ALWAYS_ON;
-+
-+	/* The firmware rejects behavior 0, so "off" uses a valid behavior. */
-+	if (!brightness || !color)
-+		return nuc_led_set_state(led, 0, NUC_LED_ALWAYS_ON, 0);
-+
-+	return nuc_led_set_state(led, brightness, led->behavior, color);
-+}
-+
-+static int nuc_led_brightness_set(struct led_classdev *cdev,
-+				  enum led_brightness brightness)
-+{
-+	return nuc_led_update(to_nuc_led(cdev), brightness);
-+}
-+
-+/*
-+ * Hardware blinks are on, then off, for half a period each; hardware fades
-+ * ramp up, then down, for half a period each.
-+ */
-+static const struct {
-+	unsigned long half_period_ms;
-+	enum nuc_led_behavior blink;
-+	enum nuc_led_behavior fade;
-+} nuc_led_rates[] = {
-+	{  500, NUC_LED_BLINK_1HZ, NUC_LED_FADE_1HZ },
-+	{ 1000, NUC_LED_BLINK_0_5HZ, NUC_LED_FADE_0_5HZ },
-+	{ 2000, NUC_LED_BLINK_0_25HZ, NUC_LED_FADE_0_25HZ },
-+};
-+
-+static int nuc_led_find_rate(unsigned long half_period_ms)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(nuc_led_rates); i++)
-+		if (nuc_led_rates[i].half_period_ms == half_period_ms)
-+			return i;
-+
-+	return -EINVAL;
-+}
-+
-+/* Light the LED with a hardware blink or fade. */
-+static int nuc_led_set_behavior(struct nuc_led *led,
-+				enum nuc_led_behavior behavior,
-+				enum led_brightness brightness)
-+{
-+	int ret;
-+
-+	led->behavior = behavior;
-+
-+	ret = nuc_led_update(led, brightness);
-+	if (ret) {
-+		led->behavior = NUC_LED_ALWAYS_ON;
-+		return ret;
-+	}
-+
-+	/*
-+	 * The LED core doesn't record the brightness of a hardware blink or
-+	 * pattern, but reapplies cdev->brightness when the color changes.
-+	 */
-+	led->mc_cdev.led_cdev.brightness = brightness;
-+
-+	return 0;
-+}
-+
-+static int nuc_led_blink_set(struct led_classdev *cdev, unsigned long *delay_on,
-+			     unsigned long *delay_off)
-+{
-+	struct nuc_led *led = to_nuc_led(cdev);
-+	int rate;
-+
-+	if (!*delay_on && !*delay_off)
-+		*delay_on = *delay_off = nuc_led_rates[0].half_period_ms;
-+
-+	/*
-+	 * Only an exact match blinks in hardware. Anything else falls back to
-+	 * the LED core's software blink, which needs the LED steady; the timer
-+	 * trigger sets delay_on and delay_off one at a time, so rounding here
-+	 * would make some rates unreachable.
-+	 */
-+	rate = *delay_on == *delay_off ? nuc_led_find_rate(*delay_on) : -EINVAL;
-+	if (rate < 0 || !nuc_led_color(led)) {
-+		led->behavior = NUC_LED_ALWAYS_ON;
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * Coming from a software blink, the brightness is 0 if the blink was
-+	 * stopped while off; the LED core keeps the on level in
-+	 * blink_brightness.
-+	 */
-+	return nuc_led_set_behavior(led, nuc_led_rates[rate].blink,
-+				    cdev->brightness ?: cdev->blink_brightness ?:
-+				    cdev->max_brightness);
-+}
-+
-+/*
-+ * The only hardware pattern is a fade, "0 T B T": up to brightness B in T ms
-+ * and back down in T ms, repeated indefinitely. T is 500, 1000 or 2000. The
-+ * firmware's fade doesn't quite reach off at the bottom.
-+ */
-+static int nuc_led_pattern_set(struct led_classdev *cdev,
-+			       struct led_pattern *pattern, u32 len, int repeat)
-+{
-+	struct nuc_led *led = to_nuc_led(cdev);
-+	int rate;
-+
-+	if (repeat > 0 || len != 2 || pattern[0].brightness != 0 ||
-+	    !pattern[1].brightness ||
-+	    pattern[1].brightness > cdev->max_brightness ||
-+	    pattern[0].delta_t != pattern[1].delta_t)
-+		return -EINVAL;
-+
-+	rate = nuc_led_find_rate(pattern[0].delta_t);
-+	if (rate < 0 || !nuc_led_color(led))
-+		return -EINVAL;
-+
-+	return nuc_led_set_behavior(led, nuc_led_rates[rate].fade,
-+				    pattern[1].brightness);
-+}
-+
-+static int nuc_led_pattern_clear(struct led_classdev *cdev)
-+{
-+	return nuc_led_update(to_nuc_led(cdev), LED_OFF);
-+}
-+
-+static int nuc_led_register(struct nuc_led_priv *priv, struct nuc_led *led,
-+			    const struct nuc_led_desc *desc)
-+{
-+	struct device *dev = &priv->wdev->dev;
-+	struct led_classdev *cdev = &led->mc_cdev.led_cdev;
-+	u8 state[NUC_LED_ARGS_SIZE];
-+	u8 brightness, behavior, color, mask;
-+	unsigned int i;
-+	int ret;
-+
-+	ret = nuc_led_get_state(priv, desc->id, state);
-+	if (ret == -ENODEV) {
-+		dev_dbg(dev, "%s LED is not in SW control\n", desc->label);
-+		return ret;
-+	}
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to read the %s LED\n",
-+				     desc->label);
-+
-+	brightness = state[NUC_LED_ARG_BRIGHTNESS];
-+	behavior = state[NUC_LED_ARG_BEHAVIOR];
-+	color = state[NUC_LED_ARG_COLOR];
-+
-+	/*
-+	 * Right after an LED is switched to SW control the firmware reports
-+	 * brightness, behavior and color 0, which isn't a valid setting; treat
-+	 * that and any other invalid state as off.
-+	 */
-+	if (brightness > NUC_LED_MAX_BRIGHTNESS || color >= desc->num_colors ||
-+	    behavior < NUC_LED_BLINK_1HZ || behavior > NUC_LED_FADE_0_5HZ)
-+		brightness = 0;
-+
-+	mask = color < desc->num_colors ? desc->color_to_mask[color] : 0;
-+	if (!brightness || !mask) {
-+		brightness = 0;
-+		mask = desc->default_mask;
-+	}
-+
-+	led->desc = desc;
-+	led->priv = priv;
-+	/*
-+	 * A hardware blink or fade set before the driver was loaded keeps
-+	 * going until the LED is next changed; the LED core can't represent it.
-+	 */
-+	led->behavior = NUC_LED_ALWAYS_ON;
-+
-+	for (i = 0; i < desc->num_channels; i++) {
-+		led->subleds[i].color_index = desc->channels[i];
-+		led->subleds[i].max_intensity = 1;
-+		led->subleds[i].intensity = !!(mask & BIT(i));
-+	}
-+
-+	led->mc_cdev.subled_info = led->subleds;
-+	led->mc_cdev.num_colors = desc->num_channels;
-+
-+	/* The firmware keeps the setting, so don't turn the LED off on removal. */
-+	cdev->name = desc->label;
-+	cdev->flags = LED_RETAIN_AT_SHUTDOWN;
-+	cdev->max_brightness = NUC_LED_MAX_BRIGHTNESS;
-+	cdev->brightness = brightness;
-+	cdev->brightness_set_blocking = nuc_led_brightness_set;
-+	cdev->blink_set = nuc_led_blink_set;
-+	cdev->pattern_set = nuc_led_pattern_set;
-+	cdev->pattern_clear = nuc_led_pattern_clear;
-+
-+	return devm_led_classdev_multicolor_register(dev, &led->mc_cdev);
-+}
-+
-+/*
-+ * Other NUCs use the same GUID: the NUC8 and later for a different interface,
-+ * and some (e.g. the NUC6i7KYB) answer with all zeros. Zeros are also what
-+ * this firmware returns for an LED that was just switched to "SW control",
-+ * so the interface can't be probed. Only bind on boards known to have it.
-+ */
-+static const struct dmi_system_id nuc_led_dmi_table[] = {
-+	{
-+		/* NUC6CAY */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "Intel Corporation"),
-+			DMI_EXACT_MATCH(DMI_BOARD_NAME, "NUC6CAYB"),
-+		},
-+	},
-+	{ }
-+};
-+
-+static int nuc_led_probe(struct wmi_device *wdev, const void *context)
-+{
-+	struct device *dev = &wdev->dev;
-+	struct nuc_led_priv *priv;
-+	unsigned int i, registered = 0;
-+	int ret;
-+
-+	if (!dmi_check_system(nuc_led_dmi_table))
-+		return -ENODEV;
-+
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->wdev = wdev;
-+
-+	ret = devm_mutex_init(dev, &priv->lock);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < ARRAY_SIZE(nuc_led_descs); i++) {
-+		ret = nuc_led_register(priv, &priv->leds[i], &nuc_led_descs[i]);
-+		if (ret == -ENODEV)
-+			continue;
-+		if (ret)
-+			return ret;
-+
-+		registered++;
-+	}
-+
-+	return registered ? 0 : -ENODEV;
-+}
-+
-+static const struct wmi_device_id nuc_led_id_table[] = {
-+	{ .guid_string = NUC_LED_GUID },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(wmi, nuc_led_id_table);
-+
-+static struct wmi_driver nuc_led_driver = {
-+	.driver = {
-+		.name = "intel-wmi-nuc-led",
-+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
-+	},
-+	.id_table = nuc_led_id_table,
-+	.probe = nuc_led_probe,
-+	.no_singleton = true,
-+};
-+module_wmi_driver(nuc_led_driver);
-+
-+MODULE_AUTHOR("David Lechner <dlechner@baylibre.com>");
-+MODULE_DESCRIPTION("Intel NUC LED WMI driver");
-+MODULE_LICENSE("GPL");
-
----
-base-commit: 2d2c81b350bf9edbcf74532a842781a7ad8d5271
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86.git for-next
-change-id: 20261218-nuc-led-2dea7129074b
-
-Best regards,
---  
-David Lechner <dlechner@baylibre.com>
-
+SGkgUm9uZywNCg0KT24gU2F0LCAyMDI2LTEyLTE5IGF0IDA1OjM4ICswODAwLCBSb25nIFpoYW5n
+IHdyb3RlOg0KPiBQdW5uYXkgcHJlZmVycyBmaW5pc2hpbmcgYSBzZXJpZXMgZm9yIHJlYWQtb25s
+eSBhdXRvIHBvaW50IGNoYW5uZWxzDQo+IGZpcnN0LCBbLi4uXSBidXQgSSdkDQo+IHJlY29tbWVu
+ZCB5b3UgY29vcmRpbmF0ZSB0b2dldGhlciAobm90IG5lY2Vzc2FyaWx5IG9uLWxpc3QpIGR1cmlu
+ZyB0aGlzDQo+IHBlcmlvZC4NCg0KV2lsbCBkby4gSSdsbCB3cml0ZSB0byBQdW5uYXkgYW5kIFZs
+YWR5c2xhdiBkaXJlY3RseS4NCg0KPiBIb3cgbWFueSBtb2RlbHMgaW4gdG90YWwgc3VwcG9ydCBj
+dXN0b20gZmFuIGN1cnZlPyBJcyAyNCBhIG1ham9yaXR5PyBJJ2QNCj4gbGlrZSB0byBzZWUgYSBw
+cm9wb3J0aW9uIG9mICJxdWlya3kiIGRldmljZXMgdG8gIm5vbi1xdWlya3kiIG9uZXMsIHNvDQo+
+IHRoYXQgd2UgY2FuIGRlY2lkZSBpZiB3ZSBzaG91bGQgaW52ZXJ0IHRoZSBkZWZpbml0aW9uIG9m
+IGEgcXVpcmsuDQoNCmxlZ2lvbi1sYXB0b3AuYyBoYXMgNjkgbW9kZWwgZW50cmllcy4gMzggb2Yg
+dGhlbSB1c2UgTEVOT1ZPX0ZBTl9NRVRIT0QNCmZvciB0aGUgZmFuIGN1cnZlIGFuZCAzNSB1c2Ug
+dGhlIE90aGVyIE1ldGhvZCBmdWxsLXNwZWVkIHN3aXRjaA0KKDB4MDQwMjAwMDApLiBUaGUgMjQg
+YXJlIG91dCBvZiB0aG9zZSAzNS4NCg0KVGhlIG90aGVyIDExIGFyZSBub3Qga25vd24gdG8gYmUg
+bm9uLXF1aXJreSwgdGhvdWdoLiBUaGV5IGFyZSBqdXN0IG5vdA0KZmxhZ2dlZDogbm9ib2R5IGhh
+cyByZXBvcnRlZCB3aGV0aGVyIGZ1bGwgc3BlZWQgd29ya3MgdGhlcmUgb3V0c2lkZQ0KY3VzdG9t
+IG1vZGUuIEkgY2FuJ3QgbmFtZSBhIGZpcm13YXJlIHdoZXJlIGl0IGlzIGNvbmZpcm1lZCB0byB3
+b3JrIGluDQpiYWxhbmNlZCBvciBwZXJmb3JtYW5jZS4NCg0KVGhlIDI0IHdlcmUgbm90IGFsbCB0
+ZXN0ZWQgZWl0aGVyLiBUaGUgbGltaXRhdGlvbiB3YXMgc2VlbiBvbiBoYXJkd2FyZQ0Kb24gYSBm
+ZXcgKGUuZy4gTlJDTjIwV1csIFE3Q04sIFFOQ04pLCBhbmQgdGhlIGZsYWcgd2FzIHRoZW4gYXBw
+bGllZCB0bw0KZmlybXdhcmVzIHdob3NlIEFNTCBsb29rcyB0aGUgc2FtZS4NCg0KU28gY3VzdG9t
+LW9ubHkgbG9va3MgbGlrZSB0aGUgbm9ybWFsIGJlaGF2aW91ciB0byBtZSwgbm90IHRoZSBxdWly
+ay4NCg0KPiAtIG5vdCBlbmZvcmNpbmcgdGhlIGxpbWl0YXRpb24gdG8gdGhlIGh3bW9uIGF0dHJp
+YnV0ZXMgYXQgYWxsLCBhcyBsb25nIGFzDQo+IHRoZSB3cml0dGVuIHZhbHVlcyBzdXJ2aXZlIGFj
+cm9zcyBkaWZmZXJlbnQgbW9kZXMgKEkgZ3Vlc3MgdGhpcyBpcyB0aGUNCj4gY2FzZT8pDQoNCldo
+YXQgd2UgaGF2ZSBzZWVuIGlzIHRoYXQgb3V0c2lkZSBjdXN0b20gbW9kZSB0aGUgZmlybXdhcmUg
+YWNjZXB0cyBhbmQNCnN0b3JlcyB0aGUgYml0LCBidXQgdGhlIGZhbnMgZG8gbm90IGNoYW5nZS4g
+VGhhdCBhZ3JlZXMgd2l0aCBWbGFkeXNsYXYncw0KcmVwb3J0IG9uIExaQ040NVdXLiBXZSBoYXZl
+IG5vdCB0ZXN0ZWQgd2hldGhlciBhIGJpdCBzZXQgaW4gYmFsYW5jZWQNCnN0YXJ0cyB0byBhY3Qg
+YWZ0ZXIgYSBsYXRlciBzd2l0Y2ggdG8gY3VzdG9tLCBiZWNhdXNlIG91ciBkcml2ZXIgcmVqZWN0
+cw0KdGhhdCB3cml0ZS4gVmxhZHlzbGF2J3MgZGVzY3JpcHRpb24gc3VnZ2VzdHMgaXQgZG9lcy4N
+Cg0KSSB3b3VsZCBsZWFuIHRvIG5vdCBlbmZvcmNpbmcuIEl0IG5lZWRzIG5vIHF1aXJrIHRhYmxl
+IGluIGVpdGhlcg0KZGlyZWN0aW9uLCBhbmQgdGhlIGh3bW9uIGNvZGUgc3RheXMgaW5kZXBlbmRl
+bnQgb2YgbGVub3ZvLXdtaS1nYW1lem9uZS4NCg0KPiBGaW5lLiBMZXQncyBjb25zaWRlciB0aGlz
+IGJlaGF2aW9yIHRoZSBnb2xkZW4gc3RhbmRhcmQgYW5kIGRlZmluZSB0aGUNCj4gb3RoZXJzIGFz
+IHF1aXJrcy4NCg0KWy4uLl0NCg0KPiBJZiB0aGUgdW5pdCBpcyB1bmtub3duIGR1ZSB0byBhIG1p
+c3Npbmcgb3IgaW52YWxpZCBMRU5PVk9fRkFOX1RBQkxFX0RBVEEsDQo+IHdlJ2QgbmVlZCB0byBo
+aWRlIGF1dG8gcG9pbnQgY2hhbm5lbHMgdW5sZXNzIGEgcXVpcmsgdGFibGUgZW50cnkgb3INCj4g
+bW9kdWxlIHBhcmFtZXRlciBoYXMgc2VsZWN0ZWQgYSB1bml0Lg0KDQpBZ3JlZWQgb24gYm90aC4N
+Cg0KPiBUaGVuLCB3aWxsIHdyaXRpbmcgKDEsMSwxLDEsMSwxLDEsMSwxLDEpIHRyaWdnZXIgYSB0
+aGVybWFsIHNodXRkb3duPyBJZg0KPiBub3QsIHdlIGRvbid0IG5lY2Vzc2FyaWx5IG5lZWQgdG8g
+ZW5mb3JjZSB0aGUgc2FtZSBjb25zdHJhaW50IEkgZ3Vlc3M/DQo+DQo+IElPVywgd2h5IExMVCBl
+bmZvcmNlcyBpdD8gSWYgdGhpcyBvcmlnaW5hdGVzIGZyb20gTGVub3ZvJ3Mgb2ZmaWNpYWwNCj4g
+dXRpbGl0aWVzIHdlIHNob3VsZCBtaW1pYyBpdCwgb3RoZXJ3aXNlIHdlIGNhbiBmb3JnZXQgYWJv
+dXQgaXQgYXMgbG9uZyBhcw0KPiBpdCBkb2VzIG5vIGhhcm0uDQoNCkkgZG9uJ3Qga25vdywgb24g
+Ym90aCBjb3VudHMuDQoNCkFzIGZhciBhcyBJIGtub3cgbm9ib2R5IGhhcyB0cmllZCBhbiBhbGwt
+b25lcyB0YWJsZSwgYmVjYXVzZSBvdXIgZHJpdmVyDQpyZWZ1c2VzIGl0LiBUaGUgcG93ZXItb2Zm
+IG9uIExQQ041OVdXIGNhbWUgZnJvbSBhbiBvdXQtb2YtcmFuZ2UgdmFsdWUNCig1MCksIG5vdCBm
+cm9tIGEgbG93IG9uZS4NCg0KTExUIGhhcmRjb2RlcyB0aGUgdGFibGUgaW4gR29kTW9kZUNvbnRy
+b2xsZXJWMi5HZXRNaW5pbXVtRmFuVGFibGVBc3luYygpDQp3aXRoIG5vIGNvbW1lbnQgb3IgcmVm
+ZXJlbmNlLCBzbyBJIGNhbid0IHRlbGwgd2hldGhlciBpdCBtaXJyb3JzDQpMZW5vdm8ncyBvd24g
+c29mdHdhcmUuIFdlIGNvcGllZCBpdCBhcyBhIGNvbnNlcnZhdGl2ZSBkZWZhdWx0Lg0KDQpXaGF0
+IHRoZSB0YWJsZSBkb2VzIGlzIGNsZWFyIGVub3VnaC4gTGV2ZWwgMSBpcyB0aGUgYm90dG9tIG9m
+IGVhY2ggZmFuJ3MNCmxhZGRlciwgYW5kIG9uIHNvbWUgZmlybXdhcmVzIHRoYXQgaXMgMCBSUE0g
+KGUuZy4gVDJDTjMzV1cpLiBBbGwtb25lcw0Kd291bGQgaG9sZCB0aGUgZmFucyB0aGVyZSBhdCBl
+dmVyeSB0ZW1wZXJhdHVyZS4gVGhlIGZsb29ycyBvZiAzIGFuZCA1IG9uDQp0aGUgbGFzdCB0d28g
+cG9pbnRzIGtlZXAgdGhlbSBzcGlubmluZyBhdCB0aGUgaG90IGVuZC4gSSBoYXZlIG5vdCBzZWVu
+DQppdCB0ZXN0ZWQgd2hldGhlciB0aGUgRUMgb3ZlcnJpZGVzIGEgdGFibGUgdGhhdCBpcyB0b28g
+bG93Lg0KDQpVbnRpbCBzb21lb25lIGNoZWNrcyBMZWdpb24gWm9uZSBvciB0ZXN0cyB0aGlzIG9u
+IGhhcmR3YXJlLCBJIHdvdWxkIGtlZXANCnRoZSBmbG9vcnMgd2hlbiB3cml0ZSBzdXBwb3J0IGNv
+bWVzLg0KDQo+IEhtbSwgSUlVQyB0aGlzIGltcGxpZXMgdGhhdCBzdWNoIGRldmljZXMgZG8gbm90
+IHByb3ZpZGUgcGVyLWZhbiBjb250cm9sLg0KPg0KPiBJbiB0aGlzIGNhc2Ugd2Ugc2hvdWxkIG9u
+bHkgZXhwb3NlIHB3bTFfYXV0b19wb2ludCogYW5kIHVzZSBpdCB0byBjb250cm9sDQo+IGFsbCBm
+YW5zLCBsaWtlIFZsYWR5c2xhdidzIGZhbiBmdWxsIHNwZWVkIHBhdGNoIGRvZXMuDQo+DQo+IFdl
+IGNhbiBjYWxjdWxhdGUgdGhlIG1lYW4gb2YgYWxsIGZhbnMnIFJQTXMgcGVyLWxldmVsIGFuZCBl
+eHBvc2UgaXQgdG8NCj4gcHdtMV9hdXRvX3BvaW50WF9wd20uDQoNClllcywgdGhhdCBtYXRjaGVz
+IHRoZSBmaXJtd2FyZS4NCg0KT25lIHRoaW5nIHRvIGtlZXAgaW4gbWluZCBmb3IgdGhlIG1lYW46
+IHRoZSBsYWRkZXJzIGNhbiBkaWZmZXIgYSBsb3QNCmJldHdlZW4gZmFucy4gT24gU01DTjE5V1cg
+KExlZ2lvbiBQcm8gNyAxNkFGUjEwSCwgdGhyZWUgZmFucykgbGV2ZWxzDQoxLi4xMCBzcGFuIDE3
+MDAuLjUyMDAgUlBNIG9uIGZhbiAxLCAxNzAwLi41NDAwIG9uIGZhbiAyIGFuZCAxNTAwLi42NTAw
+DQpvbiB0aGUgc21hbGwgdGhpcmQgZmFuLiBPbiB0d28tZmFuIG1vZGVscyB0aGUgbGFkZGVycyBh
+cmUgY2xvc2UsIGUuZy4NCjQ0MDAvNDYwMCBSUE0gYXQgbGV2ZWwgOSBhbmQgNTQwMC81NDAwIGF0
+IGxldmVsIDEwIG9uIEtXQ041NFdXLg0KDQo+IE9UT0gsIGRvZXMgYW55IGRldmljZSBoYXZlIHBl
+ci1mYW4gbGV2ZWwgdGFibGVzPw0KDQpOb3QgdGhyb3VnaCBMRU5PVk9fRkFOX01FVEhPRCBpbiBh
+bnl0aGluZyB3ZSBoYXZlIHJlYWQuIFRoZSBwYXlsb2FkIGhhcw0KYSBmYW4gSUQgYnl0ZSwgYnV0
+IHRoZSBBTUwgZWl0aGVyIGlnbm9yZXMgaXQgb3Igd2Ugb25seSBldmVyIHNlbmQgMCwgYW5kDQp0
+aGVyZSBpcyBvbmUgRUMgdGFibGUgZm9yIGFsbCBmYW5zLiBQZXItZmFuIHNwZWVkcyBleGlzdCBv
+bmx5IGluIHRoZQ0KRUMgUkFNIGN1cnZlIG9mIHRoZSBvbGRlciBwcmUtV01JIG1vZGVscywgd2hp
+Y2ggaXMgb3V0IG9mIHNjb3BlIGhlcmUuDQoNCk9uIHRoZSB3b3JkaW5nOiBmYWlyIHBvaW50LiBJ
+IGRvIHVzZSBhbiBBSSBhc3Npc3RhbnQgdG8gc2VhcmNoIG91cg0KZHJpdmVyIG5vdGVzIGFuZCB0
+byBoZWxwIGRyYWZ0IHRoZXNlIG1haWxzLiBUaGUgbnVtYmVycyBhYm92ZSBhcmUNCmNvdW50ZWQg
+ZnJvbSBsZWdpb24tbGFwdG9wLmMuDQoNClRoYW5rcywNClN0b24NCg==
