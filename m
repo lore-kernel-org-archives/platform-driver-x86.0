@@ -1,76 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638946;
-	b=w+mBNwhzTFauD8P4Vx3LQy1gdPqA0UYD7Rmxc4Ndy7TDiIHp7JmJ7yp754ROW5Ym2v7l
-	 pfyjXf0R25L2DlAaenVhl0Wzcoqwg885ORZhnCO2yncxgzC0twBkV2ivgiGZahJEdUwtV
-	 vxgFJHExgiTK+yo5mo8pP1kmUEuphcrB3EMO1pG7TIKVD4JNw9kmD1CfCoFg+fvMs3yia
-	 3rfgXhhyIe5mYbQ2NA8F8uJegEuc5YJ8Ubqii/6Z3pQApU2NuhQmRNH+gzstRxvW7wro+
-	 T5m4xxUuyRJ+XrfIYUAdHoHDJFUUI5NOslJFruj9MjUbiRn2qqDOBf0ToHZh8ygHkig==
+	t=1797638953;
+	b=efYM8bw5kGxijF+6z0vjQkOIAIaG9BRMqQCtZhP3pFagg5BkV1bc/dAfrViKD8fhMeId
+	 +kDqZkeoQeqYjSbrzmN0l5jVGvKfR9VhOyAvIC9E1YRT+7AhCpx6ldpp1K8EXjORjwezv
+	 lA+KERxWKqC9wFolAznQADSrNNEKL1+rZVn+6GQjnTEO1Dtfu735V5oIW+og5kYfK9WsG
+	 D2u0dSMK7SLfRjnkSmqhLhnkKMQL5cZkj9CBOfIz0m3GLLOie1yKGT4Y/sVSyF8PTR5Gt
+	 MyN/WbrS2pHaAWSETULIiKcChvwK8H4vaJSx9Ds+kums9x6K44sUSLlvvvlCChDDf1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797638953;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=LSaujnZZSE+/zywHYzKB0hY6Cr9ZFUnyc3V6LM7Rhjk=;
-	b=0+xzSTC2KuYUzUq0PnlB/2tznVPJjk6Ddd2/IK1GF60eZcoVQmOFtpulogMaAhDn9n4N
-	 7+CyRuGA6VybYHeddIRYxlsMCCFc1Hm5nvwYTCmv/1ec8NHA/FL7IEwJGD3sEHcbd9FWZ
-	 C7geYHcaMV85B7qx7hUcLL6i/D5pZqDNjzI3OeSVb2kBFJVMzAMpt8/ncCyRspf2W/r4i
-	 kVZIDCT43E9EZ1Q2kQ2Ho+1ap0A8j1kNQQYrDUP3AZ0uRaocIvB/YZ89iScnX3dYqAApF
-	 VcQGOE8nVCv+EK7MKA77JXqVt93bcY+fmIwTLh0mRcHNoDVxvTr7Vm+Gt/u7ep5otsA==
+	bh=X8GIOQdtdVqMj8GVKEjl337sly9mkNCAKUR4NW/y9JY=;
+	b=lfon7Kidi2D/pW5OwKBd2AkvIpHJ0SHAsMpE3DNthPB0dVACWoTRSjCptJWSZHRYIohv
+	 +7oMyyLCHCZXUfKCg4PAehzU1ImHMlB2byQ1RICLMlUg8cSQeErgfog5H2DkzQ6B7Xq3m
+	 X3YL+C65s5MvpKmrY93FPQmZFK0T4eYpGSR0/nl31zhstrO+UtdQqJOFmcmkq/czke7WO
+	 SgUwNqL3A0m9pNBr+T1fouQ18wOsNwopsUQ6R9KEi8XP2sc0gbFr6HlhmXkbKHohEZezB
+	 70ukCxptEMdGnBcz5J0xDjWi5gtyjCfwjNQWIDaZdZOPQqy0YRXLYkZJFwICw1HjhCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O7jpOhlT;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dthEcZEZ;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367F2606A32E;
-	Sat, 19 Dec 2026 00:09:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367F2606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F4F606A32D;
+	Sat, 19 Dec 2026 00:09:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11F4F606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O7jpOhlT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dthEcZEZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797638946; x=1829174946;
+  t=1797638953; x=1829174953;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=LSaujnZZSE+/zywHYzKB0hY6Cr9ZFUnyc3V6LM7Rhjk=;
-  b=O7jpOhlT0ZRICkbt8IPUjPaM/h9MhzXCRSNpBGhlpiGgvyu3E7lmZtqQ
-   b+Qk7JPoCy0E+ZvebcS8hhQns8khu34PpD6Wzcf0pc4C0+w3Z7tkNrcna
-   Nn1YjDe78cdVMnaH6L3j15XJnxxcGEcEN+vPhP0G+cAOl/9nKeeuFRIrV
-   lVB93CXE5uQyISCtmR7AcOFaTjx9ouMFVJ7A5xPesA0uWVpG+7JmMhxt9
-   uZ9ROecS1VzL7ntxsk9z/5LZvtvMYshXvj6PbWyaoZ63EDBLi3FVBtprX
-   12QXG9nFxFgmG08MPTFOyf+ue8xgVzHM+LQDtq0tXy0UeK7y56rIooizK
-   w==;
-X-CSE-ConnectionGUID: Zr45d4DySwW/A8DZUIKddA==
-X-CSE-MsgGUID: 4wtFdIhoRVKlndTDTOqXEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6817734"
+  bh=X8GIOQdtdVqMj8GVKEjl337sly9mkNCAKUR4NW/y9JY=;
+  b=dthEcZEZUacRC6j9PiALx6NlEm25Qd/7euH7TAz/5u/FTvkOJ3mDQtSM
+   IaX7B7L4EG6bhmIp6FTvE/ta8D+1GCTUpsGmkiWzPFcK+fRh2UKbZnGic
+   B+nXRiTJaahSFNWoTjFs2j5Vd2lGrWHtClbU9G/glg/HJrtFFNoTB1myp
+   wBn59OYzCu4oS9A3ueRH9hWm5NGllQXNbYFmDkZ/gOXbh+KwHrnbaGrX+
+   OxRKV697163fj055FzBPcPqEKIKzdN0SCG/7lVdz/ZrtDKmSMsPolxjFO
+   SSr0jpXB3Y/ethIYLoexqLxmyq77S/hEqloecGUYtQlcVwyi/+bPBkxqb
+   Q==;
+X-CSE-ConnectionGUID: Hf1OTXsiQJiXYK0IwowLaA==
+X-CSE-MsgGUID: jGUVeInhQyGqE6idrVVscQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6817744"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6817734"
+   d="scan'208";a="6817744"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:09:06 -0800
-X-CSE-ConnectionGUID: Sg0ssr6wSum6jjKcSnPE3A==
-X-CSE-MsgGUID: p+gpzN/dS26Do9ytefHmUQ==
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:09:12 -0800
+X-CSE-ConnectionGUID: +0MAxupQTGmVZ5+EnTU0Mw==
+X-CSE-MsgGUID: 09AYKp7jQ2CqB56ogY/CXw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18194223"
+   d="scan'208";a="18194245"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.243])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:09:02 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:09:10 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: corentin.chary@gmail.com, luke@ljones.dev, denis.benato@linux.dev, 
- Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: Hans de Goede <hansg@kernel.org>, Nick Myers <nickbmyers217@gmail.com>
 Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261206015613.3417733-1-202300460064@mail.sdu.edu.cn>
-References: <20261206015613.3417733-1-202300460064@mail.sdu.edu.cn>
-Subject: Re: [PATCH 0/2] platform/asus: Fix ASUS rfkill callback and
- teardown
-Message-Id: <179763893809.7007.2600264028686250741.b4-ty@b4>
-Date: Sat, 19 Dec 2026 02:08:58 +0200
+In-Reply-To: <20261204232357.694549-1-nickbmyers217@gmail.com>
+References: <20261204232357.694549-1-nickbmyers217@gmail.com>
+Subject: Re: [PATCH] platform/x86: hp-wmi: Add HP HyperX OMEN 16-ap1xxx
+ (8F21)
+Message-Id: <179763894587.7007.18302444518610337745.b4-ty@b4>
+Date: Sat, 19 Dec 2026 02:09:05 +0200
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -84,15 +83,17 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Sun, 06 Dec 2026 09:56:11 +0800, Tian Xuechen wrote:
+On Fri, 04 Dec 2026 17:23:57 -0600, Nick Myers wrote:
 
-> Fix the GPS rfkill callback context in asus-laptop and the lifetime of
-> the rfkill hotplug workqueue in asus-wmi. The latter keeps WLAN rfkill
-> notifications working when another driver owns the PCI hotplug slot.
+> The HP HyperX OMEN Gaming Laptop 16-ap1xxx (DMI board 8F21, AMD Ryzen 9
+> 8940HX + NVIDIA GeForce RTX 5060 Laptop GPU, BIOS F.04) is missing from
+> hp_wmi_feature_boards[], so platform_profile is not exposed and the EC
+> stays in its default balanced power limit.
 > 
-> Tian Xuechen (2):
->   platform/asus: asus-laptop: Use the GPS rfkill callback context
->   platform/asus: asus-wmi: Fix rfkill hotplug workqueue lifetime
+> Reading EC offset 0x95 via ec_sys confirms it reflects the OMEN v1
+> thermal profile (0x30 in balanced, 0x31 in performance), matching its
+> sibling board 8F1C. Add board 8F21 to hp_wmi_feature_boards[] using
+> omen_v1_legacy_board_params.
 > 
 > [...]
 
@@ -107,10 +108,8 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/2] platform/asus: asus-laptop: Use the GPS rfkill callback context
-      commit: 24e6dbdafc33a4afb2284711cca68f71d505264a
-[2/2] platform/asus: asus-wmi: Fix rfkill hotplug workqueue lifetime
-      commit: d38c3ca09967c58950a13df75a87375282c1856c
+[1/1] platform/x86: hp-wmi: Add HP HyperX OMEN 16-ap1xxx (8F21)
+      commit: b1eb4fe64058ff33664a5fb9644e153c20a822e6
 
 --
  i.
