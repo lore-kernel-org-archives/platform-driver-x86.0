@@ -1,92 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727462;
-	b=HdECHNzIaUi036wiZ2u8Ih3kyY4d2cz65Eg5+hKpHXQa8WYz57ERIQS/iKSSgz0TD4jt
-	 vXkSPQOxtQvJWyB+I5OPezUuhxoGKSY0++cQSU//dCI4Rt7v67CHQDLejimaVmtFfVX3s
-	 kDPogul3idtrLkDHZ5OL5icswxlUziB6WOwx5zeVKavJjP8r52+hl9/g02B++rrpHwKfZ
-	 sp1Nc2jebY9ggG4i0VaJ8fc85gH/PsQ0a3qLWdPfdr3LDxaA2tZRE7Mcr/79Tgjpu1W1p
-	 UtDZeP5iDgyflMC03A27+KLLZs+GrqGogtFtamn1QbmamkH1LO8bRmYLr5nSwNPTvrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727462;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=5ICtaFigEnT/rXnlu09+gizySiYeheZM4bpxZW2bmU4=;
-	b=aIdRHmOndhrlzttL5xx+LhvPI4uMF0iU88pcqb69L/JzHzdeBpSC2oaMBVQAqg7VIBAP
-	 UcvUvwuIDxQoMdLP0bk/gdkSEiYNMB91BASbXPC7HsNTmUWyvbNR0+lr/dNlFX6B/aGoH
-	 g5IXMA3AvZ+rF17sUJH9NWRI+tWu9FOaH7g4zuKJ0Co+7+Te50j3ESCUpzSq95lEvOK8C
-	 AYeHTaIV84v7mcIFuY58n9NTHfq/ujUcFgTJAt0bgcYnI9k0SQkNKC4PeVjl9Rh74ge/B
-	 6/J4G+XwMR6u8cu6xWw3TSN3sKq2cUEjwV0rXkbhYkBUGvB19S+5J8rhyztk73nZ+dA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QQOVY/w2";
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797729536;
+	b=m90UKb8noIJnjl9FUFjEmzsR68zWCC+ySkg15Ji2EGZwQrgwaW2Qd4WhwlJW8mvcR0UT
+	 ZNRJLFyrsUKiHsjGeL+Z8osdCzIuygkZ07pHKg0huKZWkGoYDlI9elqDQQsrV0w9ldOGi
+	 uNLI0EjfZFsi4OZ21McTfKjItp+fH9GblY4d5fkG4asS+Xq9X6jpmmurvF5FDwNbhZg7c
+	 S+FNowwCtMlvoi7CmElvZtLxJpBFXY0ekhgCbKyqFT3iFZl5qbZd9lEgQrnETSFNdrqDZ
+	 7ey+aup6tDPyeUvYiPYXfpL+eM4PSFQfNfKbzM6tFqyAE3ez/EpL0w4s2miS62/3Jsg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797729536;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=+LKKCXvjUvex4u2FRoJHepHkJCJ+upqYNGr6l9Ve/jU=;
+	b=gaqZtHi7tWnhL30TVJ0kA7XoxhLbFtTPlg9O+kVnt5eYoJPnrHQo3uaaLP+tHJHtK3x/
+	 UyEyrHDwsRSbZzHCpud2YdGY0JJWXQX0uyFruDwxJxfoXLNi3aCRaQqjORsFetYlCamXd
+	 niTDbiy2tIRxocBoNBhuaQJceZHKpAxSzjEOohmTfn6PVvURG9Kh12dt5FrjlxJftsa0K
+	 tHnXhtyeHEysoytRU/SlEk1OAiLzU8lDo0iYH57NG0VT9fCI8ba5DNndBulsdGzmSk3AB
+	 P/Vj6dzcX8I3uBuFK5qiMECq3zRuM3k/yiNvRsAfNuJ5J/UDDj22bEWtSzplQkzU/9g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMbLAyIV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EDC4606A32F
+	for <platform-driver-x86@vger.kernel.org>; Sun, 20 Dec 2026 01:18:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMbLAyIV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797729536;
+	b=NkUC59gluvgyxWhVhAqNpUJ5dRV/RZEQ5YFlnXjlHawZd+94vVIGVJ1uP3lgCjgoNPsM
+	 QV0EsrZTfY/0woNBGOwY2ValFqDb8nR0e9ywbvKiiW13tPdtNnoLSWj+9FGsXAIxAo16P
+	 HBJmO4ntCjlIKk+ztGUS9Yf/cpiZ+CMH4phEEDJEn8OMcyKHLtBdtkREYkR9a6Zwyjk3h
+	 EAji4GW6LjRJmchvj1Wm4DNl4kBB+y3i/ocQku0dGWb9cnpfmxXp9uGipDDDNs9snFzj3
+	 39y4gwzvcUhKsgsi2NOl+PmrFsZjFyn6l4oHMAuoAkEd/XoS5lX/FmdMFfnky4pgPcA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797729536;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=+LKKCXvjUvex4u2FRoJHepHkJCJ+upqYNGr6l9Ve/jU=;
+	b=PNR2RFcG+W/tMuO1pWWvrKyLIXYBkSDCySv08ZqeZifcUgNBRjgmz8Ki5mT8paXVULXy
+	 +skgaz7JNIgY63Wq6u09chrAWC3TQRTMR9Twq5agD8yYMJtokjLDp5JqT0sMRc2WwLpdj
+	 nLINWcwYjEqU3qA3rPHKgKuxy/hvEIDROY88PQdKJkar6f9kNrTBf+SdIJgruzbGoiZkB
+	 q7/vDRz+6aVUuYdC3bvsO7oqCmAfb8dF4ugiRsA8/ItmQ1pf5eA5CMOYxiBYaJTLTsKrf
+	 KgtLCGLlHIk+ekx0VSiEMv5KCUmz9akMr8WWykTTYssDC2KCLKkrjeo6HjBFNJicG6g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF284606A32F
-	for <platform-driver-x86@vger.kernel.org>; Sun, 20 Dec 2026 00:44:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF284606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QQOVY/w2
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso4157075e9.3
-        for <platform-driver-x86@vger.kernel.org>; Sat, 19 Dec 2026 16:44:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797727460; x=1798332260; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5ICtaFigEnT/rXnlu09+gizySiYeheZM4bpxZW2bmU4=;
-        b=QQOVY/w26t2SVFGWA1IQDtmG3tkMAifyQ8JWrOPb3WPiwq7FUpnf9mNKztUqqCr9yv
-         fKJoWu3Fa49/XPSinTVqwWalTbDwqH5qrSU3wcyFLRvjRp8AkclUtRRapwdFjGksmU6N
-         UEMNnkHYTBGlxkRRlsJk7yhj1a+SAN0izh6EnfK+GwBwNE5xyRpOv01uKGjZ+Uxfkrtu
-         25zAJE6HpLVPJ6ROeChU+3FVBcUZTfyRZGXgI9BIAsq3JP9U1JtgrE65rOoSQOscEJAb
-         lkMuyZLbP4hr0VrkS0fUXTc7dY05+lvptsFPzoYB/kaolBFm5PDFw14LmIrWXwZc++MT
-         /XDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797727460; x=1798332260;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5ICtaFigEnT/rXnlu09+gizySiYeheZM4bpxZW2bmU4=;
-        b=05GKvsCNIKPfHK3ABEciXPL9KfNr28NW1vJdiBXV0+9KUO6nxsVTTL5jg/Wdws9L/Y
-         tYRHcAfPN+dnwXPv4fzNmfS3aMvSAO1R/cQ8uF9oer7KKh+Wu+NDnmohXzdoNrvQL9re
-         Zf8FjS62MJsreseLnh+cjCpxSeFjxaZwMAAzE1DJs90XooH1QSPETm6mIGmm6o77QnfB
-         ZeqliJfuAOLJmsvjkfqzl+n5coPWtG+A0MgVe1im4GSSIFAdnvN2t9hOutn8CxhNxpMY
-         66mYaSzQK73F7taeGsJYUmXpf2SqkwdkRAK9OQVa2yBdHMxT40aFEA3BaEqzsv0BkgiH
-         vf2w==
-X-Gm-Message-State: AB4q+uFyylQI0VZJvdHuyVEf3AZiHUBz+ULr43nja4hJbakARSb6c18W
-	TRqSXYIJPPb39lQwgjq3jXHjBEmaX9tnLUnxRCXf/jo1KBswYFDfW6vN
-X-Gm-Gg: AZFdTZdYS1kvprP6roH5VSxfyS32fV3zg6CRGuXGuXCQo8mh6QHOlqb3e1M8KIinT0W
-	9Ihy/bAI2Li96Ccuqo+bxKVnTlvVTcRGQpY5DEwl2WPmUeaj/rS2BQula0HSVDRoWsZjNHHgOJx
-	u5GiAjaxgkj3+LVhhHoJQ7nacjw9f+VD4SibxWp1dvGzNqiog4NhKy+RImlqCEJE2mcAnr3RPbK
-	Jb6WGgATUKV9pxeMZhYb6zxVAG7pec0MP0kBX9PArr98IVcrEwscYe2bwJvNXetFK3U7As3NpjX
-	RhDG/hn1GL9bmnVPR6OINnR+jsRAxhp7cxpcYWQ4GQ/dxKUbJ2wfuRDgIW/srxFCLUV2zPg1NsR
-	pwo2ybb+ImsWQ2K+ruCLYp60pBKQLA3+QUJdoC24qhgzzxGlys1D4atxwl6essuMhalo8kKL3ik
-	iRX76+ZcV3fa8+2UOTRX8MZGxSsU+Du251A7LnbkS1iCuDkkBinXnqhUaGSfd+SCiTbiYBdCwJa
-	7iVIH3O6Ul/Qp1cp4PhwPcroZnBDdhPzuYb9CDgPHfI+2F+E4ovfCkVWBJBBK2A68FH3TQhoynK
-	iADwEl1SveFtfL5foIQ30uHXhGjcIAbWj3gA7ee3vVtJKCeN++N9R+q6gBmP4zXxo8j0jGMg4N8
-	=
-X-Received: by 2002:a05:600c:a47:b0:4a7:7f3f:6f8e with SMTP id 5b1f17b1804b1-4bdb248611amr54883885e9.0.1797727459971;
-        Sat, 19 Dec 2026 16:44:19 -0800 (PST)
-Received: from localhost.localdomain ([37.167.135.247])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda36873absm114220895e9.0.2026.12.19.16.44.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 16:44:19 -0800 (PST)
-From: Luc Bertho <luc.bertho.kernel@gmail.com>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	wsa+renesas@sang-engineering.com,
-	Luc Bertho <luc.bertho.kernel@gmail.com>
-Subject: [PATCH RESEND] platform/x86: dell-lis3lv02d: Add Dell Latitude E5510
-Date: Sun, 20 Dec 2026 01:44:15 +0100
-Message-Id: <20261220004415.55748-1-luc.bertho.kernel@gmail.com>
-X-Mailer: git-send-email 2.39.5
+	by smtp.kernel.org (Postfix) with ESMTPS id A64AE1F000D9;
+	Sun, 20 Dec 2026 01:18:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797729536;
+	bh=+LKKCXvjUvex4u2FRoJHepHkJCJ+upqYNGr6l9Ve/jU=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=PMbLAyIVhawW6cGE19zbgAvHaqKPvE4xMsRJdPUfvj4YD773GJOXse4r6gSP7gwu7
+	 RrxaHd8bXhKB4FKQxyAb5qH+I98JodOctbwGB855+3wjPR6RLmVl58B+S3bjFePWo3
+	 SuGqy7nEDmDzGFO6r9M7hnMPm9vaYS9hSHgFZRwH2HsoRMnPCXZ/XtuFn0tkcBupUU
+	 GfAnaDDBPRcFYKX0LEYKhhWYfwiNhWWeuUSeCIkkjYYklLVERp4N55o/CrJvA5I6XY
+	 4zWH+gX//4uHFeNoOcwJCH27KvzbkAFk3La1IewAIOvXW8XtuZapUeLrtM2YBaSGDY
+	 ycdEQ6tZjszkw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3D23155A7A;
+	Sun, 20 Dec 2026 01:18:55 +0000 (UTC)
+From: Qianyou Wu via B4 Relay <devnull+qianywu.gmail.com@kernel.org>
+To: Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ platform-driver-x86@vger.kernel.org
+Cc: Mingyou Chen <qby140326@gmail.com>, Chris <chris@miget.com>, 
+ Qianyou Wu <qianywu@gmail.com>
+Subject: [PATCH v2 0/3] platform/x86: bitland-mifs-wmi: Add MIFS v2 support
+ for Xiaomi TM2424
+Date: Sun, 20 Dec 2026 09:18:54 +0800
+Message-Id: <20261220-bitland-mifs-v2-v2-0-1797729526@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -96,22 +91,70 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797729534; l=2559;
+ i=qianywu@gmail.com; s=20261217; h=from:subject:message-id;
+ bh=XmtJ5vvIsZdXv6LfjrNJA8KqBBYJpIpo4Nb2y6C7BXg=;
+ b=KJeHmQI4T54gSRyy/8dYoYJgSRPDn5IlLS2zYju3Zh/+FU8gv4YLHKrrDrHZcW1PJpYDUe/9r
+ Em9Q2mDLleWCQ/ZknOBn+Q5Dja11XSLRyQKQKGhEC6VADScX0foUL7n
+X-Developer-Key: i=qianywu@gmail.com; a=ed25519;
+ pk=Nthg+JDZMJ66YGVlWLzIr5xCrxmmrALxLFo1e+2MFcg=
+X-Endpoint-Received: by B4 Relay for qianywu@gmail.com/20261217 with
+ auth_id=1905
+X-Original-From: Qianyou Wu <qianywu@gmail.com>
+Reply-To: qianywu@gmail.com
 
-Add the Dell Latitude E5510 to the dell-lis3lv02d driver's allowlist for
-the LIS3LV02D accelerometer. This enables proper sensor initialization
-and functionality on this model.
+On the Xiaomi Book Pro 14 2026 (board TM2424, BIOS XMAPT4B0P0A0A), the
+Bitland MIFS (MiInterface) WMI interface uses MIFS v2 firmware semantics:
+several MIFS v1 functions (GPU mode, fan speeds, RGB keyboard backlight,
+max fan switch, CPU temperature) are unimplemented (0xE000 /
+-EOPNOTSUPP), while function 0x1000 sub-command 0x02 manages battery
+charging end thresholds and 0x0A00 sub-command 0x05 controls the
+microphone mute LED.
 
-Signed-off-by: Luc Bertho <luc.bertho.kernel@gmail.com>
----
---- a/drivers/platform/x86/dell/dell-lis3lv02d.c
-+++ b/drivers/platform/x86/dell/dell-lis3lv02d.c
-@@ -37,6 +37,7 @@
- 	 */
- 	DELL_LIS3LV02D_DMI_ENTRY("Latitude E5250",     0x29),
- 	DELL_LIS3LV02D_DMI_ENTRY("Latitude E5450",     0x29),
-+	DELL_LIS3LV02D_DMI_ENTRY("Latitude E5510",     0x1d),
- 	DELL_LIS3LV02D_DMI_ENTRY("Latitude E5550",     0x29),
- 	DELL_LIS3LV02D_DMI_ENTRY("Latitude E6440",     0x29),
- 	DELL_LIS3LV02D_DMI_ENTRY("Latitude E6440 ATG", 0x29),
+This 3-patch series adds full MIFS v2 support on top of pdx86/for-next
+without altering legacy models:
+
+1. Quirk-gate unsupported MIFS v1 sysfs attributes, hwmon, and keyboard
+   backlight registration under tm2424_quirks (and hide control sysfs
+   attributes on the event WMI device), while marking CapsLock events as
+   KE_IGNORE and letting WMI_EVENT_KBD_BRIGHTNESS reach the keymap.
+2. Add native battery charge_control_end_threshold support (40%..100%)
+   via devm_battery_hook_register() and power_supply_register_extension(),
+   plus depends on ACPI_BATTERY in Kconfig.
+3. Add native "platform::micmute" LED support with default_trigger set to
+   "audio-micmute", suppressing the synthetic 0x21 echo emitted ~150 ms
+   after WMAA updates.
+
+Note: This series targets pdx86/for-next, where include/acpi/battery.h
+still declares devm_battery_hook_register() (renamed to
+devm_acpi_battery_hook_register() in the ACPI tree / linux-next).
+
+Changes in v2:
+- Patch 2: Serialize bitland_charge_limit_get() under data->battery_lock
+  across the 80 ms threshold latch sleep in bitland_charge_limit_set().
+- Patch 2: Round valid 0..100 percentages to the nearest supported
+  threshold (40%..100% in 10% steps) per sysfs-class-power ABI instead of
+  returning -EINVAL on intermediate values.
+- Patch 3: Replace jiffies with a 64-bit monotonic ktime_get_ns()
+  deadline stored in atomic64_t (0 = inactive) and gate echo suppression
+  on data->quirks->has_micmute_led to eliminate 32-bit INITIAL_JIFFIES /
+  wraparound issues.
+- Patch 3: Arm the echo suppression deadline inside data->lock right
+  before wmidev_invoke_method() and clear it on WMI call failure.
+
+Qianyou Wu (3):
+  platform/x86: bitland-mifs-wmi: Quirk-gate unsupported MIFS v1
+    features
+  platform/x86: bitland-mifs-wmi: Support battery charge end threshold
+  platform/x86: bitland-mifs-wmi: Support mic-mute LED on MIFS v2
+
+ drivers/platform/x86/Kconfig            |   1 +
+ drivers/platform/x86/bitland-mifs-wmi.c | 398 ++++++++++++++++++++++--
+ 2 files changed, 367 insertions(+), 32 deletions(-)
+
+-- 
+2.56.1
+
+
 
