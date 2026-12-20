@@ -1,86 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797803715;
-	b=bSqH4YpUsKScOBhe3tPkrj4pgWSJvIyDyefuXqcG8lFe9HrSiO+dqVW5cBiUErO/2gNa
-	 iDm6+U0uoRW1/HnTladHFm7mVUiNchjQJTv1k1YF1LMkJ2WFF4BRudkoQbHBWd+Dkhcac
-	 jts35y3BKheScgz+5Cg9xffrDVKLMfOo1vKIgOXtXWi8AN0s0OO60yUXMTrGnOgA/gVnN
-	 ZWSJB4EBEZ5N6PI/6Vn9BVCHNHlp3CRrVCX62Rb6YJlqWaQG3UAmTqxIv/yQmPxkTpGl7
-	 JYRwBrf77kpif8SOTzew8famkAejrJvUWqZYbK7c6rwS0Jo/KFHl1N3suxFI+BRt9gw==
+	t=1797808663;
+	b=T+B9jxiijM6ohAdcFRRsAZeigZt3Vuh5FezZRSfjpGOkQmDKfoFuxSSuvVWfTbP5QgLC
+	 OtB4tB3FxT8XIaCrze5K+qgFXa9spToMRBRP685Ez/4Rr9svlESPdSUSZaiNx23w0Hr1R
+	 idwol+/Pz/2DW9quG3UhNV7Nu3MEeZCIgQyFlxFZOYz26+jp4/Mjgky7Sy1f/t49TzmGk
+	 UTQSoQ8KcRJWTzr79aCholnLAxPDoDRUnPGKFPgpYU485slnNivmqAdrmiEcwHiGnE9S6
+	 RQDCTdhmSWE7XLAGgUcdmPqAU+O0/Hy2f1whRaI3qvfE18yyQGa9rIJTRA25Li//Cew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797803715;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=jDqDg9MykjNiuEluCRF97jAI9NyJUm3Ec9wQsjnInbY=;
-	b=dETbWtd457P0KU+99CPD9d03dUWG6MoMn3C43cIwZn0V88vzrKNy0LiY8kiVx9UFii5/
-	 5pfN1/Gn/XF1rRbvJ3/3p6nMkPdmVBUNBluHz+b6iu32KgzNYjvEckYUpYFRqUGcaasWm
-	 Eh2m3hQAlcXLSoInnPCFNEideupgHV6nnVzHL+VgQ4EC8ytGGaPkEj0XM0lwEaa3hc8fx
-	 cAlBcWqvQDk2391Po0hkHScqAbnT6xIx52ZbvjWxWIMini6F/qd3o0+7DjoeW4Rr2KHwa
-	 SMLBC0XAzRb5i9yFiXvpftZXVNctud9lqVlmoovx7mqERY10uprYwp1WgU7lwI6KBqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808663;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=bT8i+1P4/msSyQVHg0UG+cO1S7GAoHSKWpOdk0Xdli8=;
+	b=THhcx1h09LiUkntVA4DN9qflsO/bhpzvHrL/XV6Wy2HLRbRxwrVniKTnK32arQ7XocB4
+	 2/c30DJgz+kJNQ9qEyULj53LnNHXaANDFwE64NSrorBqfwVzrBk42aYNAjyij3LFW1Vbs
+	 oYWLLee6orcgTGZQFk7ialUuiAdroXN+ZjWE2GrssyW4iAUbwi0/UujpMbslCg4tTSxT9
+	 Rpkiqg0y2tcg+0nR1NnWy1uZTOCg1x6W9Ben7ewmFGk/bEk6hP+IR44chBznI9WSBogeL
+	 eO5b/na9NC+qXMt6PScBofkUcFFsfFFNGAiUclFqmtrmji2cPfFxcLAduSfwDhwKVEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0RZY/EfR";
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=M6FKaqby;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED250606A32F
-	for <platform-driver-x86@vger.kernel.org>; Sun, 20 Dec 2026 21:55:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED250606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC15606A336
+	for <platform-driver-x86@vger.kernel.org>; Sun, 20 Dec 2026 23:17:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBC15606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RZY/EfR
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso36096205e9.3
-        for <platform-driver-x86@vger.kernel.org>; Sun, 20 Dec 2026 13:55:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797803713; x=1798408513; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=jDqDg9MykjNiuEluCRF97jAI9NyJUm3Ec9wQsjnInbY=;
-        b=0RZY/EfRamcoPPuWakfbliS9II/ktX7a9Vh3Ssj5ed4evhzr63wrJUEfV7rNk8broo
-         EVh4K3uYbu4sKVhlNSQejZQ3JETmGrrhEBHg5OnXBzdR+TwPdF8USVT4uGoSuwJ6ZV+X
-         lQdoJEtzi5VVVuAUa5voxDGf4fzConWLD7d9a4yfS5r3XWn7ch8lbxNLul+A61f049HX
-         mztjv+z4I0vFu8Tvzjr6kY7w35Msv8wgRBZapCsullKz/H867f1+h/5wuZutJZMTYKRJ
-         eN4kne43NKiLRqrGGmDvaqj+RtZ5M1DZDQYGGeagUz+jz0WDdteaaZ2M26hO+USlUuK4
-         V1iQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797803713; x=1798408513;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=jDqDg9MykjNiuEluCRF97jAI9NyJUm3Ec9wQsjnInbY=;
-        b=v6snWkIHUdV579632weDYI/VugIirwnWy6SWLXVXLdu0ZEkkS1a1DfM316McNqiizi
-         5J7bEGJuIhufRcYmXlDhIM97goF1zsHehRJaGFUspzLh2HGgDNZ8qBRTPinqSbZl7GWE
-         bfeA1T/W14bUF6lkzCGMtn9aWD1oXnPEbfEIExa0arr8pj3SFzBUDQ2H+RrFSo2DbrTY
-         UbR2x+x8RDb0+xlnqQIhCbGzyzVHxB3w0SsbWaotKLRl5LcBKbpNfCPzMx7Fqio9h0fR
-         3UwFsZCRRgCHvX7bxda8m3qv8/MboDFi4qsx+yNdvYq7l8RsKeN3hYis8UkoPkxhE/ZW
-         R3hg==
-X-Gm-Message-State: AB4q+uG3OEfzsZWsp3A2XH7EyIHQh6rIghurzZFkVdRpKZLc89iKUN40
-	qBAXsWgcmez9WhF25QH6XTL8Hy59I5qfBLS4WlOkLRUmvF62r3qXffc9
-X-Gm-Gg: AZFdTZdW4OQ6PPxE940LKH38bfBXYePDRCR9YMNNtPgMBNDPf+AJxrO6duWA3vHUAFR
-	KTOEx1HwelOjWbaWgeU2gu/Fx6si4cb01kp4uh4kGfHDsAXcBKdGufhm2mRrp87wb/mt7/kJYB6
-	KmVkmRDx6lbwV3N2ML/dJiPfKYMa+V2Ax7qtxVT4H+cPt2tlW7Zn/7/Rz4ha5H6eWbodte9OLbh
-	Qd1QYdJXE5Euoe9Ke6ew5GDUt6JAdwUi9P1C3Mur/KY3FksP64fIUqPgqAegqXnMVnTt83OdaKv
-	EJABoQfHniZd+2ewys8/CAgeMIHfyqQB8nEGXyAZf9ZZBVBYFM+Uiy6oz4JOnfHptMj8Z6SPaQg
-	sH4VlNwSzM/dwQJ7+iV4bkhByyex8E88RzqJCG2BzgMay5W4vVJMhX3uo3pWGmsUSN6ljmIYVPy
-	gZE3/FFZsIjP7/StPBYXee7bEJRWmVtKX4MxBDImrRPl8L+Ob531qBc+Hu87uCUdjXJR8BNAOGb
-	WFbYGb2uhHlMUfcxlHeQ0HnYzGdqluopbCn6Of2YUd6DWdYtida1EudlWjm+cx7BXABtOBY/sEt
-	l6g33OoMA2IMMOAUFbrWNIElPLWpwt3AGg==
-X-Received: by 2002:a05:600c:e551:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bdb2590182mr66828715e9.27.1797803713118;
-        Sun, 20 Dec 2026 13:55:13 -0800 (PST)
-Received: from [127.0.1.1] ([2a09:bac1:72a0:20::150:5b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm93902175e9.8.2026.12.20.13.55.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 13:55:12 -0800 (PST)
-From: Bartu Alev <bartualev@gmail.com>
-Date: Mon, 21 Dec 2026 00:55:01 +0300
-Subject: [PATCH] platform/asus: asus-wmi: Move TUF kbd RGB state check out
- of deprecated attrs
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=M6FKaqby
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=bT8i
+	+1P4/msSyQVHg0UG+cO1S7GAoHSKWpOdk0Xdli8=; b=M6FKaqbyD7xK9yCAgju0
+	H0j2rZPhOtxJVOEmyi5ZGmMd93psKq6Nvry9rXxRtz+vcNEJGAQU1nxlqa0T979R
+	ztIH3QvT1yQgpVsJPy30He0D+uF1bEeRhmLOHgUO6bz7Hz6og1LMMXAQm6Cp6qwQ
+	CrKWtdwa7wmdtZjZUn0ATcyE/9RCm5jc1i08s09ezZCpQRNkc84RqxvKg7nmI0aK
+	mo5b5va9wwzguvrN1eYtPvXe9NO0Kw6TPuwvLCEI+N8GAI8OaYKF3ioyz1fdMtQL
+	EuYAHbJPYj2dVCpTf6SHmr/dGb7hJrKhi3kgBFM2g7LUxD7jvGKyGbBywFXzhISb
+	+Q==
+Received: (qmail 1160174 invoked from network); 21 Dec 2026 00:17:31 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 21 Dec 2026 00:17:31 +0100
+X-UD-Smtp-Session: l3s3148p1@wicJ8hhjHscujnsw
+Date: Mon, 21 Dec 2026 00:17:31 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Luc Bertho <luc.bertho.kernel@gmail.com>
+Cc: hansg@kernel.org, ilpo.jarvinen@intel.com,
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] platform/x86: dell-lis3lv02d: Add Dell Latitude E5510
+Message-ID: <ayhiB7gDYwGKhGYE@shikoro>
+References: <20261219233047.38564-1-luc.bertho.kernel@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -90,69 +63,44 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-asus-wmi-kbd-rgb-state-fix-v1-1-3c2a02f99c7e@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ6DMAxA0asgz7VEAmXoVVCHODjUrQooDi0S4
- u4EGN8f/grKUVjhUawQ+Scq45BhbgX4lxt6RumywZa2MdYadDor/r+CH+ow9oSaXGIMsqCncA9
- UB3IVQx5MkXM+5+3zss70Zp+OI2zbDoWJwSJ+AAAA
-X-Change-ID: 20261221-asus-wmi-kbd-rgb-state-fix-cbf5fb4fba3e
-To: Corentin Chary <corentin.chary@gmail.com>, 
- "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
- Ahmed Yaseen <yaseen@ghoul.dev>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Mario Limonciello <mario.limonciello@amd.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Bartu Alev <bartualev@gmail.com>
-X-Mailer: b4 0.15.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="5Fd8loMFxqDDsjm4"
+Content-Disposition: inline
+In-Reply-To: <20261219233047.38564-1-luc.bertho.kernel@gmail.com>
 
-kbd_rgb_state_available was left inside the deprecated #ifdef block,
-which causes the kbd_rgb_state and kbd_rgb_state_index sysfs attributes
-to disappear when CONFIG_ASUS_WMI_DEPRECATED_ATTRS is disabled.
+--5Fd8loMFxqDDsjm4
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Move the kbd_rgb_state_available detection outside
-the #ifdef block, next to kbd_rgb_dev.
+On Sun, Dec 20, 2026 at 12:30:47AM +0100, Luc Bertho wrote:
+> Add the Dell Latitude E5510 to the dell-lis3lv02d driver's allowlist for
+> the LIS3LV02D accelerometer. This enables proper sensor initialization
+> and functionality on this model.
+>=20
+> Signed-off-by: Luc Bertho <luc.bertho.kernel@gmail.com>
 
-Fixes: c683651b6791 ("platform/x86: asus-wmi: deprecate bios features")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bartu Alev <bartualev@gmail.com>
----
-Hi all,
+Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-A few days ago, while I was scanning the codebase with AI,
-it reported that there was an issue like this, and since it was a simple
-change, I did it without AI. I hope I didn't do anything wrong :-)
----
- drivers/platform/asus/asus-wmi.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-index 8b969115c1335..20329c463b7d4 100644
---- a/drivers/platform/asus/asus-wmi.c
-+++ b/drivers/platform/asus/asus-wmi.c
-@@ -5254,7 +5254,6 @@ static int asus_wmi_add(struct platform_device *pdev)
- 
- 	asus->egpu_enable_available = asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_EGPU);
- 	asus->dgpu_disable_available = asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_DGPU);
--	asus->kbd_rgb_state_available = asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_TUF_RGB_CMD);
- 
- 	if (asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_MINI_LED_MODE))
- 		asus->mini_led_dev_id = ASUS_WMI_DEVID_MINI_LED_MODE;
-@@ -5279,6 +5278,8 @@ static int asus_wmi_add(struct platform_device *pdev)
- 	else if (asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_TUF_RGB_MODE2))
- 		asus->kbd_rgb_dev = ASUS_WMI_DEVID_TUF_RGB_MODE2;
- 
-+	asus->kbd_rgb_state_available = asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_TUF_RGB_CMD);
-+
- 	err = fan_boost_mode_check_present(asus);
- 	if (err)
- 		goto fail_fan_boost_mode;
+--5Fd8loMFxqDDsjm4
+Content-Type: application/pgp-signature; name=signature.asc
 
----
-base-commit: eab8db4c8fd6cf14372469c2103d80e13bb2327b
-change-id: 20261221-asus-wmi-kbd-rgb-state-fix-cbf5fb4fba3e
+-----BEGIN PGP SIGNATURE-----
 
-Best regards,
---  
-Bartu Alev <bartualev@gmail.com>
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsoYgcACgkQFA3kzBSg
+Kbalnw//VRsYzbs3XaPpDV+EAxo6gS7GfJfPiho8HSGdJb86oGKFpvRl5zCgyXt6
+vkWlXLj6WLxUwMMxk34SwBzYr1hueJKZCrPoD+4lNhHGZ+GmhQdB/aJ7hw3wHzyD
+ujH2KxrlvjVKU6DP6v9Zhvs7DJPb08DkEVtSWmAqY0EkEdLAXzrvGcNWeEeKLxsf
+y/i3ExEeixs1cLfCxDzpndIwIEDNH+GUrSp9APIf/I0yEl6rBP4+VYEm+XOhYgy7
+6AFwTAaqYE46btiR1xITgDuduuC2jDckYauzCmwE7W+HF+pGfy32tgiqm1XuCkOd
+CyeTd8jE5OmCIBLkkodegZrkkuAsFonR7hSgXCkykP8F/8uSl3NZa65M3vd5yyGe
+hoksLZWsejYQMog/a+vtY4ApL/uocc4p/psePDpjgYG70YSL/N/Un6wjkPIP3tDj
+Q1jDtNLpvNv2E3QdiicQ1oeHhh+vd82BbzrIDGZnZXBpZOPnb3DGFBJCxm12Z/Gu
+IJ0ahrCU3uKDhxVlP3zNGrlZ/jDkq7XFxUXu4elWBmFswEsGaodskxAMdozguoXZ
+CMfWomaJ2RCkd6E3xKxLUOBiliadWkfPjRhPtg07SxNXyLK2s+xDesK5JBRSTjRd
+EVHr2erCR/+NWW9+lF57cH6+qPnYFs/hZaIKqxMzFJEc/LDgnOE=
+=rHoB
+-----END PGP SIGNATURE-----
 
+--5Fd8loMFxqDDsjm4--
