@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797729537;
-	b=PUepxztEqrrbfBL1CCQ7b9XE/TTx5bj/RrK6QFDjMD0v4lV+j3N4oydpwPMlA+/8Qq2n
-	 eHOt+FjWUbAsr72ggQiZwPyCUOruZcqHIA/Y6mFw43eQMbYNEfBATSB2orJX+JsnSXTWV
-	 6AWI/o6WBxtcV+UWBULfRq38T9pmOZK4SV2c89zsuxbcjXrtBjhaQCVyAThTzPQ0urM7l
-	 Qi6MGpmBsp5oso5n4/baTrTBWSSgaR0eaU9K/d3mFndI2P19FeCXfdi4sjYrSOwmFDPdg
-	 38mNSuxsMhQSXcVCRlvy9T5CS1OTzPc7D1kubZL8EhPNVzukLQEG5JHEgSpJzmuy7Kw==
+	b=Ee+wJ792OWSrR9tbC0IE7PcQCzN2kIuJSGLomxKFhQz80+r1xHbP5iWixNvGob5UEOV9
+	 WuQBqss9uT8QaPwFFArPe9zCEsHt+FswHbi1eZ+dp0stM9KXNT2F0ZJ+IUleO2JQj6sXX
+	 LpF4Ch7spkGMiMXQhNERgDNIpJmtKYZS4aeu4YIY+8ix2MeAs5QrtbMj9oqWPL9hbdsXw
+	 82CaG4usOXzrvVvQFsetLTPPhtpSzxcXF3vke6ZVrn27OqGKT7SmHLpZ92k6B3cos7juS
+	 /CrdSfm5Gau6S7x17Q2DbidD5y5cr4ZkiP0rbCYNpZsvXTPAIIWcPOulQsAGrztnN3w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797729537;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
 	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q7FN7dAAcf65CJb9Fes7JA78YDfJ51GEMJ14K/RIGWE=;
-	b=lsyhlp1cXCuTtgL0TzrxTq0tT05NvCnaREOeZcp5h9sW9O7fw5qyPNLuO9mTJPYe27UR
-	 JGIs5MTcmOnB1xzM1hnrPoDVDozJ9D6VyUmCBbuO2NizkX1i+YtC3c4yI5TUFSdv9FAkc
-	 h6aaVAgPpl1tIMUSUVeGksU4xelEzsDTI8Zd6ukDM+78pxm+XwX9QffRZOi3/kofCjv1O
-	 THXle+W3izAGDJZFTctqBYAjjiURDcxeF5vLRriDNNH9qzy6YqkiqS+9d1MxVNqGczlmr
-	 DghwnB8ZrmhsDqDisxOGqYK+iXAmDZmV8433KlUO/v0khY+lcWIlDvCCFdF+AHgeMZg==
+	bh=XkPCps7FohULWjBOikSJJoo8EvPbBFaUrd6R91VjvcU=;
+	b=tpXIB1el1daFNQJxDH0WgT/Echl0lBZZiN1bJ/+ZhFLntTO4y4kZ5JJvRfA26VWXw/hq
+	 ChOMBrDlB2W+AAE73n7zUcfWf6LHJ2Td4ZVwalPTV6abyfQzytPHd2/JMRU1jQVQHqk+v
+	 N84F939C2UQYG5Os2ol7NQtAV738i4gJGFrn6PDuKWQzGWs8EquQkxxfF/6DWL259GJLD
+	 GgnA7bK7GD4wEyBAyoHwpfRAQ9b73HN43dzVm7cBnj7ptCo5yLAlR4XcanRFp5XVRiMTm
+	 /dg3J/CnEeAnWLgn/uYYRQvD3UW4m9oPF4sq2ZoqjdDY1OS3JD8sWMWxzeyuAJhSlMA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amnYRywC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TruPZJEa;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE46606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE61606A339
 	for <platform-driver-x86@vger.kernel.org>; Sun, 20 Dec 2026 01:18:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amnYRywC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TruPZJEa
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797729536;
-	b=JXJbRujVBwEEmbc0nsX0klfH84N1urlg+BoN1FfX3K5P7B5c5suQxXwILuYdefQ2QORW
-	 SPDmD+WosUgoHP2Z4wczMcCsdnRVjQyZp6o/+oxyzEAGLNwrmZ/1nMPJVenDpMTCXzAyx
-	 p4C8NA5uW1QYnD4nKGQIzUUvEf5OF4lhTRCgGuB1KSDb0zcqalMRATToajAuDRfA3SSPp
-	 ZssAf6IWgGHg6FzE8vrPxACxg6Urc0iyQKKtBRP3Pl+H/FUHlZgc1KW+0vrJFZuOYJ0Wg
-	 EQsOHwQnbOrIuWCgTEJ/wOb0+DIxl+gBmrWrWgowOtAhLVa+QajIgQYeqRjt8reOrEA==
+	t=1797729537;
+	b=PNw8uyPxz+n8i6fOzioW5rTf58gaKhEFWZ2LuR3dFpL/HhyzXusRhfufSaHPsX1pmc8n
+	 pNS0qE1jBCkhiKdkE5UftGTsvFiXlzoEGeu0/51FHqNjUJolp6MHUi8j83/PG6e2S61V0
+	 B12/IPotHFjNRq4LrwF/E67AyKXofw/yibedBcDZZmDGM0BAXYUfFnhffx8FSpxjjGOko
+	 Q62588fRNFx59LSv1Ojerxi9UHd88pibU3WmOFEv9Ucgtk4PFCbDHkuAYjjWPyV1YTD6V
+	 KQaLapp7iHuQC5ZfOhuGE6B0XFyxptBG91YQjLv5IJ0p2lfBAK1unpLFVruGLl/QdTg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797729536;
+	c=relaxed/relaxed; t=1797729537;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
 	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q7FN7dAAcf65CJb9Fes7JA78YDfJ51GEMJ14K/RIGWE=;
-	b=e7xHKAlK6XhzWctd4urVh6gqtmfdZ/R+8guFW/22vYxGSKcYzhtb7n/Laq+B7SXvNFQZ
-	 qndOBfEA1F0r7TXXCAmT2ic7hPDk1GV2a5HXpiNTZgub0pBdzQW568tG8Pjyrp5FITuTV
-	 SKEpAzRfKAkn1NMCfoMjgInY1j/G2wNOSs6cgbnIKmn/EPhZy3ieXzr7iwFWhw79tzZnw
-	 lI2InIOLU47/GxULr63kT7/q7ysH3x5BLWFdyf+CN30RBaVIvLaNG2Igh/uZPd6mDjzwS
-	 ZbEERBHlbhucWjvATnDN5OaOBnLShqbnc9vhphlbDsByPBpK9ft36XyYUqwUy6oitFQ==
+	bh=XkPCps7FohULWjBOikSJJoo8EvPbBFaUrd6R91VjvcU=;
+	b=PP5ZwNcMuPTsDtDL9lZhnPG0eAohzmzl9gnoohiLQetY7xfc6egl6bHF9tfOZdgPyMhZ
+	 rwDhvPmo55UTn1IV6g/QXo39u0nCA/2U/XMyuN4Zq++domfhqFjDY7XFFWIjnx2xLLwlU
+	 FAVmwJacLbJTnq46b0QETknQNngE3Jry+cOUJ6O5bkdm5rGOd7B3AmriARfKNIPa875i9
+	 R8zVE6iBsiE9Nkgyeyr90ZduAKP73NZwYEOZdwco+D6vNwcjdfE10GMlGI5q2eF2L07uV
+	 IuEw0nsPl8WCpLp9ekCqGRKrvFyhnK+cLL6W2r++1rpn57TfO3DSwrGpFrrH5CHfzQA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 220F21F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 598E21F000DC;
 	Sun, 20 Dec 2026 01:18:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729536;
-	bh=q7FN7dAAcf65CJb9Fes7JA78YDfJ51GEMJ14K/RIGWE=;
+	s=k20260515; t=1797729537;
+	bh=XkPCps7FohULWjBOikSJJoo8EvPbBFaUrd6R91VjvcU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=amnYRywCRHB64ZWjlXP/ex1QV9dpTCBY7GY+3iJLMOQM7foiz4Ks7rFB7FMZjANs2
-	 hKxBKlfqyZq2rCSRXd8CTvguK3LSF4ZcuiBWIZuzMSBV+WvtJnky3+xrgvm1Qu8AE+
-	 7EbXnsd2NpaWfrc2d+rziUMksYf70DhrhBcafJupTHSb0Z9ANf12wXLGrA+79JVwO0
-	 LQyzAx20NpWz/d7F9Y5M4tgi5LhX5MrvAo5TXKKkAO+FOfvVqCY85aJu+ElWcrrqZ0
-	 KYu4AbLd+0gbDQSe2wCjBnVVyYgRSPA/06mPHUGSP6zt44Xs45s3Bv/BNznVpxR1Pl
-	 AaU7Xkz9m6gpA==
+	b=TruPZJEaeTtL2GOry8XU5JLnnIQ9ybD7ZmVIqwvWYivNnyr3ozN0LEsy5uyC4aSpM
+	 QfEOYZC0gq+uVtNQ5aKinY86dlCZiKhr91lV0JFObbaCix8zGgFsduUkrI2ZpwM58U
+	 l/TRBpPY0L67XE6WoWWa68gNwneq62yXctiV+N2dzIxDJRO0orP04doeJLVVdGF8ql
+	 e+JJfacJue4iBCOb0ybrJbHpBemudSjWRubgfvn5tenmb4e0YMeu2Pg+W8S59DmSgk
+	 Cn6ETKhWvDy14JCPm7zzWx3rw4ysNtmBJB7Lv8A+dK7y7r7xaY3391UHIcYrlRDf1X
+	 6W3aVH26itBYA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AD5F655A89;
+	by lkml.kernel.org (Postfix) with ESMTP id E47CC55A90;
 	Sun, 20 Dec 2026 01:18:55 +0000 (UTC)
 From: Qianyou Wu via B4 Relay <devnull+qianywu.gmail.com@kernel.org>
 To: Hans de Goede <hansg@kernel.org>, 
@@ -76,10 +76,10 @@ To: Hans de Goede <hansg@kernel.org>,
  platform-driver-x86@vger.kernel.org
 Cc: Mingyou Chen <qby140326@gmail.com>, Chris <chris@miget.com>, 
  Qianyou Wu <qianywu@gmail.com>
-Subject: [PATCH v2 2/3] platform/x86: bitland-mifs-wmi: Support battery
- charge end threshold
+Subject: [PATCH v2 3/3] platform/x86: bitland-mifs-wmi: Support mic-mute
+ LED on MIFS v2
 Date: Sun, 20 Dec 2026 09:18:54 +0800
-Message-Id: <20261220-bitland-mifs-v2-v2-2-1797729526@gmail.com>
+Message-Id: <20261220-bitland-mifs-v2-v2-3-1797729526@gmail.com>
 In-Reply-To: <20261220-bitland-mifs-v2-v2-0-1797729526@gmail.com>
 References: <20261220-bitland-mifs-v2-v2-0-1797729526@gmail.com>
 Content-Type: text/plain; charset="utf-8"
@@ -93,11 +93,11 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797729534; l=9328;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797729534; l=7801;
  i=qianywu@gmail.com; s=20261217; h=from:subject:message-id;
- bh=pYGZNyxiz4dWmhZLwIovB306E67aJq29d6zurdoBK3M=;
- b=Rq+2OGQuu96YKggg4TMQszu0fWowi9Wp7mPC6JLqmH6bNxKuyFKpxw3BgcXzV+bNI9BX5jR4O
- 4LB6yQZIwc8DHlTbjNDRLy4HUxK6miEqpzN6B5tdnNboRhxoTtteXdl
+ bh=c0ROn6E4tF+gKMesbHAcsrTPLG9mpDDn9nkQ96eCycs=;
+ b=aXXYoGnxzPhoT5lHB1DMpRBpD+a7ugVS6vCPdOkEWckAADn5/T0ZqZfhzbWjQHxXGVC4Wx4OE
+ jP5keOuHEjzAK7Be1ou9LQS2gD18SYBvKPJnEXRPTEX3Gao79M2Iyoe
 X-Developer-Key: i=qianywu@gmail.com; a=ed25519;
  pk=Nthg+JDZMJ66YGVlWLzIr5xCrxmmrALxLFo1e+2MFcg=
 X-Endpoint-Received: by B4 Relay for qianywu@gmail.com/20261217 with
@@ -108,294 +108,239 @@ Content-Transfer-Encoding: 7bit
 
 From: Qianyou Wu <qianywu@gmail.com>
 
-MIFS v2 firmware on Xiaomi Book Pro 14 2026 (TM2424) exposes battery
-charging limits through WMI function 0x1000, sub-command 0x02,
-supporting discrete end thresholds of 40%, 50%, 60%, 70%, 80%, 90%,
-and 100%.
+MIFS v2 firmware on Xiaomi Book Pro 14 2026 (TM2424) controls the
+microphone mute indicator LED through WMI function 0x0A00, sub-command
+0x05. Setting the LED via WMAA executes a 150 ms sleep followed by a
+synthetic WMI event (0x21 / KEY_MICMUTE).
 
-Hook into the ACPI battery via devm_battery_hook_register() and
-power_supply_register_extension() to expose the standard sysfs
-charge_control_end_threshold property when has_charge_limit is enabled
-in model quirks, and enable it on tm2424_quirks. Per the power_supply
-ABI, accept values in 0..100 and round them to the nearest supported
-threshold, and serialize get/set accesses under battery_lock across the
-80 ms threshold latch delay. Add depends on ACPI_BATTERY to Kconfig.
+Register the standard "platform::micmute" LED with default_trigger set
+to "audio-micmute" when has_micmute_led is enabled on tm2424_quirks, and
+suppress the synthetic 0x21 echo emitted immediately after LED updates so
+the trigger cannot oscillate with userspace mute toggles. Use a 64-bit
+monotonic ktime deadline gated on has_micmute_led, armed under data->lock
+and cleared on WMI error, avoiding 32-bit jiffies wraparound or
+mutex-wait skew.
 
 Signed-off-by: Qianyou Wu <qianywu@gmail.com>
 ---
- drivers/platform/x86/Kconfig            |   1 +
- drivers/platform/x86/bitland-mifs-wmi.c | 175 ++++++++++++++++++++++++
- 2 files changed, 176 insertions(+)
+ drivers/platform/x86/bitland-mifs-wmi.c | 119 +++++++++++++++++++++++-
+ 1 file changed, 115 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 9947be8..b9725ae 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -111,6 +111,7 @@ config GIGABYTE_WMI
- 
- config BITLAND_MIFS_WMI
- 	tristate "Bitland MIFS (MiInterface) WMI driver"
-+	depends on ACPI_BATTERY
- 	depends on ACPI_WMI
- 	depends on HWMON
- 	depends on INPUT
 diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-index dc0a79e..c35db31 100644
+index c35db31..8002b6e 100644
 --- a/drivers/platform/x86/bitland-mifs-wmi.c
 +++ b/drivers/platform/x86/bitland-mifs-wmi.c
-@@ -11,6 +11,7 @@
+@@ -9,6 +9,7 @@
+ 
+ #include <linux/acpi.h>
  #include <linux/array_size.h>
++#include <linux/atomic.h>
  #include <linux/bits.h>
  #include <linux/container_of.h>
-+#include <linux/delay.h>
- #include <linux/dev_printk.h>
- #include <linux/dmi.h>
- #include <linux/device.h>
-@@ -23,6 +24,8 @@
+ #include <linux/delay.h>
+@@ -22,8 +23,10 @@
+ #include <linux/input-event-codes.h>
+ #include <linux/input.h>
  #include <linux/input/sparse-keymap.h>
++#include <linux/ktime.h>
  #include <linux/kernel.h>
  #include <linux/leds.h>
-+#include <linux/math.h>
-+#include <linux/minmax.h>
++#include <linux/lockdep.h>
+ #include <linux/math.h>
+ #include <linux/minmax.h>
  #include <linux/module.h>
- #include <linux/notifier.h>
- #include <linux/platform_profile.h>
-@@ -35,6 +38,7 @@
- #include <linux/unaligned.h>
- #include <linux/units.h>
- #include <linux/wmi.h>
-+#include <acpi/battery.h>
- 
- #define BI_HOTKEY_CODE(id, low, high) \
- 	(((u32)(high) << 24) | ((u32)(low) << 16) | ((u32)(id) << 8) | WMI_EVENT_TYPE_HOTKEY)
-@@ -58,6 +62,7 @@ enum bitland_mifs_function {
- 	WMI_FN_TP_LOCK			= 0x0C00,
- 	WMI_FN_FAN_SPEEDS		= 0x0D00,
- 	WMI_FN_RGB_KB_MODE		= 0x1000,
-+	WMI_FN_BATTERY			= 0x1000,
- 	WMI_FN_RGB_KB_COLOR		= 0x1100,
- 	WMI_FN_RGB_KB_BRIGHTNESS	= 0x1200,
- 	WMI_FN_SYSTEM_AC_TYPE		= 0x1300,
-@@ -67,6 +72,10 @@ enum bitland_mifs_function {
+@@ -72,6 +75,10 @@ enum bitland_mifs_function {
  	WMI_FN_CPU_POWER		= 0x1700,
  };
  
-+enum bitland_mifs_battery_subcmd {
-+	WMI_BAT_CHARGE_LIMIT	= 0x02,
++enum bitland_mifs_kbd_subcmd {
++	WMI_KBD_MIC_MUTE_LED	= 0x05,
 +};
 +
- enum bitland_mifs_return_code {
- 	WMI_RETURN_CODE_SUCCESS			= 0x8000,
- 	WMI_RETURN_CODE_UNKNOWN_FUNCTION	= 0xE000,
-@@ -105,6 +114,7 @@ struct bitland_mifs_quirks {
- 	bool no_gpu_mode;
+ enum bitland_mifs_battery_subcmd {
+ 	WMI_BAT_CHARGE_LIMIT	= 0x02,
+ };
+@@ -115,6 +122,7 @@ struct bitland_mifs_quirks {
  	bool no_kb_mode;
  	bool no_fan_boost;
-+	bool has_charge_limit;
+ 	bool has_charge_limit;
++	bool has_micmute_led;
  };
  
  static const struct bitland_profile_entry default_profile_entries[] = {
-@@ -177,6 +187,7 @@ static const struct bitland_mifs_quirks tm2424_quirks = {
- 	.no_gpu_mode = true,
+@@ -188,6 +196,7 @@ static const struct bitland_mifs_quirks tm2424_quirks = {
  	.no_kb_mode = true,
  	.no_fan_boost = true,
-+	.has_charge_limit = true,
+ 	.has_charge_limit = true,
++	.has_micmute_led = true,
  };
  
  static const struct dmi_system_id bitland_mifs_dmi_table[] = {
-@@ -304,7 +315,9 @@ struct bitland_mifs_wmi_data {
+@@ -311,12 +320,16 @@ struct bitland_fan_notify_data {
+ 	u16 speed;
+ };
+ 
++/* Suppresses synthetic WMI 0x21 echo emitted after WMAA sets mic-mute LED */
++static atomic64_t bitland_micmute_ignore_until = ATOMIC64_INIT(0);
++
+ struct bitland_mifs_wmi_data {
  	struct wmi_device *wdev;
  	struct mutex lock;		/* Protects WMI calls */
  	struct mutex profile_lock;	/* Serializes profile changes */
-+	struct mutex battery_lock;	/* Serializes charge threshold updates */
+ 	struct mutex battery_lock;	/* Serializes charge threshold updates */
  	struct led_classdev kbd_led;
-+	struct acpi_battery_hook battery_hook;
++	struct led_classdev micmute_led;
+ 	struct acpi_battery_hook battery_hook;
  	struct notifier_block notifier;
  	struct notifier_block ac_notifier;
- 	struct input_dev *input_dev;
-@@ -857,6 +870,155 @@ static const DEVICE_ATTR_RW(gpu_mode);
- static const DEVICE_ATTR_RW(kb_mode);
- static const DEVICE_ATTR_WO(fan_boost);
+@@ -328,9 +341,9 @@ struct bitland_mifs_wmi_data {
+ 	bool profile_saved;
+ };
  
-+struct bitland_charge_limit_entry {
-+	u8 wmi_val;
-+	u8 percent;
-+};
+-static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
+-				 const struct bitland_mifs_input *input,
+-				 struct bitland_mifs_output_head_rc *output)
++static int bitland_mifs_wmi_call_locked(struct bitland_mifs_wmi_data *data,
++					const struct bitland_mifs_input *input,
++					struct bitland_mifs_output_head_rc *output)
+ {
+ 	struct wmi_buffer in_buf = { .length = sizeof(*input), .data = (void *)input };
+ 	struct wmi_buffer out_buf = { 0 };
+@@ -339,7 +352,7 @@ static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
+ 	__le16 function;
+ 	int ret;
+ 
+-	guard(mutex)(&data->lock);
++	lockdep_assert_held(&data->lock);
+ 
+ 	ret = wmidev_invoke_method(data->wdev, 0, 1, &in_buf, &out_buf,
+ 				   sizeof(union bitland_mifs_output_buf));
+@@ -384,6 +397,15 @@ fn_ok:
+ 	return 0;
+ }
+ 
++static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
++				 const struct bitland_mifs_input *input,
++				 struct bitland_mifs_output_head_rc *output)
++{
++	guard(mutex)(&data->lock);
 +
-+static const struct bitland_charge_limit_entry bitland_charge_limit_map[] = {
-+	{ 0x00, 100 },
-+	{ 0x04, 90 },
-+	{ 0x01, 80 },
-+	{ 0x05, 70 },
-+	{ 0x06, 60 },
-+	{ 0x07, 50 },
-+	{ 0x08, 40 },
-+};
++	return bitland_mifs_wmi_call_locked(data, input, output);
++}
 +
-+static int bitland_charge_limit_get(struct bitland_mifs_wmi_data *data, int *pct)
+ static int laptop_profile_get(struct device *dev,
+ 			      enum platform_profile_option *profile)
+ {
+@@ -1019,6 +1041,70 @@ static int bitland_battery_remove(struct power_supply *battery,
+ 	return 0;
+ }
+ 
++static int laptop_micmute_led_get_raw(struct bitland_mifs_wmi_data *data, bool *on)
 +{
 +	struct bitland_mifs_input input = {
 +		.operation = cpu_to_le16(WMI_METHOD_GET),
-+		.function = cpu_to_le16(WMI_FN_BATTERY),
++		.function = cpu_to_le16(WMI_FN_KBD_TYPE),
 +	};
 +	struct bitland_mifs_output_head_rc res;
-+	u32 code;
-+	size_t i;
 +	int ret;
 +
-+	guard(mutex)(&data->battery_lock);
-+
-+	put_unaligned_le16(WMI_BAT_CHARGE_LIMIT, &input.payload[0]);
++	put_unaligned_le16(WMI_KBD_MIC_MUTE_LED, &input.payload[0]);
 +	ret = bitland_mifs_wmi_call(data, &input, &res);
 +	if (ret)
 +		return ret;
 +
-+	code = get_unaligned_le32(&res.data[2]);
-+	for (i = 0; i < ARRAY_SIZE(bitland_charge_limit_map); i++) {
-+		if (bitland_charge_limit_map[i].wmi_val == code) {
-+			*pct = bitland_charge_limit_map[i].percent;
-+			return 0;
-+		}
-+	}
-+
-+	return -EPROTO;
++	*on = !!get_unaligned_le32(&res.data[2]);
++	return 0;
 +}
 +
-+static int bitland_charge_limit_set(struct bitland_mifs_wmi_data *data, int pct)
-+{
-+	struct bitland_mifs_input input = {
-+		.operation = cpu_to_le16(WMI_METHOD_SET),
-+		.function = cpu_to_le16(WMI_FN_BATTERY),
-+	};
-+	int rounded, code = -EINVAL;
-+	size_t i;
-+	int ret;
-+
-+	if (pct < 0 || pct > 100)
-+		return -EINVAL;
-+
-+	/* Round 0..100 to the nearest supported threshold (40%..100% in 10% steps) */
-+	rounded = clamp(DIV_ROUND_CLOSEST(pct, 10) * 10, 40, 100);
-+	for (i = 0; i < ARRAY_SIZE(bitland_charge_limit_map); i++) {
-+		if (bitland_charge_limit_map[i].percent == rounded) {
-+			code = bitland_charge_limit_map[i].wmi_val;
-+			break;
-+		}
-+	}
-+	if (code < 0)
-+		return -EINVAL;
-+
-+	guard(mutex)(&data->battery_lock);
-+
-+	put_unaligned_le16(WMI_BAT_CHARGE_LIMIT, &input.payload[0]);
-+
-+	/* Reset to 100% (0x00) first so Q_EC.LONL latches when switching thresholds */
-+	put_unaligned_le32(0, &input.payload[2]);
-+	ret = bitland_mifs_wmi_call(data, &input, NULL);
-+	if (ret || code == 0)
-+		return ret;
-+
-+	msleep(80);
-+	put_unaligned_le32(code, &input.payload[2]);
-+	return bitland_mifs_wmi_call(data, &input, NULL);
-+}
-+
-+static int bitland_psy_ext_get_prop(struct power_supply *psy,
-+				    const struct power_supply_ext *ext,
-+				    void *drv_data,
-+				    enum power_supply_property psp,
-+				    union power_supply_propval *val)
-+{
-+	struct bitland_mifs_wmi_data *data = drv_data;
-+
-+	if (psp != POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD)
-+		return -EINVAL;
-+
-+	return bitland_charge_limit_get(data, &val->intval);
-+}
-+
-+static int bitland_psy_ext_set_prop(struct power_supply *psy,
-+				    const struct power_supply_ext *ext,
-+				    void *drv_data,
-+				    enum power_supply_property psp,
-+				    const union power_supply_propval *val)
-+{
-+	struct bitland_mifs_wmi_data *data = drv_data;
-+
-+	if (psp != POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD)
-+		return -EINVAL;
-+
-+	return bitland_charge_limit_set(data, val->intval);
-+}
-+
-+static int bitland_psy_prop_is_writeable(struct power_supply *psy,
-+					 const struct power_supply_ext *ext,
-+					 void *drv_data,
-+					 enum power_supply_property psp)
-+{
-+	return psp == POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD;
-+}
-+
-+static const enum power_supply_property bitland_psy_ext_props[] = {
-+	POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD,
-+};
-+
-+static const struct power_supply_ext bitland_battery_ext = {
-+	.name			= DRV_NAME,
-+	.properties		= bitland_psy_ext_props,
-+	.num_properties		= ARRAY_SIZE(bitland_psy_ext_props),
-+	.get_property		= bitland_psy_ext_get_prop,
-+	.set_property		= bitland_psy_ext_set_prop,
-+	.property_is_writeable	= bitland_psy_prop_is_writeable,
-+};
-+
-+static int bitland_battery_add(struct power_supply *battery,
-+			       struct acpi_battery_hook *hook)
++static enum led_brightness laptop_micmute_led_get(struct led_classdev *led_cdev)
 +{
 +	struct bitland_mifs_wmi_data *data =
-+		container_of(hook, struct bitland_mifs_wmi_data, battery_hook);
++		container_of(led_cdev, struct bitland_mifs_wmi_data, micmute_led);
++	bool on = false;
++	int ret;
 +
-+	return power_supply_register_extension(battery, &bitland_battery_ext,
-+					       &data->wdev->dev, data);
++	ret = laptop_micmute_led_get_raw(data, &on);
++	if (ret)
++		return ret;
++
++	return on ? LED_ON : LED_OFF;
 +}
 +
-+static int bitland_battery_remove(struct power_supply *battery,
-+				  struct acpi_battery_hook *hook)
++static int laptop_micmute_led_set(struct led_classdev *led_cdev,
++				  enum led_brightness value)
 +{
-+	power_supply_unregister_extension(battery, &bitland_battery_ext);
-+	return 0;
++	struct bitland_mifs_wmi_data *data =
++		container_of(led_cdev, struct bitland_mifs_wmi_data, micmute_led);
++	struct bitland_mifs_input input = {
++		.operation = cpu_to_le16(WMI_METHOD_SET),
++		.function = cpu_to_le16(WMI_FN_KBD_TYPE),
++	};
++	bool target = !!value;
++	bool cur;
++	int ret;
++
++	if (!laptop_micmute_led_get_raw(data, &cur) && cur == target)
++		return 0;
++
++	put_unaligned_le16(WMI_KBD_MIC_MUTE_LED, &input.payload[0]);
++	put_unaligned_le32(target ? 1 : 0, &input.payload[2]);
++
++	guard(mutex)(&data->lock);
++
++	/* Suppress synthetic QV20(1, 0x21) generated after WMAA Sleep(150ms) */
++	atomic64_set(&bitland_micmute_ignore_until,
++		     ktime_get_ns() + 500 * NSEC_PER_MSEC);
++
++	ret = bitland_mifs_wmi_call_locked(data, &input, NULL);
++	if (ret)
++		atomic64_set(&bitland_micmute_ignore_until, 0);
++
++	return ret;
 +}
 +
  static umode_t laptop_attr_is_visible(struct kobject *kobj,
  				      const struct attribute *attr, int idx)
  {
-@@ -1009,6 +1171,10 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
- 	if (ret)
- 		return ret;
- 
-+	ret = devm_mutex_init(&wdev->dev, &drv_data->battery_lock);
-+	if (ret)
-+		return ret;
-+
- 	dev_set_drvdata(&wdev->dev, drv_data);
- 
- 	drv_data->quirks = &default_quirks;
-@@ -1080,6 +1246,15 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+@@ -1246,6 +1332,22 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
  			return ret;
  	}
  
-+	if (drv_data->quirks->has_charge_limit) {
-+		drv_data->battery_hook.name = "Bitland MIFS Battery Hook";
-+		drv_data->battery_hook.add_battery = bitland_battery_add;
-+		drv_data->battery_hook.remove_battery = bitland_battery_remove;
-+		ret = devm_battery_hook_register(&wdev->dev, &drv_data->battery_hook);
++	if (drv_data->quirks->has_micmute_led) {
++		bool cur_micmute = false;
++
++		drv_data->micmute_led.name = "platform::micmute";
++		drv_data->micmute_led.max_brightness = LED_ON;
++		drv_data->micmute_led.default_trigger = "audio-micmute";
++		drv_data->micmute_led.brightness_set_blocking = laptop_micmute_led_set;
++		drv_data->micmute_led.brightness_get = laptop_micmute_led_get;
++		drv_data->micmute_led.flags = LED_CORE_SUSPENDRESUME;
++		if (!laptop_micmute_led_get_raw(drv_data, &cur_micmute))
++			drv_data->micmute_led.brightness = cur_micmute ? LED_ON : LED_OFF;
++		ret = devm_led_classdev_register(&wdev->dev, &drv_data->micmute_led);
 +		if (ret)
 +			return ret;
 +	}
 +
- 	drv_data->notifier.notifier_call = bitland_notifier_callback;
- 	return devm_blocking_notifier_chain_register(&wdev->dev,
- 						     &bitland_notifier_list,
+ 	if (drv_data->quirks->has_charge_limit) {
+ 		drv_data->battery_hook.name = "Bitland MIFS Battery Hook";
+ 		drv_data->battery_hook.add_battery = bitland_battery_add;
+@@ -1317,6 +1419,15 @@ static void bitland_mifs_wmi_notify(struct wmi_device *wdev,
+ 					     &brightness);
+ 		return;
+ 
++	case WMI_EVENT_MIC_MUTE:
++		if (data->quirks->has_micmute_led) {
++			u64 until = atomic64_read(&bitland_micmute_ignore_until);
++
++			if (until && ktime_get_ns() < until)
++				return;
++		}
++		break;
++
+ 	case WMI_EVENT_PERFORMANCE_PLAN:
+ 	case WMI_EVENT_PERFORMANCE_PLAN_ALT:
+ 		blocking_notifier_call_chain(&bitland_notifier_list,
 -- 
 2.56.1
 
