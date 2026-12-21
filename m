@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874910;
-	b=Ct6aHmRXJCON87MvjLryPmuC5Me0nmwxpZjy7pmMBxV5W4oO3939NKEy1SMWhbBWdYF2
-	 HxaL5OIZxi0GVGOW3nITWS3J0XcoHryG0qfMftB/JW/813ztaueQX+gRV4rTFRkqBzDmF
-	 IQNdb6fnhZNwmzuCAP0FHhDUS8c/C9SrPaqGRoN/SDPEf+dRVtn/iPh1wOi2gtzf6fVxk
-	 OvznyR3iFbV2qkivZcDKx+Etmhgq3PsRzopRmq6Xu2ErGVbnh90FZ2hhoNuOGa/WEUFrl
-	 ZgBVE6ISiWBASfeqwhiVG09mmIi1WXKsimiBjd8basoVk7Oj4Zhn0QfSFZpcIzw0I/w==
+	t=1797874916;
+	b=S89ggAivTzgun7uG3FDWM2/OWOnvR2w1Q+lWZ8pgonEusPIiq/rYiDzQg0NH0VThZ/44
+	 Zvfm3tUR43dLSxYYjqqjiRiygeGZpfS56AFOrgWYTIMDQahOor9NjLC12CVYlgDRNFQvZ
+	 vaCYHk/FWmTLSpyte3MclxLyS6XL8o0qUmgqg5RwRtwvCK1oubZ0TRY85bLOpprCnHvk5
+	 FolJYbPbASWICTtTWwdjytvPfhJkRW0sdk6cWpRA43qFQzL6jWzdL2b4YvTBAgqgJpmLG
+	 ZmMvSWnlj8mR0kn0mbk+yT0F0jzC6tlEDd7OUb2NAMQlFnIR4qtLfWynOYSvUlk4aHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874916;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UByOwgaWoziWPQoYJ0jGUbG/7vGq9WGqySqKPHYATK4=;
-	b=ew0jGnpzn5Fd1HAd1ytnmoB1gC7tpdEGKZWjpxDHZFHSVhxFO5dFzozA/J0gITOkV6nU
-	 CWiG/3qVcmc3vkw8bz7WFB6DT0GTIbyaFBhrqOxg4vnAeH64MO8Lno6ibiOcuQMD3dO7g
-	 tPgJtXrRnlclKbGUzK1rWBARVHl5BFwUjKj74AaasnxHf7cdHEbKhn8GMrZAEMysmW6Av
-	 K1aIi3xdzdMLEVqInwK6eMKWGx/3hK2yd/EoIVNQpBA3wvGMPXYJArGaOaUcGhq4/DmnX
-	 VUM+j9C4DfGwjHorksXDMtB4acBkPM2J94NAXarskc2ST2VAEHjaV7O91VqG6XR12cw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=pDRoqVIx6WX9sifyOMpiSRJM1ry7FfeeFEznAkkoa5k=;
+	b=NaHME2bdYBF5fAeIh93ALmblm9VU0zWgpE8Z7CeWs/TgCi4d8OKFRZx7S1Abrw7ZnXkZ
+	 dVsq2kPwT8iLuicWfDjZJD38YjECuHYp7SBl+BuYe9zL0hgvwWMeGLQY+6QPPcO7djbbi
+	 hDPvSlFd/ERdvyKoVNYQghjF/W1dszQ8RVRtQeshFBmYLtZWcBWfJmaQFKJC1PvuNJxXn
+	 kbucAQo6Nrni3TGwr4qG6uTAgcBArXNLNovwpRmdGl6oQ08G76D6ntfasgZ0pT39CG+lr
+	 8/VHYsM+34/xRs6s1w+EEBon6Tg9cGGEEC6MzceTJw1gv+0Y/Cs5bhD3BhPoM0hvlRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFZQ5RSb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTmM3vMY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90BBF6085565;
-	Mon, 21 Dec 2026 17:41:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8262360C1E3B;
+	Mon, 21 Dec 2026 17:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFZQ5RSb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BAAC1F000DA;
-	Mon, 21 Dec 2026 17:41:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTmM3vMY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68A211F000DB;
+	Mon, 21 Dec 2026 17:41:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874910;
-	bh=UByOwgaWoziWPQoYJ0jGUbG/7vGq9WGqySqKPHYATK4=;
+	s=k20260515; t=1797874916;
+	bh=pDRoqVIx6WX9sifyOMpiSRJM1ry7FfeeFEznAkkoa5k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BFZQ5RSbVwRwsEN6JoaNGz8gOlWhCy6eC/B/eKZgi6c0JnO7XNhrylVI6pZO8KCa2
-	 q98heKYLoNRtGQcoG3JgIEIVoddEHlBIZPvLwzB6qlcuyHqKkOHDfePVUEwD2IonEd
-	 u4WhA82S6oW6Pmrefn1h+OAXgs+hd6jLXdloSOqvM3J7iOIxvmNu1tOkJ8CKNhatYN
-	 iRDe1l4GFzuu9l3PSjSEO0+0FRSxaG1u3Cww1GLu0mDkRTsl8p4P4m/karA+VblY79
-	 Kg3XByZKpT6MAYQa3L4hTDwjPgcpwN62PGde6Bsc06MML+aKk1IkvWVgNHYcEVy/oc
-	 2EizAE6cHSlbA==
+	b=nTmM3vMY4WIkWK0ZW7POhHqpe8hupMMkLU05X2XgdBiTQQQAKxIuvyVUdtKMX/z3l
+	 qQcUDKhE4ELS93AOdWBxLVynuYzWi0B2IqV9qgfHMHsOun6VltiP1R+T7njkFVOAEh
+	 iENeBsSMP5RLROf4UhVV7L8Rlyi22VjKiZ3nhE0cfhAkmW2V2h7SjaFB2mdToMRuld
+	 w5EsAmEdnnJlsC0vAI9DSkQ5qOFkSSI+s+9/6AeW/J/t465HajgHJFOUDFknLAJF4J
+	 BhAv2j82v2mrwPHXWUVfxZ+oHK081vREYo0PRwOCM1X/GUFaNgKAesSWHmSY/Ku+GL
+	 aNDbHZSDl7EjQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakob Berg Jespersen <dev@berg.pm>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+Cc: Walid Elonok <walidelonk@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	djrscally@gmail.com,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: int3472: support the POWER1 GPIO type
-Date: Mon, 21 Dec 2026 12:04:07 -0500
-Message-ID: <20261221171316.1184659-932-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: hp-wmi: Add support for HP Laptop 15-fd1xxx (board 8DE1)
+Date: Mon, 21 Dec 2026 12:04:11 -0500
+Message-ID: <20261221171316.1184659-936-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,428 +65,310 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakob Berg Jespersen <dev@berg.pm>
+From: Walid Elonok <walidelonk@gmail.com>
 
-[ Upstream commit 34e31390a3b939db2e0cbfef4c40d95052572df0 ]
+[ Upstream commit f7e9ca1f7e1a0ff2d6d8a0b20d52c9383cd0829d ]
 
-INT3472 can describe a second sensor power rail as a GPIO of type
-POWER1 (0x08), which the driver does not recognise, so the rail is left
-unmapped and never enabled:
+On the HP Laptop 15-fd1xxx (motherboard ID 8DE1), hp-wmi currently falls
+back to the legacy HPWMI_FAN_SPEED_GET_QUERY (0x11) command because the
+board is not listed in hp_wmi_feature_boards[].
 
-  int3472-discrete INT3472:01: GPIO type 0x08 unknown; the sensor may
-  not work
+In HP BIOS DSDT table (e.g. BIOS F.26), method GM11 (query 0x11) is a
+dummy stub that returns 4 bytes of 0x00 with return code 0 (success),
+causing the driver to report 0 RPM via hwmon even while the fan is
+actively spinning.
 
-On the Microsoft Surface Pro 7+ the rear camera's INT3472 (INT347A,
-ov8865) has such a pin; without it the ov8865 "dvdd" supply resolves to
-a dummy regulator and the sensor never probes.
+However, the DSDT implements method GM2D (query 0x2D / Victus S fan
+interface), which reads the active fan tachometer directly from the
+Embedded Controller (EC0) registers RPM1/RPM2 and reports accurate fan
+speed.
 
-Define the POWER0 (0x07) and POWER1 (0x08) GPIO types and map POWER1 to
-a regulator with con_id "dvdd" for all devices, the supply the in-tree
-ov8865 driver already requests. POWER0 is defined but left unmapped, as
-no device that uses it is known.
+Add board ID "8DE1" to hp_wmi_feature_boards[] mapped to
+victus_s_board_params so hp-wmi uses the working query 0x2D interface.
 
-With this change the Surface Pro 7+ rear camera probes and streams
-reliably.
-
-Link: https://github.com/linux-surface/linux-surface/pull/1867
-Link: https://github.com/linux-surface/linux-surface/pull/2201
-Suggested-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Signed-off-by: Jakob Berg Jespersen <dev@berg.pm>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-[Sakari Ailus: Sanitised the commit message a little.]
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Signed-off-by: Walid Elonok <walidelonk@gmail.com>
+Link: https://patch.msgid.link/20260913054645.58692-1-walidelonk@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The missing POWER1 GPIO mapping is a real camera-power bug in this 7.3.6
-tree, and the mainline fix applies cleanly here.
+# hp-wmi: board 8DE1 (HP Laptop 15-fd1xxx) for v7.3.6
 
-This tree is v7.3.6 (`stable/linux-7.3.y`, `1a0388846138e`). Commit
-`34e31390a3b939` ("platform/x86: int3472: support the POWER1 GPIO type")
-is in mainline as of v7.4-rc1 and is not an ancestor of HEAD. The
-INT3472 discrete driver is present and still treats ACPI GPIO type
-`0x08` as unknown, so that pin is never turned on.
+**Verdict: YES.** This is a 4-line DMI table entry for one board. It
+applies cleanly (with fuzz) to v7.3.6 and has no prerequisites. One
+caveat: on this board it changes more than the fan-speed reading the
+commit message describes. Details are in Phase 2.4.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1:** Record: [platform/x86: int3472] [support] [recognize the
-POWER1 (0x08) GPIO type and map it to the existing "dvdd" regulator
-supply].
+**1.1 Subject.** `platform/x86: hp-wmi:`, verb "Add support for". It
+adds board ID 8DE1 to the board feature table so this laptop's fan speed
+is reported correctly.
+- Record: a hardware enablement / quirk-style table entry.
 
-**Step 1.2:** Record: No `Fixes:` tag (expected for this review). No
-`Cc: stable`. No syzbot. Links: linux-surface PRs 1867 and 2201.
-`Suggested-by: Sakari Ailus`. Author `Signed-off-by: Jakob Berg
-Jespersen`. `Reviewed-by: Hans de Goede`. Committer `Signed-off-by:
-Sakari Ailus` (commit message sanitised). No `Tested-by` trailer; the
-body states the Surface Pro 7+ rear camera was tested.
+**1.2 Tags.**
+- Signed-off-by: Walid Elonok (author).
+- Link: patch.msgid.link/20260913054645.58692-1-walidelonk@gmail.com
+- Reviewed-by and Signed-off-by: Ilpo Järvinen, who maintains
+  platform/x86.
+- Absent: Fixes:, Reported-by:, Tested-by:, Cc: stable.
+- Record: maintainer review; no outside testing tag.
 
-**Step 1.3:** Record: INT3472 firmware can describe a second sensor
-power rail as GPIO type POWER1 (`0x08`). The driver does not recognize
-it and logs `GPIO type 0x08 unknown; the sensor may not work`. On the
-Surface Pro 7+ rear camera (INT347A / ov8865), that pin is the digital-
-core rail. ov8865's `"dvdd"` lookup becomes a dummy regulator, the rail
-stays off, and the sensor never probes. Root cause is a missing type in
-the existing GPIO-to-regulator table. POWER0 (`0x07`) is defined and
-left unmapped because no user of it is known. After the change the Pro
-7+ rear camera probes and streams.
+**1.3 Body.**
+- On board 8DE1 the driver falls back to the legacy query 0x11.
+- In the BIOS (F.26), the method behind 0x11 (GM11) is a stub. It
+  returns four zero bytes with success, so hwmon shows 0 RPM while the
+  fan spins.
+- The DSDT does implement GM2D, the Victus S fan query 0x2D, which reads
+  the fan tachometer from the embedded controller.
+- Record: the user-visible bug is a wrong fan reading (always 0 RPM).
+  The cause is a stub firmware method. The author found this by reading
+  the DSDT.
 
-**Step 1.4:** Record: This is a hardware-enablement bug fix, not a
-disguised cleanup. The driver already turns known GPIO types into
-regulators; type `0x08` was simply omitted, so an existing supply the
-in-tree sensor driver already requests is never provided.
+**1.4 Hidden fix?** It is a real fix for broken hardware reporting, done
+as a quirk-table entry.
+- Record: a quirk-type fix.
 
-## Phase 2: Diff analysis
+## Phase 2: Diff
 
-**Step 2.1:** Record: `drivers/platform/x86/intel/int3472/discrete.c`
-(+8), `include/linux/platform_data/x86/int3472.h` (+2). 10 insertions, 0
-deletions. Functions touched: `int3472_get_con_id_and_polarity()`,
-`skl_int3472_handle_gpio_resources()` (comment plus two `switch` arms).
-Single-driver surgical change.
+**2.1 Inventory.**
+- Record: one file, +4/-0, inside the `hp_wmi_feature_boards[]` DMI
+  table. No function bodies change.
 
-**Step 2.2:** Record:
-- Header: add `INT3472_GPIO_TYPE_POWER0` (`0x07`) and
-  `INT3472_GPIO_TYPE_POWER1` (`0x08`). POWER0 has no runtime user.
-- `int3472_get_con_id_and_polarity()`: POWER1 sets `con_id` to `"dvdd"`
-  and `GPIO_ACTIVE_HIGH`, same shape as the existing DOVDD and handshake
-  arms.
-- Resource handler, outer `switch`: POWER1 is grouped with the pins that
-  are acquired as a GPIO (clock, LED, power-enable, dovdd, handshake).
-- Inner `switch`: POWER1 falls through into
-  `skl_int3472_register_regulator()` with DOVDD and handshake.
-  `second_sensor` is set only on the POWER_ENABLE arm, so POWER1 is
-  registered for the primary sensor only.
-- Comment lists `0x07` Power 0 and `0x08` Power 1.
+**2.2 Flow.** `setup_active_board_params()` now matches 8DE1. That sets
+`active_board_params = &victus_s_board_params` and `is_victus_s_board =
+true`.
+- Record: before, the board used the generic path. After, it uses the
+  Victus S paths.
 
-**Step 2.3:** Record: [hardware quirk / missing ACPI GPIO type] [type
-`0x08` hit the `default` arm, which warns and skips the pin (`ret = 1`).
-The fix registers it through the existing regulator helper under the
-supply name ov8865 already uses].
+**2.3 Mechanism.**
+- Record: (h) hardware workaround via a DMI match entry. Fan reads go
+  through `hp_wmi_get_fan_speed_victus_s()` (query 0x2D) instead of
+  `hp_wmi_get_fan_speed()` (stub query 0x11).
 
-**Step 2.4:** Record: Obviously correct and minimal. It copies the
-DOVDD/handshake pattern. `"dvdd"` is 4 characters, under
-`GPIO_SUPPLY_NAME_LENGTH` (6). No new API, no lock, no data-structure
-change. Hans de Goede, Sakari Ailus, and Dan Scally agreed on the
-generic mapping. Residual risk, accepted upstream: a board that already
-has three regulators (`INT3472_MAX_REGULATORS` is 3) plus a type `0x08`
-pin, or both handshake and POWER1 (both use `"dvdd"`, and the regulator
-name is `{acpi-name}-dvdd`), would fail `regulator_register()` and fail
-the INT3472 probe. Previously that pin was ignored. No such collision
-showed up in review, and nothing in mainline after this commit repairs
-it.
+**2.4 Quality and the caveat.** The entry is trivially correct: right
+struct type, existing symbol. The earlier 8DD6 typo, which pointed a
+board at `*_thermal_params` by mistake, does not repeat here.
+
+From the code in this tree, mapping to `victus_s_board_params` on 8DE1
+does more than fix fan reads:
+- **Platform profile.** It now goes through the Victus S path
+  (`thermal_profile_setup()`): choices become low-
+  power/balanced/performance, set via `omen_thermal_profile_set()` plus
+  `victus_s_gpu_thermal_profile_set()`. At boot the driver writes
+  "balanced" this way. If the firmware lacks those methods,
+  `thermal_profile_setup()` fails. Its return value is ignored, so the
+  only effect is that no platform_profile is registered.
+- **Fan table.** `fan_table = true`, so `hp_wmi_setup_fan_settings()`
+  runs the fan-table query. If that query fails, `hp_wmi_hwmon_init()`
+  fails and the whole hp-wmi probe fails (see `hp_wmi_bios_setup` around
+  line 2540). The author's machine runs mainline with the same logic and
+  probe works there, but no Tested-by records it.
+- **Power-source handler.** The Victus S ACPI notifier is registered.
+- **Boot warning.** One `pr_warn` about an unknown EC layout is printed,
+  because `ec_tp_offset` is `HP_EC_OFFSET_UNKNOWN`.
+
+Record: the patch itself is correct. Every behaviour change is limited
+to boards whose DMI board name contains "8DE1". On that board, whether
+the Victus S thermal and GPU methods work is UNVERIFIED.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: The unknown-type warning and the `switch` come
-from `5de691bffe57` (Daniel Scally, 2021-06-03), when the driver was
-added. Type `0x08` has been ignored since then. DOVDD (`2a7b7652b1bb`,
-2026-02-10) and handshake (`c5d039327204`, 2025-04-17) added the same
-kind of arm this patch extends. Both are in this tree.
-
-**Step 3.2:** Record: No `Fixes:` tag. The omission dates from the
-original driver, which is in this tree.
-
-**Step 3.3:** Record: Recent history on these files in this tree is
-other GPIO-type and quirk work (handshake delay, strobe, hotplug, DOVDD,
-vana map). `git log --grep=POWER1` on these paths is empty. On
-`origin/master` after `34e31390a3b939`, the only later touches are an
-unrelated `devm_kmalloc` conversion and a VD55G1 "vana" map. No revert
-and no follow-up fix for POWER1. Standalone, not part of a numbered
-series.
-
-**Step 3.4:** Record: Jakob Berg Jespersen has no other commits under
-`drivers/platform/x86/` in this tree. The change was suggested by Sakari
-Ailus (media), reviewed by Hans de Goede (platform/x86), and the
-original driver author Dan Scally agreed with the approach on v1.
-
-**Step 3.5:** Record: No prerequisite commit. It uses
-`skl_int3472_register_regulator()`, the existing fallthrough, and the
-existing `"dvdd"` con_id. `git apply --check` of `34e31390a3b939`
-against this tree succeeds (line offsets only).
+- **3.1 Blame.** The neighbouring entries are 8DD6 (a7320d6eb9c42, typo
+  fix ee02ed6308fbb) and 8E35 (56b7981c6f216). The board-data
+  infrastructure 08ecf6d131f38 is in v7.3.
+  - Record: all infrastructure is present in v7.3.
+- **3.2 Fixes: tag.** None; not applicable.
+- **3.3 File history.** Upstream f7e9ca1f7e1a0 first appears in
+  next-20261016 and is in v7.4-rc5. v7.3.y already carries d2f87a7eb3de0
+  (OOB fix), b49027f170171 (8A17 board, Cc: stable) and b238f152ea3d2
+  (keep-alive teardown).
+  - Record: standalone single patch.
+- **3.4 Author.** This is the author's only commit in platform/x86; the
+  maintainer reviewed and applied it.
+  - Record: one-off contributor with maintainer review.
+- **3.5 Dependencies.** I diffed v7.3.6's hp-wmi.c against the upstream
+  parent. Apart from fixes 7.3.y already carries, the only differences
+  are four board entries (8D3F/8D40/8D42/8A18) and the 8DD6 typo, which
+  v7.3 already has fixed.
+  - Record: the logic is identical to what the author tested, and there
+    are no prerequisites.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Record: `b4 dig -c 34e31390a3b939` found the series.
-- v1 (2026-07-19): per-HID INT347A quirk,
-  https://patch.msgid.link/20260719-sp7plus-
-  int3472-v1-1-521a43f5c191@berg.pm
-- v2 (2026-07-29): generic POWER1 → `"dvdd"`,
-  https://patch.msgid.link/20260729-sp7plus-
-  int3472-v2-1-cdfaf97ac3ad@berg.pm
-- v3 (2026-08-29): identical to v2, rebased,
-  https://patch.msgid.link/20260829-sp7plus-
-  int3472-v3-1-454b50485ce2@berg.pm
+- **4.1** `b4 dig`: single v1 (2026-09-13). The thread holds only the
+  patch and Ilpo's "applied to review-ilpo-next" reply. There were no
+  review comments, NAKs or stable nomination.
+  - Record: v1 was applied as posted.
+- **4.2** Sent to platform-driver-x86 and Ilpo, who reviewed and applied
+  it.
+  - Record: the right maintainer reviewed it.
+- **4.3** No bug-report link. The report is the author's own DSDT
+  analysis.
+  - Record: N/A.
+- **4.4** A `lei` search for 8DE1 / "15-fd1" since 2026-08 found only
+  the patch, the maintainer's reply and the v7.4 pull.
+  - Record: no follow-up fixes or regression reports.
+- **4.5** Not in queue-7.3, staging-7.3 or pending.
+  - Record: no earlier stable discussion.
 
-v3 is what was committed. Sakari identified `0x08` as POWER1 and `0x07`
-as POWER0 and asked for a generic map, the same way POWER_ENABLE maps to
-`"avdd"`, rather than an INT347A quirk. Hans agreed. The author retested
-on a Surface Pro 7+ (7.1.5): ov8865 probes, its VCM appears, and it
-streams. v1 also reported more than a month of use. No NAKs. Nobody
-asked for `Cc: stable`.
+## Phase 5: Code semantics
 
-**Step 4.2:** Record: v3 recipients were Daniel Scally, Sakari Ailus,
-Hans de Goede, Ilpo Järvinen, `platform-driver-x86`, `linux-media`, and
-`linux-kernel`, plus the linux-surface reporters. Hans replied to v3:
-"patch looks good to me" and gave `Reviewed-by`. Dan Scally's v1 reply
-was "sounds like a good idea".
+- **5.1** Record: no functions modified. The data feeds
+  `setup_active_board_params()`, called once from `hp_wmi_init()`.
+- **5.2** Record: the table is consulted once at module init via
+  `dmi_first_match()`.
+- **5.3** Record: affected readers are `hp_wmi_fan_profile()`,
+  `hp_wmi_thermal_profile()` and `is_victus_s_thermal_profile()`, which
+  gate hwmon, platform_profile and the power-source notifier.
+- **5.4** Record: hwmon `fan1_input` is user-visible via sysfs. The bug
+  only shows up on the 8DE1 board.
+- **5.5** Record: the same kind of table addition has gone to stable
+  several times: 8DD6 (7.2.4), 8D26/8E35 (7.1.5), 8A17 (7.3.6, Cc:
+  stable).
 
-**Step 4.3:** Record: The bug report is the author's DSDT and the kernel
-warning, plus linux-surface PRs 1867 (Pro 9) and 2201 (Pro 7+ ov8865).
-Out-of-tree those PRs invented a `"pwr1"` supply; upstream maps the
-existing `"dvdd"` name so ov8865 does not change. On v3, D. Manresa
-relayed Intel's Windows `iactrllogic64.sys` type table: `0x07` Power0,
-`0x08` Power1, which matches the naming Sakari gave. Severity for the
-reporter: rear camera does not probe.
+## Phase 6: Local tree (v7.3.6)
 
-**Step 4.4:** Record: Single patch, not a multi-patch series. A later
-mainline commit, `2ee01a094aba` ("media: ipu-bridge: Add OV13858 sensor
-config"), says a Surface Pro 11 also needs this POWER1 change, and
-separately needs ov13858 power sequencing. That ipu-bridge commit is not
-in this tree, and `ov13858.c` here does not request `"dvdd"`. The Pro 7+
-ov8865 path does not depend on it.
-
-**Step 4.5:** Record: No stable-list discussion was retrieved.
-lore.kernel.org HTML search is behind Anubis and returned a bot check.
-The patch was not nominated for stable in the v1–v3 thread. That absence
-is expected and is not evidence against backporting.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Record: `int3472_get_con_id_and_polarity()`,
-`skl_int3472_handle_gpio_resources()`.
-
-**Step 5.2:** Record: `int3472_get_con_id_and_polarity()` is static and
-has one caller, `skl_int3472_handle_gpio_resources()`. That function is
-the `acpi_dev_get_resources()` callback in
-`int3472_discrete_parse_crs()`. Callers of
-`int3472_discrete_parse_crs()`:
-- `skl_int3472_discrete_probe()` in the platform driver (normal ACPI
-  probe)
-- `atomisp_csi2_bridge.c` (staging atomisp). The fix lives in the non-
-  staging platform driver; atomisp shares the helper.
-
-**Step 5.3:** Record: The new arm calls
-`skl_int3472_gpiod_get_from_temp_lookup()` and
-`skl_int3472_register_regulator()`. Registration checks
-`n_regulator_gpios >= INT3472_MAX_REGULATORS` (3) and
-`strlen(supply_name) >= GPIO_SUPPLY_NAME_LENGTH` (6), then
-`regulator_register()`.
-
-**Step 5.4:** Record: Reachable at boot whenever an INT3472 discrete
-device (or an atomisp sensor using this helper) has a type `0x08` pin.
-Not a direct unprivileged syscall. On the Pro 7+, every boot leaves the
-rear camera missing. ov8865's `devm_regulator_get(dev, "dvdd")` is a
-normal get; `drivers/regulator/core.c` supplies a dummy and warns
-`supply %s not found, using dummy regulator` when constraints are
-complete. `ov8865_sensor_power()` then "enables" that dummy, the real
-rail stays off, and the sensor does not probe.
-
-**Step 5.5:** Record: Same pattern as DOVDD (`0x10` → `"dovdd"`) and
-handshake (`0x12` → `"dvdd"`), both already in this file. Handshake is
-the only other `"dvdd"` producer. POWER0 is intentionally not given an
-arm.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: The buggy code is here.
-`include/linux/platform_data/x86/int3472.h` has no POWER0/POWER1
-defines. `discrete.c` still warns on unknown types and has no `0x08`
-arm. `ov8865.c` requests `"dvdd"`, `"dovdd"`, and `"avdd"`. `git merge-
-base --is-ancestor 34e31390a3b939 HEAD` fails. The same commit is an
-ancestor of `origin/master` and `name-rev` places it at
-`v7.4-rc1~102^2~562`. `git describe` on the commit is
-`v7.3-rc1-34-g34e31390a3b93` (it was committed from a branch near
-v7.3-rc1); it did not land on the 7.3.y branch. The ignored-type
-behavior has been in the driver since 2021.
-
-**Step 6.2:** Record: Clean apply. `git apply --check` of the commit
-succeeded: discrete.c hunks at offsets -12, -12, -18, and -16, header
-hunk clean. The 7.3.y error-path tidy (`18be38d3ac80`, upstream
-`70e6384fe0f4`) is already in the context the commit was written
-against.
-
-**Step 6.3:** Record: No other fix for type `0x08` or POWER1 in this
-tree.
+- **6.1** Record: the code exists here. Without the entry, 8DE1 falls
+  back to query 0x11 in this tree too.
+- **6.2** `patch --dry-run` gives "Hunk #1 succeeded at 340 with fuzz 2
+  (offset -11 lines)"; plain `git apply` rejects it. The mismatch is the
+  8DD6 typo line in the upstream context. The insertion point is right:
+  in v7.3.6 the 8DD6 entry is directly followed by 8E35.
+  - Record: applies with trivial fuzz.
+- **6.3** Record: no other fix for this is present.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: [drivers/platform/x86, Intel camera PMIC]
-[IMPORTANT]. It powers laptop cameras on Intel Windows designs
-(`CONFIG_INTEL_SKL_INT3472`). A dead camera is a device failure for
-those machines, not a core-kernel crash.
-
-**Step 7.2:** Record: Actively maintained through 2025–2026 (handshake,
-DOVDD, strobe, hotplug, quirks). The missing type is old; the fix
-matches how later types were added.
+- Record: platform/x86 HP driver, PERIPHERAL, and only affects one
+  board. The subsystem is very active, with board additions landing
+  continuously.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Driver-specific and platform-specific. Users of an
-INT3472 discrete device whose `_DSM` reports GPIO type `0x08` and whose
-sensor asks for `"dvdd"`. Confirmed: Surface Pro 7+ rear ov8865. Other
-sensors that use `"dvdd"` (`ov5648`, and several bulk-regulator drivers)
-pick the supply up if their INT3472 describes POWER1.
-
-**Step 8.2:** Record: Every boot on the affected laptop, during INT3472
-probe. Not timing-dependent. An unprivileged user cannot crash the
-kernel with this; the camera is simply absent.
-
-**Step 8.3:** Record: [camera sensor never probes because its digital-
-core rail stays off] [HIGH functional failure for that device]. The
-kernel itself stays up. `Documentation/process/stable-kernel-rules.rst`
-in this tree lists a hardware quirk as a bug class that belongs in
-stable.
-
-**Step 8.4:** Record: Benefit is high for the affected laptops (the rear
-camera does not work at all; the fix is tested and makes it stream).
-Risk is low: 10 lines, no API change, applies cleanly, same pattern as
-GPIO types already in this tree, reviewed by the platform and media
-maintainers, and sitting in mainline since v7.4-rc1 (through current
-v7.4-rc4) with no corrective follow-up. The duplicate-`"dvdd"` / fourth-
-regulator case is a real but unrealized edge.
+- **8.1** Record: owners of the HP Laptop 15-fd1xxx (8DE1), a mass-
+  market consumer model.
+- **8.2** Record: always present on that board; any fan readout
+  (sensors, desktop monitors) shows 0 RPM.
+- **8.3** Record: wrong hardware monitoring data, no crash. Severity
+  LOW-MEDIUM.
+- **8.4** Record:
+  - Benefit is moderate: correct fan readings, plus hwmon fan control,
+    on a popular laptop.
+  - Risk is low: confined to one board, already in mainline with no
+    reports.
+  - The remaining risk is the platform_profile switch to the Victus S
+    path on that board, which nobody has confirmed works there.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** Record:
-- For: real user-visible failure (camera does not probe); long-standing
-  hole in a driver this tree already ships; 10-line fix; clean apply;
-  tested on the Surface Pro 7+; reviewed by Hans de Goede; approach
-  requested by Sakari Ailus and agreed by Dan Scally; Intel's own type
-  table calls `0x08` Power1; same class of change as DOVDD, which this
-  tree already has; in mainline with no revert.
-- Against: not a crash, leak, or security bug; generic map can
-  theoretically collide with handshake's `"dvdd"` or with the three-
-  regulator cap; POWER0 is an unused define; no stable nomination.
-- Unresolved: whether any shipping Meteor Lake handshake board also has
-  a type `0x08` pin. No report of that in the thread or in later commits
-  on these files.
+**For:**
+- A DMI board-ID quirk entry, which falls under the "new device IDs and
+  quirks" exception.
+- 4 lines, reviewed by the maintainer.
+- In mainline since the v7.4 merge window with no follow-ups or
+  complaints.
+- Applies here; all infrastructure is present.
+- Strong precedent for hp-wmi board additions in 7.1.y, 7.2.y and 7.3.y.
 
-**Step 9.2:** Record:
-1. Obviously correct and tested? PASS. Same switch pattern as
-   neighboring types; maintainer review; hardware retest.
-2. Fixes a real bug that affects users? PASS. Pro 7+ rear camera does
-   not probe without the rail.
-3. Important issue? PASS. Hardware quirk: the sensor's power rail is
-   never enabled. Severity is a dead camera, not a panic.
-4. Small and contained? PASS. 10 lines, two files, one driver.
-5. No new features or APIs? PASS. No new userspace interface. It
-   supplies the `"dvdd"` name ov8865 already requests. The unused POWER0
-   constant has no behavior.
-6. Can apply to this tree? PASS. `git apply --check` succeeded.
+**Against:**
+- Not a crash or corruption fix.
+- No Tested-by.
+- It changes the platform_profile mechanism on that board, which the
+  commit message doesn't mention.
 
-**Step 9.3:** Record: Hardware quirk for an existing driver. The ACPI
-GPIO type was already defined by the firmware; the driver dropped it on
-the floor.
+**Unresolved:** whether the 15-fd1xxx BIOS implements the Victus S
+thermal and GPU set methods.
 
-**Step 9.4:** This should be backported to 7.3.y. The camera-power bug
-is present, the fix is the same kind of GPIO-type addition this driver
-already carries, it is reviewed and tested, and it applies without
-editing.
+**Stable rules:**
 
-Verification:
-- [Phase 1] Parsed `git show 34e31390a3b939`: tags are Suggested-by
-  Sakari Ailus, Reviewed-by Hans de Goede, two linux-surface Links; no
-  Fixes, no Cc stable, no syzbot.
-- [Phase 2] Diff is +8 in `discrete.c` and +2 in `int3472.h`: POWER1 →
-  `"dvdd"`, registered via `skl_int3472_register_regulator()`.
-- [Phase 2] `GPIO_SUPPLY_NAME_LENGTH` is 6 and `INT3472_MAX_REGULATORS`
-  is 3 in this tree's header.
-- [Phase 3] `git blame`: unknown-type path from `5de691bffe57`
-  (2021-06-03); DOVDD and handshake arms already present.
-- [Phase 3] `git log --grep=POWER1` on the two files in this tree: no
-  matches. After the commit on `origin/master`: no POWER1 follow-up.
-- [Phase 3] `git apply --check` of `34e31390a3b939`: all hunks
-  succeeded.
-- [Phase 4] `b4 dig -c 34e31390a3b939`: v1→v3, committed text is v3. v1
-  thread: Sakari requested a generic POWER1→`"dvdd"` map; Hans and Dan
-  agreed. v3 thread: Hans `Reviewed-by`.
-- [Phase 4] D. Manresa's v3 reply quotes Intel's Windows driver table:
-  `0x08` is Power1.
-- [Phase 4] UNVERIFIED: stable-list search. lore HTML is blocked by
-  Anubis. The review thread itself has no stable nomination.
-- [Phase 5] Grep: `int3472_discrete_parse_crs()` called from
-  `skl_int3472_discrete_probe()` and `atomisp_csi2_bridge.c`. ov8865
-  uses `devm_regulator_get(dev, "dvdd")` and enables it in
-  `ov8865_sensor_power()`.
-- [Phase 5] `drivers/regulator/core.c`: a missing normal regulator
-  becomes `dummy_regulator_rdev` and warns `supply %s not found, using
-  dummy regulator`.
-- [Phase 6] `git describe HEAD` is v7.3.6; Makefile is `7.3.6`. `git
-  merge-base --is-ancestor 34e31390a3b939 HEAD` is false. Ancestor of
-  `origin/master`; `name-rev` is `v7.4-rc1~102^2~562`. POWER0/POWER1
-  macros are absent in this tree.
-- [Phase 6] `ov13858.c` in this tree has no regulator supply names, so
-  the later Surface Pro 11 ipu-bridge commit is not a dependency of the
-  Pro 7+ fix.
-- [Phase 8] Failure mode: dummy `"dvdd"`, sensor does not probe. Not a
-  kernel oops.
+| # | Rule | Result |
+|---|------|--------|
+| 1 | Obviously correct and tested | PASS (author-tested, maintainer-
+reviewed, upstream since v7.4-rc1) |
+| 2 | Fixes a real bug | PASS (0 RPM report) |
+| 3 | Important | FAIL on severity alone; the quirk exception covers it
+|
+| 4 | Small | PASS (+4) |
+| 5 | No new features or APIs | PASS (hardware enablement for an
+existing driver) |
+| 6 | Applies to this tree | PASS (fuzz 2) |
+
+**Exception:** hardware quirk / board ID table entry for an existing
+driver.
+
+**Decision:** a single-board quirk entry for a real firmware defect,
+with no dependencies and the same subsystem precedent as 8DD6, 8D26/8E35
+and 8A17. The extra Victus S effects stay confined to 8DE1 and fail
+without crashing anything.
+
+## Verification
+
+- [Phase 1] Read the upstream message via `git show f7e9ca1f7e1a0`.
+  Tags: author SoB, Link, Reviewed-by and SoB from Ilpo. No Fixes,
+  Reported-by or Tested-by.
+- [Phase 2] Read `setup_active_board_params()`,
+  `thermal_profile_setup()`, `platform_profile_victus_s_set_ec()`,
+  `hp_wmi_setup_fan_settings()`, `hp_wmi_hwmon_init()`,
+  `hp_wmi_apply_fan_settings()`, the hwmon visibility and read paths,
+  and `hp_wmi_init()`. This confirmed:
+  - the Victus S scope described above;
+  - a hwmon init failure fails probe;
+  - a `thermal_profile_setup()` failure is ignored.
+- [Phase 3] `git describe --contains` gives next-20261016~57^2~98. `git
+  describe origin/master` gives v7.4-rc5.
+- [Phase 3] Diffing HEAD against `f7e9ca1f7e1a0^` for hp-wmi.c shows
+  only board entries plus fixes 7.3.y already has.
+- [Phase 3] `git merge-base --is-ancestor 08ecf6d131f38 HEAD`: the
+  board-data infrastructure is present.
+- [Phase 3] Blame of lines 340-347 shows the neighbouring entries come
+  from a7320d6eb9c42, ee02ed6308fbb and 56b7981c6f216.
+- [Phase 4] `b4 dig -a`: v1 only. `b4 mbox`: just the patch and the
+  maintainer's "applied" reply.
+- [Phase 4] `lei q` for 8DE1 / 15-fd1 since 2026-08: no regression
+  reports or follow-ups.
+- [Phase 4] queue-7.3, staging-7.3 and pending: no hp-wmi or 8DE1
+  entries.
+- [Phase 5] stable-queue releases contain 8DD6 (7.2.4), 8D26 and 8E35
+  (7.1.5), and 8A17 (7.3.6).
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` fails
+  on context. `patch --dry-run` succeeds with fuzz 2 at offset -11. In
+  v7.3.6, 8DD6 is directly followed by 8E35.
+- UNVERIFIED: whether the 8DE1 BIOS implements the Victus S thermal-
+  profile, GPU-mode and fan-table methods, and whether the generic 0x4C
+  platform-profile path worked there before. The author's mainline use
+  suggests the fan-table query succeeds, since probe would otherwise
+  fail, but nothing records it.
 
 **YES**
 
- drivers/platform/x86/intel/int3472/discrete.c | 8 ++++++++
- include/linux/platform_data/x86/int3472.h     | 2 ++
- 2 files changed, 10 insertions(+)
+ drivers/platform/x86/hp/hp-wmi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/platform/x86/intel/int3472/discrete.c b/drivers/platform/x86/intel/int3472/discrete.c
-index ac146397d1497..6a3b0b786b6c2 100644
---- a/drivers/platform/x86/intel/int3472/discrete.c
-+++ b/drivers/platform/x86/intel/int3472/discrete.c
-@@ -272,6 +272,10 @@ static void int3472_get_con_id_and_polarity(struct int3472_discrete_device *int3
- 		*con_id = "avdd";
- 		*gpio_flags = GPIO_ACTIVE_HIGH;
- 		break;
-+	case INT3472_GPIO_TYPE_POWER1:
-+		*con_id = "dvdd";
-+		*gpio_flags = GPIO_ACTIVE_HIGH;
-+		break;
- 	case INT3472_GPIO_TYPE_DOVDD:
- 		*con_id = "dovdd";
- 		*gpio_flags = GPIO_ACTIVE_HIGH;
-@@ -302,6 +306,8 @@ static void int3472_get_con_id_and_polarity(struct int3472_discrete_device *int3
-  * 0x00 Reset
-  * 0x01 Power down
-  * 0x02 Strobe
-+ * 0x07 Power 0
-+ * 0x08 Power 1
-  * 0x0b Power enable
-  * 0x0c Clock enable
-  * 0x0d Privacy LED
-@@ -388,6 +394,7 @@ static int skl_int3472_handle_gpio_resources(struct acpi_resource *ares,
- 	case INT3472_GPIO_TYPE_PRIVACY_LED:
- 	case INT3472_GPIO_TYPE_STROBE:
- 	case INT3472_GPIO_TYPE_POWER_ENABLE:
-+	case INT3472_GPIO_TYPE_POWER1:
- 	case INT3472_GPIO_TYPE_DOVDD:
- 	case INT3472_GPIO_TYPE_HANDSHAKE:
- 		gpio = skl_int3472_gpiod_get_from_temp_lookup(int3472, agpio, con_id, gpio_flags);
-@@ -416,6 +423,7 @@ static int skl_int3472_handle_gpio_resources(struct acpi_resource *ares,
- 		case INT3472_GPIO_TYPE_POWER_ENABLE:
- 			second_sensor = int3472->quirks.avdd_second_sensor;
- 			fallthrough;
-+		case INT3472_GPIO_TYPE_POWER1:
- 		case INT3472_GPIO_TYPE_DOVDD:
- 		case INT3472_GPIO_TYPE_HANDSHAKE:
- 			ret = skl_int3472_register_regulator(int3472, gpio, enable_time_us,
-diff --git a/include/linux/platform_data/x86/int3472.h b/include/linux/platform_data/x86/int3472.h
-index a73841dfae273..b1040e36deb86 100644
---- a/include/linux/platform_data/x86/int3472.h
-+++ b/include/linux/platform_data/x86/int3472.h
-@@ -25,6 +25,8 @@
- #define INT3472_GPIO_TYPE_RESET					0x00
- #define INT3472_GPIO_TYPE_POWERDOWN				0x01
- #define INT3472_GPIO_TYPE_STROBE				0x02
-+#define INT3472_GPIO_TYPE_POWER0				0x07
-+#define INT3472_GPIO_TYPE_POWER1				0x08
- #define INT3472_GPIO_TYPE_POWER_ENABLE				0x0b
- #define INT3472_GPIO_TYPE_CLK_ENABLE				0x0c
- #define INT3472_GPIO_TYPE_PRIVACY_LED				0x0d
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index d6b8c7774f19c..8c4706c261a65 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -348,6 +348,10 @@ static const struct dmi_system_id hp_wmi_feature_boards[] __initconst = {
+ 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8DD6") },
+ 		.driver_data = (void *)&omen_v1_no_ec_board_params,
+ 	},
++	{
++		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8DE1") },
++		.driver_data = (void *)&victus_s_board_params,
++	},
+ 	{
+ 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8E35") },
+ 		.driver_data = (void *)&omen_v1_legacy_board_params,
 -- 
 2.53.0
 
