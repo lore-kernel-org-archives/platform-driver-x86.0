@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873328;
-	b=Jylk+w48vboAbcGWQN1Ut7OSDVDi6GXzYMMSyS0JBBXKZaCcqCKvBUG5bboH8hPl7ct7
-	 yGE571GCZsIQN71ud6Q1t7RZgzPn8Q+NBenVxNfoCkHWNHE26/NFI+c9iOQW/Il7l4Mas
-	 ESo1OisbEV78thiv3tLhZojyXsUVzsgE5ABW5/9kkmZDzaYSRz3x50GF8uY57TnbfjKbw
-	 Et3ECOGO7tgERiEsKKa2kAXbgmPPYambSllnK5pcUW9T9H6a3QE/ofTBITT95UNvZ5pD9
-	 uY0hQEFSuZ3MbFSWyVuY7RyhwQN3Z5TrnVJw5YVianjasjweGE2ULnaY4czhjf/Nf+Q==
+	t=1797873408;
+	b=FMLpWIeeOpeGLI/hyrmPs2NLXtYYYs1jc5rLIBtiakSkHHxrDQG2ngR+Ftl2+nGn4fuM
+	 uTO+Co1bzeNI07aYcAi1LHpiMS64FPlZ0wfBNqBwlWDyzj98Ayr15yteKeLK90dsIFyMv
+	 zy94C8WSa8284ct+vjD/e7Oltvtq/dNS+mm3C6i13txX3RMngy8WVYV4sOUxFHKI0UGp2
+	 MsQClkwnhLH7NKXYo0ssItJS0pHr7WFbK4zEOsAS/VcpKdPWwo9L4boTMsoPAKLsmzQbZ
+	 ew9hrqqDtnFUCmmlnevWNVy6uFzetLnQbRxSILUP4LHK+nG/mz8y3AqXAcTwtXm8LhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873408;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=49K/BD8YD00riaFBlytTVY0zUQ3zZhzOuFrqZZ07Qw8=;
-	b=5Lnyw6jpALZsA/1wduvMLR80fh94PjLbyydQYwLhGwpLTi1KzvScWFOkb2DpWAXXuh0B
-	 3MwNjEWBRtUnDmyT6Cp+KViGzqK94oFru/7z+EuwxG2gnMtE8qpY/A4IBQ0AKXUBlXfjn
-	 bQLFukjBGNRlYY/8PluRkq5zdU9gOGTgNGnSbTEFehICKcJzCqqSQp+dll+1ivTkdQ0K0
-	 n/moahXBYrmnsWhDfZ0grKvcANmPtq0y1B1OlwCQ5I7YB7Ib9TLD41CCZeYBH6iTqr+FS
-	 L912c7jwKutMsb/mXnJCCw+RV77MBYvzWyM3G5FoeR4T0YckRbRK1u6UImEEgti0iQA==
+	bh=zdSIkD4Gv5KDmkNT+gy4s6gPpz4zGp8XZquQefBXz5Q=;
+	b=QxoalnbsPie3GNeTPOOTtZRVoKAOZRu9OIOEB9f/godGsMkAkMrECtq3WSzQEdkJYtui
+	 3R2izJ5c/CI5AiPodmt60ShDXAJqEdZK/e5Qoxn6OQRqp7UKoX5Tl9YHX8+x/v3JVSGKv
+	 EaZL+r9B8i6uFsnFn/Kz+W5E5H/W01M8axh64g5s9GWdSAUxgeVHSGdTXbekuHY3amYNE
+	 KZ4cZZev5chf2TiScDwDOWY7+KOKDsLJMaZDO+HySEVajeTqrUrybNK+ezsbqIcJFuCn4
+	 /hpxi1x52peCLcipu/aWsUI8ARRMCu9/hFREj3Kwl0jSiRI9gpjWYG5N9lPLiprhBtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpH6auVy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCQngtxn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79CA606F9C9;
-	Mon, 21 Dec 2026 17:15:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F9C607B8DA;
+	Mon, 21 Dec 2026 17:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpH6auVy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989EC1F000DB;
-	Mon, 21 Dec 2026 17:15:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCQngtxn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF53B1F000DE;
+	Mon, 21 Dec 2026 17:16:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873328;
-	bh=49K/BD8YD00riaFBlytTVY0zUQ3zZhzOuFrqZZ07Qw8=;
+	s=k20260515; t=1797873407;
+	bh=zdSIkD4Gv5KDmkNT+gy4s6gPpz4zGp8XZquQefBXz5Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fpH6auVyH7oliE1f4iL90Adz1R3g7UPbMo+05+82Ewxj+zp7FiioPej8Jv5DAfQhC
-	 t/Tw+WuHc5UL5oMNdr0X8U+0uTPDen5/ihJuW4kMP9rhafiopYE0RlPv98pNfIeO5L
-	 khObMWkxYBnsCb3qm6H247pxYmKpltZShRSQYHKDg1+y5yJR7i55g0ecU42wiLkoJT
-	 llrxOarDwgQEWW5a+zPeCVZBGzR53PrY6EPdwLqe1ygLQXPIlou8qmphOKFZXo7/kx
-	 6T4e94yOnASOlksj+SxmT+RyFr0iP9Z/uvCNjMYZ56It1S7TdC18IFw6V/ndFdKlSs
-	 R1bFV1mtrYN2A==
+	b=fCQngtxnbYW5vfPi9PP8qINdAdYo556Hh3ARljP7mED7imS/K18rOuHKm+qv9mgjp
+	 McIGGe1tPz6Xika5L03ljyS3Mhox7jr0K68XjXR9WXHEl3w73k4OuDRgdFUWXAY2uE
+	 /3VlCQ7z/ChkV4u+0MOjRhMi7LxEyYMp/pzDHXlh7Evc5ONG37ONBr64WiETMhk/Mw
+	 A+nLv0JonlJWoQT3yzKydPwc27N1Vc5lU1RzU6muP+rfSHe+lFYYiitpg4JEE9T569
+	 FMB54Va5sa4bXlt1wfZTjd8T8jkKxfoyOrgzBlKvXkzvordMz9fpmthuwmeKUP4/q7
+	 lBnUIBWNjSUcA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jack Wu <jackbb_wu@compal.com>,
+Cc: Dennis Nilsson <kontakt@dennisnilsson.se>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	jlee@suse.com,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: dell-dw5826e: Extend _DSM support to revision 0
-Date: Mon, 21 Dec 2026 11:49:47 -0500
-Message-ID: <20261221171316.1184659-72-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: acer-wmi: Cycle platform profile on mode key 0x4
+Date: Mon, 21 Dec 2026 11:50:28 -0500
+Message-ID: <20261221171316.1184659-113-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,20 +72,28 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Jack Wu <jackbb_wu@compal.com>
+From: Dennis Nilsson <kontakt@dennisnilsson.se>
 
-[ Upstream commit 8252a2da810f876b4145aae967b84b234809b4a5 ]
+[ Upstream commit d92df6048d22799d04c98616cc42f0601c0edcab ]
 
-The driver evaluates the PALC0001 _DSM with revision 1 only. Extend it
-to also support firmware implementing revision 0, as found on Slate PTL
-CS 14, Yukon PTL CSLW 14 and Yukon PTL 360 14.
+On some Nitro models using the Predator Sense v4 interface, such as the
+Nitro AN16-41, the mode key raises WMID_GAMING_TURBO_KEY_EVENT with
+key_num 0x4 instead of 0x5. The driver routes key_num 0x4 to
+acer_toggle_turbo(), which returns immediately on machines without
+ACER_CAP_TURBO_LED because WMID_gaming_get_u64() rejects the missing
+capability, so the key press is silently dropped.
 
-The supported revision is detected once during probe. Revision 1 is
-checked first so that existing systems keep their current behaviour, and
-the accepted revision is then used for evaluating the reset _DSM.
+Only toggle turbo for key_num 0x4 when the turbo LED capability is
+present, and cycle the platform profile otherwise. Machines with the
+turbo quirk keep their current behaviour, and on every other machine
+key_num 0x4 was previously a no-op.
 
-Signed-off-by: Jack Wu <jackbb_wu@compal.com>
-Link: https://patch.msgid.link/20260904-dw5826e-acpi-reset-add-revision-v1-1-1be7153c3453@compal.com
+Tested on an Acer Nitro AN16-41 (BIOS V1.03), where the mode key sends
+the event payload 07 04 01 00 and now cycles the platform profile.
+
+Assisted-by: LLM
+Signed-off-by: Dennis Nilsson <kontakt@dennisnilsson.se>
+Link: https://patch.msgid.link/20261017-acer-nitro-an16-41-v1-1-c2e7a0ee7303@dennisnilsson.se
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -92,243 +101,208 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: platform/x86: dell-dw5826e: Extend _DSM support to revision
-0 (upstream 8252a2da810f8, in linux-next)
+The mode key on Nitro laptops like the AN16-41 does nothing in 7.3.6.
+This 7-line change fixes that and doesn't change any machine with the
+turbo button. It's a hardware workaround that stable takes regularly, so
+it should go in, along with its sibling DMI patch.
 
-**Tree being decided:** v7.3.6 (`git describe HEAD`, Makefile 7/3/6).
+## Phase 1: Commit message
 
-### Phase 1: Commit message
-- **1.1** Subsystem `platform/x86: dell-dw5826e`. The verb is "Extend".
-  The intent is to make the driver work on firmware that implements
-  `_DSM` revision 0.
-- **1.2** Tags: Signed-off-by Jack Wu (the driver author, Compal), one
-  Link to the v1 submission, Reviewed-by and Signed-off-by from Ilpo
-  Järvinen (pdx86 maintainer). There is no Fixes:, Reported-by:, Tested-
-  by: or Cc: stable.
-- **1.3** The driver only checks and evaluates the PALC0001 `_DSM` at
-  revision 1. The BIOS on three Dell Panther Lake laptops (Slate PTL CS
-  14, Yukon PTL CSLW 14, Yukon PTL 360 14) implements only revision 0.
-  On those machines `acpi_check_dsm(..., 1, ...)` fails, probe returns
-  -ENODEV, and the `wwan_reset` sysfs node never appears. Users then
-  have no way to reset a frozen DW5826e modem.
-- **1.4** This is not a hidden memory-safety fix. It is hardware
-  enablement for an existing driver, closest in kind to a quirk or ID
-  addition: the driver does not bind on specific shipping hardware.
+- **1.1 Subject:** `platform/x86: acer-wmi`, verb "Cycle". It makes the
+  mode key work when it reports key_num 0x4. **Record:** a hardware key-
+  handling fix.
+- **1.2 Tags:**
+  - No Fixes:, Reported-by:, Tested-by: or Cc: stable.
+  - Reviewed-by and Signed-off-by from Ilpo Järvinen, the platform/x86
+    maintainer.
+  - Link: patch.msgid.link `…-v1-1-…` (patch 1/2).
+  - "Assisted-by: LLM".
+  - **Record:** reviewed and merged by the maintainer; the author tested
+    it on the hardware.
+- **1.3 Body:** On the Nitro AN16-41 the mode key sends
+  `WMID_GAMING_TURBO_KEY_EVENT` with key_num 0x4. The driver sends 0x4
+  to `acer_toggle_turbo()`. That function returns at once without
+  `ACER_CAP_TURBO_LED`, so the key press is dropped. Tested on BIOS
+  V1.03 with payload `07 04 01 00`. **Record:** a hotkey that doesn't
+  work. No crash or corruption.
+- **1.4 Hidden fix?** **Record:** it's an open functional fix: the key
+  press is lost.
 
-### Phase 2: Diff
-- **2.1** One file, +26/-4. It touches `trigger_palc_pldr()` and
-  `palc_probe()` and adds a 1-field `struct palc_data` and a
-  `palc_dsm_revs[] = {1, 0}` table.
-- **2.2** Probe:
-  - **Before:** it checks revision 1 only and returns -ENODEV otherwise.
-  - **After:** it checks revision 1, then revision 0, and stores the
-    first one that works in devm-allocated drvdata.
+## Phase 2: The diff
 
-  The reset path:
-  - **Before:** it hard-coded revision 1.
-  - **After:** it uses `data->dsm_rev`.
-- **2.3** Category (h), a hardware/firmware workaround: the driver now
-  accepts an alternate `_DSM` revision.
-- **2.4** The fix is correct and minimal.
-  - Revision 1 is tried first, so systems that work today keep exactly
-    the same behaviour.
-  - `dev_get_drvdata()` in the store path cannot be NULL.
-    `drivers/base/dd.c:707` runs probe before `device_add_groups(dev,
-    drv->dev_groups)` at `:726`, so the attribute only exists after
-    drvdata has been set.
-  - Regression risk is very low.
+- **2.1 Scope:** One file, +7/−2, one function (`acer_wmi_notify()`).
+  **Record:** a small fix in one file.
+- **2.2 Before → after:**
+  - Before: key 0x4 always called `acer_toggle_turbo()`, which does
+    nothing when there's no turbo LED capability.
+  - After: key 0x4 still calls `acer_toggle_turbo()` when
+    `ACER_CAP_TURBO_LED` is set. Otherwise it calls
+    `acer_thermal_profile_change()` if `ACER_CAP_PLATFORM_PROFILE` is
+    set.
+  - Key 0x5 is unchanged.
+- **2.3 Category:** **Record:** (h) hardware workaround, routing a
+  firmware key event correctly.
+- **2.4 Quality:** **Record:**
+  - Obviously correct. Machines with `TURBO_LED` take exactly the same
+    path as before.
+  - On every other machine the 0x4 path did nothing before. It now
+    reaches an existing function that is already guarded by the
+    capability check.
+  - The new call is the same one the 0x5 branch already makes.
 
-### Phase 3: Git history
-- **3.1/3.2** The code under change comes from 1ab843135a779 ("Add reset
-  driver for DW5826e", in v7.2 via `platform-drivers-x86-v7.2-1`).
-  39490ec6063d9 (the function index/bitmask fix) is also in this tree.
-  There is no Fixes: tag to follow.
-- **3.3** The file history in v7.3.6 is just those two commits. In
-  linux-next the only later change is the treewide devm_kmalloc_obj
-  conversion (4dd10fbbeb9c3), which this patch does not need.
-- **3.4** The author wrote the driver and works for the platform vendor
-  (Compal).
-- **3.5** No prerequisites. `linux/array_size.h` and `linux/gfp_types.h`
-  both exist in this tree.
+## Phase 3: Git history
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds a single v1 at `20260904-dw5826e-acpi-reset-
-  add-revision-v1-1-1be7153c3453@compal.com`, so the applied version is
-  the only one.
-- **4.2** It went to Hans de Goede, Ilpo, platform-driver-x86 and LKML.
-  Ilpo applied it to review-ilpo-next with no objections. His reply says
-  fixes are now mostly routed through for-next too, so the for-next
-  routing says nothing either way.
-- **4.3** No separate bug report.
-- **4.4** Standalone single patch.
-- **4.5** `lei q` on lore/stable for "dw5826e" returned nothing.
+- **3.1 Blame:** **Record:**
+  - Key 0x4 → turbo came from ca42c119fc6746 (v5.15 merge window).
+  - Key 0x5 → profile came from 6bb5153dfbaf8 (v6.8, PHN16-71).
+  - Both are in this tree.
+- **3.2 Fixes:** **Record:** none; ca42c119fc6746 effectively assumed
+  0x4 always means turbo.
+- **3.3 Related commits:** **Record:** this is patch 1/2. Patch 2/2 is
+  164de1f81266b, "Add support for Acer Nitro AN16-41", a DMI quirk that
+  reuses `quirk_acer_nitro_an515_58`. Patch 1 doesn't need patch 2 to
+  build or run.
+- **3.4 Author:** **Record:** an outside contributor; the maintainer
+  reviewed it.
+- **3.5 Dependencies:** **Record:** none.
+  - `acer_thermal_profile_change()` (line 2208), `has_cap()`,
+    `ACER_CAP_TURBO_LED` and `ACER_CAP_PLATFORM_PROFILE` all exist in
+    7.3.6.
+  - `acer_thermal_profile_change()` is defined before
+    `acer_wmi_notify()`.
 
-### Phase 5: Semantics
-- `palc_probe()` runs on ACPI enumeration of PALC0001.
-- `trigger_palc_pldr()` is reached from `wwan_reset_store()`, which is a
-  root-writable sysfs file.
-- `acpi_check_dsm()` (`drivers/acpi/utils.c:862`) evaluates function 0
-  at the given revision and checks the mask, so probing revision 0 is a
-  harmless query.
-- I found no similar patterns elsewhere to compare against.
+## Phase 4: Mailing list
 
-### Phase 6: This tree
-- **6.1** The driver and the exact pre-image are present. The blob is
-  64e6e9b1d7a03, matching the patch's `index` line.
-- **6.2** `git apply --check` applies cleanly.
-- **6.3** No other revision-0 handling exists in this tree.
+- **4.1 Thread:** b4 dig found the v1 series, the only revision. The
+  cover letter says both patches were tested together on the AN16-41
+  running 7.0. Ilpo's b4-ty applied both to for-next on 2026-10-21.
+  **Record:** no objections, no NAKs, no stable nomination.
+- **4.2 Review:** **Record:** sent to the maintainers (Lee Chun-Yi, Hans
+  de Goede, Ilpo) and platform-driver-x86; reviewed by Ilpo.
+- **4.3 Bug report:** **Record:** none beyond the author's own hardware.
+- **4.4 Series:** **Record:** see 3.3; 2/2 is the matching DMI-quirk
+  patch.
+- **4.5 Stable history:** **Record:** nothing in queue-7.3. Stable has
+  taken similar acer-wmi patches before, e.g. support for Nitro
+  AN515-58, PH16-71 and PH18-71, "ignore backlight event", "ignore AC
+  events" and "support for P key on TM8372".
 
-### Phase 7: Subsystem
-Peripheral: a Dell/Compal x86 platform driver, active in pdx86, with
-`depends on ACPI`.
+## Phase 5: Code analysis
 
-### Phase 8: Impact and risk
-- **8.1** Owners of the three named Dell PTL laptops that have the
-  DW5826e WWAN module.
-- **8.2** The problem hits on every boot of those machines: the driver
-  never binds.
-- **8.3** It is a missing recovery mechanism, since a frozen modem needs
-  a reboot instead of a sysfs reset. Severity is MEDIUM, functional
-  only: no crash or corruption.
-- **8.4** The benefit is real hardware enablement for currently shipping
-  laptops. The risk is very low: 30 lines in one driver, and existing
-  systems keep the same behaviour.
+- **5.1 Function:** **Record:** `acer_wmi_notify()`.
+- **5.2 Caller:** **Record:** the WMI event notify handler, which runs
+  on every firmware hotkey event.
+- **5.3 Callee:** **Record:** `acer_thermal_profile_change()` either
+  calls `platform_profile_cycle()` (`cycle_gaming_thermal_profile`
+  defaults to true) or toggles turbo through the WMI misc setting.
+- **5.4 Reachability:** **Record:** a physical key press on an affected
+  machine.
+- **5.5 Others affected:** **Record:** machines that have the platform
+  profile but no turbo LED.
+  - Through DMI: AN515-58, PHN16-71, PH16-71 and PH18-71.
+  - Anyone loading the driver with `predator_v4=1`.
+  - On these, a 0x4 event used to do nothing and now cycles the profile.
+    Whether their firmware ever sends 0x4 is not verified.
 
-### Phase 9: Synthesis
-**For backporting:**
-- The driver exists in 7.3.y.
-- The patch makes it work on named shipping hardware whose firmware uses
-  revision 0, much like a quirk.
-- It is tiny, applies cleanly and has no dependencies.
-- It was reviewed by the maintainer.
-- It cannot change behaviour on already-working systems.
+## Phase 6: This tree (v7.3.6)
 
-**Against backporting:**
-- It is not a crash or security fix.
-- In form it adds a capability rather than fixing broken logic.
+- **6.1 Code present:** **Record:** yes, the same 0x4/0x5 code at lines
+  2532–2537.
+- **6.2 Applies:** **Record:** `git apply --check` succeeds (offset
+  −34). Patch 2/2 also applies cleanly.
+- **6.3 Already fixed:** **Record:** no other fix for this is in the
+  tree.
 
-**Stable rules checklist:**
+## Phase 7: Subsystem
 
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct | PASS (review plus the probe/groups ordering I
-verified) |
-| 2 | Real bug | PASS (driver fails to bind on real machines) |
-| 3 | Important | Borderline, but this is a hardware-workaround class
-where stable accepts lower severity |
-| 4 | Small | PASS (+26/-4) |
-| 5 | No new API | PASS (same sysfs ABI) |
-| 6 | Applies | PASS |
+- **7.1 Criticality:** **Record:** platform/x86 laptop driver,
+  PERIPHERAL.
+- **7.2 Activity:** **Record:** active; 7 acer-wmi commits went into
+  mainline after v7.3.
 
-**Exception category:** hardware/firmware quirk for an existing driver.
+## Phase 8: Impact and risk
 
-The benefit to users of those laptops is concrete, and the risk to
-anyone else is essentially zero.
+- **8.1 Who is affected:** **Record:** Acer Nitro/Predator v4 laptops
+  with no turbo LED whose mode key sends 0x4. In 7.3.6 the AN16-41 needs
+  `predator_v4=1` unless 164de1f81266b is also taken.
+- **8.2 Trigger:** **Record:** every press of the mode key.
+- **8.3 Severity:** **Record:** LOW-MEDIUM. A dead hardware key, no
+  crash.
+- **8.4 Risk vs benefit:** **Record:** low benefit and very low risk.
+  - Benefit: the key works on real hardware.
+  - Risk: turbo machines are untouched, and elsewhere only a do-nothing
+    path changes, using an existing function that is already guarded by
+    a capability check.
 
-### Verification
-- [Phase 1] Read the full upstream message of 8252a2da810f8 (`git
-  show`): the tags listed above and no Fixes:/Cc: stable.
-- [Phase 2] Read the current driver in the tree. Confirmed the store
-  attribute comes from `.dev_groups`, and that `dd.c` calls probe (line
-  707) before `device_add_groups` (line 726), so drvdata is set first.
-- [Phase 2] Read `acpi_check_dsm()` at `drivers/acpi/utils.c:862`: it
-  evaluates function 0 at the given revision.
-- [Phase 3] `git describe --contains`: 1ab843135a779 is in `platform-
-  drivers-x86-v7.2-1~66` and 39490ec6063d9 in `platform-
-  drivers-x86-v7.2-4`. Both are in v7.3.6.
-- [Phase 3] `git log linux-next/master -- file`: the only later change
-  is the treewide devm conversion, which is not needed.
-- [Phase 3] `ls include/linux/array_size.h include/linux/gfp_types.h`:
-  both present.
-- [Phase 4] `b4 dig -a`: single v1. `b4 dig -m`: the thread is the patch
-  plus Ilpo's b4-ty applying it to review-ilpo-next, with no concerns
-  raised.
-- [Phase 4] `lei q` on stable for "dw5826e": no results.
-- [Phase 6] `git rev-parse HEAD:file` gives 64e6e9b1d7a03, matching the
-  patch's pre-image. `git apply --check` is clean. `merge-base --is-
-  ancestor` confirms it is not already in the tree.
-- [Phase 7] Kconfig: `DELL_DW5826E_RESET`, tristate, `depends on ACPI`.
-- UNVERIFIED: that these three laptop models are actually running 7.3.y
-  kernels, and the commit message's claim about their firmware (I have
-  no DSDT to check).
+## Phase 9: Decision
+
+- **9.1 Evidence:**
+  - For: tiny, reviewed by the maintainer, tested on hardware, in the
+    workaround category stable takes for this driver, applies cleanly.
+  - Against: not a crash or security fix. On its own it only helps
+    `predator_v4=1` users until the DMI quirk is also taken.
+  - Unresolved: whether other non-turbo v4 models ever send 0x4.
+- **9.2 Stable rules:**
+  1. Obviously correct and tested: PASS.
+  2. Fixes a real bug: PASS (dead mode key).
+  3. Important issue: borderline; it's hardware enablement for a
+     specific machine.
+  4. Small and contained: PASS (+7/−2).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **9.3 Exception category:** hardware workaround for a specific
+  laptop's firmware key reporting.
+- **9.4 Verdict:** backport it, ideally together with 164de1f81266b so
+  the AN16-41 works without a module parameter.
+
+## Verification
+
+- [Phase 1] Read the commit message of d92df6048d227 in `origin/master`.
+  It is in tag `platform-drivers-x86-v7.4-1`.
+- [Phase 2] Read the diff against the local code.
+  `WMID_gaming_get_u64()` returns `AE_BAD_PARAMETER` without the
+  capability, so `acer_toggle_turbo()` returns −1 and does nothing.
+- [Phase 3] `git blame` lines 2532–2537: ca42c119fc6746 (v5.15) and
+  6bb5153dfbaf8 (v6.8). Listed v7.3..origin/master: the sibling patch is
+  164de1f81266b.
+- [Phase 4] `b4 dig -a`: only v1. Saved the thread mbox: cover letter
+  says tested on 7.0; Ilpo applied it; no NAKs and no stable mention.
+- [Phase 5] Read `acer_thermal_profile_change()`, `set_quirks()`,
+  `find_quirks()` and the DMI table to get the list of affected models.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` passes for
+  both patches. Grepped `~/stable-queue` and found nothing for this
+  commit.
+- [Phase 7/8] Looked at acer-wmi patches already in stable releases to
+  compare with past decisions.
+- UNVERIFIED: no compile test. Correctness was checked by reading: every
+  symbol used is in scope. Also unverified whether AN515-58, PHN16-71,
+  PH16-71 or PH18-71 firmware ever sends key_num 0x4.
 
 **YES**
 
- .../platform/x86/dell/dell-dw5826e-reset.c    | 30 ++++++++++++++++---
- 1 file changed, 26 insertions(+), 4 deletions(-)
+ drivers/platform/x86/acer-wmi.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/platform/x86/dell/dell-dw5826e-reset.c b/drivers/platform/x86/dell/dell-dw5826e-reset.c
-index 64e6e9b1d7a03..c72c243b460ed 100644
---- a/drivers/platform/x86/dell/dell-dw5826e-reset.c
-+++ b/drivers/platform/x86/dell/dell-dw5826e-reset.c
-@@ -6,8 +6,10 @@
-  */
- 
- #include <linux/acpi.h>
-+#include <linux/array_size.h>
- #include <linux/bits.h>
- #include <linux/device.h>
-+#include <linux/gfp_types.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
- #include <linux/types.h>
-@@ -15,15 +17,23 @@
- 
- #define PALC_DSM_FN_TRIGGER_PLDR    1
- 
-+static const u64 palc_dsm_revs[] = { 1, 0 };
-+
- static guid_t palc_dsm_guid =
- 	GUID_INIT(0x5a1a4bba, 0x8006, 0x487e, 0xbe, 0x0a, 0xac, 0xf5, 0xd8, 0xfd, 0xfe, 0x59);
- 
-+struct palc_data {
-+	u64 dsm_rev;
-+};
-+
- static int trigger_palc_pldr(struct device *dev, acpi_handle handle)
- {
-+	struct palc_data *data = dev_get_drvdata(dev);
- 	union acpi_object *obj;
- 	int ret = 0;
- 
--	obj = acpi_evaluate_dsm(handle, &palc_dsm_guid, 1, PALC_DSM_FN_TRIGGER_PLDR, NULL);
-+	obj = acpi_evaluate_dsm(handle, &palc_dsm_guid, data->dsm_rev,
-+				PALC_DSM_FN_TRIGGER_PLDR, NULL);
- 	if (!obj) {
- 		dev_err(dev, "Failed to evaluate _DSM\n");
- 		return -EIO;
-@@ -60,16 +70,28 @@ ATTRIBUTE_GROUPS(palc);
- 
- static int palc_probe(struct platform_device *pdev)
- {
-+	struct palc_data *data;
- 	acpi_handle handle;
-+	unsigned int i;
- 
- 	handle = ACPI_HANDLE(&pdev->dev);
- 	if (!handle)
- 		return -ENODEV;
- 
--	if (!acpi_check_dsm(handle, &palc_dsm_guid, 1, BIT(PALC_DSM_FN_TRIGGER_PLDR)))
--		return -ENODEV;
-+	data = devm_kzalloc(&pdev->dev, sizeof(*data), GFP_KERNEL);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < ARRAY_SIZE(palc_dsm_revs); i++) {
-+		if (acpi_check_dsm(handle, &palc_dsm_guid, palc_dsm_revs[i],
-+				   BIT(PALC_DSM_FN_TRIGGER_PLDR))) {
-+			data->dsm_rev = palc_dsm_revs[i];
-+			platform_set_drvdata(pdev, data);
-+			return 0;
+diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
+index 5b5fdc939d9cc..3b81675effdad 100644
+--- a/drivers/platform/x86/acer-wmi.c
++++ b/drivers/platform/x86/acer-wmi.c
+@@ -2539,8 +2539,13 @@ static void acer_wmi_notify(union acpi_object *obj, void *context)
+ 		acer_kbd_dock_event(&return_value);
+ 		break;
+ 	case WMID_GAMING_TURBO_KEY_EVENT:
+-		if (return_value.key_num == 0x4)
+-			acer_toggle_turbo();
++		if (return_value.key_num == 0x4) {
++			/* Models without a turbo button report their mode key as 0x4 */
++			if (has_cap(ACER_CAP_TURBO_LED))
++				acer_toggle_turbo();
++			else if (has_cap(ACER_CAP_PLATFORM_PROFILE))
++				acer_thermal_profile_change();
 +		}
-+	}
- 
--	return 0;
-+	return -ENODEV;
- }
- 
- static const struct acpi_device_id palc_acpi_ids[] = {
+ 		if (return_value.key_num == 0x5 && has_cap(ACER_CAP_PLATFORM_PROFILE))
+ 			acer_thermal_profile_change();
+ 		break;
 -- 
 2.53.0
 
