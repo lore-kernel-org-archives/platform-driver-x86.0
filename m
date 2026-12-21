@@ -1,47 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829955;
-	b=h2sBsou7uqFcFrINbRHwhio2NOReSda7RvYTWLRmbl5Mz4P4+peu6ecg4vCAfMh0yxP7
-	 b6G9pbp3rq9QYnsjP2oYX8Ai8Lap6CuymXj3iNr/siu+SfDvZI1MRmh2Ko4+7iF8rXYKQ
-	 Mo+5kK4n6NBj+eM0BgC4qE/asxv4faWutET48zTQi/Tb5OlpP63yybcl3Ls8hjmrUlUbh
-	 vMwcxbywaP/gKH+e9k5S+GpZ0XRDe81DIxb6S2pCdg9yUgis94OWFaeChCidP2N9Ca7mt
-	 CjJzLX+acsOeLEMQ4vRNq5uAS+/9TWeGqKW8CU+z4mPoq8ZhzlBBNj0AH9qvZhRoBKA==
+	t=1797837780;
+	b=4+nXX9p/Lia7teQzvuUoSgz1pL5DfC9GEpBFu/1i3U3KEbiV+8UWX8PsqggDAKMdifLf
+	 9SjMWmnj1kk/A57mPTSgrcbiak/oqCDl4TsVDTpJ8Q6YOW0kOf4Z74AA1H/4/euDmskXv
+	 ey8DUuUeAusVRMg7xBE94eB7IJ1nzEIiuXoDbGrZTuG9ropZNHMxOfu9J18On/R/fRYn3
+	 p6O8ZdnQm8Zyeonv16modzMqz9FjKgJMJDk7B/ubI/vRuIoe6gNWCTlMUmPdUD3cvEr8I
+	 WgbXzxamBUHKqepo9lfUYeCEyO5SkofZv7F68IPZws/EyMgA7+9SVLn2ISImZGVgX3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829955;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=YzGIGBGyUuoMSPHa5Sh8CFmmKDPnwowEA4mCAmqi9ko=;
-	b=eCG+8SZaX5wKttlP+BNw4Ctvayl8oBCOlZpe+OlBHbY3cDkMxgIr8vbJHe+bGIQ8R8kh
-	 Zpc6pCrRy6IdOg9naNh/xNPEwO1LKoICppZbknkZQsIG+FJ1knYgKrPYWzH10Dv7cLHBS
-	 P71NFpymH5Vx7nmXAK1EmSVphFFtTo6+7/MZTqsQSy28ogxGjSxnbbFQdLRi2pQr3yWlS
-	 iH/jfNNb/TPY8hW4yBr5b+fRZ0DpI5mD6RaWgvbTQsRysSmw8m/FsQV1USULu349Sk/C8
-	 RdOdWvcJOK98OtO6ohiJdA03p7T8E3amc6mzSjxnWJLV2m6brvr0Ehy/nEHeLps1BOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797837780;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VQQ5Ef2HkJmpJ+CT7S4zfRXDnwSpHFgpStFkrBht6G0=;
+	b=GhA+pTRZ7FAgEMHRPl1ZbEl5i2/6eurc9dBGso5h+Z4nWZbjShis+13R2pXtLRzKtYRE
+	 xO3vTUrcYbII1kTitMJBYR9+nVr6+344n8tYl3UgIjV4TZCIPYPTziAISGGGu+XrHiKym
+	 tqCw8SCwEkFQLa9CQz8m18AMAPLSME1RzSV9JpdO3f+IckmiSLNWDbA9mqh0RYkX75yXc
+	 12Scqj+KMemgt+SjOjgmmnCl9hHNJ9anvWBrojxYOexkYAFVSS3Tk2/Lo0IalS9/FYBTC
+	 2p2/7t5ifXaDrOxH7JskCUtL24UpjAjiry6Ld+bloTcUArJOIPTCV+5ZF7fOEG63Wmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	dmarc=pass header.from=ghoul.dev;
+	spf=pass smtp.mailfrom=ghoul.dev;
+	dkim=pass header.d=ghoul.dev header.i=@ghoul.dev header.a=rsa-sha256 header.s=protonmail2 header.b=pT6qjd5t;
+	arc=none smtp.remote-ip=185.70.43.20
+Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65AAC606A33B
-	for <platform-driver-x86@vger.kernel.org>; Mon, 21 Dec 2026 05:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65AAC606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowAAHLUYmtShr6Z6BAA--.2313S12;
-	Mon, 21 Dec 2026 13:12:32 +0800 (CST)
-From: wangyang <wangyang25@otcaix.iscas.ac.cn>
-To: Maximilian Luz <luzmaximilian@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org
-Subject: [PATCH] platform/surface: aggregator: replace smp_mb__after_atomic()
- with smp_mb() in ssh_rtl_timeout_start()
-Date: Mon, 21 Dec 2026 05:12:06 -0000
-Message-ID: <179782992658.3852368.8433426108518342108@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01EBB606A333
+	for <platform-driver-x86@vger.kernel.org>; Mon, 21 Dec 2026 07:22:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01EBB606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ghoul.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ghoul.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=ghoul.dev header.i=@ghoul.dev header.a=rsa-sha256 header.s=protonmail2 header.b=pT6qjd5t
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ghoul.dev;
+	s=protonmail2; t=1797837775; x=1798096975;
+	bh=VQQ5Ef2HkJmpJ+CT7S4zfRXDnwSpHFgpStFkrBht6G0=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=pT6qjd5tztZHxrVD29IbG7/KKKxBUxTtSia7iO6Gvpe17WuABQOrdYnVMa4lYcpZm
+	 cPzo3VUiuUyZ6d3u6PiFd6A35p+JMF/wEM6DvzeCFfLy0LB2DChcRF6A9yGYhUFcIB
+	 mA0rqdCO2/IJ0UinScP9d7n9JV1npMHi2WqLKBieHQ52aX5kVOx2Qqd1y0WhU9MNs7
+	 y/zslz8M0ybTQBoyOYnRTB/7hE6iLHqytoVhK0Xj7IcxdnZk2JlMjWFAUhGLn4wZtY
+	 Tc4ZADSKzoqS5GZz7MdhTzhL8hTJ9HWXfT2VW6LIne+O5D0h22bOftemx6JCRjEzkT
+	 r+mBm2mRsSt7g==
+Date: Mon, 21 Dec 2026 07:22:50 +0000
+To: Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+From: Ahmed Yaseen <yaseen@ghoul.dev>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, kernel@lists.opengamingcollective.org, asusctl@lists.opengamingcollective.org, Ahmed Yaseen <yaseen@ghoul.dev>
+Subject: [PATCH] platform/x86: asus-armoury: add TGP limits for FA401UM
+Message-ID: <20261221-asus-armoury-fa401um-tgp-v1-1-b288fa32b9b0@ghoul.dev>
+Feedback-ID: 177610485:user:proton
+X-Pm-Message-ID: a7d076dc30b7e3bf3a9eea30a59091c27149c867
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -51,66 +61,38 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowAAHLUYmtShr6Z6BAA--.2313S12
-X-Coremail-Antispam: 1UD129KBjvJXoW7uF45JFyfAFyfZryfur47CFg_yoW8Ar15pF
-	W8Kayvqr1fJrn5tw18G3yDZw4Ygws7t39Igw1F9w1xZ390gas3Zr1DCFy5Jr9xur1DXrW5
-	ZFs5G34jgF45XFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vE
-	x4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52
-	x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWU
-	AwAv7VC2z280aVAFwI0_Cr0_Gr1UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrw
-	CY02Avz4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2Iq
-	xVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r
-	1Y6r17MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Ar0_tr1lIxAIcVC0I7IYx2IY
-	6xkF7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2js
-	IE14v26F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI
-	43ZEXa7IU5-vKUUUUUU==
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Replace `smp_mb__after_atomic()` with `smp_mb()` after `WRITE_ONCE(rqst->timestamp, timestamp)` in `drivers/platform/surface/aggregator/ssh_request_layer.c`.
+Add missing TGP limits for laptop model FA401UM.
 
-Affected Location:
-- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-- File: `drivers/platform/surface/aggregator/ssh_request_layer.c:462`
-
-```c
-	WRITE_ONCE(rqst->timestamp, timestamp);
-	/*
-	 * Ensure timestamp is set before starting the reaper. Paired with
-	 * implicit barrier following check on ssh_request_get_expiration() in
-	 * ssh_rtl_timeout_reap.
-	 */
-	smp_mb__after_atomic();
-
-	ssh_rtl_timeout_reaper_mod(rtl, timestamp, timestamp + timeout);
-}
-
-static void ssh_rtl_complete(struct ssh_rtl *rtl,
-			     const struct ssh_command *command,
-```
-
-Analysis:
-LKMM combinator misbinding in `drivers/platform/surface/aggregator/ssh_request_layer.c:462` (`smp_mb__after_atomic()` after `WRITE_ONCE`).
-
-Verification:
-Verified directly against the target source tree; full project build and hardware test were not executed in this environment.
-
-Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+Fixes: c55b84fa567e ("platform/x86: asus-armoury: add support for FA401UM")
+Signed-off-by: Ahmed Yaseen <yaseen@ghoul.dev>
 ---
-diff --git a/drivers/platform/surface/aggregator/ssh_request_layer.c b/drivers/platform/surface/aggregator/ssh_request_layer.c
---- a/drivers/platform/surface/aggregator/ssh_request_layer.c
-+++ b/drivers/platform/surface/aggregator/ssh_request_layer.c
-@@ -459,7 +459,7 @@
- 	 * implicit barrier following check on ssh_request_get_expiration() in
- 	 * ssh_rtl_timeout_reap.
- 	 */
--	smp_mb__after_atomic();
-+	smp_mb();
- 
- 	ssh_rtl_timeout_reaper_mod(rtl, timestamp, timestamp + timeout);
- }
+ drivers/platform/x86/asus-armoury.h | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asu=
+s-armoury.h
+index 331c3bddf013..419ee41f1fca 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -491,6 +491,8 @@ static const struct dmi_system_id power_limits[] =3D {
+ =09=09=09=09.nv_dynamic_boost_max =3D 15,
+ =09=09=09=09.nv_temp_target_min =3D 75,
+ =09=09=09=09.nv_temp_target_max =3D 87,
++=09=09=09=09.nv_tgp_min =3D 55,
++=09=09=09=09.nv_tgp_max =3D 95,
+ =09=09=09},
+ =09=09=09.dc_data =3D &(struct power_limits) {
+ =09=09=09=09.ppt_pl1_spl_min =3D 25,
+
+---
+base-commit: 561661eadfca683c1d32746dbca951c60708cf75
+change-id: 20261221-asus-armoury-fa401um-tgp-9a88207a084a
+
+Best regards,
+-- =20
+Ahmed Yaseen <yaseen@ghoul.dev>
+
 
