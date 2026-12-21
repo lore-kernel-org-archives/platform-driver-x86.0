@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874996;
-	b=HtD2N90G1rgofOUASwvntwer95ynwjZX1PVGY+a2x0yfI7sUidDhcLedpobL63f03Hxi
-	 Iaf2sGWoKzj90AQlR2MeKvvP7bhtao277UTdwPE39yoe8ZXARGIO0fnWNa8+mtDiKsDab
-	 VNnqeyP310H8IuIQXzXRpUzrfxflzsRZWhvEEtVwYw7rn6W0Dp/AFTOSB3IkUVbmtKZZ5
-	 U8UWghkVh8PmO0GG2sGNBd3tAcqjzIFQ1XS04ICv7QaQNkzWDe8b1PZvoT2/z2+da1IFf
-	 dVpl/wBDY6oxGq0ZG3hRKblsk7R1STZHsoZv0eaqkpegp0UTwq7JzTAxI3qduCNYCkw==
+	t=1797875127;
+	b=VAYuEV16OjgGQAc84Ib6pJ2QtlfT4tMy8Vlkk77MVnMav2LIC+cGLC+8/cqQoV/n7OQk
+	 vg1f6hl3r2bAlUaEEyNplwposCb+YmdyQjDpbQPYQgvuVXbP/DZ1wFoneXLf5fncqyCfo
+	 fjoE2nawW3c0q+HhnK7cWkGCFZdUWnjyTyNexT+lizyPKIc6Be5Nsem7ABhAnfwVP8aQu
+	 ksFYboTX2JboiaHSDlqW4xuIGaNAUoqPET68qiJL1cNpjyezoku9WF+CRftgkob1JvEHe
+	 Io8ZJqLM1nNXMFjMtA2nOaUiMdo3cRP2heaaswSRyiNfQ17zrypdsvCygSh6GVky6iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875127;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=sY1ND6Qf94C7BrsdnqDJbsuRm/XY0khXFEPUaUFu+AE=;
-	b=AEe+1oWmBvzz05jWFGG6E25/PDWZOotIFahrvN2efxIRZACL8od0oxG+cbaDEYy0xsUc
-	 r1cWSGjMCTdSJFQ8GkodOL7u2LexcfspLa9/JsqCnSNEQW5xLy+4bxQWT3F0+etpzoLgZ
-	 ox5VjyaZZ6Bwb9c6ydJmRktBwGhpeGNTTNs/wWXf4JoBWz2P0eDqjeXGyZ4XYphp3GF0C
-	 EC3HCjrG99FHw9YC8rPK93xIP6R89LX7fFw5H1vcqKn3t9XuXMn2HnS6yTuQWcwnkR+zQ
-	 SvRBYe6ZJlI1XLeaT9nXwbF2Q1O2vpfyj1j+4KZQGTCQVPqPO4WXSKV5aipTU3HXaDA==
+	bh=VhM8GU73Knv60+z8jCIROu2T0m3kbooSm6yMPW8Ns1Q=;
+	b=EpRX6s+8VHV8Un2f/V1xsN25ZdqmW9vaHx5OWS7D3r0vjmydOjmeb6z5bdkI4hDiXAjK
+	 qOIZEWUjFua/fDruPIpHPXXqqHksc0eccbAuPmsKow2B2oVMz7Vv2ffxL/EPRF5NVks9a
+	 9sHaKPDK557iP+1tMV2W5AhBtU0p/T5YaDuwc0+MGDu+rBla6Nx3OLOA0Pv5UlQ1F7L/q
+	 WQjsNk4N+ZZB0jkbv5WQo7Zc8b6pZGkeXquHyu+sIRFKEWk2v2rpQSNc72dqsemN80QTl
+	 OoLVEovmCaZPZ6d0UEwH1GPYolaOGgcYBOUURXM2bYd/z1RvwMREveUwSfZP5z7z3Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mY1zc158;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFalatmE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99202616D1B8;
-	Mon, 21 Dec 2026 17:43:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AABC66180664;
+	Mon, 21 Dec 2026 17:45:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mY1zc158
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C1391F000DA;
-	Mon, 21 Dec 2026 17:43:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFalatmE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60EEC1F000DA;
+	Mon, 21 Dec 2026 17:45:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874996;
-	bh=sY1ND6Qf94C7BrsdnqDJbsuRm/XY0khXFEPUaUFu+AE=;
+	s=k20260515; t=1797875127;
+	bh=VhM8GU73Knv60+z8jCIROu2T0m3kbooSm6yMPW8Ns1Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mY1zc158+A02NxAkJyc2JGPZ/A9tWQuCscIKMCG1GMOK5DdMsdtPA1CIJaK7QC/CK
-	 mZoqm3EFnl+Ons4gYg2YEeDddo0A/jNgXaruJEDGWxxu4wh9jEeTbUqj70SqEQ+EDq
-	 setKhD+fI0kqlTOuswMAtj3GUQXLONY76fCsQu5qeim/6FLj/ityCndIF0myGbtifN
-	 rlHdkbAmpvEfrdXeDABIkYpJ/Se/U5jc4RAfP776H8P5g74xf+2Ydpc9JQh0ZLUNp9
-	 mbtcCtvJwHZcX39kzIMyQKxBEdycprYPo1/Kty+LVT7c61M7JnHmnYmDW1zUl0Ib7v
-	 3/sblXxDszMtQ==
+	b=OFalatmEjp4p/Vp4MGX6Zx0LNU9OzaNsPBCi6FWxZi7Ai+ekvERW0GFXh8rp2/ept
+	 9t4woMw01rtA1cNzqix+Zeu0a/iAYNGjf42QDzxereVbfNQ8iIkGn2zhGalc/M/Pg6
+	 4t5/M38xwLXXeWfDXozopdRUFeNKy2+QOF22ZRq/mBjrkNGIV7c2KuPWB/LJqp9k5N
+	 xoo3LW/gn1KOkXqJPLEz3656GyRG0ezoPepdOqxbHlUgwV6YIvxbU3XncZxLdHnPlN
+	 dTNxpPmMtnWerDpM+ZrgfdwGSlhQ3wNE3VZWPSOjwWbet7sHeYvhMQrdCGPyjn+Ha3
+	 //J19PKAdciAg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dale Whinham <daleyo@gmail.com>,
+Cc: Murat Bayraktar <bob65536@proton.me>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	luzmaximilian@gmail.com,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/surface: aggregator_registry: Add performance profile and fan support for Surface Pro 11
-Date: Mon, 21 Dec 2026 12:04:58 -0500
-Message-ID: <20261221171316.1184659-983-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86/amd/pmc: Add HP Laptop 14-fq1xxx to s2idle quirk list
+Date: Mon, 21 Dec 2026 12:06:12 -0500
+Message-ID: <20261221171316.1184659-1057-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,15 +71,20 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Dale Whinham <daleyo@gmail.com>
+From: Murat Bayraktar <bob65536@proton.me>
 
-[ Upstream commit 6a0380e794ad71126518ea5a4ad17d2e0814209a ]
+[ Upstream commit 4981fb7fe9eb1af526236384e8e0505d8c18928e ]
 
-The EC on the Surface Pro 11 exposes the performance profile and fan
-interfaces. Enable their associated drivers.
+The HP Laptop 14-fq1xxx (board 887C, BIOS F.38) takes about 10.2
+seconds in noirq device resume from s2idle. Its firmware uses the NVMe
+SMI path already handled by amd_pmc_skip_nvme_smi_handler().
 
-Signed-off-by: Dale Whinham <daleyo@gmail.com>
-Link: https://patch.msgid.link/20260918-surface-pro-11-aggregator-registry-fixes-v2-3-c4ed9335814a@gmail.com
+Add the system to fwbug_list with the combined Cezanne quirk so the
+existing spurious 8042 workaround remains enabled. This reduced noirq
+device resume from 10195/10242 ms to 27 ms in testing.
+
+Signed-off-by: Murat Bayraktar <bob65536@proton.me>
+Link: https://patch.msgid.link/20260906-hp-887c-s2idle-quirk-v1-1-e470e36fb01d@proton.me
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -88,192 +92,220 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: Surface Pro 11 performance profile and fan support
-(upstream 6a0380e794ad7), for v7.3.6
+# Should "Add HP Laptop 14-fq1xxx to s2idle quirk list" go into 7.3.6?
 
-### Phase 1: Commit message
-- **1.1** Subsystem `platform/surface: aggregator_registry`. Verb is
-  "Add". It turns on two existing client drivers for Surface Pro 11
-  (Qualcomm).
-- **1.2** Tags: SoB from Dale Whinham, who also wrote the original SP11
-  enablement. Link points to the v2 3/3 posting. Reviewed-by and SoB
-  from Ilpo Järvinen (pdx86 maintainer). There is no Fixes:, Reported-
-  by: or Tested-by:.
-- **1.3** The SP11 EC exposes the performance-profile and fan
-  interfaces, but the registry never created device nodes for them. So
-  `surface_platform_profile` and `surface_fan` never bind on this
-  machine. SP11 owners have no platform_profile control (power-profiles-
-  daemon) and no fan hwmon. Nothing crashes.
-- **1.4** This is not a hidden bug fix. It is hardware enablement
-  through a per-model device table.
+This is a DMI quirk entry for an AMD laptop. It fixes a 10-second resume
+stall from s2idle and applies cleanly to this tree, so it should be
+backported.
 
-### Phase 2: Diff
-- **2.1** One file, +2 lines. Only the `ssam_node_group_sp11[]` array
-  changes.
-- **2.2** Two existing static software nodes are added to the SP11
-  group: `ssam_node_tmp_perf_profile_with_fan` and
-  `ssam_node_fan_speed`. Both are already used by the SP9, SL5, SL6,
-  SLS2 and other groups.
-- **2.3** Category: hardware enablement, in the same class as a device-
-  ID or quirk table entry.
-- **2.4** Obviously correct. Both nodes are reused unchanged. Neither
-  driver's probe talks to the EC:
-  - `surface_platform_profile_probe()` reads the `has_fan` property and
-    registers the profile.
-  - `surface_fan_probe()` registers hwmon.
+## Phase 1: Commit message
 
-  The EC is only queried when userspace reads or writes. Blast radius is
-limited to machines matching `microsoft,denali`.
+- **1.1:** Subsystem `platform/x86/amd/pmc`. The verb is "Add": a
+  hardware quirk entry that works around a firmware bug.
+- **1.2 Tags:** Signed-off-by Murat Bayraktar (author). Link to the
+  patch.msgid of the v1 posting. Reviewed-by and Signed-off-by Ilpo
+  Järvinen, the pdx86 maintainer. There are no Reported-by, Tested-by,
+  Fixes or Cc: stable tags.
+- **1.3 What the message says:**
+  - The HP Laptop 14-fq1xxx (board 887C, BIOS F.38) spends about 10.2 s
+    in noirq device resume after s2idle.
+  - The cause is the firmware's NVMe SMI handler, which
+    `amd_pmc_skip_nvme_smi_handler()` already works around on other
+    machines.
+  - With the quirk, resume time dropped from 10195/10242 ms to 27 ms on
+    the author's hardware.
+- **1.4:** This is a real-hardware workaround for broken firmware: a
+  quirk, not a feature.
 
-### Phase 3: Git history
-- **3.1** The SP11 group comes from c4a069095395e ("Add Surface Pro 11
-  (QCOM)"), first in v7.0. It is in this tree.
-- **3.2** There is no Fixes: tag to follow.
-- **3.3** This is patch 3/3 of "SSAM registry fixes for Surface Pro 11".
-  Patches 1/3 (f1db1b80190b6, as e21ef74d28e2f here) and 2/3
-  (ee2e7315dedcd, as f599eae255a21 here) are already in 7.3.6. With them
-  present, the context matches exactly.
-- **3.4** The author wrote the SP11 QCOM enablement. The maintainer
-  reviewed and applied the patch.
-- **3.5** No new prerequisites. Both node definitions (lines 86 and 99)
-  and both drivers exist in this tree.
+## Phase 2: Diff
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` found only v2 0/3 (2026-09-18). The applied version
-  is the latest one.
-  - The v1 review is Ilpo's reply on the 2/3 thread, fetched with lei:
-    "Please add Fixes tags to this and patch 1 and send v2."
-  - So the maintainer deliberately left patch 3 without a Fixes tag,
-    treating it as enablement rather than a fix.
-  - There were no NAKs or objections.
-- **4.2** The original To/Cc covered Maximilian Luz (SSAM maintainer),
-  Hans de Goede, Ilpo, platform-driver-x86 and LKML. Ilpo replied and
-  applied the series.
-- **4.3** There is no bug report. The cover letter calls the series
-  "important fixes" for SP11.
-- **4.4** The series is one file, +3/-2 overall. Patch 3 is independent
-  of patches 1 and 2 except for the diff context.
-- **4.5** Stable precedent, checked in ~/stable-queue:
-  - 002adda09bc1c ("Add fan and thermal sensor support for Surface
-    Laptop 5") is the same kind of change: nodes added to an existing
-    model group. It shipped in 6.10.11.
-  - Several "Add support for <model>" registry patches also shipped,
-    including SP11 itself in 6.13.11.
+- **2.1:** One file, `pmc-quirks.c`, +9/-0. Only the `fwbug_list[]`
+  table changes; no function is touched.
+- **2.2 Effect of the change:**
+  - Before: the machine matches nothing in `fwbug_list`, so
+    `dev->quirks` is NULL and no SMI skip happens on restore.
+  - After: `dmi_first_match()` matches the new entry, so `dev->quirks`
+    points to `quirk_s2idle_spurious_8042`.
+  - As a result, `amd_pmc_process_restore_quirks()` clears bit 0 of
+    FCH_PM_SCRATCH, which skips the NVMe SMI on resume.
+  - `disable_8042_wakeup` stays true. Without that, a DMI match on a
+    Cezanne CPU would overwrite the default from
+    `amd_pmc_quirks_init()`.
+- **2.3:** Hardware workaround in category (h): a DMI quirk table entry.
+- **2.4:** The fix is obviously correct.
+  - The match uses SYS_VENDOR, PRODUCT_NAME and BOARD_NAME, so it is
+    tight.
+  - "HP Laptop 15s-eq2xxx" is not a substring of "HP Laptop 14-fq1xxx",
+    so the existing HP entry cannot shadow it or be shadowed by it.
+  - The quirk struct it points to already serves about 20 other
+    machines.
+  - The only risk is to this one laptop model, where the author tested
+    it.
 
-### Phase 5: Semantics
-- **5.1** No functions change, only a static data table.
-- **5.2** The group is selected through `ssam_platform_hub_of_match`
-  "microsoft,denali" (line 512). The registry instantiates the nodes and
-  SSAM bus matching binds the drivers: TMP SAM 0x00/0x01 for the
-  profile, and FAN 01:05:01:01:01 for the fan.
-- **5.3/5.4** The EC is reached only through the sysfs platform_profile
-  write path and the hwmon read path, both triggered by userspace.
-- **5.5** The same two-node pattern is used in at least five other
-  groups (lines 269–380).
+## Phase 3: Git history
 
-### Phase 6: Local tree
-- **6.1** v7.3.6. The SP11 group, both nodes and both drivers are
-  present.
-- **6.2** `git apply --check` of the upstream diff against HEAD succeeds
+- **3.1 Blame:** The neighbouring table entries come from f945afe01c676
+  (Legion Go 2) and d194803325150 (HP 15s-eq2xxx). The SMI-skip
+  mechanism came from e8ef8dd28c4c4 and d194803325150, both in platform-
+  drivers-x86-v6.5-2. It is long-standing code.
+- **3.2:** No Fixes: tag. This is a new quirk entry, not a regression
+  fix.
+- **3.3 File history:** The file is a stream of similar quirk additions:
+  e25fb2258bddb (T14 Gen2 20XL), 1a9452c428a6b (L14 Gen3), f945afe01c676
+  (Legion Go 2), 4ff3aeb664f7d (Yoga 6). This commit stands alone.
+- **3.4 Author:** A one-off contributor. The pdx86 maintainer reviewed
+  and applied the patch.
+- **3.5 Dependencies:** None. `quirk_s2idle_spurious_8042`,
+  `DMI_BOARD_NAME` matching and the restore hook all exist in this tree.
+
+## Phase 4: Mailing list
+
+- **4.1–4.2:** b4 dig found only v1, which matches the applied version.
+  - Recipients: Shyam Sundar S K (AMD), Hans de Goede, Ilpo Järvinen,
+    platform-driver-x86 and LKML.
+  - The thread has just two messages: the patch and Ilpo's b4 "applied"
+    notice (2026-09-18).
+  - There were no objections and no stable discussion.
+- **4.3:** No external bug report is linked. The evidence is the
+  author's own measurements.
+- **4.4:** Single patch, not part of a series.
+- **4.5:** I did not search lore/stable separately. Precedent in the
+  stable branches is strong:
+  - The sibling quirk commits (Yoga 6 13ALC6, Legion Go 2, L14 Gen3) are
+    in `stable/linux-6.12.y` and `stable/linux-6.18.y`.
+  - None of those carried Cc: stable either.
+
+## Phase 5: Code reach
+
+- **5.1:** No function is modified; the change is table data only.
+- **5.2 Callers:**
+  - `amd_pmc_quirks_init()` runs from probe, gated by `CONFIG_SUSPEND`
+    and `!disable_workarounds` (`pmc.c:925`).
+  - `amd_pmc_process_restore_quirks()` runs from
+    `amd_pmc_s2idle_restore()`, the LPS0 `.restore` hook (`pmc.c:836`).
+  - `disable_8042_wakeup` is used in `amd_pmc_suspend_handler()`
+    (`pmc.c:854`).
+- **5.3 What the quirk does on restore:** `request_mem_region_muxed`,
+  `ioremap`, then clearing bit 0 of FCH_PM_SCRATCH.
+- **5.4 Reach:** Every s2idle resume on this laptop goes through this
+  path. That is ordinary laptop use: lid close and suspend.
+- **5.5:** Same pattern as the about 20 other `quirk_s2idle_*` entries.
+
+## Phase 6: This tree
+
+- **6.1:** The tree is v7.3.6. The file, the quirk struct, the handler
+  and the exact context lines are all present.
+- **6.2:** `git apply --check` of upstream 4981fb7fe9eb1 succeeds
   cleanly.
-- **6.3** Nothing equivalent is already applied.
+- **6.3:** No HP 14-fq1xxx entry exists yet. The upstream commit is in
+  origin/master (next-20261016) and not in this tree.
 
-### Phase 7: Subsystem
-- **7.1** Surface platform drivers. This is peripheral: only one machine
-  model is affected.
-- **7.2** The area is active, with three SP11 patches this cycle.
+## Phase 7: Subsystem
 
-### Phase 8: Impact and risk
-- **8.1** Only Surface Pro 11 (Snapdragon X) users are affected.
-- **8.2** Without the patch, users cannot switch performance profiles or
-  see fan speed. This applies on every boot of that device.
-- **8.3** Severity is low to medium: missing hardware functionality, no
-  crash or corruption.
-- **8.4** Risk is very low: two table entries for one DT compatible,
-  reusing nodes proven on other Surface models, with probes that never
-  touch the EC. The worst case is a sysfs write error on SP11. The
-  benefit is moderate for those users.
+- **7.1:** AMD PMC platform driver. Peripheral but widely used: it runs
+  on every AMD laptop that suspends to idle.
+- **7.2:** The file is active, with frequent quirk additions that
+  routinely go to stable.
 
-### Phase 9: Synthesis
-- **For:**
-  - Tiny, data-only enablement of existing drivers on hardware this tree
-    already supports. This is the device-ID/quirk-table exception class.
-  - Applies cleanly, and the sibling patches 1 and 2 are already in
-    7.3.6.
-  - Reviewed by the maintainer.
-  - There is direct stable precedent (the Surface Laptop 5 fan/thermal
-    enablement in 6.10.11).
-- **Against:**
-  - Not a bug fix. The maintainer asked for Fixes tags on patches 1 and
-    2 only.
-  - No Tested-by.
-- **Stable rules:**
+## Phase 8: Impact and risk
 
-| Rule | Result |
-|---|---|
-| Obviously correct | PASS |
-| Real issue | PASS (missing hardware functionality, not a defect) |
-| Important | Borderline, enablement only |
-| Small | PASS (+2 lines) |
-| No new API | PASS (existing drivers and interfaces) |
-| Applies | PASS |
+- **8.1 Who is affected:** Owners of the HP Laptop 14-fq1xxx (board
+  887C) only.
+- **8.2 Trigger:** Every s2idle resume. A user can trigger it without
+  privileges, but it is not a security issue.
+- **8.3 Severity:** A 10 s stall on every resume is a severe, user-
+  visible usability problem: MEDIUM-HIGH.
+- **8.4 Benefit vs. risk:** High benefit for affected users. Risk is
+  very low: 9 lines of data, scoped to one board, using a quirk proven
+  since v6.5.
 
-- **Exception category:** enabling already-supported hardware on a
-  device this tree supports, like a device-ID or quirk entry.
-- **Decision:** On balance YES. The risk is near zero and confined to
-  one machine. It completes a 3-patch series whose other two patches are
-  already in this tree. Prior stable practice accepted identical changes
-  to this table.
+## Phase 9: Synthesis
 
-### Verification
-- [Phase 1] Read upstream 6a0380e794ad7 with `git show` on
-  origin/master: the tags are as listed above, with no Fixes: or
-  Reported-by:.
-- [Phase 2] Diff is +2 lines in `ssam_node_group_sp11[]`. Both node
-  definitions are at lines 86 and 99 and used in 5+ other groups.
-- [Phase 2] Read `surface_platform_profile_probe()` and
-  `surface_fan_probe()`: neither sends EC requests at probe.
-- [Phase 3] `git describe --contains c4a069095395e` gives platform-
-  drivers-x86-v7.0-1, so SP11 QCOM support is in v7.0+.
-- [Phase 3] Series patches 1/3 and 2/3 are already in this tree
-  (f599eae255a21, e21ef74d28e2f), checked with `git log` on the file.
-- [Phase 4] `b4 dig -a`: only v2 found. `b4 dig -m` thread: Ilpo's b4-ty
-  "applied" reply.
-- [Phase 4] lei fetch of v1: Ilpo asked for Fixes tags on patches 1 and
-  2 only.
-- [Phase 4] ~/stable-queue: 6.10.11 carries 002adda09bc1c (SL5
-  fan/thermal nodes), and 6.13.11 carries the SP11 registry addition.
-- [Phase 5] OF match "microsoft,denali" selects `ssam_node_group_sp11`
-  (line 512).
+**For backporting:**
+- Hardware quirk exception.
+- Measured 10.2 s to 27 ms improvement.
+- Reviewed by the maintainer.
+- Applies cleanly.
+- Identical sibling quirks are already backported to the 6.12.y and
+  6.18.y stable branches.
+
+**Against backporting:** Nothing substantive. The only gap is that there
+is no independent Tested-by.
+
+**Stable rules checklist:**
+
+| Rule | Result | Basis |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | Trivial table entry; the
+author measured the result on the hardware |
+| 2. Fixes a real bug | PASS | 10 s resume stall |
+| 3. Important issue | PASS | Falls under the hardware quirk exception |
+| 4. Small and contained | PASS | 9 lines |
+| 5. No new features or APIs | PASS | |
+| 6. Applies to this tree | PASS | Clean apply |
+
+**Exception category:** Hardware quirk / DMI workaround for broken
+firmware.
+
+## Verification
+
+- [Phase 1] Read the commit message of 4981fb7fe9eb1. Tags are as listed
+  above; no Reported-by or Tested-by.
+- [Phase 2] Read `pmc-quirks.c` in this tree:
+  - `quirk_s2idle_spurious_8042` sets `s2idle_bug_mmio` and
+    `spurious_8042`.
+  - `amd_pmc_quirks_init()` overwrites `disable_8042_wakeup` from the
+    quirk on a DMI match.
+  - This confirms the commit's reasoning about keeping the 8042
+    workaround.
+- [Phase 2] Checked the DMI entries: the only other HP entry is "HP
+  Laptop 15s-eq2xxx", so there is no overlap.
+- [Phase 3] `git blame`: the quirk mechanism came from e8ef8dd28c4c4 and
+  d194803325150 (platform-drivers-x86-v6.5-2).
+- [Phase 3] `git log` on the file: a sequence of standalone quirk
+  additions; no prerequisites.
+- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -w`: the AMD and pdx86
+  maintainers were included. Thread mbox: the only reply is Ilpo's
+  "applied" notice; no NAKs.
+- [Phase 4] `git log stable/linux-6.12.y` and `stable/linux-6.18.y`: the
+  Yoga 6, Legion Go 2 and L14 Gen3 quirks are present there.
+- [Phase 5] grep in `pmc.c`: `amd_pmc_quirks_init` is called at probe
+  (`pmc.c:925`); `amd_pmc_process_restore_quirks` in the s2idle restore
+  hook (`pmc.c:836`); `disable_8042_wakeup` is used in the suspend
+  handler (`pmc.c:854`).
 - [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
-  upstream diff is clean.
-- [Phase 6] Kconfig: `SURFACE_PLATFORM_PROFILE` depends on ACPI and
-  SURFACE_AGGREGATOR_REGISTRY. `SENSORS_SURFACE_FAN` depends on
-  SURFACE_AGGREGATOR and SURFACE_AGGREGATOR_BUS. Both exist in this
-  tree.
-- UNVERIFIED: no Tested-by. Correct behaviour on SP11 hardware is
-  assumed from the author's statement that the EC exposes these
-  interfaces.
+  upstream patch succeeded. The upstream commit is in origin/master
+  (next-20261016), not in this tree.
+- UNVERIFIED: the SoC in this laptop (Cezanne or Lucienne); the commit
+  says Cezanne. Either way, the quirk sets `spurious_8042` explicitly,
+  so behaviour on the machine is as tested.
+- UNVERIFIED: no lore or stable-list search was run beyond b4 dig.
 
 **YES**
 
- drivers/platform/surface/surface_aggregator_registry.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/platform/x86/amd/pmc/pmc-quirks.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index 2cb8278d98eac..061d4a567a061 100644
---- a/drivers/platform/surface/surface_aggregator_registry.c
-+++ b/drivers/platform/surface/surface_aggregator_registry.c
-@@ -410,7 +410,9 @@ static const struct software_node *ssam_node_group_sp11[] = {
- 	&ssam_node_hub_kip,
- 	&ssam_node_bat_ac,
- 	&ssam_node_bat_main,
-+	&ssam_node_tmp_perf_profile_with_fan,
- 	&ssam_node_tmp_sensors,
-+	&ssam_node_fan_speed,
- 	&ssam_node_hid_kip_keyboard,
- 	&ssam_node_hid_kip_penstash,
- 	&ssam_node_hid_kip_touchpad,
+diff --git a/drivers/platform/x86/amd/pmc/pmc-quirks.c b/drivers/platform/x86/amd/pmc/pmc-quirks.c
+index 09a30f3337596..e662b123ecee5 100644
+--- a/drivers/platform/x86/amd/pmc/pmc-quirks.c
++++ b/drivers/platform/x86/amd/pmc/pmc-quirks.c
+@@ -280,6 +280,15 @@ static const struct dmi_system_id fwbug_list[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "83N1"),
+ 		}
+ 	},
++	{
++		.ident = "HP Laptop 14-fq1xxx",
++		.driver_data = &quirk_s2idle_spurious_8042,
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "HP Laptop 14-fq1xxx"),
++			DMI_MATCH(DMI_BOARD_NAME, "887C"),
++		}
++	},
+ 	/* https://gitlab.freedesktop.org/drm/amd/-/issues/2684 */
+ 	{
+ 		.ident = "HP Laptop 15s-eq2xxx",
 -- 
 2.53.0
 
