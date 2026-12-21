@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873292;
-	b=LyJbpcEUiP/3nYGc/9m/a/DV7I0eWhc2B9pUZKdEgDV4BarrX+l3i1MsPtfJbqqFWATA
-	 LR0cGghQXIYBVGD53ceYON/F9KR49DCO3FQcs6EXPZqQl0GuLKq4/r6zIQOZzfJQw2ea9
-	 /SopPfo4+IQ/N0Ex/2+hO5sPp8N/++dxNkY7tx84CIvI63pTA9g3Hcx/uMlgKyWkSFSnP
-	 1h9Fy+8vACnon7TNU1A1zdbSAs4j2j38wKZVHUI1kTURl1onKIDf5xqWU3cL4iEzoQ1Zu
-	 XHOnLEbO8P+hxoxiGeJiT7BRRq+eUQ6Y6nEy5vBzyjPOwhJ3GAHvKcXq7o+2Sy9oWvw==
+	t=1797873299;
+	b=FauOY1sov81nhNHVB8kW5ViwX9tFGdzFlFVRoxlQmCpPo2/29cRrHqZaUdhaf/L5WQkQ
+	 defGrpaZonQ5usvIwSmth9BR2OkadXLVpxCDU5eH2oFWtvHCuSnVyX0ZLPMzDYAt7NRGR
+	 FC868sT+LlP5I0GdafZ9Jo0EuYBNERPtzsHhE/pnolovmwoq36UgnSDuiy1t8pMLm7xM+
+	 XPnYbFYQJWu5CnA1gAi5/kNDidK+rJoDabWGWVM6NutS3ShUDiLRCKR77G372BsUK3hkY
+	 QMqEPstIY0VY3IQpXzsxCXEQIzjzljR9wsU0HCinkFm4pmATFlWKc5PWqOH1OoheRfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873299;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=OGGzlsWwIEF6f7SQ21Dp4G94uHymFTbUyF+y9ngWSbM=;
-	b=bzfLL3cJkgeLSE06ERrbxQxT7VQ356RXmoeSOUWTy0hEpa+bsAsjiqQwMKYGhC7WLvoY
-	 l7r0SqKqfD7kVPjlC59xfhDc87fnRbYN8NoRz2ltLJ7cYkg2g9BuTUon8Wc2J5aXEQ4jA
-	 uI2nKVWr5JujARD/A34vlp5mk8FK92Xtgx1IQh4nvd6gXwYRdKBDeGg9KzoEYViTG0jQw
-	 8rsIFH2shZFtqZFWGI77v0glTESdoTxkqh4pA6iqbRNlx/ZFMgujbVkSzUUDRCpyIEdL0
-	 KnID0cmYHO5PuKKXDS3FHwBykzmo9MxCa/S91lQ3OZX18Njo9s/WpS05VaxFxm04S3Q==
+	bh=J+rvpLhpKYuMQydSKk9RD9xdfleOTY+olUIuDQHqt6U=;
+	b=Zuh8aTmzTfp8YBEFWzsM5d2BoSkfv7YJmQckiGw30e25LpL60/OqRjPNl5NO0zLPTIt3
+	 4ixm8urAKQ2HkKI/AyVAJCLg8FKfMcSB2PDJJ+AXEaejoxt5Cv5yAXhquowu8CJq9m/kG
+	 5ERaHRttMwjLyhw82uDs+ElshalMOTETH+DjBmOwAWmPIJBEehz458/kfSy61tfRu4/Qg
+	 wGaoM0VZ/fFh9GZeRrAZo1/3E7p/PAAISm+/4R99YBRcoAg9tc7tBltR29Cf4gTmeiWmG
+	 kq1g03ONemyMKptVhxMe9SsyYAXQl8VQ+mECgnhNW3lA97NN2zpgWBpniCaIexYxGlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuuT6i9o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXh0vA1V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEC060A2635;
-	Mon, 21 Dec 2026 17:14:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C52A60A3807;
+	Mon, 21 Dec 2026 17:14:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuuT6i9o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD1E11F000E7;
-	Mon, 21 Dec 2026 17:14:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXh0vA1V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA48C1F000D9;
+	Mon, 21 Dec 2026 17:14:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873292;
-	bh=OGGzlsWwIEF6f7SQ21Dp4G94uHymFTbUyF+y9ngWSbM=;
+	s=k20260515; t=1797873298;
+	bh=J+rvpLhpKYuMQydSKk9RD9xdfleOTY+olUIuDQHqt6U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CuuT6i9o2njfW8/egGOPbD0muC4yMTxpD4dDA3OGwPeA1PJ5yXhPxENmC7Uf3rB8F
-	 0uu/o1zSadMll3fA9UYk5/Q1V5Fx743ppwjZdXhViqfD/z83k8OhOLllf0hGTnWETJ
-	 4q4JixLt3oETecQ9A5x9IdWnQcsPssi25Fp8kSCiAsF7xI3Hco+psnHLRdyQm8PTlK
-	 OKpbEdDX2S0a7YqifTbJXtxlQsT89+O1HOjdP50sQo+TtUZLxtasLbyjs170eFmU59
-	 diHJ809cYcmQfYaNt7C1hPYdlE6OU0J1Qd41Z6b7+K38UDbcN11hGFCMIElaWqDgGi
-	 pgcazcU9wnA3Q==
+	b=cXh0vA1V+J9fqFB6ePLUbU+ahNbeLRcNR1D13GPfKkFy7ya5EVkns3N4HE3lwypC+
+	 RVeMrwC/zHkhmmw37sgLl3IMsZsMm1buA5T7YBw6zo/TnpURnI2CLc39yD0NZjP1UX
+	 HfKuKXc1fgtm8WzNtUy+4de0nhjjgE/NXu/pZ1rMQAhVD0edgae9abwSvBl6/EfjLt
+	 bYrtO1JFxjgshzUlaDq48LmGwU2OcwBZqNdDFY8x3VvJyww2aq8teaAH+FUi9KmvvS
+	 1Jn2y/+fDiBKlJjpCaF45a5TywE1MM/QtIYLcViPtcN090UU/6l/9rWNa1k2+iIBn+
+	 rgRZcglDQpKug==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Xi Pardee <xi.pardee@linux.intel.com>,
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	irenic.rajneesh@gmail.com,
-	david.e.box@intel.com,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86/intel/pmc: Add rugged Panther Lake support to intel_pmc_core
-Date: Mon, 21 Dec 2026 11:49:26 -0500
-Message-ID: <20261221171316.1184659-51-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: x86-android-tablets: Use acpi_bus_get_primary_device()
+Date: Mon, 21 Dec 2026 11:49:30 -0500
+Message-ID: <20261221171316.1184659-55-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,293 +72,338 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 62df6f88a76727af69f5f9b4543539b1854fdb7d ]
+[ Upstream commit 2058cd0f59caf475c8efad843b900a3119eb3a5c ]
 
-Add rugged Panther Lake support to intel_pmc_core driver.
+Replace acpi_get_first_physical_node() that is slated for removal
+with acpi_bus_get_primary_device() that takes a reference to the
+device it is about to return.
 
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Reviewed-by: Xi Pardee <xi.pardee@linux.intel.com>
-Link: https://patch.msgid.link/20260819173804.1184250-1-sathyanarayanan.kuppuswamy@linux.intel.com
+This addresses a potential use-after-free that may occur if the
+device returned by acpi_get_first_physical_node() is removed right
+after dropping its ACPI companion's physical_node_lock in that
+function.
+
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Link: https://patch.msgid.link/3912360.MHq7AAxBmi@rafael.j.wysocki
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `62df6f88a767` to the checked-out v7.3.6 tree.** On rugged
-Panther Lake, the current PMC probe returns `-ENODEV` at the CPU-model
-check. The patch adds the one missing ID and selects the Panther Lake
-implementation already in this tree. It applies cleanly. I built the
-driver object before and after the change and verified that the compiled
-table gained exactly the intended entry. The local stable rules
-explicitly accept device-ID additions. [Probe code](/home/sasha/linux-
-cve/drivers/platform/x86/intel/pmc/core.c:1946) · [Stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+I recommend backporting `2058cd0f59ca` to the checked-out **Linux
+v7.3.6** tree. The tablet probe dereferences a physical device before it
+owns a reference to it. The patch acquires that reference under the same
+mutex that protects device removal. It applies unchanged, and the
+patched driver object builds with `CONFIG_X86_ANDROID_TABLETS=m`. I
+verified the lifetime error in source. A crash on affected hardware
+remains unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `platform/x86/intel/pmc`. Action `Add`. The
-  stated intent is to support rugged Panther Lake in `intel_pmc_core`.
-- **1.2 Record:** The five trailers, in order, are `Signed-off-by:
-  Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>`, `Reviewed-
-  by: Xi Pardee <xi.pardee@linux.intel.com>`, the `Link` to the original
-  submission, `Reviewed-by: Ilpo Järvinen
-  <ilpo.jarvinen@linux.intel.com>`, and `Signed-off-by: Ilpo Järvinen
-  <ilpo.jarvinen@linux.intel.com>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Original submission]
-  (https://patch.msgid.link/20260819173804.1184250-1-
-  sathyanarayanan.kuppuswamy@linux.intel.com)
-- **1.3 Record:** The body states the hardware-enablement intent. It
-  gives no affected version, failure report, trace, or root-cause
-  explanation. The probe failure is independently verifiable in the
-  local source.
-- **1.4 Record:** This is an explicit hardware-ID addition. The diff
-  contains no hidden cleanup or secondary fix.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `platform/x86: x86-android-tablets`. The verb is “Use.”
+The stated intent is to switch the tablet GPIO lookup to
+`acpi_bus_get_primary_device()`. |
+| 1.2 Tags | `Signed-off-by: Rafael J. Wysocki
+<rafael.j.wysocki@intel.com>`. `Reviewed-by: Ilpo Järvinen
+<ilpo.jarvinen@linux.intel.com>`. `Reviewed-by: Hans de Goede
+<johannes.goede@oss.qualcomm.com>`. The fourth and final trailer is the
+[Link to the submission](https://patch.msgid.link/3912360.MHq7AAxBmi@raf
+ael.j.wysocki). |
+| 1.3 Body | The author identifies a potential use-after-free if the
+physical device is removed after the old helper drops
+`physical_node_lock`. The message gives no affected version, crash
+trace, reproducer, or observed user symptom. |
+| 1.4 Hidden fix | The subject reads like an API migration. The body and
+diff establish an independent bug fix: the caller needs a live physical
+device between lookup and first use. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff and ownership
 
-- **2.1 Record:** One file, `drivers/platform/x86/intel/pmc/core.c`,
-  **+1/−0**. The sole hunk changes the static `intel_pmc_core_ids[]`
-  table. It modifies no function.
-- **2.2 Record:** Before the change, Intel family 6 model `0xCC` selects
-  `ptl_pmc_dev`, while model `0xE5` misses the table. The added row
-  makes `0xE5` select the same descriptor during probe. [CPU
-  definitions](/home/sasha/linux-cve/arch/x86/include/asm/intel-
-  family.h:154) · [Match table](/home/sasha/linux-
-  cve/drivers/platform/x86/intel/pmc/core.c:1851)
-- **2.3 Record:** The mechanism is a missing hardware match.
-  `x86_match_cpu()` checks vendor, family and model. On a miss,
-  `pmc_core_probe()` returns `-ENODEV` before Panther Lake
-  initialization and registration of PMC diagnostics. [CPU
-  matcher](/home/sasha/linux-cve/arch/x86/kernel/cpu/match.c:36) ·
-  [Probe](/home/sasha/linux-
-  cve/drivers/platform/x86/intel/pmc/core.c:1946)
-- **2.4 Record:** The exact-model match limits regression exposure. The
-  meaningful hardware risk is that the existing register map and D3
-  power-state handling now run on the rugged variant. I verified the
-  descriptor and callbacks in source. Runtime behavior on that hardware
-  remains unverified. [Panther Lake implementation](/home/sasha/linux-
-  cve/drivers/platform/x86/intel/pmc/ptl.c:548)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/platform/x86/x86-android-
+tablets/core.c`, with two insertions and two deletions. Only
+`gpio_secondary_fwnode_init()` changes. |
+| 2.2 Before and after | The first edit removes the function-scope
+`phys_dev` declaration. The second makes `phys_dev` local to each loop
+iteration, initializes it with the reference-taking helper, and attaches
+`__free(put_device)`. This is the normal GPIO setup path. A missing
+physical device still returns `-ENODEV`. |
+| 2.3 Mechanism | Both helpers select the same first entry under
+`physical_node_lock`. The old helper returns its pointer without a
+reference. The caller then runs `set_secondary_fwnode()`, which
+dereferences `dev`, **before** its existing `get_device()` for teardown.
+The new helper takes a reference while it still holds the mutex. |
+| 2.4 Quality | The two references have distinct owners. The lookup
+reference lasts through the iteration, including early return. The
+existing reference passed to devres lasts until `gpio_secondary_unset()`
+clears the fwnode and calls `put_device()`. If action registration
+fails, `devm_add_action_or_reset()` invokes that cleanup immediately.
+Both paths balance. |
 
-### Phase 3 — Git history
+### Phase 3 — Git history and prerequisites
 
-- **3.1 Record:** Blame traces the Panther Lake-L PMC entry and
-  descriptor to `d31feed799c1a`, first present in v6.15-rc1. Commit
-  `dedcf8e104414` introduced the rugged CPU model definition, first
-  present in v7.2-rc1. Both are ancestors of local `HEAD`. This
-  establishes when the two prerequisites became available.
-- **3.2 Record:** There is no `Fixes` target to follow. The two
-  prerequisite commits were checked directly.
-- **3.3 Record:** The local file history includes Nova Lake support
-  (`41354f4c8a791`) and a PMT read-result fix (`408b87a481e3a`). The
-  local `core.c` is byte-for-byte identical to the candidate’s parent,
-  so neither change creates a backport conflict.
-- **3.4 Record:** Srinivas Pandruvada has multiple commits in the Intel
-  x86 platform subsystem, including ISST fixes. The PMC-specific author
-  search found no earlier commit by him under that path in `HEAD`.
-  Reviewer Xi Pardee is a listed PMC maintainer and authored the
-  existing Panther Lake table entry. Ilpo Järvinen is a listed x86
-  platform maintainer. [PMC maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:13382) · [x86 platform maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:29629)
-- **3.5 Record:** The added row needs `X86_MATCH_VFM`,
-  `INTEL_PANTHERLAKE_R`, and `ptl_pmc_dev`. All three resolve locally.
-  The candidate stands alone.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame` identifies `dd519eb8f66e` as introducing the
+borrowed physical-device lookup. It corrected an earlier bug where the
+driver set the fwnode on the ACPI companion. Ancestry checks place it
+after `v7.3-rc2`, in `v7.3-rc3`, and in local `HEAD`. |
+| 3.2 `Fixes` target | The candidate has no `Fixes:` trailer. I
+inspected the introducing commit from blame and checked its path history
+through `HEAD`. There were no subsequent commits to this file in that
+range. |
+| 3.3 Related changes | `144113b0a70f` added the reference held for
+teardown. `aab060ec969c` parameterized the node group, and
+`7872c625cd83` added Crystal Cove support. The teardown reference is
+acquired too late to protect the initial dereference introduced by
+`dd519eb8f66e`. |
+| 3.4 Author | `MAINTAINERS` lists Rafael J. Wysocki as ACPI maintainer.
+His nearby platform/x86 commits include conversions of the Yoga Book
+driver (`574799253d15`) and serdev helpers (`790b502a4b01`). Both
+reviewers are listed x86 platform maintainers. |
+| 3.5 Dependencies | `72530e1f72b0`, which introduced and exported
+`acpi_bus_get_primary_device()`, is an ancestor of `HEAD`. The tablet
+driver also already uses `__free(put_device)`. No prerequisite backport
+is needed. |
 
 ### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig` matched the committed diff by patch ID. It
-  found one revision, v1, posted August 19, 2026. Xi Pardee supplied a
-  review on August 24. Ilpo Järvinen acknowledged taking the patch on
-  September 17. The three-message thread contains no objection,
-  requested revision, hardware-test result, or stable nomination.
-  [Mailing-list thread](https://lore.kernel.org/platform-driver-
-  x86/20260819173804.1184250-1-
-  sathyanarayanan.kuppuswamy@linux.intel.com/T/)
-- **4.2 Record:** `b4 dig -w` identified submitter Kuppuswamy
-  Sathyanarayanan, author Srinivas Pandruvada, Rajneesh Bhardwaj, David
-  E Box, Hans de Goede, Ilpo Järvinen, and the `platform-driver-x86` and
-  `linux-kernel` lists. Xi Pardee’s review is independently visible in
-  the reply. [Review
-  reply](https://lore.kernel.org/r/459275dc-64ab-4bf8-b6ef-
-  acf2d33d760d@linux.intel.com)
-- **4.3 Record:** The commit link leads to the patch submission. The
-  thread and targeted archive search yielded no separate bug report. The
-  number of affected users is unknown.
-- **4.4 Record:** The maintainer reply identifies the patch as `1/1`.
-  The revision and submitter searches found no companion patch for this
-  PMC change.
-- **4.5 Record:** Stable-list searches by subject terms and by CPU-
-  ID/driver name returned no matches. I found no stable-specific
-  technical objection or nomination in those searches.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+**v1 08/17**, submitted September 21, 2026. Its revision search returned
+only v1. The two direct review replies endorsed the patch. Neither
+requested changes, raised an objection, or nominated it for stable.
+[Original thread](https://lore.kernel.org/all/3912360.MHq7AAxBmi@rafael.
+j.wysocki/) |
+| 4.2 Reviewers | `b4 dig -w` confirmed that both platform maintainers,
+`platform-driver-x86`, `linux-acpi`, and LKML were included. Ilpo
+Järvinen and Hans de Goede each sent a `Reviewed-by`. [Ilpo’s review](ht
+tps://lore.kernel.org/all/b5e7637d-e189-6ac7-6e47-
+9f4a21aab2ca@linux.intel.com/) · [Hans’s review](https://lore.kernel.org
+/all/e6d30881-c590-43db-8912-dbf03c459032@kernel.org/) |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+retrieved correspondence provided no separate tablet crash report,
+sanitizer finding, reproducer, or affected-user count. |
+| 4.4 Series context | Patch 01/17 makes the ACPI bus header available
+with `CONFIG_ACPI` disabled. That commit is absent locally, but this
+driver explicitly depends on `ACPI`, and the local ACPI-enabled header
+already exposes the helper. The isolated build confirmed that 08/17
+works alone. The sibling conversions and final removal of the old API
+are unnecessary for this backport. [Series cover letter](https://lore.ke
+rnel.org/all/7995179.EvYhyI6sBW@rafael.j.wysocki/) |
+| 4.5 Stable discussion | I found no stable-specific discussion in the
+retrieved thread or indexed search results. Direct stable-archive
+searches returned HTTP 403/404, so the existence of a separate stable
+discussion remains unverified and carries no weight in the verdict. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code paths
 
-- **5.1 Record:** The only changed object is `intel_pmc_core_ids[]`.
-- **5.2 Record:** `pmc_core_probe()` is its runtime consumer.
-  `MODULE_DEVICE_TABLE(x86cpu, intel_pmc_core_ids)` also exposes the
-  table for module matching. [Table declaration and
-  export](/home/sasha/linux-
-  cve/drivers/platform/x86/intel/pmc/core.c:1824)
-- **5.3 Record:** After a successful match, probe reads
-  `cpu_id->driver_data` and calls the descriptor’s initializer. For
-  `ptl_pmc_dev`, `ptl_core_init()` runs `ptl_d3_fixup()` and then
-  `generic_core_init()`. Successful probe reaches
-  `pmc_core_dbgfs_register()`, which creates `slp_s0_residency_usec`.
-  [Initializer](/home/sasha/linux-
-  cve/drivers/platform/x86/intel/pmc/ptl.c:567) · [Diagnostic
-  registration](/home/sasha/linux-
-  cve/drivers/platform/x86/intel/pmc/core.c:1446)
-- **5.4 Record:** For a firmware-enumerated `INT33A1` device, the
-  platform bus invokes `pmc_core_probe()`, which checks the boot CPU.
-  The missing match is encountered during device binding, before
-  userspace can read the driver’s residency diagnostic. No userspace
-  action is required to encounter it. [Driver
-  registration](/home/sasha/linux-
-  cve/drivers/platform/x86/intel/pmc/core.c:2140) · [Platform probe
-  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1506)
-- **5.5 Record:** Arrow Lake-H and Arrow Lake-U also share one
-  descriptor in this table. The separate legacy platform-device table
-  explicitly reserves itself for older systems that may lack ACPI
-  enumeration. It needs no rugged Panther Lake entry. [Sibling
-  entries](/home/sasha/linux-
-  cve/drivers/platform/x86/intel/pmc/core.c:1848) · [Legacy enumeration
-  rationale](/home/sasha/linux-
-  cve/drivers/platform/x86/intel/pmc/pltdrv.c:8)
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | `gpio_secondary_fwnode_init()` is the sole
+modified function. |
+| 5.2 Callers | `x86_android_tablet_probe()` has both call sites. One
+handles the selected SoC GPIO group. The other handles Crystal Cove when
+the board data requests it. |
+| 5.3 Callees | `acpi_bus_find_device_by_name()` references the **ACPI
+companion**. The subsequent physical lookup returns a distinct `struct
+device`. `set_secondary_fwnode()` accesses that physical device, and
+`gpio_secondary_unset()` later clears its secondary node and releases
+the devres-held reference. |
+| 5.4 Reachability | Module initialization creates the platform bundle
+and invokes the probe. A DMI match and a configured GPIO group lead to
+the lookup. On the removal side, ACPI platform removal can unregister
+the physical device. `device_del()` reaches
+`acpi_device_notify_remove()` and `acpi_unbind_one()`, which unlinks the
+physical node under the same mutex and drops its binding reference.
+Device unregistration can then release the object when its last
+reference is dropped. I verified both paths in source. A direct
+unprivileged trigger was not established. |
+| 5.5 Similar patterns | Local `drivers/acpi/scan.c` already pairs
+`acpi_bus_get_primary_device()` with `__free(put_device)`. The local
+serdev helper has a separate borrowed lookup addressed by another series
+patch. Object inspection confirmed that the changed GPIO function itself
+calls the new helper. |
 
-### Phase 6 — Local applicability
+### Phase 6 — Local-tree applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138e`. This checkout defines rugged model `0xE5` and builds
-  `ptl.o` into the PMC driver, but its match table omits `0xE5`. [CPU
-  ID](/home/sasha/linux-cve/arch/x86/include/asm/intel-family.h:155) ·
-  [Driver Makefile](/home/sasha/linux-
-  cve/drivers/platform/x86/intel/pmc/Makefile:6)
-- **6.2 Record:** The original diff passed `git apply --check`. I
-  applied it to a temporary copy of the local sources and built
-  `intel_pmc_core.o`. No adjustment was required.
-- **6.3 Record:** The full local table and its compiled entries contain
-  no equivalent match. A path-limited history search also found no
-  alternate rugged-PMC fix.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The borrowed lookup is at line 421, the fwnode
+dereference at line 427, and the later teardown reference at line 429.
+[Local probe code](/home/sasha/linux-
+cve/drivers/platform/x86/x86-android-tablets/core.c:421) |
+| 6.2 Backport difficulty | **Clean apply.** The local `core.c` blob
+matches the candidate’s parent exactly. `git apply --check --index`
+passed. In a temporary source tree, I applied the patch, verified that
+the resulting file matched the upstream postimage, and built the
+composite `x86-android-tablets.o` with the driver enabled as a module. |
+| 6.3 Alternative fix | File history, the current code, and a focused
+history search found the earlier teardown-reference fix. The local code
+still lacks a reference across lookup and first use. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, under the requested classification.
-  This is an Intel x86 platform power-management driver, with the change
-  scoped to one CPU model.
-- **7.2 Record:** The subsystem is active. Its 20 most recent local
-  changes include telemetry discovery work and a November 23 Nova Lake
-  S0ix telemetry correction, `082745c54e43b`.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by affected population. The changed
+code belongs to the DMI-matched x86 Android tablet platform driver. The
+patch changes one consumer of the ACPI API. |
+| 7.2 Activity | The latest 20 commits under `x86-android-tablets`
+include recent GPIO fwnode matching, Crystal Cove support, teardown
+ownership, and the physical-device correction. This particular lookup
+dates to the v7.3 release cycle. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is rugged Panther Lake systems
-  with `CONFIG_INTEL_PMC_CORE` enabled and a PMC platform device
-  available to probe. [Driver configuration](/home/sasha/linux-
-  cve/drivers/platform/x86/intel/pmc/Kconfig:6)
-- **8.2 Record:** Every probe that reaches the CPU lookup on Intel
-  family 6 model `0xE5` encounters the omission. The model comparison is
-  deterministic. It requires neither a race nor an unprivileged trigger.
-- **8.3 Record:** **MEDIUM** functional severity. The driver cannot bind
-  and provide its PMC diagnostics on this model. The evidence
-  establishes that failure. It does not establish a crash, data loss, or
-  failure to enter low-power states.
-- **8.4 Record:** Benefit is high for the affected hardware. Regression
-  risk is low: the compiled-table comparison preserved all 30 original
-  entries in order and found one additional entry pointing to
-  `ptl_pmc_dev`. Physical-hardware validation is the remaining
-  uncertainty.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_X86_ANDROID_TABLETS` with a
+matching board and a Bay Trail, Cherryview, or optional Crystal Cove
+GPIO node group. The local DMI and board tables identify Lenovo Yoga
+Tablet 2 models as concrete examples. |
+| 8.2 Trigger | Physical-device removal must overlap the brief interval
+during tablet probe before the caller has a physical-device reference.
+The code establishes the interval and removal path. Its frequency on
+deployed tablets and unprivileged reachability are unverified. |
+| 8.3 Severity | **HIGH, conditional on removal dropping the last
+reference.** The probe can then access freed kernel memory while
+assigning the secondary fwnode. No observed panic, exploitation, or data
+loss was verified. |
+| 8.4 Trade-off | The benefit is preventing that use-after-free on
+affected systems. Regression risk is low: the patch selects the same
+device, preserves the missing-device error, and balances the additional
+reference without extending the mutex across fwnode setup. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-- **9.1 Record:** Evidence for backporting includes the deterministic
-  probe failure, both prerequisites in `HEAD`, two maintainer reviews,
-  clean application, and successful object and table checks. The
-  evidence limits are the absence of a rugged-hardware runtime result
-  and an affected-user count.
-- **9.2 Record:**
+**9.1 Record:** The evidence for backporting is the local lifetime
+error, a removal path that can release the object, a two-line
+replacement, an available helper, two maintainer reviews, and a
+successful apply and build. The limiting evidence is the narrow probe-
+time overlap and the absence of verified hardware incidence or runtime
+testing. The source-level ownership error is sufficient to recommend the
+fix.
 
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Built before and after.
-  Verified the exact model, flags, and descriptor in the compiled table.
-  Hardware operation remains unverified. |
-  | Real user impact or device ID | PASS | The missing ID prevents the
-  PMC driver from binding on this model. |
-  | Serious crash, security, corruption, or deadlock | FAIL | The
-  verified impact is loss of driver functionality. The device-ID rule
-  independently qualifies the change. |
-  | Small and contained | PASS | One insertion in one existing table. |
-  | No new feature implementation or API | PASS | The row reuses the
-  existing Panther Lake implementation and interfaces. |
-  | Applies to the local tree | PASS | The original diff applies cleanly
-  and the patched driver object builds. |
+**9.2 Record:**
 
-- **9.3 Record:** The applicable exception is **a new hardware ID in an
-  existing driver**. The local rules explicitly allow this. [Stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:15)
-- **9.4 Record:** Include the original one-line change in v7.3.6. It
-  resolves the model-specific probe rejection without a prerequisite
-  backport.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Lock and reference ownership
+verified on success and failure, two maintainer reviews, patched driver
+compiled and linked into its composite object. Testing here was build-
+only. |
+| Fixes a real bug affecting users | **PASS** | A DMI-reachable probe
+uses a physical-device pointer after lookup protection ends and before
+taking a reference. |
+| Important issue | **PASS** | Potential kernel use-after-free with a
+concrete removal path. |
+| Small and contained | **PASS** | Two insertions and two deletions in
+one function. |
+| No new feature or API | **PASS** | Uses a helper already exported by
+v7.3.6. |
+| Applies to the local tree | **PASS** | Exact preimage, clean apply,
+and successful x86-64 driver-object build. |
+
+**9.3 Record:** No exception category is needed. This is a device-
+lifetime fix.
+
+**9.4 Record:** Backport `2058cd0f59ca` unchanged to this checkout.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject on `origin/master` and read `git show
---format=fuller`. The author, body, and five trailers match the supplied
-candidate. |
-| 2 | Inspected the patch and `--numstat`, both CPU definitions, the
-complete match table, and `x86_match_cpu()`. Confirmed one added row and
-the unmatched-model return path. |
-| 3 | Used line-limited `git blame` on `core.c`, `ptl.c`, and `intel-
-family.h`. Read both prerequisite commits and checked ancestry against
-`HEAD` and adjacent release tags. Reviewed file, author, and subject
-histories with path limits. Checked reviewer roles in `MAINTAINERS`. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then read all three
-messages. Direct web fetches failed. Targeted `lei` queries recovered
-the thread from lore and returned no stable-list match. |
-| 5 | Used `git grep` and source inspection for table consumers,
-platform probe dispatch, ACPI IDs, descriptor callbacks, debugfs
-registration, and sibling entries. Semcode was unavailable. |
-| 6 | Checked `git describe HEAD`, the Makefile version, ancestry,
-recent file history, and blob identity. Local `core.c` and the upstream
-parent both resolve to `9f77c0716e598`. The clean-apply check and
-temporary-source build passed. |
-| 7 | Read the PMC Kconfig, Makefile, maintainer records, and 20 most
-recent commits under the PMC directory. |
-| 8 | Built the unpatched and patched `intel_pmc_core.o` with the driver
-selected for the object build. Used `objdump`, `objcopy`, and `nm` to
-verify the table grew from 30 to 31 entries, only `06:E5` was added, and
-it resolves to the same descriptor as `06:CC`. No rugged-hardware probe
-or suspend/resume test was performed. |
-| 9 | Checked the six criteria against the local stable rules and
-confirmed the candidate is in mainline history. The decision rests on
-the verified device-ID addition and its applicability to this checkout.
-|
+- **Phase 1.** A file-limited subject search located the upstream
+  commit. `git show` verified its author, subject, complete body, and
+  four trailers.
+- **Phase 2.** `git show --numstat`, the full diff, and `git diff
+  --check` verified the scope. I read both lookup implementations,
+  `get_device()`, `put_device()`, the scoped cleanup definition, the
+  fwnode setter, and the devres failure path. [ACPI lookup
+  implementations](/home/sasha/linux-cve/drivers/acpi/bus.c:778) ·
+  [Fwnode setter](/home/sasha/linux-cve/drivers/base/core.c:5273) ·
+  [Devres failure handling](/home/sasha/linux-
+  cve/include/linux/device/devres.h:169)
+- **Phase 3.** Line-limited blame, `git show`, path-limited file and
+  author histories, and `git merge-base --is-ancestor` established the
+  introducing commit, release-candidate boundary, helper prerequisite,
+  and related changes. I checked the author and reviewer roles against
+  the local maintainer entries. [ACPI maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:278) · [x86 platform
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:29629)
+- **Phase 4.** I ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes,
+  downloaded the 38-message lore mbox, and read the cover letter,
+  submission, and direct replies. Some individual lookups returned 503,
+  but the target messages were recovered. Broader stable-list searches
+  remained inconclusive. [Archived series](https://lore.kernel.org/all/7
+  995179.EvYhyI6sBW@rafael.j.wysocki/)
+- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and source
+  inspection established the callers, initialization path, device-
+  removal path, and sibling uses. [Probe and both call
+  sites](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
+  tablets/core.c:470) · [ACPI platform removal](/home/sasha/linux-
+  cve/drivers/acpi/acpi_platform.c:46) · [ACPI unlink and reference
+  drop](/home/sasha/linux-cve/drivers/acpi/glue.c:324)
+- **Phase 6.** `git describe`, the Makefile version, blob comparison,
+  ancestry checks, and the indexed apply check verified the target. An
+  isolated Kbuild run produced both `core.o` and `x86-android-
+  tablets.o`. `objdump -dr` confirmed the new call inside
+  `gpio_secondary_fwnode_init()`.
+- **Phase 7.** I checked the driver Kconfig and Makefile, the DMI and
+  board tables, and the latest 20 directory commits. [Driver
+  dependencies](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
+  tablets/Kconfig:6) · [Example DMI entries](/home/sasha/linux-
+  cve/drivers/platform/x86/x86-android-tablets/dmi.c:118) · [Board GPIO
+  selection](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
+  tablets/lenovo.c:447)
+- **Phase 8.** I checked lookup, unlink, unregister, final release, and
+  the first dereference against the local source. These support the
+  conditional severity. Hardware incidence, trigger frequency, an
+  unprivileged trigger, and a runtime result remain **unverified**.
+  [Platform-device release](/home/sasha/linux-
+  cve/drivers/base/platform.c:597) · [Device
+  unregistration](/home/sasha/linux-cve/drivers/base/core.c:4005)
+- **Phase 9.** I read the local stable rules and checked the candidate’s
+  mainline ancestry, size, ownership semantics, build result, and
+  applicability against them. [Local stable-kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7)
 
 **YES**
 
- drivers/platform/x86/intel/pmc/core.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/platform/x86/x86-android-tablets/core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/platform/x86/intel/pmc/core.c b/drivers/platform/x86/intel/pmc/core.c
-index 9f77c0716e598..71be313bdf0e1 100644
---- a/drivers/platform/x86/intel/pmc/core.c
-+++ b/drivers/platform/x86/intel/pmc/core.c
-@@ -1849,6 +1849,7 @@ static const struct x86_cpu_id intel_pmc_core_ids[] = {
- 	X86_MATCH_VFM(INTEL_ARROWLAKE_U,	&arl_h_pmc_dev),
- 	X86_MATCH_VFM(INTEL_LUNARLAKE_M,	&lnl_pmc_dev),
- 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L,	&ptl_pmc_dev),
-+	X86_MATCH_VFM(INTEL_PANTHERLAKE_R,	&ptl_pmc_dev),
- 	X86_MATCH_VFM(INTEL_WILDCATLAKE_L,	&wcl_pmc_dev),
- 	X86_MATCH_VFM(INTEL_NOVALAKE,		&nvl_s_pmc_dev),
- 	X86_MATCH_VFM(INTEL_NOVALAKE_L,		&nvl_h_pmc_dev),
+diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
+index cfff7f5eac5d7..2c262f117235b 100644
+--- a/drivers/platform/x86/x86-android-tablets/core.c
++++ b/drivers/platform/x86/x86-android-tablets/core.c
+@@ -390,7 +390,6 @@ static int gpio_secondary_fwnode_init(struct device *parent,
+ {
+ 	const struct software_node *const *swnode;
+ 	struct fwnode_handle *fwnode;
+-	struct device *phys_dev;
+ 	int ret;
+ 
+ 	if (!node_group)
+@@ -418,7 +417,8 @@ static int gpio_secondary_fwnode_init(struct device *parent,
+ 		if (WARN_ON(!fwnode))
+ 			return -ENOENT;
+ 
+-		phys_dev = acpi_get_first_physical_node(to_acpi_device(dev));
++		struct device *phys_dev __free(put_device) =
++				acpi_bus_get_primary_device(to_acpi_device(dev));
+ 		if (!phys_dev)
+ 			return dev_err_probe(parent, -ENODEV,
+ 					     "No physical device for ACPI GPIO dev: %pfwP\n",
 -- 
 2.53.0
 
