@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873842;
-	b=jvon9IMFQzWIQN+OvgMzDc9O32O3z1prQkSiM/Y+V9DskkFLwH6Y3rqEzGb8OaCABOpn
-	 0SLTId1qunMqUhKXydf1veDgL8uL/AnTHCyscnnblNH1pWuJV7+2DRgBkBNZxxWe6YxSJ
-	 1fwOKYakEdOc9LbpPu2DZcP/Yil44ccMlhE9Nq9qJ6QN+VCT/hCAk9wcAccROEFuOMyje
-	 O2Z3nfIDcjs5f9VPLR5qh/kLfj4UMLrwnTFBGeEuEENffTuyZazC2viHhpYxLJLSz4nzN
-	 70EXEE5stcvE/ONRqp0eQhk4csAZmN7cjeTPncWM3dnaaEZYUtOHnyJ6iStuZ3W3tOg==
+	t=1797873886;
+	b=bP0v2cH+U7eQ1IgjuyTfKwP0/8sHsA3XIlzqEg5JqDo4JXcGuYLvX1QzFS+rBbCLlppN
+	 dgSvBDPQGhEPr3dqLdwkQf0fLxr6ZPnDqtCzKrARAiBqxvETGH9VdzEI4+wSEU1kWV/BL
+	 kBudlQE5l2/F/T4wHdzIjaZD96wVEMp+2Ko2qCkhTR3NxGSnjcfGZW9xCb9CStyrAFPID
+	 IhujwK0+/a0wXvYXI5vD94jTahuzRNhBnl2gdCR7/9szK17a+AthPyVTW5Mi6LVR+FvHB
+	 gaJsPYpJ/wJVsmjKRLiqugs8P1VavHnbaUSv5dh5TN7gN1fOIVdOCsG5iXF5rekZonw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873886;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=1zdmTKmryzIl6098cOBZa6nNC549k9qYMurR3HBVpAA=;
-	b=R6n314gpW+hct3qnXpqzkRCHLpGY/egPjTZEI6Tw1BLoQsfrTS5ijzRNNufFyZ7KrEU7
-	 M2PO9y1Y7U7fzX0fpSzbeAOohhLn7EZW9p1wAC83arz5NVYFLtNqdsEnyRIz1dQu/vWjz
-	 KDRmrPeQWIxDBPU4fcZJF7IoByHEkRJn9blJBjBu6ChEGgc1Ml6otM9H5ytaRPCpvTvmk
-	 a5To90D6/UNmpsyO+tYua0ZHvEA8dISwRtMVnDsgW/IfeWuiLCrZPP5Mi2uERTBf+lgUh
-	 xkCg1/QFVgVsx034fiSEaejrvkvBvBAvX5yk1bvueplFjzYzuwBASpO8T6eRYthZCJw==
+	bh=wGKacmlV7xGMQaiFDQNQ18XPQyxejXUgOPCYeJzbz50=;
+	b=yGXdwTGswE56FNkbrbXyNjuBxXXISMJPLIK4L6UfXmyHkQVpfmdj6i0mtn+597u/YUX8
+	 InSl/mqecAea5Mho43zHor+adRRUs1qrgi9TWwhLYIJcyWxgBb0JdKilbZtt1/mF4kM3K
+	 mFmQbYBuG03wf0ERfsMwwpWLpLQzsw82eYqli2AvFwmxhE28f/BuEGydpW6ZumDsNV5qB
+	 9R0mfyf/232WWcskuTbW3NwCm0rIO/ZlvSEGuT9BD6msDlaKcm6QHxtdWydLpYCdF7wH4
+	 CHSbisKDnlHnNQhAPSEk+4W8qVzx0yuOsAG29sQJuYsbNiuQgoHYl6BM1uv0ndmd7zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D93BOXaC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3EXW+TP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E5F6084F38;
-	Mon, 21 Dec 2026 17:24:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595966073502;
+	Mon, 21 Dec 2026 17:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D93BOXaC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828141F008B5;
-	Mon, 21 Dec 2026 17:24:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3EXW+TP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1A271F000DA;
+	Mon, 21 Dec 2026 17:24:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873841;
-	bh=1zdmTKmryzIl6098cOBZa6nNC549k9qYMurR3HBVpAA=;
+	s=k20260515; t=1797873885;
+	bh=wGKacmlV7xGMQaiFDQNQ18XPQyxejXUgOPCYeJzbz50=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D93BOXaC5xk9mFflZ2anDHeMFrf35+BdElmaC1pA9Z3t+tJ5rXfVdgcdRBp4wSMsB
-	 5nUPy9sVcAndQ8BXXYBvCxgyWVW0CygQocG4Byc03WXhv3kgMBk6U1P0Li4B926c2u
-	 9rVPTHoaf7BrsxZYO145Xb3+YavK6CrXt1bLRtLStafZ8jt9h3vIaU73Cd06tE9agb
-	 8b3uS5qsMXMjPA8nMxh357D07dET0yhSM2Vd9B4NIY/YgWSNzonNoYvmiaBlHimPgX
-	 39vbWk5eGC5GnqHS1h3gt1FxtMvSQekQLVYWmPSc/jlJk1fYYRg+DnrcOnpm+kFBhg
-	 gzSRqWQoODJew==
+	b=e3EXW+TPQ44biwZJLy2h3PGEPbwwAgFErUKAzFiSdoNYThJZho+PgHa5fd29ERTMH
+	 f2NXGtuiKHYyAhSj8pmWeclVvYlHu3L0vR/mB6k52UhPAsGSxRTzGLMc91v/fnMg/2
+	 rDbNJw0EPAfO0hCQOE1qy7TfyhpNWpQJRlSQprjEMWQaOqyrvR+OByNWWybxXa8I6M
+	 sKiicEJ9aMMaNhK7GeS71TeMGmYAuvSt9cMDGotxoGHoVt55afTEm3SCHdqi8jH1Up
+	 kv77i30+tQMRIaqAJQlPQuYY0e7EVhxgAWQlPKHN6LCACDaPwUSlVBWIPD7sJkcleD
+	 9FeSJFkLWenVQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dennis Nilsson <kontakt@dennisnilsson.se>,
+Cc: Marco Scardovi <scardracs@disroot.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jlee@suse.com,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: acer-wmi: Add support for Acer Nitro AN16-41
-Date: Mon, 21 Dec 2026 11:54:27 -0500
-Message-ID: <20261221171316.1184659-352-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for G614FM
+Date: Mon, 21 Dec 2026 11:54:48 -0500
+Message-ID: <20261221171316.1184659-373-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,23 +71,16 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Dennis Nilsson <kontakt@dennisnilsson.se>
+From: Marco Scardovi <scardracs@disroot.org>
 
-[ Upstream commit 164de1f81266bcac60ccc1580b02241447047621 ]
+[ Upstream commit d7fc7bb66283476ceab2c8e39b03f66842f7d230 ]
 
-The Acer Nitro AN16-41 supports the Predator Sense v4 platform profile,
-hwmon sensors and fan control, but currently needs the predator_v4
-module parameter to expose them. Add a DMI quirk for it, reusing the
-Nitro AN515-58 quirk entry since the feature set is the same.
+Add a power limits quirk entry for the ASUS G614FM laptop.
+The limits are extracted from the device's ThrottleGear XML
+configuration.
 
-Tested on BIOS V1.03: all five platform profiles are offered by the
-firmware and switching them changes the fan curve, both fan speeds and
-the temperature sensors read correctly, and pwm1/pwm2 work in custom,
-maximum and automatic mode.
-
-Assisted-by: LLM
-Signed-off-by: Dennis Nilsson <kontakt@dennisnilsson.se>
-Link: https://patch.msgid.link/20261017-acer-nitro-an16-41-v1-2-c2e7a0ee7303@dennisnilsson.se
+Signed-off-by: Marco Scardovi <scardracs@disroot.org>
+Link: https://patch.msgid.link/4d561b599712eeb483c2d1f7c042827c6f8c8719.1789794282.git.scardracs@disroot.org
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -96,182 +88,280 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-I have what I need. Writing up the analysis.
+# platform/x86: asus-armoury: add power limits quirk for G614FM
+(upstream d7fc7bb66283) → 7.3.y
 
-## Analysis: platform/x86: acer-wmi: Add support for Acer Nitro AN16-41
-(upstream 164de1f81266b)
+My verdict is YES. This is a pure-data DMI quirk entry for one laptop
+model in an existing driver, and it applies cleanly to v7.3.6. Without
+the entry, a G614FM shows the PPT tunables in sysfs, but every read and
+write of them returns -ENODEV.
 
-**Tree:** `git describe HEAD` gives v7.3.6 (Makefile 7.3.6).
+## Phase 1: Commit message
 
-### Phase 1: Commit message
-- **1.1** Subsystem `platform/x86: acer-wmi`. The verb is "Add support
-  for". This is a DMI model quirk that turns on features the driver
-  already has.
-- **1.2** Tags: Assisted-by: LLM, Signed-off-by from the author (Dennis
-  Nilsson), Link: patch.msgid.link/…-v1-2-…, plus Reviewed-by and
-  Signed-off-by from Ilpo Järvinen (pdx86 maintainer). There is no
-  Fixes:, Reported-by:, or Cc: stable.
-- **1.3** On the AN16-41, the Predator Sense v4 platform profile, hwmon
-  sensors and fan control only work if the user passes the
-  `predator_v4=1` module parameter. Without it, users get no platform
-  profiles, no fan/temperature sensors and no fan control. The author
-  tested it on the hardware (BIOS V1.03): all 5 profiles, both fans,
-  temperatures, and pwm1/pwm2 in custom, maximum and automatic modes.
-- **1.4** This is not a hidden fix for a crash or corruption. It is a
-  hardware-enablement quirk, which falls under the stable "quirks /
-  device IDs" exception.
+**Step 1.1.** Record: [platform/x86: asus-armoury] [add] [a DMI power-
+limits table entry for the ASUS G614FM].
 
-### Phase 2: Diff
-- **2.1** One file, +9 lines. It adds one `dmi_system_id` entry to
-  `acer_quirks[]` (`__initconst`).
-- **2.2** Before: the AN16-41 matches no entry, so `quirks` stays at
-  `quirk_unknown` and the features stay off. After: `dmi_matched()` sets
-  `quirks = &quirk_acer_nitro_an515_58`.
-- **2.3** Category (h), hardware quirk / DMI match entry.
-- **2.4** The change is obviously correct and data-only. In this tree,
-  `quirk_acer_nitro_an515_58` is `{ .predator_v4 = 1, .pwm = 1 }` (acer-
-  wmi.c:458). Through `set_quirks()` that enables
-  `ACER_CAP_PLATFORM_PROFILE | ACER_CAP_HWMON | ACER_CAP_PWM`. Upstream,
-  after the 4bee415640e9f split, the same entry enables platform_profile
-  + hwmon + pwm, so the behaviour here is identical. `DMI_MATCH` does a
-  substring match on "Nitro AN16-41", and no existing entry overlaps
-  with it. The only thing at risk is the AN16-41 itself, and that
-  hardware was tested.
+**Step 1.2.** Record: Signed-off-by Marco Scardovi (author). Reviewed-by
+and Signed-off-by Ilpo Järvinen, the pdx86 maintainer. A Link: to the v2
+submission. There is no Fixes:, Reported-by:, Tested-by: or Cc: stable
+tag.
 
-### Phase 3: Git history
-- **3.1** The quirk it reuses came from 549fcf58cf583 (add AN515-58
-  support) and 40901719bd28a (platform-drivers-x86-v6.19-3, which added
-  `.pwm`). Both are in this tree. The fan control code (0cc5153f13391)
-  and the capability fixes (4b11f2336e23d, caf8342512c30) are also
-  present.
-- **3.2** No Fixes: tag, so not applicable.
-- **3.3** Mainline (origin/master, 7.4-rc5) carries several acer-wmi
-  changes that this tree lacks: 93f8ae8a26ba5 (bool fields),
-  4bee415640e9f (hwmon split), 3bd07ec2893be, 9319f8ff83941 (ANV15-51),
-  c9efe2acd24da, and d92df6048d227 (patch 1/2 of this series). None of
-  them is needed for this entry, because it references a struct that
-  already exists here with equivalent semantics.
-- **3.4** The author is an occasional contributor. The maintainer
-  reviewed and applied the patch.
-- **3.5** Prerequisites: none. `git format-patch -1 164de1f81266b | git
-  apply --check` succeeds at offset -28 with no fuzz.
+**Step 1.3.** Record: the limits come from the laptop's ASUS
+ThrottleGear XML. No crash or trace is described. The issue is missing
+per-model data, so power tuning does not work on this laptop.
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` found v1 only: a 2-patch series (0/2, 1/2 "Cycle
-  platform profile on mode key 0x4", 2/2 this patch). Ilpo applied both
-  on 2026-10-21 with no objections. The cover letter says both were
-  tested together on an AN16-41 running **7.0**, which is older than
-  this tree.
-- **4.2** The patch was sent to the acer-wmi and pdx86 maintainers (Lee
-  Chun-Yi, Hans de Goede, Ilpo) and to the platform-driver-x86 list.
-- **4.3** There is no separate bug report. The motivation is the owner's
-  own hardware.
-- **4.4** Patch 1/2 makes the mode key (key_num 0x4) cycle profiles. It
-  is independent of this patch. Without it, the mode key does nothing,
-  which is also the case today with `predator_v4=1`. This quirk does not
-  need it.
-- **4.5** Precedent: the AN515-58 DMI quirk addition shipped in stable
-  (`~/stable-queue/releases/6.12.14/` and `6.13.3/platform-x86-acer-wmi-
-  add-support-for-acer-nitro-an5.patch`).
+**Step 1.4.** Record: this is not a disguised bug fix. It is a hardware
+quirk/ID-style table addition.
 
-### Phase 5: Code semantics
-- `dmi_matched()` runs once from `dmi_check_system(acer_quirks)` at
-  module init (`__init`). `set_quirks()` then sets the capability bits.
-  All of this is reached only on hardware whose DMI matches.
-- The `predator_v4` module parameter path (line 861) already enables the
-  same profile/hwmon code on any machine, and the author verified those
-  features on this one.
+## Phase 2: Diff analysis
 
-### Phase 6: Local tree
-- The driver and the reused quirk struct are both present. The patch
-  applies cleanly with an offset, and no equivalent entry already
-  exists.
+**Step 2.1.** Record: one file, `drivers/platform/x86/asus-armoury.h`,
++32/-0. The only thing touched is the static `power_limits[]`
+`dmi_system_id` table. No function changes.
 
-### Phase 7: Subsystem
-- This is a platform/x86 laptop driver (peripheral, but common on Acer
-  gaming laptops). The subsystem is under active development.
+**Step 2.2.** Record: before, `dmi_first_match(power_limits)` finds
+nothing for board "G614FM". `init_rog_tunables()` logs "No matching
+power limits found" and returns 0 (`asus-armoury.c:1032-1035`). In that
+case `ac_rog_tunables` is NULL, so `asus_fw_attr_add()` still creates
+every power attribute whose WMI devstate exists (`asus-armoury.c:977`).
+The show/store macros then return -ENODEV whenever `!tunables ||
+!tunables->power_limits` (`asus-armoury.h:228`, `:242`, `:261`, `:278`).
 
-### Phase 8: Impact and risk
-- **Who benefits:** only owners of the Acer Nitro AN16-41.
-- **When it matters:** every boot on that model.
-- **What they get:** platform profiles, sensors and fan control work
-  without a module parameter. The severity is functional, not a crash,
-  but it is the kind of hardware enablement the quirk exception exists
-  for.
-- **Risk:** very low. It is a 9-line table entry scoped to one DMI
-  product name and reuses an already-validated quirk.
+After the patch, the table entry supplies the AC/DC min/max/default
+values:
+- `pl1_spl`, `pl2_sppt` and `pl3_fppt` become writable within those
+  bounds.
+- `nv_dynamic_boost` and `nv_temp_target` also get bounds.
+- Attributes left with a max of 0 (`apu_sppt`, `platform_sppt`,
+  `nv_tgp`) are not created, through `has_valid_limit()`.
+- `requires_fan_curve = true` gates PPT writes behind an active custom
+  fan curve (`armoury_set_devstate()`, `asus-armoury.c:223-235`).
 
-### Phase 9: Synthesis
-- **For:** it is a DMI quirk for an existing driver; it is small and
-  data-only; the maintainer reviewed it; it was tested on real hardware
-  on an older kernel (7.0); it applies cleanly; a sibling AN515-58 quirk
-  went to stable.
-- **Against:** it fixes no crash. It enables existing features on one
-  model.
-- **Unresolved:** I did not test whether patch 2 alone was ever run
-  without patch 1. The code shows the two are independent.
-- **Stable rules:**
-  1. Correct and tested: PASS.
-  2. Real user issue (features missing on this hardware): PASS.
-  3. Importance: PASS under the quirk exception.
-  4. Small: PASS (+9 lines).
-  5. No new APIs: PASS.
-  6. Applies here: PASS.
-- **Exception category:** hardware quirk / DMI match addition to an
-  existing driver.
+**Step 2.3.** Record: category (h), a hardware quirk / DMI match table
+entry.
 
-### Verification
-- [Phase 1] Read the commit message with `git show 164de1f81266b`: tags
-  as listed, no Fixes:/Reported-by:.
-- [Phase 2] Read acer-wmi.c:400-500 and 640-730 in this tree:
-  `quirk_acer_nitro_an515_58 = {.predator_v4=1, .pwm=1}` exists, and
-  `set_quirks()` maps it to PLATFORM_PROFILE|HWMON|PWM.
-- [Phase 3] `git log -- acer-wmi.c` on HEAD and on origin/master:
-  40901719bd28a, 4b11f2336e23d and caf8342512c30 are present;
-  4bee415640e9f, 9319f8ff83941 and d92df6048d227 are absent and not
-  needed.
-- [Phase 3] `git describe --contains 164de1f81266b` gives platform-
-  drivers-x86-v7.4-1~11.
-- [Phase 4] `b4 dig -a` found a single v1 2-patch series. The saved
-  thread mbox has the cover letter (tested on 7.0) and Ilpo's applied
-  note. No NAKs.
-- [Phase 4] Read d92df6048d227: it only changes how key_num 0x4 is
-  handled in `acer_wmi_notify()`, so it is independent of this patch.
-- [Phase 4] The stable-queue releases contain the AN515-58 quirk
-  addition (6.12.14, 6.13.3).
-- [Phase 6] `git apply --check` passes (Hunk #1 at offset -28).
-- UNVERIFIED: runtime behaviour on the AN16-41 with this exact 7.3.y
-  tree. The tester's results on 7.0 cover the same code paths.
+**Step 2.4.** Record: the entry is a copy of the existing G614FP entry
+without the `nv_tgp` fields, and it sits between G614FP and G614FR. Only
+the G614FM board matches it. The fan-curve gating and the min/max checks
+in `armoury_attr_uint_store` still apply. Regression risk is very low.
 
-This is a small, maintainer-reviewed DMI quirk for an existing driver.
-It makes an existing feature set work on a specific laptop and applies
-cleanly here, which puts it in the standard quirk exception for stable.
+## Phase 3: Git history
+
+**Step 3.1.** Record: the table and its consumer came with the driver in
+f99eb098090e4 ("move existing tunings to asus-armoury module", v6.19
+merge window). The neighbouring G614FP entry is d2723918d51b2.
+
+**Step 3.2.** Record: there is no Fixes: tag. That is expected for a new
+table entry.
+
+**Step 3.3.** Record: the file's history is dozens of standalone "add
+support for <model>" and "add power limits quirk for <model>" commits.
+Upstream, this commit sits on top of c58bd28e12ee1 (GX651AR) and
+f03ec815842c4 (GA401IHR). It needs neither one: its context is only the
+G513R/G614FP entries, which are already in this tree.
+
+**Step 3.4.** Record: the author has a run of similar single-model quirk
+commits upstream: GU605CM, G533QS, GA402NV, FA608UP, FA608UH, FA608PM
+and G713QR. The author is a contributor, not the maintainer. The
+maintainer reviewed and applied the patch.
+
+**Step 3.5.** Record: no prerequisites. Every struct field it uses
+(`ppt_pl*_def`, `nv_*`, `requires_fan_curve`) already exists in `struct
+power_limits` / `struct power_data` in this tree (`asus-
+armoury.h:310-342`).
+
+## Phase 4: Mailing list
+
+**Step 4.1.** Record: `b4 dig -a` finds two revisions.
+- v1 (2026-08-28) used `DMI_EXACT_MATCH`, was placed in the wrong spot
+  and was badly indented.
+- Ilpo pointed out those problems on 2026-09-18.
+- v2 (2026-09-19) switched to `DMI_MATCH`, moved the entry next to the
+  other G614 models and added `requires_fan_curve`.
+- v2 is the committed version. Ilpo applied it on 2026-10-05 (b4-ty).
+
+There were no NAKs and nobody mentioned stable.
+
+**Step 4.2.** Record: recipients were Ilpo, Hans de Goede, Corentin
+Chary, Denis Benato, Luke Jones, platform-driver-x86 and LKML. The right
+maintainers were covered.
+
+**Step 4.3.** Record: there is no separate bug report. The data source
+is the vendor XML.
+
+**Step 4.4.** Record: a standalone 1/1 patch.
+
+**Step 4.5.** Record: a lore search of the stable list for asus-armoury
+found only "fix mini-LED mode get/set on MODE2 devices" (7.0) and
+"Prevent disabling dGPU when in use" (7.3). No model entries have been
+posted for stable, and nothing argues against them.
+
+## Phase 5: Code semantics
+
+**Step 5.1.** Record: no functions are changed. The data is consumed by
+`init_rog_tunables()`, `asus_fw_attr_add()`/`has_valid_limit()` and the
+`ASUS_ATTR_GROUP_ROG_TUNABLE` show/store handlers.
+
+**Step 5.2.** Record: `init_rog_tunables()` runs once at module init.
+The handlers are reached through the firmware-attributes sysfs files
+`/sys/class/firmware-attributes/asus-armoury/attributes/ppt_*`, which
+root writes.
+
+**Step 5.3.** Record: the store path calls `armoury_attr_uint_store`
+with bounds, which calls `armoury_set_devstate` (fan-curve gate), which
+calls `asus_wmi_set_devstate`.
+
+**Step 5.4.** Record: the effect is only reachable on a machine whose
+DMI board name contains "G614FM".
+
+**Step 5.5.** Record: no other entry is a prefix of "G614FM". The only
+G614 entries are G614FP, G614FR, G614J and G614PR, so `DMI_MATCH`
+substring matching does not hit another entry first.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: `git describe` gives v7.3.6. The driver and table
+are present, and there is no G614FM entry.
+
+**Step 6.2.** Record: `git apply --check` of the upstream patch succeeds
+(hunk at offset -41). It is a clean apply.
+
+**Step 6.3.** Record: no G614FM handling exists yet. The only asus-
+armoury commit in v7.3..HEAD is 100c0e14fdbb2 (the dGPU fix).
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: x86 platform driver for ASUS ROG laptops.
+Criticality is PERIPHERAL (one laptop model).
+
+**Step 7.2.** Record: very active development, mostly per-model table
+additions.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: owners of the ASUS ROG Strix G16 G614FM.
+
+**Step 8.2.** Record: every boot on that model. Today the user sees PPT
+attributes whose reads and writes all fail with -ENODEV. Using them
+needs root.
+
+**Step 8.3.** Record: missing hardware functionality (CPU/GPU power
+tuning does not work). No crash or corruption. Severity is LOW–MEDIUM,
+which is typical for a quirk/ID addition.
+
+**Step 8.4.** Record: the benefit is moderate for affected users. The
+risk is negligible: pure data, one DMI match, bounded writes, and fan-
+curve gating like the other G614 entries.
+
+## Phase 9: Synthesis
+
+**Step 9.1. Evidence.**
+- For:
+  - It is an exception-category table addition to an existing driver.
+  - It applies cleanly with no dependencies.
+  - The maintainer reviewed it, and it went through a review-driven v2.
+  - The values mirror the G614FP entry.
+  - Only one machine can match it.
+- Against:
+  - It enables functionality rather than fixing a crash.
+  - I found no stable precedent for asus-armoury model entries; earlier
+    ones were not backported.
+- Unresolved: I could not check that the numbers match the real
+  ThrottleGear XML.
+
+**Step 9.2. Stable rules checklist.**
+1. Obviously correct and tested: PASS. Data copied from the sibling
+   model, maintainer-reviewed. There is no Tested-by.
+2. Fixes a real bug that affects users: PASS, in the quirk sense. The
+   model's tunables are exposed but unusable.
+3. Important issue: FAIL in the strict sense. This rests on the quirk
+   exception, not on severity.
+4. Small and contained: PASS. 32 data lines in one table.
+5. No new features or APIs: PASS. The sysfs interface already exists;
+   only per-model data is added.
+6. Applies to this tree: PASS. Clean apply was verified.
+
+**Step 9.3.** Record: hardware quirk / DMI ID entry for existing
+hardware in an existing driver.
+
+**Step 9.4.** This is an allowed exception (quirk/ID addition), with
+negligible regression risk for anyone except G614FM owners, who get
+working power tuning.
+
+## Verification
+- [Phase 1] Read the upstream commit d7fc7bb662834 on origin/master:
+  tags as listed. First appears at next-20261016.
+- [Phase 2] Read `init_rog_tunables()`, `asus_fw_attr_add()`,
+  `has_valid_limit()`, `armoury_set_devstate()` and the
+  `__ROG_TUNABLE_*` macros. Confirmed that an unmatched board gives
+  -ENODEV on the power attributes and that the entry adds bounds plus
+  fan-curve gating.
+- [Phase 3] Driver added by f99eb098090e4 (contained in platform-
+  drivers-x86-v6.19-1). The G614FP entry is d2723918d51b2 and is in this
+  tree. All struct fields used exist (`asus-armoury.h:310-342`).
+- [Phase 4] `b4 dig -a`: v1 on 2026-08-28, v2 on 2026-09-19, v2 applied
+  2026-10-05 by Ilpo. Read the thread: review comments were about
+  placement and the match macro, no NAKs, no stable discussion.
+- [Phase 4] A lei search of the stable list for asus-armoury found only
+  two fix backports (mini-LED MODE2 and dGPU) and no model entries.
+- [Phase 4] Stable branches 7.0.y, 7.1.y and 7.2.y carry no asus-
+  armoury.h changes beyond their base, so there is no precedent for
+  model entries.
+- [Phase 5] Grepped `DMI_BOARD_NAME "G6…"` entries. Nothing matches
+  before the new G614FM entry.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream patch succeeds (offset -41).
+- UNVERIFIED: whether the limit values match the vendor's ThrottleGear
+  XML, and whether a G614FM user has tested this on real hardware.
 
 **YES**
 
- drivers/platform/x86/acer-wmi.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/platform/x86/asus-armoury.h | 32 +++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
-index 61ae622c93d94..5b5fdc939d9cc 100644
---- a/drivers/platform/x86/acer-wmi.c
-+++ b/drivers/platform/x86/acer-wmi.c
-@@ -653,6 +653,15 @@ static const struct dmi_system_id acer_quirks[] __initconst = {
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+index d605af2fdaa10..7134f80c0c427 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -2029,6 +2029,38 @@ static const struct dmi_system_id power_limits[] = {
+ 			.requires_fan_curve = true,
  		},
- 		.driver_data = &quirk_acer_travelmate_2490,
  	},
 +	{
-+		.callback = dmi_matched,
-+		.ident = "Acer Nitro AN16-41",
 +		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN16-41"),
++			DMI_MATCH(DMI_BOARD_NAME, "G614FM"),
 +		},
-+		.driver_data = &quirk_acer_nitro_an515_58,
++		.driver_data = &(struct power_data) {
++			.ac_data = &(struct power_limits) {
++				.ppt_pl1_spl_min = 30,
++				.ppt_pl1_spl_max = 120,
++				.ppt_pl2_sppt_min = 65,
++				.ppt_pl2_sppt_def = 140,
++				.ppt_pl2_sppt_max = 165,
++				.ppt_pl3_fppt_min = 65,
++				.ppt_pl3_fppt_def = 140,
++				.ppt_pl3_fppt_max = 165,
++				.nv_temp_target_min = 75,
++				.nv_temp_target_max = 87,
++				.nv_dynamic_boost_min = 5,
++				.nv_dynamic_boost_max = 15,
++			},
++			.dc_data = &(struct power_limits) {
++				.ppt_pl1_spl_min = 25,
++				.ppt_pl1_spl_max = 65,
++				.ppt_pl2_sppt_min = 25,
++				.ppt_pl2_sppt_max = 65,
++				.ppt_pl3_fppt_min = 35,
++				.ppt_pl3_fppt_max = 75,
++				.nv_temp_target_min = 75,
++				.nv_temp_target_max = 87,
++			},
++			.requires_fan_curve = true,
++		},
 +	},
  	{
- 		.callback = dmi_matched,
- 		.ident = "Acer Nitro AN515-58",
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "G614FP"),
 -- 
 2.53.0
 
