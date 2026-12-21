@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873299;
-	b=FauOY1sov81nhNHVB8kW5ViwX9tFGdzFlFVRoxlQmCpPo2/29cRrHqZaUdhaf/L5WQkQ
-	 defGrpaZonQ5usvIwSmth9BR2OkadXLVpxCDU5eH2oFWtvHCuSnVyX0ZLPMzDYAt7NRGR
-	 FC868sT+LlP5I0GdafZ9Jo0EuYBNERPtzsHhE/pnolovmwoq36UgnSDuiy1t8pMLm7xM+
-	 XPnYbFYQJWu5CnA1gAi5/kNDidK+rJoDabWGWVM6NutS3ShUDiLRCKR77G372BsUK3hkY
-	 QMqEPstIY0VY3IQpXzsxCXEQIzjzljR9wsU0HCinkFm4pmATFlWKc5PWqOH1OoheRfg==
+	t=1797873302;
+	b=ZuLbw0g3Eg4U3PyOvURlz8XjIJIDXczKk/kcBhXg8IacW6LdyvfHIt4sdeO7Y6cQw1Kv
+	 92116IJ2czWckVko9fma/CKmELjTlmgqW57PLDiGddEGuyGjX6UvDlNwRzIlEsLl4JYL0
+	 63cOyKxbOZe5afbdyKtXmvSSf01AwhqnUA3fnlinqC/jOTUy0dyICvTlsBFLFqFdNbifU
+	 i+nivQOqOXuGAVtXzcCJEGCYbZth6MvykYgKJqE82OWnr7JmVEC3CVhfaHUO/v2cJ35Ib
+	 WuwJICiSGatxIhJ7hu5kS94tVYwep/cEv8TU4JBm4M2sj7DfIDSnuSZBLIB4lKCI0qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873302;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=J+rvpLhpKYuMQydSKk9RD9xdfleOTY+olUIuDQHqt6U=;
-	b=Zuh8aTmzTfp8YBEFWzsM5d2BoSkfv7YJmQckiGw30e25LpL60/OqRjPNl5NO0zLPTIt3
-	 4ixm8urAKQ2HkKI/AyVAJCLg8FKfMcSB2PDJJ+AXEaejoxt5Cv5yAXhquowu8CJq9m/kG
-	 5ERaHRttMwjLyhw82uDs+ElshalMOTETH+DjBmOwAWmPIJBEehz458/kfSy61tfRu4/Qg
-	 wGaoM0VZ/fFh9GZeRrAZo1/3E7p/PAAISm+/4R99YBRcoAg9tc7tBltR29Cf4gTmeiWmG
-	 kq1g03ONemyMKptVhxMe9SsyYAXQl8VQ+mECgnhNW3lA97NN2zpgWBpniCaIexYxGlQ==
+	bh=hZOcIZz4kUdWLIAM4aHM71bnv4Lbers4aAGcrrbKpaw=;
+	b=5Yy1WIZnmex9k0i8S1Jlp9hipRD7318RsR0wRZtrz7kWhV1fXpGfMMcTX51PVCghQNZQ
+	 IDGQvrwjX8xispVNfMGXQ2asxiCTrClcUXNsR7GT3ScsW9YKtgOPM4/HUsV3P8UzWoX5S
+	 tkVbi9b1RGeDjkl2T2mGUiYHhYP6G1+L6gE8RDKFXmzr3bBgX3dN1Og1FcYlK8vOr8XaS
+	 GZuwN7ZEbZqaCd+t3vU5VkivVEKqyvAXqBgSAN3UzvPCY+CRjrmrXnZyqN3S53AeDalj0
+	 dZdDncL+E5ATaFpLoniz4HeN3GUQNP9/o0GjJQjI5vjsaP7q8DuMDU76HjPhb23OxNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXh0vA1V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EF6d7sME;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C52A60A3807;
-	Mon, 21 Dec 2026 17:14:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 824EC606CB94;
+	Mon, 21 Dec 2026 17:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXh0vA1V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA48C1F000D9;
-	Mon, 21 Dec 2026 17:14:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EF6d7sME
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A3E01F000DB;
+	Mon, 21 Dec 2026 17:15:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873298;
-	bh=J+rvpLhpKYuMQydSKk9RD9xdfleOTY+olUIuDQHqt6U=;
+	s=k20260515; t=1797873302;
+	bh=hZOcIZz4kUdWLIAM4aHM71bnv4Lbers4aAGcrrbKpaw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cXh0vA1V+J9fqFB6ePLUbU+ahNbeLRcNR1D13GPfKkFy7ya5EVkns3N4HE3lwypC+
-	 RVeMrwC/zHkhmmw37sgLl3IMsZsMm1buA5T7YBw6zo/TnpURnI2CLc39yD0NZjP1UX
-	 HfKuKXc1fgtm8WzNtUy+4de0nhjjgE/NXu/pZ1rMQAhVD0edgae9abwSvBl6/EfjLt
-	 bYrtO1JFxjgshzUlaDq48LmGwU2OcwBZqNdDFY8x3VvJyww2aq8teaAH+FUi9KmvvS
-	 1Jn2y/+fDiBKlJjpCaF45a5TywE1MM/QtIYLcViPtcN090UU/6l/9rWNa1k2+iIBn+
-	 rgRZcglDQpKug==
+	b=EF6d7sMEUf3e2yu2qUjCOJRJewRm1PT1eOv8h6QZwALa2Ve/ehrK9S8EUFuFoDr+6
+	 nvkXx0SmzmPLW8hXwNt8WkQiO2MXx7jbh2BEun5g6t/G4VTuW0jwCjbI4L16frnEMK
+	 o/wcGsTDGH+GDU1u3Kk0ozU/oz1Eb2LiA1ZN+uOIM2gfyZOUC75B32Z10XSLOimKOB
+	 xzgjIZQO8u+3tGdJ5j7T2xBNf7yZ7hPYFxN55JOLmzdvRleaG+hggIEJ2wG+SQqA0W
+	 6+eOOwX32XGpR5UIwZvZwApkyzss4hcm6G4D3hGybZHH/SB5BkwySxAelEUnCCAdjV
+	 Ddhj4u/lL+Itw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: =?UTF-8?q?Mert=20Erdo=C4=9Fan?= <mrterdo75@gmail.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: x86-android-tablets: Use acpi_bus_get_primary_device()
-Date: Mon, 21 Dec 2026 11:49:30 -0500
-Message-ID: <20261221171316.1184659-55-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: hp-wmi: Add Victus 16-d1xxx board 8A26 support
+Date: Mon, 21 Dec 2026 11:49:32 -0500
+Message-ID: <20261221171316.1184659-57-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,338 +71,259 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+From: Mert Erdoğan <mrterdo75@gmail.com>
 
-[ Upstream commit 2058cd0f59caf475c8efad843b900a3119eb3a5c ]
+[ Upstream commit 42ae226dee4e506bec95f497421b3235a66a4341 ]
 
-Replace acpi_get_first_physical_node() that is slated for removal
-with acpi_bus_get_primary_device() that takes a reference to the
-device it is about to return.
+The Victus 16-d1xxx ships with at least two DMI board names. 8A25 is
+already listed in victus_thermal_profile_boards, but 8A26 is not, so
+on those machines the driver falls back to the generic thermal policy.
+Selecting a platform profile then never issues the Victus performance
+mode WMI call (HPWMI_SET_PERFORMANCE_MODE via HPWMI_GM), and the
+firmware keeps the GPU's +15 W configurable TGP offset disabled.
 
-This addresses a potential use-after-free that may occur if the
-device returned by acpi_get_first_physical_node() is removed right
-after dropping its ACPI companion's physical_node_lock in that
-function.
+Add 8A26 to the list so these machines use the same Victus thermal
+profile path as 8A25.
 
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Assisted-by: claude-opus-5-5
+Signed-off-by: Mert Erdoğan <mrterdo75@gmail.com>
+Link: https://patch.msgid.link/20261015-hp-wmi-victus-8a26-v2-1-3a9e40e00e64@gmail.com
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Link: https://patch.msgid.link/3912360.MHq7AAxBmi@rafael.j.wysocki
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `2058cd0f59ca` to the checked-out **Linux
-v7.3.6** tree. The tablet probe dereferences a physical device before it
-owns a reference to it. The patch acquires that reference under the same
-mutex that protects device removal. It applies unchanged, and the
-patched driver object builds with `CONFIG_X86_ANDROID_TABLETS=m`. I
-verified the lifetime error in source. A crash on affected hardware
-remains unverified.
+I've finished checking the code, history and lore thread. The verdict is
+YES: this is a one-line board-ID addition for hardware the driver
+already supports.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `platform/x86: x86-android-tablets`. The verb is “Use.”
-The stated intent is to switch the tablet GPIO lookup to
-`acpi_bus_get_primary_device()`. |
-| 1.2 Tags | `Signed-off-by: Rafael J. Wysocki
-<rafael.j.wysocki@intel.com>`. `Reviewed-by: Ilpo Järvinen
-<ilpo.jarvinen@linux.intel.com>`. `Reviewed-by: Hans de Goede
-<johannes.goede@oss.qualcomm.com>`. The fourth and final trailer is the
-[Link to the submission](https://patch.msgid.link/3912360.MHq7AAxBmi@raf
-ael.j.wysocki). |
-| 1.3 Body | The author identifies a potential use-after-free if the
-physical device is removed after the old helper drops
-`physical_node_lock`. The message gives no affected version, crash
-trace, reproducer, or observed user symptom. |
-| 1.4 Hidden fix | The subject reads like an API migration. The body and
-diff establish an independent bug fix: the caller needs a live physical
-device between lookup and first use. |
+**Step 1.1.** Record: [platform/x86: hp-wmi] [Add] [add DMI board name
+8A26 to the Victus thermal profile board list]
 
-### Phase 2 — Diff and ownership
+**Step 1.2.** Record:
+- Upstream commit: 42ae226dee4e5 (in `platform-drivers-x86-v7.4-1`).
+- Author: Mert Erdoğan.
+- Reviewed-by and Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
+- Link: patch.msgid.link/20261015-hp-wmi-victus-8a26-v2-1-…
+- Assisted-by: claude-opus-5-5.
+- There is no Fixes:, Reported-by: or Cc: stable tag. Missing Fixes: and
+  Cc: stable is expected for this review. The lore thread carries a
+  `Tested-by: Ege Kundakçıoğlu` (on patch 2/2, the 88EE board).
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/platform/x86/x86-android-
-tablets/core.c`, with two insertions and two deletions. Only
-`gpio_secondary_fwnode_init()` changes. |
-| 2.2 Before and after | The first edit removes the function-scope
-`phys_dev` declaration. The second makes `phys_dev` local to each loop
-iteration, initializes it with the reference-taking helper, and attaches
-`__free(put_device)`. This is the normal GPIO setup path. A missing
-physical device still returns `-ENODEV`. |
-| 2.3 Mechanism | Both helpers select the same first entry under
-`physical_node_lock`. The old helper returns its pointer without a
-reference. The caller then runs `set_secondary_fwnode()`, which
-dereferences `dev`, **before** its existing `get_device()` for teardown.
-The new helper takes a reference while it still holds the mutex. |
-| 2.4 Quality | The two references have distinct owners. The lookup
-reference lasts through the iteration, including early return. The
-existing reference passed to devres lasts until `gpio_secondary_unset()`
-clears the fwnode and calls `put_device()`. If action registration
-fails, `devm_add_action_or_reset()` invokes that cleanup immediately.
-Both paths balance. |
+**Step 1.3.** Record: The Victus 16-d1xxx ships with board name 8A25 or
+8A26, and only 8A25 is listed. On 8A26 the driver uses the generic
+thermal policy, so selecting a platform profile never issues
+`HPWMI_SET_PERFORMANCE_MODE` via `HPWMI_GM`. The user-visible symptom is
+that "performance" leaves the GPU's +15 W cTGP offset disabled. The
+cover letter measured the GPU power limit at 60 W unpatched and 75 W
+patched in performance mode on an RTX 3050. The firmware feature only
+works on these machines through an acpi_call workaround.
 
-### Phase 3 — Git history and prerequisites
+**Step 1.4.** Record: This is not a hidden memory-safety fix. It is a
+hardware-enablement / quirk-table entry for an existing driver path, and
+the behaviour is wrong without it on real hardware.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` identifies `dd519eb8f66e` as introducing the
-borrowed physical-device lookup. It corrected an earlier bug where the
-driver set the fwnode on the ACPI companion. Ancestry checks place it
-after `v7.3-rc2`, in `v7.3-rc3`, and in local `HEAD`. |
-| 3.2 `Fixes` target | The candidate has no `Fixes:` trailer. I
-inspected the introducing commit from blame and checked its path history
-through `HEAD`. There were no subsequent commits to this file in that
-range. |
-| 3.3 Related changes | `144113b0a70f` added the reference held for
-teardown. `aab060ec969c` parameterized the node group, and
-`7872c625cd83` added Crystal Cove support. The teardown reference is
-acquired too late to protect the initial dereference introduced by
-`dd519eb8f66e`. |
-| 3.4 Author | `MAINTAINERS` lists Rafael J. Wysocki as ACPI maintainer.
-His nearby platform/x86 commits include conversions of the Yoga Book
-driver (`574799253d15`) and serdev helpers (`790b502a4b01`). Both
-reviewers are listed x86 platform maintainers. |
-| 3.5 Dependencies | `72530e1f72b0`, which introduced and exported
-`acpi_bus_get_primary_device()`, is an ancestor of `HEAD`. The tablet
-driver also already uses `__free(put_device)`. No prerequisite backport
-is needed. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list investigation
+**Step 2.1.** Record: One file, +1/−0, in the static array
+`victus_thermal_profile_boards[]`. It is a single-line, surgical change.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-**v1 08/17**, submitted September 21, 2026. Its revision search returned
-only v1. The two direct review replies endorsed the patch. Neither
-requested changes, raised an objection, or nominated it for stable.
-[Original thread](https://lore.kernel.org/all/3912360.MHq7AAxBmi@rafael.
-j.wysocki/) |
-| 4.2 Reviewers | `b4 dig -w` confirmed that both platform maintainers,
-`platform-driver-x86`, `linux-acpi`, and LKML were included. Ilpo
-Järvinen and Hans de Goede each sent a `Reviewed-by`. [Ilpo’s review](ht
-tps://lore.kernel.org/all/b5e7637d-e189-6ac7-6e47-
-9f4a21aab2ca@linux.intel.com/) · [Hans’s review](https://lore.kernel.org
-/all/e6d30881-c590-43db-8912-dbf03c459032@kernel.org/) |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-retrieved correspondence provided no separate tablet crash report,
-sanitizer finding, reproducer, or affected-user count. |
-| 4.4 Series context | Patch 01/17 makes the ACPI bus header available
-with `CONFIG_ACPI` disabled. That commit is absent locally, but this
-driver explicitly depends on `ACPI`, and the local ACPI-enabled header
-already exposes the helper. The isolated build confirmed that 08/17
-works alone. The sibling conversions and final removal of the old API
-are unnecessary for this backport. [Series cover letter](https://lore.ke
-rnel.org/all/7995179.EvYhyI6sBW@rafael.j.wysocki/) |
-| 4.5 Stable discussion | I found no stable-specific discussion in the
-retrieved thread or indexed search results. Direct stable-archive
-searches returned HTTP 403/404, so the existence of a separate stable
-discussion remains unverified and carries no weight in the verdict. |
+**Step 2.2.** Record: Before, `is_victus_thermal_profile()` returns
+false on 8A26, so `thermal_profile_setup()` picks the generic
+`hp_wmi_platform_profile_ops`. After, it returns true, so the driver
+uses `platform_profile_victus_ops`. The set path is
+`platform_profile_victus_set_ec()` → `omen_thermal_profile_set()` →
+`hp_wmi_perform_query(HPWMI_SET_PERFORMANCE_MODE, HPWMI_GM, …)`. The
+probe also offers QUIET, BALANCED and PERFORMANCE, and the power-source
+notifier re-applies the profile.
 
-### Phase 5 — Code paths
+**Step 2.3.** Record: (h) Hardware workaround, a DMI board-ID table
+entry. 8A26 joins the code path already used by 8A25 (same laptop
+family) and 88F8.
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed function | `gpio_secondary_fwnode_init()` is the sole
-modified function. |
-| 5.2 Callers | `x86_android_tablet_probe()` has both call sites. One
-handles the selected SoC GPIO group. The other handles Crystal Cove when
-the board data requests it. |
-| 5.3 Callees | `acpi_bus_find_device_by_name()` references the **ACPI
-companion**. The subsequent physical lookup returns a distinct `struct
-device`. `set_secondary_fwnode()` accesses that physical device, and
-`gpio_secondary_unset()` later clears its secondary node and releases
-the devres-held reference. |
-| 5.4 Reachability | Module initialization creates the platform bundle
-and invokes the probe. A DMI match and a configured GPIO group lead to
-the lookup. On the removal side, ACPI platform removal can unregister
-the physical device. `device_del()` reaches
-`acpi_device_notify_remove()` and `acpi_unbind_one()`, which unlinks the
-physical node under the same mutex and drops its binding reference.
-Device unregistration can then release the object when its last
-reference is dropped. I verified both paths in source. A direct
-unprivileged trigger was not established. |
-| 5.5 Similar patterns | Local `drivers/acpi/scan.c` already pairs
-`acpi_bus_get_primary_device()` with `__free(put_device)`. The local
-serdev helper has a separate borrowed lookup addressed by another series
-patch. Object inspection confirmed that the changed GPIO function itself
-calls the new helper. |
+**Step 2.4.** Record: The change is obviously correct and only takes
+effect when DMI_BOARD_NAME is exactly "8A26". I confirmed with grep that
+8A26 appears in no other table: not omen, not victus_s, not
+feature_boards. Regression risk to other machines is zero.
 
-### Phase 6 — Local-tree applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The borrowed lookup is at line 421, the fwnode
-dereference at line 427, and the later teardown reference at line 429.
-[Local probe code](/home/sasha/linux-
-cve/drivers/platform/x86/x86-android-tablets/core.c:421) |
-| 6.2 Backport difficulty | **Clean apply.** The local `core.c` blob
-matches the candidate’s parent exactly. `git apply --check --index`
-passed. In a temporary source tree, I applied the patch, verified that
-the resulting file matched the upstream postimage, and built the
-composite `x86-android-tablets.o` with the driver enabled as a module. |
-| 6.3 Alternative fix | File history, the current code, and a focused
-history search found the earlier teardown-reference fix. The local code
-still lacks a reference across lookup and first use. |
+**Step 3.1.** Record: The array came from 2515e54267c98, "Add thermal
+profile for Victus 16-d1xxx" (v6.5 merge window). It is present in this
+tree.
 
-### Phase 7 — Subsystem context
+**Step 3.2.** Record: No Fixes: tag to follow. Functionally the omission
+dates back to 2515e54267c98, which listed only 8A25.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** by affected population. The changed
-code belongs to the DMI-matched x86 Android tablet platform driver. The
-patch changes one consumer of the ACPI API. |
-| 7.2 Activity | The latest 20 commits under `x86-android-tablets`
-include recent GPIO fwnode matching, Crystal Cove support, teardown
-ownership, and the physical-device correction. This particular lookup
-dates to the v7.3 release cycle. |
+**Step 3.3.** Record: The file has had many recent board-ID additions
+(8A17, 8A43, 8D88, 8BB3, 8BA9, 8BAA, Victus 15-fb0xxx). The sibling
+patch ae4710d689c86 (88EE) is a separate, independent one-liner. This
+commit stands alone.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: The author is a new contributor. The patch was
+reviewed and applied by the subsystem maintainer.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using `CONFIG_X86_ANDROID_TABLETS` with a
-matching board and a Bay Trail, Cherryview, or optional Crystal Cove
-GPIO node group. The local DMI and board tables identify Lenovo Yoga
-Tablet 2 models as concrete examples. |
-| 8.2 Trigger | Physical-device removal must overlap the brief interval
-during tablet probe before the caller has a physical-device reference.
-The code establishes the interval and removal path. Its frequency on
-deployed tablets and unprivileged reachability are unverified. |
-| 8.3 Severity | **HIGH, conditional on removal dropping the last
-reference.** The probe can then access freed kernel memory while
-assigning the secondary fwnode. No observed panic, exploitation, or data
-loss was verified. |
-| 8.4 Trade-off | The benefit is preventing that use-after-free on
-affected systems. Regression risk is low: the patch selects the same
-device, preserves the missing-device error, and balances the additional
-reference without extending the mutex across fwnode setup. |
+**Step 3.5.** Record: No prerequisites. `git apply --check` on v7.3.6
+succeeds (hunk at line 236, offset −3).
 
-### Phase 9 — Synthesis and stable rules
+## Phase 4: Mailing list
 
-**9.1 Record:** The evidence for backporting is the local lifetime
-error, a removal path that can release the object, a two-line
-replacement, an available helper, two maintainer reviews, and a
-successful apply and build. The limiting evidence is the narrow probe-
-time overlap and the absence of verified hardware incidence or runtime
-testing. The source-level ownership error is sufficient to recommend the
-fix.
+**Step 4.1.** Record: `b4 dig -a` shows v1 on 2026-10-07 and v2 (series
+0/2 with 88EE) on 2026-10-15. v2 only shortened the changelogs and
+merged the two patches into one series; the applied version is the
+latest. The cover letter has test data (nvidia-smi power limits, and
+behaviour after replugging AC) from the patched module built on 7.2.9.
+Ilpo's b4-ty applied both, with no objections or NAKs. There was no
+explicit stable nomination.
 
-**9.2 Record:**
+**Step 4.2.** Record: Sent to Hans de Goede and Ilpo Järvinen, Cc
+platform-driver-x86 and LKML. The maintainer reviewed it.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Lock and reference ownership
-verified on success and failure, two maintainer reviews, patched driver
-compiled and linked into its composite object. Testing here was build-
-only. |
-| Fixes a real bug affecting users | **PASS** | A DMI-reachable probe
-uses a physical-device pointer after lookup protection ends and before
-taking a reference. |
-| Important issue | **PASS** | Potential kernel use-after-free with a
-concrete removal path. |
-| Small and contained | **PASS** | Two insertions and two deletions in
-one function. |
-| No new feature or API | **PASS** | Uses a helper already exported by
-v7.3.6. |
-| Applies to the local tree | **PASS** | Exact preimage, clean apply,
-and successful x86-64 driver-object build. |
+**Step 4.3.** Record: No bug tracker link. The real-hardware problem is
+documented in the cover letter, with numbers from the author and a
+tester.
 
-**9.3 Record:** No exception category is needed. This is a device-
-lifetime fix.
+**Step 4.4.** Record: The 2/2 sibling (88EE) is an independent board-ID
+addition and not needed for this one.
 
-**9.4 Record:** Backport `2058cd0f59ca` unchanged to this checkout.
+**Step 4.5.** Record: No stable-specific discussion found. As precedent,
+the similar board addition b49027f170171 (OMEN 8A17) is already in this
+7.3.y tree.
 
-### Verification
+## Phase 5: Semantic analysis
 
-- **Phase 1.** A file-limited subject search located the upstream
-  commit. `git show` verified its author, subject, complete body, and
-  four trailers.
-- **Phase 2.** `git show --numstat`, the full diff, and `git diff
-  --check` verified the scope. I read both lookup implementations,
-  `get_device()`, `put_device()`, the scoped cleanup definition, the
-  fwnode setter, and the devres failure path. [ACPI lookup
-  implementations](/home/sasha/linux-cve/drivers/acpi/bus.c:778) ·
-  [Fwnode setter](/home/sasha/linux-cve/drivers/base/core.c:5273) ·
-  [Devres failure handling](/home/sasha/linux-
-  cve/include/linux/device/devres.h:169)
-- **Phase 3.** Line-limited blame, `git show`, path-limited file and
-  author histories, and `git merge-base --is-ancestor` established the
-  introducing commit, release-candidate boundary, helper prerequisite,
-  and related changes. I checked the author and reviewer roles against
-  the local maintainer entries. [ACPI maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:278) · [x86 platform
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:29629)
-- **Phase 4.** I ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes,
-  downloaded the 38-message lore mbox, and read the cover letter,
-  submission, and direct replies. Some individual lookups returned 503,
-  but the target messages were recovered. Broader stable-list searches
-  remained inconclusive. [Archived series](https://lore.kernel.org/all/7
-  995179.EvYhyI6sBW@rafael.j.wysocki/)
-- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and source
-  inspection established the callers, initialization path, device-
-  removal path, and sibling uses. [Probe and both call
-  sites](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
-  tablets/core.c:470) · [ACPI platform removal](/home/sasha/linux-
-  cve/drivers/acpi/acpi_platform.c:46) · [ACPI unlink and reference
-  drop](/home/sasha/linux-cve/drivers/acpi/glue.c:324)
-- **Phase 6.** `git describe`, the Makefile version, blob comparison,
-  ancestry checks, and the indexed apply check verified the target. An
-  isolated Kbuild run produced both `core.o` and `x86-android-
-  tablets.o`. `objdump -dr` confirmed the new call inside
-  `gpio_secondary_fwnode_init()`.
-- **Phase 7.** I checked the driver Kconfig and Makefile, the DMI and
-  board tables, and the latest 20 directory commits. [Driver
-  dependencies](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
-  tablets/Kconfig:6) · [Example DMI entries](/home/sasha/linux-
-  cve/drivers/platform/x86/x86-android-tablets/dmi.c:118) · [Board GPIO
-  selection](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
-  tablets/lenovo.c:447)
-- **Phase 8.** I checked lookup, unlink, unregister, final release, and
-  the first dereference against the local source. These support the
-  conditional severity. Hardware incidence, trigger frequency, an
-  unprivileged trigger, and a runtime result remain **unverified**.
-  [Platform-device release](/home/sasha/linux-
-  cve/drivers/base/platform.c:597) · [Device
-  unregistration](/home/sasha/linux-cve/drivers/base/core.c:4005)
-- **Phase 9.** I read the local stable rules and checked the candidate’s
-  mainline ancestry, size, ownership semantics, build result, and
-  applicability against them. [Local stable-kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7)
+**Step 5.1.** Record: Data only; the effect is through
+`is_victus_thermal_profile()`.
+
+**Step 5.2.** Record: Callers are `thermal_profile_setup()`,
+`hp_wmi_platform_profile_probe()`, the resume path and the init code at
+lines 3006 and 3030 (hwmon/powersource notifier). They run at probe and
+at profile change.
+
+**Step 5.3.** Record: `omen_thermal_profile_set()` makes the WMI GM 0x1A
+query, the same as on 8A25.
+
+**Step 5.4.** Record: Reachable on 8A26 hardware through the sysfs/ACPI
+platform_profile interface (power-profiles-daemon and similar).
+
+**Step 5.5.** Record: The same pattern has been applied many times for
+other Omen/Victus boards.
+
+## Phase 6: Local tree
+
+**Step 6.1.** Record: The tree is v7.3.6.
+`victus_thermal_profile_boards[]` lists 88F8 and 8A25, and 8A26 is
+missing, so the problem exists here.
+
+**Step 6.2.** Record: Clean apply (offset −3).
+
+**Step 6.3.** Record: No other fix for 8A26 is present.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: drivers/platform/x86/hp, a laptop vendor driver.
+PERIPHERAL, but used on a widely sold consumer laptop line.
+
+**Step 7.2.** Record: Very active, with frequent board-ID additions that
+are routinely taken into stable.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Only HP Victus 16-d1xxx owners whose board name is
+8A26.
+
+**Step 8.2.** Record: Triggered every time on those machines whenever a
+platform profile is selected.
+
+**Step 8.3.** Record: The failure mode is a firmware feature never being
+enabled (about 15 W less GPU power in performance mode) and the wrong
+profile set offered. There is no crash. Severity is LOW-MEDIUM as
+functional hardware misbehaviour, the typical quirk/ID category.
+
+**Step 8.4.** Record: Benefit is moderate for the affected users. Risk
+is close to zero: one string, exact DMI match, using an existing and
+tested code path. The ratio is favourable.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- A board-ID quirk entry for an existing driver path; this exception
+  category is routinely accepted.
+- One line, maintainer-reviewed, and tested on real hardware with
+  measured results.
+- Applies cleanly.
+- A similar entry (8A17) is already in this 7.3.y tree.
+
+**Against backporting:** No crash or security impact. It is a hardware-
+enablement fix.
+
+**Unresolved:** None material.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS.
+2. Real bug: PASS (the firmware performance mode is never set on 8A26).
+3. Important: PASS under the device-ID/quirk exception.
+4. Small: PASS (+1 line).
+5. No new feature or API: PASS (an existing path enabled for one more
+   board).
+6. Applies: PASS.
+
+**Exception category:** Device ID / DMI quirk-table addition to an
+existing driver.
+
+## Verification
+- [Phase 1] Parsed the tags in the provided message and in upstream
+  42ae226dee4e5 (`git show`): Reviewed-by and SoB from Ilpo; no Fixes:
+  or Reported-by:.
+- [Phase 2] Diff is +1 line in `victus_thermal_profile_boards[]`. `grep
+  8A26` in the local file shows it is absent from every other table.
+- [Phase 2/5] I read `is_victus_thermal_profile()` (line 1915),
+  `platform_profile_victus_set_ec()` (line 1959),
+  `omen_thermal_profile_set()` (line 830, issues
+  `HPWMI_SET_PERFORMANCE_MODE` / `HPWMI_GM`) and the ops selection in
+  `thermal_profile_setup()`. This confirms the path the commit message
+  describes.
+- [Phase 3] `git log -S` shows the array came from 2515e54267c98
+  (`platform-drivers-x86-v6.5-1`).
+- [Phase 3] The upstream commit is in `platform-drivers-x86-v7.4-1`, and
+  its sibling ae4710d689c86 is independent.
+- [Phase 4] `b4 dig -a`: v1 on 2026-10-07, v2 on 2026-10-15, and the
+  applied version is v2. In the thread mbox, the cover letter has test
+  data and Ilpo's b4-ty applied both, with no objections.
+- [Phase 6] `git describe HEAD` gives v7.3.6. The array lacks 8A26, and
+  `git apply --check` succeeds (offset −3).
+- [Phase 6] `git merge-base --is-ancestor` shows b49027f170171 (OMEN
+  8A17 board addition) is in this tree, a precedent for this kind of
+  entry in 7.3.y.
+- UNVERIFIED: I did not test on 8A26 hardware myself; I relied on the
+  author's and tester's results in the cover letter.
+
+This is a one-line DMI board-ID addition that routes an existing laptop
+variant through the driver path its twin (8A25) already uses. It fixes
+real, measured misbehaviour on that hardware, carries no risk to other
+systems, and applies cleanly to 7.3.6.
 
 **YES**
 
- drivers/platform/x86/x86-android-tablets/core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/platform/x86/hp/hp-wmi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
-index cfff7f5eac5d7..2c262f117235b 100644
---- a/drivers/platform/x86/x86-android-tablets/core.c
-+++ b/drivers/platform/x86/x86-android-tablets/core.c
-@@ -390,7 +390,6 @@ static int gpio_secondary_fwnode_init(struct device *parent,
- {
- 	const struct software_node *const *swnode;
- 	struct fwnode_handle *fwnode;
--	struct device *phys_dev;
- 	int ret;
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index 1a597ad1478ae..2ad694a0a8e1b 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -236,6 +236,7 @@ static const char * const omen_timed_thermal_profile_boards[] = {
+ static const char * const victus_thermal_profile_boards[] = {
+ 	"88F8",
+ 	"8A25",
++	"8A26",
+ };
  
- 	if (!node_group)
-@@ -418,7 +417,8 @@ static int gpio_secondary_fwnode_init(struct device *parent,
- 		if (WARN_ON(!fwnode))
- 			return -ENOENT;
- 
--		phys_dev = acpi_get_first_physical_node(to_acpi_device(dev));
-+		struct device *phys_dev __free(put_device) =
-+				acpi_bus_get_primary_device(to_acpi_device(dev));
- 		if (!phys_dev)
- 			return dev_err_probe(parent, -ENODEV,
- 					     "No physical device for ACPI GPIO dev: %pfwP\n",
+ /* DMI board-specific feature data for Omen and Victus laptops. */
 -- 
 2.53.0
 
