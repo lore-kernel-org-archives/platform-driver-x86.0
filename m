@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873486;
-	b=pIMGld8ZJNSrrszQH7v1RyqsHc626ePX1lFFM2RuP+xz5Yi1zXtcxtduigwvBZYHPQ6C
-	 hbpsTq9DuvrejpoZrkhfiwrG/3g4dRLZB2WpQhjN/IsYpjxzTGn9/tsfwZqc978zQlixa
-	 FkXvfCZJHrSEPHbo9IXUtl7qRaBzzDIE5gdjksOpkro7UoyizlVHsFjUleIhJ4pZxZdEa
-	 UAW6iV2MtkxzGpSbiBNh1A+zqZWAWPBQztPu31b5MMAkbrLh5M4wDxeF+SzAEn3CwMzO2
-	 p8ErYZ6v2yNzdU70xxv9hlB3GNlQbZpVebNUQ4CVSdQTKHdbSNyhKIQAi+i2NJ9MdhA==
+	t=1797873579;
+	b=xWTtOP5yjvgOelN2t33zAIJpu1Nl2omukD1eRDVsd/IHkCU45LI+0CWgzaph58AWqElh
+	 FSkDrY1MdnGqgCmQooMvdZxUpgxcP2B9MBO6igULhJZTS7yztP3mZ7nBmlWO6NEPj4dY7
+	 R83eInEkSoVenyomVo7whHzirwOGrZsAVdOxP1lgAa5b9tq2MfQSJlAWiLi63rHAOav6e
+	 4JuuOwTQ5L7ERLhImJfDdmawm8x2bQjwWxxueZUL9sK3S6DA4RJVUYMX2NY0Fk/NrELqq
+	 gnt/knRRAqo0InydKJn4ZuYnXl/UlgBRFEr3u//m+QkBElyImBxcHIXE8IX1L13PMjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873579;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=YblKS+o6ODU/JIZ6XSb7S+ePtBhFEksqxvHiJQYvgao=;
-	b=at2MWAP7+bfChdFoPGBLoLSfXPP2txHCCb0C+T8hHDFiZIeSMjylo9WLuWYZRgoBEyGX
-	 d/3eaTFbiTF77z0JChCWb9g6XMvZvgcTU5kH35/KsCuAEkjmfux16ZSqLMz9sX0HFB7er
-	 CYeOmuAXpBMDyVDCVa2z3OQdbybevrT3k4W04BLIkNwG4jf6iHBccH/kmw7etM2WVC7df
-	 kBqRGuRvbsy9JJB0rrg4Q5hkG5BLTker89PuLnHEQ5rjbVpFRDBh7kqXySbC+NUWA2APp
-	 Xa/CWjjJAG8ZLMOx9hGy7zVS4lo1UOQv/dRkwYuWVb8/1+rmiN1fEIwR0ZY9my8rHwA==
+	bh=Lu9OgbpKx2B+YxFSPvvT0cVVrmwpY3OXeoqyavzrrbA=;
+	b=kZ4/mZiFMrpwv4gs/IkxBy2anBBwnpgTGt54wRMxI74KOIT2lgBW/p9lPRt/9D9AV1fl
+	 pWC8O+CHNGlzG/BruEddgZxJkgPu7u8nBpRTTV4dS+JaVOuxQwjlljJzV31WCwLykbBAi
+	 IfFYlGCkXmqzvfwxFTV8lUyQ0Ft78YmTq5jYr+C1t2s+0gkqUISvU70kYf+9Zl8V9A6+e
+	 g7nIXEHTmUfpSn1fbRTDYvDChdSqh9XjcUOu5JYPWjxWl/eQAcOpUggsgP84uvPwNXPCI
+	 hnfH7UnNouSt41lxwkmlw2QJ9Gi38WTMDa13P4+l7iI/CqfsO4GXXqh3Gd0Kiv/dAXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Stpe8wCm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Bb3mLr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F9A60726FE;
-	Mon, 21 Dec 2026 17:18:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D204A6093171;
+	Mon, 21 Dec 2026 17:19:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Stpe8wCm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CDF11F000DB;
-	Mon, 21 Dec 2026 17:18:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Bb3mLr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B5821F008B5;
+	Mon, 21 Dec 2026 17:19:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873486;
-	bh=YblKS+o6ODU/JIZ6XSb7S+ePtBhFEksqxvHiJQYvgao=;
+	s=k20260515; t=1797873579;
+	bh=Lu9OgbpKx2B+YxFSPvvT0cVVrmwpY3OXeoqyavzrrbA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Stpe8wCmnabHoXwRMVatL98Weefd6yJC2Jhh9GPDRjeYikWW2vxoMASAPLW6E73/t
-	 2bbt8kJdHhL0BJUxaDc8HTL1b1qprNUXzi7tl7Yvc6/E2nrp7kxMAwlbyHhYr4Z+ee
-	 JGCIEih0/5+rlOG25LF5tkWwlkuDvXIcOxuZwzAtf+cvHsjaUImzkckLTKgp4+pptx
-	 DIDg+f65YkhTIC+SDdIantl/146gjmUDwYMf9H9RF0C+1JHBdU2eQzEgN6aLCCl+NG
-	 NPUapIz5FrK5yB46KMdcfCSHiSHPCLzTT3Dtm/os1eOK+HukAlcjm908uux6K4u1kL
-	 LW22SemPj9DEg==
+	b=j+Bb3mLrolcpBVhJcJlBSOK60Zll+b4Jt+YfXowOsCf+g4Chbvb5UNDIgbEXR5Pfb
+	 zdaGVnkznYnov0pGZY+qAmwW6j2xlI3FuuSH4sZE1OnEabzEoBZJzN2zBVTNymHGHa
+	 JTyPvxfRJ4PKdmca0JmUseexi8xNA0teSjcOz7mFCHkV4EjTIXvf9ResFVrhEmPEOs
+	 0dnfSGk+i74d3T4NklpntRKq2HVTJjxA2VaqvMYIYcMQjdQl4GkgFb+nEzF9eezx81
+	 haVbdfYCyqVWzBBGfGDpml9jYYbqCIZRKh/UvGJ2RUfJKmsbPMX6v/vTJlG9GF9ot3
+	 TkjktVOM8ygBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Daniel Salmun <salmundani@gmail.com>,
+Cc: Aaron Erhardt <aer@tuxedocomputers.com>,
+	Werner Sembach <wse@tuxedocomputers.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: thinkpad_acpi: Fix fan speed reporting on ThinkPad L440
-Date: Mon, 21 Dec 2026 11:51:10 -0500
-Message-ID: <20261221171316.1184659-155-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86/tuxedo: Set HID report ID on success
+Date: Mon, 21 Dec 2026 11:52:00 -0500
+Message-ID: <20261221171316.1184659-205-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,27 +72,18 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Daniel Salmun <salmundani@gmail.com>
+From: Aaron Erhardt <aer@tuxedocomputers.com>
 
-[ Upstream commit ee9d80d1cc4a7d76b5bdfab2494a512fca31447e ]
+[ Upstream commit b6bdd22c3b92abe6f192ab533b843b52346a7640 ]
 
-The L440 (BIOS J4ET93WW) reports its fan as stopped: /proc/acpi/ibm/fan
-shows "status: disabled" and "speed: 0", and hwmon fan1_input is 0 under
-any load. EC registers 0x2F and 0x84/0x85 always read 0 on this model.
+While not strictly necessary due to the synchronous handling of HID
+requests, it is better to set the ID of the HID report before
+returning the buffer. This also better complies with the HID spec and
+avoids problems with userspace tools expecting a report ID.
 
-The EC uses the 0x93/0x95 layout handled by TPACPI_FAN_NS. 0x93 reads 4
-(FAN_NS_CTRL_STATUS) and 0x95 goes from 255 at idle to about 111 at full
-speed. The DSDT has no fan methods.
-
-Add the J4 BIOS family to fan_quirk_table. The fan then reads about
-1900 RPM at idle and 2900 RPM under load. The L540 shares the J4 BIOS
-and the same EC firmware, so it is covered by the same entry.
-
-Tested on a ThinkPad L440 20ASS20200 with BIOS J4ET93WW and EC J4HT30WW.
-
-Link: https://github.com/lm-sensors/lm-sensors/issues/510
-Signed-off-by: Daniel Salmun <salmundani@gmail.com>
-Link: https://patch.msgid.link/20260915021154.23252-1-salmundani@gmail.com
+Reviewed-by: Werner Sembach <wse@tuxedocomputers.com>
+Signed-off-by: Aaron Erhardt <aer@tuxedocomputers.com>
+Link: https://patch.msgid.link/20261007080202.81694-3-aer@tuxedocomputers.com
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -99,174 +91,312 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-Verdict: YES for 7.3.y. This is a one-line hardware quirk: it adds the
-J4 BIOS family (L440/L540) to the fan quirk table and uses a code path
-that already exists. The same kind of quirk for the Edge E330 was
-already backported to older stable trees.
+I'm leaving `/tmp/tux-dig/v1.mbox` and `v2.mbox` in place because I
+didn't create them. My two scratch files are removed.
 
-## Phase 1: Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Subject:** `platform/x86: thinkpad_acpi:`, verb "Fix". The
-  intent is to make the driver read the fan speed correctly on the
-  ThinkPad L440.
-- **1.2 Tags:**
-  - Link to lm-sensors GitHub issue #510 (the user report).
-  - Link to the patch on lore.
-  - Reviewed-by and Signed-off-by from Ilpo Järvinen, the pdx86
-    maintainer.
-  - No Fixes:, Cc: stable, Reported-by: or Tested-by: tags. The author
-    tested it on real hardware, as the body says.
-- **1.3 Body:**
-  - **Symptom:** `/proc/acpi/ibm/fan` shows "status: disabled, speed:
-    0", and hwmon `fan1_input` reads 0 under any load.
-  - **Cause:** the EC uses the non-standard 0x93/0x95 register layout.
-    The legacy registers 0x2F and 0x84/0x85 always read 0.
-  - **Testing:** done on an L440 with BIOS J4ET93WW and EC J4HT30WW.
-    Afterwards the fan reads about 1900 RPM at idle and 2900 RPM under
-    load.
-- **1.4 Hidden fix?** Not hidden. It is openly a hardware quirk that
-  fixes wrong reporting.
+**Step 1.1, subject.** Record: subsystem is `platform/x86/tuxedo`
+(TUXEDO NB04 virtual HID LampArray driver). The verb is "Set", for
+setting `buf[0]` to the report ID on a successful HID raw request.
 
-## Phase 2: Diff
+**Step 1.2, tags.** Record:
+- Reviewed-by: Werner Sembach, who wrote the driver.
+- Reviewed-by and Signed-off-by: Ilpo Järvinen, the platform/x86
+  maintainer.
+- Signed-off-by: Aaron Erhardt, the author and now the TUXEDO maintainer
+  (f179daadefce0).
+- Link: patch.msgid.link/20261007080202.81694-3, which is patch 3 of the
+  series.
+- There is no Fixes:, Reported-by:, or Cc: stable tag.
 
-- **2.1** One file, +1 line, in `fan_quirk_table[]` (`__initconst`).
-- **2.2**
-  - **Before:** on J4 BIOS machines, `fan_init()` picks
-    `TPACPI_FAN_RD_TPEC` and reads 0x2F and 0x84/0x85, which return 0.
-  - **After:** `TPACPI_FAN_NS` is set, so `fan_with_ns_addr = 1`,
-    `fan_ctrl_status_undef = 1`, and the access mode is
-    `TPACPI_FAN_RD_TPEC_NS`. The speed comes from register 0x95 as
-    `FAN_RPM_CAL_CONST / lo`.
-- **2.3** Category (h): a hardware quirk table entry.
-- **2.4** Obviously correct. It reuses a mode that about 10 other models
-  already use. It only affects machines whose BIOS ID starts with "J4".
+**Step 1.3, body.** Record: the author says the change is "not strictly
+necessary due to the synchronous handling", but that it follows the HID
+spec better and "avoids problems with userspace tools expecting a report
+ID". The v4 cover letter adds that new userspace tooling and a WIP
+generic LampArray driver "uncover[ed] some problems". The author
+describes the symptom (userspace tools get the wrong report ID) but not
+the mechanism.
+
+**Step 1.4, hidden fix?** Record: yes. Phase 2 shows that the "not
+strictly necessary" framing is wrong for the hidraw path.
+
+## Phase 2: Diff analysis
+
+**Step 2.1.** Record: one file, about +22/−9 lines, in one function,
+`tux_ll_raw_request()`. It is a surgical change.
+
+**Step 2.2.** Record: every `return handle_X(...)` becomes `ret =
+handle_X(...); break;`, and the function ends with `if (ret > 0) buf[0]
+= reportnum; return ret;`. Every path that returned early with -EINVAL
+still does. If no report ID matches, the function still returns -EINVAL.
+The only behavioral change is that `buf[0]` is written on success.
+
+**Step 2.3, bug mechanism.** Record: category is uninitialized data plus
+a broken documented ABI. I checked `hidraw_get_report()`
+(drivers/hid/hidraw.c:227-250) in this tree:
+- It allocates the buffer with `kmalloc(count)`, which does not zero it.
+- It reads the report number into a local variable only, so `buf[0]` is
+  never filled.
+- It calls `__hid_hw_raw_request()`, which goes straight to
+  `tux_ll_raw_request()`.
+- It then does `copy_to_user(buffer, buf, len)`.
+
+The two GET handlers, `handle_lamp_array_attributes_report` and
+`handle_lamp_attributes_response_report`, fill every field of their
+`__packed` structs except `report_id`, which is declared `const u8` and
+never written. So HIDIOCGFEATURE returns:
+- one byte of uninitialized kernel heap in byte 0 (a 1-byte infoleak,
+  the kind KMSAN reports as kernel-infoleak), and
+- the wrong report ID, where 0x01 or 0x03 was expected.
+
+`Documentation/hid/hidraw.rst:127` says "The returned report buffer will
+contain the report number in the first byte". `usbhid_get_raw_report()`
+honors that with `buf[0] = report_number`.
+
+**Step 2.4, fix quality.** Record: obviously correct. Every handler
+returns either `sizeof(*rep)` (>0) or a negative errno, so the `ret > 0`
+check is exact. On SET requests `buf[0]` already holds `reportnum`,
+because hidraw takes the report number from `buf[0]`, so the write
+changes nothing there. No locking or API change is involved. Regression
+risk is close to nil.
 
 ## Phase 3: Git history
 
-- **3.1** The table context comes from 8d840dad456f8 (the Edge E330
-  quirk, in 7.3). The `TPACPI_FAN_NS` mechanism is long-standing and
-  present in this tree.
-- **3.2** No Fixes: tag. The problem is missing hardware support, not a
-  regression.
-- **3.3** Upstream there is a later revert, 8667bd30fd033, of the X9-14
-  Gen 1 entry. That entry was never in 7.3.y. Its line appears in the
-  upstream patch context, which is why the patch needs fuzz here. No
-  follow-up fix or revert of the L440 entry exists in origin/master.
-- **3.4** The author is a first-time contributor. The patch was reviewed
-  and applied by the subsystem maintainer.
-- **3.5** No dependencies. The patch is standalone.
+**Step 3.1, blame.** Record: all 49 lines of `tux_ll_raw_request` come
+from cfd84b3f419bf, "Add virtual LampArray for TUXEDO NB04 devices",
+which is in v6.16 (`platform-drivers-x86-v6.16-1~36`). That code is in
+this tree.
+
+**Step 3.2, Fixes: tag.** Record: none on this patch. The bug dates to
+cfd84b3f419bf, which is present here.
+
+**Step 3.3, file history.** Record: the local tree carries only three
+tuxedo commits: cfd84b3f419bf, 9f080c9f2099b, and 8c3b84ec05456. The
+last is the stable backport of patch 5/6 from this same series.
+Mainline's series is 7a267229b0bc1 (drvdata), b6bdd22c3b92a (this
+patch), ef6ff9aebf5b8 (intensity), 5c9c54dfa28c9 (LED map), and
+bb47fafd94656 (docs).
+
+**Step 3.4, author.** Record: Aaron Erhardt works at TUXEDO, and the
+series makes him a maintainer of TUXEDO DRIVERS.
+
+**Step 3.5, dependencies.** Record: `git apply --check` of the upstream
+patch against v7.3.6 succeeds without 7a267229b0bc1. The patch is
+standalone.
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig -a` finds v1 and v2 (both 2026-09-14). The applied
-  version is v2, which only adds the L540 note. The v2 notes say the RPM
-  constant was not checked against a tachometer, and that manual fan
-  control was left out on purpose.
-- **4.2** Ilpo applied it (b4-ty, 2026-09-18). There were no objections
-  or NAKs.
-- **4.3** The report is lm-sensors GitHub issue #510. I did not fetch
-  it.
-- **4.4** It is a single patch, not part of a series.
-- **4.5** The sibling E330 quirk (8d840dad456f8) shipped in stable
-  6.18.61 and 6.12.117, per `~/stable-queue/releases`.
+**Step 4.1.** Record: `b4 dig` matched v4 2/6 (20260928085448.9024-3),
+and the series history shows v1, v2, v4, then the applied v5 (the
+2026-10-07 Link). The changelog was v2 (single thread), v3 (better
+commit messages), v4 (Fixes tag added on 4/6). Nobody objected to or
+NAKed this patch. The only review discussion in the thread was Ilpo's
+note on Fixes-tag formatting and carrying review tags for patch 4/6.
 
-## Phase 5: Code semantics
+**Step 4.2.** Record: the patch went to Hans de Goede, Ilpo Järvinen,
+and platform-driver-x86@. Ilpo applied it with his Reviewed-by.
 
-- **5.1–5.3** Only data changes. The table is used by
-  `tpacpi_check_quirks()` in `fan_init()`. The NS mode changes
-  `fan_get_status()`, `fan_get_speed()` and `fan2_get_speed()`. In NS
-  mode, `fan2_get_speed()` returns -EIO unless bit 2 of 0x96 is set.
-- **5.4** Runs once at module init on J4 BIOS ThinkPads. The fixed
-  readings are used by hwmon and `/proc/acpi/ibm/fan`, which tools like
-  lm-sensors and fan daemons read.
-- **5.5** It follows the same pattern as the E330/H3 entry and the other
-  NS entries.
+**Step 4.3.** Record: there is no separate bug report. The cover letter
+says userspace tooling exposed the problems.
 
-## Phase 6: This tree
+**Step 4.4.** Record: this is part of a 6-patch series. Only the LED-map
+patch had Cc: stable, and it is already in this tree. This patch does
+not depend on the others.
 
-- **6.1** The tree is v7.3.6. The file, `fan_quirk_table`, and all of
-  the `TPACPI_FAN_NS` code are present. Register offsets 0x93/0x95 are
-  confirmed at lines 7917–7919.
-- **6.2** `git apply --check` fails only because the X9-14 context line
-  is missing here. `patch --dry-run` applies it with fuzz 2, and `git
-  apply -C1` succeeds. The new line lands right after the E330 entry. It
-  is a trivial context fixup.
-- **6.3** No other fix for the L440 exists in this tree.
+**Step 4.5.** Record: a lore search returned only stable release-
+announcement hits I couldn't confirm, and a second query timed out.
+Stable-list discussion is UNVERIFIED.
+
+## Phase 5: Semantic analysis
+
+**Step 5.1.** Record: `tux_ll_raw_request()` is the only function
+changed.
+
+**Step 5.2.** Record: it is called only through
+`hid_ll_driver.raw_request` (`__hid_hw_raw_request`). In practice that
+means hidraw's HIDIOCGFEATURE and HIDIOCSFEATURE.
+
+**Step 5.3.** Record: it calls the six `handle_lamp_*` handlers and
+nothing else.
+
+**Step 5.4.** Record: the call chain is `ioctl(HIDIOCGFEATURE)` →
+`hidraw_get_report` → `__hid_hw_raw_request` → `tux_ll_raw_request` →
+`copy_to_user`. Any process that can open `/dev/hidraw*` can trigger it:
+root by default, or users granted uaccess by RGB-tool udev rules.
+
+**Step 5.5.** Record: usbhid and i2c-hid already write the report ID
+into byte 0. This driver was the outlier.
+
+## Phase 6: Local tree
+
+**Step 6.1.** Record: this tree is v7.3.6, and the code that leaves
+`buf[0]` unset is present at wmi_ab.c:766-814.
+
+**Step 6.2.** Record: the patch applies cleanly (verified).
+
+**Step 6.3.** Record: no other fix for this is in the tree.
 
 ## Phase 7: Subsystem
 
-- **7.1** `thinkpad_acpi`, a platform driver. Peripheral, but widely
-  used on ThinkPads.
-- **7.2** Active subsystem, with frequent quirk additions.
+**Step 7.1.** Record: platform/x86 driver for TUXEDO Sirius 16 (NB04)
+laptops. Criticality is PERIPHERAL.
+
+**Step 7.2.** Record: the driver is young, about three releases old, and
+only now getting fixes from its vendor.
 
 ## Phase 8: Impact and risk
 
-- **8.1** Only L440/L540 owners (BIOS prefix J4).
-- **8.2** Happens on every boot on those machines: the fan always
-  reports 0 RPM and "disabled".
-- **8.3** Wrong monitoring data. Fan daemons and monitoring tools see a
-  dead fan. Severity is MEDIUM.
-- **8.4** Benefit is moderate for the affected users. Risk is very low:
-  one table entry, a mode already proven on other models, and no effect
-  on other machines unless some other model also had a J4 BIOS prefix. I
-  know of none, and the commit says the L540 uses the same J4 BIOS and
-  EC firmware.
+- **Who is affected (8.1):** owners of TUXEDO NB04 laptops who use
+  userspace lighting tools through hidraw.
+- **Trigger (8.2):** every GET_FEATURE request. It is deterministic, not
+  a race.
+- **Failure mode (8.3):** userspace gets a wrong or garbage report ID
+  and tools that check it reject the report, which is a functional bug.
+  On top of that, one uninitialized heap byte leaks to a privileged or
+  uaccess user. Severity is MEDIUM, as a functional break of the
+  documented ABI plus a minor infoleak.
+- **Benefit/risk (8.4):** benefit is moderate, risk is very low
+  (mechanical, about 20 lines, one driver).
 
 ## Phase 9: Synthesis
 
-- **For:**
-  - Fits the hardware quirk exception exactly.
-  - One line, reviewed by the maintainer, tested on hardware.
-  - The E330 sibling quirk was taken into older stable trees.
-  - No follow-up fixes or reverts upstream.
-- **Against:** it needs a small context fuzz, and the bug is wrong
-  reporting, not a crash.
-- **Stable rules checklist:**
-  1. Obviously correct and tested: PASS
-  2. Fixes a real user-visible bug: PASS
-  3. Important issue: PASS under the quirk exception
-  4. Small and contained: PASS (+1 line)
-  5. No new features or APIs: PASS
-  6. Applies to this tree: PASS with fuzz
-- **Exception category:** hardware quirk.
+**For backporting:**
+- It fixes a real violation of the documented hidraw ABI, and the
+  vendor's own tooling ran into it.
+- It closes a 1-byte uninitialized-memory copy to userspace.
+- The change is tiny and obviously correct.
+- Two people reviewed it, including the maintainer who applied it.
+- It applies cleanly to v7.3.6.
+- The buggy code (v6.16) is in this tree, and a sibling fix from the
+  same series already went into 7.3.y.
+
+**Against backporting:**
+- The author called it "not strictly necessary".
+- It is peripheral hardware, and the infoleak is a single byte reachable
+  only by privileged or uaccess users.
+
+**Stable rules checklist:**
+1. Obviously correct: PASS.
+2. Real bug: PASS (ABI violation plus uninitialized byte).
+3. Important: PASS, marginal (infoleak plus broken userspace
+   interaction).
+4. Small: PASS.
+5. No new features: PASS.
+6. Applies: PASS.
+
+**Exception category:** none applies.
 
 ## Verification
-
-- [Phase 1] Read ee9d80d1cc4a7 in origin/master: tags as listed, +1
-  line.
-- [Phase 2] Read `fan_init()`, `fan_get_speed()`, `fan2_get_speed()` and
-  `TPACPI_Q_LNV` in the local tree to confirm what NS mode does.
-- [Phase 3] Blamed the E330 context line to 8d840dad456f8 (in v7.3).
-  Read revert 8667bd30fd033 (X9-14 entry, absent here). Found no L440
-  follow-ups after ee9d80d1cc4a7.
-- [Phase 4] `b4 dig -a`: v1 and v2, v2 applied. Read the v2 notes and
-  Ilpo's applied reply; no objections.
-- [Phase 4] `~/stable-queue/releases`: the E330 quirk is in 6.18.61 and
-  6.12.117.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` fails on
-  context; `patch --dry-run` applies with fuzz 2; `git apply -C1`
-  succeeds.
-- UNVERIFIED: no other ThinkPad uses a J4-prefixed BIOS (based on the
-  commit's claim plus my own knowledge). I did not read lm-sensors issue
-  #510.
+- [Phase 1] Read the commit message. Its tags are two Reviewed-by, Link,
+  and Signed-off-by, with no Fixes: or Reported-by.
+- [Phase 2] Read `hidraw_get_report()` at hidraw.c:191-262. It uses
+  `kmalloc()`, sends a local report number, and does `copy_to_user` of
+  `buf`, so `buf[0]` is never set by the core.
+- [Phase 2] Read the GET handlers at wmi_ab.c:475-577. Every field
+  except the `const report_id` is written, so the leak is exactly byte
+  0.
+- [Phase 2] Read Documentation/hid/hidraw.rst:121-129. The returned
+  buffer must contain the report number in byte 0. Report IDs are
+  0x01-0x06 (wmi_ab.c:24-29).
+- [Phase 2] usbhid's `hid-core.c:892` sets `buf[0] = report_number`,
+  which matches the ABI.
+- [Phase 3] `git blame`: all of `tux_ll_raw_request` comes from
+  cfd84b3f419bf (v6.16). `git describe --contains` gives platform-
+  drivers-x86-v6.16-1~36.
+- [Phase 3] `git log v7.3..origin/master`: the upstream commit is
+  b6bdd22c3b92a. 8c3b84ec05456, the backport of series patch
+  5c9c54dfa28c9, is already in this tree.
+- [Phase 3] `git apply --check` of b6bdd22c3b92a on v7.3.6 succeeds with
+  no prerequisites.
+- [Phase 4] `b4 dig -a` found revisions v1, v2, and v4, and the applied
+  version is v5. `b4 dig -m` saved the thread: no objections to this
+  patch, and the only Cc: stable in the series is on the LED-map patch.
+- [Phase 5] The function is reached only through `.raw_request`, from
+  the hidraw ioctls.
+- UNVERIFIED: whether the stable list has discussed this patch (the lore
+  query timed out).
+- UNVERIFIED: which specific userspace tools broke (the cover letter
+  doesn't name them).
 
 **YES**
 
- drivers/platform/x86/lenovo/thinkpad_acpi.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/platform/x86/tuxedo/nb04/wmi_ab.c | 26 +++++++++++++++++------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-index 1661f070c5718..c7c905e658660 100644
---- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-+++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-@@ -8846,6 +8846,7 @@ static const struct tpacpi_quirk fan_quirk_table[] __initconst = {
- 	TPACPI_Q_LNV3('R', '1', 'D', TPACPI_FAN_NS),	/* 11e Gen5 GL-R */
- 	TPACPI_Q_LNV3('R', '0', 'V', TPACPI_FAN_NS),	/* 11e Gen5 KL-Y */
- 	TPACPI_Q_LNV('H', '3', TPACPI_FAN_NS),		/* Edge E330 */
-+	TPACPI_Q_LNV('J', '4', TPACPI_FAN_NS),		/* L440 / L540 */
- 	TPACPI_Q_LNV3('N', '1', 'O', TPACPI_FAN_NOFAN),	/* X1 Tablet (2nd gen) */
- 	TPACPI_Q_LNV3('R', '0', 'Q', TPACPI_FAN_DECRPM),/* L480 */
- 	TPACPI_Q_LNV('8', 'F', TPACPI_FAN_TPR),		/* ThinkPad x120e */
+diff --git a/drivers/platform/x86/tuxedo/nb04/wmi_ab.c b/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
+index 38a719381fdc5..5ef5d34789e8c 100644
+--- a/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
++++ b/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
+@@ -766,6 +766,8 @@ static int handle_lamp_array_control_report(struct hid_device *hdev __always_unu
+ static int tux_ll_raw_request(struct hid_device *hdev, u8 reportnum, u8 *buf,
+ 			      size_t len, unsigned char rtype, int reqtype)
+ {
++	int ret = -EINVAL;
++
+ 	if (rtype != HID_FEATURE_REPORT)
+ 		return -EINVAL;
+ 
+@@ -775,13 +777,15 @@ static int tux_ll_raw_request(struct hid_device *hdev, u8 reportnum, u8 *buf,
+ 		case LAMP_ARRAY_ATTRIBUTES_REPORT_ID:
+ 			if (len != sizeof(struct lamp_array_attributes_report_t))
+ 				return -EINVAL;
+-			return handle_lamp_array_attributes_report(hdev,
++			ret = handle_lamp_array_attributes_report(hdev,
+ 				(struct lamp_array_attributes_report_t *)buf);
++			break;
+ 		case LAMP_ATTRIBUTES_RESPONSE_REPORT_ID:
+ 			if (len != sizeof(struct lamp_attributes_response_report_t))
+ 				return -EINVAL;
+-			return handle_lamp_attributes_response_report(hdev,
++			ret = handle_lamp_attributes_response_report(hdev,
+ 				(struct lamp_attributes_response_report_t *)buf);
++			break;
+ 		}
+ 		break;
+ 	case HID_REQ_SET_REPORT:
+@@ -789,28 +793,36 @@ static int tux_ll_raw_request(struct hid_device *hdev, u8 reportnum, u8 *buf,
+ 		case LAMP_ATTRIBUTES_REQUEST_REPORT_ID:
+ 			if (len != sizeof(struct lamp_attributes_request_report_t))
+ 				return -EINVAL;
+-			return handle_lamp_attributes_request_report(hdev,
++			ret = handle_lamp_attributes_request_report(hdev,
+ 				(struct lamp_attributes_request_report_t *)buf);
++			break;
+ 		case LAMP_MULTI_UPDATE_REPORT_ID:
+ 			if (len != sizeof(struct lamp_multi_update_report_t))
+ 				return -EINVAL;
+-			return handle_lamp_multi_update_report(hdev,
++			ret = handle_lamp_multi_update_report(hdev,
+ 				(struct lamp_multi_update_report_t *)buf);
++			break;
+ 		case LAMP_RANGE_UPDATE_REPORT_ID:
+ 			if (len != sizeof(struct lamp_range_update_report_t))
+ 				return -EINVAL;
+-			return handle_lamp_range_update_report(hdev,
++			ret = handle_lamp_range_update_report(hdev,
+ 				(struct lamp_range_update_report_t *)buf);
++			break;
+ 		case LAMP_ARRAY_CONTROL_REPORT_ID:
+ 			if (len != sizeof(struct lamp_array_control_report_t))
+ 				return -EINVAL;
+-			return handle_lamp_array_control_report(hdev,
++			ret = handle_lamp_array_control_report(hdev,
+ 				(struct lamp_array_control_report_t *)buf);
++			break;
+ 		}
+ 		break;
+ 	}
+ 
+-	return -EINVAL;
++	/* Set report number on success */
++	if (ret > 0)
++		buf[0] = reportnum;
++
++	return ret;
+ }
+ 
+ static const struct hid_ll_driver tux_ll_driver = {
 -- 
 2.53.0
 
