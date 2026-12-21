@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874471;
-	b=DIKe3bBvAJy72LnKeF8+V5LpL47LuIHwYUbNS58R+IRe4MEN/DTuIj8DarhuIjtVsMQC
-	 VhkQoRuzdOJuSzddoWrV4FkQGhE3i7A9eIk9FVG2VY9VCFpz5avVYnV8LyEwFbZTxozkX
-	 I1rHbsQFL/kKzP3OGWm9uGk3ccErQyG9uI7ha7zLDzb8dC+CxFjSaCmbTZ84dOPdu9ZlX
-	 C43ZxALL6cBh8W17LiCilLNJ2WlMFlPL6xPeedosueHuyB+/Io71USZ2O/UDTcadn2X+O
-	 ExRv5rMo4pYJJPnEdQPFRoEUoyo0o/D+1EA1XxrVZSZOt2n9IpAU2Q4uZvQvBBYXBhw==
+	t=1797874527;
+	b=y69JqBeD+C1W5BJC02OPweUq1SQ3QkAgwgUCV1PSP9Y9ylh41JDOavhZ7rpcN55fFX7O
+	 AJs4OnZgrwLQ0vjypV2K9JKJvUiZlk3rclrNj8mRmobtC2Cso1ueVqppdFXD7rnF54LGz
+	 Z2aVFEyD6ia+k0htRb+2OqN2ofsxIUfBLgfCg6vX27gx02lKLaw0hkrzJWgGmrqeZG35T
+	 i0tJUNTZ5UHp0rWE9bODdEaCaFpjtYlhMNMc7HR8+q9nY4Opk2NtOZwiiKQUikR2m3geQ
+	 tX4kck/MYXNM+TzA6D3jLo9RiuqfN0MhrKe9zDDoNvyKTeUD130NVffj8dFXEDtSluA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874527;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=2XeikNYnCsZxEu3P8Rz6B/uER02lek99dm6Z9D5rNV0=;
-	b=bScML7leQGHDlcyKeDANPo9uYQWuohpfv4zcCR3M8LJTIHsTQtB33II3TPpCDLsWFU6N
-	 9HtK76zgRlG/vAR/PmgnqDJJdzN6uWIirmnD1Ic5HtOt6NSWucSGniB9WDj0aPkKK0n7U
-	 upj/7Ror8SbijZTkSxxi5Gj2gSjHX9TFVUBX1zuGW8VWP3ddhM0y/IAImsUtntAkjkyZU
-	 Zsl+NA5X5FcK59tMh6Rtp8EYTNOVy9OsfzB48imtvBqI4yZ3B9uY3zpL99szXCDvMWlXw
-	 x1F4+M+ttU7mRgSV4k33TQtytapeIZthyoKcLJ3Y2R3rcb96IIic1Gxoylxan9hUA9g==
+	bh=LbrA4qc9Qvj4xYCur5W01DpciMNHirQBdAPJvbZdX2I=;
+	b=mdQMEaRTl+P0BXbYZVQ9AWQpRKAydZliIxeSYhigsqjPn8cs/sLwWgObx8e+QdJynGAs
+	 yTFqm12p7vLj2zCA4wnY7ykFcTjv0bjsUi8TEuj0MgCiZCK7+OcjrhV+r1V98BICaHXUa
+	 ZE8Gv4HPzKLQS7QElOytvFn+s4zh0newrwSmgFAZQ37CwKI2KID4Xoj3S7guCUDL6pCHD
+	 aY4ihVwWg5Vo4BHic+tYx6723a9+K3e3MoX+oV5xjG8pTgqxl1iLhQ8lH5HOh6RwAZJc1
+	 DdSCp+iqSiIZd6EQ4+egzZUiFBJM84ESvlzD9ANh2AbrOLIJ+vdgN+lAa2GoJLlpNMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+M6cIQ1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNXa9gkP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C83160A8D0E;
-	Mon, 21 Dec 2026 17:34:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5C5607F8D1;
+	Mon, 21 Dec 2026 17:35:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+M6cIQ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 244441F000DC;
-	Mon, 21 Dec 2026 17:34:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNXa9gkP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 799561F000DD;
+	Mon, 21 Dec 2026 17:35:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874471;
-	bh=2XeikNYnCsZxEu3P8Rz6B/uER02lek99dm6Z9D5rNV0=;
+	s=k20260515; t=1797874526;
+	bh=LbrA4qc9Qvj4xYCur5W01DpciMNHirQBdAPJvbZdX2I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F+M6cIQ19q73hkPhGxG452QhWrGh3atn3r3hOBsGj7fpZx6kKvADDNXNw1Aqg7dUj
-	 ykktgyJFxprIJvcJLI6hfyrFvrcTZ13hckJfDRi5dHIYV26uZ1JtbR81RBrjijsY83
-	 GzD2kBZg8JiT9lLvSk6yIt9qp6BJZFw2wxPKLFc4IZEmybHTYUI/HCIznQal+WHY/+
-	 ieqNzEC+kkEsBOkolFzockdsi7XWm7J1CvmQBykYOC2mAFTNpeLA3vxiX8PWrGlYkT
-	 ADuHN+45we0Nzku2BqFaK3U/2WhgcX1bk137PjJMuuxZFS1B0LxfDN3cnb/cS/OhqO
-	 W863jXrk94Ehg==
+	b=LNXa9gkPniV33lypaROnCVV1IOMpd/5fpitPjyiko7HiWp0iFJcuFJ6ADScYVrM/w
+	 zfIJ/QBvFcXHLJYWTPmgZv0wlphQiBR+mMoOQ7vU/5OaK+W/hDZlPKxPkbmKwpB42x
+	 F8BVNWSATR//8tSDDfRSTkamIkqbsRHNfkjZlfu0z1S7IWW71Mu0NYau4lCSQ0RDGu
+	 wc1Ocwcy9z3DPF9Bvv2l6K7warR4rb56Ri7vwFzM+gwQZ7qtsu8D2ECDqPZBrv8ELV
+	 VWq1STLTlXZOYyljGw3jJ87jS/Tea6+c5NhxlEfUzzY+ziY8j/2a+perul6p3IT9lH
+	 EEawHg6Mf/IwA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Marco Giunta <marco_giunta@outlook.it>,
+Cc: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: ideapad-laptop: Map Smart Connect hotkey to KEY_LINK_PHONE
-Date: Mon, 21 Dec 2026 11:59:59 -0500
-Message-ID: <20261221171316.1184659-684-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86/amd/pmc: Add PMC driver support for AMD 1Ah Family DCh SoC
+Date: Mon, 21 Dec 2026 12:00:33 -0500
+Message-ID: <20261221171316.1184659-718-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,25 +72,18 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Marco Giunta <marco_giunta@outlook.it>
+From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 
-[ Upstream commit ccc8c8481c1fce1ec092a91883f3a7604f70fc06 ]
+[ Upstream commit 3d9d391f42ec3cd32e23b02c4b2443d7c3b3e9b8 ]
 
-On certain 2025 Lenovo laptops, such as the Yoga Pro 7 14ASP10 and Legion
-Pro 7 16AFR10H, the F11 key includes a symbol showing a laptop, a tablet
-and a smartphone. According to the user manual, the key starts the Lenovo
-Smart Connect app, which connects the laptop to phones and tablets.
+Add the PCI root complex device ID (0x1b20) for AMD Family 1Ah model DCh
+to the PMC driver. This new model shares the same PMC configuration as
+the existing Family 1Ah model 80h, so reuse amd_1ah_m80_cpu_info for the
+device data.
 
-These laptops send WMI hotkey event 0x48 (scancode 0x148) when the key
-is pressed, which is currently reported as KEY_UNKNOWN. Map it to
-KEY_LINK_PHONE as the closest match, as thinkpad_acpi does for the
-Microsoft Phone Link and Intel Unison keys, see
-commit 7ba618e893a4 ("platform/x86: thinkpad_acpi: Add support for new
-phone link hotkey") and commit b511bbfe4242 ("platform/x86: thinkpad_acpi:
-handle HKEY 0x1402 event").
-
-Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
-Link: https://patch.msgid.link/SN6PR19MB2303EBD5288E51BA50D904EFFCB92@SN6PR19MB2303.namprd19.prod.outlook.com
+Signed-off-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Link: https://patch.msgid.link/20260929155317.1710272-1-Shyam-sundar.S-k@amd.com
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -97,213 +91,193 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-# ccc8c8481c1fc: ideapad-laptop, map the Smart Connect hotkey to
-KEY_LINK_PHONE (local tree v7.3.6)
+## Analysis: platform/x86/amd/pmc: Add PMC driver support for AMD 1Ah
+Family DCh SoC
 
-My verdict is YES. This adds a hotkey keymap entry for existing
-hardware, the same kind of change as a device-ID or quirk addition. It
-is one table line in a driver this tree already has. The patch doesn't
-apply cleanly but goes in with fuzz 1, and ideapad keymap additions have
-gone to stable at least eight times before.
+**Recommendation: YES for 7.3.6.** This is a two-line PCI device-ID
+addition to a driver that already exists here. It reuses a config struct
+that is also already here and applies cleanly. Without it, the PMC
+driver refuses to probe on Family 1Ah model DCh systems, so s2idle can't
+reach S0i3 on that hardware.
 
-## Phase 1: Commit message
+### Phase 1: Commit message
+- **1.1 Record:** Subsystem `platform/x86/amd/pmc`. Verb is "Add". It
+  adds PCI root-complex ID 0x1b20 (Fam 1Ah model DCh) and maps it to the
+  existing `amd_1ah_m80_cpu_info`.
+- **1.2 Record:** Author is Shyam Sundar S K (AMD, maintainer of the AMD
+  PMC driver).
+  - Reviewed-by: Mario Limonciello (AMD) and Ilpo Järvinen (pdx86
+    maintainer).
+  - Link: patch.msgid.link/20260929155317.1710272-1-Shyam-
+    sundar.S-k@amd.com.
+  - No Reported-by, Fixes, Cc: stable or Tested-by.
+- **1.3 Record:** No bug text. DCh "shares the same PMC configuration
+  as" M80h.
+- **1.4 Record:** It isn't a hidden bug fix. It belongs to the device-ID
+  exception class.
 
-**1.1 Subject.** Record: subsystem `platform/x86: ideapad-laptop`; verb
-"Map"; intent: report WMI hotkey 0x48 as KEY_LINK_PHONE instead of
-KEY_UNKNOWN.
+### Phase 2: Diff
+- **2.1 Record:** Two lines added: one `PCI_DEVICE_DATA` entry in
+  `pmc_pci_ids[]` in pmc.c, and one `#define` in pmc.h. Single driver,
+  surgical.
+- **2.2 Record:** Before the change, `amd_pmc_set_cpu_info()` gets NULL
+  from `pci_match_id()` for root device 0x1b20 and returns `-ENODEV`, so
+  `amd_pmc_probe()` fails. After it, the device matches and gets
+  `amd_1ah_m80_cpu_info`.
+- **2.3 Record:** Category (h), a hardware device-ID addition.
+- **2.4 Record:** Obviously correct. Matching is on the full root device
+  ID, so no existing platform's behaviour changes.
 
-**1.2 Tags.** Record:
-- Signed-off-by: Marco Giunta, the author.
-- Link: patch.msgid.link/SN6PR19MB2303…
-- Reviewed-by and Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
-- No Fixes:, Reported-by:, Tested-by: or Cc: stable.
+### Phase 3: Git history
+- **3.1 Record:** Blame shows the table entries come from c3a2521bcc8e49
+  (M20H/M60H) and 043af31c8d303 (M80H, v7.2 merge window). Both are in
+  this tree.
+- **3.2 Record:** No Fixes: tag, so there is nothing to follow.
+- **3.3 Record:** The upstream commit is 3d9d391f42ec3, merged for v7.4.
+  It is a standalone single patch.
+  - Related backports already here: a2b02a7870a04 (drops `scratch_reg`
+    from M80 info), d7d78fc750c15 and 6565df5ee31b8.
+  - Mainline 5013243b80341 (only create the idlemask debugfs file if
+    `scratch_reg` exists) is not here, but isn't needed.
+    `amd_pmc_idlemask_read()` in this tree already returns `-EINVAL`
+    when `scratch_reg` is 0 (pmc.c:488).
+- **3.4 Record:** The author is the AMD PMC/PMF maintainer and wrote the
+  M20H/M60H/M80H entries too.
+- **3.5 Record:** No dependencies. `amd_1ah_m80_cpu_info` exists here
+  (pmc.c:181).
 
-**1.3 Body.** Record: on 2025 Lenovo laptops (Yoga Pro 7 14ASP10, Legion
-Pro 7 16AFR10H), the F11 "Smart Connect" key sends WMI event 0x48
-(scancode 0x148). The kernel reports it as KEY_UNKNOWN, so the key does
-nothing useful. The commit maps it to KEY_LINK_PHONE, as thinkpad_acpi
-already does for its phone-link keys.
+### Phase 4: Mailing list
+- **4.1 Record:** `b4 dig -a` finds only v1 (2026-09-29). The thread has
+  Mario's Reviewed-by and Ilpo's "applied to review-ilpo-next"
+  (2026-10-12). No objections and no stable nomination.
+- **4.2 Record:** pdx86 maintainer Ilpo reviewed and applied it.
+- **4.3 Record:** No bug report exists; this is hardware enablement.
+- **4.4 Record:** A lore search on the subject returns the patch, the
+  review, the apply notice and the v7.4-1 pdx86 pull. The other two hits
+  are unrelated.
+- **4.5 Record:** No stable discussion found.
 
-**1.4 Hidden bug fix?** Record: not a hidden memory-safety fix. It is a
-hardware-enablement fix: a key on shipping hardware does not work, and
-adding a keymap entry fixes it.
+### Phase 5: Code semantics
+- **5.1 Record:** Only the data table changes. The consumer is
+  `amd_pmc_set_cpu_info()`.
+- **5.2 Record:** It is called only from `amd_pmc_probe()`. That runs
+  when the platform driver binds to an AMDI0005–AMDI000C ACPI device;
+  the root is fetched with `pci_get_domain_bus_and_slot(0,0,0)`.
+- **5.3 Record:** On success, probe:
+  - maps the PMC registers through SMN; `amd_smn_init` finds roots
+    generically with `pci_get_class(PCI_CLASS_BRIDGE_HOST)`, so no ID
+    list is needed there;
+  - registers the LPS0 s2idle handler;
+  - sends the OS hint (`MSG_OS_HINT_RN`) using M80H's SMU mailbox
+    registers.
+- **5.4 Record:** It is reached at boot on that hardware and on every
+  s2idle cycle afterwards.
+- **5.5 Record:** `amd_is_stb_supported()` has no M80H case and so
+  returns false for DCh, which is the same as M80H. Nothing else
+  switches on the M80H ID inside pmc/.
 
-## Phase 2: Diff
+### Phase 6: Local tree (v7.3.6)
+- **6.1 Record:** The driver, the M80H entry and `amd_1ah_m80_cpu_info`
+  are all present.
+- **6.2 Record:** `git apply --check` succeeds; the pmc.c hunk applies
+  at a 1-line offset.
+- **6.3 Record:** Nothing in this tree covers 0x1b20.
 
-**2.1 Inventory.** Record: one file, +2/-0 (a comment and a `KE_KEY`
-entry in the static `ideapad_keymap[]` table). No function logic
-changes. Single-file, surgical.
+### Phase 7: Subsystem
+- **7.1 Record:** AMD laptop/desktop power management. Peripheral to
+  IMPORTANT, since it controls whether s2idle reaches S0i3 on AMD client
+  platforms.
+- **7.2 Record:** Actively maintained, with several fixes already
+  backported to 7.3.y.
 
-**2.2 Flow.** Record: `ideapad_wmi_notify()` →
-`ideapad_input_report(priv, value | IDEAPAD_WMI_KEY)` →
-`sparse_keymap_report_event()`. Before the patch, 0x148 has no table
-entry and is reported as KEY_UNKNOWN. After it, 0x148 is reported as
-KEY_LINK_PHONE.
+### Phase 8: Impact and risk
+- **8.1 Record:** Only affects systems with root complex 0x1b20 (Fam 1Ah
+  model DCh).
+- **8.2 Record:** Every boot and every suspend on that hardware.
+- **8.3 Record:** Without the ID, probe fails with `-ENODEV` and no LPS0
+  handler is registered. Suspend-to-idle then never reaches S0i3, which
+  means high power draw in suspend on new AMD laptops. Severity is
+  MEDIUM-HIGH (functional hardware support).
+- **8.4 Record:** Benefit is high for owners of that hardware. Risk is
+  very low: two lines, and other platforms can't match the new ID.
 
-**2.3 Mechanism.** Record: category (h), a hardware workaround. It is a
-keymap-table addition, the same class as a device-ID or quirk entry.
+### Phase 9: Synthesis
+- **9.1 Evidence for:** the device-ID exception applies, the patch is
+  trivial, it was reviewed by the maintainer and by AMD, and the config
+  it reuses already exists here. **Evidence against:** none. **Open
+  questions:** none of substance.
+- **9.2 Checklist:**
+  1. Correct: PASS.
+  2. Real issue: PASS, the driver doesn't bind on DCh.
+  3. Importance: PASS under the device-ID exception.
+  4. Small: PASS, 2 lines.
+  5. No new feature or API: PASS (exception class).
+  6. Applies to this tree: PASS.
+- **9.3 Record:** New device ID for an existing driver.
+- **9.4 Decision:** YES.
 
-**2.4 Quality.** Record: obviously correct. KEY_LINK_PHONE (0x1bf)
-exists in uapi, and no other entry uses 0x48, so nothing conflicts. The
-only behaviour change is on machines that already send 0x48, which today
-get KEY_UNKNOWN. Regression risk is essentially zero.
-
-## Phase 3: Git history
-
-**3.1 Blame.** Record: the neighbouring WMI keymap entries come from
-02c6e43397c39e, 36e66be874a7ea, f492f5f3e4e540, f32e02417614d3 and
-cbf3dc32609b97. The keymap infrastructure has been in the tree for many
-releases.
-
-**3.2 Fixes:.** Record: no Fixes: tag, which is expected for a keymap
-addition.
-
-**3.3 File history.** Record: upstream, the commit sits between
-995b085f0e287 (adds the 0x46 Mode key) and 97fa641b21c0b. 995b085f0e287
-is not in v7.3.6, and its added line is in this patch's trailing
-context. That is the only interaction. There is no functional
-dependency.
-
-**3.4 Author.** Record: occasional contributor (one other platform
-commit, 6f5f85d10e937). The pdx86 maintainer reviewed and applied it.
-
-**3.5 Prerequisites.** Record: only KEY_LINK_PHONE (1bebc7869c99d),
-which is in this tree. The commit stands alone.
-
-## Phase 4: Mailing list
-
-**4.1 Discussion.** Record: `b4 dig -a` found a single v1 (2026-09-16)
-and no other revisions. The thread has two messages: the patch and
-Ilpo's "applied to review-ilpo-next" reply. No objections, no stable
-discussion.
-
-**4.2 Reviewers.** Record: Ilpo Järvinen, the subsystem maintainer.
-
-**4.3 Bug report.** Record: none linked. The motivation is the author's
-own hardware and the user manual.
-
-**4.4 Series.** Record: standalone single patch.
-
-**4.5 Stable history.** Record: in ~/stable-queue, the only ideapad-
-laptop patch in 7.3.6 is an unrelated one (evaluate-acpi-methods).
-Earlier stable releases did take ideapad keymap additions: 6.1.4,
-6.1.50, 6.1.142, 6.4.13, 6.6.95, 6.11.11, 6.12.31 and 6.14.9.
-
-## Phase 5: Code semantics
-
-**5.1 Functions.** Record: none modified; only the data table changes.
-
-**5.2 Callers.** Record: the table is consumed by `ideapad_input_init()`
-through sparse_keymap. Lookups happen from the WMI fn-key notify path.
-
-**5.3 Callees.** Record: `sparse_keymap_report_event()` turns the
-scancode into an input event.
-
-**5.4 Reachability.** Record: reached when the user presses the physical
-key. No security relevance.
-
-**5.5 Similar patterns.** Record: thinkpad_acpi maps 0x1320 and 0x1402
-to KEY_LINK_PHONE (thinkpad_acpi.c:3289-3290). Both of the thinkpad
-commits the message cites (7ba618e893a4, b511bbfe4242) are in the tree.
-
-## Phase 6: Local tree
-
-**6.1 Code present?** Record: yes. `drivers/platform/x86/lenovo/ideapad-
-laptop.c` has `ideapad_keymap[]` with the WMI entries, and the 0x48 slot
-is unmapped.
-
-**6.2 Apply.** Record: `git apply --check` fails because the 0x46
-context line is missing. `patch -p1 --dry-run` succeeds with fuzz 1
-(offset 4), and `git apply -C2` succeeds. The resolution is trivial:
-drop the context line.
-
-**6.3 Related fixes.** Record: none already present.
-
-## Phase 7: Subsystem
-
-**7.1** Record: platform/x86 vendor driver; PERIPHERAL, but covering a
-large population of Lenovo consumer laptops.
-
-**7.2** Record: actively maintained, with regular keymap additions as
-new models ship.
-
-## Phase 8: Impact and risk
-
-**8.1** Record: owners of 2025 Lenovo Yoga/Legion models whose firmware
-sends 0x48.
-
-**8.2** Record: triggered every time the key is pressed.
-
-**8.3** Record: the key emits KEY_UNKNOWN and is unusable. Userspace can
-remap only through hwdb, by scancode. Severity is LOW-MEDIUM, a
-functional hardware issue.
-
-**8.4** Record: small benefit (a working key on current hardware)
-against near-zero risk (one table entry). The trade-off is favourable.
-
-## Phase 9: Synthesis
-
-**9.1 Evidence.**
-- For: a hardware keymap addition to an existing driver, two lines,
-  reviewed by the maintainer, with a long record of the same kind of
-  change going to stable.
-- Against: not a crash or security fix, and it needs a fuzzed apply.
-- Unresolved: nothing material.
-
-**9.2 Stable rules.**
-1. Obviously correct and tested: PASS.
-2. Fixes a real issue: PASS (a non-working key on shipping laptops).
-3. Important issue: FAIL on strict severity, but the hardware exception
-   covers it.
-4. Small and contained: PASS (+2 lines).
-5. No new features or APIs: PASS. KEY_LINK_PHONE already exists, so this
-   only maps hardware to an existing code.
-6. Applies to this tree: PASS, with fuzz 1.
-
-**9.3 Exception.** Record: the hardware quirk/keymap category,
-equivalent to a device-ID addition.
-
-## Verification
-- [Phase 1] Read the upstream commit ccc8c8481c1fc on origin/master:
-  tags as listed; first in next-20261016.
-- [Phase 2] Read `ideapad_wmi_notify()`: fn-key events go through
-  `ideapad_input_report()`, then `sparse_keymap_report_event()`. No 0x48
-  entry exists in the local keymap.
-- [Phase 3] git blame on lines 1355-1370 shows a long-standing keymap.
-  `git merge-base --is-ancestor 995b085f0e287 HEAD` returned 1 (not in
-  tree), which explains the context mismatch.
-- [Phase 3] 1bebc7869c99d (KEY_LINK_PHONE), 7ba618e893a4 and
-  b511bbfe4242 are all ancestors of HEAD.
-- [Phase 4] `b4 dig -a` found only v1. The saved thread holds just the
-  maintainer's "applied" reply, with no objections and no stable
-  discussion.
-- [Phase 4] ~/stable-queue: ideapad keymap additions in 6.1.4, 6.1.50,
-  6.1.142, 6.4.13, 6.6.95, 6.11.11, 6.12.31 and 6.14.9.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` failed
-  on context; `patch --dry-run` succeeded with fuzz 1; `git apply -C2
-  --check` succeeded.
-- UNVERIFIED: whether other Lenovo models send 0x48 with a different
-  meaning. If any did, they would get KEY_LINK_PHONE instead of
-  KEY_UNKNOWN, which is harmless.
+### Verification
+- [Phase 1] Read the upstream commit 3d9d391f42ec3 message and tags
+  (`git show`).
+- [Phase 2] Diff is 2 insertions across pmc.c and pmc.h (`git show
+  --stat`).
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] Blame of pmc.c:199-201 shows c3a2521bcc8e49 and
+  043af31c8d303; 043af31c8d303 is contained in platform-
+  drivers-x86-v7.2-1.
+- [Phase 3] `git log v7.3..HEAD -- pmc/` lists 4 backports, including
+  a2b02a7870a04.
+- [Phase 3] `git log v7.3..origin/master` (v7.4-rc5) shows 3d9d391f42ec3
+  and 5013243b80341.
+- [Phase 3] Read `amd_pmc_idlemask_read()`: it guards `!scratch_reg` at
+  pmc.c:488, so 5013243b80341 isn't needed.
+- [Phase 4] `b4 dig -a` shows a single v1. The `-m` mbox has Mario's
+  Reviewed-by and Ilpo's applied notice.
+- [Phase 4] `lei q` on the subject found 6 hits: the patch thread, the
+  v7.4-1 pull, and 2 unrelated messages. None is stable-related.
+- [Phase 5] Read `amd_pmc_set_cpu_info()` and `amd_pmc_probe()`: an
+  unmatched root returns `-ENODEV` before LPS0 registration.
+- [Phase 5] arch/x86/kernel/amd_node.c:227 finds SMN roots by PCI class,
+  so it needs no ID.
+- [Phase 5] `amd_is_stb_supported()` has no M80H case, so DCh behaves
+  the same as M80H.
+- [Phase 5] `git grep` on origin/master shows `1AH_MDCH`/0x1b20 used
+  only in the two lines this patch adds.
+- [Phase 6] `git apply --check` passes on v7.3.6 (1-line offset).
+- UNVERIFIED: real-world DCh hardware behaviour. This relies on AMD's
+  statement that DCh shares M80h's PMC configuration, which Mario
+  Limonciello (AMD) also reviewed.
 
 **YES**
 
- drivers/platform/x86/lenovo/ideapad-laptop.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/platform/x86/amd/pmc/pmc.c | 1 +
+ drivers/platform/x86/amd/pmc/pmc.h | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index 63186d655b34f..affd16a134a58 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -1362,6 +1362,8 @@ static const struct key_entry ideapad_keymap[] = {
- 	{ KE_KEY,	0x44 | IDEAPAD_WMI_KEY, { KEY_PROG1 } },
- 	/* Eye */
- 	{ KE_KEY,	0x45 | IDEAPAD_WMI_KEY, { KEY_PROG3 } },
-+	/* Lenovo Smart Connect */
-+	{ KE_KEY,	0x48 | IDEAPAD_WMI_KEY, { KEY_LINK_PHONE } },
- 	/* Performance toggle also Fn+Q, handled inside ideapad_wmi_notify() */
- 	{ KE_KEY,	0x3d | IDEAPAD_WMI_KEY, { KEY_PROG4 } },
- 	/* Mode, opens a profile chooser; the Fn+Q button cycles the profile */
+diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
+index c2ca56ef3d4ee..07d8e6356cfc8 100644
+--- a/drivers/platform/x86/amd/pmc/pmc.c
++++ b/drivers/platform/x86/amd/pmc/pmc.c
+@@ -199,6 +199,7 @@ static const struct pci_device_id pmc_pci_ids[] = {
+ 	{ PCI_DEVICE_DATA(AMD, 1AH_M20H_ROOT, NULL) },
+ 	{ PCI_DEVICE_DATA(AMD, 1AH_M60H_ROOT, NULL) },
+ 	{ PCI_DEVICE_DATA(AMD, 1AH_M80H_ROOT, &amd_1ah_m80_cpu_info) },
++	{ PCI_DEVICE_DATA(AMD, 1AH_MDCH_ROOT, &amd_1ah_m80_cpu_info) },
+ 	{ }
+ };
+ 
+diff --git a/drivers/platform/x86/amd/pmc/pmc.h b/drivers/platform/x86/amd/pmc/pmc.h
+index 6973a639d7e31..4633abf2cca1c 100644
+--- a/drivers/platform/x86/amd/pmc/pmc.h
++++ b/drivers/platform/x86/amd/pmc/pmc.h
+@@ -194,6 +194,7 @@ void amd_mp2_stb_deinit(struct amd_pmc_dev *dev);
+ #define PCI_DEVICE_ID_AMD_1AH_M20H_ROOT		0x1507
+ #define PCI_DEVICE_ID_AMD_1AH_M60H_ROOT		0x1122
+ #define PCI_DEVICE_ID_AMD_1AH_M80H_ROOT		0x115b
++#define PCI_DEVICE_ID_AMD_1AH_MDCH_ROOT		0x1b20
+ #define PCI_DEVICE_ID_AMD_MP2_STB		0x172c
+ 
+ int amd_stb_s2d_init(struct amd_pmc_dev *dev);
 -- 
 2.53.0
 
