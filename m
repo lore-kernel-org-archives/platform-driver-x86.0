@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873408;
-	b=FMLpWIeeOpeGLI/hyrmPs2NLXtYYYs1jc5rLIBtiakSkHHxrDQG2ngR+Ftl2+nGn4fuM
-	 uTO+Co1bzeNI07aYcAi1LHpiMS64FPlZ0wfBNqBwlWDyzj98Ayr15yteKeLK90dsIFyMv
-	 zy94C8WSa8284ct+vjD/e7Oltvtq/dNS+mm3C6i13txX3RMngy8WVYV4sOUxFHKI0UGp2
-	 MsQClkwnhLH7NKXYo0ssItJS0pHr7WFbK4zEOsAS/VcpKdPWwo9L4boTMsoPAKLsmzQbZ
-	 ew9hrqqDtnFUCmmlnevWNVy6uFzetLnQbRxSILUP4LHK+nG/mz8y3AqXAcTwtXm8LhQ==
+	t=1797873470;
+	b=Uxif1nEoj0AO5ztJou1cS/0i4JusXEHKCLLEOAvo6XBgeGeYPu+flOEqNPVNZ35619go
+	 b+oN6SBwg1+E2nA3ntjEdvaLS8Ua3Q2Ysj7XjF+Rc6uEYN4LYWjvxqHIp/5DneWywpEP2
+	 ixyz0lELRUMVyaOAVLB/e1atHLeTqyeOEcrxQNEehbFgSSI0Bo1hC0k+dbskkk2KrO72f
+	 stsfqB2YsVeD20kyXRU81srf+eYRudQF0Im6N0s4SbdmSR2BOQMZiXJdLPfoxwzm+fxp7
+	 rZRCmHczlzi6y6YE5CcdZS+NLWE9AJZXAlIad1W9hOCYUCzcHvL7d0leAJLmACrg7ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873470;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=zdSIkD4Gv5KDmkNT+gy4s6gPpz4zGp8XZquQefBXz5Q=;
-	b=QxoalnbsPie3GNeTPOOTtZRVoKAOZRu9OIOEB9f/godGsMkAkMrECtq3WSzQEdkJYtui
-	 3R2izJ5c/CI5AiPodmt60ShDXAJqEdZK/e5Qoxn6OQRqp7UKoX5Tl9YHX8+x/v3JVSGKv
-	 EaZL+r9B8i6uFsnFn/Kz+W5E5H/W01M8axh64g5s9GWdSAUxgeVHSGdTXbekuHY3amYNE
-	 KZ4cZZev5chf2TiScDwDOWY7+KOKDsLJMaZDO+HySEVajeTqrUrybNK+ezsbqIcJFuCn4
-	 /hpxi1x52peCLcipu/aWsUI8ARRMCu9/hFREj3Kwl0jSiRI9gpjWYG5N9lPLiprhBtQ==
+	bh=D5U1dfU4h1UX5mG19JcZNZ1QbCM0p4dteOnH2iWmvFs=;
+	b=h1Zq0HApZWlQ/sbGucrp0PFVALpp+ZfMVW0DH5gE/+OHyLOorwVlGEKvkA4s1MEUyFxO
+	 0uehzGj5BU+DYGfKawuEwEYbsfR4RGJRZbTneVRo2ac9dyLr5CdGqG5Xxjahbfe20Dnan
+	 DKZVtYRZVg9+u5MhRYyCXeCqdxK6q1L7qmFFebebP2XWcoI7WHSgjyvDD53tvkT81+lea
+	 k/MK81t4ZjwWM2Ig+jcI6lTdaAptAll0iChzaiT5aPNq1TExKnx0A2B90ts4UmnfliMbR
+	 9k5gZr0wf5VkY0GgeM8VTm1vw2dc8i4ZkUY1PQtln42GPGXN0TadTwa6wW0/nbSBd5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCQngtxn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTAoFvQv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F9C607B8DA;
-	Mon, 21 Dec 2026 17:16:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F88560839CF;
+	Mon, 21 Dec 2026 17:17:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCQngtxn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF53B1F000DE;
-	Mon, 21 Dec 2026 17:16:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTAoFvQv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20FAD1F00AE8;
+	Mon, 21 Dec 2026 17:17:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873407;
-	bh=zdSIkD4Gv5KDmkNT+gy4s6gPpz4zGp8XZquQefBXz5Q=;
+	s=k20260515; t=1797873470;
+	bh=D5U1dfU4h1UX5mG19JcZNZ1QbCM0p4dteOnH2iWmvFs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fCQngtxnbYW5vfPi9PP8qINdAdYo556Hh3ARljP7mED7imS/K18rOuHKm+qv9mgjp
-	 McIGGe1tPz6Xika5L03ljyS3Mhox7jr0K68XjXR9WXHEl3w73k4OuDRgdFUWXAY2uE
-	 /3VlCQ7z/ChkV4u+0MOjRhMi7LxEyYMp/pzDHXlh7Evc5ONG37ONBr64WiETMhk/Mw
-	 A+nLv0JonlJWoQT3yzKydPwc27N1Vc5lU1RzU6muP+rfSHe+lFYYiitpg4JEE9T569
-	 FMB54Va5sa4bXlt1wfZTjd8T8jkKxfoyOrgzBlKvXkzvordMz9fpmthuwmeKUP4/q7
-	 lBnUIBWNjSUcA==
+	b=mTAoFvQvs7whlssB671NBFcpuMU6a6neEfEIkxaycNIADPQNty2c9ZvhB1URhsAfJ
+	 kWLttrNAwgCOIB9IxLPvp9hA5HkJdT3JS1hmkvk0g5WikafDAGPBPIM6WalFFp4VoT
+	 FXd+vOv98v0+dyxwuZ8Cy0s37ifgtj14IEY6e8mFTjqxAHuL9Jahuyzhu0p1SPUW/w
+	 3zGAS5A00rjNNjuHd40OwG2/SOdKLPvNULaFqfowBgipLFxJHAt6jxl361rMvJAfWI
+	 1fz6LwUcf8nr/jEU8WT0BTuXb2cMCLA/ho4mmrlEWH/XFxWrxK9SUbpILDYEk125H3
+	 Ear2oB0ZU42wQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dennis Nilsson <kontakt@dennisnilsson.se>,
+Cc: Marco Scardovi <scardracs@disroot.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jlee@suse.com,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: acer-wmi: Cycle platform profile on mode key 0x4
-Date: Mon, 21 Dec 2026 11:50:28 -0500
-Message-ID: <20261221171316.1184659-113-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for G533QS
+Date: Mon, 21 Dec 2026 11:51:01 -0500
+Message-ID: <20261221171316.1184659-146-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,28 +71,15 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Dennis Nilsson <kontakt@dennisnilsson.se>
+From: Marco Scardovi <scardracs@disroot.org>
 
-[ Upstream commit d92df6048d22799d04c98616cc42f0601c0edcab ]
+[ Upstream commit eb588e8506d0a8736d9176cccdf6b42af3a12c99 ]
 
-On some Nitro models using the Predator Sense v4 interface, such as the
-Nitro AN16-41, the mode key raises WMID_GAMING_TURBO_KEY_EVENT with
-key_num 0x4 instead of 0x5. The driver routes key_num 0x4 to
-acer_toggle_turbo(), which returns immediately on machines without
-ACER_CAP_TURBO_LED because WMID_gaming_get_u64() rejects the missing
-capability, so the key press is silently dropped.
+Add a power limits quirk entry for the ASUS G533QS laptop. The limits
+are extracted from the device's ThrottleGear XML configuration.
 
-Only toggle turbo for key_num 0x4 when the turbo LED capability is
-present, and cycle the platform profile otherwise. Machines with the
-turbo quirk keep their current behaviour, and on every other machine
-key_num 0x4 was previously a no-op.
-
-Tested on an Acer Nitro AN16-41 (BIOS V1.03), where the mode key sends
-the event payload 07 04 01 00 and now cycles the platform profile.
-
-Assisted-by: LLM
-Signed-off-by: Dennis Nilsson <kontakt@dennisnilsson.se>
-Link: https://patch.msgid.link/20261017-acer-nitro-an16-41-v1-1-c2e7a0ee7303@dennisnilsson.se
+Signed-off-by: Marco Scardovi <scardracs@disroot.org>
+Link: https://patch.msgid.link/20261021070948.19916-7-scardracs@disroot.org
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -101,208 +87,245 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-The mode key on Nitro laptops like the AN16-41 does nothing in 7.3.6.
-This 7-line change fixes that and doesn't change any machine with the
-turbo button. It's a hardware workaround that stable takes regularly, so
-it should go in, along with its sibling DMI patch.
+# Should "platform/x86: asus-armoury: add power limits quirk for G533QS"
+go to 7.3.y?
+
+**Answer: yes.** The commit adds one 13-line entry to a lookup table of
+per-laptop power limits; the entry only matches the ASUS G533QS. With
+it, the CPU power-limit settings (`ppt_pl1_spl` and `ppt_pl2_sppt`) work
+on that laptop. Without it, the driver creates those settings in sysfs
+but every read or write fails with `-ENODEV`. It qualifies under
+stable's device-ID/quirk exception. It applies to 7.3.6 with a fuzz of 1
+line.
+
+The local tree is v7.3.6. The upstream commit is `eb588e8506d0a`, found
+in all-next and platform-next.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject:** `platform/x86: acer-wmi`, verb "Cycle". It makes the
-  mode key work when it reports key_num 0x4. **Record:** a hardware key-
-  handling fix.
-- **1.2 Tags:**
-  - No Fixes:, Reported-by:, Tested-by: or Cc: stable.
-  - Reviewed-by and Signed-off-by from Ilpo Järvinen, the platform/x86
-    maintainer.
-  - Link: patch.msgid.link `…-v1-1-…` (patch 1/2).
-  - "Assisted-by: LLM".
-  - **Record:** reviewed and merged by the maintainer; the author tested
-    it on the hardware.
-- **1.3 Body:** On the Nitro AN16-41 the mode key sends
-  `WMID_GAMING_TURBO_KEY_EVENT` with key_num 0x4. The driver sends 0x4
-  to `acer_toggle_turbo()`. That function returns at once without
-  `ACER_CAP_TURBO_LED`, so the key press is dropped. Tested on BIOS
-  V1.03 with payload `07 04 01 00`. **Record:** a hotkey that doesn't
-  work. No crash or corruption.
-- **1.4 Hidden fix?** **Record:** it's an open functional fix: the key
-  press is lost.
+- **Step 1.1 Record:** Subsystem is `platform/x86: asus-armoury:`. The
+  verb is "add … quirk". It adds per-model power-limit data for the ASUS
+  G533QS.
+- **Step 1.2 Record:**
+  - Tags: author SoB from Marco Scardovi; `Link: https://patch.msgid.lin
+    k/20261021070948.19916-7-scardracs@disroot.org`; Reviewed-by and SoB
+    from Ilpo Järvinen, the pdx86 maintainer.
+  - There are no Reported-by, Tested-by or Fixes: tags.
+- **Step 1.3 Record:** The limits come from ASUS's own ThrottleGear XML
+  configuration for this machine. The message gives no crash or symptom
+  description.
+- **Step 1.4 Record:** This is not a hidden code fix. It is a per-model
+  hardware table entry, the same class as a device ID or quirk. What it
+  changes for users: the power-limit settings on a G533QS go from broken
+  (`-ENODEV`) to working.
 
-## Phase 2: The diff
+## Phase 2: Diff analysis
 
-- **2.1 Scope:** One file, +7/−2, one function (`acer_wmi_notify()`).
-  **Record:** a small fix in one file.
-- **2.2 Before → after:**
-  - Before: key 0x4 always called `acer_toggle_turbo()`, which does
-    nothing when there's no turbo LED capability.
-  - After: key 0x4 still calls `acer_toggle_turbo()` when
-    `ACER_CAP_TURBO_LED` is set. Otherwise it calls
-    `acer_thermal_profile_change()` if `ACER_CAP_PLATFORM_PROFILE` is
-    set.
-  - Key 0x5 is unchanged.
-- **2.3 Category:** **Record:** (h) hardware workaround, routing a
-  firmware key event correctly.
-- **2.4 Quality:** **Record:**
-  - Obviously correct. Machines with `TURBO_LED` take exactly the same
-    path as before.
-  - On every other machine the 0x4 path did nothing before. It now
-    reaches an existing function that is already guarded by the
-    capability check.
-  - The new call is the same one the 0x5 branch already makes.
+- **Step 2.1 Record:**
+  - One file changes, `drivers/platform/x86/asus-armoury.h`, with 13
+    lines added and none removed.
+  - It is a data-only insertion into the `power_limits[]` table. No
+    functions change.
+- **Step 2.2 Record:**
+  - Before: `dmi_first_match(power_limits)` finds no entry for a G533QS.
+    `init_rog_tunables()` logs "No matching power limits found for this
+    system" and leaves the tunables unset (NULL).
+    - `asus_fw_attr_add()` still creates the power-limit attribute
+      groups when the firmware reports them, because `should_create`
+      stays true.
+    - Their show/store functions then return `-ENODEV` (the
+      `__ROG_TUNABLE_*` macros check `if (!tunables …) return -ENODEV`).
+  - After: the table matches. The AC tunables get min 15 / max 80 for
+    PL1 and PL2, and the attributes become usable within those bounds.
+- **Step 2.3 Record:** Category (h), a hardware workaround / DMI quirk
+  table entry.
+- **Step 2.4 Record:**
+  - The change is obviously correct and uses only struct fields that
+    already exist in 7.3 (`ppt_pl1_spl_*`, `ppt_pl2_sppt_*`).
+  - `init_rog_tunables()` only stores values in memory and does not
+    write to firmware at boot. Nothing changes on the machine until
+    userspace writes a value.
+  - No other table entry is a substring of "G533QS", and no entry
+    contains it, so no other machine's matching changes.
+  - Regression risk is effectively nil.
 
 ## Phase 3: Git history
 
-- **3.1 Blame:** **Record:**
-  - Key 0x4 → turbo came from ca42c119fc6746 (v5.15 merge window).
-  - Key 0x5 → profile came from 6bb5153dfbaf8 (v6.8, PHN16-71).
-  - Both are in this tree.
-- **3.2 Fixes:** **Record:** none; ca42c119fc6746 effectively assumed
-  0x4 always means turbo.
-- **3.3 Related commits:** **Record:** this is patch 1/2. Patch 2/2 is
-  164de1f81266b, "Add support for Acer Nitro AN16-41", a DMI quirk that
-  reuses `quirk_acer_nitro_an515_58`. Patch 1 doesn't need patch 2 to
-  build or run.
-- **3.4 Author:** **Record:** an outside contributor; the maintainer
-  reviewed it.
-- **3.5 Dependencies:** **Record:** none.
-  - `acer_thermal_profile_change()` (line 2208), `has_cap()`,
-    `ACER_CAP_TURBO_LED` and `ACER_CAP_PLATFORM_PROFILE` all exist in
-    7.3.6.
-  - `acer_thermal_profile_change()` is defined before
-    `acer_wmi_notify()`.
+- **Step 3.1 Record:** The table and driver come from `f99eb098090e4`
+  ("move existing tunings to asus-armoury module"), first released in
+  v6.19. Both are present in 7.3.
+- **Step 3.2 Record:** There is no Fixes: tag to follow.
+- **Step 3.3 Record:**
+  - This is patch 6/7 in a v4 series of independent per-model entries:
+    G713QR, FA608PM, FA608UH, FA608UP, GA402NV, G533QS, GU605CM.
+  - Earlier post-7.3 entries (GA401IHR, G713QR) appear only as trailing
+    context lines. They are not functional prerequisites.
+- **Step 3.4 Record:** The author is a regular contributor to this
+  driver, with four commits including `100c0e14fdbb2`, which is already
+  in 7.3.6. The maintainer reviewed and applied the patch.
+- **Step 3.5 Record:** There are no code dependencies; the entry stands
+  on its own.
 
 ## Phase 4: Mailing list
 
-- **4.1 Thread:** b4 dig found the v1 series, the only revision. The
-  cover letter says both patches were tested together on the AN16-41
-  running 7.0. Ilpo's b4-ty applied both to for-next on 2026-10-21.
-  **Record:** no objections, no NAKs, no stable nomination.
-- **4.2 Review:** **Record:** sent to the maintainers (Lee Chun-Yi, Hans
-  de Goede, Ilpo) and platform-driver-x86; reviewed by Ilpo.
-- **4.3 Bug report:** **Record:** none beyond the author's own hardware.
-- **4.4 Series:** **Record:** see 3.3; 2/2 is the matching DMI-quirk
-  patch.
-- **4.5 Stable history:** **Record:** nothing in queue-7.3. Stable has
-  taken similar acer-wmi patches before, e.g. support for Nitro
-  AN515-58, PH16-71 and PH18-71, "ignore backlight event", "ignore AC
-  events" and "support for P key on TM8372".
+- **Step 4.1 Record:**
+  - `b4 dig -a` finds v3 (2026-10-16) and v4 (2026-10-21). The applied
+    version is v4.
+  - The cover letter (sent in-thread because of a mail-provider problem)
+    says v2 fixed grammar, v3 added nv_tgp data for the FA608 entries,
+    and v4 fixed indentation and added GU605CM.
+  - It also says the models were requested by users in an asusctl issue
+    (OpenGamingCollective/asusctl#124).
+- **Step 4.2 Record:** Ilpo Järvinen (maintainer) replied that all seven
+  were applied, and listed `eb588e8506d0a` for 6/7. Nobody raised
+  objections.
+- **Step 4.3 Record:** There is no bug report beyond the user requests
+  in that asusctl issue.
+- **Step 4.4 Record:** The other six patches in the series are
+  independent table entries; none is needed for this one.
+- **Step 4.5 Record:**
+  - No stable-list discussion of asus-armoury table entries turned up,
+    and AUTOSEL has never proposed one.
+  - The stable-queue shows only two asus-armoury fixes ever released,
+    and no table entries.
+  - A comparable board-table addition, `hp-wmi: add OMEN board 8A17
+    thermal profile support`, did ship in 7.3.6.
 
-## Phase 5: Code analysis
+## Phase 5: Code semantics
 
-- **5.1 Function:** **Record:** `acer_wmi_notify()`.
-- **5.2 Caller:** **Record:** the WMI event notify handler, which runs
-  on every firmware hotkey event.
-- **5.3 Callee:** **Record:** `acer_thermal_profile_change()` either
-  calls `platform_profile_cycle()` (`cycle_gaming_thermal_profile`
-  defaults to true) or toggles turbo through the WMI misc setting.
-- **5.4 Reachability:** **Record:** a physical key press on an affected
+- **Step 5.1 Record:** The data is consumed by `init_rog_tunables()`
+  (through `dmi_first_match`), `asus_fw_attr_add()` and
+  `has_valid_limit()`, and by the `__ROG_TUNABLE_*` show/store
+  functions.
+- **Steps 5.2–5.3 Record:** Module init runs `init_rog_tunables()`. The
+  table is then read by the firmware-attributes sysfs handlers, which
+  validate values against it and then make WMI calls.
+- **Step 5.4 Record:** Root reaches it through `/sys/class/firmware-
+  attributes/asus-armoury/attributes/ppt_*`. It only applies on a
+  G533QS.
+- **Step 5.5 Record:** There are dozens of identical sibling entries,
+  including G713QR upstream with the same 15/80 values.
+
+## Phase 6: Local tree
+
+- **Step 6.1 Record:** The driver and table are both in v7.3.6. There is
+  no existing G533QS entry.
+- **Step 6.2 Record:**
+  - `git apply --check` fails at the default context because the G713QR
+    and GA401IHR context lines are missing in 7.3.
+  - `patch -p1 --dry-run` succeeds: "Hunk #1 succeeded at 1217 with fuzz
+    1 (offset -10 lines)". That lands between two complete entries,
+    which is a valid spot because the table's order does not matter for
+    distinct strings.
+- **Step 6.3 Record:** There is no earlier or alternative fix for this
   machine.
-- **5.5 Others affected:** **Record:** machines that have the platform
-  profile but no turbo LED.
-  - Through DMI: AN515-58, PHN16-71, PH16-71 and PH18-71.
-  - Anyone loading the driver with `predator_v4=1`.
-  - On these, a 0x4 event used to do nothing and now cycles the profile.
-    Whether their firmware ever sends 0x4 is not verified.
-
-## Phase 6: This tree (v7.3.6)
-
-- **6.1 Code present:** **Record:** yes, the same 0x4/0x5 code at lines
-  2532–2537.
-- **6.2 Applies:** **Record:** `git apply --check` succeeds (offset
-  −34). Patch 2/2 also applies cleanly.
-- **6.3 Already fixed:** **Record:** no other fix for this is in the
-  tree.
 
 ## Phase 7: Subsystem
 
-- **7.1 Criticality:** **Record:** platform/x86 laptop driver,
-  PERIPHERAL.
-- **7.2 Activity:** **Record:** active; 7 acer-wmi commits went into
-  mainline after v7.3.
+- **Step 7.1 Record:** platform/x86 (ASUS laptops). Criticality is
+  PERIPHERAL: it affects G533QS owners only.
+- **Step 7.2 Record:** The driver is very active (about 40 entries added
+  since 6.19), and 7.3.6 already carries asus-armoury and asus-wmi
+  fixes.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected:** **Record:** Acer Nitro/Predator v4 laptops
-  with no turbo LED whose mode key sends 0x4. In 7.3.6 the AN16-41 needs
-  `predator_v4=1` unless 164de1f81266b is also taken.
-- **8.2 Trigger:** **Record:** every press of the mode key.
-- **8.3 Severity:** **Record:** LOW-MEDIUM. A dead hardware key, no
-  crash.
-- **8.4 Risk vs benefit:** **Record:** low benefit and very low risk.
-  - Benefit: the key works on real hardware.
-  - Risk: turbo machines are untouched, and elsewhere only a do-nothing
-    path changes, using an existing function that is already guarded by
-    a capability check.
+- **Step 8.1 Record:** Affected users are owners of this one laptop
+  model.
+- **Step 8.2 Record:** Every boot on a G533QS is affected: the
+  attributes are present but unusable.
+- **Step 8.3 Record:** The failure mode is lost functionality (power-
+  limit tuning returns `-ENODEV`), not a crash. Severity is LOW-MEDIUM.
+- **Step 8.4 Record:**
+  - Benefit: power-limit tuning works on hardware the driver already
+    supports, which users asked for.
+  - Risk: close to zero. The entry is data only, DMI-scoped to one
+    model, and makes no firmware writes at init.
+  - The ratio is favourable.
 
-## Phase 9: Decision
+## Phase 9: Synthesis
 
-- **9.1 Evidence:**
-  - For: tiny, reviewed by the maintainer, tested on hardware, in the
-    workaround category stable takes for this driver, applies cleanly.
-  - Against: not a crash or security fix. On its own it only helps
-    `predator_v4=1` users until the DMI quirk is also taken.
-  - Unresolved: whether other non-turbo v4 models ever send 0x4.
-- **9.2 Stable rules:**
-  1. Obviously correct and tested: PASS.
-  2. Fixes a real bug: PASS (dead mode key).
-  3. Important issue: borderline; it's hardware enablement for a
-     specific machine.
-  4. Small and contained: PASS (+7/−2).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS.
-- **9.3 Exception category:** hardware workaround for a specific
-  laptop's firmware key reporting.
-- **9.4 Verdict:** backport it, ideally together with 164de1f81266b so
-  the AN16-41 works without a module parameter.
+- **Step 9.1 Record:**
+  - For backporting: a pure quirk-table entry for existing hardware,
+    maintainer-reviewed, user-requested, with values from the vendor's
+    config, and comparable to the hp-wmi board entry already in 7.3.6.
+  - Against: it is enablement rather than a crash fix, and no earlier
+    asus-armoury table entries have gone to stable.
+  - Unresolved: no tester confirmed the 15–80 W values on real hardware.
+- **Step 9.2 Record:**
+  1. Obviously correct and tested: PASS. It is trivial data, though
+     there is no Tested-by.
+  2. Fixes a real issue for users: PASS. The attributes return `-ENODEV`
+     on this model.
+  3. Important issue: FAIL on severity alone (no crash or corruption),
+     but the quirk exception covers it.
+  4. Small and contained: PASS. 13 lines of data.
+  5. No new features or APIs: PASS. The sysfs ABI already exists in 7.3;
+     only the per-model data is new.
+  6. Applies to the local tree: PASS. Fuzz 1, needs a context-only
+     adjustment.
+- **Step 9.3 Record:** Exception category: hardware quirk / DMI table
+  entry for an existing driver.
+- **Step 9.4 Record:** YES.
 
 ## Verification
 
-- [Phase 1] Read the commit message of d92df6048d227 in `origin/master`.
-  It is in tag `platform-drivers-x86-v7.4-1`.
-- [Phase 2] Read the diff against the local code.
-  `WMID_gaming_get_u64()` returns `AE_BAD_PARAMETER` without the
-  capability, so `acer_toggle_turbo()` returns −1 and does nothing.
-- [Phase 3] `git blame` lines 2532–2537: ca42c119fc6746 (v5.15) and
-  6bb5153dfbaf8 (v6.8). Listed v7.3..origin/master: the sibling patch is
-  164de1f81266b.
-- [Phase 4] `b4 dig -a`: only v1. Saved the thread mbox: cover letter
-  says tested on 7.0; Ilpo applied it; no NAKs and no stable mention.
-- [Phase 5] Read `acer_thermal_profile_change()`, `set_quirks()`,
-  `find_quirks()` and the DMI table to get the list of affected models.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` passes for
-  both patches. Grepped `~/stable-queue` and found nothing for this
-  commit.
-- [Phase 7/8] Looked at acer-wmi patches already in stable releases to
-  compare with past decisions.
-- UNVERIFIED: no compile test. Correctness was checked by reading: every
-  symbol used is in scope. Also unverified whether AN515-58, PHN16-71,
-  PH16-71 or PH18-71 firmware ever sends key_num 0x4.
+- [Phase 1] `git show eb588e8506d0a`: tags are as listed above; Ilpo
+  Järvinen gave Reviewed-by and SoB.
+- [Phase 2] Read `__ROG_TUNABLE_SHOW/RW` in `asus-armoury.h`: they
+  return `-ENODEV` when the tunables are NULL.
+- [Phase 2] Read `asus_fw_attr_add()`: the attributes are created when
+  there are no AC tunables.
+- [Phase 2] Read `init_rog_tunables()`: it logs a warning when nothing
+  matches and sets only in-memory values, with no devstate writes.
+- [Phase 2] Shell loop over every `DMI_BOARD_NAME` string: no substring
+  collision with "G533QS".
+- [Phase 3] `git log --diff-filter=A`: the driver came from
+  `f99eb098090e4`, in `platform-drivers-x86-v6.19-1`.
+- [Phase 3] `git log 5b05bb3f6c571..eb588e8506d0a`: 16 post-7.3 commits;
+  this one is self-contained.
+- [Phase 4] `b4 dig -a`: v3 and v4 found; v4 is the one applied.
+- [Phase 4] `lei` thread fetch: the cover letter cites asusctl#124; the
+  maintainer's applied-notice lists `eb588e8506d0a`; there are no
+  objections.
+- [Phase 4] `lei` searches: no AUTOSEL or stable discussion of asus-
+  armoury table entries. `releases/7.3.6` contains the hp-wmi OMEN 8A17
+  board entry.
+- [Phase 6] `git describe`: v7.3.6. `patch --dry-run`: applies with fuzz
+  1 at line 1217. `git apply --check`: fails at the default context.
+- UNVERIFIED: whether the 15–80 W PL1/PL2 limits are correct on real
+  G533QS hardware (they come from the vendor XML, per the commit
+  message).
 
 **YES**
 
- drivers/platform/x86/acer-wmi.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/platform/x86/asus-armoury.h | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
-index 5b5fdc939d9cc..3b81675effdad 100644
---- a/drivers/platform/x86/acer-wmi.c
-+++ b/drivers/platform/x86/acer-wmi.c
-@@ -2539,8 +2539,13 @@ static void acer_wmi_notify(union acpi_object *obj, void *context)
- 		acer_kbd_dock_event(&return_value);
- 		break;
- 	case WMID_GAMING_TURBO_KEY_EVENT:
--		if (return_value.key_num == 0x4)
--			acer_toggle_turbo();
-+		if (return_value.key_num == 0x4) {
-+			/* Models without a turbo button report their mode key as 0x4 */
-+			if (has_cap(ACER_CAP_TURBO_LED))
-+				acer_toggle_turbo();
-+			else if (has_cap(ACER_CAP_PLATFORM_PROFILE))
-+				acer_thermal_profile_change();
-+		}
- 		if (return_value.key_num == 0x5 && has_cap(ACER_CAP_PLATFORM_PROFILE))
- 			acer_thermal_profile_change();
- 		break;
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+index 16718eb5af6d4..e324de8c06cf7 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -1120,6 +1120,19 @@ static const struct dmi_system_id power_limits[] = {
+ 			.requires_fan_curve = true,
+ 		},
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_NAME, "G533QS"),
++		},
++		.driver_data = &(struct power_data) {
++			.ac_data = &(struct power_limits) {
++				.ppt_pl1_spl_max = 80,
++				.ppt_pl1_spl_min = 15,
++				.ppt_pl2_sppt_max = 80,
++				.ppt_pl2_sppt_min = 15,
++			},
++		},
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "G713QR"),
 -- 
 2.53.0
 
