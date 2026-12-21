@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874709;
-	b=qjTfTlepxkuZK+cjOXTKCiE3xz10hqI3G6YwUA/HD9XDFAaavHzW+tvn2GtH70alyr4z
-	 cc4oi1Br7U3CecV8Nh0xghaNWhU6qx4IOvYaGIlGx7sbGsCHW+jAiVPdtN0MF1x93t79t
-	 b3Z7unBJ0ksDn/J3smNTrIXEKGWgEKOXtvdnmDG5dImXk4X7LCRX8O/q8+sOn/gNvLgui
-	 2Y7mT3D/wZzfQT9Yb6IEQZdUaTO/qMWHzF4HPgcDfONL+SVKvlmPkzdUJeCX1jy0DeDRh
-	 dkXvws28bcUU/tjHgSZDZd4L0nj1OvalHkOAU05GSpIkiOWELjBSe8ytbW9KdjThJ6Q==
+	t=1797874767;
+	b=5Mjf9EbWRSjJPXvrxJAgwYTEgI6nzh56qNVFQjZG6jJ6JaujEV6PxSdWxh/d5AGPz5kL
+	 iOZX/qm9rGEycgeURD6s4EMjwU2GK7Xf36w6leVSXbu9aeJcKY4qVOLHEVKu8J21BwWIu
+	 8tGmll0A5FFtb1kUtHpC0hfAkBnT3UJiNHU2vh06Y1DiobP3TBVOnRB2qbTkfb3Fyc8u7
+	 7k0t2Hvsu0nk92LeRxsJbYpQxucmHjlvOLkwNWZbv2Iv7uuwqxJnXOXQidm+DAuIR6K33
+	 hXEk9Asukqrv1+dOYd8Al0v3uFnrTSLKwk5MCClwTN9EmbvaC/aXxZdFgixa8UFXUCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874767;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=hwTUsJ2TfOD25AOKcFwhfDsJNq2837w3aSAkULNk3HQ=;
-	b=qcPd+OeJO41nwWp9DGR6TZf5XAKtUiOdNkydhlX1WonAUL0EWgd9lO1Qozu2TsLYv75z
-	 d6iTuZYbvEhH6NP3uvTG194mlwDg6tggxIXwi0yQqMjlK9qM94U3Bc+ehKqNU5zqzu1Ui
-	 /LfiS7/GZCsXSXZ18VWm9yayXQX97Fek18OcRHhSa08/m2HTZsbXL1cEJjo0kxXaBdQ1J
-	 BpRdNmAue+eUtMdlmTXur1WDyUTNZ1tK+adHayylY4yEeLDbWJAZdGcLg8HtFKwHS74bo
-	 scJ1ldGOVm8pmW7iHDLwz5S46WCCvkeTh20PUDXqLDtXguz5JWJLp9FkWU13hOEzEKQ==
+	bh=TsUj6QETJMx/S+lCEGeTQGeNbdQEH8w1ax+X7SML7HY=;
+	b=PUqiI4M6WXgc7Pm2rjB7t6ZzRRfZFfGwo9F9x4ibiPWSfjEEJbNOplJ+sDhVkjl4EdUk
+	 j39yHKSAMDxM8Jv5WF81ouCVAglI1rvu/Gw0Ky3PC3R1ZlJTv3VAEVrM8trm2a6/8gQ1H
+	 4V4d8H7kvNJujC77sV2BlSY2TKMI6N8COGukHwRzeDzZbzA7A+pQC4H+Rvev1WuHbtHDD
+	 E9uQCCCaNb2Sb4YLix4ItFkckIOXNiZHFV5q6ngziZ9PH0MekrY8nAAOTQ/f3izo3AtW9
+	 Ov0JvXbm8osS03ocWVHYng3AW6tmloFby8GQIcZkgdzCS7hyDGennUNzey2htE7XZrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VO3fNuCd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLhR0W3Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5BD260B6233;
-	Mon, 21 Dec 2026 17:38:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F3A61464AA;
+	Mon, 21 Dec 2026 17:39:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VO3fNuCd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C74841F000D9;
-	Mon, 21 Dec 2026 17:38:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLhR0W3Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0C7C1F000DA;
+	Mon, 21 Dec 2026 17:39:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874708;
-	bh=hwTUsJ2TfOD25AOKcFwhfDsJNq2837w3aSAkULNk3HQ=;
+	s=k20260515; t=1797874767;
+	bh=TsUj6QETJMx/S+lCEGeTQGeNbdQEH8w1ax+X7SML7HY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VO3fNuCd3HvFKIU/fMG5zWvNVP2v4ytMarlLs4ksP5YoCkW6G3lNXVvS16zedVCDc
-	 k3rtCU6KuZool2we3GkTbqyBlZ6W2epEVPo53nSsRVDeP3uJyUflVAhgfqpVJkXJYk
-	 oE5Pox9Dxp+PLv3Ic2ROis3w8ZD6pF8perVut7kU4y9QiEaaEGnES5s4YbHNA0XOww
-	 QRl28RgwD65YF+aFzvRrK/Pdekr4d4uk7ZconuBpHzDnK7kx0QfnhQ2EegTCZE+fRG
-	 U3ZiEKBrA4+2G/SKa6BMofUyHLbORJ98o7VjKeLaLa1MYbS/Rhep7UGRxwRB2H+Swx
-	 iNpod2svvpHAA==
+	b=SLhR0W3Z+mNctsKbvZB2p611vKeiHY9ok5i7gVdL/7tKOvQJba7IIt3EdliRiR5JZ
+	 j9XT1k3no7TvbvCkS7QQiaHPCHg2Z1C3xKlVDWQCVEpwoGkANy14qQT92ayS2/5sl+
+	 zIcG/eEH5EK34yNTE1F4vluiTCqUu+/SOQwTwdg0TbzEWUHwkAwG8KTWJaP5e+riCY
+	 fWnQ6JOHPj6Cu0X9j5+Zm5EPu8tIHVbhKDDzdwRU2BW0hsJ/IzqbTzGua/brESVFZ4
+	 vMCMGj14aCoBCFOeyvpu9BAEGgmx6OohTRFTNDbT6c4JpcblyE2LwXeZPfzgvNNaPt
+	 QTm7FHshf8pOA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Marco Scardovi <scardracs@disroot.org>,
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: Add power limits quirk for GA401IHR
-Date: Mon, 21 Dec 2026 12:02:12 -0500
-Message-ID: <20261221171316.1184659-817-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] tools/power/x86/intel-speed-select: Increase wait time after SST PP level switch
+Date: Mon, 21 Dec 2026 12:02:45 -0500
+Message-ID: <20261221171316.1184659-850-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,305 +69,260 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Marco Scardovi <scardracs@disroot.org>
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-[ Upstream commit f03ec815842c4593f0d743ae21b11bb399137668 ]
+[ Upstream commit 8f91d453a541026ff7d00d9daa634228c8a2bf45 ]
 
-Add power limits quirk entry for ASUS ROG GA401IHR laptop.
-The limits are extracted from the device's ThrottleGear XML
-configuration file.
+After an Intel Speed Select Performance Profile (SST PP) level switch, hardware
+takes time to update the HWP CAPABILITIES register. The current 2 ms wait time
+is insufficient on some platforms, leading to stale capability readings.
 
-Signed-off-by: Marco Scardovi <scardracs@disroot.org>
-Link: https://patch.msgid.link/20260811065703.6626-1-scardracs@disroot.org
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Increase the wait time to 10 ms. Because level switching is an infrequent operation
+done only during configuration and not in a fast path, the slight delay has
+negligible impact.
+
+Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f03ec815842c` to the checked-out v7.3.6 tree.** On the ASUS
-GA401IHR, the local `asus-armoury` driver can expose the two CPU power
-controls but returns `-ENODEV` when users try to read or write their
-values. The patch supplies the missing AC limits. A GA401IHR owner’s
-screenshots independently confirm 15–80 W for both controls. The patch
-applies cleanly, the driver compiles, and a test using the kernel’s DMI
-matcher preserved the first match for all 80 existing table entries.
-[Owner’s hardware evidence](https://github.com/OpenGamingCollective/asus
-ctl/issues/124#issuecomment-4827505877)
+# Backport review: tools/power/x86/intel-speed-select: Increase wait
+time after SST PP level switch (v7.3.6 tree)
 
-### Phase 1 — Commit message
+This is a borderline YES. The patch changes one line in a userspace tool
+(a 2 ms wait becomes 10 ms) to work around a hardware timing problem. It
+cannot affect the kernel and applies cleanly to this tree. The benefit
+is limited: it only shows up with the `-o` option, and no user report
+backs it.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `platform/x86: asus-armoury`. Action `Add`.
-The stated intent is to supply model-specific power limits for the
-GA401IHR. |
-| 1.2 Trailers | `Signed-off-by` Marco Scardovi
-`<scardracs@disroot.org>`; `Reviewed-by` and `Signed-off-by` Ilpo
-Järvinen `<ilpo.jarvinen@linux.intel.com>`. The only other trailer is
-`Link`. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
-stable `Cc` trailer. [Submitted patch](https://patch.msgid.link/20260811
-065703.6626-1-scardracs@disroot.org) |
-| 1.3 Body | The author attributes the limits to this device’s
-ThrottleGear XML. The message gives no affected version, Linux error,
-crash trace, or reproduction steps. The `-ENODEV` consequence comes from
-the local driver code. |
-| 1.4 Hidden fix | The subject accurately describes a hardware quirk.
-Its functional significance is that this driver requires a matching
-board profile to service power-value reads and writes. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject:** Subsystem is `tools/power/x86/intel-speed-select`.
+  The action verb is "Increase". The claimed intent: give the hardware
+  enough time to update HWP CAPABILITIES after an SST-PP level switch.
+- **1.2 Tags:**
+  - Signed-off-by: Srinivas Pandruvada, the tool's author and
+    maintainer.
+  - Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
+  - There is no Fixes:, Reported-by:, Tested-by:, Link: or Cc: stable
+    tag.
+- **1.3 Body:** After an SST-PP level switch, the hardware takes time to
+  update the HWP CAPABILITIES register. The current 2 ms is too short on
+  some platforms (not named), so the tool reads stale capabilities. The
+  wait becomes 10 ms. The commit argues this is harmless because level
+  switching is rare and not a fast path.
+- **1.4 Hidden fix?** Yes. This is a hardware timing workaround: reads
+  that happen too early return stale data.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `drivers/platform/x86/asus-armoury.h`,
-**14 additions, 0 deletions**. It adds one initializer to
-`power_limits[]`. No function changes. |
-| 2.2 Before and after | Previously, `GA401IHR` matched no entry. The
-new entry sets AC `ppt_pl1_spl` and `ppt_pl2_sppt` to 15–80 W and sets
-`requires_fan_curve = true`. It supplies no DC profile. Initialization
-caches 80 as the initial value for both controls. Programming the
-firmware requires a subsequent write. |
-| 2.3 Mechanism | Missing hardware-specific data. With no match,
-`init_rog_tunables()` warns and returns success without installing
-tunables. A firmware-advertised attribute group can still be created,
-but its value handlers return `-ENODEV`. [Initialization](
-/home/sasha/linux-cve/drivers/platform/x86/asus-armoury.c:1031) · [Group
-creation](/home/sasha/linux-cve/drivers/platform/x86/asus-armoury.c:968)
-· [Value handlers](/home/sasha/linux-cve/drivers/platform/x86/asus-
-armoury.h:254) |
-| 2.4 Quality and risk | The entry uses existing range checks and the
-existing fan-curve guard. `DMI_MATCH` uses a substring comparison. The
-compiled lookup test confirmed the intended board matches and all 80
-existing table entries keep their previous first match. On the newly
-matched board, other power groups with an unspecified maximum are
-filtered out. |
+Record: the commit fixes stale hardware capability reads by lengthening
+a delay. It names no platform and has no reporter.
 
-### Phase 3 — Git history
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `39ae6c50e599a` introduced the tuning table, the no-match
-path, and the neighboring `GA401Q` entry. Ancestry places the original
-table in v6.19-rc1 and outside v6.18, making v6.19 its first final
-release. This dates the missing coverage. There is no GA401IHR line to
-blame. |
-| 3.2 `Fixes` target | Inapplicable. The candidate names no introducing
-commit. |
-| 3.3 File history | Local history includes comparable entries for
-`FA608WV` (`9e917ab411eab`), `FA401KM` (`c036e9e5643d2`), and `GA402NJ`
-(`0b38a42bf59fc`). The GA401IHR submission is standalone. |
-| 3.4 Author | Marco Scardovi contributed the FA608WV and FA401KM quirks
-and a G614PR limits update. `MAINTAINERS` lists reviewer Ilpo Järvinen
-as an x86 platform maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:29629) |
-| 3.5 Prerequisites | Both the original table and `7bc99dff4d975`, which
-enforces the active-fan-curve requirement on PPT writes, are ancestors
-of local `HEAD`. No prerequisite backport is needed. |
+- **2.1 Inventory:** One file, `isst-config.c`, one line changed
+  (+1/-1), in `set_tdp_level_for_cpu()`. It is a single-line surgical
+  change.
+- **2.2 Code flow:** The wait only runs when `force_online_offline &&
+  id->cpu >= 0`, which means `perf-profile set-config-level -l N -o`.
+  - After the wait, the tool calls `isst_adjust_uncore_freq()`. The TPMI
+    version reads uncore frequencies through an ioctl and does not touch
+    HWP CAPABILITIES.
+  - It then reads the core mask.
+  - If cgroup v2 isolation is not used, it onlines or offlines CPUs and
+    calls `adjust_scaling_max_from_base_freq()`. That function reads
+    `cpufreq/base_frequency`.
+  - In `intel_pstate`, `show_base_frequency()`
+    (`drivers/cpufreq/intel_pstate.c:832`) takes the CPPC guaranteed
+    value or `HWP_GUARANTEED_PERF(MSR_HWP_CAPABILITIES)`. So a stale MSR
+    gives a stale `base_frequency`.
+- **2.3 Mechanism:** Category h, a hardware timing adjustment. The tool
+  reads a hardware register before firmware has updated it after the
+  level change.
+- **2.4 Quality:** Obviously correct. The only cost is 8 ms more sleep
+  in a rarely used configuration command. Kernel regression risk is
+  zero.
 
-### Phase 4 — Mailing list and hardware evidence
+Record: a delay workaround; regression risk is essentially nil.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` found one v1 submission dated August 11,
-2026. The retrieved thread contains the patch and Ilpo’s reply
-identifying it as `[1/1]`. Neither message raises an objection, requests
-a change, reports a hardware test, or nominates it for stable. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/08/11/581) ·
-[Maintainer reply](https://lists.openwall.net/linux-
-kernel/2026/09/15/3224) |
-| 4.2 Recipients | `b4 dig -w` identified Ilpo Järvinen, Hans de Goede,
-Corentin Chary, Denis Benato, Luke Jones, Marco Scardovi, `platform-
-driver-x86`, and `linux-kernel`. Ilpo is the recorded reviewer. |
-| 4.3 Hardware report | One GA401IHR owner posted AC screenshots showing
-**both** SPL and SPPT at 15 W at the bottom of their sliders and 80 W at
-the top. The owner also supplied a model-labelled XML file. Its payload
-is encrypted. The screenshots independently verify the endpoints. I
-found no owner report of running the patched Linux driver. [Screenshots]
-(https://github.com/OpenGamingCollective/asusctl/issues/124#issuecomment
--4827505877) · [Owner’s XML](https://github.com/OpenGamingCollective/asu
-sctl/issues/124#issuecomment-5237149764) · [Author’s extracted values](h
-ttps://github.com/OpenGamingCollective/asusctl/issues/124#issuecomment-
-5237890886) |
-| 4.4 Series | `b4 dig -a` listed only v1. The single-patch thread and
-the clean local build support treating the entry independently. |
-| 4.5 Stable discussion | The stable-list mirror returned no results for
-`GA401IHR`. Direct lore searches were inaccessible, so a broader absence
-of stable discussion is unverified. [Stable archive
-search](https://lore-kernel.gnuweeb.org/stable/?q=GA401IHR) |
+## Phase 3: Git history
 
-### Phase 5 — Code semantics
+- **3.1 Blame:** The `usleep(2000)` line traces to 14f0cf6cfa53a (2023,
+  code moved). `git log -S` shows it was first added in f981dc171c04c,
+  "Set scaling_max_freq to base_frequency" (December 2020, about v5.12).
+  The short wait has been in place since then.
+- **3.2 Fixes: tag:** None, so there is nothing to follow.
+- **3.3 Related changes:** Upstream it sits in a small batch:
+  e31e445b6ca10 (macro name), cd0342cbad708 (BIT() UB), 346629565a356
+  (clean target), 8f91d453a5410 (this patch) and 0e264bd2743cd (v1.27
+  release). None of them is a prerequisite. The patch stands alone.
+- **3.4 Author:** Srinivas Pandruvada maintains the tool and writes all
+  its version-bump commits.
+- **3.5 Dependencies:** None. The pre-image blob `2faff1aead526` is
+  exactly the file in v7.3.6.
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The changed object is the static DMI
-table. |
-| 5.2 Callers | At module initialization, `asus_fw_init()` calls
-`init_rog_tunables()` and then `asus_fw_attr_add()`. The former selects
-the profile. The latter checks WMI presence before creating attribute
-groups. [Initialization sequence](/home/sasha/linux-
-cve/drivers/platform/x86/asus-armoury.c:1145) |
-| 5.3 Callees | `dmi_first_match()` selects the first matching entry.
-`get_current_tunables()` selects AC or DC. `armoury_attr_uint_store()`
-rejects out-of-range values with `-EINVAL`. For these PPT controls,
-`armoury_set_devstate()` returns `-EBUSY` without an active custom fan
-curve, before calling `asus_wmi_set_devstate()`. [AC/DC
-selection](/home/sasha/linux-cve/drivers/platform/x86/asus-
-armoury.c:777) · [Range check](/home/sasha/linux-
-cve/drivers/platform/x86/asus-armoury.c:296) · [Fan-curve
-guard](/home/sasha/linux-cve/drivers/platform/x86/asus-armoury.c:222) |
-| 5.4 Reachability | Userspace reaches the handlers through the two
-firmware attributes’ `current_value` files when firmware advertises the
-corresponding WMI methods. Mode `0644` permits an ordinary user to
-observe the read failure. Writes require owner permission under default
-sysfs ownership. Battery operation still selects a null DC profile.
-[Attribute permissions](/home/sasha/linux-cve/drivers/platform/x86/asus-
-armoury.h:72) · [PPT attribute definitions](/home/sasha/linux-
-cve/drivers/platform/x86/asus-armoury.c:801) |
-| 5.5 Similar patterns | The neighboring `GA401Q` profile supplies the
-same two AC ranges and no DC data. It has a different board match and
-does not set the fan-curve flag. [Neighboring entry](/home/sasha/linux-
-cve/drivers/platform/x86/asus-armoury.h:1061) |
+## Phase 4: Mailing list
 
-### Phase 6 — Local applicability
+- **4.1** `b4 dig -c 8f91d453a5410` found nothing; lore searches failed
+  with "Server returned an error". A `lei` search of Srinivas's intel-
+  speed-select mail since September 2026 found no standalone posting of
+  this patch. It reached mainline through his GIT PULL "for-
+  sst-v7.4.rc1" (28 Sep 2026, Message-ID 645699e90b0c…@intel.com). Ilpo
+  replied "Pulled into review-ilpo-next. Thanks." on 2 Oct 2026.
+- **4.2** There was no review discussion. It went in through the
+  maintainer's own pull.
+- **4.3** There is no bug report or Reported-by:.
+- **4.4** The batch is independent cleanups and fixes plus a version
+  bump.
+- **4.5** I found no discussion of this patch on the stable list.
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The Makefile independently reports 7.3.6. The checked-
-out driver has the table and all required fields. Its matcher found no
-profile for `GA401IHR`. [Kernel version](/home/sasha/linux-
-cve/Makefile:2) |
-| 6.2 Backport difficulty | **Clean apply.** The local header and the
-candidate parent’s header share blob `0e301d663d0c2`. `git apply
---check` passed. A temporary copy of the local driver compiled with the
-patched header into an x86-64 object. |
-| 6.3 Equivalent fix | File-scoped subject and content-history searches
-found no earlier GA401IHR entry in this checkout. Running the original
-table through the matcher also ruled out coverage by a shorter board-
-name match. |
+## Phase 5: Semantic analysis
 
-### Phase 7 — Subsystem context
+- **5.1** Only `set_tdp_level_for_cpu()` changes.
+- **5.2** Its callers are `set_tdp_level()`, which iterates over target
+  CPUs or power domains. That handles the `perf-profile set-config-
+  level` command.
+- **5.3** The functions that depend on the wait are
+  `adjust_scaling_max_from_base_freq()` (which reads `base_frequency`,
+  derived from HWP CAPABILITIES) and CPU online through
+  `set_cpu_online_offline()`.
+- **5.4** The path is a root or privileged admin command
+  (`check_privilege()`). It is not reachable by unprivileged users and
+  has no security angle.
+- **5.5** This is the only post-switch wait in the tool.
 
-| Step | Record: |
-|---|---|
-| 7.1 Scope | **PERIPHERAL** under the requested classification. This is
-an x86 ASUS laptop firmware driver. `CONFIG_ASUS_ARMOURY` depends on
-`ASUS_WMI`. [Kconfig](/home/sasha/linux-
-cve/drivers/platform/x86/Kconfig:256) |
-| 7.2 Activity | Active. The latest 20 local x86-platform commits
-include ASUS fan-curve validation and an Armoury dGPU fix. The header
-history separately shows repeated additions of model-specific limits. |
+Note on the impact: `adjust_scaling_max_from_base_freq()` only acts if
+`scaling_max_freq < base_freq || no_turbo()`. When turbo is off, it
+raises the limit regardless of the value read. So the stale read mainly
+matters with turbo on and a lowered `scaling_max_freq`. The fact that
+`intel_pstate` reads HWP capabilities when a CPU comes online, right
+after this wait, is plausible but I have not verified it.
 
-### Phase 8 — Impact and risk
+## Phase 6: This tree
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | GA401IHR users running `asus-armoury` whose firmware
-advertises the corresponding PPT methods. |
-| 8.2 Trigger | Reading or writing a power value through this driver
-encounters the missing profile. The failure is deterministic under those
-conditions. An ordinary user can trigger it by reading. The proposed
-limits apply on AC. |
-| 8.3 Severity | **MEDIUM functional impact** for affected users. Both
-CPU power controls are unusable through this interface. The evidence
-establishes no crash, corruption, or security consequence. |
-| 8.4 Trade-off | **High benefit for the affected model, low regression
-risk.** The patch makes two existing controls usable with owner-
-corroborated bounds. The remaining uncertainty is actual firmware
-behavior during a Linux write with a custom fan curve active. |
+- **6.1** The tree is v7.3.6 (Makefile 7.3.6). `usleep(2000)` is at
+  `tools/power/x86/intel-speed-select/isst-config.c:1548`, and the bug
+  is present.
+- **6.2** `git apply --check` passes, so the patch applies cleanly.
+- **6.3** There are no intel-speed-select commits in v7.3..v7.3.6, and
+  the upstream commit is not in this tree.
 
-### Phase 9 — Decision
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** verified missing match, user-visible error
-path, owner-confirmed endpoints, maintainer review, existing
-prerequisites, clean application, successful compilation and DMI tests.
-**Limitations:** one model, AC only, and no verified on-device Linux
-write. |
-| 9.2 Stable criteria | **1. PASS** — the data matches the owner’s
-screenshots, and the build and lookup tests passed. **2. PASS** — the
-missing profile makes existing value handlers return `-ENODEV`. **3.
-PASS** — loss of both controls qualifies under the documented hardware-
-quirk criterion. **4. PASS** — one file, +14/−0. **5. PASS** — existing
-attributes and WMI methods are reused. **6. PASS** — clean application
-and compilation on the local source. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exception | Model-specific hardware quirk in an existing driver. |
-| 9.4 Decision | Include this commit in the local v7.3.6 tree. |
+- **7.1** This is a userspace tool for Intel Xeon SST, shipped by
+  distros in their kernel-tools / linux-tools packages. It is peripheral
+  and only matters on server platforms.
+- **7.2** It gets moderate activity, with one release every few months.
+- **Precedent:** Stable has taken fixes for this tool before. "Fix file
+  descriptor leak in isolate_cpus()" went to 6.12.y and 6.18.y, and
+  "Harden daemon pidfile open" went to 6.12.y, 6.18.y and 7.1.y.
 
-### Verification
+## Phase 8: Impact and risk
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the upstream commit by a path-limited subject search. Read
-the complete Git message and compared its trailers with the submission.
-Verified upstream ancestry against `origin/master`. |
-| 2 | Inspected `git show --numstat` and the complete hunk. Confirmed
-one initializer, four numeric assignments, the fan-curve flag, and
-omitted DC data. |
-| 3 | Blamed the insertion site and the no-match path. Read the
-introducing and fan-guard commits. Checked release and local ancestry
-with `git merge-base --is-ancestor`. Inspected the 20-entry file
-history, author history, function-related history and `MAINTAINERS`. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Exact patch-ID
-lookup returned a server error, but the author/subject fallback
-recovered the thread, and the maintainer reply names the exact SHA. Read
-both messages, the owner’s comments, the XML header and both CPU
-screenshots. Direct lore queries returned access errors. The stable
-mirror explicitly reported no results. |
-| 5 | Semcode was unavailable. Traced the local DMI, initialization,
-attribute creation, AC/DC selection, read/write, range-check and fan-
-curve code directly. Checked the sysfs modes and the neighboring
-profile. |
-| 6 | Verified `HEAD` by tag and Makefile, compared header blob IDs,
-searched scoped history for an equivalent fix, ran `git apply --check`,
-and compiled the patched driver object in an isolated directory. The
-initial sandbox launcher exhausted `/tmp` inodes. The checkout checks
-and build succeeded on retry. |
-| 7 | Inspected Kconfig, Kbuild and the latest 20 path-limited
-x86-platform commits. |
-| 8 | Compiled and ran the kernel’s DMI matching functions against both
-tables with supplied board names. Verified the new match, every power-
-limit field, the null DC pointer, the fan flag, and preservation of all
-80 prior first matches. Physical WMI writes and fan response on a
-GA401IHR remain unverified. |
-| 9 | Compared the verified scope, user impact and test results with the
-checked-out stable rules, which explicitly include hardware quirks. |
+- **8.1 Who is affected:** Users of SST-PP level switching with `-o` on
+  Intel server platforms that update HWP CAPABILITIES slowly.
+- **8.2 Trigger:** An admin-run configuration command. It happens every
+  time on an affected platform.
+- **8.3 Failure mode:** The tool reads stale frequency capabilities, so
+  frequency limits can be wrong after a profile switch. That is a
+  performance or configuration error, not a crash or corruption.
+  Severity is low to medium.
+- **8.4 Risk and benefit:** The benefit is modest. The risk is
+  essentially zero: one constant in a userspace sleep, with no kernel
+  code involved.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- It is a hardware timing workaround by the vendor maintainer.
+- It changes one line, has no dependencies and applies cleanly.
+- The bug has been present since v5.12.
+- Stable has taken fixes for this tool before.
+- It cannot introduce a kernel regression.
+
+**Against:**
+- No user report, and the affected platforms are not named.
+- The effect is narrow (the `-o` path only) and limited to performance
+  or configuration.
+- There was no public review, because it came in through a pull.
+
+**Unresolved:** I could not identify which platforms need the 10 ms wait
+or confirm how the stale CPU-online read shows up for users.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS. It is trivially correct and the
+   maintainer shipped it in v1.27.
+2. Fixes a real bug: PASS. The vendor says some platforms read stale
+   values.
+3. Important issue: FAIL. It is a performance or configuration problem,
+   not a crash or corruption, though it is offset by the hardware-
+   workaround exception below.
+4. Small and contained: PASS, one line.
+5. No new features: PASS.
+6. Applies to this tree: PASS (clean apply verified).
+
+**Exception category:** A hardware timing workaround (a delay adjustment
+for hardware behaviour).
+
+**Decision:** The benefit is modest, but the risk is zero, the fix is a
+vendor-provided hardware timing workaround, and stable already takes
+fixes for this tool. On balance that favours backporting.
+
+## Verification
+
+- [Phase 1] Read the upstream commit 8f91d453a5410 with `git show`. Tags
+  are only the two SoBs; there is no Reported-by:, Link: or Fixes:.
+- [Phase 2] Read `set_tdp_level_for_cpu()` (lines 1544-1594). The wait
+  runs only on the `force_online_offline` path; next come the uncore
+  adjust, the core mask read, then cgroup v2 isolation or online/offline
+  plus `adjust_scaling_max_from_base_freq()`.
+- [Phase 2] `drivers/cpufreq/intel_pstate.c:832`:
+  `show_base_frequency()` takes the CPPC guaranteed value or
+  `MSR_HWP_CAPABILITIES`, which confirms where the stale value comes
+  from.
+- [Phase 2] `isst-core-tpmi.c:641`: `tpmi_adjust_uncore_freq()` uses the
+  `ISST_IF_GET_PERF_LEVEL_INFO` ioctl and does not read HWP caps.
+- [Phase 3] `git blame` gives 14f0cf6cfa53a. `git log -S"usleep(2000)"`
+  gives f981dc171c04c (December 2020).
+- [Phase 3] `git log master -- tools/power/x86/intel-speed-select/`
+  shows the batch (e31e445b6ca10, cd0342cbad708, 346629565a356,
+  8f91d453a5410, 0e264bd2743cd), with no prerequisites.
+- [Phase 4] `b4 dig -c 8f91d453a5410 -a`: the lore server returned
+  errors and nothing matched.
+- [Phase 4] A `lei q` search for Srinivas's intel-speed-select mail
+  since 2026-09-01 found the GIT PULL "for-sst-v7.4.rc1" listing this
+  patch, and Ilpo's "Pulled into review-ilpo-next" reply. No standalone
+  posting or review was found.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git merge-base --is-
+  ancestor 8f91d453a5410 HEAD` says it is not in the tree.
+- [Phase 6] `HEAD:isst-config.c` is blob 2faff1aead526, matching the
+  patch's pre-image. `git apply --check` succeeds.
+- [Phase 7] `git log v<ver>..stable-push/linux-<ver>.y` shows intel-
+  speed-select fixes in 6.12.y, 6.18.y and 7.1.y (fd leak, pidfile
+  hardening).
+- UNVERIFIED: which platforms need more than 2 ms; how much stale HWP
+  caps affect `intel_pstate` init when CPUs are onlined right after the
+  wait.
 
 **YES**
 
- drivers/platform/x86/asus-armoury.h | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ tools/power/x86/intel-speed-select/isst-config.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
-index 0e301d663d0c2..6dfe5ddfe4ac4 100644
---- a/drivers/platform/x86/asus-armoury.h
-+++ b/drivers/platform/x86/asus-armoury.h
-@@ -1056,6 +1056,20 @@ static const struct dmi_system_id power_limits[] = {
- 			.requires_fan_curve = true,
- 		},
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_NAME, "GA401IHR"),
-+		},
-+		.driver_data = &(struct power_data) {
-+			.ac_data = &(struct power_limits) {
-+				.ppt_pl1_spl_max = 80,
-+				.ppt_pl1_spl_min = 15,
-+				.ppt_pl2_sppt_max = 80,
-+				.ppt_pl2_sppt_min = 15,
-+			},
-+			.requires_fan_curve = true,
-+		},
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_BOARD_NAME, "GA401Q"),
+diff --git a/tools/power/x86/intel-speed-select/isst-config.c b/tools/power/x86/intel-speed-select/isst-config.c
+index 2faff1aead526..e1aa4c2853b3f 100644
+--- a/tools/power/x86/intel-speed-select/isst-config.c
++++ b/tools/power/x86/intel-speed-select/isst-config.c
+@@ -1545,7 +1545,7 @@ static void set_tdp_level_for_cpu(struct isst_id *id, void *arg1, void *arg2, vo
+ 		struct isst_pkg_ctdp_level_info ctdp_level;
+ 
+ 		/* Wait for updated base frequencies */
+-		usleep(2000);
++		usleep(10000);
+ 
+ 		/* Adjusting uncore freq */
+ 		if (!is_dmr_plus_platform())
 -- 
 2.53.0
 
