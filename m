@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873579;
-	b=xWTtOP5yjvgOelN2t33zAIJpu1Nl2omukD1eRDVsd/IHkCU45LI+0CWgzaph58AWqElh
-	 FSkDrY1MdnGqgCmQooMvdZxUpgxcP2B9MBO6igULhJZTS7yztP3mZ7nBmlWO6NEPj4dY7
-	 R83eInEkSoVenyomVo7whHzirwOGrZsAVdOxP1lgAa5b9tq2MfQSJlAWiLi63rHAOav6e
-	 4JuuOwTQ5L7ERLhImJfDdmawm8x2bQjwWxxueZUL9sK3S6DA4RJVUYMX2NY0Fk/NrELqq
-	 gnt/knRRAqo0InydKJn4ZuYnXl/UlgBRFEr3u//m+QkBElyImBxcHIXE8IX1L13PMjg==
+	t=1797873627;
+	b=eZqwFxhLQvdnanTAByHOj4nvyDKsMmA7AoXrbSpHHmfPDDrrm3KoUJQIQW61PCVEyNid
+	 9KAhDIDp/mZ9qG3Rx+Cll/GSq12mTZZPr6INH/KVDkBlmRWQ6oVv55QytewSPGrhA+VJk
+	 69obZh2qbEeRepdQVqJVmxCPgXdsZkyyTTOVod0y7OLSxilziUv9QabDDXmE6Bwj/lHWj
+	 0G+0dpPAWwhGL7tT1HfYgPUSLQk4M3HvfVppwMtcZIC3QzKYXR/d4e4UafDaQzD5RCJh2
+	 BQCEXFtBifMEbf3xHoYL3kpCf/Hms48D7u0MhvUtmEYMm+8CTx7yQ4AZV9RNOeGYkIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873627;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=Lu9OgbpKx2B+YxFSPvvT0cVVrmwpY3OXeoqyavzrrbA=;
-	b=kZ4/mZiFMrpwv4gs/IkxBy2anBBwnpgTGt54wRMxI74KOIT2lgBW/p9lPRt/9D9AV1fl
-	 pWC8O+CHNGlzG/BruEddgZxJkgPu7u8nBpRTTV4dS+JaVOuxQwjlljJzV31WCwLykbBAi
-	 IfFYlGCkXmqzvfwxFTV8lUyQ0Ft78YmTq5jYr+C1t2s+0gkqUISvU70kYf+9Zl8V9A6+e
-	 g7nIXEHTmUfpSn1fbRTDYvDChdSqh9XjcUOu5JYPWjxWl/eQAcOpUggsgP84uvPwNXPCI
-	 hnfH7UnNouSt41lxwkmlw2QJ9Gi38WTMDa13P4+l7iI/CqfsO4GXXqh3Gd0Kiv/dAXQ==
+	bh=YpQTpQoH7Jd3uU+QJn6FUkWYL1yOK6xDVGZDDChHWos=;
+	b=wKyu7zAO5XPmEMooSJM0OcPdlp68OyNt9amJe6KeU/3ktsN6VJ4QP3BhxhaKKiNxUDrj
+	 2w5ZgHI2ImurSXr4u2L8mVFS5wR/5C+D3+WrNS+KtqfRyZzUGqM22hkPWJtJ09xA+s4nA
+	 u2j3hIVcuPoDslX82parcnLmFPgPL/3y46NkqfVxVJ379FB7/8Vw55S2RNW/rCB7YoFKB
+	 hJ3VMh4WevYGr08oeYIS/lc110C7pdI0evsMYs6PuPhgtvntAXCpPxuMTuz+FaeHuqdYQ
+	 ApZ5NUXRNmwc6wQRYo/8DAQ3Hx3VMxgwfgUaz1qLApUZHeC+2SrG6ZblmhbcXNw5Yfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Bb3mLr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmJ6AOX9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D204A6093171;
-	Mon, 21 Dec 2026 17:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52C0D607A8C7;
+	Mon, 21 Dec 2026 17:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Bb3mLr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B5821F008B5;
-	Mon, 21 Dec 2026 17:19:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmJ6AOX9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D9501F000D9;
+	Mon, 21 Dec 2026 17:20:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873579;
-	bh=Lu9OgbpKx2B+YxFSPvvT0cVVrmwpY3OXeoqyavzrrbA=;
+	s=k20260515; t=1797873627;
+	bh=YpQTpQoH7Jd3uU+QJn6FUkWYL1yOK6xDVGZDDChHWos=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j+Bb3mLrolcpBVhJcJlBSOK60Zll+b4Jt+YfXowOsCf+g4Chbvb5UNDIgbEXR5Pfb
-	 zdaGVnkznYnov0pGZY+qAmwW6j2xlI3FuuSH4sZE1OnEabzEoBZJzN2zBVTNymHGHa
-	 JTyPvxfRJ4PKdmca0JmUseexi8xNA0teSjcOz7mFCHkV4EjTIXvf9ResFVrhEmPEOs
-	 0dnfSGk+i74d3T4NklpntRKq2HVTJjxA2VaqvMYIYcMQjdQl4GkgFb+nEzF9eezx81
-	 haVbdfYCyqVWzBBGfGDpml9jYYbqCIZRKh/UvGJ2RUfJKmsbPMX6v/vTJlG9GF9ot3
-	 TkjktVOM8ygBw==
+	b=dmJ6AOX9TlhA4Sz5z9fSDC6YS4FToJx809H672rQ4DbG9WrPgWGQmX8ZmfjqLE1qo
+	 LgDxN8Ub5M2+DpLG7exs2cty+HJ0KWUJfNUQVrCJFbjZ2Ejt/9/ryatn3CNfZMCCfP
+	 /+M4TbDOVAOngVJCmgTTwpaveDZYATDIQr1Oyda0G/bHQNI92cs3wgyqX5rKWUs/ta
+	 8mRUJxGNgUzvwv5eCrvTHfus75Mf8a+aDezWCdsE1l12lDzReFLL2DDSAJVBMxxZBl
+	 STAsrUHVDBM3edtPdqLLFUAxfHyT0Qc/Obczox43sYYEUS1l6iVrqijpQY5qTewyAS
+	 TJZjxWIZTElGQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Aaron Erhardt <aer@tuxedocomputers.com>,
-	Werner Sembach <wse@tuxedocomputers.com>,
+Cc: "Derek J. Clark" <derekjohn.clark@gmail.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86/tuxedo: Set HID report ID on success
-Date: Mon, 21 Dec 2026 11:52:00 -0500
-Message-ID: <20261221171316.1184659-205-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: Add XBOX ROG Ally X 20 Tunables
+Date: Mon, 21 Dec 2026 11:52:28 -0500
+Message-ID: <20261221171316.1184659-233-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,18 +71,14 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Aaron Erhardt <aer@tuxedocomputers.com>
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 
-[ Upstream commit b6bdd22c3b92abe6f192ab533b843b52346a7640 ]
+[ Upstream commit 148794d9f0d29e25283978302c41533b81b20b8c ]
 
-While not strictly necessary due to the synchronous handling of HID
-requests, it is better to set the ID of the HID report before
-returning the buffer. This also better complies with the HID spec and
-avoids problems with userspace tools expecting a report ID.
+Adds Tunable table for XBOX ROG Ally X 20.
 
-Reviewed-by: Werner Sembach <wse@tuxedocomputers.com>
-Signed-off-by: Aaron Erhardt <aer@tuxedocomputers.com>
-Link: https://patch.msgid.link/20261007080202.81694-3-aer@tuxedocomputers.com
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+Link: https://patch.msgid.link/20261018160603.65449-1-derekjohn.clark@gmail.com
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -91,312 +86,259 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-I'm leaving `/tmp/tux-dig/v1.mbox` and `v2.mbox` in place because I
-didn't create them. My two scratch files are removed.
+# Should 148794d9f0d29 ("platform/x86: asus-armoury: Add XBOX ROG Ally X
+20 Tunables") go to the local v7.3.6 tree?
 
-## Phase 1: Commit message forensics
+**Short answer:** yes. It's a data-only DMI quirk entry for one device,
+the driver and code it relies on are already in v7.3.6, and it applies
+cleanly. One thing cuts the other way: no earlier asus-armoury power-
+limit entry has ever gone to stable.
 
-**Step 1.1, subject.** Record: subsystem is `platform/x86/tuxedo`
-(TUXEDO NB04 virtual HID LampArray driver). The verb is "Set", for
-setting `buf[0]` to the report ID on a successful HID raw request.
+## Phase 1: Commit message
 
-**Step 1.2, tags.** Record:
-- Reviewed-by: Werner Sembach, who wrote the driver.
-- Reviewed-by and Signed-off-by: Ilpo Järvinen, the platform/x86
-  maintainer.
-- Signed-off-by: Aaron Erhardt, the author and now the TUXEDO maintainer
-  (f179daadefce0).
-- Link: patch.msgid.link/20261007080202.81694-3, which is patch 3 of the
-  series.
-- There is no Fixes:, Reported-by:, or Cc: stable tag.
+- **1.1 Subject.** Record: subsystem `platform/x86: asus-armoury`. Verb
+  "Add". Adds the power-limit tunable table for the XBOX ROG Ally X 20
+  handheld.
+- **1.2 Tags.** Record:
+  - Author SoB: Derek J. Clark.
+  - `Link:` to the patch.msgid.link posting.
+  - `Reviewed-by` and SoB from Ilpo Järvinen, the pdx86 maintainer.
+  - No `Fixes:`, `Reported-by`, `Tested-by` or `Cc: stable`.
+- **1.3 Body.** Record: a single line, "Adds Tunable table for XBOX ROG
+  Ally X 20." It names no symptom, trace or affected version.
+- **1.4 Hidden fix?** Record: not a hidden bug fix. It is a per-device
+  DMI table entry, the same kind of entry upstream titles "Add power
+  limits quirk for …".
 
-**Step 1.3, body.** Record: the author says the change is "not strictly
-necessary due to the synchronous handling", but that it follows the HID
-spec better and "avoids problems with userspace tools expecting a report
-ID". The v4 cover letter adds that new userspace tooling and a WIP
-generic LampArray driver "uncover[ed] some problems". The author
-describes the symptom (userspace tools get the wrong report ID) but not
-the mechanism.
+## Phase 2: Diff
 
-**Step 1.4, hidden fix?** Record: yes. Phase 2 shows that the "not
-strictly necessary" framing is wrong for the hidraw path.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** Record: one file, about +22/−9 lines, in one function,
-`tux_ll_raw_request()`. It is a surgical change.
-
-**Step 2.2.** Record: every `return handle_X(...)` becomes `ret =
-handle_X(...); break;`, and the function ends with `if (ret > 0) buf[0]
-= reportnum; return ret;`. Every path that returned early with -EINVAL
-still does. If no report ID matches, the function still returns -EINVAL.
-The only behavioral change is that `buf[0]` is written on success.
-
-**Step 2.3, bug mechanism.** Record: category is uninitialized data plus
-a broken documented ABI. I checked `hidraw_get_report()`
-(drivers/hid/hidraw.c:227-250) in this tree:
-- It allocates the buffer with `kmalloc(count)`, which does not zero it.
-- It reads the report number into a local variable only, so `buf[0]` is
-  never filled.
-- It calls `__hid_hw_raw_request()`, which goes straight to
-  `tux_ll_raw_request()`.
-- It then does `copy_to_user(buffer, buf, len)`.
-
-The two GET handlers, `handle_lamp_array_attributes_report` and
-`handle_lamp_attributes_response_report`, fill every field of their
-`__packed` structs except `report_id`, which is declared `const u8` and
-never written. So HIDIOCGFEATURE returns:
-- one byte of uninitialized kernel heap in byte 0 (a 1-byte infoleak,
-  the kind KMSAN reports as kernel-infoleak), and
-- the wrong report ID, where 0x01 or 0x03 was expected.
-
-`Documentation/hid/hidraw.rst:127` says "The returned report buffer will
-contain the report number in the first byte". `usbhid_get_raw_report()`
-honors that with `buf[0] = report_number`.
-
-**Step 2.4, fix quality.** Record: obviously correct. Every handler
-returns either `sizeof(*rep)` (>0) or a negative errno, so the `ret > 0`
-check is exact. On SET requests `buf[0]` already holds `reportnum`,
-because hidraw takes the report number from `buf[0]`, so the write
-changes nothing there. No locking or API change is involved. Regression
-risk is close to nil.
+- **2.1 Inventory.** Record: one file, `drivers/platform/x86/asus-
+  armoury.h`, +26/-0. It adds one entry before the `{}` terminator of
+  `power_limits[]`. Data only, no code.
+- **2.2 Flow.** Record: on a system whose `DMI_BOARD_NAME` contains
+  "RC74XA":
+  - **Before:** `init_rog_tunables()` finds no match, prints "No
+    matching power limits found for this system" and returns 0, leaving
+    `rog_tunables[AC/DC]` NULL.
+    - `asus_fw_attr_add()` still creates the `ppt_*` attribute groups,
+      because `ac_rog_tunables` is NULL and `should_create` stays true.
+    - Every show/store handler (`__ROG_TUNABLE_RW`,
+      `__ROG_TUNABLE_SHOW`, `__ROG_TUNABLE_SHOW_DEFAULT`) then returns
+      `-ENODEV`.
+  - **After:** the AC/DC tunables are allocated with bounded limits: PL1
+    7–35 W, PL2 13–45 W, PL3 19–55 W, with DC defaults 17/21/26.
+- **2.3 Mechanism.** Record: category (h), hardware workaround/DMI match
+  table entry. It enables an existing driver feature (TDP/PPT control)
+  on a new board.
+- **2.4 Quality.** Record:
+  - Init only sets in-memory defaults; nothing is written to firmware at
+    boot (checked in `init_rog_tunables()` and `asus_fw_init()`).
+  - The entry is appended last, so `dmi_first_match()` cannot pick it
+    over any existing entry.
+  - None of the existing strings ("RC71", "RC72", "RC73XA") is a
+    substring of "RC74XA", so no other board changes behaviour.
+  - Regression risk is essentially nil.
 
 ## Phase 3: Git history
 
-**Step 3.1, blame.** Record: all 49 lines of `tux_ll_raw_request` come
-from cfd84b3f419bf, "Add virtual LampArray for TUXEDO NB04 devices",
-which is in v6.16 (`platform-drivers-x86-v6.16-1~36`). That code is in
-this tree.
-
-**Step 3.2, Fixes: tag.** Record: none on this patch. The bug dates to
-cfd84b3f419bf, which is present here.
-
-**Step 3.3, file history.** Record: the local tree carries only three
-tuxedo commits: cfd84b3f419bf, 9f080c9f2099b, and 8c3b84ec05456. The
-last is the stable backport of patch 5/6 from this same series.
-Mainline's series is 7a267229b0bc1 (drvdata), b6bdd22c3b92a (this
-patch), ef6ff9aebf5b8 (intensity), 5c9c54dfa28c9 (LED map), and
-bb47fafd94656 (docs).
-
-**Step 3.4, author.** Record: Aaron Erhardt works at TUXEDO, and the
-series makes him a maintainer of TUXEDO DRIVERS.
-
-**Step 3.5, dependencies.** Record: `git apply --check` of the upstream
-patch against v7.3.6 succeeds without 7a267229b0bc1. The patch is
-standalone.
+- **3.1 Blame.** Record: the neighbouring Ally entries
+  (RC71/RC72/RC73XA) and the table infrastructure come from
+  39ae6c50e599a ("add ppt_* and nv_* tuning knobs", 2025-11) and
+  f99eb098090e4. Both are in v6.19, so they are present in 7.3.
+- **3.2 Fixes: tag.** Record: none, so there is nothing to follow.
+- **3.3 File history.** Record: since v6.19 the file has had dozens of
+  standalone per-model entries (FX517ZR, FA608WV, G635LX, …). In
+  v7.4-rc1 this commit sits among seven other standalone "power limits
+  quirk" entries. It is not part of a series and has no prerequisites.
+- **3.4 Author.** Record: Derek J. Clark is a regular contributor in the
+  handheld/OGC area. Applied by Ilpo Järvinen, the pdx86 maintainer.
+- **3.5 Dependencies.** Record: none. It uses only fields that already
+  exist in 7.3's `struct power_data` and `struct power_limits`. It is
+  standalone.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: `b4 dig` matched v4 2/6 (20260928085448.9024-3),
-and the series history shows v1, v2, v4, then the applied v5 (the
-2026-10-07 Link). The changelog was v2 (single thread), v3 (better
-commit messages), v4 (Fixes tag added on 4/6). Nobody objected to or
-NAKed this patch. The only review discussion in the thread was Ilpo's
-note on Fixes-tag formatting and carrying review tags for patch 4/6.
+- **4.1 Thread.** Record: `b4 dig -a` finds only v1 (2026-10-18). The
+  thread has two messages: the patch, and Ilpo's "applied to review-
+  ilpo-next" reply. No review comments, no NAKs, no stable discussion.
+- **4.2 Recipients.** Record: Ilpo, Hans de Goede, Corentin Chary, Denis
+  Benato, platform-driver-x86, LKML and the OGC list.
+- **4.3 Bug report.** Record: none; there is no `Reported-by` or
+  bugzilla.
+- **4.4 Series.** Record: a standalone patch.
+- **4.5 Stable history.** Record: `~/stable-queue` has only ever carried
+  two asus-armoury patches: the mini-LED fix (7.0.11) and the dGPU fix
+  (7.3.6). None of the roughly 40 earlier per-model power-limit entries
+  went to any stable tree.
+  - The closest analog in the same subsystem, hp-wmi board-ID additions
+    for Omen thermal profiles (8D26, 8DD6, 8A17), was accepted into
+    7.1.y–7.3.y. Those carried `Cc: stable`.
 
-**Step 4.2.** Record: the patch went to Hans de Goede, Ilpo Järvinen,
-and platform-driver-x86@. Ilpo applied it with his Reviewed-by.
+## Phase 5: Code semantics
 
-**Step 4.3.** Record: there is no separate bug report. The cover letter
-says userspace tooling exposed the problems.
-
-**Step 4.4.** Record: this is part of a 6-patch series. Only the LED-map
-patch had Cc: stable, and it is already in this tree. This patch does
-not depend on the others.
-
-**Step 4.5.** Record: a lore search returned only stable release-
-announcement hits I couldn't confirm, and a second query timed out.
-Stable-list discussion is UNVERIFIED.
-
-## Phase 5: Semantic analysis
-
-**Step 5.1.** Record: `tux_ll_raw_request()` is the only function
-changed.
-
-**Step 5.2.** Record: it is called only through
-`hid_ll_driver.raw_request` (`__hid_hw_raw_request`). In practice that
-means hidraw's HIDIOCGFEATURE and HIDIOCSFEATURE.
-
-**Step 5.3.** Record: it calls the six `handle_lamp_*` handlers and
-nothing else.
-
-**Step 5.4.** Record: the call chain is `ioctl(HIDIOCGFEATURE)` →
-`hidraw_get_report` → `__hid_hw_raw_request` → `tux_ll_raw_request` →
-`copy_to_user`. Any process that can open `/dev/hidraw*` can trigger it:
-root by default, or users granted uaccess by RGB-tool udev rules.
-
-**Step 5.5.** Record: usbhid and i2c-hid already write the report ID
-into byte 0. This driver was the outlier.
+- **5.1 Functions.** Record: none modified; only the data consumed by
+  `init_rog_tunables()` changes.
+- **5.2 Callers.** Record: `init_rog_tunables()` is called once, from
+  `asus_fw_init()` at module init.
+- **5.3 Callees.** Record: `dmi_first_match`, `kzalloc_obj`. There is no
+  hardware I/O at init.
+- **5.4 Reachability.** Record: userspace TDP tools read and write the
+  `/sys/class/firmware-attributes/asus-armoury/attributes/ppt_*` files.
+  Without the entry they get `-ENODEV` on this device.
+- **5.5 Pattern.** Record: the same pattern exists for every model in
+  the table. The RC74XA values match RC73XA except the AC PL2 minimum
+  (13 here vs 14).
 
 ## Phase 6: Local tree
 
-**Step 6.1.** Record: this tree is v7.3.6, and the code that leaves
-`buf[0]` unset is present at wmi_ab.c:766-814.
-
-**Step 6.2.** Record: the patch applies cleanly (verified).
-
-**Step 6.3.** Record: no other fix for this is in the tree.
+- **6.1 Code present?** Record: the tree is v7.3.6. The driver, the
+  `power_limits[]` table and the RC73XA neighbour entry are all present.
+  The RC74XA entry is absent.
+- **6.2 Apply.** Record: `git apply --check` of the upstream patch
+  succeeds, with hunk #1 at offset -147. The context lines are
+  identical.
+- **6.3 Already here?** Record: no RC74XA entry exists anywhere in the
+  tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: platform/x86 driver for TUXEDO Sirius 16 (NB04)
-laptops. Criticality is PERIPHERAL.
-
-**Step 7.2.** Record: the driver is young, about three releases old, and
-only now getting fixes from its vendor.
+- **7.1 Criticality.** Record: `drivers/platform/x86`, ASUS-specific.
+  Peripheral, but handheld Linux gaming is a sizeable user group, and
+  TDP control is the main thing it needs from this driver.
+- **7.2 Activity.** Record: very active, with frequent per-model table
+  additions.
 
 ## Phase 8: Impact and risk
 
-- **Who is affected (8.1):** owners of TUXEDO NB04 laptops who use
-  userspace lighting tools through hidraw.
-- **Trigger (8.2):** every GET_FEATURE request. It is deterministic, not
-  a race.
-- **Failure mode (8.3):** userspace gets a wrong or garbage report ID
-  and tools that check it reject the report, which is a functional bug.
-  On top of that, one uninitialized heap byte leaks to a privileged or
-  uaccess user. Severity is MEDIUM, as a functional break of the
-  documented ABI plus a minor infoleak.
-- **Benefit/risk (8.4):** benefit is moderate, risk is very low
-  (mechanical, about 20 lines, one driver).
+- **8.1 Who is affected.** Record: only owners of RC74XA (XBOX ROG Ally
+  X 20) hardware.
+- **8.2 Trigger.** Record: every boot on that device. The power-limit
+  interface is unusable without the entry.
+- **8.3 Severity.** Record: MEDIUM-LOW. The interface fails with
+  `-ENODEV`; there is no crash and no data loss.
+- **8.4 Risk/benefit.** Record:
+  - **Benefit:** moderate, for one device class: working TDP control on
+    a handheld.
+  - **Risk:** close to zero: 26 lines of data, scoped by DMI, with no
+    runtime effect anywhere else.
 
 ## Phase 9: Synthesis
 
+### Evidence
+
 **For backporting:**
-- It fixes a real violation of the documented hidraw ABI, and the
-  vendor's own tooling ran into it.
-- It closes a 1-byte uninitialized-memory copy to userspace.
-- The change is tiny and obviously correct.
-- Two people reviewed it, including the maintainer who applied it.
-- It applies cleanly to v7.3.6.
-- The buggy code (v6.16) is in this tree, and a sibling fix from the
-  same series already went into 7.3.y.
+- It is a DMI quirk entry for one device, in a driver that already
+  exists in this tree.
+- It makes the existing PPT tunables work on that device; without it
+  they return `-ENODEV`.
+- It is data only and can't affect other machines.
+- It applies cleanly and needs nothing else.
+- The pdx86 maintainer reviewed it.
+- The same subsystem's board-ID additions (hp-wmi) are routinely taken
+  into these stable trees.
 
-**Against backporting:**
-- The author called it "not strictly necessary".
-- It is peripheral hardware, and the infoleak is a single byte reachable
-  only by privileged or uaccess users.
+**Against:**
+- It fixes no crash or corruption; the device runs fine on firmware-
+  default limits.
+- None of the ~40 sibling asus-armoury power-limit entries has gone to
+  stable.
+- 7.3.y is a short-lived non-LTS series.
 
-**Stable rules checklist:**
-1. Obviously correct: PASS.
-2. Real bug: PASS (ABI violation plus uninitialized byte).
-3. Important: PASS, marginal (infoleak plus broken userspace
-   interaction).
-4. Small: PASS.
-5. No new features: PASS.
-6. Applies: PASS.
+**Unresolved:** I could not verify how many 7.3.y users own this device,
+or that the limit values match ASUS's own (Armoury Crate) limits.
 
-**Exception category:** none applies.
+### Stable rules checklist
+
+1. Obviously correct and tested: PASS. Data only, maintainer-reviewed,
+   mirrors the neighbouring RC73XA entry.
+2. Fixes a real issue for users: PASS. The PPT interface is unusable
+   (`-ENODEV`) on this device without it.
+3. Important issue: FAIL as a severity bug. It is covered instead by the
+   quirk/device-ID exception.
+4. Small and contained: PASS. +26 lines, one table.
+5. No new features or APIs: PASS. No new interface; an existing one
+   becomes usable on one more board.
+6. Applies to the local tree: PASS. Clean apply verified.
+
+**9.3 Exception category:** hardware quirk / DMI-table device entry for
+an existing driver.
+
+**9.4 Decision:** the only argument against is that past siblings were
+not taken, and that is about consistency, not risk. The stable rules
+explicitly allow device IDs and quirks, and the risk of this entry is
+essentially zero. On balance, yes.
 
 ## Verification
-- [Phase 1] Read the commit message. Its tags are two Reviewed-by, Link,
-  and Signed-off-by, with no Fixes: or Reported-by.
-- [Phase 2] Read `hidraw_get_report()` at hidraw.c:191-262. It uses
-  `kmalloc()`, sends a local report number, and does `copy_to_user` of
-  `buf`, so `buf[0]` is never set by the core.
-- [Phase 2] Read the GET handlers at wmi_ab.c:475-577. Every field
-  except the `const report_id` is written, so the leak is exactly byte
-  0.
-- [Phase 2] Read Documentation/hid/hidraw.rst:121-129. The returned
-  buffer must contain the report number in byte 0. Report IDs are
-  0x01-0x06 (wmi_ab.c:24-29).
-- [Phase 2] usbhid's `hid-core.c:892` sets `buf[0] = report_number`,
-  which matches the ABI.
-- [Phase 3] `git blame`: all of `tux_ll_raw_request` comes from
-  cfd84b3f419bf (v6.16). `git describe --contains` gives platform-
-  drivers-x86-v6.16-1~36.
-- [Phase 3] `git log v7.3..origin/master`: the upstream commit is
-  b6bdd22c3b92a. 8c3b84ec05456, the backport of series patch
-  5c9c54dfa28c9, is already in this tree.
-- [Phase 3] `git apply --check` of b6bdd22c3b92a on v7.3.6 succeeds with
-  no prerequisites.
-- [Phase 4] `b4 dig -a` found revisions v1, v2, and v4, and the applied
-  version is v5. `b4 dig -m` saved the thread: no objections to this
-  patch, and the only Cc: stable in the series is on the LED-map patch.
-- [Phase 5] The function is reached only through `.raw_request`, from
-  the hidraw ioctls.
-- UNVERIFIED: whether the stable list has discussed this patch (the lore
-  query timed out).
-- UNVERIFIED: which specific userspace tools broke (the cover letter
-  doesn't name them).
+
+- [Phase 1] Read the full message (`git show 148794d9f0d29`). Tags: Ilpo
+  `Reviewed-by` and SoB, `Link:`. No `Fixes:`, `Reported-by` or `Cc:
+  stable`.
+- [Phase 2] Read `init_rog_tunables()` (asus-armoury.c ~1023–1142): with
+  no match it warns and returns 0, and init writes nothing to firmware.
+- [Phase 2] Read `asus_fw_attr_add()` (~968–985): attributes are still
+  created when `ac_rog_tunables` is NULL.
+- [Phase 2] Read the `__ROG_TUNABLE_*` macros (asus-armoury.h:222–282):
+  every handler returns `-ENODEV` when tunables are NULL.
+- [Phase 2] Checked existing DMI strings: only RC71, RC72 and RC73XA are
+  Ally entries, and none is a substring of RC74XA.
+- [Phase 3] `git log -S'"RC73XA"'`: the Ally entries came in
+  39ae6c50e599a (v6.19), so they are in this tree.
+- [Phase 3] `git log v7.3..origin/master`: found the upstream SHA
+  148794d9f0d29, standalone among other per-model entries.
+- [Phase 4] `b4 dig -a`: v1 only.
+- [Phase 4] `b4 dig -w`: recipient list as listed in 4.2.
+- [Phase 4] `b4 dig -m`: two-message thread with no review comments and
+  no stable mention.
+- [Phase 4] `~/stable-queue` history: only two asus-armoury patches ever
+  queued, and no power-limit entries. hp-wmi board-ID additions are in
+  releases 7.1.5, 7.2.4 and 7.3.6, all with `Cc: stable`.
+- [Phase 6] `git describe`: v7.3.6.
+- [Phase 6] `git apply --check`: succeeds at offset -147.
+- UNVERIFIED: the size of the RC74XA user base on 7.3.y, and whether the
+  limit values match ASUS's own (Armoury Crate) limits.
 
 **YES**
 
- drivers/platform/x86/tuxedo/nb04/wmi_ab.c | 26 +++++++++++++++++------
- 1 file changed, 19 insertions(+), 7 deletions(-)
+ drivers/platform/x86/asus-armoury.h | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/drivers/platform/x86/tuxedo/nb04/wmi_ab.c b/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
-index 38a719381fdc5..5ef5d34789e8c 100644
---- a/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
-+++ b/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
-@@ -766,6 +766,8 @@ static int handle_lamp_array_control_report(struct hid_device *hdev __always_unu
- static int tux_ll_raw_request(struct hid_device *hdev, u8 reportnum, u8 *buf,
- 			      size_t len, unsigned char rtype, int reqtype)
- {
-+	int ret = -EINVAL;
-+
- 	if (rtype != HID_FEATURE_REPORT)
- 		return -EINVAL;
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+index 7134f80c0c427..c1e45adc718c8 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -2623,6 +2623,32 @@ static const struct dmi_system_id power_limits[] = {
+ 			},
+ 		},
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_NAME, "RC74XA"),
++		},
++		.driver_data = &(struct power_data) {
++			.ac_data = &(struct power_limits) {
++				.ppt_pl1_spl_min = 7,
++				.ppt_pl1_spl_max = 35,
++				.ppt_pl2_sppt_min = 13,
++				.ppt_pl2_sppt_max = 45,
++				.ppt_pl3_fppt_min = 19,
++				.ppt_pl3_fppt_max = 55,
++			},
++			.dc_data = &(struct power_limits) {
++				.ppt_pl1_spl_min = 7,
++				.ppt_pl1_spl_def = 17,
++				.ppt_pl1_spl_max = 35,
++				.ppt_pl2_sppt_min = 13,
++				.ppt_pl2_sppt_def = 21,
++				.ppt_pl2_sppt_max = 45,
++				.ppt_pl3_fppt_min = 19,
++				.ppt_pl3_fppt_def = 26,
++				.ppt_pl3_fppt_max = 55,
++			},
++		},
++	},
+ 	{}
+ };
  
-@@ -775,13 +777,15 @@ static int tux_ll_raw_request(struct hid_device *hdev, u8 reportnum, u8 *buf,
- 		case LAMP_ARRAY_ATTRIBUTES_REPORT_ID:
- 			if (len != sizeof(struct lamp_array_attributes_report_t))
- 				return -EINVAL;
--			return handle_lamp_array_attributes_report(hdev,
-+			ret = handle_lamp_array_attributes_report(hdev,
- 				(struct lamp_array_attributes_report_t *)buf);
-+			break;
- 		case LAMP_ATTRIBUTES_RESPONSE_REPORT_ID:
- 			if (len != sizeof(struct lamp_attributes_response_report_t))
- 				return -EINVAL;
--			return handle_lamp_attributes_response_report(hdev,
-+			ret = handle_lamp_attributes_response_report(hdev,
- 				(struct lamp_attributes_response_report_t *)buf);
-+			break;
- 		}
- 		break;
- 	case HID_REQ_SET_REPORT:
-@@ -789,28 +793,36 @@ static int tux_ll_raw_request(struct hid_device *hdev, u8 reportnum, u8 *buf,
- 		case LAMP_ATTRIBUTES_REQUEST_REPORT_ID:
- 			if (len != sizeof(struct lamp_attributes_request_report_t))
- 				return -EINVAL;
--			return handle_lamp_attributes_request_report(hdev,
-+			ret = handle_lamp_attributes_request_report(hdev,
- 				(struct lamp_attributes_request_report_t *)buf);
-+			break;
- 		case LAMP_MULTI_UPDATE_REPORT_ID:
- 			if (len != sizeof(struct lamp_multi_update_report_t))
- 				return -EINVAL;
--			return handle_lamp_multi_update_report(hdev,
-+			ret = handle_lamp_multi_update_report(hdev,
- 				(struct lamp_multi_update_report_t *)buf);
-+			break;
- 		case LAMP_RANGE_UPDATE_REPORT_ID:
- 			if (len != sizeof(struct lamp_range_update_report_t))
- 				return -EINVAL;
--			return handle_lamp_range_update_report(hdev,
-+			ret = handle_lamp_range_update_report(hdev,
- 				(struct lamp_range_update_report_t *)buf);
-+			break;
- 		case LAMP_ARRAY_CONTROL_REPORT_ID:
- 			if (len != sizeof(struct lamp_array_control_report_t))
- 				return -EINVAL;
--			return handle_lamp_array_control_report(hdev,
-+			ret = handle_lamp_array_control_report(hdev,
- 				(struct lamp_array_control_report_t *)buf);
-+			break;
- 		}
- 		break;
- 	}
- 
--	return -EINVAL;
-+	/* Set report number on success */
-+	if (ret > 0)
-+		buf[0] = reportnum;
-+
-+	return ret;
- }
- 
- static const struct hid_ll_driver tux_ll_driver = {
 -- 
 2.53.0
 
