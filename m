@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873909;
-	b=XWw4Ty1/bg6gkEebVx6Twk7KkvE+PZzxe7iXyXAvB5y4VKP8NbUmfk3pw1ct01P1lCjr
-	 JZPhsoNGoYdCWwgEBgcNsTDpZtM/oEkRlNuZZNkOCs8HO0fc6wm9GaUwTKbo3mfhKmuZM
-	 f8zA8DoQ/8y1bUTkMpu07No1Uc1xroWWyXZdcADNxwTrDk9oBB7RyzsZFjVvLnRFO1i3V
-	 IaMJAfWTyKLbnyj/Cp46rgUGcPIrXi1NCuaOvLIlMs8BMw1G2nmeoPp9+m6adGgAqV5//
-	 278t0aDa1bqjGhYaK1FS//Q06OJJoKbZl75KEdd8ooRyIOoPyFdzjKEjiBKLRaVXF3Q==
+	t=1797873989;
+	b=BypB2zEY2DzWAPHSh5SBfPLfagDalLO/Fe+ffy/uT/8VDBFJ3GsR6ay5oNOIsvMC4I05
+	 SIeWGSbOHkuiq6gX/goupz2ksILLBpMWGShirX9zDK9Wh+mj+axrT72JHb0Hv2rwn08bX
+	 lviAPHzbxoE6Kn/EzEywBfFuG5UosqQnmljEU41r/pd0nNPF7rm9g3h375rTPcvhVbZ2K
+	 mH/tXNL/Aky7Jpp0hz/E5Aa42waqEQRzk8rED/sjcb1WS3P3/0wcvJxN2XccJltEmiQ7W
+	 RpvzJJBRPdA4qMxN2n/n0DRT9n0ZL2uoOb9mnv4+RVGivf+z3yWWJOyzAAkqi2ZoDaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873989;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=31AmJOLpY66BU2eVjKi6xosm9lHaUojOegx1vI4gc6g=;
-	b=z7w2HlVlTHCMlWqhRMLadHHpQhwlkmshuz9BTBgdS/O7NsxpC5r2flI/YGrPvAaWfyM1
-	 fvGP214J6wwoNlra88+j/pMa9gR5GO/+otWoZ5giP4Zo62nzyudd+OKn2Grv18fFjOKIo
-	 JQxieYqz50WATc3icz9uuAtKzofV9XxfvlkZNwcts5k74DG/Cej7cenu7ThQUcIqkdSAU
-	 7/X5AR7W+nSxoImYdsBfcuAzh1Mc0sgMjkJjTJgrmztNpzG/xetfRYrk9odI0kfRO0EoF
-	 a67CwqkbYI6YcFf4uy7IdbkW2Zq9uLoDdUd6XaFnHmlLNp+NlCq/cXMYfq0eDEVZSaw==
+	bh=2iIe8qNMmEXW9FBCu+MXS4/NaolMkcvbWysuNSQ+0cM=;
+	b=wpQOevJOwjDOFR/2e6P1BEQj865Mq4IqNwFrOJFAjwRaZ+DRzRuEHCWAhzbll3xRGgRJ
+	 iqmfXL813l4v7rkiXZTD17zNZmAhAxisvNjeKe8OfhvaAX0ZtzgnJug5cozSzwTaYLjW7
+	 Z0dVLY6f6Z5WLcwkkKTfYD7EsaqXipDXGwOL9DGkeGQhY/qbL9TGOPGy+k2P/Oq6VdIEY
+	 A4aAvXh6CnWPq8Fj/OojUiCv7AyV5Adv+oofJmf5C2rxbJa4CSQ+fMAF3BTmbRPhP6Nti
+	 0T/oEItRDLZEMSJt4hRlFPf4JftEmAQS6OWLD0g4CmmrtRCm4giQJUfLkqf6xW4d59w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MD//igBA";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4KmUAns;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B5DA6073537;
-	Mon, 21 Dec 2026 17:25:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8056074F8B;
+	Mon, 21 Dec 2026 17:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MD//igBA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE081F000D9;
-	Mon, 21 Dec 2026 17:25:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4KmUAns
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9ED21F000D9;
+	Mon, 21 Dec 2026 17:26:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873908;
-	bh=31AmJOLpY66BU2eVjKi6xosm9lHaUojOegx1vI4gc6g=;
+	s=k20260515; t=1797873989;
+	bh=2iIe8qNMmEXW9FBCu+MXS4/NaolMkcvbWysuNSQ+0cM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MD//igBAmIrzRd8Kw5A4NUYMvAD0KST3NosVrMW4jlPYqGX85+LojMuMKpXmzl2QX
-	 BEUGMfm3dJpDUiXhwCzpiLrAMbu6DN8V/Hdy/J8nvdyNzajKGSJNRo2Awz1ohkMDW2
-	 tGODsO55BVfVL6gGqmWJz0WMZJVAWlM2LLbQMi/B+Y4+hLg+4SAJVsCpeXMrvYJMiD
-	 0I0uDYo7xEvbgbiUVHlNHoWKf2q5EZ0PKGClxErO+2BUY2aveKWFWtxHMq5M5K+IyB
-	 c5HWJPcCcWH9lpoUN53TIlwdnqCkiYFc1N3ftllwiOUeingC89IYR8TCtopgq18TU+
-	 dC8finODvEUKw==
+	b=a4KmUAnsrwMeTQCUD8H4osG8NcYcbTAcDK53JsHARWwccdyCFiu6bPM70AOel2YDc
+	 +vke6W5BdD4UEsyvBkMLvNOFcTMv8uRS7MY9K46IwNSKlY2oKPUAp6YLkjtX0MFV/+
+	 yMTcTz6wXVmhUR0GuwusO13YS5gPm/TKkJkAXJCEV6wEFY5944Cv2h+pGp63M8I1s1
+	 vT+l4LYAzVdpG46wfXcZsbPUYCQ7QJQXcVPF3/3QzNNJN3cesV0S7ANGauyJmVajr4
+	 Y8hJFygpLVJ2etRRLyX2YHiWDq/GCEQi3+6vfCWov0XQG1ldhlsY8bynbAmaqCNKB6
+	 i7ZM0KC9lHRuQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tinoy Thomas <yo@t69.dev>,
+Cc: Cymirk <Cymirk@icloud.com>,
+	Denis Benato <denis.benato@linux.dev>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	corentin.chary@gmail.com,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
-	acpi4asus-user@lists.sourceforge.net,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: asus-wmi: add tablet-mode switch quirk for ASUS ProArt PX13
-Date: Mon, 21 Dec 2026 11:54:59 -0500
-Message-ID: <20261221171316.1184659-384-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add support for GX651AR
+Date: Mon, 21 Dec 2026 11:55:36 -0500
+Message-ID: <20261221171316.1184659-421-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,22 +72,24 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Tinoy Thomas <yo@t69.dev>
+From: Cymirk <Cymirk@icloud.com>
 
-[ Upstream commit aa5e0d0fa3cce4e5e54e51b68676ce659a6fd156 ]
+[ Upstream commit c58bd28e12ee1398cd44134d8b24ddbd69fc66e3 ]
 
-The ProArt PX13 (HN7306WV) is a 360-degree convertible. It exposes no
-dedicated SW_TABLET_MODE input switch, but the firmware implements the
-ASUS WMI lid-flip query (DSTS dev_id 0x00060062): it returns 0x10000
-with the lid open and 0x10001 when the screen is folded back, and the
-0xfa (NOTIFY_LID_FLIP) WMI event fires on every fold/unfold transition.
+Add power limit data for the ASUS ROG Zephyrus Duo GX651AR.
 
-Add a DMI quirk selecting the lid-flip dev-id so the driver registers
-SW_TABLET_MODE on the "Asus WMI hotkeys" input device and reports the
-hinge state, matching the existing UX360 behavior.
+The GX651AR uses the following limits:
+- CPU PL1: 30-75 W
+- CPU PL2: 38-80 W
+- NVIDIA Dynamic Boost: 5-25 W
+- NVIDIA TGP: 80-115 W
+- NVIDIA temperature target: 75-87 C
 
-Signed-off-by: Tinoy Thomas <yo@t69.dev>
-Link: https://patch.msgid.link/20260805105618.30736-1-yo@t69.dev
+The same CPU limits and temperature target are available on DC power.
+
+Signed-off-by: Cymirk <Cymirk@icloud.com>
+Signed-off-by: Denis Benato <denis.benato@linux.dev>
+Link: https://patch.msgid.link/20260910205032.153165-1-denis.benato@linux.dev
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -96,300 +97,240 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `aa5e0d0fa3cce` to the checked-out **Linux v7.3.6** tree
-(`1a0388846138e`). On the ASUS ProArt PX13 HN7306WV, the current driver
-maps a hinge transition to `KEY_PROG2` and exposes no tablet-mode switch
-under the default configuration. The patch selects an existing, tested
-path that reports the initial hinge position and subsequent transitions
-through `SW_TABLET_MODE`. It applies cleanly, and the patched driver
-object compiled against this checkout.
+**Verdict: YES.** The commit adds one DMI power-limit entry for the ASUS
+ROG Zephyrus Duo GX651AR to `asus-armoury`, a driver that already exists
+in this tree. It applies cleanly to v7.3.6, can only affect machines
+whose board name is GX651AR, and makes that laptop's power-tuning
+controls usable.
 
-The one concrete regression concern is the panel backlight. The new
-quirk also clears a flag set by the default quirk, which can suppress a
-firmware call at probe. The code change is verified. Its physical effect
-on the PX13 remains unverified.
+## Phase 1: Commit message
 
-### Phase 1. Commit message
+- **1.1** Subsystem is `platform/x86: asus-armoury`; verb "add support".
+  It adds a per-model power-limit table entry. This is a hardware-data
+  addition, not a refactor.
+- **1.2** Tags:
+  - Author: Cymirk.
+  - Submitted by Denis Benato (asus-armoury contributor), with his SoB.
+  - Reviewed-by and SoB from Ilpo Järvinen (pdx86 maintainer).
+  - Link:
+    patch.msgid.link/20260910205032.153165-1-denis.benato@linux.dev
+  - No Fixes:, Reported-by: or Tested-by: tags. Missing Fixes:/Cc:
+    stable is expected and not counted against it.
+- **1.3** The body lists the vendor limits for this model:
+  - CPU PL1 30-75 W and PL2 38-80 W.
+  - NVIDIA Dynamic Boost 5-25 W and TGP 80-115 W.
+  - NVIDIA temperature target 75-87 C.
+  - The same CPU and temperature limits apply on DC power.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `platform/x86: asus-wmi`. Action `add`. The
-stated intent is to select the existing lid-flip switch for the PX13. |
-| 1.2 Tags | `Signed-off-by: Tinoy Thomas <yo@t69.dev>` · `Link:
-https://patch.msgid.link/20260805105618.30736-1-yo@t69.dev` · `Reviewed-
-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>` · `Signed-off-by:
-Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>`. These are the complete
-trailers. |
-| 1.3 Body | The author reports that WMI device `0x00060062` returns
-`0x10000` open and `0x10001` folded, and that event `0xfa` fires in both
-directions. With no dedicated switch, userspace lacks the hinge state.
-The message gives a model and observed readings, with no affected kernel
-release or crash report. |
-| 1.4 Hidden fix | This is a hardware reporting fix described as an
-addition. A momentary key event cannot tell an input consumer whether
-the machine is currently folded, particularly if it was already folded
-at probe. |
+  No crash or symptom is described.
+- **1.4** It is not a hidden fix in the code sense. The practical effect
+  is in Phase 2.3.
 
-### Phase 2. Diff and fix quality
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/platform/x86/asus-nb-wmi.c`, **13 additions,
-0 deletions**, two data hunks. No function body changes. |
-| 2.2 Before and after | Hunk 1 adds `quirk_asus_proart_px13` with
-`.tablet_switch_mode = asus_wmi_lid_flip_devid`. Hunk 2 adds a DMI entry
-before the table terminator. Vendor must contain `ASUSTeK COMPUTER INC.`
-and product must contain `HN7306WV`. On a match, normal probe selects
-the new entry in place of `quirk_asus_unknown`. |
-| 2.3 Mechanism | The default mode is `asus_wmi_no_tablet_switch`.
-Selecting lid-flip mode enables the existing device query, initial
-switch report, and `0xfa` event handler. The handler consumes that event
-before the generic keymap reaches `KEY_PROG2`. |
-| 2.4 Quality and risk | The device ID, event, and switch polarity agree
-with the reported hardware readings. One other field matters:
-`quirk_asus_unknown` and the UX360 quirk set
-`wmi_backlight_set_devstate` to true. The new PX13 entry leaves it
-false. If ACPI selects a non-vendor backlight, probe therefore skips
-`asus_wmi_set_devstate(ASUS_WMI_DEVID_BACKLIGHT, 2, NULL)` on the
-matched machine. [Default quirk](/home/sasha/linux-
-cve/drivers/platform/x86/asus-nb-wmi.c:91) · [Backlight
-branch](/home/sasha/linux-cve/drivers/platform/x86/asus-wmi.c:5302) |
+- **2.1** One file, `drivers/platform/x86/asus-armoury.h`, +27/-0. It
+  adds one entry to the `power_limits[]` DMI table, between GX650RX and
+  GZ302EA. No functions change.
+- **2.2** Before: on a GX651AR, `dmi_first_match(power_limits)` returns
+  NULL. `init_rog_tunables()` logs "No matching power limits found for
+  this system" and leaves `rog_tunables[]` NULL. After: the board
+  matches and `ac_data`/`dc_data` get populated.
+- **2.3** Category is hardware quirk/data (h). Without an entry,
+  `asus_fw_attr_add()` still creates every tunable group the firmware
+  reports (`should_create = true` when `ac_rog_tunables` is NULL). But
+  every `current_value` store, `default_value` show and min/max show
+  returns `-ENODEV`, because the macros check `!tunables ||
+  !tunables->power_limits`. The PPT and NVIDIA knobs are visible but
+  unusable on this laptop. With the entry they work within the vendor
+  bounds. Groups with no limit (pl3_fppt, apu_sppt, platform_sppt) are
+  hidden by `has_valid_limit()` instead of being exposed but broken.
+- **2.4** The change is static initializer data using fields that all
+  exist in this tree's `struct power_limits` (`nv_tgp_min`/`nv_tgp_max`
+  at lines 334-335). `init_rog_tunables()` only fills in-memory defaults
+  and makes no WMI writes at load, so nothing changes in hardware until
+  a user writes a value. The new block has one extra level of
+  indentation, which is cosmetic only.
 
-### Phase 3. Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `ea856ec266c1` introduced the UX360 lid-flip
-implementation in v5.11. `00aa846955fb` introduced the current enum
-representation in v6.1. Both are ancestors of local `HEAD`. These date
-the infrastructure. An omitted PX13 table entry has no identifiable
-introducing line or first affected release. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. The original UX360
-commit explains why an allowlist is necessary: the firmware device ID
-also appears on laptops without a convertible hinge. |
-| 3.3 Related history | `73fcbad69111` selected the same lid-flip path
-for the TP200s. The recent PX13 commit `6303451189a6` maps the separate
-ProArt button, event `0x8b`. It does not handle the hinge. |
-| 3.4 Author | Path-limited author history found this candidate on its
-upstream ancestry and no Tinoy Thomas commits under
-`drivers/platform/x86` at local `HEAD`. `MAINTAINERS` lists Ilpo
-Järvinen, the reviewer, as an x86 platform-driver maintainer. |
-| 3.5 Prerequisites | The DMI callback, enum, firmware ID, notification
-handler, and input switch all exist locally. The candidate introduces no
-helper or dependency on a companion patch. |
+- **3.1** The table and driver are in v7.3 (merge 5b05bb3f6c571 and
+  earlier). GX651AR is not in this tree's table.
+- **3.2** There is no Fixes: tag to follow.
+- **3.3** Upstream there are many sibling commits of the same kind, each
+  standalone: G614FM, GU605CM, G533QS, GA402NV and others. The upstream
+  commit is c58bd28e12ee1 (in v7.4-rc via `platform-
+  drivers-x86-v7.4-1`). It does not depend on the v7.4 attribute-
+  visibility refactor (adf0e74e7cf19, f8f31d20ab352), since it is pure
+  data.
+- **3.4** Denis Benato is a regular asus-wmi/asus-armoury contributor
+  (72dd918bbe008, a0bb64f3170ad, 0b38a42bf59fc, 841ff62aa5f85 and
+  others).
+- **3.5** No prerequisites. `git apply --check` of the upstream patch on
+  v7.3.6 succeeds.
 
-### Phase 4. Mailing list and hardware evidence
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` found the August 5 submission by
-author and subject after its patch-ID query returned a server error.
-`-a` found v1 only. The retrieved thread contains the submission and
-Ilpo’s September 16 reply, with no objection, requested change, or
-stable nomination in either message. [Original
-submission](https://patch.msgid.link/20260805105618.30736-1-yo@t69.dev)
-· [Maintainer reply](https://lore.kernel.org/all/178951448930.41627.6418
-065202371869211.b4-ty@b4/) |
-| 4.2 Recipients and review | `b4 dig -w` and the original headers
-agree: the patch went to `platform-driver-x86@vger.kernel.org`, with the
-author on Cc. Ilpo replied and supplied the review recorded in Git.
-[Subsystem maintainers](/home/sasha/linux-cve/MAINTAINERS:29629) |
-| 4.3 Hardware report | The Linux submitter supplied the raw DSTS
-readings. Independently, an HN7306WV owner reported WMI event 250
-(`0xfa`) on transitions under Windows. Their attached scans show device
-`00060062` changing from `0` to `1`. This corroborates the firmware
-behavior. The number of affected Linux users and an independent on-
-device test of the patched kernel remain unknown. [Owner’s report and
-scans](https://github.com/seerge/g-helper/issues/4001) |
-| 4.4 Series | The maintainer’s reply identifies the patch as `[1/1]`.
-The diff and revision search agree that it stands alone. |
-| 4.5 Stable discussion | Direct stable-list searches returned HTTP 403.
-Searches through b4’s configured archive returned 404. No separate
-stable-list discussion could be verified. |
+- **4.1** b4 dig finds a single v1, and the applied version is that v1.
+  The only reply is Ilpo's b4-ty applying it to review-ilpo-next. No
+  objections and no stable discussion.
+- **4.2** Recipients: Hans de Goede, Ilpo Järvinen, Luke D. Jones,
+  Mateusz Schyboll, platform-driver-x86, LKML. The right maintainers
+  were on Cc.
+- **4.3** There is no bug report. The submitter appears to own the
+  hardware (author tag), but I did not verify that.
+- **4.4** Standalone single patch, not part of a series.
+- **4.5** The stable list has only two asus-armoury threads (the mini-
+  LED MODE2 fix for 7.0 and the dGPU fix for 7.3). No earlier AUTOSEL
+  picks or stable requests for armoury power-limit entries showed up on
+  lore. That is neutral: there is no precedent either way.
 
-### Phase 5. Code semantics and reachability
+## Phase 5: Semantic analysis
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The two changed objects are the quirk
-definition and the `asus_quirks[]` table. |
-| 5.2 Callers | `asus_nb_wmi_init()` registers the driver.
-`asus_wmi_probe()` calls `asus_wmi_add()`, which invokes
-`asus_nb_wmi_quirks()` through `detect_quirks`, then calls
-`asus_wmi_input_init()`. The existing `tablet_mode_sw` override still
-takes precedence over the DMI selection. [Quirk
-selection](/home/sasha/linux-cve/drivers/platform/x86/asus-nb-wmi.c:568)
-|
-| 5.3 Callees | `asus_wmi_tablet_sw_init()` queries the device, checks
-the result, enables `EV_SW/SW_TABLET_MODE`, reports the initial state,
-and records the device and event IDs. The state helper checks presence
-and reads bit 0. A failed query does not register the switch. [State
-decoding](/home/sasha/linux-cve/drivers/platform/x86/asus-wmi.c:629) ·
-[Switch initialization](/home/sasha/linux-cve/drivers/platform/x86/asus-
-wmi.c:715) |
-| 5.4 Reachability | A physical fold invokes `asus_wmi_notify()` →
-`asus_wmi_handle_event_code()` → `asus_wmi_tablet_mode_get_state()` →
-`input_report_switch()` and `input_sync()`. Resume and hibernation
-restore also refresh the state. Userspace receives the switch through
-the existing `Asus WMI hotkeys` input device. [Event
-dispatch](/home/sasha/linux-cve/drivers/platform/x86/asus-wmi.c:4740) |
-| 5.5 Similar patterns | The local UX360 and E205SA entries select the
-same device ID and event. Keyboard-dock models use a separate, inverted
-path. The PX13 selects the non-inverted path, consistent with its folded
-reading of `1`. [Existing model entries](/home/sasha/linux-
-cve/drivers/platform/x86/asus-nb-wmi.c:473) |
+- **5.1** No functions modified. The data is read by
+  `init_rog_tunables()`, `has_valid_limit()` / `asus_fw_attr_add()`, and
+  the `__ROG_TUNABLE_*` macros.
+- **5.2** The single call to `dmi_first_match()` runs at module init
+  (`asus_fw_init`).
+- **5.3** The tunables reach firmware through
+  `armoury_attr_uint_store()`, which clamps writes to the table's
+  min/max before the WMI set.
+- **5.4** This is user-reachable: root writes to `/sys/class/firmware-
+  attributes/asus-armoury/attributes/*/current_value`.
+- **5.5** `DMI_MATCH` is a substring match. No existing board-name
+  string is a substring of "GX651AR", so no other machine's match
+  changes.
 
-### Phase 6. Local applicability
+## Phase 6: Local tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` and the Makefile identify
-**v7.3.6**. Its ASUS notebook DMI table has no HN7306WV entry. A source-
-based matching check selected the default quirk for a representative
-PX13 DMI string and the new quirk after the patch. |
-| 6.2 Backport difficulty | **Clean apply.** The local driver file and
-the candidate’s parent have the identical Git blob `aeb461b1644dd`. `git
-apply --check --verbose` passed. An isolated copy of the patched source
-compiled as an x86-64 driver object against the checkout’s prepared
-headers. |
-| 6.3 Equivalent fixes | Local source and path-limited history show the
-ProArt key mapping and the manual tablet-mode override. Neither provides
-automatic PX13 hinge detection. |
+- **6.1** The tree is v7.3.6. The driver, table and every field the
+  entry uses are present; the GX651AR entry is absent.
+- **6.2** The upstream patch applies cleanly (verified with `git apply
+  --check`).
+- **6.3** No related entry is already present. The only 7.3.y change to
+  this driver is 100c0e14fdbb2, which is unrelated.
 
-### Phase 7. Subsystem context
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL.** The change is in the ASUS x86
-notebook platform driver. Its DMI selection limits the behavior change
-to matching machines. |
-| 7.2 Activity | The latest 20 commits under `drivers/platform/x86`
-include fixes across several drivers. The ASUS notebook file’s own
-recent history includes model quirks and key mappings. The lid-flip
-implementation predates that recent activity. |
+- **7.1** `platform/x86` laptop driver: peripheral, limited to ASUS ROG
+  laptops.
+- **7.2** Actively developed, mostly through per-model table additions.
 
-### Phase 8. Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | HN7306WV systems using `CONFIG_ASUS_NB_WMI`, which
-depends on `CONFIG_ASUS_WMI`, under the default tablet-mode setting.
-[Driver configuration](/home/sasha/linux-
-cve/drivers/platform/x86/Kconfig:301) |
-| 8.2 Trigger | The omission is visible at input-device registration and
-on ordinary fold/unfold transitions. A person physically moving the
-hinge needs no kernel privilege. The traced trigger is a firmware
-notification. |
-| 8.3 Severity | **MEDIUM functional impact.** Input consumers lack a
-reliable current tablet/laptop state on this convertible. The evidence
-establishes an input-reporting failure, with no reported crash,
-corruption, or security impact. |
-| 8.4 Trade-off | **High benefit for affected machines, low overall
-regression risk.** The patch enables initial and ongoing state reporting
-with a narrow model match. The specific residual risk is the conditional
-panel-backlight call identified in step 2.4. |
+- **8.1** Affects only systems whose DMI board name contains "GX651AR".
+- **8.2** Users on that laptop (via tools such as asusctl or a firmware-
+  attributes UI) currently get `-ENODEV` from every power-limit knob.
+  The entry makes them work.
+- **8.3** Impact is functional only: no crash or corruption is involved.
+  Severity is LOW-MEDIUM, a model-specific usability problem of the kind
+  quirk entries address.
+- **8.4** Benefit is moderate for owners of this model. Risk is near
+  zero: static data behind an exact-model DMI match, no init-time
+  hardware writes, and bounded user writes.
 
-### Phase 9. Stable decision
+## Phase 9: Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** observed firmware behavior, independently
-corroborated polarity and event, established local implementation,
-maintainer review, clean application, and passing build and focused
-checks. **Against:** the extra backlight flag change. **Unresolved:**
-its physical effect, end-to-end testing on a PX13 running patched
-v7.3.6, the first affected PX13 release, and separate stable-list
-discussion. |
-| 9.2 Rules | **1. Correct and tested — PASS** for the hinge mapping,
-with firmware evidence, compilation, DMI checks, and a host-side test of
-the driver helpers. **2. Real user-visible bug — PASS. 3. Important
-issue — PASS** as a hardware quirk correcting a missing input state.
-**4. Small and contained — PASS**, 13 added lines in one file. **5. No
-new API or feature infrastructure — PASS**, the switch and handler
-already exist. **6. Applies locally — PASS**, verified directly. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exception | **Hardware-specific quirk for an existing driver.**
-The local stable rules explicitly include hardware quirks. |
-| 9.4 Decision | Backport to the checked-out v7.3.6 tree. The verified
-hinge-reporting benefit outweighs the model-specific backlight
-uncertainty. |
+**For:**
+- It is a model-specific data/quirk entry for a driver already in this
+  tree, the same category as device-ID and DMI-quirk additions that the
+  stable rules allow.
+- It fixes a real, user-visible failure on that hardware (tunables
+  return `-ENODEV`).
+- 27 lines of data, maintainer-reviewed, clean apply, no dependencies.
+- No effect on any other system.
 
-### Verification
+**Against:** it does not fix a crash or security issue, and no earlier
+armoury power-limit entries have been taken into stable.
 
-- **Phase 1** — Located the candidate by subject in path-limited
-  history. `git show -s --format=fuller` verified the author, committer,
-  body, dates, and four trailers.
-- **Phase 2** — `git show --numstat` and the diff verified both hunks
-  and the line count. Read the default, UX360, and candidate
-  initializers, the DMI matching implementation, the keymap, and the
-  backlight flag consumer.
-- **Phase 3** — Range-limited `git blame`, `git show`, path-limited file
-  and author logs, and `git merge-base --is-ancestor` verified the
-  historical commits, release boundaries, local prerequisites, and
-  upstream ancestry.
-- **Phase 4** — Ran `b4 dig -c`, `-a`, and `-w`. Retrieved and decoded
-  the two-message thread mbox when the web view failed. Checked the
-  independent owner report and downloaded both firmware scans directly.
-  Archive errors limited the broader stable-list search.
-- **Phase 5** — Semcode was unavailable. Traced registration, quirk
-  selection, input setup, notification, resume, and restore directly in
-  source. A host-side test compiled the checkout’s state-decoding and
-  switch helpers with stubbed WMI and input endpoints. It passed initial
-  open, folded, reopened, saved event `0xfa`, and missing-presence
-  cases.
-- **Phase 6** — Verified the release with Git and the Makefile, compared
-  the file blobs, ran the patch application check, and compiled the
-  patched object. DMI fixtures covered the target, a different product
-  suffix, a different vendor, and the existing UX360 case. The reviewed
-  source files matched `HEAD` afterward.
-- **Phase 7** — Read both relevant `MAINTAINERS` entries and the latest
-  20 path-limited subsystem and driver-file commits.
-- **Phase 8** — Checked Kconfig, the default module parameter, the
-  existing input ABI, the firmware constants, and event dispatch. The
-  host identifies as Lenovo, so neither physical hinge operation nor
-  panel-backlight behavior was tested locally on a PX13.
-- **Phase 9** — Checked the local `stable-kernel-rules.rst` against the
-  diff, hardware evidence, build, and test results. The initial sandbox
-  mount failed because `/tmp` had exhausted its inodes. The checkout
-  checks and isolated tests subsequently completed.
+**Stable rules checklist:**
+1. Obviously correct: PASS (static data; the fields exist).
+2. Real bug: PASS (power controls are broken on this model without it).
+3. Important: borderline, but PASS under the quirk/device-ID exception.
+4. Small: PASS (+27 lines, one file).
+5. No new API: PASS (the sysfs ABI already exists).
+6. Applies: PASS (clean).
+
+**Exception category:** hardware quirk / device-specific table entry for
+an existing driver.
+
+## Verification
+
+- [Phase 1] Read the full upstream message of c58bd28e12ee1: tags as
+  listed, no Fixes:/Reported-by:.
+- [Phase 2] Checked the `struct power_limits` fields in this tree (lines
+  310-336); all fields the entry uses exist.
+- [Phase 2] Read `init_rog_tunables()`, `asus_fw_attr_add()`,
+  `has_valid_limit()` and the `__ROG_TUNABLE_RW` /
+  `__ROG_TUNABLE_SHOW_DEFAULT` macros. Without a match, tunables are
+  created but return `-ENODEV`, and init makes no WMI writes.
+- [Phase 3] `git describe HEAD` gives v7.3.6. GX651AR is absent from the
+  table here. Upstream commit c58bd28e12ee1 is in v7.3..origin/master
+  (v7.4-rc5).
+- [Phase 3] `git apply --check` of the upstream patch on v7.3.6: applies
+  cleanly.
+- [Phase 3] `git log v7.3..HEAD` on asus-armoury: only 100c0e14fdbb2
+  (dGPU fix).
+- [Phase 4] b4 dig: single v1 at
+  20260910205032.153165-1-denis.benato@linux.dev. Saved the thread: two
+  messages, the patch and Ilpo's apply notice. No stable discussion and
+  no objections.
+- [Phase 4] b4 dig -w: the pdx86 maintainers and Luke Jones were on Cc.
+- [Phase 4] lei search of the stable list for "armoury": only the 7.0
+  mini-LED fix and the 7.3 dGPU fix. The AUTOSEL+armoury search found
+  nothing.
+- [Phase 4] ~/stable-queue releases: only fix patches for asus-armoury,
+  no power-limit table additions.
+- [Phase 5] Checked the DMI board names in the table: none is a
+  substring of "GX651AR".
+- UNVERIFIED: I did not compile it locally. The fields exist and the
+  patch applies cleanly, so a build failure is very unlikely.
+- UNVERIFIED: I did not confirm the submitter owns the hardware or that
+  these limits match ASUS's own values; that rests on the maintainer's
+  review.
 
 **YES**
 
- drivers/platform/x86/asus-nb-wmi.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/platform/x86/asus-armoury.h | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/drivers/platform/x86/asus-nb-wmi.c b/drivers/platform/x86/asus-nb-wmi.c
-index aeb461b1644dd..5f8cdd92aa59d 100644
---- a/drivers/platform/x86/asus-nb-wmi.c
-+++ b/drivers/platform/x86/asus-nb-wmi.c
-@@ -137,6 +137,10 @@ static struct quirk_entry quirk_asus_use_lid_flip_devid = {
- 	.tablet_switch_mode = asus_wmi_lid_flip_devid,
- };
- 
-+static struct quirk_entry quirk_asus_proart_px13 = {
-+	.tablet_switch_mode = asus_wmi_lid_flip_devid,
-+};
-+
- static struct quirk_entry quirk_asus_tablet_mode = {
- 	.wmi_backlight_set_devstate = true,
- 	.tablet_switch_mode = asus_wmi_lid_flip_rog_devid,
-@@ -562,6 +566,15 @@ static const struct dmi_system_id asus_quirks[] = {
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+index 6dfe5ddfe4ac4..d605af2fdaa10 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -1895,6 +1895,33 @@ static const struct dmi_system_id power_limits[] = {
+ 			},
  		},
- 		.driver_data = &quirk_asus_z13,
  	},
-+	{
-+		.callback = dmi_matched,
-+		.ident = "ASUS ProArt PX13",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "HN7306WV"),
++		{
++			.matches = {
++				DMI_MATCH(DMI_BOARD_NAME, "GX651AR"),
++			},
++			.driver_data = &(struct power_data) {
++				.ac_data = &(struct power_limits) {
++					.ppt_pl1_spl_min = 30,
++					.ppt_pl1_spl_max = 75,
++					.ppt_pl2_sppt_min = 38,
++					.ppt_pl2_sppt_max = 80,
++					.nv_dynamic_boost_min = 5,
++					.nv_dynamic_boost_max = 25,
++					.nv_temp_target_min = 75,
++					.nv_temp_target_max = 87,
++					.nv_tgp_min = 80,
++					.nv_tgp_max = 115,
++				},
++				.dc_data = &(struct power_limits) {
++					.ppt_pl1_spl_min = 30,
++					.ppt_pl1_spl_max = 75,
++					.ppt_pl2_sppt_min = 38,
++					.ppt_pl2_sppt_max = 80,
++					.nv_temp_target_min = 75,
++					.nv_temp_target_max = 87,
++				},
++			},
 +		},
-+		.driver_data = &quirk_asus_proart_px13,
-+	},
- 	{},
- };
- 
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "GZ302EA"),
 -- 
 2.53.0
 
