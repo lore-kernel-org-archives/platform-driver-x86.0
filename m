@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874191;
-	b=xpf5WzrG/33woL1RilzxkfARYk6x0TCHetMYonuVGXyDWF1mE2ls9zYcdcENI8zTMTjc
-	 t4hu2cgWYbml4ROZMf1z5XhtRfyPqeA6eOfFqJPKkdc0c34YHQa7N97Nw/7my0KPvmPwZ
-	 lqLlwcIWTUAz5t0/ujwRV0NAP+5Zbg/6SUubXu/tbvpz0Fx+X94NZhTAQgojJZBNsbxv6
-	 1sNRjHYlnYDuqmjRpF4ZrxogBzBNEW449aC0BdGfMuNv5T2F8+QM5g30xiUtoYg4AtBNP
-	 h2s+Ijs5a60Nqnipw84BNB6p9qPuCYu8gYjDIlkOLoPS+1O6LEvcaRYfT1p5V4zOKFg==
+	t=1797874215;
+	b=E7oHROjlBl+TCkoeDvLb/URh8as8ltHcTZzBIEKLWxmhOmZE2iZpe/oZ/ZaZdoIU4QUA
+	 2RDsh0WC/u5bF70dlMsk3BTqmL3DejWM3EOykIxBe1cw2zE2wA7Y4/I2dl3HzIIVvcvWi
+	 gBEabQElmyfKCbWGBIx8S413pYNmRHtQ23q6Ju41lrA9iG1GGBU0OZnfuH7p0AqB8qZGT
+	 RJ3gna04zmEvUtPN+Q0O1B9PcVYJQviX70fiH/0JIYtDmi40/+6e3ubhmnYjXSYHAue+E
+	 4Mqa95LuNRFkuTNSCYxx1XNPVWPYD0olNxBo1um53TeepbqgAuLGBOvGwrZY2LszVrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874215;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=xRdKJcCKe04KWwsZjoSDhFb3HvS6st6ax1RcCouPMt0=;
-	b=JBawhc2Sc1cAF16/W1p3hq4XhjA3xIvsMZCMIHhc22flQ1v4SjtHVe2Hc8gOUkR8Jcn5
-	 sZptMWDE+Ez8K03fAiPlb7pTggndpo73tE3LwPSWUBZnKVXrc+v1IcnbB7KPTc/2Vxj9Y
-	 v2eGDRCZuoc5g8Auc5ceVXo/je8Rp3HPR9IeWIO7mj58PrUoAtCUTgs+puqsjiE6ub7wr
-	 KDh8FPFn0YtjrnFHLQogucy2c/+KBQ1l4LgOvxCcpLomL9B1yw/99s3pd0eKggfnwfId6
-	 fU8T+8PsPEtoI/WRhHy6h0Egw+5PM5CyXbil7bofFjm74homHLai6BpJ3qKcLbMY2Fw==
+	bh=NrLdXm6uleUUIiuTWjGCNu27bwp0xHYFREAvy8mGO1I=;
+	b=MPptV30l0QF+RG3959a6aH5o0AkRGVe39f3x6sUMgG4m0NgMRVKu2DASOyXaLjugn/Ou
+	 HVzAnsDsYzNuwoGlGj0WYHMAZtPKnqUvAhBG5Z4YAIXsY/smnopeJXcn9UAlhEJt/z/dq
+	 Zyz6gYN0HtUyHGHcLC3ZLdJHs39ukdyiusLadHjxbG7ovFgnK5ecVlZ39fgGrqCGGB1Eh
+	 MrMf9pZbbiwQQoDsDhZZ+sCSvy4QB8AWkyNIoQWMS/lmAgVzxu6o3cMg5HgrFFiKv1fI4
+	 yF//ZRPpg5DwQe0GMerQ28XbJx9EwYsiSsPH+emK59hM9OYVEwLOKqeX4jVsOQ6xqLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/fjVFna";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrYseDEJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9748606DA78;
-	Mon, 21 Dec 2026 17:29:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9279B606CBB1;
+	Mon, 21 Dec 2026 17:30:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/fjVFna
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB24E1F000DA;
-	Mon, 21 Dec 2026 17:29:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrYseDEJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B2C81F000D9;
+	Mon, 21 Dec 2026 17:30:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874190;
-	bh=xRdKJcCKe04KWwsZjoSDhFb3HvS6st6ax1RcCouPMt0=;
+	s=k20260515; t=1797874215;
+	bh=NrLdXm6uleUUIiuTWjGCNu27bwp0xHYFREAvy8mGO1I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O/fjVFnaUT/SFlO/QDihNYWkQjXYpLqNzbJ3aYImPobv5+eM3n01h0OYogFO9T8xF
-	 ZPOGi49OthPLCF94GH9EbWlrJ3hdf+igi2E0MIC8d79vJI/zoidENgaVmynYmjowZY
-	 vSnk7NBim8A8JHCuhJmM8wJonnGBzRm0ElzYrAfp7d2S9KPqf49nuhvh8ir9/rkZip
-	 H+ZvhmP1LQPXLqjP5/gQN/QAob1wP6xPHDUfrSMvlgV7oyzUQ9E5E0bhmoLV5N5DIF
-	 22+w8mt4wWVpqlUNWRWwXKR3n6jn+4U4Wi+5SKzsBybeN4JaC9QzfyIBehv4YODV05
-	 ZkulzggEMgEsA==
+	b=FrYseDEJEjm8KNQO8TosTsBmfZSq8xS/Midyx2TLRbditMnfH9znTBNRrR+NCUaMO
+	 +mxTs3gEyP+mK7VuI7iJHgXATDYSlH5Hx0oZ0232WxDPk/yeS4LuHuscvIKs+shBnj
+	 z+lqLYb5//UNJ472Qy0nkq7ax8lY259urtF1Btxe2huqN6HOqJx9+kB4/XmrBuPad5
+	 o/PL8T9RbrUqmwnl2R4Xed4zoOtsAJic2NrtJ5Fe8KLnd4WF8ILScbcgupmY0U3ria
+	 FsjBoDcToY0XWq/WrFKRVz/RbXT0f/lP3mBPF9/BFom+ZTpr6ZarHIMNPFQFEbPqDC
+	 Gu5MGUppNCA6g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexey Subbota <subbota-job@yandex.ru>,
+Cc: Marco Scardovi <scardracs@disroot.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: msi-ec: Add MSI Creator Z16 A11UE EC firmware
-Date: Mon, 21 Dec 2026 11:57:23 -0500
-Message-ID: <20261221171316.1184659-528-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for FA608UP
+Date: Mon, 21 Dec 2026 11:57:38 -0500
+Message-ID: <20261221171316.1184659-543-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,23 +71,15 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Alexey Subbota <subbota-job@yandex.ru>
+From: Marco Scardovi <scardracs@disroot.org>
 
-[ Upstream commit 68f1b80d34d3a3d47d4de704485c071a6c29d023 ]
+[ Upstream commit 38146854b074a5f3f9b2bec6f6381f0c10b59840 ]
 
-Add EC firmware version 1571EMS1.106 (MSI Creator Z16 A11UE) to the
-list of firmwares handled by CONF14. The EC register layout matches
-CONF14 field for field (verified against the out-of-tree msi-ec
-configuration for this firmware, where it is part of CONF_G2_10).
+Add a power limits quirk entry for the ASUS FA608UP laptop. The limits
+are extracted from the device's ThrottleGear XML configuration.
 
-Tested on a Creator Z16 A11UE with this driver built against
-7.2.9: the module loads, charge_control_start_threshold and
-charge_control_end_threshold read the values set by the EC, and
-writing charge_control_end_threshold is applied and reads back.
-
-Assisted-by: LLM
-Signed-off-by: Alexey Subbota <subbota-job@yandex.ru>
-Link: https://patch.msgid.link/20261013212228.17349-1-subbota-job@yandex.ru
+Signed-off-by: Marco Scardovi <scardracs@disroot.org>
+Link: https://patch.msgid.link/20261021070948.19916-5-scardracs@disroot.org
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -95,151 +87,202 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y (verdict YES). It is a one-line
-firmware ID addition to a table that already exists in this tree.
-Without it the driver refuses to load on the MSI Creator Z16 A11UE.
+I recommend **YES** for 7.3.6: this is a data-only DMI quirk entry for
+one laptop in a driver this tree already has, and it applies cleanly.
+
+**Tree:** `git describe HEAD` gives v7.3.6. The asus-armoury driver
+arrived in v6.19 with f99eb098090e4 and is present here. The upstream
+commit is 38146854b074a.
 
 ## Phase 1: Commit message
-- **1.1 Subject:** `platform/x86: msi-ec:`. The verb is "Add": it adds
-  firmware `1571EMS1.106` to the list that uses the existing CONF14
-  register layout.
-- **1.2 Tags:**
-  - Signed-off-by: Alexey Subbota (author).
-  - Reviewed-by and Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
-  - Link: patch.msgid.link/20261013212228.17349-1-subbota-job@yandex.ru.
-  - Assisted-by: LLM.
-  - There is no Reported-by, Fixes or Cc: stable.
-- **1.3 Body:** The author says the EC register layout matches CONF14
-  field for field, checked against the out-of-tree msi-ec config
-  (CONF_G2_10). They tested it on the real laptop with the driver built
-  against 7.2.9: the module loads, the charge thresholds read back, and
-  a written end threshold takes effect.
-- **1.4 Hidden bug fix?** Not a bug fix in the usual sense. It belongs
-  to the device-ID / hardware-enablement exception: without the entry
-  the driver will not load on this machine.
+- **1.1 Subject:** `platform/x86: asus-armoury:` with the verb "add". It
+  adds a power-limits quirk for the ASUS FA608UP.
+- **1.2 Tags:** author Marco Scardovi; Reviewed-by and Signed-off-by
+  Ilpo Järvinen (pdx86 maintainer); Link to patch.msgid
+  20261021070948.19916-5. There is no Fixes:, Reported-by:, Tested-by:
+  or Cc: stable.
+- **1.3 Body:** the limits come from the laptop's ASUS ThrottleGear XML.
+  No crash or trace is described.
+- **1.4 Hidden fix?** It is a hardware enablement quirk, not a disguised
+  bug fix. Without the entry the power-limit controls on this laptop
+  don't work (see 5.4).
 
 ## Phase 2: Diff
-- **2.1:** One line added to `ALLOWED_FW_14[]` (a `__initconst` string
-  array) in `drivers/platform/x86/msi-ec.c`. No function changes.
-- **2.2:** `load_configuration()` (`msi-ec.c:1399`) checks the EC
-  firmware string against each `CONFIGS[i]->allowed_fw` with
-  `match_string()`. If nothing matches it returns `-EOPNOTSUPP` and
-  `msi_ec_init()` fails. After the change, this firmware selects CONF14
-  and the module loads.
-- **2.3:** Category (h): a hardware ID table entry.
-- **2.4:** Obviously correct. The only machines affected are ones whose
-  EC reports exactly `1571EMS1.106`. Every other machine behaves as
-  before.
+- **2.1 Scope:** `drivers/platform/x86/asus-armoury.h`, 33 lines added,
+  nothing removed. It adds one `dmi_system_id` entry to
+  `power_limits[]`.
+- **2.2 Behaviour change:**
+  - Before: on board "FA608UP" no entry matches.
+  - After: the AC/DC min/max/default bounds are filled in for PPT
+    PL1/PL2/PL3 and for NV dynamic boost, temp target and TGP.
+- **2.3 Category:** (h), a hardware quirk / DMI table entry.
+- **2.4 Quality:** pure data, using the same struct fields as the
+  FA608UM entry beside it. `init_rog_tunables()` only stores the values
+  in memory and never writes them to firmware. Firmware is only touched
+  when a user writes a value, and the new bounds limit what they can
+  write. Regression risk is close to zero.
 
 ## Phase 3: Git history
-- **3.1:** CONF14 and `ALLOWED_FW_14` are present in v7.3.6 (`msi-
-  ec.c:1134` and `:1142`). The Raider A18 entry (27ef0cdcdc208) is
-  already in the list, and that commit is in v7.3.
-- **3.2:** There is no Fixes: tag, so there is no original buggy commit
-  to trace.
-- **3.3:** Recent mainline commits to this file are similar firmware
-  additions (c61adb22fef8a Katana 15 B13VFK to FW_10, 81eb2b361ebf8 GL65
-  to FW_1) plus a71b8f... (charge-threshold fix, already here as
-  df9025ae12811). Each is independent; this commit is standalone.
-- **3.4:** The author is a one-off contributor. The patch went through
-  the subsystem maintainer.
-- **3.5:** No dependencies. `git apply --check` against this tree
-  succeeds, with hunk #1 at offset -2.
+- **3.1 Blame:** the table and its consumers come from f99eb098090e4
+  (v6.19). The neighbouring entries FA608UM and FA608WI are in this
+  tree.
+- **3.2 Fixes: target:** none, as expected for a quirk.
+- **3.3 File history:** the file only receives similar table additions
+  (FA608WV, FX517ZR, G635LX, and so on). This commit is patch 4/7 of a
+  v4 series. The siblings (G713QR, FA608PM, FA608UH, GA402NV, G533QS,
+  GU605CM) each add their own entry and none depends on another.
+- **3.4 Author:** a regular contributor who adds models in batches, as
+  requested in asusctl issue #124.
+- **3.5 Dependencies:** none. Upstream the context line before the new
+  entry is the FA608UH entry, which this tree lacks. `git apply --check`
+  still succeeds (hunk at line 749, offset -138) and puts the entry
+  between FA608UM and FA608WI, which is the correct alphabetical place.
 
 ## Phase 4: Mailing list
-- **4.1:** `b4 dig -a` finds a single version, v1 (2026-10-14). The
-  thread has exactly two messages: the patch and Ilpo's reply (b4-ty
-  "applied" message). No NAKs and no concerns raised.
-- **4.2:** Ilpo, the pdx86 maintainer, reviewed and applied it.
-- **4.3:** There is no separate bug report; the author's own hardware
-  test is the evidence.
-- **4.4:** Not part of a series.
-- **4.5:** The thread contains no mention of stable.
-
-## Phase 5: Code semantics
-- **5.1–5.3:** The only consumer is `load_configuration()`, called once
-  from `msi_ec_init()` at module init. The whole array is `__initconst`
-  and is freed after init.
-- **5.4:** It is reached on module load. The module autoloads through
-  `MODULE_DEVICE_TABLE(dmi, msi_dmi_table)` on MSI machines.
-- **5.5:** The pattern is the same as the other `ALLOWED_FW_*`
-  additions.
-
-## Phase 6: Local tree
-- **6.1:** The tree is v7.3.6 (Makefile 7.3.6). The CONF14 table exists
+- **4.1 Revisions:** `b4 dig -a` lists v1 (2026-09-19, single patch), v3
+  and v4 (2026-10-21). The applied version is v4.
+  - v3 added nv_tgp min/max.
+  - v4 fixed indentation and added GU605CM.
+- **4.2 Review:** Ilpo applied the series with a b4-ty reply. Hans de
+  Goede, Luke Jones, Denis Benato and platform-driver-x86 were on Cc.
+  There were no objections or NAKs, and nobody discussed stable.
+- **4.3 Bug report:** the cover letter points to asusctl GitHub issue
+  #124, where users asked for these models. I did not open the issue.
+- **4.4 Series:** each patch stands alone; only patch 4/7 is evaluated
   here.
-- **6.2:** It applies cleanly (offset -2 lines).
-- **6.3:** `1571EMS1.106` is not in the tree yet.
+- **4.5 Stable history:** the stable-queue `releases/` directory has
+  only two asus-armoury patches, both functional fixes (mini-LED mode in
+  7.0.11, dGPU disable in 7.3.6). No power-limit table entry has gone to
+  stable before. The queues have nothing for this driver.
+
+## Phase 5: Code analysis
+- **5.1 Touched code:** only the data table `power_limits[]`.
+- **5.2 Consumer:** `init_rog_tunables()` calls
+  `dmi_first_match(power_limits)` once at module init.
+- **5.3 What reads the data:** `has_valid_limit()` decides which sysfs
+  groups to create. The `__ROG_TUNABLE_RW` / `__ROG_TUNABLE_SHOW` macros
+  read min, max and default from it.
+- **5.4 Without the entry:** init prints "No matching power limits
+  found" and `rog_tunables` stays NULL. The ppt_* and nv_* attributes
+  are still created when the WMI devstate exists, but every store and
+  every min/max/default read returns -ENODEV. So the firmware-attributes
+  power controls are unusable on this laptop. They are reachable from
+  userspace tools such as asusctl through sysfs (root writes).
+- **5.5 Similar entries:** dozens of identical per-model entries. No
+  existing entry is a substring of "FA608UP", so the new one hides
+  nothing and is not hidden by anything earlier in the table.
+
+## Phase 6: This tree
+- **6.1** The driver and table exist in v7.3.6, and the struct has every
+  field the entry uses.
+- **6.2** It applies cleanly with an offset.
+- **6.3** No FA608UP entry exists here yet.
 
 ## Phase 7: Subsystem
-- **7.1:** `drivers/platform/x86` laptop EC driver. Peripheral: it only
-  affects MSI laptops.
-- **7.2:** The file is active, but most changes are table additions.
+- **7.1** platform/x86 vendor driver: peripheral, one laptop model.
+- **7.2** Active development, mostly table growth.
 
 ## Phase 8: Impact and risk
-- **8.1:** Only Creator Z16 A11UE owners with EC firmware
-  `1571EMS1.106`.
-- **8.2:** Triggered on every boot on that laptop.
-- **8.3:** Without the entry, the driver refuses to load. Charge
-  thresholds, fan and shift modes, webcam block, cooler boost and the
-  LEDs are all unavailable. Severity is MEDIUM: missing hardware
-  support, not a crash.
-- **8.4:** Benefit is moderate for affected users. Risk is close to
-  zero: one string in an init-only table. The trade-off clearly favours
-  backporting.
+- **8.1 Who is affected:** only ASUS FA608UP owners (DMI board-name
+  match).
+- **8.2 Trigger:** every boot on that hardware.
+- **8.3 Severity:** missing functionality, not a crash; LOW-MEDIUM. The
+  power-limit and GPU tuning knobs return -ENODEV.
+- **8.4 Benefit vs risk:** a real gain for owners of this model, and
+  near-zero risk because it is pure data scoped by DMI.
 
 ## Phase 9: Synthesis
-- **9.1 For:** classic hardware-ID table addition; tested on the real
-  hardware; reviewed by the maintainer; one line; applies cleanly;
-  sibling firmware additions to the same file were in v7.3. **Against:**
-  none of substance. **Unresolved:** I have not independently checked
-  the register-layout claim; the author's hardware test supports it.
-- **9.2 Stable rules:**
-  1. Correct and tested: PASS (hardware tested).
-  2. Real user issue: PASS (driver does not load on this laptop).
-  3. Importance: PASS through the device-ID exception.
-  4. Small: PASS (one line).
-  5. No new features or APIs: PASS (existing config).
-  6. Applies here: PASS.
-- **9.3 Exception:** Device ID / quirk table addition to an existing
-  driver.
+- **For:** it is a hardware quirk / DMI table entry, the device-ID-style
+  exception in the stable rules. It is data-only, reviewed by the
+  maintainer, applies cleanly, and the driver is present here.
+- **Against:** it fixes no crash, and stable has not taken this driver's
+  power-limit entries before.
+- **Unresolved:** I could not check the limit values against the vendor
+  ThrottleGear XML. They do match the closely related FA608UM entry.
+
+**Stable rules checklist:**
+1. Obviously correct: PASS (data entry, maintainer-reviewed).
+2. Real issue for users: PASS (controls return -ENODEV without it).
+3. Important: borderline, but covered by the quirk exception.
+4. Small: PASS (33 lines, data only).
+5. No new feature or API: PASS (enables an existing interface on one
+   more model).
+6. Applies to this tree: PASS (`git apply --check` succeeds).
+
+**Exception category:** hardware quirk / DMI match table entry for an
+existing driver.
 
 ## Verification
-- [Phase 1] Read the commit message from `git show 68f1b80d34d3a`: tags
-  are author SoB, Reviewed-by and SoB from Ilpo Järvinen, and a Link. No
-  Reported-by or Fixes.
-- [Phase 2] Read `load_configuration()` at `msi-ec.c:1399-1430`: an
-  unmatched firmware returns `-EOPNOTSUPP` and `msi_ec_init()` fails.
-- [Phase 3] `git merge-base --is-ancestor`: 27ef0cdcdc208 and
-  0b30e6e583b29 (earlier firmware additions) are in v7.3. df9025ae12811
-  is in v7.3..v7.3.6.
-- [Phase 3] `git log master -- drivers/platform/x86/msi-ec.c`: upstream
-  commit is 68f1b80d34d3a; the sibling commits c61adb22fef8a and
-  81eb2b361ebf8 are independent.
-- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -m`: two messages (patch and
-  Ilpo's reply), no stable mention, no objections.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git format-patch | git
-  apply --check`: applies, hunk at offset -2.
-- UNVERIFIED: that the Z16 A11UE EC layout matches CONF14 exactly. I
-  relied on the author's statement and their test report.
+- [Phase 1] `git show 38146854b074a`: tags as listed above; 33 lines
+  added, 1 file.
+- [Phase 3] `git log --diff-filter=A` on `asus-armoury.c` gives
+  f99eb098090e4; `git describe --contains` gives platform-
+  drivers-x86-v6.19-1~45.
+- [Phase 3] `git log 38146854b074a~8..38146854b074a`: series siblings
+  1d1efe6391263, 43e909d10d5d5, 8b2403c1a187f; none needed.
+- [Phase 4] `b4 dig -c -a`: v1, v3, v4 found. `b4 dig -m`: the thread
+  has Ilpo's applied reply and no objections or stable discussion.
+- [Phase 4] stable-queue `releases/`: only two asus-armoury fixes; no
+  power-limit entries.
+- [Phase 5] Read `init_rog_tunables()`, `asus_fw_attr_add()`,
+  `has_valid_limit()`, the `__ROG_TUNABLE_*` macros and
+  `armoury_attr_uint_store()`: confirmed the -ENODEV behaviour without
+  an entry and that init makes no firmware write.
+- [Phase 6] `git describe HEAD` = v7.3.6. `grep` shows FA608UM and
+  FA608WI present and no FA608UP. `git apply --check` and `patch --dry-
+  run` both succeed at line 749.
+- UNVERIFIED: whether the limit values match the vendor data (the
+  asusctl issue #124 was not opened).
 
 **YES**
 
- drivers/platform/x86/msi-ec.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/platform/x86/asus-armoury.h | 33 +++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
-diff --git a/drivers/platform/x86/msi-ec.c b/drivers/platform/x86/msi-ec.c
-index 86d4880474ad6..5247c25fcdf69 100644
---- a/drivers/platform/x86/msi-ec.c
-+++ b/drivers/platform/x86/msi-ec.c
-@@ -1134,6 +1134,7 @@ static struct msi_ec_conf CONF13 __initdata = {
- };
- 
- static const char * const ALLOWED_FW_14[] __initconst = {
-+	"1571EMS1.106", // Creator Z16 A11UE
- 	"1824EMS1.108", // Raider 18 HX AI A2XWJG (MS-1824)
- 	"182LIMS1.108", // Vector A18 HX A9WHG
- 	"182LIMS1.111", // MSI Raider A18 HX A9WJG / Vector A18 HX A9WHG
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+index c1e45adc718c8..8b4ff0a931386 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -749,6 +749,39 @@ static const struct dmi_system_id power_limits[] = {
+ 			},
+ 		},
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_NAME, "FA608UP"),
++		},
++		.driver_data = &(struct power_data) {
++			.ac_data = &(struct power_limits) {
++				.nv_dynamic_boost_max = 15,
++				.nv_dynamic_boost_min = 10,
++				.nv_temp_target_max = 87,
++				.nv_temp_target_min = 75,
++				.nv_tgp_max = 100,
++				.nv_tgp_min = 55,
++				.ppt_pl1_spl_max = 90,
++				.ppt_pl1_spl_min = 15,
++				.ppt_pl2_sppt_max = 90,
++				.ppt_pl2_sppt_min = 35,
++				.ppt_pl3_fppt_max = 90,
++				.ppt_pl3_fppt_min = 35,
++			},
++			.dc_data = &(struct power_limits) {
++				.nv_temp_target_max = 87,
++				.nv_temp_target_min = 75,
++				.ppt_pl1_spl_def = 45,
++				.ppt_pl1_spl_max = 65,
++				.ppt_pl1_spl_min = 15,
++				.ppt_pl2_sppt_def = 54,
++				.ppt_pl2_sppt_max = 65,
++				.ppt_pl2_sppt_min = 35,
++				.ppt_pl3_fppt_max = 65,
++				.ppt_pl3_fppt_min = 35,
++			},
++		},
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "FA608WI"),
 -- 
 2.53.0
 
