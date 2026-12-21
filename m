@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874265;
-	b=zDLu3ELt/qUKA3M9e7tW8jfWpfP8FyqlyyzDokJgiCDu7n2rb10HVOj6FCuPhn6xgDzG
-	 us7hj4QC2Ch/tAYlS6QQuXYFvrJ+MVu2/Q/y2Y0WdBcSBMA33jBQm7zs4/qQaLISN4hhn
-	 zLDmDlv5aJDwwAWHEsZ0CX40xcUA0UNI/Dg/8F7/37ixizEyE4v6askKLabrs5RU5PN4a
-	 iJlHxEfIXlcc+PPjg5oXgqyH/QjWKwSH0VwbP3mcvyOc4VG8OUiuPJErqVGzH7s9gSyc2
-	 2r3XsvNlXa0f8z9ExgCs+X/H7Iu5tEspHfz9n+/Ekmvq9Vh7rIz4msSleNH41Mz4pLQ==
+	t=1797874279;
+	b=ROGkrsGpJpvoYz6H9Ht/qTF+zb8Ortdq1O9ULQDknWwnyBd4UvNZdJEh8pfBfrZhEpft
+	 zIfZBIpIx7aCL33hum0lYoeIuTUSdSQwYghcRCvvl4suloMoIqcSRzDQKB80IxCHIAPNC
+	 F8Hsq1A/cj0Mj2lMCRhTmeCG9MK4vdlDWJzyVWW/nv4tZjDNCGmMTZeJ51fEYO2RIAX1g
+	 wUyXqqTQJHPgSvsPQUldVCyb5CdWIUnPM1QjWBApFR5v7qdcstRVGJpmYuI9ojdIhTXn2
+	 KQw/7G4LX8KYwWtJyYDzQUp4d/dX04+lu58rpmVgfXzbzoKr6m10/CfJgSuCfeLHyGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874279;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=qxOecDsjv4PDDn1TYDrjSo4WkdTTLKuj+epLIy3XNRc=;
-	b=FIVjIyAmOUSEfOoNbWCW56VUbG2x78S783pPIQ6ZPzYQprM5KN1veSjSxZ8q9SqfKJlV
-	 j8+V99JOGS4jIZsLRj0bPaMKeAgRv6sJNdm/YwBjemmVWNRWls5bmphlwmU52xM8+H+Uu
-	 oTXjSOxAP4XWWxGrg9LmKnHy+sLyIMCCJAk0fmjO8dG19wax1qif2J9fBFm0IPuonCgQe
-	 Vf+iWBLy3taad1cjB7Ztt7KtzUHZER/ceN4tqkCNcsp/5K+aplt50dQuYjqJNuXnJ2FrN
-	 CpwM8s+zFtpd2Z782GSa6sj+z8KOoBiIQMRf7HpxH5lWh5TPWEfmLBSCiox53/13GMw==
+	bh=PuE9C4dtW1z3sWa0bsx8fVqJWQuRxtnzngfB9sIDe9c=;
+	b=ZCgcJOKhzZkEf1qcFs2E2SL9fWy1CL+CKXFY/CDwnAQTsMgtjtBL15xaXqpVhBlluK7k
+	 ogiEeLoqq6h8TqXJkbkvW7/iW2RttyOtFMbJ4F+hsTRO95wVcF/GyBuNNXnZMUqB5b0Gg
+	 o4Qn2f2ok1u4ASL9OScQmqYnId+DO9ay37N8xsV77Gan+twK9c7vmm37VnDHHzwwRm3Dc
+	 dRfpfKka5dL1pXiUJYJn7EGL3FpKHvG1t//RtcHrPor13svL18QD9hptsSEcYwZpgab/h
+	 1YTfS5Z6dlwkLptOKa3tQ9OZEIt61M5U6bqoLMLAoTRWR+d9rhuUt0p9NAYrQX61cvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NAbe7i/c";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dupbPi6i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7A160987F1;
-	Mon, 21 Dec 2026 17:31:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87444606A65E;
+	Mon, 21 Dec 2026 17:31:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAbe7i/c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 640B31F000D9;
-	Mon, 21 Dec 2026 17:31:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dupbPi6i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B0081F000DD;
+	Mon, 21 Dec 2026 17:31:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874265;
-	bh=qxOecDsjv4PDDn1TYDrjSo4WkdTTLKuj+epLIy3XNRc=;
+	s=k20260515; t=1797874279;
+	bh=PuE9C4dtW1z3sWa0bsx8fVqJWQuRxtnzngfB9sIDe9c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NAbe7i/cWjrgLdoBklIJ0VzUoOuWflCZcfx1/Ffznyj7nuEEw2Tkd2rGgUToV9L+r
-	 i8GB4w8PGpCkUSjpst1dxphcvav0QAEmXX7+s2RYj8aJ1svOSXpdXT4RidMaAxWkX4
-	 9ujrtZFcfsXlTVWHTmI8UP/3DGQ+2wLN0c4TdZboZboWln8BrXKSZNXFn+E8znF46e
-	 dWxtZ9d34lCH20fje5lZTvI3waHsnkcdOQY/gSy9kqdOW9M6rH+vcawGfAbDAmTJG3
-	 z/UGjHqaZEXWuIPgdup5Q+nrRvhgnh4XUH6wGfRMsliU2eqbCwcElHs/osvvTrYaMf
-	 s6ENCfLSHz+tg==
+	b=dupbPi6id9EN/zdPB5N9KVkEGb40ipXUO3SqSymXYWfKhFSUakJn9X6VjoIlptqan
+	 Bx3f0uy7+GkOmqHGOBIfMF7QvseJ7yrl92n5E5zdd64H89R98FClJjZ3GZkVLCbwVF
+	 WqcZJJeNzK+DqNpldHlQkEFQeMdb6reWVeApKumUgOBytixP/9YFc0BdCY0UddYN7N
+	 Xb2vAzV8wu0HW2/C1lgeIkIEk74H2AmaIeY7OR1Plvc1wPfkq2ISAo9r0HoiAZH4Sv
+	 2/KxKQy5xUs5lA70EadJDOGtt7imoIh4cnhUppmcRE5935SCY+M0cjX1uGOf5SC8jy
+	 5xPcSyIh3LRbg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Suryansh Singh <technosfan14@gmail.com>,
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
 	Sasha Levin <sashal@kernel.org>,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: hp-wmi: Add OMEN board 8D40 thermal profile support
-Date: Mon, 21 Dec 2026 11:58:05 -0500
-Message-ID: <20261221171316.1184659-570-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] platform/x86: yogabook: Switch to use acpi_bus_get_primary_device()
+Date: Mon, 21 Dec 2026 11:58:12 -0500
+Message-ID: <20261221171316.1184659-577-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,227 +73,334 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Suryansh Singh <technosfan14@gmail.com>
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 73acb8e40710f5b9e06b5d221e6208b279eab5fe ]
+[ Upstream commit 574799253d1598f7dec5f57a261a8773ac9179f9 ]
 
-The HP OMEN Slim 16t-an000 (board ID: 8D40) uses the existing OMEN v1
-WMI interface but does not use the standard EC thermal profile
-parameters.
+Replace acpi_get_first_physical_node() that is slated for removal
+with acpi_bus_get_primary_device() that takes a reference to the
+device it is about to return.
 
-Furthermore, it is the closest sibling of board 8D41 and 8D42, which
-are already included in the table with omen_v1_no_ec_board_params.
+This addresses a potential use-after-free that may occur if the
+device returned by acpi_get_first_physical_node() is removed right
+after dropping its ACPI companion's physical_node_lock in that
+function.
 
-Add the DMI board name to hp_wmi_feature_boards[] and map it to
-omen_v1_no_ec_board_params.
-
-This enables the existing board-specific handling for 8D40, including
-platform profile and fan control support.
-
-(Tested-by tag not included due to invalid email address, see the
-github link below.)
-
-Link: https://github.com/CachyOS/kernel-patches/issues/157
-Signed-off-by: Suryansh Singh <technosfan14@gmail.com>
-Link: https://patch.msgid.link/20260827152226.35186-1-technosfan14@gmail.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Link: https://patch.msgid.link/1973238.CQOukoFCf9@rafael.j.wysocki
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: hp-wmi 8D40 board entry (upstream 73acb8e40710f) for
-v7.3.6
+Backport `574799253d159` to the checked-out **Linux v7.3.6** tree. Both
+Yoga Book lookups take a device reference after the lock protecting the
+lookup has been released. The replacement helper already exists in this
+tree and takes the reference while holding that lock. The patch applies
+cleanly, and the patched driver object compiled against v7.3.6. Runtime
+behavior on Yoga Book hardware remains unverified.
 
-## Verdict: YES
+### Phase 1 — Commit message
 
-This commit adds one DMI board-ID entry to an existing driver table. It
-works like a device-ID addition. It applies cleanly, and 7.3.y has
-already taken a sibling entry of the same kind (8A17).
+- **1.1 Record:** `platform/x86: yogabook` · **Switch** · Use
+  `acpi_bus_get_primary_device()` for the keyboard and digitizer
+  lookups.
+- **1.2 Record:** `Signed-off-by` Rafael J. Wysocki
+  `<rafael.j.wysocki@intel.com>`. `Reviewed-by` Ilpo Järvinen
+  `<ilpo.jarvinen@linux.intel.com>`, Hans de Goede
+  `<johannes.goede@oss.qualcomm.com>`, and Mark Pearson `<mpearson-
+  lenovo@squebb.ca>`. The `Link` trailer points to the [original submiss
+  ion](https://patch.msgid.link/1973238.CQOukoFCf9@rafael.j.wysocki).
+  There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
+  stable `Cc` trailers.
+- **1.3 Record:** The author describes a potential use-after-free if the
+  physical device is removed after `acpi_get_first_physical_node()`
+  drops `physical_node_lock`. The message gives no affected version,
+  observed crash, stack trace, or reproducer.
+- **1.4 Record:** The subject reads like an API migration. The body
+  explicitly identifies the lifetime bug, and the helper implementations
+  confirm it.
 
-## Phase 1: Commit message forensics
+### Phase 2 — Diff and correctness
 
-**Step 1.1.** Subsystem is `platform/x86: hp-wmi`. The action is "Add" a
-board ID so it gets OMEN thermal profile support.
+- **2.1 Record:** One file, one function, one hunk, **+2/−2**. Both
+  replacements are in `yogabook_wmi_probe()`. [Yoga Book
+  probe](/home/sasha/linux-
+  cve/drivers/platform/x86/lenovo/yogabook.c:334)
+- **2.2 Record:** During probe, the `GDIX1001` keyboard/touchpad lookup
+  and the `WCOM0019` digitizer lookup each change from
+  `get_device(acpi_get_first_physical_node(...))` to
+  `acpi_bus_get_primary_device(...)`. Both still select the first
+  physical device. A missing device or driver still leads to
+  `-EPROBE_DEFER`. [Probe and error handling](/home/sasha/linux-
+  cve/drivers/platform/x86/lenovo/yogabook.c:344)
+- **2.3 Record:** This is a reference-acquisition race. The old helper
+  returns a borrowed pointer as its mutex guard expires.
+  `acpi_unbind_one()` can then unlink that device under the same mutex
+  and drop the reference held by the ACPI binding. If teardown releases
+  the last reference before the probe calls `get_device()`, that call
+  accesses freed storage. The new helper performs `get_device()` inside
+  the guard. [Lookup implementations](/home/sasha/linux-
+  cve/drivers/acpi/bus.c:778) · [ACPI unbind](/home/sasha/linux-
+  cve/drivers/acpi/glue.c:324) · [Device unregister](/home/sasha/linux-
+  cve/drivers/base/core.c:3995)
+- **2.4 Record:** The new helper returns one owned reference per
+  successful lookup. The probe error path and `yogabook_wmi_remove()`
+  already release those references. The change adds no lock to the
+  caller and requires no cleanup adjustment. Regression risk is low.
+  [Error cleanup and removal](/home/sasha/linux-
+  cve/drivers/platform/x86/lenovo/yogabook.c:376)
 
-**Step 1.2.** Tags:
-- Link to CachyOS GitHub issue #157 (user report).
-- Link to patch.msgid.
-- Reviewed-by and committed by Ilpo Järvinen, the pdx86 maintainer.
-- No Fixes:, no Cc: stable.
-- The commit says a Tested-by was dropped only because the tester's
-  email was invalid. The v1 posting carried `Tested-by: Otoniel Matute
-  <...noreply.github.com>`.
+### Phase 3 — Git history
 
-**Step 1.3.** Board 8D40 is the HP OMEN Slim 16t-an000. It uses the OMEN
-v1 WMI interface without EC thermal-profile readback, and it is the
-closest sibling of 8D41 and 8D42, which already use
-`omen_v1_no_ec_board_params`. Without the entry the board falls through
-to the generic path. On this firmware that path never registers
-`platform_profile`, so there is no fan control either. The GitHub issue
-gives the exact symptoms:
-- `/sys/firmware/acpi/platform_profile` is never created.
-- power-profiles-daemon and GNOME cannot switch thermal modes.
+- **3.1 Record:** Current-line blame points to `01d126ff33c30`, the 2023
+  probe split. Blaming its parent traces **both** expressions to
+  `c0549b72d99df`, the original driver. Release-tag ancestry places
+  their introduction in **v5.17**, and the introducing commit is an
+  ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  `c0549b72d99df` independently confirmed that both original call sites
+  used the vulnerable expression.
+- **3.3 Record:** Rename-aware file history shows the probe split,
+  driver rename, Lenovo directory move, style cleanup, and WMI callback
+  update. The current file still contains both original lookup
+  expressions. The candidate was submitted as patch **05/17**.
+- **3.4 Record:** Rafael J. Wysocki is the listed ACPI maintainer and
+  authored `72530e1f72b05`, which introduced the referenced lookup
+  helper. His nearby changes include the corresponding ACPI AMBA
+  conversion, `28bfd74601a4a`. [ACPI maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:278)
+- **3.5 Record:** `72530e1f72b05` is an ancestor of local `HEAD`. Series
+  patch 01, `e7280ab196ba4`, makes the ACPI bus header available with
+  `CONFIG_ACPI=n`. This driver requires `ACPI_WMI`, which requires
+  `ACPI`. Its supported configuration already sees the declaration, and
+  the standalone compile confirms that patch 01 is unnecessary here.
+  [Yoga Book Kconfig](/home/sasha/linux-
+  cve/drivers/platform/x86/lenovo/Kconfig:224) · [WMI
+  Kconfig](/home/sasha/linux-cve/drivers/platform/wmi/Kconfig:6) ·
+  [Header inclusion](/home/sasha/linux-cve/include/linux/acpi.h:30)
 
-**Step 1.4.** This is not a hidden bug fix. It is a hardware enablement
-entry, the same class as a device-ID or quirk addition.
+### Phase 4 — Mailing-list evidence
 
-## Phase 2: Diff analysis
+- **4.1 Record:** `b4 dig` matched the exact patch ID to **v1 05/17**.
+  Its revision search found only v1. The archived thread contains three
+  review replies to this patch. Each grants `Reviewed-by`; none requests
+  a change, objects, or nominates it for stable. [Patch and review threa
+  d](https://lore.kernel.org/all/1973238.CQOukoFCf9@rafael.j.wysocki/)
+- **4.2 Record:** `b4 dig -w` confirmed that the recipients included the
+  ACPI and platform-driver-x86 lists and all three reviewers. Local
+  `MAINTAINERS` lists Hans de Goede and Ilpo Järvinen for x86 platform
+  drivers and Mark Pearson for the Lenovo directory. [x86 platform
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:29629) · [Lenovo
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:14805)
+- **4.3 Record:** A targeted lore search for `yogabook` and
+  `physical_node_lock` returned the submission and its three review
+  replies. I found no independent crash report, sanitizer report,
+  hardware test, or affected-user count.
+- **4.4 Record:** The 17-patch series converts multiple callers and ends
+  by removing the old helper. The Yoga Book change needs only the
+  referenced lookup already in v7.3.6. The other caller conversions and
+  final removal are independent of this backport. [Series cover letter](
+  https://lore.kernel.org/all/7995179.EvYhyI6sBW@rafael.j.wysocki/)
+- **4.5 Record:** The stable-list archive query for Yoga Book and either
+  the new helper or `physical_node_lock` returned `No results found`. No
+  stable-specific objection or nomination surfaced in that search.
 
-**Step 2.1.** One file, +4/-0, inside the `hp_wmi_feature_boards[]` DMI
-table. Single-file, data-only change.
+### Phase 5 — Call paths
 
-**Step 2.2.** Before the change, on 8D40, `setup_active_board_params()`
-finds no match and `active_board_params` stays NULL. The board is also
-not in `omen_thermal_profile_boards[]` or
-`victus_thermal_profile_boards[]`. Result: no working platform profile.
-After the change, `dmi_first_match()` returns the new entry:
-- `active_board_params` becomes `omen_v1_no_ec_board_params`.
-- `is_victus_s_board` is set, so the victus_s/omen-v1 profile and fan
-  paths are used.
-- Because `ec_tp_offset` is `HP_NO_THERMAL_PROFILE_OFFSET`, EC readback
-  is skipped silently.
+- **5.1 Record:** `yogabook_wmi_probe()` is the only modified function.
+  No function is added.
+- **5.2 Record:** The Yoga Book WMI driver registers this function as
+  its `.probe` callback. The WMI bus invokes it through
+  `wmi_dev_probe()` on driver binding. The separate platform-driver
+  probe looks up its devices by I²C bus name. [WMI callback
+  registration](/home/sasha/linux-
+  cve/drivers/platform/x86/lenovo/yogabook.c:409) · [WMI
+  dispatch](/home/sasha/linux-cve/drivers/platform/wmi/core.c:1041) ·
+  [Platform probe](/home/sasha/linux-
+  cve/drivers/platform/x86/lenovo/yogabook.c:451)
+- **5.3 Record:** The probe allocates driver state, obtains references
+  to the two ACPI companions, looks up their physical devices, checks
+  driver presence, and calls `yogabook_probe()`. The companion and
+  physical-device references have separate owners and separate release
+  calls. [Probe](/home/sasha/linux-
+  cve/drivers/platform/x86/lenovo/yogabook.c:340) · [ACPI companion
+  lookup contract](/home/sasha/linux-cve/drivers/acpi/utils.c:1045)
+- **5.4 Record:** Driver-core probe dispatch reaches `wmi_dev_probe()`
+  and then the Yoga Book callback. On the removal side, I²C client
+  unregistration reaches `device_unregister()`, `device_del()`, ACPI
+  removal notification, and `acpi_unbind_one()`. The I²C client release
+  callback frees the allocation. The driver core also supports an owner-
+  write-only manual bind. An unprivileged trigger is unverified. [Probe
+  dispatch](/home/sasha/linux-cve/drivers/base/dd.c:622) · [Manual
+  bind](/home/sasha/linux-cve/drivers/base/bus.c:258) · [I²C
+  unregistration](/home/sasha/linux-cve/drivers/i2c/i2c-core-
+  base.c:1055) · [I²C release](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-base.c:661)
+- **5.5 Record:** The same nested lookup appears in `serdev_helpers.h`.
+  Local ACPI scan and platform code already use
+  `acpi_bus_get_primary_device()`, providing examples of its ownership
+  contract in this checkout. [Serdev caller](/home/sasha/linux-
+  cve/drivers/platform/x86/serdev_helpers.h:78) · [ACPI
+  scan](/home/sasha/linux-cve/drivers/acpi/scan.c:2213) · [ACPI
+  platform](/home/sasha/linux-cve/drivers/acpi/acpi_platform.c:148)
 
-**Step 2.3.** Category (h): a hardware ID / DMI table entry.
+### Phase 6 — Local applicability
 
-**Step 2.4.** The entry is plainly correct. It reuses a params struct
-already used by five boards in this tree (8BB3, 8D41, 8D87, 8D88, 8DD6),
-and it can only affect machines whose DMI board name is "8D40".
-Regression risk is about zero.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. Both affected expressions are present at lines 356 and
+  362. The replacement helper is declared, implemented, and GPL-exported
+  in this checkout. [First affected lookup](/home/sasha/linux-
+  cve/drivers/platform/x86/lenovo/yogabook.c:356) · [Second affected
+  lookup](/home/sasha/linux-
+  cve/drivers/platform/x86/lenovo/yogabook.c:362) · [Helper and
+  export](/home/sasha/linux-cve/drivers/acpi/bus.c:801)
+- **6.2 Record:** **Clean application.** The local driver blob exactly
+  matches the candidate’s parent blob. `git apply --check` passed.
+  Applying the diff to a temporary copy produced the exact upstream
+  result blob, and Kbuild compiled `yogabook.o` against the checkout’s
+  v7.3.6 headers. The local `.config` disables `CONFIG_YOGABOOK`, so I
+  explicitly built the object. This was a compile test only.
+- **6.3 Record:** The local ACPI platform and scan conversions,
+  `a9ba4dd2f18bf` and `87ee7d704f69f`, fix their respective callers.
+  Inspection of the Yoga Book file and its path-limited history found no
+  equivalent fix for its two lookups.
 
-## Phase 3: Git history
+### Phase 7 — Subsystem context
 
-**Step 3.1.** The neighbouring entries come from 8ca7515d3c76a (8D41)
-and 5badf5ebcd147 (8D87). The board-params framework is from
-08ecf6d131f38. All are in this tree.
+- **7.1 Record:** **PERIPHERAL** by reach. The modified code is the
+  Lenovo Yoga Book x86 platform driver’s WMI probe. The shared ACPI
+  helper is already part of the tree.
+- **7.2 Record:** The Lenovo platform directory is actively maintained.
+  Its 20 most recent local commits include November fixes to `ideapad-
+  laptop` and `lenovo-wmi-capdata`. The Yoga Book file’s own recent
+  changes left these lookup expressions intact.
 
-**Step 3.2.** No Fixes: tag. Not applicable.
+### Phase 8 — Impact and risk
 
-**Step 3.3.** Upstream 8D42 (84192e252ebef) is a sibling entry but is
-not a prerequisite. It only shows up in the posted diff's context. 7.3.y
-already has board additions 8A17 (b49027f170171, a stable backport of
-d35a1ea827a2e), 8D88, 8A43, 8BB3, 8BAA and 8BA9.
+- **8.1 Record:** Exposure is platform- and configuration-specific. The
+  driver identifies the WMI models as **Lenovo Yoga Book YB1-X91F/L**.
+  The relevant build option is `CONFIG_YOGABOOK`, with `ACPI_WMI`,
+  `INPUT`, and `I2C` dependencies. [Driver model
+  description](/home/sasha/linux-
+  cve/drivers/platform/x86/lenovo/yogabook.c:3) · [Build
+  dependencies](/home/sasha/linux-
+  cve/drivers/platform/x86/lenovo/Kconfig:224)
+- **8.2 Record:** The trigger requires WMI probe to overlap physical-
+  device teardown closely enough for the last reference to disappear
+  before the probe acquires its own. The source establishes both paths.
+  Frequency on hardware and unprivileged reachability are unknown.
+- **8.3 Record:** **HIGH** conditional severity. A completed removal can
+  leave `get_device()` operating on the embedded kobject of a freed
+  device. An actual Yoga Book crash or security exploit was not
+  established. [Device reference acquisition](/home/sasha/linux-
+  cve/drivers/base/core.c:3872)
+- **8.4 Record:** The benefit is preventing a kernel use-after-free on
+  the affected hardware. The regression risk is low because both lookups
+  retain their selection and ownership semantics, existing cleanup
+  balances the references, and the patch applies and compiles without
+  adaptation.
 
-**Step 3.4.** The author has several prior hp-wmi board additions in
-this tree (8D88, 8A43, 8BB3, 8BAA, 8BA9).
+### Phase 9 — Synthesis and stable criteria
 
-**Step 3.5.** The only dependency is `omen_v1_no_ec_board_params`, which
-is at `drivers/platform/x86/hp/hp-wmi.c:178`. The commit stands alone.
+- **9.1 Record:** Evidence for inclusion is the verified lookup/removal
+  race, two affected local call sites, an existing helper with the
+  required lock scope, balanced cleanup, three maintainer reviews, clean
+  application, and a successful object build. The limiting evidence is
+  narrow hardware scope and the absence of a verified field failure or
+  runtime test.
+- **9.2 Record:** The six requested criteria assess as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:10)
 
-## Phase 4: Mailing list
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Lock scope and reference balance
+verified, three reviews, local compile test. Hardware runtime testing
+remains unverified. |
+| Fixes a real bug | PASS | The lookup can return a pointer whose last
+reference is released before the caller acquires one. |
+| Important issue | PASS | A kernel use-after-free is possible on the
+verified teardown path. |
+| Small and contained | PASS | Two substitutions in one probe, +2/−2. |
+| No new feature or API | PASS | Uses a helper already exported by
+v7.3.6. |
+| Applies to the local tree | PASS | Identical preimage, successful
+apply check, exact postimage, successful object build. |
 
-**Step 4.1.** `b4 dig` found a single revision, sent twice on
-2026-08-27: 20260827151018 (with the Tested-by) and 20260827152226 (the
-applied one). Ilpo applied it to review-ilpo-next on 2026-09-18. There
-were no objections or change requests.
+- **9.3 Record:** No exception category is needed. This is a device-
+  lifetime fix.
+- **9.4 Record:** The technical evidence supports taking this commit
+  alone for the checked-out tree.
 
-**Step 4.2.** Recipients were Hans de Goede, Ilpo Järvinen, platform-
-driver-x86 and LKML, so the right maintainers saw it.
+### Verification
 
-**Step 4.3.** CachyOS issue 157: tested by the reporter on 7.0.9, it
-"boots, registers, and switches profiles without errors."
-
-**Step 4.4.** Not part of a series.
-
-**Step 4.5.** A lore search for 8D40 found no stable discussion.
-
-## Phase 5: Semantic analysis
-
-- **Steps 5.1–5.3.** The table is read only by `dmi_first_match()` in
-  `setup_active_board_params()`, called from `hp_wmi_init()`. That then
-  drives the platform_profile, fan and powersource handler setup.
-- **Step 5.4.** Reachable only at module init, on 8D40 hardware.
-- **Step 5.5.** Every other OMEN/Victus board entry follows the same
-  pattern.
-
-## Phase 6: Local tree (v7.3.6)
-
-- **Step 6.1.** The table, the params struct and the 8D41/8D87/8D88 no-
-  EC entries all exist here. 8D40 is absent.
-- **Step 6.2.** `git apply --check` succeeds; the hunk applies at offset
-  1.
-- **Step 6.3.** No equivalent change is present.
-
-## Phase 7: Subsystem
-
-- **Step 7.1.** platform/x86 laptop driver: peripheral, but used on a
-  consumer laptop line.
-- **Step 7.2.** Very active; board entries are added often, and 7.3.y
-  already takes them.
-
-## Phase 8: Impact and risk
-
-- **Step 8.1.** Affects only HP OMEN Slim 16t-an000 owners.
-- **Step 8.2.** Triggers on every boot on that hardware.
-- **Step 8.3.** Without the entry there is no platform_profile and no
-  fan or thermal mode control: a functional gap, MEDIUM severity.
-- **Step 8.4.** Benefit is real hardware support for a shipping laptop.
-  Risk is about zero: a DMI-gated table entry with already-proven
-  params.
-
-## Phase 9: Synthesis
-
-**For:** the hardware-ID/quirk exception; a 4-line data addition;
-maintainer-reviewed; tested on real hardware; clean apply; the same kind
-of entry (8A17) was already taken into 7.3.y.
-
-**Against:** none of substance.
-
-**Stable rules:**
-
-| Rule | Result |
+| Phase | Actions and results |
 |---|---|
-| Obviously correct and tested | PASS |
-| Fixes a real issue on shipping hardware | PASS |
-| Important enough | PASS (under the hardware-ID exception) |
-| Small and contained | PASS (+4 lines) |
-| No new features or APIs | PASS (hardware-ID exception) |
-| Applies to this tree | PASS |
-
-**Exception category:** device-ID / DMI hardware quirk entry.
-
-## Verification
-- [Phase 1] Read the commit tags; the v1 mbox confirmed the Tested-by
-  was dropped only for its noreply address.
-- [Phase 2] Read `setup_active_board_params()` and
-  `is_omen_thermal_profile()`: 8D40 is in no board list, and the entry
-  routes it through `omen_v1_no_ec_board_params`.
-- [Phase 3] `git log`/`git blame`: the params struct and sibling entries
-  are in HEAD, and 8A17 (b49027f170171) is an upstream-tagged stable
-  backport in 7.3.y.
-- [Phase 3] `git merge-base --is-ancestor`: neither 73acb8e40710f nor
-  84192e252ebef is in HEAD. Both are in v7.4-rc1.
-- [Phase 4] `b4 dig -c`, `-a`, `-w` and lei: one revision, Ilpo's thank-
-  you mail, no objections. A lore search for 8D40 found no stable
-  discussion.
-- [Phase 4] `gh issue view 157 -R CachyOS/kernel-patches`: confirms the
-  missing platform_profile symptom and the hardware test.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  succeeds (offset 1).
-- UNVERIFIED: I did not build the patched tree. The only symbol the
-  entry uses is present at `hp-wmi.c:178`.
+| 1 | Located the exact subject in path-limited upstream history. `git
+show` confirmed commit `574799253d159`, its author, message, and
+trailers. |
+| 2 | `git show --numstat -p` confirmed one hunk and +2/−2. Read both
+helpers, ACPI bind/unbind, device get/put/unregister, probe cleanup, and
+driver removal to verify ownership and lock ordering. |
+| 3 | Ran scoped blame on the current file and the pre-split file.
+Inspected the original driver, probe split, helper introduction, and
+header-preparation commit. Ancestry checks confirmed the driver
+introduction and helper in `HEAD` and established v5.17 as the first
+release. Path-limited file, author, and helper histories supplied the
+related commits. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 38-message series
+archive, including all three Yoga Book review replies. The HTML fetches
+were inaccessible; the lore mbox download and search endpoint succeeded.
+Subject and bug searches returned the v1 patch and its replies; the
+targeted stable-list search returned no matches. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source
+inspection established probe registration and dispatch, manual-bind
+permissions, the physical-device removal and release paths, and sibling
+uses of both helpers. |
+| 6 | `git describe`, the Makefile, and generated release headers agreed
+on v7.3.6. Compared blob IDs, ran `git apply --check`, patched a
+temporary copy, and built `yogabook.o`. `nm -u` showed references to
+`acpi_bus_get_primary_device` and `put_device`. The tracked driver was
+unchanged by verification. |
+| 7 | Checked `MAINTAINERS`, the driver’s model description, and the
+last 20 path-limited commits in the Lenovo directory. |
+| 8 | Checked both Kconfig dependency chains, the probe’s ACPI IDs, and
+the physical-device release path. Severity is an assessment of the
+verified lifetime error. Field incidence, unprivileged triggering, and a
+runtime failure remain unverified. |
+| 9 | Compared the source, history, review, application, and compile
+evidence with the checked-out stable rules. The recommendation relies on
+the verified lifetime error and local applicability. |
 
 **YES**
 
- drivers/platform/x86/hp/hp-wmi.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/platform/x86/lenovo/yogabook.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index 12ef91eb846d9..d6b8c7774f19c 100644
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -324,6 +324,10 @@ static const struct dmi_system_id hp_wmi_feature_boards[] __initconst = {
- 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D26") },
- 		.driver_data = (void *)&omen_v1_legacy_board_params,
- 	},
-+	{
-+		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D40") },
-+		.driver_data = (void *)&omen_v1_no_ec_board_params,
-+	},
- 	{
- 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D41") },
- 		.driver_data = (void *)&omen_v1_no_ec_board_params,
+diff --git a/drivers/platform/x86/lenovo/yogabook.c b/drivers/platform/x86/lenovo/yogabook.c
+index 1a4b2ab1f35d6..8a91d440724b3 100644
+--- a/drivers/platform/x86/lenovo/yogabook.c
++++ b/drivers/platform/x86/lenovo/yogabook.c
+@@ -353,13 +353,13 @@ static int yogabook_wmi_probe(struct wmi_device *wdev, const void *context)
+ 		goto error_put_devs;
+ 	}
+ 
+-	data->kbd_dev = get_device(acpi_get_first_physical_node(data->kbd_adev));
++	data->kbd_dev = acpi_bus_get_primary_device(data->kbd_adev);
+ 	if (!data->kbd_dev || !data->kbd_dev->driver) {
+ 		r = -EPROBE_DEFER;
+ 		goto error_put_devs;
+ 	}
+ 
+-	data->dig_dev = get_device(acpi_get_first_physical_node(data->dig_adev));
++	data->dig_dev = acpi_bus_get_primary_device(data->dig_adev);
+ 	if (!data->dig_dev || !data->dig_dev->driver) {
+ 		r = -EPROBE_DEFER;
+ 		goto error_put_devs;
 -- 
 2.53.0
 
