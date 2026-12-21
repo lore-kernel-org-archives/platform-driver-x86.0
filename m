@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873824;
-	b=CRo1r4JoMwgVp3bBrLz7KDW5dKK1FdNQ8COZUB4T7/1KmzK4ff7GYDue0rxhqZEHkbcp
-	 lPA/vbaG8m4XhTOWrYzvsdXwXssIg4GTRSqq1+RZMTOsv/kckG8sCcZ3/CSEChusjbNVm
-	 8FFcSAC6vdyjIpdK5bPKwB4nRO7ZwbE02kSlxS2ntdq/KqRB82GE2kmezHhogDr8DBM8C
-	 hphqn2Wdk74b7CjJ6JQyqgUfNiPcNeo1H3h+SvSBydByTHfszyL2tVat7znUmkdkyQlHs
-	 X8NhBV4tiDafdB/y/N1c7xXDzcfvaMrRYXT6cDYWgy9/7abdhyMO+Nj2/AePqh55oKw==
+	t=1797873840;
+	b=KUMXhrViR0ENGIsMi+hUgaGbL3bkqgEIr30H+MUzGdXUE/MgFUZPFyttcT3FMiSLPECY
+	 CBTKKeDJMUBKnRattiBUc1QF3QGJRFEwfUqG8mM3UPx3fJQmJ3gjP0AgOekWREfMqx0eO
+	 G5ueXlJt2/LD4R9klrtFdUFr3kG9h5Soln1AS4CnTQvIeX3lThY38KiewqqJMzfO6jPCL
+	 Lco3SOseCl6UVMm4J2aGMIpiFsPsrNWNkoLVJatnJQlVgd5/1ut1ktNZBzB8gwRCA2W2o
+	 0USl6L8u2jmh97z8HSis+I73ZN4ITYpTyOL4eQPzRb/p6FCxUCnrjUKMe1eD0L/w8Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873840;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=kVaIpCAK2KJrUasMgOs686OjHU4OVpuIAtV/Q23gqj0=;
-	b=fQjxIy91O31nYcpucigHB/zmg8Y8h4CMP03f1eH7R4Njir9fUdWQ87EdUiCv7prwF5M0
-	 KfvBxSzLBPzfdC+xM1UTwnONMmBgRGqyFsmfs9+xh+CGki909/P8JwiRL9a/XSl8nfn0u
-	 LVTVWkjUSgv/fw6oOUoZ8RONAXchFTZqCjRICFaOrrL4x2O6wEEtes4IDnEmqIlNTawyM
-	 lA/4IipOxEIoYmTjsi6amDaBhSdfD9f8OsUY3ImnX8DWspSMfUaju0B3uQlKwdFikiBa1
-	 L//ahVOiuiIR2lQyfpaplhI/oFg4BjsUtUT0pfmvcxtMsPXh2JDTdb4Ic1mCHJZeCOA==
+	bh=x66nntQviUQltONhbSlGqi8WLFhWdK4Z75lqQH7owTo=;
+	b=Mkc1LW0Bt8WTUeuF/FpXxyIzcZ6Tq5Zo4sNWHObGdMcEiCanwD6Ayw1fmvYSYq6dbD0H
+	 ChPnEzILNe7or/txpOJfzZAgvsVxQH+VVv/4Fn9LcFMc+uaiItD9JNKPOOb8Q0Dd1bel2
+	 QLpI8D1Ii0xqs5gWDGLy/BbtPGVTIn+8i/g75FtuSI/qovCqQPU5/XRlkZUlQ17V4KzyR
+	 DCL5LJmNtoNqOZS/oMCtmk8ZtH4yrnHpl6J/HZtk4nWd8nJMqAX/RyhSHAzpx3yJ32Bon
+	 YcOCyFikgcIziZVqbyAZAXf9TcJ2moRjf9PvhtCq/+yQJxjqIpU1wu6/AUf8R4i4KQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pc5LobNJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C80dLyNo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6606084269;
-	Mon, 21 Dec 2026 17:23:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FC2606A33A;
+	Mon, 21 Dec 2026 17:24:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pc5LobNJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C1941F000D9;
-	Mon, 21 Dec 2026 17:23:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C80dLyNo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E4951F00AE7;
+	Mon, 21 Dec 2026 17:23:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873824;
-	bh=kVaIpCAK2KJrUasMgOs686OjHU4OVpuIAtV/Q23gqj0=;
+	s=k20260515; t=1797873840;
+	bh=x66nntQviUQltONhbSlGqi8WLFhWdK4Z75lqQH7owTo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pc5LobNJreJJAbA89CpJDXa3jakoUBD+qTRjc8cyjJLWCbSetWi99+k3Nu9m11if/
-	 9RYjayP2EgC4/m4TZ4kIGFDTEGWcYn2vsV8ITAOy0PU5jMd8g3wRpVpKvDfvHgYFip
-	 Pp9bFbciy9IazxQbJyUxpHmcDD1b2DoqS9w0NKOU+BsZCu8L1px9FWsDDoO7PO/Ya9
-	 4iPnebnZVu+oIqywE2m18cXQ9IgERykmlHjAvYi7kzXUlmLtpzk23cml/TAXYKMs0+
-	 wYxWjWanv8xHU01LN+VDyudPxpXZ5RoQyqSfh/Dz87FgA8DxjG4X1FVOtUcHnlNzq4
-	 5nyYl0vYUn5OQ==
+	b=C80dLyNoGPWLCt8gTlQmhVo8psPnoXXPCnmUKUqItKUMZ75kpMROfTPcKrpSKJV/0
+	 s2D+xTZZO4bE2095c5lYu15PEhMa1Orcjd8IMaz4/h8uK2wNEuYJcP0KG5aJIf69lv
+	 CJsN3AWiEjYc9sR6r5FlpuWABAPKpBTZB6u4OWs1mkYXRUPi9ZUVb4w3/G5zDRfUT4
+	 NVaMfz1+MJGBQ8Hnbus1Bu/PX0s2Ed4t5sRp6Av3szCmLkZwrXIG26zzTL/pDEiRvw
+	 +dI0Fa9PRODChkqdDvTMNVWoHOTySHc1sRlOMN/L3wWZ+u+MkoOWznEnsCMAgJUTWh
+	 BgEPHu24vibDA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bruno BOI <bruno.boi@bobtopus.eu>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
+Cc: Artem Maksimov <okuroshioffc@gmail.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] platform/x86/amd/pmc: Add Thinkpad L14 Gen3 (21C5) to quirk_s2idle_bug
-Date: Mon, 21 Dec 2026 11:54:16 -0500
-Message-ID: <20261221171316.1184659-341-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: hp-bioscfg: Support allocating large number of BIOS vars
+Date: Mon, 21 Dec 2026 11:54:26 -0500
+Message-ID: <20261221171316.1184659-351-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,24 +71,30 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Bruno BOI <bruno.boi@bobtopus.eu>
+From: Artem Maksimov <okuroshioffc@gmail.com>
 
-[ Upstream commit 91fd0e5a4efbcbbe37f0831a5ad32d6b029dfeb4 ]
+[ Upstream commit ae53bb89b9703e2a691651368411988782e9b1a7 ]
 
-The Thinkpad L14 Gen3 with DMI product name 21C5 is affected by the same
-s2idle resume stall as the already listed 21C6 variant: resuming from
-s2idle blocks for several seconds before the kernel resumes.
+On HP systems with a large number of BIOS attribute instances, the
+kzalloc_objs() allocation in hp_alloc_ordered_list_data() and
+hp_alloc_string_data() can fail when physical memory is fragmented,
+leaving the driver unable to register those attributes.
 
-DMI_MATCH() performs substring matching, so a "21C5" entry also covers
-SKUs such as 21C5S05800. Add the 21C5 model to the existing
-quirk_s2idle_bug table.
+The same failure mode was already fixed for enumeration_data in
+hp_alloc_enumeration_data() by commit 916727cfdb72 ("platform/x86:
+hp-bioscfg: Support allocations of larger data"), reported on HP
+Z2 Tower G9 and Z4 G5 Workstation systems:
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222070
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=221273
-Signed-off-by: Bruno BOI <bruno.boi@bobtopus.eu>
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-Link: https://patch.msgid.link/20260928160607.679319-1-bruno.boi@bobtopus.eu
+  https://bugs.debian.org/1127612
+
+order-list-attributes.c and string-attributes.c use the identical
+allocation pattern and are still affected. Apply the same fix: fall back
+to kvzalloc_objs()/kvfree() instead of kzalloc_objs()/kfree(), and
+return -EINVAL early when the instance count is zero.
+
+Link: https://bugs.debian.org/1127612
+Signed-off-by: Artem Maksimov <okuroshioffc@gmail.com>
+Link: https://patch.msgid.link/20260925194454.6850-1-okuroshioffc@gmail.com
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -98,254 +102,252 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: platform/x86/amd/pmc, add ThinkPad L14 Gen3 (21C5) to
-`quirk_s2idle_bug`
+## Analysis: platform/x86: hp-bioscfg: Support allocating large number
+of BIOS vars
 
-This is a one-entry DMI quirk addition. It fixes a 7–10 second resume
-stall from s2idle on a common business laptop, and it applies cleanly to
-this tree (v7.3.6). The recommendation is to backport it.
+The local tree is **v7.3.6** (Makefile 7.3.6). Upstream this is
+`ae53bb89b9703` in linux-next, applied by Ilpo through review-ilpo-next
+/ for-next.
 
-## Phase 1: Commit message
+### Phase 1: Commit message
+- **1.1 Subject.** Subsystem: `platform/x86: hp-bioscfg`. Verb:
+  "Support". The real intent is to stop a large allocation from failing
+  at module init. Record: hp-bioscfg; "support"; switch two
+  `kzalloc_objs()` allocations to `kvzalloc_objs()` so the string and
+  ordered-list attributes still register.
+- **1.2 Tags.** Link: bugs.debian.org/1127612. Link: patch.msgid
+  20260925194454.6850-1-okuroshioffc@gmail.com. Reviewed-by and Signed-
+  off-by from Ilpo Järvinen, the pdx86 maintainer. SoB from the author,
+  Artem Maksimov. There is no Reported-by, Tested-by, Fixes: or Cc:
+  stable.
+- **1.3 Body.** The array allocation in `hp_alloc_ordered_list_data()`
+  and `hp_alloc_string_data()` can fail on fragmented memory. When it
+  does, the driver cannot register that whole class of BIOS attributes.
+  The message points to sibling fix 916727cfdb72, which fixed the same
+  pattern for `enumeration_data` after the Debian report on HP Z2 Tower
+  G9 and Z4 G5.
+- **1.4 Hidden fix?** Record: yes. Despite the "Support" wording, this
+  fixes an allocation failure that drops functionality, and it is the
+  same class as a sibling fix that was tagged for stable.
 
-**Step 1.1. Subject**
-- Subsystem: `platform/x86/amd/pmc`
-- Verb: "Add". This is a hardware quirk, not a feature.
-- Intent: apply the existing s2idle firmware-bug workaround to the 21C5
-  variant of the ThinkPad L14 Gen3 AMD.
+### Phase 2: Diff
+- **2.1** Two files, +16/-6. `hp_alloc_ordered_list_data()`,
+  `hp_exit_ordered_list_attributes()`, `hp_alloc_string_data()` and
+  `hp_exit_string_attributes()` change. Single driver, surgical.
+- **2.2**
+  - Alloc: `kzalloc_objs` becomes `kvzalloc_objs`, plus an early
+    `-EINVAL` when the count is 0.
+  - Exit: `kfree` becomes `kvfree`.
+  - Before the change, a count of 0 gave `ZERO_SIZE_PTR`, and the caller
+    then got `-ENODEV` from `hp_get_wmiobj_pointer()`. After it, the
+    caller gets `-EINVAL`. `hp_init()` only `pr_debug`s that error, so
+    nothing visible changes.
+- **2.3 Category.** Allocation failure / robustness, the "large kmalloc
+  → kvmalloc" pattern. From the `bioscfg.h` layouts (computed by hand,
+  no pahole), `common_data` is about 11.3 KB:
+  - `string_data` is about 12.3 KB per instance.
+  - `ordered_list_data` is about 20.5 KB per instance (it adds
+    `elements[16][512]`).
+  - So 3 or more string instances, or 2 or more ordered-list instances,
+    already need an order-4 kmalloc. Typical counts need order 5–6.
+    These allocations are above `PAGE_ALLOC_COSTLY_ORDER` and fail
+    readily on fragmented memory. When they fail you get an allocation-
+    failure splat and the whole attribute class is missing from
+    `/sys/class/firmware-attributes`.
+- **2.4 Quality.** Obviously correct: `kvfree()` handles both kmalloc
+  and vmalloc memory. The arrays are only touched by the CPU (strscpy
+  and sysfs), with no DMA or `virt_to_phys`, so vmalloc backing is safe.
+  Regression risk is negligible.
 
-**Step 1.2. Tags**
-- `Closes:` bugzilla 222070
-- `Link:` bugzilla 221273 (the earlier 21C6 report)
-- `Signed-off-by:` Bruno BOI (author) and Ilpo Järvinen (pdx86
-  maintainer)
-- `Reviewed-by:` Mario Limonciello (AMD, amd_pmc maintainer), Mark
-  Pearson (Lenovo) and Ilpo Järvinen
-- `Link:` patch.msgid
-- There is no `Reported-by:` or `Tested-by:` tag, but the author is the
-  reporter and tested it on the hardware (Phase 4).
+### Phase 3: Git history
+- **3.1 Blame.** The allocation lines come from 4b2672ec71a3b4 and
+  e6c7b3e1555969 (Jorge Lopez, June 2023, the v6.6 driver introduction).
+  They were later converted to `kzalloc_objs` by 69050f8d6d075 and
+  189f164e573e1, both in this tree.
+- **3.2 Fixes:** there is no tag. The sibling 916727cfdb72 has `Fixes:
+  6b2770bfd6f92` and `Cc: stable`, and it is in this tree (`merge-base
+  --is-ancestor` passes). In this tree `enum-attributes.c` already uses
+  `kvzalloc_objs`, the `!count` early return and `kvfree`.
+- **3.3** Recent file history is a run of hp-bioscfg hardening fixes,
+  all present. This commit stands alone and is not part of a series.
+- **3.4** The author has no other commits under `drivers/platform/x86`
+  in linux-next. The maintainer reviewed the patch.
+- **3.5 Dependencies.** Only the `kvzalloc_objs` macro, which exists
+  here (`include/linux/slab.h:1173`). `git apply --check` succeeds
+  cleanly; hunk 2 lands at a 48-line offset in both files.
 
-**Step 1.3. Body**
-- Symptom: resume from s2idle blocks for several seconds before the
-  kernel resumes.
-- Root cause: the same platform firmware bug as the 21C6 variant, which
-  is already quirked.
-- The body notes that `DMI_MATCH` is a substring match, so "21C5" also
-  covers SKUs such as 21C5S05800.
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` found three postings: 2026-09-23 "Support
+  allocations of larger data", 2026-09-24 "support large bios data", and
+  2026-09-25 "Support allocation bios vars", which is the applied one.
+  The final version only adds the explanation and the Debian reference.
+  The code is unchanged from the earlier postings, as far as the fetched
+  threads show.
+- **4.2** Ilpo's only reply is the b4 "applied to review-ilpo-next"
+  thank-you. There were no objections, no NAK and no stable discussion.
+- **4.3 Debian bug 1127612.** It reports a WARN at
+  `mm/page_alloc.c:4802` (order > MAX_PAGE_ORDER) on 6.12.69 when
+  hp_bioscfg loads, caused by the enumeration array (>200 instances ×
+  ~20 KB). Workaround: blacklist the module. That report is about
+  enumeration. It does not cite string or ordered-list failures.
+- **4.4/4.5** It is a single patch. A lore search found no stable-list
+  discussion, and it is not in ~/stable-queue.
 
-**Step 1.4. Hidden fix?** No. It is openly a hardware workaround for a
-user-visible bug.
+### Phase 5: Semantics
+- **5.1–5.4** Call chain: `hp_init()` (module init, autoloaded on HP
+  systems with the BIOS WMI GUIDs) → `hp_init_bios_attributes()` →
+  `hp_alloc_attributes_data()` →
+  `hp_alloc_{string,ordered_list}_data()`. This runs once per module
+  load, so it is not a hot path. If the alloc fails,
+  `hp_init_bios_attributes()` returns early and `hp_init()` only logs at
+  debug level, so the attributes silently disappear. A zero count is
+  harmless either way, because `wmi_instance_count` and
+  `wmidev_block_query` bound the instance loop consistently.
+- **5.5** `int-attributes.c` and `passwdobj-attributes.c` still use
+  `kzalloc_objs`. The upstream fix doesn't cover them, so they are left
+  as they are.
 
-## Phase 2: Diff
+### Phase 6: Local tree
+- **6.1** The buggy code is present in 7.3.6 and has been there since
+  v6.6.
+- **6.2** Applies cleanly with an offset only.
+- **6.3** The enumeration sibling fix is already here. Nothing for
+  string or ordered-list is.
 
-**Step 2.1. Scope**
-- One file, `pmc-quirks.c`, +9/−0.
-- The only change is one new entry in the `fwbug_list[]` data table. No
-  code changes.
+### Phase 7: Subsystem
+- **7.1** PERIPHERAL, but on a widely deployed platform: HP business
+  desktops, workstations and laptops, where the module autoloads.
+- **7.2** Actively maintained, with many recent hp-bioscfg fixes in
+  7.3.y.
 
-**Step 2.2. Behavior**
-- Before: on a 21C5 machine, `dmi_first_match(fwbug_list)` finds nothing
-  and `dev->quirks` stays NULL.
-- After: it matches and `dev->quirks = &quirk_s2idle_bug`.
-- `amd_pmc_process_restore_quirks()` then calls
-  `amd_pmc_skip_nvme_smi_handler()`, which clears BIT(0) of `FCH_PM_BASE
-  + FCH_PM_SCRATCH` so the buggy SMI handler is skipped.
+### Phase 8: Impact and risk
+- **8.1** Affects HP systems with BIOS WMI attributes.
+- **8.2** Triggered by an order-4 to order-6 kmalloc failing at module
+  load. This is more likely with a later modprobe or reload on a long-
+  running, fragmented system than at early boot. It is not user-
+  triggerable in a security sense.
+- **8.3** Severity MEDIUM: an allocation-failure warning splat plus loss
+  of the string and ordered-list firmware-attribute sysfs interfaces
+  (for example, boot order). No crash.
+- **8.4** Benefit is moderate. Risk is very low: 16 lines, a well-
+  understood kv* conversion that copies the sibling fix the maintainer
+  already tagged for stable.
 
-**Step 2.3. Category:** (h) hardware workaround, a DMI quirk table
-entry.
+### Phase 9: Synthesis
+- **For:** it is the same failure mode and the same fix as 916727cfdb72,
+  which was `Cc: stable` and is already in this tree. It is trivial,
+  obviously correct, maintainer-reviewed and applies cleanly. The
+  allocations are genuinely high-order (≥ order 4), and the failure
+  removes user-facing functionality.
+- **Against:** no specific report for string or ordered-list failures.
+  The Debian report was about enumeration, and string or ordered-list
+  counts large enough to exceed MAX_PAGE_ORDER are unlikely. It went
+  through for-next, not fixes.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS, though only for the fragmentation case.
+  3. Importance: PASS (moderate). It is lost functionality and a
+     warning, not a crash.
+  4. Small: PASS.
+  5. No new features: PASS.
+  6. Applies: PASS.
+- **Exception category:** none. It falls in the "large allocation →
+  kvmalloc" robustness pattern that stable routinely takes.
 
-**Step 2.4. Quality**
-- The entry copies the existing 21C6 entry with only the product string
-  changed, so it is obviously correct.
-- Regression risk is limited to machines whose DMI product name contains
-  "21C5" and whose board vendor is LENOVO.
-- No earlier table entry overlaps "21C5", so first-match ordering does
-  not change for any other machine.
+The fix has near-zero risk. It finishes, for the two remaining large-
+struct arrays, a fix that was already judged stable-worthy and is
+already in this tree.
 
-## Phase 3: Git history
-
-**Step 3.1. Blame:** the neighboring 21C6 entry came from
-`1a9452c428a6b` ("Add Thinkpad L14 Gen3 to quirk_s2idle_bug", Mario
-Limonciello). It first appears in `platform-drivers-x86-v7.0-4` and is
-an ancestor of HEAD.
-
-**Step 3.2. Fixes: tag:** none. The quirk mechanism itself
-(`s2idle_bug_mmio`, `amd_pmc_skip_nvme_smi_handler`) has been in the
-tree for a long time.
-
-**Step 3.3. File history:** a steady stream of standalone quirk
-additions (e25fb2258bddb, 9b9e60dd31da0, f945afe01c676 and others). This
-patch is standalone, not part of a series.
-
-**Step 3.4. Author:** Bruno BOI is an outside contributor and the
-affected user. The patch went through the amd_pmc maintainer (Mario) and
-the pdx86 maintainer (Ilpo).
-
-**Step 3.5. Dependencies:** it only needs `quirk_s2idle_bug` and the
-21C6 entry as context. Both are present.
-
-## Phase 4: Mailing list
-
-**Step 4.1. Thread** (`b4 mbox
-20260928160607.679319-1-bruno.boi@bobtopus.eu`, 7 messages)
-- v2 is identical to v1. It was only resent with the correct sender
-  address.
-- Mario suggested widening the existing entry to "21C".
-- Mark Pearson (Lenovo) objected: "21C" covers T14s/X13/T14/T16/P16s/K14
-  Gen3 AMD platforms. He said "Adding 21C5 and 21C6 should cover all L14
-  G3 AMD models."
-- Mario and Mark then each gave `Reviewed-by:`.
-- Ilpo applied it to review-ilpo-next as commit 0a88f9fb4c33.
-- No NAKs, and no explicit stable nomination.
-
-**Step 4.2. Reviewers:** the amd_pmc maintainer, the Lenovo platform
-engineer and the pdx86 maintainer all reviewed it.
-
-**Step 4.3. Bug report:** bugzilla 222070 (REST API) is titled "resume
-from s2idle stalls 7-10 s… ThinkPad L14 Gen3 AMD (type 21C5)".
-- Hardware: Ryzen 5 PRO 5675U, BIOS R1YET62W.
-- Stock kernel: about 10.9 s from lid open to password prompt, and
-  keystrokes during the black screen are lost.
-- With only this entry added: the kernel resumes in 80–90 ms.
-- The author reported the same results on list, A/B tested on kernel
-  7.2.8.
-
-**Step 4.4. Series:** single patch.
-
-**Step 4.5. Stable list:** not searched separately. Nothing in the
-thread argues against stable.
-
-## Phase 5: Code semantics
-
-**Step 5.1. Functions:** none modified. The change is data consumed by
-`amd_pmc_quirks_init()`, `amd_pmc_process_restore_quirks()` and
-`amd_pmc_skip_nvme_smi_handler()`.
-
-**Step 5.2. Callers**
-- `amd_pmc_quirks_init()` is called from probe (`pmc.c:925`).
-- `amd_pmc_process_restore_quirks()` is called on the s2idle restore
-  path (`pmc.c:836`).
-
-**Step 5.3. Callees:** `request_mem_region_muxed`, `ioremap`,
-`ioread8`/`iowrite8`. This is the same proven path that 20+ other
-ThinkPad entries already use.
-
-**Step 5.4. Reachability:** any user who suspends this laptop hits the
-bug. With the BIOS in "Windows" sleep mode, s2idle is the only option.
-
-**Step 5.5. Similar patterns:** many identical Lenovo entries in the
-table use `quirk_s2idle_bug`.
-
-## Phase 6: Local tree
-
-**Step 6.1. Code present:** yes. `git describe` gives v7.3.6, the 21C6
-entry is at `pmc-quirks.c:248-255`, and the quirk machinery is intact.
-
-**Step 6.2. Apply:** `git apply --check` succeeds; hunk #1 applies at an
-offset of 8 lines.
-
-**Step 6.3. Related fixes:** 21C5 is not in the table yet, and no
-alternative fix is present.
-
-## Phase 7: Subsystem
-
-**Step 7.1. Subsystem:** AMD PMC platform driver, which controls s0i3 on
-AMD laptops. Criticality is IMPORTANT for that hardware class.
-
-**Step 7.2. Activity:** active, with regular quirk additions that
-routinely go to stable.
-
-## Phase 8: Impact and risk
-
-**Step 8.1. Affected users:** owners of the ThinkPad L14 Gen3 AMD, type
-21C5, a widely deployed business laptop.
-
-**Step 8.2. Trigger:** every resume from s2idle. It is deterministic.
-
-**Step 8.3. Severity:** MEDIUM-HIGH. There is a 7–10 s stall on every
-resume and keystrokes are lost. It is not a crash.
-
-**Step 8.4. Benefit vs risk**
-- Benefit: high for affected users.
-- Risk: near zero. It is data only, gated by DMI, and reuses a long-
-  proven workaround.
-
-## Phase 9: Synthesis
-
-**Step 9.1. Evidence**
-- For:
-  - A real, reproducible, user-reported bug, tested on hardware with
-    before/after numbers.
-  - Reviewed by the AMD and Lenovo engineers and the pdx86 maintainer.
-  - The sibling 21C6 entry is already in this tree, so 21C5 users of the
-    same model would otherwise be left out.
-  - Clean apply.
-- Against: none.
-- Unresolved: none of substance.
-
-**Step 9.2. Stable rules**
-1. Obviously correct and tested: PASS (A/B tested on 21C5S05800).
-2. Fixes a real bug that affects users: PASS (bugzilla 222070).
-3. Important issue: PASS. This is the hardware-quirk exception, and it
-   fixes a resume stall with lost input.
-4. Small and contained: PASS (+9 lines in one table).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS.
-
-**Step 9.3. Exception category:** hardware quirk/workaround for an
-existing driver.
-
-**Step 9.4. Decision:** backport.
-
-## Verification
-- [Phase 1] Read all the tags. Two reviewers and the maintainer SoB;
-  `Closes:` bz 222070.
-- [Phase 2] Diff: one 9-line `fwbug_list[]` entry. Confirmed that
-  `quirk_s2idle_bug` sets `s2idle_bug_mmio`, which drives
-  `amd_pmc_skip_nvme_smi_handler()` (`pmc-quirks.c:375-399`).
-- [Phase 2] `grep DMI_PRODUCT_NAME "2..."`: no existing entry overlaps
-  "21C5".
-- [Phase 3] `git log -S'"21C6"'`: the entry came from 1a9452c428a6b,
-  first in v7.0. `git merge-base --is-ancestor` confirms it is in HEAD.
-- [Phase 3] `git log -15` on the file: these are all standalone quirk
-  additions, so there is no prerequisite series.
-- [Phase 4] Read the 7-message thread from `b4 mbox`: the Mario/Mark
-  discussion, both R-b tags, and Ilpo applying it as 0a88f9fb4c33. No
-  NAK.
-- [Phase 4] Bugzilla 222070 via the REST API: 7–10 s stall on stock,
-  80–90 ms with the entry.
-- [Phase 5] `git grep`: the quirk functions are called from probe
-  (`pmc.c:925`) and the restore path (`pmc.c:836`).
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds
-  (offset 8).
-- UNVERIFIED: commit 0a88f9fb4c33 is not in the local object store, so I
-  checked the lore patch (identical diff) rather than the upstream
-  commit object. I did not search the stable list archives separately.
+### Verification
+- [Phase 1] Read the upstream commit `ae53bb89b9703` in linux-
+  next/master: tags as listed, no Fixes: or Cc: stable.
+- [Phase 2] Read the diff: alloc/free conversion plus the zero-count
+  early return. Struct sizes computed by hand from `bioscfg.h` (string ≈
+  12.3 KB, ordered_list ≈ 20.5 KB per instance).
+- [Phase 3] `git blame`: lines from 4b2672ec71a3b4 and e6c7b3e1555969
+  (2023, v6.6), later the kmalloc_obj conversions. `merge-base --is-
+  ancestor 916727cfdb72 HEAD` passes, and `git show` confirms it carries
+  Cc: stable and the same pattern.
+- [Phase 3] `git apply --check` of the upstream diff on v7.3.6 succeeds
+  (offset 48 on hunk 2). `kvzalloc_objs` is defined at
+  `include/linux/slab.h:1173`.
+- [Phase 4] `b4 dig -a`: three postings; the 2026-09-25 one was applied.
+  The lei-fetched threads show only Ilpo's applied reply, with no
+  concerns.
+- [Phase 4] Debian bug mbox: the WARN at page_alloc.c:4802 comes from
+  the enumeration array exceeding MAX_PAGE_ORDER; workaround is
+  blacklisting hp_bioscfg.
+- [Phase 4] lei search plus `grep` of ~/stable-queue: no prior stable
+  discussion or queueing.
+- [Phase 5] Read `hp_init()`, `hp_init_bios_attributes()` and
+  `hp_get_instance_count()`: the failure only `pr_debug`s and the
+  attributes go missing. Zero count is benign before and after.
+- UNVERIFIED: real-world string or ordered-list instance counts on HP
+  machines, and whether anyone actually hit this failure for those two
+  types. The commit cites no specific report.
 
 **YES**
 
- drivers/platform/x86/amd/pmc/pmc-quirks.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../x86/hp/hp-bioscfg/order-list-attributes.c         | 11 ++++++++---
+ .../platform/x86/hp/hp-bioscfg/string-attributes.c    | 11 ++++++++---
+ 2 files changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/platform/x86/amd/pmc/pmc-quirks.c b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-index e662b123ecee5..1592a45315cb9 100644
---- a/drivers/platform/x86/amd/pmc/pmc-quirks.c
-+++ b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-@@ -254,6 +254,15 @@ static const struct dmi_system_id fwbug_list[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "21C6"),
- 		}
- 	},
-+	/* https://bugzilla.kernel.org/show_bug.cgi?id=221273 */
-+	{
-+		.ident = "Thinkpad L14 Gen3",
-+		.driver_data = &quirk_s2idle_bug,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "21C5"),
-+		}
-+	},
- 	/* https://gitlab.freedesktop.org/drm/amd/-/issues/4434 */
- 	{
- 		.ident = "Lenovo Yoga 6 13ALC6",
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
+index 5bf8d40bdf816..80ac15435a187 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
+@@ -98,8 +98,13 @@ int hp_alloc_ordered_list_data(void)
+ {
+ 	bioscfg_drv.ordered_list_instances_count =
+ 		hp_get_instance_count(HP_WMI_BIOS_ORDERED_LIST_GUID);
+-	bioscfg_drv.ordered_list_data = kzalloc_objs(*bioscfg_drv.ordered_list_data,
+-						     bioscfg_drv.ordered_list_instances_count);
++
++	if (!bioscfg_drv.ordered_list_instances_count)
++		return -EINVAL;
++	bioscfg_drv.ordered_list_data =
++			kvzalloc_objs(*bioscfg_drv.ordered_list_data,
++						bioscfg_drv.ordered_list_instances_count);
++
+ 	if (!bioscfg_drv.ordered_list_data) {
+ 		bioscfg_drv.ordered_list_instances_count = 0;
+ 		return -ENOMEM;
+@@ -438,6 +443,6 @@ void hp_exit_ordered_list_attributes(void)
+ 	}
+ 	bioscfg_drv.ordered_list_instances_count = 0;
+ 
+-	kfree(bioscfg_drv.ordered_list_data);
++	kvfree(bioscfg_drv.ordered_list_data);
+ 	bioscfg_drv.ordered_list_data = NULL;
+ }
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
+index f3dfba270f7e8..095201004d87b 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
+@@ -101,8 +101,13 @@ static const struct attribute_group string_attr_group = {
+ int hp_alloc_string_data(void)
+ {
+ 	bioscfg_drv.string_instances_count = hp_get_instance_count(HP_WMI_BIOS_STRING_GUID);
+-	bioscfg_drv.string_data = kzalloc_objs(*bioscfg_drv.string_data,
+-					       bioscfg_drv.string_instances_count);
++
++	if (!bioscfg_drv.string_instances_count)
++		return -EINVAL;
++	bioscfg_drv.string_data =
++			kvzalloc_objs(*bioscfg_drv.string_data,
++					bioscfg_drv.string_instances_count);
++
+ 	if (!bioscfg_drv.string_data) {
+ 		bioscfg_drv.string_instances_count = 0;
+ 		return -ENOMEM;
+@@ -390,6 +395,6 @@ void hp_exit_string_attributes(void)
+ 	}
+ 	bioscfg_drv.string_instances_count = 0;
+ 
+-	kfree(bioscfg_drv.string_data);
++	kvfree(bioscfg_drv.string_data);
+ 	bioscfg_drv.string_data = NULL;
+ }
 -- 
 2.53.0
 
