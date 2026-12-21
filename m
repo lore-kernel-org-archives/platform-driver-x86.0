@@ -1,93 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869429;
-	b=uTRTw9QqryMB2yVRDFsmRp4fZ5a82IISKQgKUTDpUPP3283wWYMTeJ/Vp3VrlKWxZvAe
-	 OilhoDntb5FIyT+79wSQ06VJSlvC1MmavM3yQxSNVcPUDF4qEvtfIFmZ2rLVCULn7F6Ug
-	 G/mtJ1hdCfmFK1G/w0Ev0uDarpPM+FLhJrNTVY9i68aSUSsssqUfY4pif3zyJh5kCZHOn
-	 5cntbFcAuZHt+m4vE4xCky+jB/iazK75D4od2GjWZRpPWshHKje7kCbnuYF/m3OPesdIa
-	 n9Gm6wNOQSrAOg79RsbmD1ZKuuHWFekOcX4ZROgxiQegeVV5yHPfAmrsbJenQ3C1DJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869429;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VlxePShxo+1xXRU94XTpEZimJE8k0APA1Sg1Kko+QXc=;
-	b=VOy3V0H6A4Vf84tvGPrivmidKB03LRgl4YZQFWFzXYjKXiyLwNavboQbwcnYRDOHo2Ld
-	 nXw8h4+qoPv7oyeMEmbHkxxVhN+rf4Z9sihjo3E/zYX/apK9VY7wcWHbofsrAISmwa8gp
-	 C0yPn1i7lVAIlvvMxJDEjBhfX+yEgnwn3Fq6mSba4b62eX8wf+ike5bFyOuwY7EllOJI7
-	 /Y769Ik9owAsk44X9PouyHn92IT4I7NO7qn+XLHuWI0irr5+NDRU9yg5agQo+HReo/iYh
-	 6UwhQEsI2cspGKbzZwlnsISwmtTRbJ1odE3mZEf7D9YOGVSxbOL31vJ5c3RWQeMsjkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0feTH00;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797872523;
+	b=BVc+d2AjgYpFDt+175366efHWAVStTwbYl3oaU9S4Zb1q7u2E9c/2+WkEAod00umZn53
+	 nngW/OgT+qzClXHqrHp2IvMkG2lXz8AGGAmo7FKjINFYB8hvetiAwtzrxkrPQlb/MZoRM
+	 +/uCYG+1fYY9975WPdTwWf24zfCrBhZyYy/jFUHPgzYYvXmWByd6hUMW92hue1n1H6oNp
+	 wTwuYHUK8ykDIhNIyPHlm+kYicYOas7Ca6CRqLHtpf9SOgk2qmBEzZGUHIaq4LFADHnwF
+	 hQh+Ro8eza8OaS4SnVt6WiXtL7svj5L++ZviDnqVVmM20VRneT14/E/7iqknifd89oA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872523;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Vc3ZuBzMVrD8fM41tDK+v/AyR25pFbilcVD2Puh2IPA=;
+	b=Ip6LjvIFA+1Nvv64fNzUGzNuR2xJ7kYH5hqzGjoJO3FJJq15AD79AA/XyjQOx7mQ0e2B
+	 ++URB+uhYhSv5uEySnUVrpzo+WczkxeJwIVD4xLFbXB13Tf/xKioqdjR4y/4IwTowfpVT
+	 dRb4TMl02d1xm2dYinrfHTuZiqjouPHzdvHJbGc9S4W6J9W7bfjCbwlKrvSbIHKf2vsOK
+	 BOYBv9WVhB0aXmQQIjg7V8lLgdKI9RoUUE3fyrWz5rhalC+XRxX/ghpcvO0ffaXw2t7xd
+	 PI+p7YgTT7KvcyWe1rxvfUh4sH+D+NUVnX640FkQVlZoiJkCcLh2VtP97KaP7GXc0Og==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7TpPPPI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F7B606A31A;
+	Mon, 21 Dec 2026 17:02:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7TpPPPI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797872522;
+	b=Md+xa6Qlp/hUvvfiaIU7FK3bt+k+VNz3IOniwZ+LhxocSClnc3OcsMfP2b5HVeTDgwDE
+	 aRLaQ7PDKwG5ZE911leLE4xaHq8JOy6j4CX8nzZrx0dbPMvsyr6+3mCT/WFHelz3FCWgm
+	 37qEOWlbGboxtWywCPIgDOfiTTWHO3q1XD495CE2VeJEtO4MtDbxmxtgARFVbGli60k0R
+	 O4peGm3wupVKvm85EDkn5D2lxvC8jhIbFUg2yx2lIW6GZMxx/f4u+VE7OoFYSibZavi/L
+	 qK52lXy/d0CYutuP/Q0B+S77TSMoAOqugb6ROMeCECxBWo76n60oQ0ee8z2bD+E7Wvw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797872522;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Vc3ZuBzMVrD8fM41tDK+v/AyR25pFbilcVD2Puh2IPA=;
+	b=xyhqa/ZCz3V2Pd58ruuCuIbV4EYG5LyAcr11o5Prl8DOVb9Z16cWXkmkyLx9bj3y7iK2
+	 bobXhkjQ68OkdbmcevW/biK8va0GQggTQytoRlXBFg0wF/rDBzDetFyJZ0QKd+6LLDzoJ
+	 L74dDKMVaO7bX9DNHo2xB+7f5HLvocdRswYnPQRiqj2AVvkY1KqEaFcN8NA/tUw+tfpd0
+	 Hb/Olxpt5sbbVAPqWhJ50l8id1+oa6tIjbfVte5X1QM8oAiUemLeX7xTJJt4lCS2bgFfH
+	 iALiJrZEYsf2XMm51XL61W6QDIulXswe8WMMIbkdJaNvt4vxAWBW548DR1OQBkJHvzQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0EB606A31A
-	for <platform-driver-x86@vger.kernel.org>; Mon, 21 Dec 2026 16:10:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0EB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0feTH00
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bbb040e424so35454a91.0
-        for <platform-driver-x86@vger.kernel.org>; Mon, 21 Dec 2026 08:10:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797869428; x=1798474228; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VlxePShxo+1xXRU94XTpEZimJE8k0APA1Sg1Kko+QXc=;
-        b=v0feTH00ARzTyespHcrnlymsIFHV6L2rDCO/E32sGFez0W3o0LH+6reuCZgOQMDgUz
-         fAja5xx3Jsx0sLp6tgg/unGPcOBkB9SqYsoC05pCav05fga2Ia5+gZktImgrwrxmpmyO
-         LMDgEC4TlFO8YjDESE5fVbF7OldgsZsujh/aLwunNZQgFiNjxeojxwaSJfb2R3izyDqS
-         1mYZzZiT7DLIS14uIyLTyCL9vA2BkwWHkJcYwq4ZP1rR5gMNXVEVToZrT5zYqKhEVQKh
-         voLhzAeehkSmkTOWUPSq1aWQiungPvN7wS/MwyLlCrqa6+9ZqA+ivBSdIt7q7R08YKmx
-         AVIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797869428; x=1798474228;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VlxePShxo+1xXRU94XTpEZimJE8k0APA1Sg1Kko+QXc=;
-        b=ueLgLzv0JlfoWUFWwSVvBM1/San1eQr2CxuisHJf8RkkvH3khNokoeL7cxTQc5Pr3w
-         5TNT0o72A1kqR6CqRCOGrGc64KJMYKlDG6YV61TSSpfIur5O6CN99rPRLhrB2b/FFDtD
-         DK+BorIs5SM4WGiluYiaeEwdSk3NM8rsEuh2j3H/OzxJ5A30QfB6A4qzpu9zW7H6omUk
-         mCWMxuVBmbBMEF/868rXZMQn+l9hh831qCX4/J5+Ny2qIKGqTysSlal2heQzeekh7lFG
-         To3wi7ojT/yYP+trSWPH+fbrwDIx/MUflzDce7kSZViuP5X/48eQ7MZvRuQiTfzHvGie
-         pYPg==
-X-Gm-Message-State: AB4q+uFT8uL4GOAHmgA1oiwidQeQNSecVA7YmCkD9eQRrhHVH5vz3kcl
-	Ae5KXlx0xgQ9foJmChAOWJ73kDz2Xrrb6E6T/AHmWFzZH1xLcG4Rt4jH
-X-Gm-Gg: AZFdTZfFh6Z9iD0hEWR+CgX3kZDT2uyxZqvGfob/VayRatyA1YIWo6fiiRCiuM+1gym
-	EXHU8ZGOceQj9r+is8/D7OURuIPf8PwPMGZXPSVKoImt2jrFhZy0VnvN92LG6lV1CGRmOCJa30h
-	kL+vRWxMLQnnDBhKlHOpQYdZtjV3RkDLpvkbZChdklWCV4WwOkisW8BAeaGYnh4Wl1tIUO+t/EG
-	h1HzLxbpfwEwfoCF+sQTaPB55B5VuF+Q0dWlsqfHGqQwF91DcJ16UwjgndKkJBK8oSVTKhAjgUU
-	pL/QT8+ZqrVJoVYW16jZfaO16hmLRy65O5aRIBypDS1TJjYMjdPmehEG4pH0xxm6sdXdenPcbn5
-	NV1sfdxufz736EGGc4o46RC1hCxsCFF+zGz/MSzVy+KOA1aKwUH0PaLt5J7PO4EudxoSEA/GjvB
-	ih+kWez1A5KskaEQRVK9tznQEvOPm8Tmcv46Ng9kD96GeU3Hcjaq2ql2o75VS6DB7gDFbjKjDDG
-	GpT5sIgSw6+YTpBGtFf96t26PIS+vUyex09JsczPGGBR7HNQQgjeqAbuIn5Rp2Bd4eOwSFihnTh
-	sIJq9Wbko0wfsmCltOUCYEgI9NVqI9YSR+Or84yEX0vv/95En902RB9k9dSTjAigx3X+4NHOjvi
-	IhGGL0hDyAzQaJTs=
-X-Received: by 2002:a17:90b:4c4b:b0:3b1:8300:f48e with SMTP id 98e67ed59e1d1-3b9b3c2c428mr6302058a91.49.1797869428192;
-        Mon, 21 Dec 2026 08:10:28 -0800 (PST)
-Received: from dell.vpn.host.chaitin.net (n220246052065.netvigator.com. [220.246.52.65])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm4403362a91.3.2026.12.21.08.10.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:10:27 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] platform/x86: think-lmi: free signature buffers in kobj release
-Date: Tue, 22 Dec 2026 00:10:22 +0800
-Message-ID: <20261221161022.557060-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 4DCA31F000D9;
+	Mon, 21 Dec 2026 17:02:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797872522;
+	bh=Vc3ZuBzMVrD8fM41tDK+v/AyR25pFbilcVD2Puh2IPA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=f7TpPPPIMakjMwWiD7PR93oER8vWsoEpYpGnJBHVfEZH9FUMY3jFU3vLHbCiAtQbM
+	 MCiahhy8kA5WGa/8jgO5QlrUKxnKLfpQ9ipejN5+jPZOIn1NPMCvk+R6yRcrpGJbMH
+	 dD9TIOvO4os91Is4Spf1ri+QH+X8cbgv9hRaS1AAWnCiLoMfuWWdOUkFh/OatWyotm
+	 ZH/fF5WjZtwlK/qpr5ktmG5dtgGLME7dNTgFqo/6ikhwzD4JAyCjgoaAKfS9TDk6Ex
+	 2++dbzJ3Ea38Ywj77L/VG7YTC5z00SuI75W9bG7kpry2u+2eDXZ2hsoeAL8aIvSI4v
+	 KfxnJsh+SWHGw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C25315638A;
+	Mon, 21 Dec 2026 17:02:01 +0000 (UTC)
+From: Efe Can Kara via B4 Relay <devnull+kr.efecan.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 20:01:47 +0300
+Subject: [PATCH] platform/x86: acer-wmi: Add quirk for Nitro AN515-45
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -97,57 +82,89 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-an515-45-quirk-v1-1-cdf08f119d03@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf52BJDVCchVxEXVah0KqCUpBv
+ Huh7wDvQpOq0pDoQpVTm34KEjlDmNdcXsK6IBG89b3z3nEuwQXuAu+H1jfHR+zmSaKdlgxD2Ko
+ 89fsPh/G+f5Gs9zBgAAAA
+X-Change-ID: 20261221-an515-45-quirk-9394cbe90bda
+To: Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Chun-Yi Lee <jlee@suse.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Efe Can Kara <kr.efecan@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797872521; l=1835;
+ i=kr.efecan@gmail.com; s=20261221; h=from:subject:message-id;
+ bh=FyyCu5Vcc6wKbHRB5/uAn+EDf3Qw+RnDbcGulPMMH0g=;
+ b=8vJEYuy9/iDoMjdTYE2GM64q74OJRlPpVZdHn6256b1E1zN57XjXZnyDtexQO1OYx8+HfiQJ8
+ 271Eu500CeiBb3ugjOOEnHvLysyWXoeQLzl4VV6lurinagRDKSxamTk
+X-Developer-Key: i=kr.efecan@gmail.com; a=ed25519;
+ pk=Wl2762+Joj+qQ6GngOZLSvr+Xe/7I4VIgpqEf3gKJoA=
+X-Endpoint-Received: by B4 Relay for kr.efecan@gmail.com/20261221 with
+ auth_id=1949
+X-Original-From: Efe Can Kara <kr.efecan@gmail.com>
+Reply-To: kr.efecan@gmail.com
+Content-Transfer-Encoding: 7bit
 
-tlmi_release_attr() frees signature and save_signature for pwd_admin
-and pwd_system before dropping the kobject references held in
-authentication_kset. A concurrent sysfs write to signature or
-save_signature that already holds a kernfs reference races with
-tlmi_release_attr() and frees the buffer a second time:
+From: Efe Can Kara <kr.efecan@gmail.com>
 
-  BUG: KASAN: double-free in signature_store
-  kfree
-  signature_store
-  kobj_attr_store
-  sysfs_kf_write
+Add a DMI quirk for the Acer Nitro AN515-45 (Scala_CAS) to enable hwmon
+temperature and fan speed readings as well as PWM fan control.
 
-Free setting->signature and setting->save_signature inside
-tlmi_pwd_setting_release() instead, matching
-commit 23dcd7497c22 ("platform/x86: think-lmi: Move kfree(setting->possible_values) to tlmi_attr_setting_release()").
+Do not enable platform_profile because GetGamingMiscSetting queries for
+supported profiles (0x0A) and platform profile (0x0B) return status 0x01
+on BIOS V1.13, causing -EIO errors on profile reads. The model also does
+not use the WMI turbo button/LED interface.
 
-Fixes: 36560efeab32 ("platform/x86: think-lmi: certificate support clean ups")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+Tested on an Acer Nitro AN515-45 (BIOS V1.13) with CPU/GPU temperature
+and fan RPM readings and auto, custom, and turbo PWM fan control on both
+fans.
+
+Signed-off-by: Efe Can Kara <kr.efecan@gmail.com>
 ---
- drivers/platform/x86/lenovo/think-lmi.c | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ drivers/platform/x86/acer-wmi.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/platform/x86/lenovo/think-lmi.c b/drivers/platform/x86/lenovo/think-lmi.c
---- a/drivers/platform/x86/lenovo/think-lmi.c
-+++ b/drivers/platform/x86/lenovo/think-lmi.c
-@@ -1263,6 +1263,8 @@ static void tlmi_pwd_setting_release(str
- {
- 	struct tlmi_pwd_setting *setting = to_tlmi_pwd_setting(kobj);
+diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
+index 59badc0b3..354767980 100644
+--- a/drivers/platform/x86/acer-wmi.c
++++ b/drivers/platform/x86/acer-wmi.c
+@@ -473,6 +473,11 @@ static struct quirk_entry quirk_acer_travelmate_2490 = {
+ 	.mailled = 1,
+ };
  
-+	kfree(setting->signature);
-+	kfree(setting->save_signature);
- 	kfree(setting);
- }
- 
-@@ -1458,14 +1460,6 @@ static void tlmi_release_attr(void)
- 
- 	kset_unregister(tlmi_priv.attribute_kset);
- 
--	/* Free up any saved signatures */
--	kfree(tlmi_priv.pwd_admin->signature);
--	kfree(tlmi_priv.pwd_admin->save_signature);
--	if (tlmi_priv.pwd_system) {
--		kfree(tlmi_priv.pwd_system->signature);
--		kfree(tlmi_priv.pwd_system->save_signature);
--	}
--
- 	/* Authentication structures */
- 	list_for_each_entry_safe(pos, n, &tlmi_priv.authentication_kset->list, entry)
- 		kobject_put(pos);
++static struct quirk_entry quirk_acer_nitro_an515_45 = {
++	.hwmon = true,
++	.pwm = true,
++};
++
+ static struct quirk_entry quirk_acer_nitro_an515_58 = {
+ 	.hwmon = true,
+ 	.platform_profile = true,
+@@ -736,6 +741,15 @@ static const struct dmi_system_id acer_quirks[] __initconst = {
+ 		},
+ 		.driver_data = &quirk_acer_nitro_an515_58,
+ 	},
++	{
++		.callback = dmi_matched,
++		.ident = "Acer Nitro AN515-45",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-45"),
++		},
++		.driver_data = &quirk_acer_nitro_an515_45,
++	},
+ 	{
+ 		.callback = dmi_matched,
+ 		.ident = "Acer Nitro AN515-58",
+
+---
+base-commit: eab8db4c8fd6cf14372469c2103d80e13bb2327b
+change-id: 20261221-an515-45-quirk-9394cbe90bda
+
+Best regards,
 -- 
-2.47.3
+Efe Can Kara <kr.efecan@gmail.com>
+
+
