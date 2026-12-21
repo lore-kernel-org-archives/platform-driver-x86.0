@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875253;
-	b=FyIZbhq9zdFxFSZNwVzSbRd4B+1aKGRdLQ7c3b17uPHsN4zvTrOYd72RnhxIXf/4FJy6
-	 54wjp32giNDYM7ILSWs+ud1ZQvu5RqfeoQrCEVQU0J8IqTHUXEeZpGB1UVMnOIWNw4FOY
-	 gcrDZ/yK1HhTTyzHqsF8TXFdUxO35DSOJ/5rDaU/7CftB8IHYYXwWUhKpPXpBwc45Qd1s
-	 q65iPHTwdvtWZaHMa/6JpVp3o/qgsqR5tfoNy2VdghNHzYqsbzufM2ZJBxZSspd6mqmxR
-	 7neSM2b+Acz3DIUIDc70ezAZY7hUxksMOiwlsweB1gUpQ5ztDxyCQzgYcs80IcG2Png==
+	t=1797875269;
+	b=VEKL8K9/xvxo69v4g4YV8czs6RvY4+3QxT5ZJSkKNIRBrsov05/9Vf4qyzC8hbMQ2uRk
+	 kmxQULjunyofyQAaILMCVPaeGKh9B8GsxwI9CzX6EIS07deqcRK41Yl+wtwuAaioejBDg
+	 LsLeTOHEvrk//wwnWy/HGw8qnIRla4AEwOD9FKRMQh30pmyKiDvhZT1s3DmwkfKsJWnEr
+	 tbDRJ6x0MwX7iVQhFv1MiJI1msksFJjAHxtnXzRaH6jhkqLN9YDeinlAdnDSHMMA1JmLN
+	 2LhyuGtVsr9RHudDRHfFhUr+ky2F3wOLoxrWorxae3vejG/yrjuPN+TkxpYqrZfZohQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875269;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=GUvFNwxZUeOhGv86tE2Xa9KKSIyJOnC7pSjFedmbsik=;
-	b=xgyY+ZvJXLutzAEOexFRJn48wda0++x84kllvq9rVFOspck5OtP7hSSAcYl8VxanRLeS
-	 hWHW6ymD8loAwJqPbU2ejlTK5mfaXpnS0IfCkZV5PsLuyixBcMzujmF65KE7XFm9wswyP
-	 /qc/aGVN+wh0g2qHT+AAbs7B9qQk4YkpR3HuPpJ0eGil5VibdMbAK8jJBXrN+gp8+IxLG
-	 DOxhL9OfjKf4CJQERjgE0mbmoRYXmPGm1mw+YZ4ahDnq4LBFauZSjcnlKe+fxULjuxs8c
-	 N5Aevixpt4k0iZA28tqHH5iIjc1DVLU4xlRiR9gAY0ld5/BMjzHE17WyPJBGJWasWqQ==
+	bh=KBEUcop30jTR0mEQ7XdFX9YDf8fxWP4fwQrC4O/EQwQ=;
+	b=hzszsjhM1UaAuY1OrvDD0rWv2rlmqfBZsGlwdyTBWis7qA4Ku+COBwDQ9UEebZhWvuOg
+	 qok1kMsFgbAc5b3iqAo4KdqoJFuF3TuMo714OARN89Z/1xB2/AFeJ+WTE1bn8/0yLjQ9M
+	 9V/D3ud6BvqJOwJ0TM1QWImGid2apU67xBP2Y0A2dNIBvhgCX7nTTeXGWxEzZSSodBm/X
+	 Q/lCW4jqkd7sPTbBKnvP1vbZSd8WtsIC7s9w28w+iDVhtHhmV0Ss7hP2Sgsz7smzVQkwc
+	 LIuEXeA4tV1NN0QozekPoK6HuUwHuLqlp4pxzooc8Wka2SPsUVHRJPUu7F/qRIZOEgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mP+ywTPv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oa5ieVyc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B3B60D31C8;
-	Mon, 21 Dec 2026 17:47:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC9D608CACF;
+	Mon, 21 Dec 2026 17:47:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mP+ywTPv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CC8D1F000E4;
-	Mon, 21 Dec 2026 17:47:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oa5ieVyc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CD501F008B5;
+	Mon, 21 Dec 2026 17:47:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875253;
-	bh=GUvFNwxZUeOhGv86tE2Xa9KKSIyJOnC7pSjFedmbsik=;
+	s=k20260515; t=1797875269;
+	bh=KBEUcop30jTR0mEQ7XdFX9YDf8fxWP4fwQrC4O/EQwQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mP+ywTPvBi60LymtK6hAP9BjEHyF9kFnfqSlNVKF4pvKx338fICtqDtIVzN3CsFx/
-	 j7pL7llCXmgXn44bcd/j7G8aDlmABveTtq4U4Hf0OOnvivwFKiRhMyp3jmAGO/wBKe
-	 WUbhbxxrJAAdqIs4PHQfRg+nbgrmn3mtiGuzwqi89/Btxahgn3Fdo6c7YmewDzYpRW
-	 MJrxyEMVECVkvP2GdPMsl5K86BLUJXeqHZqHCcyzbi3sbLJFCQ30zaZyTAhmuuX+B+
-	 PzfgNEP4KztTrEfDpDqNEvgIVBMwuxdoeq4+OwUl1EwPmBbyzJkyoOBdch37V+lxpc
-	 m7p4R4KUbz3yw==
+	b=Oa5ieVycBIOG/BVNli74140zLV55oxiwDQNjhn54wtwQiqzo6r33Qc69+/m2W0j1a
+	 bRWL5h/iJuz6R2iUNPbKqqZIE81YU5n3Fgdj+csgJnw9Oi+SfLIIIduRNmP49+mYBr
+	 JL3wmQEM/FAYopk8rRZmsZZ1LLqEOTJ7R5iL9GUTWJAdwab+lOXZ8KbHYVCpEiie8A
+	 usLpbtv9lKzGnXQo0HKMWm14PCnMHT0D+hN1pG2fhHe8EPS8xWlegKFBJKe27zbgrs
+	 Iddxd17+4F95bLX8ln8rPr/3FCTXESU3lPQ/RPxZuE1S4LpamMQomzXbrbWCCe3Uqp
+	 KP2u8FWPjeB0Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Patryk Pilichowski <pat.pilichowski@gmail.com>,
+Cc: Marco Scardovi <scardracs@disroot.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: msi-ec: Add MSI Katana 15 B13VFK EC firmware
-Date: Mon, 21 Dec 2026 12:07:16 -0500
-Message-ID: <20261221171316.1184659-1121-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for G713QR
+Date: Mon, 21 Dec 2026 12:07:24 -0500
+Message-ID: <20261221171316.1184659-1129-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,31 +71,15 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Patryk Pilichowski <pat.pilichowski@gmail.com>
+From: Marco Scardovi <scardracs@disroot.org>
 
-[ Upstream commit c61adb22fef8a6ba16fa2c040ca45479877ff124 ]
+[ Upstream commit 1d1efe639126366408c36adb72e063559bda9daa ]
 
-Add the EC firmware string '1585EMS1.115' to ALLOWED_FW_10. This
-enables battery charge thresholds on the MSI Katana 15 B13VFK
-(MS-1585).
+Add a power limits quirk entry for the ASUS G713QR laptop. The limits
+are extracted from the device's ThrottleGear XML configuration.
 
-The out-of-tree msi-ec driver groups this firmware with 1582EMS1.107
-and 1583EMS1.109, which are already in ALLOWED_FW_10. An independent
-report for the same model and firmware confirms the same charge
-control encoding.
-
-Tested on MSI Katana 15 B13VFK with EC firmware 1585EMS1.115:
-writing charge_control_end_threshold updates EC register 0xd7 as
-expected (80 -> 0xd0, 100 -> 0xe4). With AC connected and the
-battery at 87%, the battery was charging with the threshold at 100;
-writing 80 stopped charging ("Not charging"). Charging resumes 10%
-below the end threshold, which matches charge_control_start_threshold.
-Keyboard backlight (0xd3) and cooler boost (0x98) also match this
-configuration.
-
-Link: https://github.com/BeardOverflow/msi-ec/issues/185
-Signed-off-by: Patryk Pilichowski <pat.pilichowski@gmail.com>
-Link: https://patch.msgid.link/20260925125628.69826-1-pat.pilichowski@gmail.com
+Signed-off-by: Marco Scardovi <scardracs@disroot.org>
+Link: https://patch.msgid.link/20261021070948.19916-2-scardracs@disroot.org
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -103,150 +87,204 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-## Should c61adb22fef8a ("platform/x86: msi-ec: Add MSI Katana 15 B13VFK
-EC firmware") go into 7.3.6?
+## Analysis: platform/x86: asus-armoury: add power limits quirk for
+G713QR (upstream 1d1efe6391263), checked against the local v7.3.6 tree
 
-Yes. It adds one firmware string to an existing match list, which works
-like a new device ID. It applies cleanly here, and two earlier msi-ec
-firmware additions of the same kind already went to stable.
+**Phase 1: Commit message**
+- Record 1.1: subsystem `platform/x86: asus-armoury`. Verb "add". It
+  adds a power-limits DMI quirk entry for the ASUS G713QR (ROG Strix
+  G17).
+- Record 1.2: tags are author SoB (Marco Scardovi), `Link:` to the v4
+  7-patch series, and Reviewed-by plus SoB from Ilpo Järvinen (pdx86
+  maintainer). No Reported-by, Tested-by, Fixes: or Cc: stable.
+- Record 1.3: the limits come from the vendor's ThrottleGear XML. No
+  crash or trace is described. The cover letter says the models were
+  requested by users in asusctl issue #124.
+- Record 1.4: this is not a hidden fix. It is per-model hardware data,
+  the same kind of thing as a device-ID or quirk-table addition.
 
-### Phase 1: Commit message
-- **1.1** Subsystem `platform/x86: msi-ec`, verb "Add". It adds an EC
-  firmware ID so the Katana 15 B13VFK is supported.
-- **1.2** Tags: `Link:` to the out-of-tree msi-ec GitHub issue #185,
-  author SoB (Patryk Pilichowski), `Link:` to the patch.msgid,
-  `Reviewed-by:` and SoB from Ilpo Järvinen (pdx86 maintainer). There is
-  no Reported-by, Tested-by, Fixes or Cc: stable.
-- **1.3** The driver refuses to load for unknown EC firmware. This
-  laptop's string `1585EMS1.115` is missing, so it gets no battery
-  charge thresholds, keyboard backlight or cooler boost. The author
-  tested it on the hardware: register 0xd7 encoding (80 -> 0xd0, 100 ->
-  0xe4), charging stops at the threshold, and keyboard backlight (0xd3)
-  and cooler boost (0x98) match CONF10.
-- **1.4** This is not a hidden fix. It is the "new device ID for an
-  existing driver" exception.
+**Phase 2: Diff**
+- Record 2.1: `asus-armoury.h`, +13/-0, a single new entry in the
+  `power_limits[]` `dmi_system_id` table. No code changes.
+- Record 2.2: without the entry, `init_rog_tunables()` finds no match,
+  prints "No matching power limits found for this system" and leaves
+  `rog_tunables[]` NULL. `asus_fw_attr_add()` still creates the PPT
+  groups when the WMI devstate exists, because `should_create` defaults
+  to true. Every `current_value` show/store and every
+  `min_value`/`max_value`/`default_value` read then returns -ENODEV.
+  With the entry, `ppt_pl1_spl` and `ppt_pl2_sppt` work on AC power,
+  clamped to 15–80 W. On battery the attributes still return -ENODEV
+  because there is no `dc_data`. The other power tunables are hidden,
+  which matters little because they returned -ENODEV anyway.
+- Record 2.3: category is hardware quirk/data (DMI match table, class
+  h).
+- Record 2.4: pure static data. `init_rog_tunables()` only caches values
+  and does not write to firmware (no `set_devstate` in the init path).
+  The entry can only affect boards whose DMI board name contains
+  "G713QR". Regression risk is close to zero.
 
-### Phase 2: Diff
-- **2.1** One line added to `ALLOWED_FW_10[]` in
-  `drivers/platform/x86/msi-ec.c`. No function changes.
-- **2.2** Before: `load_configuration()` finds no match, prints
-  "Firmware version is not supported", and `msi_ec_init()` returns
-  -EOPNOTSUPP. After: CONF10 is used and the battery hook is registered.
-- **2.3** Category: hardware enablement (ID/allowlist entry).
-- **2.4** The change is obviously correct. The string appears in no
-  other list in this tree, so it cannot steal a match from another
-  config. Only machines that report exactly this firmware string see any
-  change.
+**Phase 3: Git history**
+- Record 3.1: the table and driver come from f99eb098090e4 ("move
+  existing tunings to asus-armoury module"), first in v6.19 (`platform-
+  drivers-x86-v6.19-1`), so they exist in this tree.
+- Record 3.2: there is no Fixes: tag to follow.
+- Record 3.3: the commit is patch 1/7 of a series. Each patch adds one
+  independent model entry (FA608PM, FA608UH, FA608UP, GA402NV, G533QS,
+  GU605CM). None depends on another, and there are no later fixups to
+  the G713QR entry on origin/master (v7.4-rc5) or linux-next.
+- Record 3.4: the author is a community contributor working through
+  batches of user requests. The patch went through the subsystem
+  maintainer.
+- Record 3.5: no code prerequisites. The only conflict is context: the
+  trailing GA401IHR entry (f03ec815842c4) is not in 7.3.y.
 
-### Phase 3: Git history
-- **3.1** The match logic (`match_string()` over
-  `CONFIGS[i]->allowed_fw`) dates from the driver's introduction,
-  392cacf2aa10d. CONF10 is in the `CONFIGS[]` array at line 1225 here.
-- **3.2** No Fixes: tag to follow.
-- **3.3** Since v7.3, mainline has three sibling firmware additions
-  (81eb2b361ebf8 GL65, c61adb22fef8a, 68f1b80d34d3a Creator Z16) and
-  a102207eaf4a1. That last one is already here as df9025ae12811. This
-  commit stands alone.
-- **3.4** The author is a one-off contributor. The pdx86 maintainer
-  reviewed and applied it.
-- **3.5** No prerequisites.
+**Phase 4: Mailing list**
+- Record 4.1: `b4 dig` lists v1 (2026-09-19), v3 and v4 (2026-10-21).
+  The applied version is the latest. The v3→v4 change was only an
+  indentation fix in other patches plus adding GU605CM.
+- Record 4.2: Ilpo reviewed and applied it to review-ilpo-next (v7.4
+  merge window, `platform-drivers-x86-v7.4-1`). His reply contains only
+  the standard routing note. There are no objections or NAKs.
+- Record 4.3: the user request is asusctl issue #124, per the cover
+  letter. I did not fetch the issue.
+- Record 4.4: the other six patches are independent per-model entries.
+- Record 4.5: there is no stable discussion in the thread. Also, no
+  asus-armoury power-limit entry has gone into 6.19.y, 7.0.y, 7.1.y,
+  7.2.y or 7.3.y so far; `git log v<X>..stable-push/linux-<X>.y -- asus-
+  armoury.h` is empty for all of them.
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds only v1, which is the version applied. The
-  thread has the patch plus Ilpo's b4-ty "applied" reply. There were no
-  objections and no stable discussion.
-- **4.2** Sent to teackot (msi-ec author), Hans de Goede and Ilpo, with
-  platform-driver-x86 and LKML on Cc.
-- **4.3** I did not fetch the GitHub issue.
-- **4.4** Single patch, not part of a series.
-- **4.5** Stable history: ~/stable-queue `releases/` shows earlier msi-
-  ec firmware additions shipped in stable:
-  - "Add support for MSI Pulse GL66" went into 6.12.111 and 6.18.53.
-  - "Add MSI Katana GF76 11UEK EC firmware" went into 6.12.117 and
-    6.18.61.
+**Phase 5: Code semantics**
+- Records 5.1–5.4: data only. It is used by `init_rog_tunables()` via
+  `dmi_first_match()` at module init, and by the sysfs tunable handlers
+  through `get_current_tunables()`. Users reach it through
+  `/sys/class/firmware-attributes/asus-armoury/attributes/ppt_*`, which
+  tools such as asusctl use.
+- Record 5.5: no existing board-name string in the 7.3.6 table is a
+  substring of "G713QR", so G713QR has no entry today and the new entry
+  cannot shadow or be shadowed by another one.
 
-### Phase 5: Semantics
-- **5.1–5.4** The only affected code is the `__init` path
-  `msi_ec_init()` -> `load_configuration()` -> `match_string()`. It runs
-  at module load, and only on machines whose EC reports this exact
-  string.
-- **5.5** The pattern is the same as every other `ALLOWED_FW_*` entry.
+**Phase 6: Local tree**
+- Record 6.1: v7.3.6. The driver, the table, `struct power_data` and
+  `struct power_limits` all exist with the same fields.
+- Record 6.2: `git apply --check` fails. `patch --dry-run` applies with
+  fuzz 1 but puts the entry between GA402R and GA402X. That works but is
+  out of order. The correct spot is after FX608JPR and before GA401Q.
+  This is a trivial context backport.
+- Record 6.3: no G713QR entry is present.
 
-### Phase 6: This tree
-- **6.1** The tree is v7.3.6. `ALLOWED_FW_10` has `1582EMS1.107` and
-  `1583EMS1.109` but not `1585EMS1.115`.
-- **6.2** `git apply --check` of the upstream patch succeeds cleanly.
-- **6.3** No other fix for this model is present.
+**Phase 7: Subsystem**
+- Record 7.1: x86 platform driver for ASUS ROG laptops. PERIPHERAL,
+  limited to specific hardware.
+- Record 7.2: the subsystem is very active; most changes are model-table
+  additions.
 
-### Phase 7: Subsystem
-- PERIPHERAL: one x86 laptop platform driver. It is actively maintained
-  and regularly gets firmware ID additions.
+**Phase 8: Impact and risk**
+- Record 8.1: affects only G713QR owners.
+- Record 8.2: hit on every boot of that laptop, whenever userspace uses
+  the armoury firmware-attributes interface.
+- Record 8.3: without the entry, PPT tuning through asus-armoury fails
+  with -ENODEV. The deprecated asus-wmi sysfs attributes
+  (`ASUS_WMI_DEPRECATED_ATTRS`, default y) still work, without limits.
+  Severity is LOW-MEDIUM functional: no crash and no corruption.
+- Record 8.4: benefit is low-moderate (hardware enablement on one model,
+  requested by users). Risk is very low (13 lines of data, single-board
+  DMI match).
 
-### Phase 8: Impact and risk
-- **8.1–8.2** Affects owners of the MSI Katana 15 B13VFK (MS-1585) with
-  this EC firmware, every time the module loads.
-- **8.3** Today the driver refuses to load on this laptop, so there is
-  no charge-threshold control (battery longevity), keyboard backlight
-  control or cooler boost. That is a hardware-enablement gap, not a
-  crash.
-- **8.4** Benefit is moderate for affected users. Risk is close to zero:
-  one string, inert on all other machines, and the register layout was
-  confirmed on hardware.
+**Phase 9: Synthesis**
+- For backporting:
+  - It is a per-model DMI quirk entry in an existing driver, the same
+    category as device-ID and quirk-table additions.
+  - It is 13 lines of static data, reviewed by the maintainer and
+    requested by users.
+  - It cannot affect other machines.
+  - It makes a stable-tree interface that currently fails with -ENODEV
+    work on this laptop.
+- Against backporting:
+  - It doesn't fix a crash or corruption, and a legacy interface still
+    works.
+  - Similar armoury table entries have not historically gone into
+    stable.
+  - It needs a trivial context adjustment.
+- Unresolved: I did not read asusctl issue #124 itself.
 
-### Phase 9: Synthesis
-- **For:** device-ID-style exception, a one-line addition to an existing
-  driver, tested on real hardware, maintainer-reviewed, clean apply, and
-  stable has taken the same kind of change before.
-- **Against:** it fixes no crash or corruption.
-- **Stable rules:**
-  1. Obviously correct and tested: PASS
-  2. Real user issue: PASS (the driver does nothing on this model)
-  3. Important issue: PASS under the ID/quirk exception
-  4. Small and contained: PASS (+1 line)
-  5. No new features or APIs: PASS (no new interfaces, only a new
-     matched firmware)
-  6. Applies to this tree: PASS
-- **Exception category:** device ID / hardware allowlist entry for an
-  existing driver.
+Stable rules checklist:
+
+| Rule | Result |
+|---|---|
+| Obviously correct | PASS: data only; values from vendor XML;
+maintainer-reviewed |
+| Fixes a real issue | PASS (weak): PPT tunables return -ENODEV on this
+model |
+| Important | FAIL-ish: functional enablement, not a crash; covered by
+the device-ID/quirk exception |
+| Small and contained | PASS: +13 lines, one table |
+| No new API | PASS: the interface already exists; only per-model data
+is added |
+| Applies to this tree | PASS with trivial context adjustment |
+
+Exception category: hardware quirk / device-data table entry for an
+existing driver.
+
+**Recommendation:** backport, placing the entry after FX608JPR and
+before GA401Q.
 
 ### Verification
-- [Phase 1] Parsed tags: Reviewed-by and SoB from Ilpo Järvinen, two
-  Link: tags, no Fixes or Reported-by.
-- [Phase 2] Diff is +1 line in `ALLOWED_FW_10[]`. `grep` shows
-  `1585EMS1.115` appears nowhere else in msi-ec.c here.
-- [Phase 3] Read `load_configuration()` and `msi_ec_init()` (lines
-  1399–1442): an unmatched firmware returns -EOPNOTSUPP and the battery
-  hook is not registered. `&CONF10` is in `CONFIGS[]`.
-- [Phase 3] `git log origin/master` gives upstream c61adb22fef8a, first
-  in next-20261016. The siblings are independent.
-- [Phase 4] `b4 dig -a`: only v1, at patch.msgid
-  20260925125628.69826-1-pat.pilichowski@gmail.com. Read the mbox: the
-  only reply is the maintainer's "applied". Recipients include the msi-
-  ec author and the pdx86 maintainers.
-- [Phase 4] ~/stable-queue releases contain the earlier msi-ec firmware
-  additions in 6.12.111/117 and 6.18.53/61.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  succeeds cleanly.
-- UNVERIFIED: the contents of GitHub issue #185 (not fetched). The
-  decision does not depend on it.
+- [Phase 1] `git show 1d1efe6391263`: tags and +13 lines in a single
+  file match the candidate. `git describe --contains` gives `platform-
+  drivers-x86-v7.4-1~9`.
+- [Phase 2] Read `init_rog_tunables()`, `asus_fw_attr_add()`,
+  `has_valid_limit()`, the `__ROG_TUNABLE_*` macros and
+  `get_current_tunables()`. The no-match path leaves the tunables NULL,
+  giving -ENODEV. No `set_devstate` call appears in the init path.
+- [Phase 3] The driver was added by f99eb098090e4 (v6.19 merge). There
+  are no G713QR follow-ups in origin/master (v7.4-rc5) or linux-
+  next/master.
+- [Phase 3] `v7.3..HEAD` has only 100c0e14fdbb2 touching the armoury
+  files. GA401IHR, G614FM and GX651AR are not in 7.3.y.
+- [Phase 4] `b4 dig -a`: v1, v3 and v4 found; v4 was applied. The mbox
+  shows the cover letter citing asusctl #124 and Ilpo's apply note, with
+  no objections.
+- [Phase 4] The stable-push 6.19.y–7.2.y branches carry no asus-
+  armoury.h changes; ~/stable-queue has only two armoury patches
+  (7.0.11, 7.3.6), both fixes.
+- [Phase 5] Scripted check: no 7.3.6 DMI board-name string is a
+  substring of "G713QR".
+- [Phase 6] HEAD is v7.3.6. `git apply --check` fails. `patch --dry-run`
+  succeeds with fuzz 1 at the wrong (but harmless) table position.
+- [Phase 8] `ASUS_WMI_DEPRECATED_ATTRS` is default y and the legacy
+  `ppt_pl1_spl_store` exists in asus-wmi.c.
+- UNVERIFIED: the contents of asusctl issue #124 and how many users are
+  affected.
 
 **YES**
 
- drivers/platform/x86/msi-ec.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/platform/x86/asus-armoury.h | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/drivers/platform/x86/msi-ec.c b/drivers/platform/x86/msi-ec.c
-index 268b24c781c9d..86d4880474ad6 100644
---- a/drivers/platform/x86/msi-ec.c
-+++ b/drivers/platform/x86/msi-ec.c
-@@ -826,6 +826,7 @@ static struct msi_ec_conf CONF9 __initdata = {
- static const char * const ALLOWED_FW_10[] __initconst = {
- 	"1582EMS1.107", // GF66 11UC
- 	"1583EMS1.109", // Pulse GL66 12UEK
-+	"1585EMS1.115", // Katana 15 B13VFK
- 	NULL
- };
- 
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+index 9e96c651420a5..16718eb5af6d4 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -1120,6 +1120,19 @@ static const struct dmi_system_id power_limits[] = {
+ 			.requires_fan_curve = true,
+ 		},
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_NAME, "G713QR"),
++		},
++		.driver_data = &(struct power_data) {
++			.ac_data = &(struct power_limits) {
++				.ppt_pl1_spl_max = 80,
++				.ppt_pl1_spl_min = 15,
++				.ppt_pl2_sppt_max = 80,
++				.ppt_pl2_sppt_min = 15,
++			},
++		},
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "GA401IHR"),
 -- 
 2.53.0
 
