@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874920;
-	b=KAPEEcgJA3HSBc3yjFaJkqYvSEoGfTO7kTMsVZOAqQnyuPna9I+5ViHaGxgQkQ6k88dB
-	 katPwRtV34Ze6EpCS6eDCf63ZHwzrWf4WsBXY6vzZj9fB2kXO5NV6CrFgo8eOPT9CXAdo
-	 e4dF9fynAwC3fpOffgKRg0YFt0gfvpDidPc/k0jpxnHg9DdHCzden0Tcp52/N6Z6TNIWX
-	 eVtzHISRj63BmiI8ykSbhZzPKOzdzqDou1w/lUB2E+QJ9GnxX+meS9F3ezZz72ouO3MXb
-	 Dstqf1FQCCxP044HSVGLpNgu7ziMka5rVsiiMgKfbyOJ5e5QPDg5IAIQzHVGbO4EIUw==
+	t=1797874996;
+	b=HtD2N90G1rgofOUASwvntwer95ynwjZX1PVGY+a2x0yfI7sUidDhcLedpobL63f03Hxi
+	 Iaf2sGWoKzj90AQlR2MeKvvP7bhtao277UTdwPE39yoe8ZXARGIO0fnWNa8+mtDiKsDab
+	 VNnqeyP310H8IuIQXzXRpUzrfxflzsRZWhvEEtVwYw7rn6W0Dp/AFTOSB3IkUVbmtKZZ5
+	 U8UWghkVh8PmO0GG2sGNBd3tAcqjzIFQ1XS04ICv7QaQNkzWDe8b1PZvoT2/z2+da1IFf
+	 dVpl/wBDY6oxGq0ZG3hRKblsk7R1STZHsoZv0eaqkpegp0UTwq7JzTAxI3qduCNYCkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874996;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=oYBBqE/24oastVaNeUp9BO2UjQMQCbW4ZafcbDX6rT4=;
-	b=imql7wXj7kXtH1yzR6IvquxgO7pg9Jeab1zm9Xje+BpYNrWTiqmn037ZvSb4ke8CEivq
-	 uD3zOgtP1NmjRKZF2CniexF8OzMMpOWpCMqmMVmPZKd8pCDWyvjnZYbLO9QkofHkMLEFD
-	 ie6ff4B7S3/nLTiJw48BYu7XbUCZYPKOTQoD3gMDn2VUkT/5IGHuIdSa0HgX86bquCaOm
-	 i8VgNAyOxdmrczh1aXFe2jg3EpI/w2RZp+Yzo0uua2uyid00U4ZX31hfMS0S5Cj3pOPt4
-	 khnAjZIC+n4Ie0QK8CYkAFmAXoNX7PiiR8XiChbU6L5QX0ObzzLk9MPo4lmfyWqlHjg==
+	bh=sY1ND6Qf94C7BrsdnqDJbsuRm/XY0khXFEPUaUFu+AE=;
+	b=AEe+1oWmBvzz05jWFGG6E25/PDWZOotIFahrvN2efxIRZACL8od0oxG+cbaDEYy0xsUc
+	 r1cWSGjMCTdSJFQ8GkodOL7u2LexcfspLa9/JsqCnSNEQW5xLy+4bxQWT3F0+etpzoLgZ
+	 ox5VjyaZZ6Bwb9c6ydJmRktBwGhpeGNTTNs/wWXf4JoBWz2P0eDqjeXGyZ4XYphp3GF0C
+	 EC3HCjrG99FHw9YC8rPK93xIP6R89LX7fFw5H1vcqKn3t9XuXMn2HnS6yTuQWcwnkR+zQ
+	 SvRBYe6ZJlI1XLeaT9nXwbF2Q1O2vpfyj1j+4KZQGTCQVPqPO4WXSKV5aipTU3HXaDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LBINaHqV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mY1zc158;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE57D60C218C;
-	Mon, 21 Dec 2026 17:41:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99202616D1B8;
+	Mon, 21 Dec 2026 17:43:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LBINaHqV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870271F008B5;
-	Mon, 21 Dec 2026 17:41:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mY1zc158
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C1391F000DA;
+	Mon, 21 Dec 2026 17:43:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874919;
-	bh=oYBBqE/24oastVaNeUp9BO2UjQMQCbW4ZafcbDX6rT4=;
+	s=k20260515; t=1797874996;
+	bh=sY1ND6Qf94C7BrsdnqDJbsuRm/XY0khXFEPUaUFu+AE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LBINaHqV0vzzQTKxfZT4EfpoU4Lt/fP68ZPqv+X098+qvx9KvKsQ7IR1s6zcP4nw7
-	 3xbd6lCqtCSeQgYfsVuzplQO8LQPiJMyn3LVcQ0TBZ6bQZpm6MIIEsjfuNHdf0WXVE
-	 TSevnthV2nXIzBOjfigO4Tw1vC+GNz3KHWLQs3sFHRj/cW3dr+HfOxkEi0svQ/8rfq
-	 lhbf8vfmJ84a6BLFifmeNKZw88OKiVTn4T2tej/ao5Y0pxhhAQ9noZ1BWkWd6oBM3u
-	 B7qmsUTO94T40mf0zg/drzM9Q+ejvYqDjfjoHAy7dj36Wn2xstlmRu+QNjCfenMPiH
-	 0TeolCNKbR0Hw==
+	b=mY1zc158+A02NxAkJyc2JGPZ/A9tWQuCscIKMCG1GMOK5DdMsdtPA1CIJaK7QC/CK
+	 mZoqm3EFnl+Ons4gYg2YEeDddo0A/jNgXaruJEDGWxxu4wh9jEeTbUqj70SqEQ+EDq
+	 setKhD+fI0kqlTOuswMAtj3GUQXLONY76fCsQu5qeim/6FLj/ityCndIF0myGbtifN
+	 rlHdkbAmpvEfrdXeDABIkYpJ/Se/U5jc4RAfP776H8P5g74xf+2Ydpc9JQh0ZLUNp9
+	 mbtcCtvJwHZcX39kzIMyQKxBEdycprYPo1/Kty+LVT7c61M7JnHmnYmDW1zUl0Ib7v
+	 3/sblXxDszMtQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Werner Sembach <wse@tuxedocomputers.com>,
-	Armin Wolf <W_Armin@gmx.de>,
+Cc: Dale Whinham <daleyo@gmail.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	luzmaximilian@gmail.com,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: uniwill-laptop: Fix brightness notify for 3 level keyboards
-Date: Mon, 21 Dec 2026 12:04:13 -0500
-Message-ID: <20261221171316.1184659-938-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/surface: aggregator_registry: Add performance profile and fan support for Surface Pro 11
+Date: Mon, 21 Dec 2026 12:04:58 -0500
+Message-ID: <20261221171316.1184659-983-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,20 +72,15 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Werner Sembach <wse@tuxedocomputers.com>
+From: Dale Whinham <daleyo@gmail.com>
 
-[ Upstream commit da7d021af43d696d7d645a008a259713c775c82b ]
+[ Upstream commit 6a0380e794ad71126518ea5a4ad17d2e0814209a ]
 
-The devices with 3 brightness level keyboards send
-UNIWILL_OSD_KB_LED_LEVEL0, UNIWILL_OSD_KB_LED_LEVEL2, and
-UNIWILL_OSD_KB_LED_LEVEL4 and not UNIWILL_OSD_KB_LED_LEVEL0,
-UNIWILL_OSD_KB_LED_LEVEL1, and UNIWILL_OSD_KB_LED_LEVEL2.
+The EC on the Surface Pro 11 exposes the performance profile and fan
+interfaces. Enable their associated drivers.
 
-This patch maps the events correctly to brightness levels 0, 1, and 2.
-
-Signed-off-by: Werner Sembach <wse@tuxedocomputers.com>
-Reviewed-by: Armin Wolf <W_Armin@gmx.de>
-Link: https://patch.msgid.link/20260822003012.851574-1-wse@tuxedocomputers.com
+Signed-off-by: Dale Whinham <daleyo@gmail.com>
+Link: https://patch.msgid.link/20260918-surface-pro-11-aggregator-registry-fixes-v2-3-c4ed9335814a@gmail.com
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -93,211 +88,192 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-# platform/x86: uniwill-laptop: Fix brightness notify for 3 level
-keyboards (upstream da7d021af43d6), checked against v7.3.6
+## Analysis: Surface Pro 11 performance profile and fan support
+(upstream 6a0380e794ad7), for v7.3.6
 
-## Phase 1: Commit message forensics
-- **1.1** Record: [platform/x86: uniwill-laptop] [Fix] [map the
-  keyboard-backlight hotkey WMI events to the right brightness levels on
-  keyboards with 3 levels]
-- **1.2** Record: Signed-off-by Werner Sembach (TUXEDO Computers).
-  Reviewed-by Armin Wolf (the driver's author) and Ilpo Järvinen (pdx86
-  maintainer, who committed it). There is a Link: to the v3 posting. No
-  Fixes:, Reported-by:, Tested-by: or Cc: stable tags.
-- **1.3** Record: Keyboards with 3 brightness levels (max_brightness 2)
-  send the EC events LEVEL0, LEVEL2 and LEVEL4, not LEVEL0, LEVEL1 and
-  LEVEL2. The driver passes the raw level to
-  `led_classdev_notify_brightness_hw_changed()`. Userspace therefore
-  sees 2 when the hardware is at level 1, and 4 when the maximum is 2.
-  No version information is given.
-- **1.4** Record: This is an explicit bug fix, not a disguised one.
+### Phase 1: Commit message
+- **1.1** Subsystem `platform/surface: aggregator_registry`. Verb is
+  "Add". It turns on two existing client drivers for Surface Pro 11
+  (Qualcomm).
+- **1.2** Tags: SoB from Dale Whinham, who also wrote the original SP11
+  enablement. Link points to the v2 3/3 posting. Reviewed-by and SoB
+  from Ilpo Järvinen (pdx86 maintainer). There is no Fixes:, Reported-
+  by: or Tested-by:.
+- **1.3** The SP11 EC exposes the performance-profile and fan
+  interfaces, but the registry never created device nodes for them. So
+  `surface_platform_profile` and `surface_fan` never bind on this
+  machine. SP11 owners have no platform_profile control (power-profiles-
+  daemon) and no fan hwmon. Nothing crashes.
+- **1.4** This is not a hidden bug fix. It is hardware enablement
+  through a per-model device table.
 
-## Phase 2: Diff analysis
-- **2.1** Record: One file, +26/-0, all in `uniwill_notify_kbd_led()`. A
-  single-function surgical fix.
-- **2.2** Record: Before, the event level was forwarded unchanged.
-  After, for max_brightness 4 nothing changes. For max_brightness 2 the
-  levels map 0→0, 2→1, 4→2, and any other level returns -EINVAL. Any
-  other max_brightness also returns -EINVAL. Only the hotkey
-  notification path changes.
-- **2.3** Record: A logic/correctness bug. A wrong value, sometimes
-  outside the valid range, goes into `led_cdev->brightness_hw_changed`.
-  That is the sysfs `brightness_hw_changed` attribute that userspace
-  (UPower/desktop OSD) reads.
-- **2.4** Record: The fix is obviously correct, and the switch was
-  written by Armin Wolf in his v1 review. The -EINVAL default cannot
-  fire for any configuration in this tree: the only descriptors with
-  KEYBOARD_BACKLIGHT use max 4 (machenike_l16p) and max 2 (x4sp4nal),
-  and `force` mode sets 4. Regression risk is essentially nil.
+### Phase 2: Diff
+- **2.1** One file, +2 lines. Only the `ssam_node_group_sp11[]` array
+  changes.
+- **2.2** Two existing static software nodes are added to the SP11
+  group: `ssam_node_tmp_perf_profile_with_fan` and
+  `ssam_node_fan_speed`. Both are already used by the SP9, SL5, SL6,
+  SLS2 and other groups.
+- **2.3** Category: hardware enablement, in the same class as a device-
+  ID or quirk table entry.
+- **2.4** Obviously correct. Both nodes are reused unchanged. Neither
+  driver's probe talks to the EC:
+  - `surface_platform_profile_probe()` reads the `has_fan` property and
+    registers the profile.
+  - `surface_fan_probe()` registers hwmon.
 
-## Phase 3: Git history
-- **3.1** Record: `uniwill_notify_kbd_led()` came in with 63af040b0b406
-  ("Add keyboard backlight support"). The only max_brightness=2 device
-  is the AiStone X4SP4NAL, added by efd0636aaedb0. Both commits are
-  ancestors of v7.3.
-- **3.2** Record: There is no Fixes: tag. The effective origin is
-  63af040b0b406 plus efd0636aaedb0, both in this tree.
-- **3.3** Record: The only uniwill commit between v7.3 and the fix is
-  c78e206963e56, a comment typo fix that is not needed. The companion
-  patch 2/2 (81655643e6cbf, "Enable kb backlight and lightbar for
-  TUXEDO") is feature enablement and not a prerequisite. The fix stands
-  alone.
-- **3.4** Record: The author is the TUXEDO platform maintainer-side
-  contributor. The reviewer, Armin Wolf, wrote the driver.
-- **3.5** Record: The fix has no dependencies. `git apply --check` on
-  v7.3.6 exits 0, so it applies cleanly.
+  The EC is only queried when userspace reads or writes. Blast radius is
+limited to machines matching `microsoft,denali`.
 
-## Phase 4: Mailing list
-- **4.1** Record: `b4 dig -a` found v1 (2026-07-25), v2 (2026-08-06) and
-  v3 (2026-08-22). The committed version is v3. In v1, Armin asked for
-  the translation to happen in `uniwill_notify_kbd_led()`, because WMI
-  latency means the brightness may have changed by the time the event
-  arrives. He also supplied the switch block that was applied.
-- **4.2** Record: v3 has Armin's Reviewed-by. Ilpo applied it on
-  2026-10-05. There were no NAKs. Ilpo's only objection in the thread
-  was to patch 2/2, not this one.
-- **4.3** Record: There is no bug report link. The issue comes from the
-  author's own hardware knowledge.
-- **4.4** Record: The series is 2 patches. 1/2 is this fix; 2/2 is
-  TUXEDO enablement and is not needed here.
-- **4.5** Record: The lei search of the stable list timed out (exit
-  124). UNVERIFIED.
+### Phase 3: Git history
+- **3.1** The SP11 group comes from c4a069095395e ("Add Surface Pro 11
+  (QCOM)"), first in v7.0. It is in this tree.
+- **3.2** There is no Fixes: tag to follow.
+- **3.3** This is patch 3/3 of "SSAM registry fixes for Surface Pro 11".
+  Patches 1/3 (f1db1b80190b6, as e21ef74d28e2f here) and 2/3
+  (ee2e7315dedcd, as f599eae255a21 here) are already in 7.3.6. With them
+  present, the context matches exactly.
+- **3.4** The author wrote the SP11 QCOM enablement. The maintainer
+  reviewed and applied the patch.
+- **3.5** No new prerequisites. Both node definitions (lines 86 and 99)
+  and both drivers exist in this tree.
 
-## Phase 5: Semantic analysis
-- **5.1–5.4** Record: The only caller is the WMI notifier, on the
-  UNIWILL_OSD_KB_LED_LEVEL0..4 events, which fire when the user presses
-  Fn+backlight. It reaches `led_classdev_notify_brightness_hw_changed()`
-  (drivers/leds/led-class.c:164). That function stores the value, which
-  `brightness_hw_changed_show()` emits verbatim, and calls
-  `sysfs_notify`. The trigger is user-driven and happens on every
-  keypress.
-- **5.5** Record: No sibling instances were found.
+### Phase 4: Mailing list
+- **4.1** `b4 dig` found only v2 0/3 (2026-09-18). The applied version
+  is the latest one.
+  - The v1 review is Ilpo's reply on the 2/3 thread, fetched with lei:
+    "Please add Fixes tags to this and patch 1 and send v2."
+  - So the maintainer deliberately left patch 3 without a Fixes tag,
+    treating it as enablement rather than a fix.
+  - There were no NAKs or objections.
+- **4.2** The original To/Cc covered Maximilian Luz (SSAM maintainer),
+  Hans de Goede, Ilpo, platform-driver-x86 and LKML. Ilpo replied and
+  applied the series.
+- **4.3** There is no bug report. The cover letter calls the series
+  "important fixes" for SP11.
+- **4.4** The series is one file, +3/-2 overall. Patch 3 is independent
+  of patches 1 and 2 except for the diff context.
+- **4.5** Stable precedent, checked in ~/stable-queue:
+  - 002adda09bc1c ("Add fan and thermal sensor support for Surface
+    Laptop 5") is the same kind of change: nodes added to an existing
+    model group. It shipped in 6.10.11.
+  - Several "Add support for <model>" registry patches also shipped,
+    including SP11 itself in 6.13.11.
 
-## Phase 6: Local tree
-- **6.1** Record: The buggy code is present in v7.3.6 (uniwill-
-  acpi.c:1629). The x4sp4nal descriptor has `.kbd_led_max_brightness =
-  2` (line 2860).
-- **6.2** Record: Clean apply.
-- **6.3** Record: No related fix is present (`git log v7.3..HEAD --
-  drivers/platform/x86/uniwill/` is empty).
+### Phase 5: Semantics
+- **5.1** No functions change, only a static data table.
+- **5.2** The group is selected through `ssam_platform_hub_of_match`
+  "microsoft,denali" (line 512). The registry instantiates the nodes and
+  SSAM bus matching binds the drivers: TMP SAM 0x00/0x01 for the
+  profile, and FAN 01:05:01:01:01 for the fan.
+- **5.3/5.4** The EC is reached only through the sysfs platform_profile
+  write path and the hwmon read path, both triggered by userspace.
+- **5.5** The same two-node pattern is used in at least five other
+  groups (lines 269–380).
 
-## Phase 7: Subsystem
-- Record: A platform/x86 laptop driver, PERIPHERAL but actively
-  developed.
+### Phase 6: Local tree
+- **6.1** v7.3.6. The SP11 group, both nodes and both drivers are
+  present.
+- **6.2** `git apply --check` of the upstream diff against HEAD succeeds
+  cleanly.
+- **6.3** Nothing equivalent is already applied.
 
-## Phase 8: Impact and risk
-- **8.1** Record: Users of the AiStone X4SP4NAL (3-level single-colour
-  keyboard backlight).
-- **8.2** Record: Triggered on every Fn keyboard-backlight keypress, by
-  an unprivileged local user.
-- **8.3** Record: Userspace gets wrong brightness_hw_changed values: 2
-  when the real level is 1, and 4 with max_brightness 2, which is out of
-  range. The OSD and the brightness state shown by desktop environments
-  are therefore wrong. No crash. Severity LOW-MEDIUM: functionally
-  incorrect userspace ABI values. How each desktop environment handles
-  the out-of-range value is UNVERIFIED.
-- **8.4** Record: Small but real user-visible benefit; near-zero risk.
-  The ratio is favourable.
+### Phase 7: Subsystem
+- **7.1** Surface platform drivers. This is peripheral: only one machine
+  model is affected.
+- **7.2** The area is active, with three SP11 patches this cycle.
 
-## Phase 9: Synthesis
-**For backporting:**
-- It is a real, deterministic bug on hardware this tree supports.
-- It is 26 lines in one function and was suggested and reviewed by the
-  driver's author.
-- It applies cleanly and needs nothing else.
-- No configuration in this tree can hit the new -EINVAL paths.
+### Phase 8: Impact and risk
+- **8.1** Only Surface Pro 11 (Snapdragon X) users are affected.
+- **8.2** Without the patch, users cannot switch performance profiles or
+  see fan speed. This applies on every boot of that device.
+- **8.3** Severity is low to medium: missing hardware functionality, no
+  crash or corruption.
+- **8.4** Risk is very low: two table entries for one DT compatible,
+  reusing nodes proven on other Surface models, with probes that never
+  touch the EC. The worst case is a sysfs write error on SP11. The
+  benefit is moderate for those users.
 
-**Against backporting:**
-- Severity is modest: wrong notification values, no crash.
-- It affects a single device model.
+### Phase 9: Synthesis
+- **For:**
+  - Tiny, data-only enablement of existing drivers on hardware this tree
+    already supports. This is the device-ID/quirk-table exception class.
+  - Applies cleanly, and the sibling patches 1 and 2 are already in
+    7.3.6.
+  - Reviewed by the maintainer.
+  - There is direct stable precedent (the Surface Laptop 5 fan/thermal
+    enablement in 6.10.11).
+- **Against:**
+  - Not a bug fix. The maintainer asked for Fixes tags on patches 1 and
+    2 only.
+  - No Tested-by.
+- **Stable rules:**
 
-**Unresolved:**
-- Whether there was any stable-list discussion (the lei search timed
-  out).
-- The exact behaviour of each desktop environment with an out-of-range
-  value.
+| Rule | Result |
+|---|---|
+| Obviously correct | PASS |
+| Real issue | PASS (missing hardware functionality, not a defect) |
+| Important | Borderline, enablement only |
+| Small | PASS (+2 lines) |
+| No new API | PASS (existing drivers and interfaces) |
+| Applies | PASS |
 
-**Stable rules:**
-1. Obviously correct and tested: PASS (reviewed by the driver author and
-   the maintainer).
-2. Fixes a real bug: PASS.
-3. Important issue: PASS, marginally. Incorrect values in a sysfs ABI on
-   every hotkey press.
-4. Small and contained: PASS (+26 lines, one function).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (clean).
+- **Exception category:** enabling already-supported hardware on a
+  device this tree supports, like a device-ID or quirk entry.
+- **Decision:** On balance YES. The risk is near zero and confined to
+  one machine. It completes a 3-patch series whose other two patches are
+  already in this tree. Prior stable practice accepted identical changes
+  to this table.
 
-**Exception category:** None. It is close to a hardware-behaviour
-workaround for the 3-level EC.
-
-The fix corrects a user-visible misreport on hardware supported in
-v7.3.6, is tiny and self-contained, and carries no realistic regression
-risk.
-
-## Verification
-- [Phase 1] Read the upstream commit (`git show da7d021af43d6`): 26
-  insertions, tags as listed above.
-- [Phase 2] Read `uniwill_notify_kbd_led()` and the notifier switch at
-  uniwill-acpi.c:2217-2241. Read
-  `led_classdev_notify_brightness_hw_changed()` and
-  `brightness_hw_changed_show()` in led-class.c.
-- [Phase 3] Ran `git merge-base --is-ancestor` for 63af040b0b406,
-  efd0636aaedb0 and 79c5e5d6909ab against v7.3: all are ancestors.
-- [Phase 3] Ran `git log v7.3..da7d021af43d6 -- uniwill/`: only the typo
-  fix c78e206963e56 sits in between.
-- [Phase 3] Ran `git apply --check` of the upstream patch on v7.3.6:
-  exit 0.
-- [Phase 4] `b4 dig -a`: v1/v2/v3 found. The v1 review shows Armin
-  proposing this exact switch. The v3 thread has Armin's R-b and Ilpo's
-  applied notice, with no objections.
-- [Phase 6] Grepped descriptors: only machenike_l16p (max 4) and
-  x4sp4nal (max 2) set KEYBOARD_BACKLIGHT, and force mode sets 4. The
-  -EINVAL default cannot fire here.
-- UNVERIFIED: stable-list history (lei timed out); how userspace handles
-  the out-of-range value 4.
+### Verification
+- [Phase 1] Read upstream 6a0380e794ad7 with `git show` on
+  origin/master: the tags are as listed above, with no Fixes: or
+  Reported-by:.
+- [Phase 2] Diff is +2 lines in `ssam_node_group_sp11[]`. Both node
+  definitions are at lines 86 and 99 and used in 5+ other groups.
+- [Phase 2] Read `surface_platform_profile_probe()` and
+  `surface_fan_probe()`: neither sends EC requests at probe.
+- [Phase 3] `git describe --contains c4a069095395e` gives platform-
+  drivers-x86-v7.0-1, so SP11 QCOM support is in v7.0+.
+- [Phase 3] Series patches 1/3 and 2/3 are already in this tree
+  (f599eae255a21, e21ef74d28e2f), checked with `git log` on the file.
+- [Phase 4] `b4 dig -a`: only v2 found. `b4 dig -m` thread: Ilpo's b4-ty
+  "applied" reply.
+- [Phase 4] lei fetch of v1: Ilpo asked for Fixes tags on patches 1 and
+  2 only.
+- [Phase 4] ~/stable-queue: 6.10.11 carries 002adda09bc1c (SL5
+  fan/thermal nodes), and 6.13.11 carries the SP11 registry addition.
+- [Phase 5] OF match "microsoft,denali" selects `ssam_node_group_sp11`
+  (line 512).
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream diff is clean.
+- [Phase 6] Kconfig: `SURFACE_PLATFORM_PROFILE` depends on ACPI and
+  SURFACE_AGGREGATOR_REGISTRY. `SENSORS_SURFACE_FAN` depends on
+  SURFACE_AGGREGATOR and SURFACE_AGGREGATOR_BUS. Both exist in this
+  tree.
+- UNVERIFIED: no Tested-by. Correct behaviour on SP11 hardware is
+  assumed from the author's statement that the EC exposes these
+  interfaces.
 
 **YES**
 
- drivers/platform/x86/uniwill/uniwill-acpi.c | 26 +++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ drivers/platform/surface/surface_aggregator_registry.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/platform/x86/uniwill/uniwill-acpi.c b/drivers/platform/x86/uniwill/uniwill-acpi.c
-index 7a2eeaec4c961..5df3611919ce3 100644
---- a/drivers/platform/x86/uniwill/uniwill-acpi.c
-+++ b/drivers/platform/x86/uniwill/uniwill-acpi.c
-@@ -1631,6 +1631,32 @@ static int uniwill_notify_kbd_led(struct uniwill_data *data, int brightness)
- 	struct led_classdev *led_cdev;
- 	int ret;
- 
-+	/*
-+	 * The devices with 3 brightness level keyboards send
-+	 * UNIWILL_OSD_KB_LED_LEVEL0, UNIWILL_OSD_KB_LED_LEVEL2, and
-+	 * UNIWILL_OSD_KB_LED_LEVEL4 which need to be mapped to 0, 1, and 2.
-+	 */
-+	switch (data->kbd_led_max_brightness) {
-+	case 4:
-+		break;
-+	case 2:
-+		switch (brightness) {
-+		case 0:
-+			break;
-+		case 2:
-+			brightness = 1;
-+			break;
-+		case 4:
-+			brightness = 2;
-+			break;
-+		default:
-+			return -EINVAL;
-+		}
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
- 	if (data->kbd_led_single_color)
- 		led_cdev = &data->kbd_led_cdev;
- 	else
+diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
+index 2cb8278d98eac..061d4a567a061 100644
+--- a/drivers/platform/surface/surface_aggregator_registry.c
++++ b/drivers/platform/surface/surface_aggregator_registry.c
+@@ -410,7 +410,9 @@ static const struct software_node *ssam_node_group_sp11[] = {
+ 	&ssam_node_hub_kip,
+ 	&ssam_node_bat_ac,
+ 	&ssam_node_bat_main,
++	&ssam_node_tmp_perf_profile_with_fan,
+ 	&ssam_node_tmp_sensors,
++	&ssam_node_fan_speed,
+ 	&ssam_node_hid_kip_keyboard,
+ 	&ssam_node_hid_kip_penstash,
+ 	&ssam_node_hid_kip_touchpad,
 -- 
 2.53.0
 
