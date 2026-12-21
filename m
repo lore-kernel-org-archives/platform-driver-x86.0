@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875361;
-	b=DOjVt0NwjgPujQzrz4oDe6TYVsAhvtuA4jFQ+BAWN+9lk7arPI0CBuc7gpRMdKmMYNLi
-	 eGcj7RoQ19Tk1jYH8oH5wTM2QNZqXQgHXFdqa53lfXjVv1YWX1AZZU/L5K+DKLxG/3RE2
-	 0IJyplUx4njW+CzcqodZmLXkjrudXoTWCBIjGydjrpU/JO2EErZmzVqNij/ca22O5eHUI
-	 DM7ZuMOthvC6pk9KjunUUeaLOu/bvGJligOsMxzOO5L1xexw98Qx22pAw9P1E/Ua1obMB
-	 zLzBlxY+HEjLRLN6P4Kto1KWLToXv8Gl1YsiGIPzaFUfF4AWU4JQuwKWWqGefqYPSPw==
+	t=1797875414;
+	b=psBV9xuxyzt9QwySWVODM4VeKlDgx7RlgYpzfYLVc/LTd/T9gtznpwQpK2OrfY6aOXwk
+	 wuoYUljqsXNThLI6GetIJVPGGgkTO17GwHf0Yu17Y2kjSCUgOGzrEQFR3BjkdkKJBqWg6
+	 yiqcI6HFQmCCuiYqO7CsbbzRs03eURcniFlA6lpMzf9hODia9gK7DS8mfukTnlQmB/2EE
+	 IAKY71eDDeE9kTKE2Ekjz0y7pa7i5QS+xs8VKilUjFgHfmtV5Fy4YZmSmSC+F+PqQrmeq
+	 EgZ/m1nqXk/ORDfj3aI9rpocYIhcHyK1ZBubJ8+pNJ9Xoxbmf7wfrHJPDoN57p6RXag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875414;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=BQ3dS8TrGlPOmOUzyrOYwUNvZ4pTWo4Ft145+JKZBto=;
-	b=I4lYVxVEJFRoJ+xWa/d7pjn6l6inC8ICC0VievpnCf4DKCSEM87GMQECSK2T3em7p2ge
-	 6RjR1/2Dxzjn08Rt/lTp7y3kzvFbi09MmF1vo0IN3maV7An0MXgJY7JfS9qnMBLErT/vX
-	 eSoYP74yIASmfGsV8yHMidaEPHSRTjQVsoVnAN8gHoNxyweQyTqHlANSyUK6kEWLWvbcq
-	 zIFUCdOwOTPxH0MqAdeq2c1R3lwx5GmHzNk4CUm8ZuGVHMf9yVOnEloVd8i/vaRlDKqz4
-	 1EzTMGgk+PTGIu3Vwro93UEBwtBpJPcWsE4LgwWWtV4Tb9E0MVK6yPoVvCywBwxeFGg==
+	bh=bg6g47ROy6f0LDKvfoeavt8mFLiFq67GjCYIdjfK77Q=;
+	b=HTYKHz0BECorvZ2aY3ccUXdLo6O9bOBKf4k6teBWEEyiZTQfN+qqawN73ulxh8FZJy+h
+	 c1a66N0e8KMbg564mahlu3Dd/3VI0CiXblqYYjJGA/ekpq9dFbMxlZEJuVVnkygrPQRtY
+	 hZyV6QYgyz5j0b/beFnUQIk9kUN7iJkTQcf7OkpJYLs/CqMlf6zUZhIkwQR0nmD4cWAzI
+	 38rMbkWFHiNz/tUZJVyBKZYH41fxThgqdvMRTtgNaoCxye1j4IY3MIrdGrTCVq36ykckH
+	 rw4zORhjZKOaMGfRAJJXWDV7p7rvLMDHXXR3xW7vuynT0i3ZKfwCsUSerFGcs7V8z/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SciH4aBp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPgBqQOb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754C66075406;
-	Mon, 21 Dec 2026 17:49:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 901CE608EC90;
+	Mon, 21 Dec 2026 17:50:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SciH4aBp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED131F000D9;
-	Mon, 21 Dec 2026 17:49:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPgBqQOb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A5FA1F008B3;
+	Mon, 21 Dec 2026 17:50:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875361;
-	bh=BQ3dS8TrGlPOmOUzyrOYwUNvZ4pTWo4Ft145+JKZBto=;
+	s=k20260515; t=1797875414;
+	bh=bg6g47ROy6f0LDKvfoeavt8mFLiFq67GjCYIdjfK77Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SciH4aBpNk6YSGaDShyFKF7H4lKVkwrNhIP8/K5CPoaAX6Rs4INgqOZA1RCYnTmeE
-	 BSRfsXgqHM+4JJrEqfMw7t0o99EY73LW4U99S+41e+UgwZh+D97Qze/W8Mxu6RJLpQ
-	 v5JDHFM+S2GhB4XqgIjHSifgf+uX6IvG+qR1WoMaE31U3WSmyevXCYaBxVV8uya3OA
-	 0nhnnJsTXG8GMA/GEt5sTjIBBeKyBAVcTXwLnPa2mA3sNDP1eqlhWaaDosRIB+6VcQ
-	 15FsNB3b2cdNAplKMdBMPG3OBATg0bVFfaDOEvc3HYlh76WpoGJSJgAIUElUUcWtNA
-	 aeCGBmSqKx48w==
+	b=NPgBqQObOuQv5B03JzRX1KactqGMO6/y7qXyjitVfShQ3zE3GN0Z1qE7onaUm+BZp
+	 eqT2E5x8Ii/A8mcubTcjwIYDXlA+uWcxFHLEFYzqcargyQep++eYlS7NMVlRtmXtKo
+	 hBpYZDNftwqSNwWOvF6ROzu9Ug6Q/K5wJgVdCmZH7Jwwz4S0vxWQ4lOGBb2PyRGRiL
+	 ZT0y5nNPnj5yxxzBgW5+c8uPqptN0R+cEbCfSJ11sxVnsuceVEeCI6nMzZl0VvDcap
+	 540InFN5karF+B/N3NphnKMYvqGuO4MhhbrIqPRaLo6bvKSQ9Ky5stcic0csOtj7Gx
+	 lTYPJo4jpsU3A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rickey Bartlett <subtexel@gmail.com>,
-	Kurt Borja <kuurtb@gmail.com>,
+Cc: Mattias Andersson <86.mattias@gmail.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	alexhung@gmail.com,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86/dell: alienware-wmi-wmax: add Alienware Area-51 AAT2250
-Date: Mon, 21 Dec 2026 12:08:14 -0500
-Message-ID: <20261221171316.1184659-1179-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] platform/x86/intel/hid: Enable 5 button array on HP EliteBook x360 1030 G2
+Date: Mon, 21 Dec 2026 12:08:42 -0500
+Message-ID: <20261221171316.1184659-1207-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,24 +72,21 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Rickey Bartlett <subtexel@gmail.com>
+From: Mattias Andersson <86.mattias@gmail.com>
 
-[ Upstream commit fee599880ac2d75117910e3741ff7426e4104735 ]
+[ Upstream commit ea40f1e9f07aab937b9a217633be7a1f66260394 ]
 
-Add the Alienware Area-51 (2025 desktop, model AAT2250) to the AWCC DMI
-table. G-Mode is not applicable to this desktop, so generic_quirks is
-used. The full product name is matched to avoid colliding with the
-"Alienware Area-51m" and "Alienware 16/18 Area-51" laptop entries.
+The HP EliteBook x360 1030 G2 is a 2-in-1 convertible with volume up and
+volume down buttons on the side of the chassis. These buttons are reported
+through the intel-hid 5 button array, but the array is not enabled by
+default on this model, so pressing them produces no input events at all.
 
-Tested on hardware with BIOS 1.6.0: loading with
-force_platform_profile=1 force_hwmon=1 exposes a working platform
-profile (quiet/balanced/balanced-performance/custom) and a fully
-functional hwmon interface (6 fans - CPU, 3 top, 2 front - with fan
-boost control and temperature sensors).
+Loading the driver with enable_5_button_array=1 makes both buttons work as
+KEY_VOLUMEUP and KEY_VOLUMEDOWN. Add the model to button_array_table so the
+array is enabled automatically.
 
-Signed-off-by: Rickey Bartlett <subtexel@gmail.com>
-Reviewed-by: Kurt Borja <kuurtb@gmail.com>
-Link: https://patch.msgid.link/20260828145756.341733-1-subtexel@gmail.com
+Signed-off-by: Mattias Andersson <86.mattias@gmail.com>
+Link: https://patch.msgid.link/20261005192915.25392-1-86.mattias@gmail.com
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -97,223 +94,183 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-I'd backport this to 7.3.6. It adds one 8-line, data-only entry to an
-existing driver's DMI table, so it falls under the device-ID/quirk
-exception. Earlier entries of the same kind in this file were tagged Cc:
-stable, and the patch applies cleanly here.
+I recommend backporting this to 7.3.y (YES). It adds a DMI quirk entry
+to an existing driver, so it falls under the hardware-quirk exception.
+The patch applies cleanly here, and an entry of exactly the same shape
+for another HP model has already been taken into several stable trees.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** The subsystem is `platform/x86/dell: alienware-wmi-
-  wmax`, the verb is "add", and the intent is to enable AWCC thermal and
-  fan control on the Alienware Area-51 AAT2250 desktop. It is a
-  hardware-enablement entry, not a fix.
-- **1.2 Tags.**
-  - Signed-off-by: Rickey Bartlett (author) and Ilpo Järvinen (the pdx86
-    maintainer who applied it).
-  - Reviewed-by: Kurt Borja (the driver's author) and Ilpo Järvinen.
-  - Link to the v2 posting.
-  - No Fixes:, Reported-by: or Cc: stable tags.
-- **1.3 Body.** The machine is a 2025 desktop. G-Mode doesn't apply to
-  it, so the entry uses `generic_quirks`. The full product name is
-  matched so it doesn't overlap the "Area-51m" and "16/18 Area-51"
-  laptop entries. The author tested it on BIOS 1.6.0 using
-  `force_platform_profile=1 force_hwmon=1`. That gave a working platform
-  profile (quiet/balanced/balanced-performance/custom) and full hwmon: 6
-  fans, fan boost and temperature sensors.
-- **1.4 Hidden fix?** No. Without the entry the machine gets no hwmon or
-  platform-profile support unless the user loads the module with unsafe
-  parameters. This is the DMI counterpart of a device-ID addition.
+- **1.1 Subject.** Record: subsystem `platform/x86/intel/hid`; verb
+  "Enable"; adds a DMI entry so the 5-button array is used on the HP
+  EliteBook x360 1030 G2.
+- **1.2 Tags.** Record: Signed-off-by from Mattias Andersson (author)
+  and Ilpo Järvinen (maintainer); Reviewed-by from Ilpo Järvinen; Link
+  to `20261005192915.25392-1-86.mattias@gmail.com`. There is no
+  Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body.** Record: on this convertible the side volume up and
+  volume down buttons produce no input events at all. Booting with
+  `enable_5_button_array=1` makes them work as KEY_VOLUMEUP and
+  KEY_VOLUMEDOWN, which means the author tested it on the real machine.
+- **1.4 Hidden bug fix?** Record: not hidden. This is a plain hardware
+  quirk: the firmware does not advertise the button array, so the
+  buttons are dead.
 
 ## Phase 2: Diff analysis
 
-- **2.1 Scope.** One file, +8/−0, adding one `dmi_system_id` entry to
-  `awcc_dmi_table[]` (`__initconst`). It is a surgical, data-only
-  change.
-- **2.2 Behavior.**
-  - Before: on this desktop, `alienware_wmax_wmi_init()` finds no match
-    in `dmi_first_match()`, so `awcc` stays NULL and neither hwmon nor
-    platform profile is set up.
-  - After: the entry matches and `awcc = &generic_quirks` (hwmon=true,
-    pprof=true, gmode=false).
-- **2.3 Category.** (h) Hardware enablement through a DMI match table
+- **2.1 Scope.** Record: one file, +7/-0, one new entry in the static
+  `button_array_table[]` DMI table. Single-file, data-only change.
+- **2.2 Code flow.** Record: `button_array_present()` (hid.c:680-700)
+  returns true if HEBC v2 or v1 advertises the array, if the module
+  parameter is set, or if `dmi_check_system(button_array_table)`
+  matches.
+  - Before: on this model it returns false, `priv->array` stays NULL,
+    and `notify_handler()` drops events like 0xc4–0xc7 as "unknown
+    event".
+  - After: the array input device is created and those events go through
+    `intel_array_keymap`.
+- **2.3 Bug class.** Record: (h) hardware workaround, a DMI quirk table
   entry.
-- **2.4 Quality.**
-  - `DMI_MATCH` is a substring match (`strstr()` in
-    `drivers/firmware/dmi_scan.c:869`).
-  - "Alienware Area-51 AAT2250" contains none of the earlier strings,
-    such as "Alienware 16 Area-51" or "Alienware 18 Area-51".
-  - "Alienware Area-51m" is not a substring of it either, and it is not
-    a substring of any other model name.
-  - So no existing machine changes behavior, and the regression risk
-    outside this one model is effectively zero.
+- **2.4 Quality.** Record: obviously correct. It is the same pattern as
+  the existing "HP ProBook x360 440 G1" entry and uses the same
+  DMI_SYS_VENDOR "HP" plus exact DMI_PRODUCT_NAME match. No logic
+  changes, so the only effect is on machines whose DMI strings match.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** The table and the `generic_quirks` / `g_series_quirks`
-  structs already exist in this tree (lines 77–235).
-- **3.2 Fixes: tag.** None, as expected for an enablement entry.
-- **3.3 Related changes.** The file has a steady run of DMI enablement
-  commits. Four of them are in this tree and each carries `Cc:
-  stable@vger.kernel.org`:
-
-  | Commit | Subject | First in |
-  |---|---|---|
-  | `433f7744cb302` | "Add support for new Area-51 laptops" | v6.19 |
-  | `a584644a490d2` | "Add AWCC support for Alienware x16" | v6.19 |
-  | `7f3c2499da245` | "Add support for Alienware 16X Aurora" | v6.19 |
-  | `bd5914caeb4b2` | "Add G-Mode support to m18 laptops" | v7.0 |
-
-  So the maintainers already treat these entries as stable material.
-- **3.4 Author.** A new contributor. The driver's author (Kurt Borja)
-  and the subsystem maintainer (Ilpo) both reviewed it.
-- **3.5 Dependencies.** It only needs `generic_quirks` and the
-  surrounding table entries, all present. The patch applies cleanly
-  (`git apply --check` passed).
+- **3.1 Blame.** Record: the quirk table and the `dmi_check_system()`
+  hook have been in the driver for years. The neighbouring ProBook entry
+  is c39023ca9a447, which first landed in `platform-drivers-x86-v7.2-1`.
+- **3.2 Fixes: tag.** Record: none present, so nothing to follow.
+- **3.3 File history.** Record: recent changes are other quirk entries
+  (ProBook, X1 Fold 16, Surface Go 4) plus the recursion fix
+  c085d82613d56. The patch stands alone and is not part of a series.
+- **3.4 Author.** Record: the author is an outside contributor. It was
+  applied and reviewed by Ilpo Järvinen, the pdx86 maintainer.
+- **3.5 Dependencies.** Record: none. The only context is the ProBook
+  entry, which is already in this tree.
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig -a` shows a single-patch series, v2 (2026-08-28). v1
-  got one reply. v2 only reordered the commit message paragraphs at
-  Kurt's request and fixed whitespace damaged by the mail client. The
-  applied version is the latest.
-- **4.2 Reviewers.** Kurt Borja gave Reviewed-by. The patch went to Hans
-  de Goede, Ilpo Järvinen, the platform-driver-x86 list,
-  Dell.Client.Kernel@dell.com and LKML. Ilpo applied it to review-ilpo-
-  next (b4-ty dated 2026-09-18).
-- **4.3 Bug report.** None. The author tested on their own hardware.
-- **4.4 Series.** Standalone.
-- **4.5 Stable discussion.** A `lei` search for "AAT2250" found only the
-  v1/v2 threads. There was no stable discussion and no objections.
+- **4.1 Discussion.** Record: `b4 dig -a` finds only v1 (2026-10-05).
+  The thread has the patch plus Ilpo's "applied" reply. No NAKs or
+  concerns.
+- **4.2 Reviewers.** Record: the maintainer (Ilpo) reviewed and applied
+  it.
+- **4.3 Bug report.** Record: the report is the commit itself: the
+  author's own hardware, confirmed with the module parameter.
+- **4.4 Related patches.** Record: none; single patch.
+- **4.5 Stable history.** Record: the earlier entries of the same kind
+  were taken into stable. The ProBook x360 440 G1 entry is in 5.10.271,
+  5.15.222, 6.1.189 and 6.12.111; the X1 Fold and Surface Go 4 entries
+  also went to several trees.
 
-## Phase 5: Code semantics
+## Phase 5: Semantic analysis
 
-- **5.1** No functions change; only the table data does.
-- **5.2** The table's only consumer is `alienware_wmax_wmi_init()`,
-  which calls `dmi_first_match(awcc_dmi_table)` once at module init.
-- **5.3** The `awcc` flags then decide whether `alienware_awcc_setup()`
-  registers hwmon (`awcc->hwmon`) and platform profile
-  (`awcc_platform_profile_init()`).
-- **5.4** It is reached on module load, but only on Alienware machines
-  with this exact product name.
-- **5.5** The same pattern is used by about 20 entries in the same
-  table.
+- **5.1 Functions touched.** Record: none. Only the `button_array_table`
+  data changes.
+- **5.2 Callers.** Record: the table is read only in
+  `button_array_present()`, which is called from `intel_hid_probe()` at
+  boot or module load.
+- **5.3 Callees.** Record: the table's only consumer is
+  `dmi_check_system()`; the rest of the path is the existing array
+  registration.
+- **5.4 Reachability.** Record: the entry takes effect only on this
+  exact laptop model.
+- **5.5 Similar patterns.** Record: the table already has 10 entries of
+  the same kind.
 
-## Phase 6: Local tree
+## Phase 6: This tree
 
-- **6.1** The tree is v7.3.6 (`git describe` = v7.3.6; Makefile 7.3.6).
-  The table and quirk structures are present, and the commit
-  (`fee599880ac2d`) is not yet an ancestor of HEAD.
-- **6.2** The patch applies cleanly; the context matches exactly (same
-  blob index `d1b4df91401b1`).
-- **6.3** No AAT2250 or desktop Area-51 entry exists here.
+- **6.1 Buggy code present?** Record: the tree is v7.3.6. The table, the
+  module parameter and the HEBC fallback all exist (hid.c:29, 104-170,
+  695). The upstream commit ea40f1e9f07aa is not in this tree.
+- **6.2 Backport difficulty.** Record: `git apply --check` of the
+  upstream patch succeeds, so it applies cleanly.
+- **6.3 Already fixed here?** Record: no EliteBook entry exists in this
+  tree.
 
 ## Phase 7: Subsystem
 
-- **7.1** `drivers/platform/x86/dell`. It is peripheral and only affects
-  Alienware/Dell gaming hardware.
-- **7.2** The file is actively maintained and gets regular DMI
-  additions, most of them Cc: stable.
+- **7.1 Criticality.** Record: x86 platform driver, PERIPHERAL. It
+  affects owners of one laptop model.
+- **7.2 Activity.** Record: moderately active, mostly quirk additions.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected.** Owners of the Alienware Area-51 AAT2250
-  desktop.
-- **8.2 Trigger.** Every boot or module load on that machine.
-- **8.3 Severity without the patch.** Fan control, fan and temperature
-  monitoring and thermal profiles are missing, unless the user loads the
-  module with unsafe force parameters. Functionally that is MEDIUM for
-  those users; it is not a crash.
-- **8.4 Risk and benefit.** The benefit is real hardware support on a
-  current shipping desktop. The risk is very low: 8 lines of
-  `__initconst` data, a full-string match that can't collide with other
-  models, and quirks the author tested on the hardware.
+- **8.1 Who is affected.** Record: owners of the HP EliteBook x360 1030
+  G2.
+- **8.2 Trigger.** Record: every press of the side volume buttons.
+- **8.3 Severity.** Record: a hardware control that does nothing. Not a
+  crash; MEDIUM functional impact for those users.
+- **8.4 Risk/benefit.** Record: risk is close to zero (a data entry with
+  an exact DMI match). The benefit is working volume buttons for these
+  users, so the ratio clearly favours backporting.
 
 ## Phase 9: Synthesis
 
-**For backporting:**
-- It is a DMI enablement entry, the counterpart of a device ID.
-- It was tested on real hardware and reviewed by the driver author and
-  the maintainer.
-- It applies cleanly.
-- Sibling entries in this same table were explicitly tagged for stable.
-- It cannot affect any other machine.
+- **For:** a classic quirk entry, tested on the real hardware, reviewed
+  and applied by the maintainer, applies cleanly, and identical in shape
+  to quirks already taken in stable.
+- **Against:** none.
+- **Unresolved:** none that affect the decision.
 
-**Against:** No bug fix in the narrow sense; it's enablement. That is
-the usual situation for quirk and ID additions.
+Stable rules checklist:
+1. Obviously correct and tested: PASS. The author verified it with the
+   equivalent module parameter.
+2. Fixes a real bug: PASS. The buttons produce no events.
+3. Important issue: PASS under the hardware-quirk exception. Without it,
+   a hardware control is non-functional.
+4. Small and contained: PASS. +7 lines in one table.
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS.
 
-**Unresolved:** None that affects the decision.
-
-**Stable rules:**
-
-| # | Rule | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS (hardware-tested, two reviews)
-|
-| 2 | Real issue | PASS (fan and thermal control unavailable on a real
-machine) |
-| 3 | Important | PASS under the quirk/ID exception |
-| 4 | Small | PASS (+8 lines) |
-| 5 | No new features or APIs | PASS (table entry for an existing
-driver) |
-| 6 | Applies to this tree | PASS (clean) |
-
-**Exception category:** device ID / hardware quirk (DMI match entry for
-an existing driver).
+Exception category: hardware quirk / DMI match table entry for an
+existing driver.
 
 ## Verification
-
-- [Phase 1] Read the commit message and tags with `git show
-  fee599880ac2d`: two Reviewed-by, the Link, no Fixes:/Cc: stable.
-- [Phase 2] Read the diff: +8 lines, one DMI entry using
-  `generic_quirks`. Confirmed `generic_quirks` = {hwmon, pprof, !gmode}
-  at `alienware-wmi-wmax.c:83`.
-- [Phase 2] Confirmed `DMI_MATCH` uses `strstr()` (`dmi_scan.c:869`) and
-  that no other table string is a substring of the new one, or the
-  reverse.
-- [Phase 3] `git log` on the file: identified siblings `433f7744cb302`,
-  `a584644a490d2`, `7f3c2499da245` and `bd5914caeb4b2`, all with Cc:
-  stable and all ancestors of HEAD.
-- [Phase 3] `git apply --check` of the format-patch on this tree passed.
-- [Phase 4] `b4 dig -a`: v2 is the only series match. The v2 changelog
-  shows only message and whitespace changes from v1.
-- [Phase 4] Saved the thread with `b4 dig -m`: Kurt Borja's review
-  reply, Ilpo's b4-ty applying it to review-ilpo-next. No NAKs and no
-  stable discussion.
-- [Phase 4] `lei q` for "AAT2250": only the v1/v2 threads exist.
-- [Phase 5] `alienware_wmax_wmi_init()` (line 1649) is the only consumer
-  of `awcc_dmi_table`. Without a match, `awcc` stays NULL unless force_*
-  parameters are given.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git merge-base --is-ancestor
-  fee599880ac2d HEAD` is false, so the commit is not yet in this tree.
-- UNVERIFIED: whether the BIOS behaves the same on versions other than
-  1.6.0. The author tested only 1.6.0, and this doesn't affect the
-  decision.
+- [Phase 1] Read the commit message and tags: maintainer Reviewed-by and
+  Signed-off-by, Link present, no Reported-by or Fixes:.
+- [Phase 2] Read `button_array_present()` and `notify_handler()` in this
+  tree: with `priv->array` NULL, events other than 0xc0 are dropped with
+  "unknown event".
+- [Phase 3] `git log -- drivers/platform/x86/intel/hid.c`: the ProBook
+  entry c39023ca9a447 is in HEAD, which supplies the patch's context.
+- [Phase 3] `git show c39023ca9a447`: same mechanism, also confirmed by
+  the author with `enable_5_button_array=1`.
+- [Phase 4] `b4 dig -a`: single v1. The thread mbox has only the patch
+  and Ilpo's "applied" reply, with no objections.
+- [Phase 4] `grep` in `~/stable-queue/releases`: the ProBook, X1 Fold
+  and Surface Go 4 entries were released in several stable trees.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git merge-base --is-
+  ancestor ea40f1e9f07aa HEAD` shows it is not in the tree. `git apply
+  --check` succeeds.
+- UNVERIFIED: the exact DMI_PRODUCT_NAME string on real hardware. I rely
+  on the author's testing for this.
 
 **YES**
 
- drivers/platform/x86/dell/alienware-wmi-wmax.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/platform/x86/intel/hid.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/platform/x86/dell/alienware-wmi-wmax.c b/drivers/platform/x86/dell/alienware-wmi-wmax.c
-index d1b4df91401b1..2b0ffcb56a95e 100644
---- a/drivers/platform/x86/dell/alienware-wmi-wmax.c
-+++ b/drivers/platform/x86/dell/alienware-wmi-wmax.c
-@@ -121,6 +121,14 @@ static const struct dmi_system_id awcc_dmi_table[] __initconst = {
+diff --git a/drivers/platform/x86/intel/hid.c b/drivers/platform/x86/intel/hid.c
+index acd42e639fa49..6024bf29c4dfd 100644
+--- a/drivers/platform/x86/intel/hid.c
++++ b/drivers/platform/x86/intel/hid.c
+@@ -165,6 +165,13 @@ static const struct dmi_system_id button_array_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "HP ProBook x360 440 G1"),
  		},
- 		.driver_data = &g_series_quirks,
  	},
 +	{
-+		.ident = "Alienware Area-51 AAT2250",
++		.ident = "HP EliteBook x360 1030 G2",
 +		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Alienware"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Alienware Area-51 AAT2250"),
++			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "HP EliteBook x360 1030 G2"),
 +		},
-+		.driver_data = &generic_quirks,
 +	},
- 	{
- 		.ident = "Alienware Area-51m",
- 		.matches = {
+ 	{ }
+ };
+ 
 -- 
 2.53.0
 
