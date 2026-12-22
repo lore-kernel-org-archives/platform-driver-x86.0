@@ -1,52 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.10
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797952583;
-	b=Vo+dBFqmsEIZeesxrkscnrB5pKMV0vooLSCGsvN/9C/uIqP/EkvjukXoC73PF9ThFVzk
-	 7LgGqW2wyfqVi2fCPmqp1ALeK/b7yoaKpfNZci0WVMJIzjaqsJ0VohvgGkB2jo4+mQg56
-	 wLS8jLNjxkftRG91I0TbEL7MWPapl4rV4NjmkZW3TH6bjtNAsHip0HvP3h+ZcYMfiHdP9
-	 z2UVn4wp9/upNBoIv9bgILTUkRrugXSD8+PDla2Oep3otyG87C0Iy9zmW1sVRSmlB/+NG
-	 DeDXqpTaT77cw8Nw+5Rg+N9goHcBKe0TjZWju5QM9NaceTCfVGwvOw6/cu4rKfXmHbg==
+	t=1797953238;
+	b=C5Ddi09UltShpKN7n7EKLY9oaAAn4NXCOmz2Q66QpCOVyanOaYNuji3DWBk6CQqCH0ls
+	 Ho1RAPDxpTT6CAjkOtEtaYZKANpjet3hiLt84JYw3tmBTGHTfA/UwS7qGktOWH85XFvth
+	 AYDTCfPxRsyOMbhEZIEssnV+5HO92IagMnwGCk/RqhJoWR5ObrPYMm6R8ECFq3rLiXi8E
+	 W2RlSRf598hrmo9rg4bQvhDXHTz2+SQvLOX0NXwS988U4YziFUjD6S+SPAvRgBXgiFO4p
+	 k3NtHX3fDeb1kMkpGAngcjauO6J3nVgYmcCmZ30wYRscpP/p8hUkyX9h5KVrYiMLm8w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952583;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
-	bh=HkZZhrauTVJa6S2pvdMH8xQf2tWJArz3HoqKNlv8W4Q=;
-	b=Gtc//PmdRzzOF0M8/JlPZ5i3fUNwvq0b8ohNZY3+ysSw+PJLKydSOzwKXtOXaUatJ7/O
-	 4oHZk0stu22ZMuKeXUf0ZpH638gDbQupY36xH3piRADkgB3RuODnU0AXKIbn4nn43b0Qg
-	 n9c50PWEymilg1o04KA6+JdlDOHW5nxTfcBOWfRuOVOtTiJLCFnO58lXdUWC3GNht1dd2
-	 rAp3AvNDUIISM3+ltlWmmWR+4aHvmsZUku3TosFzJtr2yYlOmnHc5An3PmVv8Jz+ayX4+
-	 i467LOdNY+yg84WUFXWRhzuSMuPV3H08umkmCv1myqdQZ4P9i4/81WEQo1dDURsGaHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797953238;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zoULC0I5Sf8GLPj2oIR8sn5E+QabECAWMcirpedEs/o=;
+	b=gqvTgjt73j05WoJbTX/3HBmIF5ZiWejb1qN/XoMa5i0G3UNKfR29HnHT1urJFGdcpwA6
+	 LizRSPfftOhochDbIUBu/3UdNDqjp7Xvifac0XxMGbypJF5vVJIEdTmK1yCho2YkreaTq
+	 ZLx07L5BcX/cw5Vfzwfxka0laGBv9C8YY5qjZQP2vdMvtGlAS5J21wGq8jF06859lNJkB
+	 e3B8yL2c9D3EGdKmyrJKslwguHv3Kb3CIFIychlNy5qQv9Ur0tfhpXmDzTeIR/GrBiyJR
+	 m51DmFlE6QAB9dSf/T6SZepy/TP4UUxl/XDsbDSo3CqfgbXbktiPrDS9OgA/T2bJJHg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=lLWGuAmK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.10
-Received: from sender6-op-o10.zoho.com (sender6-op-o10.zoho.com [165.173.180.10])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z11Abm7F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68EF606A33D;
-	Tue, 22 Dec 2026 15:16:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D68EF606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E857606A31A
+	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 15:27:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E857606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=lLWGuAmK
-ARC-Seal: i=1; a=rsa-sha256; t=1797952566; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=LkC4IQJqIYqvhjCraqS8p/10mbZnWo37BAnpdmxKxUhddkq68chlaBlFdbUK62I8qcMVPc/EuLFQmBV7K2vuBx8n2WUgAS6a48b7XsefZKqwLdMs6bieGdVTZM9zAd69lmDVN3sPq4tEp165G3lXPMufeq6BVCXXiddR8W0y7QY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797952566; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=HkZZhrauTVJa6S2pvdMH8xQf2tWJArz3HoqKNlv8W4Q=; 
-	b=NAyEG1OQuxG7NESpMXiPfE1fpWgLzpJWwh6dRlDZuWL/WnLwrAtUHBjb5hyKPNvJyNscoQI8Qg6YqCkfHDib/APbdaBaLLeuPyaMm1uNC03HiYaxej9gU4f+VdUFD66Fgi5FhwaaZ8XiV7XC9ALIFLJAMIznKuCGH3O9N2cyS9w=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=lLWGuAmKraw6CLdCXAATqWXke8qKHBOV5d9Yr2lGD/eGhIIMPcN202Fmb24N8KYre9MFEfe6c/+6MiyUdo/YDzxJlUJNM7SgZNRJUVBSYSKw7ZXfQvB74niH3H8OLCcge1f/OW/I3gLQ15xJ+mNWI0qRmnYmHTUIO5e9Ny66+sQ8oF1eveCXd2szY9aWbVtB1YbXV1B3ksoExOr3zz7cIkLyD+78h1kuj41dDFQZVCX8M26q0KAC/gb2qoj9z1/BcFMET8dUtF/pUpiL97yPp5hU9gK9Lqj7zQMPWkqLwIxldlTciU3ovdLk2MQ9SiH649XmzL/kwN26zrNbv3WUOw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=HkZZhrauTVJa6S2pvdMH8xQf2tWJArz3HoqKNlv8W4Q=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797952561405385.19016783739926;
-	Tue, 22 Dec 2026 07:16:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z11Abm7F
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-86621a2b4b8so436693a34.1
+        for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 07:27:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797953237; cv=none;
+        d=google.com; s=arc-20260327;
+        b=grRCmkOQqLUtmW19VzrCyvOK8QRMYbSocT362cprJjA/avjyWYk7MRE3PetITiBjlQ
+         pI2zfa4BcwPrEeaHuuHD4BoiuYyjZVUAbRUcOfjK0cmlL6bvMGh5JX8d8VlGJWDjf6m8
+         5YummakrMrdqmBdBfxbgetTAg1W17Q4mFAd0IMKrLaNXwFal5RtsVpA67cOdE9NIcRIc
+         KCREJ1O+c2dFWKKppszMDa1QCIY0WSc6LObDlQwIA/cTXXIyymF+91KDih6i5zpra/8O
+         AcuK26hj6v6DZaLuY3DxKaOeSL1qRmtcjXB9tp3pN/UI4y5zoQ/q7c/gGQlCb0CaY4/x
+         A9jw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=zoULC0I5Sf8GLPj2oIR8sn5E+QabECAWMcirpedEs/o=;
+        fh=LAtpHtVR30q6rinFeyskR7Ff9QyURHB8q3bpp5R7hcA=;
+        b=JyTn+6PG+d++xXWYk0Kjx8Ykce9OTZMfWm7nyAyQP4I8NlTlVqY+2zc39QlKcO15SU
+         yFHKvVPHiwvyRPyh1VrN4pVjMZjtPyyXbDZasIXQmOTitagvinHKgh/iVT/Qp94ljfC1
+         UWGhsEbeFWZzqQlTlrisL5kyRjNvfhGAe9lHjTsRX7ckn3gRLWK6+BDwXkfKdJ/+d+/4
+         sNu1d70Z0ymIqiWlPW7+W/swaM0K/a86+bbtYgOaTvrzhm8zREebc5hRkSX4Xn4p4gvF
+         RJ5INaQkdlgEKjXiraWc3OFOiRncfey+nmmIq8/h7qSNXjN059bO8LZ26roEBNre5NaK
+         LzTQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797953237; x=1798558037; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zoULC0I5Sf8GLPj2oIR8sn5E+QabECAWMcirpedEs/o=;
+        b=Z11Abm7FpBig+cgsYLu6NjpGNZHRXCFu+peScCcxurBoSW3GiSTfycDM2slzVZ3h5Y
+         louX2aeSu/z1NHtun8YA7XdEAvRbaCnN3VHnXvCKqZTQESFART28myFozz6NG4n6WbGr
+         DAjKQFGuP3RuQNX38mv9UXB3SZ+f6kL66lGHeECWPy7XubMf2I38gtcWYcRm+ZMZdfdP
+         UhJcPz782ht46pEgJ10w26VC78p4W7K303W6CjXwybMMiQrsv+YnaXrXoN+jSO5+i60l
+         pQtZG0NGIEqYZT661R8Pmoe0OZ17U7b6Ih7gVTfu+dTqUA+GINv6Ibk8miLNWJ1oeLuK
+         WBAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797953237; x=1798558037;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zoULC0I5Sf8GLPj2oIR8sn5E+QabECAWMcirpedEs/o=;
+        b=cGGrowCb2DhA5j9JW2/KN2+b45o8sl0Kt4XOwS+8v6XzUVg6uO8oc7ybNJxQsCE2kR
+         1MZhOnpvybSSzbakYmp6TJwFGUD2ahU0AdlY3f+RFtxWT7yHr40v91zOQCg32LPxFFqV
+         /q79ZLv2iTibxp+24SheJ0I9GgIFVcSQF0GPvBtCXZvmeg9kbOXZJFP+hGGkhMbxE4YK
+         uw9nIKqApnzGvz1UTtre+wz1+ffnwyCYV2K86F59Zy2oXKRqgO+VNMGH18A/+Z4Lnib8
+         94vkMPjSO1z8RTqZZkFL355SwGAl4dOtLcSMYtkgrctx3QpYD0281UqJ9s8kaE6Hvhh8
+         D7xg==
+X-Gm-Message-State: AB4q+uHGHNqQT+2tiH091XjgH7jj97fzsIojA3Y91Htq+3Kq1PVbncIi
+	OmT7qj1hBATD3Oo2e+dzX76Y1Trk9f3kSIPFGS+Ktyw8dJz9KNy8Jdfpmb8sX3T0nuVjJcU+sx3
+	y/QU6pWply4qypRTnAGd6M3iAAepioiqyNTpV
+X-Gm-Gg: AZFdTZe1LJUse9DPAbVNxITj9xfY7NLPnvcxW8bLw+RI1pLCZvT29MhBqZN5gN8EMSI
+	6HjU7vakoCFezhN+dMkFhw1RJoUPx03IrvrBsZdWn/70YAXtZ8oLKDrRFZSi8hyEp9BYKOIUthM
+	2WNZsDfIGGQRCSTkPAfTV2pk3gyUQK6QbufYBAhCRyzVgs1Gp+211q0TGvKacW+9lN/fXT4r+vy
+	d3inHAE2NmLQsj6kYHDl0HrVmgWFDURSOSgnqhdYgb0LuPq8t3iDkmL8+CKFvkVB0xqOKry4mmc
+	Rd4AEiS77tR0k6WrV+9edgu/Zz44Z02BnkvDvJx+0jbNcWm+SvjwTzNBGh9ZxVrM/oDnoqIb/G8
+	J5GYhiKbf4iOgeehtT9ughFCaG2hrdt3r4hZ+mi+HjX5TMievWgbyb43E23x3PWeaa29h1m26kj
+	pMRRy43gLZj4hSMcw=
+X-Received: by 2002:a05:6820:200a:b0:726:321a:886c with SMTP id
+ 006d021491bc7-73ac505db92mr1710591eaf.17.1797953237197; Tue, 22 Dec 2026
+ 07:27:17 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -56,69 +103,37 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] platform/x86: lenovo-wmi-hotkey-utilities: Add
- quirk for 83AY mic-mute LED
-From: Rong Zhang <i@rong.moe>
-To: Kristian Pios <kristianism@pm.me>
-Cc: Jackie Dong <xy-jackie@139.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261222-yoga-13irp8-micmute-led-v2-1-c99ac79ae83b@pm.me>
-References: <20261222-yoga-13irp8-micmute-led-v2-1-c99ac79ae83b@pm.me>
-Date: Tue, 22 Dec 2026 23:15:53 +0800
-Message-Id: <179795255338.180946.15191041197677202098.b4-review@b4>
-X-Mailer: b4 0.17-dev-106ec
-X-ZohoMailClient: External
+From: Yong Dong Yi Cat <yongdongyicat@gmail.com>
+Date: Tue, 22 Dec 2026 23:27:05 +0800
+X-Gm-Features: Aa3M54qD3quQES8xEEkaw1dhmdRbTQfEHpgRYMIYbqJxWGzJSuhhtJLqzGDTAbg
+Message-ID: <CAOq1fN2wO=RZnDnP5q-Df93nCJyFGYqBKZSE2w38v=M_UrDP3A@mail.gmail.com>
+Subject: acer-wmi:no fan control on Aspire 7 A715-59G (RTX 4050)
+To: platform-driver-x86@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Kristian,
+Hi,
 
-Thanks for working on this.
+Model: Acer Aspire 7 A715-59G/RTH, BIOS V1.16
 
-On Tue, 22 Dec 2026 01:33:56 +0800, Kristian Pios wrote:
-> The Lenovo Yoga Slim 7 Carbon 13IRP8 (DMI product name 83AY) has a
-> microphone mute LED controlled through the Lenovo Utility Data WMI
-> SET_FEATURE command. The ACPI WMSK method implements SET_FEATURE ids
-> 1 and 2 as SGOV(0x09070015, 0) and SGOV(0x09070015, 1), which drive
-> PCH GPIO line 661 (pin IMGCLKOUT_2, active low).
-> 
-> However, the firmware's GET_SUPPORT response for the mic-mute LED
-> version query (20) is 0, so the driver treats the LED as unsupported
-> and does not register platform::micmute. Toggling the GPIO directly
-> confirms that it drives the mic-mute LED.
-> 
-> Add a DMI quirk for 83AY to register the mic-mute LED despite the
-> zero version response. The existing SET_FEATURE path then lets the
-> audio-micmute LED trigger control the hardware.
-> 
-> Co-developed-by: Rong Zhang <i@rong.moe>
-> Signed-off-by: Rong Zhang <i@rong.moe>
-> Signed-off-by: Kristian Pios <kristianism@pm.me>
+CPU/GPU: Core 5 210H, RTX 4050 Laptop
 
-sashiko.dev said:
+Distro: Arch Linux, kernel 7.3.9-arch-1
 
-    [Severity: High]
-    Was Signed-off-by: Rong Zhang <i@rong.moe> explicitly provided?
+Problem: fan stays quiet with no airflow at 90=C2=B0C.
 
-    In the v1 review, Rong Zhang offered Co-developed-by without providing a
-    Signed-off-by tag.  Per Documentation/process/submitting-patches.rst, a
-    Signed-off-by is a personal Developer's Certificate of Origin and cannot
-    be added without the named person's explicit permission.
+sensors shows no fan readings. Workaround: setting fan to max in Acer
+Control Center
 
-    Either Rong Zhang needs to reply on the list with a Signed-off-by tag, or
-    the Co-developed-by and Signed-off-by pair should be replaced with
-    Suggested-by: Rong Zhang <i@rong.moe>.
+on Windows, then restarting into Arch, keeps it on max.
 
-Sashiko, shut up! A Signed-off-by tag was obviously implied, or else I
-offered nothing.
+With the fan on max, CPU still reaches 93=C2=B0C in Roblox (Sober) at about=
+ 22% load.
 
-Please ignore the Sashiko slop. The patch looks good to me.
+Same game on Windows:about 77 C.
+Loading acer_wmi with predator_v4=3D1 fails:
+"No such device".
 
--- 
-Thanks,
-Rong
+I can test patches.
 
+Thanks
