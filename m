@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797948972;
-	b=HXt9mu6prfBxYxPmwgBABMt8jaP4gY6+AkSUt3kG7RyC2RmJFdAmNx1bv4yc7lAqdAyz
-	 tPE9DJbURiWo4Ok6OZgPfsEbHgd4YlkyO2HVgX0K5VMxYu6YYuzHHfhPsxdfSRHyMKmr/
-	 ISE3W1I0S251hAWn0kPRdXhkOyiiU9KTPBgoR5MBsVX/uX9bOG3ZJl3FotNPb913rkPTQ
-	 ZrfNliOPi6NPL+9ecV7JVTjP12Ekvd4+0ypNWoJVou13CkSgwp3H2EzX2t/vX0mQgS57p
-	 jc9+dOs/8V9BJtjfh1mtmAfEfFi6TFcRfq9CHCW5koQsL38VDdLwKIvHD8VKOOrRv+A==
+	t=1797949525;
+	b=qLzQpL3CPLii17oFrEnMFYjFXyufMB9Njwo6gTAA7X/ULp/LRbglD69+C001dm5EIn4Y
+	 1wx/O0Fk/dfxtPyJTR26yJ6u+qO2/F6t2sJ8m8CveIvb+VxHbWPzyuNhZbK5qO4oiOpSV
+	 L+d2vLn5lJgrtXqrMnclzE8AsMUAnhnt1coOTI8mbM/j1aJ821CJnwvcGVno81OvP2iiZ
+	 fA2fUV0tRUkwJSTJSRFBniliLLAtlIaBlvBzAy8dudWIpJGPQPU5ZbsqT2mkuWIp+lkAF
+	 pG2V3HNnKI2HC1Aq2cZXMvA4wEuCxUqfa+yrTDBJTW/8D2QvMAycyWG/lihpiwh4kWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797948972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797949525;
 	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
 	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
 	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
@@ -16,41 +16,41 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
 	 Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
-	bh=3NtLeIbD0pekKmHCChoiH0pAoSlTEgUTWpt57zSYOPQ=;
-	b=Tux9AkwLDFO0cwkMcOie3F+br1V5GmF+xnudWMjdQEifTAFjV0KuMoQd2lETGeTIf4Uy
-	 NNV6tXQOplqyryv7lxd5nk31GKudDlr4NAazfJkeDODu1RRO6y6CC4wPBGEWP4C6zivyu
-	 9F8FpDacaBEf/N5YM/jxd894IkHEFNY1roJ2quN016+7mDe5JDip2AhcxgjIapF00BEOG
-	 81jMVD0zyBn9cP+4DVPNwuU8tdgca7TxwVPN+oS0pFAcxihpZNsQrtzFTsUmp2m2dVhG/
-	 X2LU/n3KDtY8BYb7sKMthJnWOAyUDcQjIqGmxh2qD5tKZXNNkm2QZfN10OAD9OPMRAg==
+	bh=dx0pBP4gIAQ4GfvnQT3fO97yl3AUTtzV/fMSBjJPddg=;
+	b=WmeNA+TEuV7MONge6+JIZuQ7GN2YL0NY1NSUcDHOyu1FyxHM9bubjl2pbG9tfE4O/Dea
+	 TNJ8UvrJrwrd2Z5mOC+TYIw81ZjBMry2gVBOaNJEwcMLIQbrlyOWJeJPmk2dVJKn9/arQ
+	 AkxVea6r/JIyrwQsCRVSLBXJ/gJHCWt3CcAlCtsdgU/bUODndDklTM3JfVtzSmX1g035x
+	 xb6kcJewE8M1lLV+tjknGkJi3ZbLgQWlbkDqvY9C96MEvrrtgujcSxgKaYz/HaxSKiqvc
+	 NplXJCH+Sjcdb2ZjUL9VlrXvdAXc+yNU3kZYyvp+ugibgR3FZ1I6IMo9SJmr0xJI7Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQ8fBoHf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYceKqJh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A0E9606A31A
-	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 14:16:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995F2606A31A
+	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 14:25:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQ8fBoHf
-Received: by smtp.kernel.org (Postfix) with ESMTPS id C09BD1F000DA
-	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 14:16:11 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYceKqJh
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 353F71F000DD
+	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 14:25:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797948971;
-	bh=3NtLeIbD0pekKmHCChoiH0pAoSlTEgUTWpt57zSYOPQ=;
+	s=k20260515; t=1797949525;
+	bh=dx0pBP4gIAQ4GfvnQT3fO97yl3AUTtzV/fMSBjJPddg=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=iQ8fBoHf3elGIOO/uvuiUW23/i5roJHttmFWJHP4hh0kVFUQtDRBfc8eKxG0IAqUz
-	 Syjhu1vPxVFfObkR/SSmPiRJji2Vv4oMDGs9YjqFwd5GjLo9zGh8DVhfcfwABLaZSY
-	 FRO+NvhlbD6o+ScxOMNe365xrpggDcWOESkvpdOJn8hipOUiT2z9XeobmsP1S2m4Nm
-	 kVaLW/VaR9HTIMeoRVmFsstUwxJ6/UaobgDOaYf26LAj79+4BZtTpkAvRwvklma2/2
-	 PT+5j8nyS1SpAVmwn5rmQzJgZ76+axnapYqiaFjPCKr4LAkmzdequD4Y7N/Lfn6KCm
-	 FOYYJV4dZtbBw==
+	b=GYceKqJha5Evtj4HSxHF0cLkGWOuVYYELpTaUiI8IMFc2KCns9RXhqP8EBuQ2RSLg
+	 Jv88ToEYLrtPW3rRoKAHaXZlzAQwzWVLgo+Vq/MyGV26m+096gn02uXufjksk5mwmH
+	 boT5eZrTuRbS7ECThmP9oEO80jFPs23XytTpDkNXC6s3Qd1odbKctC1Rzd8WJKGyQj
+	 lSnkDwU0YhVTggnYuFDl54Xof7R0sNOYeJ/rX0cS377PI/R2/kFpzKq3867YldnOGn
+	 P6NpZ9NCSpb6YdK3ilT5gAXA0kLNQo1jc4WuKiazN224UevFng8dmv20ZgbNPEsjwT
+	 WpFV0VJ2jajHw==
 Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id B8335240069F; Tue, 22 Dec 2026 14:16:11 +0000 (UTC)
+	id 2FC7824006A3; Tue, 22 Dec 2026 14:25:25 +0000 (UTC)
 From: bugzilla-daemon@kernel.org
 To: platform-driver-x86@vger.kernel.org
 Subject: [Bug 222161] platform/x86: lg-laptop: Double input of super key
-Date: Tue, 22 Dec 2026 14:16:11 +0000
+Date: Tue, 22 Dec 2026 14:25:24 +0000
 X-Bugzilla-Reason: None
 X-Bugzilla-Type: changed
 X-Bugzilla-Watch-Reason: AssignedTo drivers_platform_x86@kernel-bugs.osdl.org
@@ -66,7 +66,7 @@ X-Bugzilla-Priority: P3
 X-Bugzilla-Assigned-To: drivers_platform_x86@kernel-bugs.osdl.org
 X-Bugzilla-Flags: 
 X-Bugzilla-Changed-Fields: 
-Message-ID: <bug-222161-215701-9PKm7L2SbG@https.bugzilla.kernel.org/>
+Message-ID: <bug-222161-215701-vuxqrcwdLQ@https.bugzilla.kernel.org/>
 In-Reply-To: <bug-222161-215701@https.bugzilla.kernel.org/>
 References: <bug-222161-215701@https.bugzilla.kernel.org/>
 Content-Type: text/plain; charset="UTF-8"
@@ -85,8 +85,13 @@ MIME-Version: 1.0
 
 https://bugzilla.kernel.org/show_bug.cgi?id=3D222161
 
---- Comment #23 from Armin Wolf (W_Armin@gmx.de) ---
-I believe that only the original bug reporter can change the metadata.
+--- Comment #24 from Armin Wolf (W_Armin@gmx.de) ---
+AFAIK the pull request with the fix still has not reached the mainline kern=
+el,
+but i thing this will happen in the comming weeks.
+
+Until then i suggest that you either unload the driver if this works for yo=
+u.
 
 --=20
 You are receiving this mail because:
