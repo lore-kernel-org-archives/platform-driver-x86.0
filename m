@@ -1,93 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797963997;
-	b=NJCh2I4c3Su6ylbyRYBcv9vNPf3bacS63D+O3NY6PG71l+VfdspWOXb0gX+8Thsmt0gV
-	 CF65jHkkb8n9dSCV9MH6EH+5bMf4EJFzkzJDQNQ3gOp60xdL3l+DmEn1EIbKvPpNguuoC
-	 F0jiay2kPxprdP8ftl8/m1PoKsoRRd4uKXGG/H7oVca/2q+K7zA5fEoCXONzvZH8T6/dx
-	 qTweGPDeFB9Hg8bdZNO1+SieuV93AS/6LOq9XGy7OPR+5PEiXkLbp7/axTpjXyse0Hnml
-	 L4I/dZJr9YBHJU+wnw0MZNtlcyxvdD+5SGcxiHnSb9thTp1fLCJygfxEyiz6/oRKzgQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797963997;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zHTikKJuf/kAGTJ9i+q9zchcNMehZcAqR0Ji+buzMNs=;
-	b=onLslPzeHpXHxtpt6kmTDkH8iqWFSCuhYvPZvdFGmw5DoAJA2V1ndLK1lncwA2oAymWe
-	 TaUKuTBdrP+evHgtZOsM7lrXavB4o1mhnNNmFTPeoWjX7BkSKY9hPb/043gIEM55VJxCW
-	 qlF1uHzagVyXQ+pOMN2eGLRvWWmDalsAccuXvWzsqPK1wM6oUO2VHeX/kgiDlIfH31RWZ
-	 f76Fbqqa9hst+Jhh/1fFrhPMkWQVqVx9bF6zXsKD0VbmGs8daQ+pGsmfq4XrCIfi8gO+p
-	 4ldCnsEywOQ8s3qnreRhvgOhP6ZAeMVptgMJsAUGK/dqaLzhLZ090/EHNdtujdwMGkA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cyi+Pb7f;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797964294;
+	b=qHpWVYu67bzsehLCWSf89InvuZpp/Ev5McOFzxqJm4OxwzKVW5l6I869S7O5Dhc03n2N
+	 phMtPUZQUcMJYdNtqle51OY631USkFvfCNqqZcinLxs9K6MiINqhEIyEqNnwsqpgZo+vb
+	 BNm7hEcTWVCxLJ0RkygSliYiqGIbAINtlw+i4oZru7RkHqRIiR77D2t+DVRSxEfPCiXqy
+	 1NsuCoFIFFXUwqyMIHegGhLzZVuCQhLpSIqMwIryS6jROkgQ+I4U6pzu3RkIvWJX7zAod
+	 OeaYHQ/3xH/j8NTZrIdoVxYGss6hXxqu5bwffTLsu8lw/lhrtWO71OCKSTrCCeKHfag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797964294;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=OI73HAldqlvJft4i2rlhVtjHPT/sBtyEpxNZC/Zzlow=;
+	b=1YkuBIwmxEs3dEXvcIuFWjgNV8FrDLxnVnlzwaxX4fprFwkDW9TJ8sII+MAG6hQ3TnO3
+	 +0kIBBOQSNRwgXjwsAIonsdP3GTfgwVk4DMTfi5glYukV3Fi9c/yGWYD+K7RDYKsjtDV0
+	 XhC9KQ2JRpMGe8khrANz7TJnT8tbQ/bZ/B8gcLb9fYfdrwk1isLwy80vbHAjt+8y02eNh
+	 lVpC5zeejMJ6GS4ZYV3wLKbgepgAYQrM0UycD5p3ngLRLKqEDxpv1WdlPPa59lYrZ32Ml
+	 Jc4NCL5U4ypGGTLYBZeJAUpfikNRIw6gXg2zkaDaUlndMtSEKtN3pibYBz5eMjPU0Rg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=W8TKi03o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C04FD606A31A
-	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 18:26:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C04FD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DCBC606A31A;
+	Tue, 22 Dec 2026 18:31:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DCBC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cyi+Pb7f
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f738ca2b60so6024645ad.2
-        for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 10:26:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797963996; x=1798568796; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zHTikKJuf/kAGTJ9i+q9zchcNMehZcAqR0Ji+buzMNs=;
-        b=Cyi+Pb7fxU+txP97GVBzB2L7CVhe+skJcE8gmNQCfmUDBDFnd/dvgt5AwG2ZyAyDIT
-         WO0oy6PzwhyFpATYaLkaBp0ECHZn5cYgInAK+zMaDFWNHd8rhpEE3CvANLTa8Y5yvkIS
-         3rMdekJG70mrDmo/d+z3GLvUCUjte8wpAz3szTr1UXjoUWJlKCRs+BJa0U6uky+UOY5f
-         qiNQDou2cVeurHhonWeOg4GuH+BPSJoYYUq7Y3YiUvqHL8jV/FxCs6nBtxFwJFVUcbwF
-         j/IMD6qL05KaCQuKmxtEdxmWjs5YyXZVrTaHpRXgrosWmJKT01BADQVkpbU9GWL7pdth
-         0p+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797963996; x=1798568796;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zHTikKJuf/kAGTJ9i+q9zchcNMehZcAqR0Ji+buzMNs=;
-        b=YMunnFQ+E+KcSwwUlRz0ZWQpzks8chlnLOFw1jwjRfHxU5WR236J3LHZZpgjhEJ1s9
-         Jp0BgLHssYJ4GNrApFuAJwaa5RRW1yriVYoA5vvzqfwKM44+kWiRfZXwwcWXMzAPYmgF
-         QLiDnVV2NaJD3sZ/ls5LxomPI7yKPPZb2cvLOlKR+c24sEhdDmkoXMjWdBfa8PMAQ/lm
-         QoKT797V9olj8V76JDEI1kwVtkLqf2PHnAnCulgXTfWSPCfldoZ725H/lbSJZ2hanShF
-         t3Yu3F6mW5RzoeIcSCyrwmvp7avNEyrCnkRFvF8dPccJmCrd3uQt+fR7pB7nsYcqf6fF
-         p1rQ==
-X-Forwarded-Encrypted: i=1; AL+hErECAjLzc01WnMdCUpteKu9UtbCUAnHWOgliI1Nx6WFB8kG5LZ06ehenopFwa3QMgJ3cRbrX0zh06FIdw8j8zavYqSjM@vger.kernel.org
-X-Gm-Message-State: AB4q+uHe2V9RU3NCSwPSHMIxTrOnT8QuC2EQJzJJcRjE8w0xIsu2UFE8
-	yizqQc5DQZJbagkQhJVAAzirouCnLZechX49Mak56u26cWim0RgT71uf
-X-Gm-Gg: AZFdTZc1wdA3NNaGBE+0AFPBJy2uFL7MG1QHtosSInQ0O6FisyvKss56cynmWcIza5j
-	lpeSMQaCzX+QQv4kT8QAYMAcDCsuFfyqmXScThIWwdwJkoCj2XUZZ81pHVbEr8eTPBLb6fgOjxQ
-	klUIjhzn0a3zT7HZ4yFp2WAd6M8xPtisEp31rDfuUZOmBHv2TeLU4w7hxnARoUpybK/LSMAGP7c
-	R/+ZjIQUwEOMLdxgv8y3rtSvegYDMGrg2I4sx8J748+UVSoTHsPkFXWktnhhqxXgUsK1ZdL9WAO
-	94LryMIml5h3J5q+Qo/fPbiTgdqrH3CAAuVrDdw8COKeEKolDtaEgkBF1DI3Aa5dyPTMhvJMKRn
-	KS7fHpaQWh9ZR1C3f0jyyozGHU9hOE0RbBrbnirlQNU8jpkoc78Dt7lbJ5Wpvvdyz9IG0KTdIB0
-	wdLAVEDY0sJt7zd+7DsxgPhhs50HPpjq5KKmDjPWR7bfeINPVK0GjzQXTiFoSLdVI/xoPQkwleR
-	Pu1X30fi3az6gxtkFk+U7srzRbk7t0KteWEJs64JGX4LRtqZ4fwpOw3QoHFt6cHJyUG5C9FEAOn
-	91SCPGLnJM9ltUzXW/uuUen11p9bLApoeDpLgrPodF1k
-X-Received: by 2002:a17:903:3d10:b0:2e8:3d48:4d80 with SMTP id d9443c01a7336-2f7723a5118mr26821155ad.45.1797963995914;
-        Tue, 22 Dec 2026 10:26:35 -0800 (PST)
-Received: from fedora ([103.156.164.24])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50f66asm75412955ad.45.2026.12.22.10.26.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 10:26:35 -0800 (PST)
-From: Mulky Fauzan <qapkyy3@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Armin Wolf <W_Armin@gmx.de>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	qapkyy3@gmail.com
-Subject: [PATCH] platform/x86: acer-wmi-battery: Add calibration battery and ANV16-71 support
-Date: Wed, 23 Dec 2026 01:25:06 +0700
-Message-ID: <20261222182506.56790-1-qapkyy3@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=W8TKi03o
+ARC-Seal: i=1; a=rsa-sha256; t=1797964271; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=JVbI+UCwtmlk74tUlVhJ0hTJMJ1+gnP3Il2JNu8rUiPNIEvWWd71WIJiRlV9mgyx93U0CeuGq4aYxZK3mo72QjqMgw0r5LF3p88NR6kGSuutt3TbSLyEHxyqUctInMhpZVgvgfZCOey8IO3PQZGKmxzCAiPoKwLKbLmLrtWPOGs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797964271; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=OI73HAldqlvJft4i2rlhVtjHPT/sBtyEpxNZC/Zzlow=; 
+	b=i4Tuw4DcPBl9Iynpk+A8QIeWBK8M4H/RkfouOuHSamzH3wLOgByQ7IYcJbXiH3JQkd4ENrZeETVhDlQKF5+8gDUtbD6JMlkdUc9p5pHucGMpN2D5OvHEHh+OV8cOSeESwnwiD55ETn7n2SHKdEFcKv8A3eRjNoCnrLth4vfdCS0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=W8TKi03oHxqR3I8QKrDHjT+1kEYyfZ0TRyAlwiAo8taI8Hoc+bzw90c+yrJq7UNwCui68MZT/rcG7bOQfGSFVElg5/uGIfdp7yWCQnYXjAtzq2l77q211XZFq8Y1AbrHwHWYAJzwJPdgN2g6LAiPTfgrRaQSbzA9pWXwpIgAp35I+g9sltUIR7UqCYhH5qG86JmcMeIveSKwbnW3kLPs6AHzfoZDOiOJCRnm831turp8KlLd4KYQQOHEMS/QTqbAUvh0fw6cE6OiGFA9tvv7iDFalt25t5iidb7NBtnSBQ+ojMJQ5Dmw41LCz93Bdn/0GqLU/ftZWYSKynaCih2h7A==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=OI73HAldqlvJft4i2rlhVtjHPT/sBtyEpxNZC/Zzlow=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797964269031534.7634150777745;
+	Tue, 22 Dec 2026 10:31:09 -0800 (PST)
+Message-ID: <7ee1925cf39b966316d5703a90533280dceb92ad.camel@rong.moe>
+Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan
+ curve support
+From: Rong Zhang <i@rong.moe>
+To: Punnay Sharma <punnaysharma805@gmail.com>, Jia Ston
+ <ston.jia@outlook.com>,  Vladyslav Karpenko
+ <karpenkovladyslav227@gmail.com>, Mark Pearson <mpearson-lenovo@squebb.ca>,
+ "Derek J. Clark"	 <derekjohn.clark@gmail.com>
+Cc: Aditya Dash <mradityadash@gmail.com>, Hans de Goede <hansg@kernel.org>,
+  Ilpo =?ISO-8859-1?Q?J=E4rvinen?=	 <ilpo.jarvinen@linux.intel.com>, Guenter
+ Roeck <linux@roeck-us.net>, 	platform-driver-x86@vger.kernel.org,
+ linux-hwmon@vger.kernel.org
+In-Reply-To: <20261222090807.867688-1-punnaysharma805@gmail.com>
+References: <179757393008.187073.10858116710642468145@outlook.com>
+			 <70f23ffbe516d84d07449f289428ba60fc4f915e.camel@rong.moe>
+			 <179761362567.524388.7867011146823368110@outlook.com>
+			 <d4fc64eefbd820d20b16b7bdf0d537ec3ad2c8a4.camel@rong.moe>
+			 <CANw-i3mEg8V62-M0Has5BA3c4qLY1Pbc1KYcv7=++xs-ncx0Dw@mail.gmail.com>
+			 <05b977be4ac2fc4bfc4cacd53225ea56326fc5a4.camel@rong.moe>
+			 <20261222090807.867688-1-punnaysharma805@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 23 Dec 2026 02:26:01 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -97,352 +79,264 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-Expose POWER_SUPPLY_PROP_CALIBRATE when health mode control is enabled
-and the firmware reports calibration support.
+Hi All,
 
-The firmware accepts a calibration request while charge_types is set to
-Long_Life, but it does not switch to Standard by itself. This leaves the
-two settings in conflict: calibration needs the battery to charge to 100%,
-while Long_Life holds it at about 80% (81% observed). Switch
-charge_types to Standard before enabling calibration.
+On Tue, 2026-12-22 at 14:38 +0530, Punnay Sharma wrote:
+> Hi all,
+>=20
+> This answers Rong's mail. There are also a few open questions at the
+> end, and an answer from anyone would help. I added Guenter to Cc.
+>=20
+> On Sun, 2026-12-20 at 05:51 +0800, Rong Zhang wrote:
+> > ...since you asked about pwm1, could you confirm how many models:
+> >=20
+> > - support Fan Method (i.e., custom fan curve)
+> > - support Fan Test (i.e., fanX_target we currently support)
+> > - support Fan Full Speed
+> > [...]
+>=20
+> I found some more ACPI dumps (47 in total now) and counted them with a
+> script. These are BIOS dumps, not models.
+>=20
+>                                dumps   BIOS families
+>   Fan Method                      32              27
+>   Fan Test                        16              14
+>   Full Speed                      35              29
+>   Method + Test                   16              14
+>   Method + Full Speed             32              27
+>   Test + Full Speed               16              14
+>   all three                       16              14
+>=20
+> So every dump with Fan Test has the other two as well,=C2=A0
+>=20
 
-Based on experience, according to the user manual and acer community, the
-battery must be charging during calibration. I have therefore added
-a check in acer_wmi_battery_set_calibration() that rejects the calibration
-request if the battery is not charging.
+Thanks a lot for the counting.
 
-Also add the Acer Nitro ANV16-71 to the health mode DMI table, so that
-the existing battery health control is enabled on it.
+FYI, my device (ThinkBook 14 G7+ ASP, PXCN27WW) only has Fan Test.
 
-$ cat /sys/class/dmi/id/{bios_version,product_name}
-V1.09
-Nitro ANV16-71
+I think we can take the advantage of fanX_enable by defining the below
+modes:
 
-1. Tested Health Mode
+   0: full speed (Fan Full Speed or Fan Test)
+   1: manual (Fan Test)
+   2: auto (default curve, Fan Method or Fan Test)
+   3: auto (custom curve, Fan Method)
 
-$ cat uevent
-POWER_SUPPLY_STATUS=Not charging
-POWER_SUPPLY_CHARGE_TYPES=Long Life
-POWER_SUPPLY_CURRENT_NOW=0
-POWER_SUPPLY_CAPACITY=80
-POWER_SUPPLY_TEMP=269
+> and 16 dumps have
+> Method + Full Speed without Fan Test.=C2=A0
+>=20
 
-2. Tested Calibration Mode
+Typo: s/16/32/
 
-$ cat uevent
-DEVTYPE=power_supply
-POWER_SUPPLY_STATUS=Not charging
-POWER_SUPPLY_CHARGE_TYPES=Long Life
-POWER_SUPPLY_CALIBRATE=0
+> The Legion Go and Go S (3 dumps)
+> only count for Full Speed, as their Fan_Get_Table works differently.
+>=20
+> > Hmm, I wonder why they are the same. Could you dump the fan tables and
+> > attach it in the reply? Perhaps each level maps to an internal PWM valu=
+e
+> > and thus maps to different RPMs on different fans
+> > [...]
+>=20
+> What I wrote was wrong, sorry. In the two-fan tables, only the Fan Test
+> ranges are equal. The speeds of the levels differ between the fans on 15
+> of the 29 dumps with such a table. So an internal PWM value is possible,
+> but the tables don't prove it.
+>=20
+> I published the tables, as you suggested. Please refer to the website
+> for them. The source of each dump is there too:
+>=20
+>   https://punnay299.github.io/lenovo-fans/
+>=20
+> I am not a web dev, but I tried my best and published the website by
+> burning some tokens :) I hope it works for everybody.
 
-$ echo 1 | sudo tee calibrate > /dev/null
-$ cat uevent
-POWER_SUPPLY_STATUS=Charging
-POWER_SUPPLY_CHARGE_TYPES=Standard
-POWER_SUPPLY_VOLTAGE_NOW=17496000
-POWER_SUPPLY_CHARGE_FULL_DESIGN=15400000
-POWER_SUPPLY_CHARGE_FULL=3214000
-POWER_SUPPLY_CAPACITY=80
-POWER_SUPPLY_TEMP=279
-POWER_SUPPLY_CALIBRATE=1
+Thanks. It helps a lot.
 
-The time scale depends on the load that occurs; in this context,
-it is one hour later.
+>=20
+> > [1]Any fan that:
+> >=20
+> > - has a valid LENOVO_FAN_TABLE_DATA instance
+> > - is controlled by Fan Method
+>=20
+> I think we should show the points for each fan that has a valid table
+> and fanX_input.=C2=A0On 4 of the 32 dumps this hides a fan that has a tab=
+le
+> but is not listed in Capability Data 00.
 
-$ cat uevent
-POWER_SUPPLY_STATUS=Full
-POWER_SUPPLY_CHARGE_TYPES=Standard
-POWER_SUPPLY_VOLTAGE_NOW=17476000
-POWER_SUPPLY_CHARGE_FULL_DESIGN=3815000
-POWER_SUPPLY_CHARGE_FULL=3277000
-POWER_SUPPLY_CAPACITY=100
-POWER_SUPPLY_TEMP=299
-POWER_SUPPLY_CALIBRATE=0
+Ack.
+
+>=20
+> > What about the other fans on the same model? If their speed drops at th=
+e
+> > same levels, we can sort levels before interpolation.
+>=20
+> They don't drop. Fan 3 of NXCN19WW is the only one in all dumps, and it
+> is one of the hidden fans. So I think we can show the speeds as they
+> are, without sorting.
+
+Ack. Still, we should validate Fan Table instances once collected by
+ignoring unordered instances with a dev_warn(). Note that validating them
+once collected implies that an invisible fanX_input channel doesn't skip
+the check, as we want to capture faulty firmware.
+
+>=20
+> > pwmX_auto_pointY_pwm: visible if fanX satisfies [1] above; read/write
+> > values are interpolated using fanX's RPM range; writing to it
+> > synchronizes other fans' channels
+>=20
+> I think this is better than the mean, and it doesn't need Fan Test, so
+> 16 dumps would have the points without pwmX. I have a question: which
+> RPM range do you mean if the fan also has pwmX? Fan 1 on my LOQ 15IRX10
+> has 1900-5400 in Fan Test Data. With the first of its three tables it
+> would read:
+>=20
+>   RPM:               0 1100 1600 1700 2100 2400 3000 3300 3600 4100
+>   (a) table range:   0   68   99  105  130  149  186  205  223  255
+>   (b) Fan Test:      0    0    0    0   14   36   80  102  123  160
+>=20
+> (a) is the lowest and highest speed in the fan's custom row of
+> LENOVO_FAN_TABLE_DATA. It doesn't need Fan Test, and in all 32 dumps
+> different speeds of a fan get different values. But the same value then
+> means another speed in pwmX, and I found no other hwmon driver that has
+> two scales.
+>=20
+> (b) is the range of pwmX, but the first four levels all read 0 here, and
+> relax_fan_constraint changes nearly every point. Fans without pwmX would
+> still need (a).
+>=20
+> I prefer (a), with a note in the documentation. Is that OK for you?
+
+Basically, fanX_min-fanX_max describes how slow/fast the fan can spin,
+and FAN_TEST_DATA is just *one of* the data sources.
+
+Given that FAN_TABLE_DATA also describes the same thing, I can think of
+(c):
+
+    fanX_min: min(FAN_TABLE_DATA, FAN_TEST_DATA)
+    fanX_max: max(FAN_TABLE_DATA, FAN_TEST_DATA)
+
+If FAN_TABLE_DATA permits a lower minimum or a higher maximum, we will
+happily permit a wider range when setting fanX_target/pwmX despite
+FAN_TEST_DATA.
+
+The auto point channels are interpolated using the new range.
+
+>=20
+> > pwmX_auto_pointY_temp: visible if fanX satisfies [1] above; writing to =
+it
+> > synchronizes other fans' channels
+>=20
+> On 30 of the 32 dumps fan 1 has two custom rows, for sensors 4 and 1.
+> The speeds are the same, but the temperatures are not. I'd use the row
+> of sensor 4 if the fan has one, and its first row otherwise.=C2=A0On 3
+> dumps fan 1 only has sensor 1 (on one of them not in every table), and
+> points 5 to 10 are 127 there. I'd show that as it is.
+>=20
+> On 11 of the 32 dumps I can see that Fan_Set_Table writes three sets of
+> speeds and temperatures to the EC. All three sets get the speeds of
+> fan 1, although fan 2 has other speeds on 3 of these dumps. On 3 others,
+> some temperatures differ from LENOVO_FAN_TABLE_DATA, like Vladyslav
+> found on LZCN45WW. I can't see what the EC does with them, so I think
+> it's best to show LENOVO_FAN_TABLE_DATA for each fan and document this.
+>=20
+> > -EBUSY is preferred when can't control of something because others are
+> > controlling it.
+>=20
+> OK, I'll return -EBUSY outside custom mode,=C2=A0and -ENODATA if the mode=
+ is
+> unknown.
+
+I am personally OK with that.
+
+Meanwhile, we seem to be on the path not to enforce the gamezone mode
+constraint on Fan Full Speed, to prevent depending on lenovo-wmi-
+gamezone. Doing the same on Fan Method also makes sense as long as:
+
+- the firmware keeps the custom fan curve once set, even after switching
+among different gamezone modes
+- some devices don't have the constraint
+
+I will be OK with whatever agreement you three reach about this.
+
+>=20
+> Please tell me if you don't agree with one of these.
+>=20
+> I can't answer these from the ACPI dumps. Does anyone know:
+>=20
+> 1. Does a fan speed set through LENOVO_OTHER_METHOD (fanX_target, pwmX)
+>    override the custom curve? Does it survive a mode change?
+
+Doesn't your device (LOQ 15IRX10, R3CN44WW) support Fan Method + Fan Test
+according to the web page? Could you test it?
+
+>=20
+> 2. What do sensors 1 and 4 in LENOVO_FAN_TABLE_DATA measure?
+
+I guess Mark and/or Derek should have some documentations about the
+sensor id.
+
+If we want to map all sensors to pwmX_auto_pointY_temp, we may take the
+advantage of pwmX_auto_channels_temp, which is a bitmap:
+
+userspace:=09echo U32_MAX >pwmX_auto_channels_temp
+=09driver:=09silently unset all unsupported bits
+
+userspace:=09cat pwmX_auto_pointY_temp
+=09driver:=09returns temperature from Fan_Get_Table()
+
+userspace:=09bits=3D$(<pwmX_auto_channels_temp)
+
+for_each_set_bit(i) {
+userspace:=09echo BIT(i) > pwmX_auto_channels_temp
+
+userspace:=09cat pwmX_auto_pointY_temp
+=09driver:=09returns temperature from Fan Table level Y
+sensor i
+}
+
+Selecting multiple but not all sensors still causes pwmX_auto_pointY_temp
+to return temperature from Fan_Get_Table().
+
+On probe, all sensors are selected.
+
+The attribute is provided only for informative purpose. It's only
+writable when fanX_enable !=3D 3. Switching to fanX_enable =3D=3D 3 implici=
+tly
+selects all sensors, but has no effect on the custom curve written to Fan
+Method otherwise (I guess this is how Fan Method works, right?)
+
+>=20
+> 3. Does a temperature of 127 mean that the point is never reached?
+
+I'd assumed it means "don't care, see other sensors" or "don't care, see
+the previous level" (if it's the only sensor associated with the fan).
+
+>=20
+> 4. Which fan does each of the three sets above drive?
+
+Several fan ids are standardized IIRC. I plan to add fanX_label channels
+in the next cycle.
+
+>=20
+> And two questions about the pwmX_auto_point* files, which are read-only
+> in my series:
+>=20
+> 1. They return -EBUSY while the firmware runs another thermal mode,
+>    because the curve isn't used then. pwmX_enable can still read 2
+>    (auto) in that case. Is that acceptable?
+>=20
+> 2. With (a) above, the auto points and pwmX of the same fan have
+>    different scales. Is that acceptable if it is documented, or should
+>    they always share one?
+
+I think my proposed design above should've answered both questions.
 
 Thanks,
-Mulky Fauzan
+Rong
 
-Signed-off-by: Mulky Fauzan <qapkyy3@gmail.com>
----
- drivers/platform/x86/Kconfig            |   2 +-
- drivers/platform/x86/acer-wmi-battery.c | 138 +++++++++++++++++++++---
- 2 files changed, 127 insertions(+), 13 deletions(-)
-
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 9ce384e0475e..5858c306bcec 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -184,7 +184,7 @@ config ACER_WMI_BATTERY
- 	depends on DMI
- 	help
- 	  This is a driver for Acer laptops with battery health control. It
--	  adds charge limit control and battery temperature reporting.
-+	  adds charge limit control, calibrating battery and temprature reporting.
- 
- 	  If you have an ACPI-WMI Battery compatible Acer laptop, say Y or M
- 	  here.
-diff --git a/drivers/platform/x86/acer-wmi-battery.c b/drivers/platform/x86/acer-wmi-battery.c
-index 431f1bdc669e..7eb94bdbd048 100644
---- a/drivers/platform/x86/acer-wmi-battery.c
-+++ b/drivers/platform/x86/acer-wmi-battery.c
-@@ -1,10 +1,11 @@
- // SPDX-License-Identifier: GPL-2.0-or-later
- /*
-- * acer-wmi-battery.c: Acer battery health control driver
-+ * acer-wmi-battery.c: Acer battery calibration and health control driver
-  *
-  * This is a driver for the WMI battery health control interface found
-  * on some Acer laptops.  This interface allows to enable/disable a
-- * battery charge limit ("health mode") and exposes the battery temperature.
-+ * battery charge limit ("health mode"), exposes the battery temperature and
-+ * battery calibration mode.
-  *
-  * Based on acer-wmi-battery https://github.com/frederik-h/acer-wmi-battery/
-  *
-@@ -44,8 +45,13 @@
- #define ACER_BATTERY_INDEX	0x1
- 
- static bool force;
-+static bool calibration_supported;
-+
- module_param_unsafe(force, bool, 0);
-+module_param(calibration_supported, bool, 0444);
-+
- MODULE_PARM_DESC(force, "Enable health mode control without checking for supported devices\n");
-+MODULE_PARM_DESC(calibration_supported, "Shows whether battery calibration is supported by the device\n");
- 
- struct get_battery_health_control_status_input {
- 	u8 battery_no;
-@@ -103,8 +109,9 @@ static int acer_wmi_battery_get_information(struct acer_wmi_battery_data *data,
- 	return 0;
- }
- 
--static int acer_wmi_battery_get_health_control_status(struct acer_wmi_battery_data *data,
--						      bool *health_mode)
-+static int
-+acer_wmi_battery_get_health_control(struct acer_wmi_battery_data *data,
-+				    struct get_battery_health_control_status_output *status)
- {
- 	/*
- 	 * Acer Care Center seems to always call the WMI method
-@@ -129,10 +136,31 @@ static int acer_wmi_battery_get_health_control_status(struct acer_wmi_battery_da
- 
- 	struct get_battery_health_control_status_output *status_output __free(kfree) = output.data;
- 
--	if (!(status_output->function_list & HEALTH_MODE))
-+	*status = *status_output;
-+
-+	return 0;
-+}
-+
-+static int
-+acer_wmi_battery_get_health_control_status(struct acer_wmi_battery_data *data,
-+					   bool *state, u8 state_mode)
-+{
-+	struct get_battery_health_control_status_output battery;
-+	int ret;
-+
-+	ret = acer_wmi_battery_get_health_control(data, &battery);
-+	if (ret)
-+		return ret;
-+
-+	/* A mode that is not listed as supported is simply reported as off.
-+	 * Since, HEALTH_MODE and CALIBRATION_MODE are alwyas 1 and 2, respectively.
-+	 * So they can be used both as bit masks and as indices.
-+	 */
-+	if (state_mode != HEALTH_MODE && state_mode != CALIBRATION_MODE)
- 		return -EINVAL;
- 
--	*health_mode = status_output->function_status[0] > 0;
-+	*state = (battery.function_list & state_mode) &&
-+		battery.function_status[state_mode - 1] > 0;
- 
- 	return 0;
- }
-@@ -156,12 +184,46 @@ static int acer_wmi_battery_set_health_control(struct acer_wmi_battery_data *dat
- 		return ret;
- 
- 	struct set_battery_health_control_output *status_output __free(kfree) = output.data;
-+
- 	if (le16_to_cpu(status_output->ret) != 0)
- 		return -EIO;
- 
- 	return 0;
- }
- 
-+static int acer_wmi_battery_set_calibration(struct power_supply *psy,
-+					    struct acer_wmi_battery_data *data,
-+					    bool enable)
-+{
-+	int ret;
-+
-+	if (enable) {
-+		union power_supply_propval status;
-+
-+		/* _direct: the set path already hold psy->extensions_sem */
-+		ret = power_supply_get_property_direct(psy, POWER_SUPPLY_PROP_STATUS,
-+						       &status);
-+
-+		if (ret)
-+			return ret;
-+
-+		if (status.intval == POWER_SUPPLY_STATUS_DISCHARGING)
-+			return -EBUSY;
-+
-+		ret = acer_wmi_battery_set_health_control(data, HEALTH_MODE, false);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = acer_wmi_battery_set_health_control(data, CALIBRATION_MODE, enable);
-+	if (ret)
-+		return ret;
-+
-+	power_supply_changed(psy);
-+
-+	return 0;
-+}
-+
- static int acer_battery_ext_property_get(struct power_supply *psy,
- 					 const struct power_supply_ext *ext,
- 					 void *ext_data,
-@@ -169,18 +231,19 @@ static int acer_battery_ext_property_get(struct power_supply *psy,
- 					 union power_supply_propval *val)
- {
- 	struct acer_wmi_battery_data *data = ext_data;
--	bool health_mode;
-+	bool state_condition;
- 	u32 value;
- 	int ret;
- 
- 	switch (psp) {
- 	case POWER_SUPPLY_PROP_CHARGE_TYPES:
--		ret = acer_wmi_battery_get_health_control_status(data, &health_mode);
-+		ret = acer_wmi_battery_get_health_control_status(data, &state_condition,
-+								 HEALTH_MODE);
- 		if (ret)
- 			return ret;
- 
--		val->intval = health_mode ? POWER_SUPPLY_CHARGE_TYPE_LONGLIFE
--					  : POWER_SUPPLY_CHARGE_TYPE_STANDARD;
-+		val->intval = state_condition ? POWER_SUPPLY_CHARGE_TYPE_LONGLIFE
-+						: POWER_SUPPLY_CHARGE_TYPE_STANDARD;
- 		break;
- 	case POWER_SUPPLY_PROP_TEMP:
- 		ret = acer_wmi_battery_get_information(data, 0x8, ACER_BATTERY_INDEX, &value);
-@@ -192,6 +255,14 @@ static int acer_battery_ext_property_get(struct power_supply *psy,
- 
- 		val->intval = value + ABSOLUTE_ZERO_MILLICELSIUS / MILLIDEGREE_PER_DECIDEGREE;
- 		break;
-+	case POWER_SUPPLY_PROP_CALIBRATE:
-+		ret = acer_wmi_battery_get_health_control_status(data, &state_condition,
-+								 CALIBRATION_MODE);
-+		if (ret)
-+			return ret;
-+
-+		val->intval = state_condition;
-+		break;
- 	default:
- 		return -EINVAL;
- 	}
-@@ -211,6 +282,9 @@ static int acer_battery_ext_property_set(struct power_supply *psy,
- 	case POWER_SUPPLY_PROP_CHARGE_TYPES:
- 		return acer_wmi_battery_set_health_control(data, HEALTH_MODE,
- 				val->intval == POWER_SUPPLY_CHARGE_TYPE_LONGLIFE);
-+	case POWER_SUPPLY_PROP_CALIBRATE:
-+		return acer_wmi_battery_set_calibration(psy, data,
-+				val->intval != 0);
- 	default:
- 		return -EINVAL;
- 	}
-@@ -222,6 +296,8 @@ static int acer_battery_ext_property_is_writeable(struct power_supply *psy,
- 						  enum power_supply_property psp)
- {
- 	switch (psp) {
-+	case POWER_SUPPLY_PROP_CALIBRATE:
-+		return true;
- 	case POWER_SUPPLY_PROP_CHARGE_TYPES:
- 		return true;
- 	default:
-@@ -238,6 +314,12 @@ static const enum power_supply_property acer_battery_properties_v2[] = {
- 	POWER_SUPPLY_PROP_CHARGE_TYPES,
- };
- 
-+static const enum power_supply_property acer_battery_properties_v3[] = {
-+	POWER_SUPPLY_PROP_TEMP,
-+	POWER_SUPPLY_PROP_CHARGE_TYPES,
-+	POWER_SUPPLY_PROP_CALIBRATE,
-+};
-+
- static const struct power_supply_ext acer_wmi_battery_extension_v1 = {
- 	.name			= DRIVER_NAME,
- 	.properties		= acer_battery_properties_v1,
-@@ -256,6 +338,17 @@ static const struct power_supply_ext acer_wmi_battery_extension_v2 = {
- 	.property_is_writeable	= acer_battery_ext_property_is_writeable,
- };
- 
-+static const struct power_supply_ext acer_wmi_battery_extension_v3 = {
-+	.name			= DRIVER_NAME,
-+	.properties		= acer_battery_properties_v3,
-+	.num_properties		= ARRAY_SIZE(acer_battery_properties_v3),
-+	.charge_types		= BIT(POWER_SUPPLY_CHARGE_TYPE_STANDARD) |
-+				  BIT(POWER_SUPPLY_CHARGE_TYPE_LONGLIFE),
-+	.get_property		= acer_battery_ext_property_get,
-+	.set_property		= acer_battery_ext_property_set,
-+	.property_is_writeable	= acer_battery_ext_property_is_writeable,
-+};
-+
- static int acer_battery_add(struct power_supply *battery, struct acpi_battery_hook *hook)
- {
- 	struct acer_wmi_battery_data *data = container_of(hook, struct acer_wmi_battery_data, hook);
-@@ -276,6 +369,8 @@ static int acer_battery_remove(struct power_supply *battery, struct acpi_battery
- static int acer_wmi_battery_probe(struct wmi_device *wdev, const void *context)
- {
- 	struct acer_wmi_battery_data *data;
-+	struct get_battery_health_control_status_output status;
-+	int ret;
- 
- 	data = devm_kzalloc_obj(&wdev->dev, *data);
- 	if (!data)
-@@ -283,8 +378,21 @@ static int acer_wmi_battery_probe(struct wmi_device *wdev, const void *context)
- 
- 	dev_set_drvdata(&wdev->dev, data);
- 	data->wdev = wdev;
--	data->battery_ext = health_mode ? &acer_wmi_battery_extension_v2
--					: &acer_wmi_battery_extension_v1;
-+
-+	ret = acer_wmi_battery_get_health_control(data, &status);
-+
-+	if (ret < 0)
-+		return -EINVAL;
-+
-+	if (!ret && (status.function_list & CALIBRATION_MODE))
-+		calibration_supported = true;
-+
-+	if (health_mode && calibration_supported)
-+		data->battery_ext = &acer_wmi_battery_extension_v3;
-+	else
-+		data->battery_ext = health_mode ? &acer_wmi_battery_extension_v2
-+						: &acer_wmi_battery_extension_v1;
-+
- 	data->hook.name = "Acer Battery Extension";
- 	data->hook.add_battery = acer_battery_add;
- 	data->hook.remove_battery = acer_battery_remove;
-@@ -357,6 +465,12 @@ static const struct dmi_system_id acer_wmi_battery_health_mode_table[] __initcon
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro ANV15-51"),
- 		},
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro ANV16-71"),
-+		},
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
--- 
-2.56.1
-
+>=20
+> Thanks,
+> Punnay
