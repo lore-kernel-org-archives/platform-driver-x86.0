@@ -1,78 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.98.171.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797949525;
-	b=qLzQpL3CPLii17oFrEnMFYjFXyufMB9Njwo6gTAA7X/ULp/LRbglD69+C001dm5EIn4Y
-	 1wx/O0Fk/dfxtPyJTR26yJ6u+qO2/F6t2sJ8m8CveIvb+VxHbWPzyuNhZbK5qO4oiOpSV
-	 L+d2vLn5lJgrtXqrMnclzE8AsMUAnhnt1coOTI8mbM/j1aJ821CJnwvcGVno81OvP2iiZ
-	 fA2fUV0tRUkwJSTJSRFBniliLLAtlIaBlvBzAy8dudWIpJGPQPU5ZbsqT2mkuWIp+lkAF
-	 pG2V3HNnKI2HC1Aq2cZXMvA4wEuCxUqfa+yrTDBJTW/8D2QvMAycyWG/lihpiwh4kWQ==
+	t=1797950465;
+	b=TFaDLARGcJSA/A5/qiU8ooK5xTwQxsTkaOK/CB8irczECiAjE/R2Q15O/sNhlO0iunv1
+	 6fcOECLMWBdZLjPiBg+JKEhRrNCq0cwKxKxn8GVbV9JEAztfY5ewPns6eFp+EWbYoHRjT
+	 BV8i93icivDz4mnwTLIcsKZ68D58a1d+vThyxifvkYllJTM+WCJICxOuKHUhmIxpxM1lb
+	 0X2Bf7FxdvrAQwG+nImT7in4NxvzrgB3mvI7GqQnE20McGZzsW7Eez8rEzL9DAS4et2qu
+	 9ssOS8ETLVRK9bo90vJzW0KrhkeGDi/bJoeqev4P/pMxvvV2R0t1v5BREyEJdXiraCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797949525;
-	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
-	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
-	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
-	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
-	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
-	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-Bugzilla-URL:Auto-Submitted:MIME-Version;
-	bh=dx0pBP4gIAQ4GfvnQT3fO97yl3AUTtzV/fMSBjJPddg=;
-	b=WmeNA+TEuV7MONge6+JIZuQ7GN2YL0NY1NSUcDHOyu1FyxHM9bubjl2pbG9tfE4O/Dea
-	 TNJ8UvrJrwrd2Z5mOC+TYIw81ZjBMry2gVBOaNJEwcMLIQbrlyOWJeJPmk2dVJKn9/arQ
-	 AkxVea6r/JIyrwQsCRVSLBXJ/gJHCWt3CcAlCtsdgU/bUODndDklTM3JfVtzSmX1g035x
-	 xb6kcJewE8M1lLV+tjknGkJi3ZbLgQWlbkDqvY9C96MEvrrtgujcSxgKaYz/HaxSKiqvc
-	 NplXJCH+Sjcdb2ZjUL9VlrXvdAXc+yNU3kZYyvp+ugibgR3FZ1I6IMo9SJmr0xJI7Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950465;
+	h=DMARC-Filter:X-Spam-Status:X-DinaScanner-From:
+	 X-DinaScanner-SpamCheck:X-DinaScanner:X-DinaScanner-ID:
+	 X-DinaScanner-Information:Received:DKIM-Signature:Message-ID:From:
+	 Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:To:
+	 Cc;
+	bh=6VhW+wOt1nL0jJlyw9Wel3hV6xavYXWk4ernBfa91Rw=;
+	b=vjD5vMhtALXGTe77/gwtdjvL1NAGqTsC8doG9J82zzkNotq/GklLyJYkVVqjL7BScTpr
+	 zGLzUl04HQZEzIh3onoZ4NYHGRFWl6FKjSDuFwSsXGHgOr8RO65dPUZEvy2f+WoZk1Cy3
+	 haZ9mEbtmTzqS9VDzxkIJfXCgUCXPR4oV30sLp6ew0r9WE7U2Ll0pgDXcc+zVkvDEjgx0
+	 JwYxlHhuJ0yeLbZYxUJ0uR9rb5vdAjI/JYbW4BaF3XN84d+MPuz4kq08+7VN0IPmUSL5h
+	 2EuQ+J3VqgBJg6WsDQWC70a+uHhAYqrioASvVH0N6bna5PFKcd/sZe15RTKQzkcG/xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYceKqJh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=capes.es;
+	spf=pass smtp.mailfrom=capes.es;
+	dkim=pass header.d=capes.es header.i=@capes.es header.a=rsa-sha256 header.s=default header.b=pksaUrwk;
+	arc=none smtp.remote-ip=82.98.171.34
+Received: from hl1180.dinaserver.com (hl1180.dinaserver.com [82.98.171.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995F2606A31A
-	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 14:25:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988D7606A31A;
+	Tue, 22 Dec 2026 14:41:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 988D7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=capes.es
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=capes.es
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYceKqJh
-Received: by smtp.kernel.org (Postfix) with ESMTPS id 353F71F000DD
-	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 14:25:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797949525;
-	bh=dx0pBP4gIAQ4GfvnQT3fO97yl3AUTtzV/fMSBjJPddg=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=GYceKqJha5Evtj4HSxHF0cLkGWOuVYYELpTaUiI8IMFc2KCns9RXhqP8EBuQ2RSLg
-	 Jv88ToEYLrtPW3rRoKAHaXZlzAQwzWVLgo+Vq/MyGV26m+096gn02uXufjksk5mwmH
-	 boT5eZrTuRbS7ECThmP9oEO80jFPs23XytTpDkNXC6s3Qd1odbKctC1Rzd8WJKGyQj
-	 lSnkDwU0YhVTggnYuFDl54Xof7R0sNOYeJ/rX0cS377PI/R2/kFpzKq3867YldnOGn
-	 P6NpZ9NCSpb6YdK3ilT5gAXA0kLNQo1jc4WuKiazN224UevFng8dmv20ZgbNPEsjwT
-	 WpFV0VJ2jajHw==
-Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id 2FC7824006A3; Tue, 22 Dec 2026 14:25:25 +0000 (UTC)
-From: bugzilla-daemon@kernel.org
-To: platform-driver-x86@vger.kernel.org
-Subject: [Bug 222161] platform/x86: lg-laptop: Double input of super key
-Date: Tue, 22 Dec 2026 14:25:24 +0000
-X-Bugzilla-Reason: None
-X-Bugzilla-Type: changed
-X-Bugzilla-Watch-Reason: AssignedTo drivers_platform_x86@kernel-bugs.osdl.org
-X-Bugzilla-Product: Drivers
-X-Bugzilla-Component: Platform_x86
-X-Bugzilla-Version: 2.5
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: W_Armin@gmx.de
-X-Bugzilla-Status: NEW
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: P3
-X-Bugzilla-Assigned-To: drivers_platform_x86@kernel-bugs.osdl.org
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: 
-Message-ID: <bug-222161-215701-vuxqrcwdLQ@https.bugzilla.kernel.org/>
-In-Reply-To: <bug-222161-215701@https.bugzilla.kernel.org/>
-References: <bug-222161-215701@https.bugzilla.kernel.org/>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Bugzilla-URL: https://bugzilla.kernel.org/
-Auto-Submitted: auto-generated
+	dkim=pass (1024-bit key, unprotected) header.d=capes.es header.i=@capes.es header.a=rsa-sha256 header.s=default header.b=pksaUrwk
+X-DinaScanner-From: francisco@capes.es
+X-DinaScanner-SpamCheck: 
+X-DinaScanner: Libre de Virus
+X-DinaScanner-ID: 07DF84644EE4.A81E6
+X-DinaScanner-Information: DinaScanner. Filtro anti-Spam y anti-Virus
+Received: from [127.0.0.1] (unknown [205.147.16.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
+	(No client certificate requested)
+	(Authenticated sender: francisco@capes.es)
+	by hl1180.dinaserver.com (Postfix) with ESMTPSA id 07DF84644EE4;
+	Tue, 22 Dec 2026 15:40:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=capes.es; s=default;
+	t=1797950455; bh=/XHfJsKMwuwzeFUHP6/Kp/iQtIkaGjTLK4hrx8bCAn4=;
+	h=From:Date:Subject:To:Cc;
+	b=pksaUrwkDOugLX/LLf/yYQ1mp1B4F3lneNnenlxgEo55yuQOfgMTBp1FhwS1JjQX5
+	 QlIQtX59AQ1hRR0Dxc6WPLR1abyxlJl1jv2A6lQMvEZ3zER09B13CapZ4HfoGWQ3jI
+	 +qePvKmdzMgXCvA1bZ9/eJv5ZRbC8MBSoJGjwE/w=
+Message-ID: <b9f0f494ae511c826e29d1c4f65dde49d2b4dc07.1797950454.git.francisco@capes.es>
+From: =?UTF-8?q?Francisco=20J=2E=20Camacho=20P=C3=A9rez=20de=20Sevilla?=
+ <francisco@capes.es>
+Date: Tue, 22 Dec 2026 15:40:53 +0100
+Subject: [PATCH] platform/x86: hp-wmi: Add charge_behaviour quirk for Pavilion
+ x360 14-dw1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -82,17 +68,71 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+To: hansg@kernel.org,
+    ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org,
+    linux-kernel@vger.kernel.org
 
-https://bugzilla.kernel.org/show_bug.cgi?id=3D222161
+The HP Pavilion x360 Convertible 14-dw1xxx (board 87F4) implements the
+same battery charge mode interface (GBCO/SBCO, WMI command 0x2b) as the
+Spectre x360 boards supported since commit 929433336e0a ("platform/x86:
+hp-wmi: add charge_behaviour support for Spectre 8C15/8C17"). The SBCO
+method in its DSDT handles the three values the driver writes: 0x00 for
+auto, 0x02 for force-discharge and 0x05 for inhibit-charge.
 
---- Comment #24 from Armin Wolf (W_Armin@gmx.de) ---
-AFAIK the pull request with the fix still has not reached the mainline kern=
-el,
-but i thing this will happen in the comming weeks.
+Add the board to hp_wmi_charge_control_quirks.
 
-Until then i suggest that you either unload the driver if this works for yo=
-u.
+Tested on the Pavilion x360 14-dw1xxx (BIOS F.56) with AC connected, by
+the change in the battery's energy_now:
+- auto:            +1652 mWh in 3 min, status Charging
+- inhibit-charge:     +0 mWh in 6 min, status Not charging
+- auto:            +1513 mWh in 3 min, status Charging
+- force-discharge:  -993 mWh in 4 min, status Discharging
+- auto:             +670 mWh in 2 min, status Charging
 
---=20
-You are receiving this mail because:
-You are watching the assignee of the bug.=
+This patch was prepared with an AI coding assistant (Claude Opus 5.6, by
+Anthropic). It read the disassembled DSDT, wrote the change, the test
+script and this description, and ran the test on my laptop at my request.
+I reviewed the change and the test results.
+
+Signed-off-by: Francisco J. Camacho Pérez de Sevilla <francisco@capes.es>
+---
+
+Notes:
+    Tested with the mainline hp-wmi.c plus this entry, built out of tree for a
+    7.3.6 distribution kernel (devm_kzalloc_obj() mapped to devm_kzalloc()).
+    The patch is against pdx86 for-next, which I have not booted. Whether
+    inhibit-charge persists across a reboot on this board was not tested.
+    
+    It touches the same table as the "Add charge_behaviour quirk for OmniBook
+    Ultra 14" patch posted on 2026-11-12, so whichever is applied second needs
+    a trivial rebase.
+
+ drivers/platform/x86/hp/hp-wmi.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index d4b840bf8..cae700fdc 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -715,6 +715,13 @@ static const struct dmi_system_id hp_wmi_charge_control_quirks[] __initconst = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "8E3B"),
+ 		},
+ 	},
++	{
++		/* HP Pavilion x360 14-dw1xxx */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "87F4"),
++		},
++	},
+ 	{}
+ };
+ #endif
+
+base-commit: eab8db4c8fd6cf14372469c2103d80e13bb2327b
+-- 
+2.56.1
+
