@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797958329;
-	b=dGoH5ySjiHOHHJlwy2Cl74BRa/IrDo3Qkw4MxtBULblCH8Hegaw4rOIVoWzylGWTQxL0
-	 t9BkeaJnz2FYSsgHA33u6R6CoL7+JReNf5Kbn8lMbJ+Oxmv3NmWFJIN4WI9yKe+kx5hc0
-	 Lq5XfIal5vAbJU4pOs0gKCyutCPmYCO9/nENiDGhnYjUwG66lp94NzrzTO3oEJEsPTcKX
-	 GUi7K4qoE8jQ1tAgpvUnp57BCXwQz/S0XpHiFZbd35MPEC5vCkeL3Vy0MMD4e072utwJt
-	 wGRkNKVSTRObEX8SMd1PMayQ2YF0eUXz77qCKKodGY1t8Qmy/KOVthHEWr/NMXVGnSw==
+	t=1797958333;
+	b=FnMac+aSNOkL38GFAj7UsLWCJsvojv7VEcWnat50pbM4yHCeQz/q+p1FAm2t6CKbZ+vy
+	 MBARyPAS0hV7M5julihEQjsSVG8OEQJgv08KX+rl/onm6CNUDHlVP/4mQ5iBjf3gpaUyc
+	 RR09oq38uLOCzW3vd70kGO452RVUOkNt8A8UTB2l9V/QJpUXH2BqbRJkGVeNoUINmin1i
+	 1FmtMMVun2nRwRmqi4aQlv++NgaQzQTqL8YPzJ+uGQKIYzUuBL29SScn3EKW/G91pIQhz
+	 X9vw3Wyn5G1BZJET6U4aLSxo+qhZtKIzCPficL9F52Bz3xP8C3CFt/dRqZdfSDlvARg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797958329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958333;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UpiYj2d9kj6HoyRq0ppOTgRW5YC5FQmzxDrYJ9WDcO0=;
-	b=WiyRcSTR2ij1AZGW1t0aXYhBXR4JbMXVSkdaIdtjVcap3z+iOuR6KN9w+uIlZAbVHIZP
-	 Bi3Ty5s6Okq6p+DqGFmPR7WxCHGJqEcr3x0+j9ksIgck4ZgmtPMsTvaotIo1GIkyp4vrN
-	 x5Eikp0nHq/K5JSUiUZPpVhAr5k1aAZP/RjCn8ZAPM/FZaYq1nNAGZl1S6jrkGgQUnR5k
-	 rQ/6fbU4OkBVLswQgPqoeLmaR6ALN1dwCuv4eSUCaG1VZbXEGiz+K8DBfrpCovwTZQnhj
-	 c+5XuftlCJXK2jxPRgeFTiUox7c6SeoyOGZ/IpmJ2WPhY+foPAv6SocOOhFO/yiMU1g==
+	bh=08N/wQL15zu4Fyc0NLdXeQZ2lgFCA/5NZqPt2iwGZAE=;
+	b=fQedHvlBkJ329NhCoEtifEOXz1FhVNChtioPGPp+wnA4AwYsbagicyMcESFxFNmbY9tV
+	 Mj8uc9KxZWBCrasAcaalOa69RLKbVkuxjlRkMVeO5nv011+4+gggwwddOVe8qtv1xZLYi
+	 niof5q/LsEVbPn5IVIaRulr4kmm1sLa1bTadfGMnuWINZcd9WPm++SVFVFVrCCtutBks/
+	 avvMauai3/QQY8VIcA8YntB1jtslfAjnrAREDPHL9Pm0LNBKdKUIwy7F3SHjhoRoFOyXA
+	 KKKUpq9nho2jRnAl4dCuIVo7a0d5EPZmVYSxsIdB+AE3IRn1/XpjDYUX8QA+4sQdcfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yo5tVmAN;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FLeGMfKL;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B12EA606A336
-	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 16:52:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B12EA606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D282606A31A
+	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 16:52:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D282606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yo5tVmAN
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cc758830601so690885a12.2
-        for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 08:52:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FLeGMfKL
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce44d36f097so228193a12.0
+        for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 08:52:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797958328; x=1798563128; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797958332; x=1798563132; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UpiYj2d9kj6HoyRq0ppOTgRW5YC5FQmzxDrYJ9WDcO0=;
-        b=Yo5tVmANn/R4rjAgU++ZWfni2T8Y6o3e5l8ujEEUUSOvhkksfNDrSWf8rEVb/rXAVV
-         PIw7Om6kS3THBBmk1It/cwUZG9PwD8lDSJ/+IL3mFjtrjEsV+4+bw2GIB8V+kIuRTWf6
-         qdsFeqN7oTTzT3i3Ds3SwDDRiMpY8cu6bJtVbAUI1DyuScSg5tNNiQlo6wpQv7cFNGJS
-         l/VOneGUhcY2Rox3LcVzkhS/NWQ8p33uh1iFUrKG5EPLkfM3RYBtP/GH2c8URZEBgOUp
-         UHElNJ/eFOsYsgSsiDrffTDKFMtc1VHF3XiQO5+ldRYj1C8I4CBDcjuJEA3PQian2ksS
-         KBSg==
+        bh=08N/wQL15zu4Fyc0NLdXeQZ2lgFCA/5NZqPt2iwGZAE=;
+        b=FLeGMfKLufmFUOpwQ0AquEgaOF6NGS+llnbsWLEG0S4KfL5ivEe8AZ1OIDYOrHtyjn
+         IpjQUPAmL4tNd/yySL+9j/kxaZES5L6wD/EB7XnQ99VmN7CSZBu5aG7f4Hzd3T0JRq27
+         1OUGjxD1RUYFCrHbXjLS+PdaCTVFCkcQM1u2Aiez0M5FXL/1PtPW8rxNyVWLAMtisqZH
+         QMtaz+Ydkh1uWjD7T6zz7nNCT2Qczz+c/2beBYAc61jlVQIAD88aNqw8WuetbyOnmDAU
+         DFPZgb9+P4HLtRlhqOv5qbI3BQ6l/UfYcZRyOgnteU7/U1eHEZL/HiBPk2vcBLRPVTr6
+         4rrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797958328; x=1798563128;
+        d=1e100.net; s=20260707; t=1797958332; x=1798563132;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UpiYj2d9kj6HoyRq0ppOTgRW5YC5FQmzxDrYJ9WDcO0=;
-        b=PojJLJ/7yOX9TUUOjxboC1DLE3YB3xsvd2EbqL8ROXAC7JKypd5TDflJ0S6gqNDeIo
-         7eSwRcI2oYbVFbOsjA904aO0SM8RmF3I3cyxqGXD1AqnmdiQE8lV48XSna/LVGGqUeZK
-         9ZinIXtz1MExeM5QyTBotZrOC0DR846pH6oJEzUrJEfGS2eNkzvHpmnyuZLdi6ZOZpeC
-         4Vuj613qojGVktp4l41cHU0tTVuTRmG2fpbJSZpXVOxiCmXCFaJr71eNkpPBHZ/A3XMG
-         UQkMbYbAEqeL2fP9s6j3d36KgVEHc6j8djcGmZCF5Nc0pDu6IS76HVKvlXz3267y2xDJ
-         Oj9g==
-X-Forwarded-Encrypted: i=1; AL+hErFCF3rQhE/mZVW2u+7fPImExz5ix135/XC7rlMs2cn4H+DLl0ppY65nwgnGl4uiA2sH1bt9VUUDE0zZmT3jgRo5Z3hP@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVdNzEEXsDDQSjx6tecahB47+626/ZLQEne/l2BLGNmFZGNqWE
-	ViE+wWPsYdHifq+AbMF7CXQvK1/RNKROuJPp0hSk4IjZvqT2xDu/7APK
-X-Gm-Gg: AZFdTZdqZ9gp4FxUQJFeP+cpRUQQqsc5Jj08PTvxNkLf2fr1Y7VifuBlbX/SBHbGLsq
-	emkBVuH1Ce3k8nMghdv0T3zn0EoXpNDm703IlZBT//WD1oVtGGuUR0yZcFLXLLNVFOr7X+xvMhU
-	ZdnrZ6Fq/c5R+PruogxecNZasShSV3cgQegaBkBfoUTCb4UkhHSJTvXhOjrJ1+hjWonhQ9WFKLm
-	r01sBne2mzuSmQ01YFwtAz/SgA2rCSset4ZmeT+eyasok4FBffsUb5QC4A72p7y1XJGAe+DwwDf
-	TvnHQLqZERMeyY/jjemuOOeq4pPHTuKBKP3AgHB24THJqk3Tf0tFIONOY4d/t3tRo2YOQLg9Q4y
-	vBWC8FSK7H2jyMmLtbz06cIhPC4Ytc5y9Qx9zUHb7AmLdCTZ7QKnzy81YCDtK67faFuVrjO17iN
-	CQ4Ycg6j1dc1if7TwqtDWSQwi7EekA1xsaq0+KToGeC+Gegoo9+N9zcHrXEG0AA0gaxK1YaNe4z
-	PeBiHn6l6Q9gp2b2QfS9tKSyDH/jJnHhNUXmjzAASn3RnY1vl5az3RrDSOs+64UtazawzTAi/tf
-	BgUWEU5BP0y4yRTELJp3TcW4rNkHjrM0IE0fdsQvHTb3TBozLiutMJWBFBbWDlGxVHeQgwGON2W
-	K/dvCG7aV6Kpb0RtR
-X-Received: by 2002:a05:6372:45b0:b0:400:d0ef:1d3a with SMTP id adf61e73a8af0-430dd41b7a7mr2916386637.32.1797958328049;
-        Tue, 22 Dec 2026 08:52:08 -0800 (PST)
+        bh=08N/wQL15zu4Fyc0NLdXeQZ2lgFCA/5NZqPt2iwGZAE=;
+        b=lmvUYegBo6pUOPZSh2e9kOqzIKWPCOzsjISzAsMgGYSQ/yQdq8DtMs1E6eTGb7REY+
+         2beQTeH0Okzrz3YXLU+S/s7c1s00kwoivYGMZyaMoKMF/KFmlPnF9jCus9I6zvETb7b/
+         jmgv64zbZn0jfVG4RVE+e8cl+GequBj453QiPgemgpLVJqlZAYIB1Tt+Wqv3kzE2/b37
+         1lpz/N4+s8YmpvMecQ4PA7GyCbfX7NqH2/NSXuFWiFIUF7H3QE3L12YgdtGJKI3DZxcF
+         iYO+jHVRa6sbRuIPTOKNcccynToZL8QHOHaahzvcP280dpiWYZ/uqa3JjGOpXjblBX2q
+         xxag==
+X-Forwarded-Encrypted: i=1; AL+hErG3ju8qCzj2VF/IldRdciGYl5EhohzpE3odkGZISPq6xkx27u55RcNUq1LABoGC+Kpydt4TfQy4ElmN26EcJXYhvVPp@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6IdBhRvtTD+4vH7VsQ9R+Rr3gvfEZOip4xMRwTvxK1FTbs18A
+	QtJZIT6EjVadSSgZh/HPcuqI2ngWn0uhGnGdJJhmoKH7KUul4zJv8Xft
+X-Gm-Gg: AZFdTZf5k0WWq1rs/SrMBIPEAkakrBt2cuVlJ0AGRRBZCduVezPBowHV7TkVhXo7CoN
+	uxVBd557kkudJh46LEzD9h48zAL5+nq3tYy69HYuXl1JCphPiBntiujGTgVIn9+lrHrina3aKDO
+	bgP5CPDs67xlp9C+mPKV4MKdom1au49V0cHj0PQkaz4zwpLnL3JzBmGTWryZIJ/3Vo4KAJhI/NW
+	64aCke2B/ShQ/V+K/tKM+0uHcS+1Ku0nfy7jbnt62DjvEuChI5JSrRo9ic1Z08oyu91ENPAmK9s
+	g7ovRshXUz0KG+9joV+bK3cU0aE/65UYsaZS7sIUC6x4AVXPhxcOQ9mPCnxpNs9HntA+NtF4zFt
+	Q9sSmv1sst3Yw+9g7auhu/Rkhk1KneB6mFgWhdVr3NMP8S2x/RYDCgk+pwQyrCtdD0ynVTaPC0p
+	PWmr/0m5eHJtQgB5CZQsbV4wWdsTtqVnzEM5/WGkRVZd+pZ1pNuhJNcBH8XrP9qJj6iyOhq6u4P
+	g3DmC2x6M3XOHLGpq0ZLUgwP51uLLQjos0OMU2SyotJDF6oXznqPAl/bShr4r7x7ku/8rizQ2jK
+	eXSGiodypnJXYo6s7076auhW1LiC9xlHtVnwBt9JGn9kFlLVPUlHsEMKjVMhsqCTfOPOypK3yIf
+	iiENyPBvvw1Y3Ym/5
+X-Received: by 2002:a05:6a21:4903:b0:423:810d:dbf9 with SMTP id adf61e73a8af0-4306cd69353mr3014795637.41.1797958332463;
+        Tue, 22 Dec 2026 08:52:12 -0800 (PST)
 Received: from localhost ([2401:4900:1c2a:7122:b8eb:5770:4481:42a7])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce43c716caasm3720861a12.16.2026.12.22.08.52.04
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce43c716caasm3720861a12.16.2026.12.22.08.52.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:52:07 -0800 (PST)
+        Tue, 22 Dec 2026 08:52:12 -0800 (PST)
 From: Punnay Sharma <punnaysharma805@gmail.com>
 To: hansg@kernel.org,
 	ilpo.jarvinen@linux.intel.com,
@@ -90,9 +90,9 @@ Cc: zhenwenliang@google.com,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/4] platform/x86: hp-bioscfg: Fix races on auth token and password
-Date: Tue, 22 Dec 2026 22:20:38 +0530
-Message-ID: <20261222165040.276740-3-punnaysharma805@gmail.com>
+Subject: [PATCH 3/4] platform/x86: hp-bioscfg: Fix auth token leak
+Date: Tue, 22 Dec 2026 22:20:39 +0530
+Message-ID: <20261222165040.276740-4-punnaysharma805@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222165040.276740-1-punnaysharma805@gmail.com>
 References: <20261222165040.276740-1-punnaysharma805@gmail.com>
@@ -107,103 +107,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hp_set_attribute() uses the token or the password under bioscfg_drv.mutex,
-but the code that changes them does not take it. So one write can free the
-token while another one is still using it. The password can also get
-longer after its length was read, and then it overflows the buffer.
+auth_token_store() saves the new token but never frees the old one, so
+writing auth_token twice leaks the first copy. If the allocation fails,
+the old token is lost too.
 
-Take the mutex there too. Module unload no longer holds it while it waits
-for writes, so rmmod does not hang.
+Free the old token before saving the new one. On unload, free the token
+after the sysfs files are removed, so a late write cannot leak it or free
+it twice.
 
-One rare hang is left. If creating a sysfs file fails during module load,
-the driver waits for running writes with the mutex held. Writes to
-current_value can already hang this way, and now password writes can too.
-
-Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
 Fixes: b2715aa2e135 ("platform/x86: hp-bioscfg: spmobj-attributes")
 Cc: stable@vger.kernel.org
 Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
 ---
- .../x86/hp/hp-bioscfg/passwdobj-attributes.c    |  6 ++++++
- .../x86/hp/hp-bioscfg/spmobj-attributes.c       | 17 ++++++-----------
- 2 files changed, 12 insertions(+), 11 deletions(-)
+ .../x86/hp/hp-bioscfg/spmobj-attributes.c     | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-index 42fc1a8246cd..02c1f7bc9d5e 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-@@ -6,6 +6,8 @@
-  * Copyright (c) 2022 HP Development Company, L.P.
-  */
- 
-+#include <linux/cleanup.h>
-+#include <linux/mutex.h>
- #include "bioscfg.h"
- 
- GET_INSTANCE_ID(password);
-@@ -37,6 +39,8 @@ int hp_clear_all_credentials(void)
- 	int count = bioscfg_drv.password_instances_count;
- 	int instance;
- 
-+	guard(mutex)(&bioscfg_drv.mutex);
-+
- 	/* clear all passwords */
- 	for (instance = 0; instance < count; instance++)
- 		clear_passwords(instance);
-@@ -108,6 +112,8 @@ static int store_password_instance(struct kobject *kobj, const char *buf,
- 	if (ret)
- 		return ret;
- 
-+	guard(mutex)(&bioscfg_drv.mutex);
-+
- 	if (is_current)
- 		strscpy(bioscfg_drv.password_data[id].current_password, buf_cp);
- 	else
 diff --git a/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c
-index 721185714ecb..80cca4eb3b4e 100644
+index 80cca4eb3b4e..09d92369a056 100644
 --- a/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c
 +++ b/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c
-@@ -7,6 +7,8 @@
-  */
- 
+@@ -9,6 +9,7 @@
  #include <linux/array_size.h>
-+#include <linux/cleanup.h>
-+#include <linux/mutex.h>
+ #include <linux/cleanup.h>
+ #include <linux/mutex.h>
++#include <linux/slab.h>
  #include "bioscfg.h"
  
  static const char * const spm_state_types[] = {
-@@ -306,27 +308,20 @@ static ssize_t auth_token_store(struct kobject *kobj,
+@@ -308,19 +309,22 @@ static ssize_t auth_token_store(struct kobject *kobj,
  				struct kobj_attribute *attr,
  				const char *buf, size_t count)
  {
--	int ret = 0;
++	char *auth_token;
  	int length;
  
  	length = count;
  	if (buf[length - 1] == '\n')
  		length--;
  
-+	guard(mutex)(&bioscfg_drv.mutex);
-+
- 	/* allocate space and copy current auth token */
- 	bioscfg_drv.spm_data.auth_token = kstrndup(buf, length, GFP_KERNEL);
--	if (!bioscfg_drv.spm_data.auth_token) {
--		ret = -ENOMEM;
--		goto exit_token;
--	}
-+	if (!bioscfg_drv.spm_data.auth_token)
-+		return -ENOMEM;
- 
- 	return count;
+-	guard(mutex)(&bioscfg_drv.mutex);
 -
--exit_token:
+ 	/* allocate space and copy current auth token */
+-	bioscfg_drv.spm_data.auth_token = kstrndup(buf, length, GFP_KERNEL);
+-	if (!bioscfg_drv.spm_data.auth_token)
++	auth_token = kstrndup(buf, length, GFP_KERNEL);
++	if (!auth_token)
+ 		return -ENOMEM;
+ 
++	guard(mutex)(&bioscfg_drv.mutex);
++	kfree(bioscfg_drv.spm_data.auth_token);
++	bioscfg_drv.spm_data.auth_token = auth_token;
++
+ 	return count;
+ }
+ 
+@@ -351,12 +355,13 @@ void hp_exit_secure_platform_attributes(void)
+ 	kfree(bioscfg_drv.spm_data.signing_key);
+ 	bioscfg_drv.spm_data.signing_key = NULL;
+ 
 -	kfree(bioscfg_drv.spm_data.auth_token);
 -	bioscfg_drv.spm_data.auth_token = NULL;
 -
--	return ret;
+ 	if (bioscfg_drv.spm_data.attr_name_kobj)
+ 		sysfs_remove_group(bioscfg_drv.spm_data.attr_name_kobj,
+ 				   &secure_platform_attr_group);
++
++	/* The sysfs files are gone, so nothing else can use the token now */
++	kfree(bioscfg_drv.spm_data.auth_token);
++	bioscfg_drv.spm_data.auth_token = NULL;
  }
  
- static struct kobj_attribute password_spm_auth_token = __ATTR_WO(auth_token);
+ int hp_populate_secure_platform_data(struct kobject *attr_name_kobj)
 -- 
 2.56.1
 
