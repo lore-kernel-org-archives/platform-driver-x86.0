@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797899443;
-	b=J0SWDcbJKKC3rMu+I+UsLmtJnov03bjGdaux/hlaMLs6DIGSt3UJ0YUPqrEOzKHFHCGs
-	 5igX+rJrw0gdYkbb0Zj5NIcUJ40+HnuATcd5dhlLbT9Br2JLFU+z/K+WIhq6WEtC9i386
-	 ix57sO4RB5RUbo30bHNK9z+NF++jiZOghl+e3wvqcOGtMef/hsPdM3hlJLiVGyFO+8HvN
-	 /oIR+MIq0y+kWh2dXY0JFtybvA/t8JWlL9A0OUlXwTUiXVjTktetCve0jZuuRoxBft67C
-	 CBQiP0zQzNLCkZmobcFBlqCJD9KFOXxlDangCo/XU49B8bDRgXsEJyLVlXWWALf3Zkw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797899443;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797911903;
+	b=0DsndllBEulHBdCAETjz5I32okK61cu8t7/HQj8vatJl9SdUcpRTb9mmKGSbG/UMsd5P
+	 IX3HZgj8fxBs59QkIAhiRkALChIUVStb/1OZSbGZ8URS5JaoJHep/5ULsatLRgDkD7JqF
+	 0FZAECOk9R41xeu3hcXtukv5a1CEx719ZpwYuLVRiP9cKBkAMd4RXMNv2kdCFssGZ6tlY
+	 3qHng3s6e+M76QQCFm+YkMbUh6V4MRqE0kFIiNyg/dUbiZtAH9FG9jCbUCC4dYKXLBzjJ
+	 TiVIA8AbU+I483LBxibYUx0jESuqHriAze7E0Ft2djtaikeW70+KY+AwBv6t0iuIVIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797911903;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=23IJ3NXpri5OGDnR5s0j3A4EGjYo9bA40QxU5E54w9I=;
-	b=WPljBuf6NCjic2PxTXyH/VCAV2ktYvsSlIPAOt72/GRNczKlWoU9+bUN34O4qBcewu5j
-	 atnuVVSyC7stjA8iZNH+SceN/AUvExnk5W6nJS+OF8cq6/f4BJEeh2n4XOYPQleio+aQM
-	 Nn685f5oUJKVQR5RVgwznOQF+KgS1qfn/omLoID1Rs+SJNPRI8HnZUAV7R3Cx/6W5Xz4P
-	 0V8TzkoEJ+OjoV25EY1gm7hAfYJNrp8SfsB2rha+8FnNDHPb7JuonzNdVQoxcsCbhBO6k
-	 HlTPKctLDXrp4dNGK0ECG1MhIj0C7ZJt3mPdS/qnfOzQqzQGYabg7D8PtnmIh7F/FTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qIgrB96Je1SyM/NquICuVKDmWJcicVQBPXEAB2XgqYI=;
+	b=jX4An3MO2ISF+VYyvCCvhfwASP+S0JFY6XuMCQ9nS5UbZ3tWKIM4uFNxlvRV1HnKdV7l
+	 P6oNWEdKIttIigjBwOa5bEqlsc4L93HX+YQfFpgIgi6Pwn6O+vrHqvv83R1wF9O2IJBVO
+	 QNcoUm7HjuaHzdysCiZvGeTUbx/UkICOhFqBWy2Ulis3nM+gtFAbNmB676KeB4FgZsSZv
+	 ncHdPrOGLUvZQAL8Unl49d/3ZhIrvkbPFlIC52L17DX+YJAlq2iqvyjqj+Qv+/iAkX4yV
+	 c/vmKkueiwx0lozIfZhWsbZNtB6Q64F68/09ymstvFy7c2OeAENnRN7RLhTKzomlfxg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMzZLyQ3;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TM+BNdCF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACF9606A333
-	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 00:30:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ACF9606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9112606A31A
+	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 03:58:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9112606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMzZLyQ3
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so2619745e9.1
-        for <platform-driver-x86@vger.kernel.org>; Mon, 21 Dec 2026 16:30:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TM+BNdCF
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38ab8092b33so638627eec.1
+        for <platform-driver-x86@vger.kernel.org>; Mon, 21 Dec 2026 19:58:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797911902; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gaRtPRa/f1EDjJWpkj84cxVzQo0qHsZdD2aYIOnnXWuZyvrYfJGLil6kWBf6SsMfE+
+         5yWnxxj2FQcwEmBaPwU/AZrOOsGcvrSodhCLsVw9+SbukFEgpChEWiOWu2XBo/CporPS
+         KLYkdC6PbH6laZS4fH5gb+vu4k/mtUza6mPi2lSAsgLyW5pRkUlgQQ0OtANv/gLxjw59
+         0w5eJyfWh+cr30SpF7fMBTw6WUvBemtrXMxSOt9elD3vM13aTyYo/HgeS8UN3UlII8ke
+         hf7rvgrURqDHdA75ruXO7hj+PS0hAEnZAsXn9qE5YVS7rYeTTv6hDSXkLtUS5zOHtjEz
+         paPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qIgrB96Je1SyM/NquICuVKDmWJcicVQBPXEAB2XgqYI=;
+        fh=dk0sxrkrKwNJG0AImpO/yND5XI0Z1ecPzB0jIX1J9NQ=;
+        b=KestLS1ufnHKTQ8tF9lq3r4FgxySSXVpYb7TIjaRVJ5mAHrin9XlTmwLxGOwhoc/FM
+         Yrw6ogpzwbj6EQMy/gcZqOP3LRM/jPiMwOXgQ0FNQWP2qECDf+X3+952YgRPE7UvfC9G
+         VpHmFQ0/AltWLh5asRTsGbDWvOG5b36lXaFgXBTViXCiPm/QHt65SSdWsbAn5rB8KwVX
+         WaHLuPZ1d90pd2d30s2Cvm5iNoFHDO9PIBpxG63nqvDiYRNqKetfdtxnb5Y9uGU6+u64
+         VIbnzYRxffricuQpwh9G71PtE3kTC2C0r346ZdY9Qa2xhxPcoKQmmuFzjwspGrJJcLBh
+         k59A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797899441; x=1798504241; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=23IJ3NXpri5OGDnR5s0j3A4EGjYo9bA40QxU5E54w9I=;
-        b=iMzZLyQ3/TAz4t6ogctgw9Mdgn4FxUqTxbRfXAswj89JSg42BZe/FAeRYAgZgRKDuG
-         pb4ADGzFgX/YBk/XvyTPA87ERd9TH+GZ+fX7Er3TQC2mbb+krOMI45INR8E4SIOC1+nZ
-         ST1LJBIQ9nAn2wGgjznXBaS56bWQzOpikE8isW22a7QR9Xy8TpFeSlHdKMn7baU0eQ3m
-         4LsV8bT6o5W7On2USLdEdwGTG3/spK0423CHK7X1hjkxHpNo2U+vYSBw8WtHz1YvJd0D
-         lpavBx/Hmr8+KbcHbSxk4AUzosRDhotPQxGb5NqsNEwzXqMFh3M3jCyXDouML43/lCWl
-         XGPA==
+        d=gmail.com; s=20260707; t=1797911902; x=1798516702; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qIgrB96Je1SyM/NquICuVKDmWJcicVQBPXEAB2XgqYI=;
+        b=TM+BNdCF8mQUU2JKKV0aVjkbWwgsjiYcwAahNmMxrLMCpo67MbsqW3O4i+cjclRQiS
+         NlbWyN00Baut+qgNQq5CF54b5iBU/8gNKyOcOId3f/BXHDyXxA/iWhg/4EoQ/PaqwFP1
+         kHnCRWkR1ZhOrq6vD83ZQVlVjvgfdUwoZB1Ydxv1KuxBN5+k2qRNSMVRXaAkVSoygB48
+         Xss/FqXmyl1b2s3fchNBNK9IOQNfVxVD/VdIu2JJGu/dFC+l/ebmvWKeIf1R+6nZOLJq
+         oxtNHNXCfjUCVd+Mrb5aoA/0QJeViFdjpLkicrhgiJeVTTZ3V9nLtb78U0i084iRmqc6
+         +hyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797899441; x=1798504241;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=23IJ3NXpri5OGDnR5s0j3A4EGjYo9bA40QxU5E54w9I=;
-        b=GenU+xx9ujmzri8vZ8Hy8rbLkcdeE080eCv8GqHfIlJek/rwlU8P6tbJfEeg+s8Qze
-         kN/qLYHLShxn9uHjU+1Ch2cK/RXKFEmLruiMN9xXRyDkGyD8fPdnJXSR3UlSWg8wsqEf
-         A5/ebo9CyDaqHHAdWwUAT8kKgTNFb3YaStcoO8LSAntETUrcNlqc8Im274Lv9iYLtkJG
-         I52H/KEEoMkeTGb6++6bYPmYYC/xrjCrJrI8VY4/APxJyA8j4DHPjBBWuIpt+SYz3AU/
-         GUzW2CgG72ZES1t2eLejFb38iqK+oJU/Z5wiwgeJZSF85YACIXB6UaaCFkVneTtwKOcf
-         E4bw==
-X-Forwarded-Encrypted: i=1; AL+hErHNCPE2pjyCVrtWs8JldX20GhOrHLRj8GsQTzh7/aQqyS/GedI5RWtSNTSu3ADK3nA0f2gn9kLW5sevAK0/cGIbhb1I@vger.kernel.org
-X-Gm-Message-State: AB4q+uF73ddywZK37Wvbzc1ZEfH+qNRT/EpH2Cm4RS7WQhnlrT5h1T8r
-	V9M5U9IKwyZ77hrn8ZfawH3dOgtwLTWR+GyQ3YbFPiCY44BxahMumIRL
-X-Gm-Gg: AZFdTZfSnl1OHutrpzH4GxppEhEEpCmgMMsLwlRkJ38SWz7rP4YSaHSUnePTU2hm5uB
-	j1nU2z0bM9mqAzzeud0+1SMrq4bojfw8EbIjnp518AInMPnNvFIu0UymErrjUnSHl13XDPWge2u
-	TgUQ5CP2xPkb1gkrqZ6tKWOm36SlUy4dJhBksoO4EFHKBQyjUZ85I7+2YtelzMXV5HiSB5H93LE
-	+reluOF5JstBnC4/YM7rKmHwMzpfUOcxMLbDoUD4nQpG35s8fK52k/nA0yc3AyyT72nyDwTtRpw
-	VaRwEvqAUSZk3lTG3m6Zu7HUM9U3+VNFGWRkSjQYo08DR1UL36lz6ddRIIJ4g2ih7M8o/QztD88
-	m4r4neEgFDaowjyCRlj36NKMKlb7nGYBtN8oR3rh+Uaavh1u4dKlP3ss4UNm0PVu87jN5qXrCnf
-	zAE1VAzjPS9QcQ90fUSbz2X93XtsT3rlwjhjbYFPEvf8EgLAbZQvh/nP2PED2btkRPMwZHANB+W
-	JS9AnKTJpTT4Jr+rY3lCarteYI0THBRL175K/AVed4ChRP3q3r/FkOkpZnO8c+2uNRRPIJi/3dr
-	OMKF/RHURN3abh458R+vissBXl+MkMdUedxqrfAQ9IGRnBCScPN53Nom5gdEAsqjvFvnN4ve7Ob
-	FMxBMGhZGVgu+7ObAh6z6JkSLWLCbSDPaS/4hD6+73yOfwQqOqkxTC8JpmHcivw==
-X-Received: by 2002:a05:600c:4e86:b0:4bb:741d:ea0 with SMTP id 5b1f17b1804b1-4bdcf8aa528mr6985035e9.17.1797899441383;
-        Mon, 21 Dec 2026 16:30:41 -0800 (PST)
-Received: from dev.tailad3858.ts.net ([158.47.184.26])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm252763835e9.11.2026.12.21.16.30.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 16:30:40 -0800 (PST)
-From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-To: Rong Zhang <i@rong.moe>,
-	Jia Ston <ston.jia@outlook.com>,
-	Punnay Sharma <punnaysharma805@gmail.com>
-Cc: Aditya Dash <mradityadash@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org
-Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan curve support
-Date: Tue, 22 Dec 2026 01:30:38 +0100
-Message-ID: <20261222003038.2765283-1-karpenkovladyslav227@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ea992220d8861a9b4cb2ea044c8bf73d4951720b.camel@rong.moe>
-References: <179757393008.187073.10858116710642468145@outlook.com> <70f23ffbe516d84d07449f289428ba60fc4f915e.camel@rong.moe> <179761362567.524388.7867011146823368110@outlook.com> <d4fc64eefbd820d20b16b7bdf0d537ec3ad2c8a4.camel@rong.moe> <179766483640.696560.5163132851603718041@outlook.com> <ea992220d8861a9b4cb2ea044c8bf73d4951720b.camel@rong.moe>
+        d=1e100.net; s=20260707; t=1797911902; x=1798516702;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qIgrB96Je1SyM/NquICuVKDmWJcicVQBPXEAB2XgqYI=;
+        b=d4oI0ttrWPlBWLb9VfK/wnGvk3/Mys24ZaclrmHuqN1uHXE4wBrI8irKAZPm2le9pv
+         zbAQyHgkkKgXBGkZ8etbHG52rK2QYhmSZIi72ZPrxa7RovE+VryqUP7U+ZFyIr8SvGfJ
+         fnIkdLy8nJYA66C8u8i722ZHqTrMpDUEQNTrcmXsUaxDTFxRQZNpEYtescR9p/fZ45UO
+         aZA/EfJESgjQSraEktkwxxXA1ppDkj/jdybN22bJBFHQKX3+k56Q5DiqwLhkGcc/vNQc
+         aw3rBVPkMyWLQQGzxEOukqIludYrnwLZArrhB5SGlN9UbqEh6KxbRuOzvPvIIAecxepS
+         WoeQ==
+X-Forwarded-Encrypted: i=1; AL+hErFCUHFpMEwgwMFEUcDr72zXjF92ssJ30rUBIDW6KZXEzlHyXsf61jfiSm4mcY3/KhkCQTWFX+1mBE+JMCsJ3ZurvEQb@vger.kernel.org
+X-Gm-Message-State: AB4q+uEW3zxzc52AIy9tHIKi5yPH9wLs+OVCsybMTpCYtocs0s5RPSjO
+	BGgj0ap4SGOrPdxKlRr6e0IiCSwUcyYQySlvrdKPzRQja2+9dzor5UxButNIfg+0lDl9Q5Ajqu5
+	L9JGKTkist8eEUlDA+dY0JbwIZ9eXhjo=
+X-Gm-Gg: AZFdTZdR7K0cQylkA9Y9bOR990gPjzgG0EDAVrluqjpg7MRSUGlv6kykECb0Il0fXsV
+	OvyqpxyKfP5NO6V+7DQLRnAyeY/JxI3XwgQUHmyqJbB624BGicTIrUPawWHGSk9xl3UAaWxe133
+	4avfa61l/hYbrrjOZNVnKeIQ5NzRotjtjfjbIMi2hstlIhLM3rXA5nu8t/BZ99VHyUBV7xea3ET
+	bNxYteJTm5G2hKX7OEeymV+LVFQivwoGHuczZueYIU5+XVT6iyxw6RGhQi/X/ygGi/9pT0lbbXC
+	wrEbtjzVh2Zb1u9zwjPxXsCghYu7SRZ9RElnaJ7Bv061fKmC/JwyG2rlaLmtuSQmaZ2g01c4Afw
+	/SNt9v22tMI+zc6B/C+xKeqizcItGuNW5RXai3bWAlOGIhhYE97bnYslvNkoenVeFFWg/MreAFR
+	KtXgXseZW8SbBdFcoYd4HFRF7AEjvRM8/f01DN3I0hdBKJa6dGVER/1QDxBz4WACbiLA==
+X-Received: by 2002:a05:7023:c9cc:20b0:1b5:709f:d57a with SMTP id
+ a92af1059eb24-1c9b96cd5d0mr711674c88.31.1797911901973; Mon, 21 Dec 2026
+ 19:58:21 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -105,75 +105,35 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261208130416.620682-1-islituo@gmail.com> <bd60f9aa-eb27-a3a7-3e59-8d763bca28ab@linux.intel.com>
+In-Reply-To: <bd60f9aa-eb27-a3a7-3e59-8d763bca28ab@linux.intel.com>
+From: Tuo Li <islituo@gmail.com>
+Date: Tue, 22 Dec 2026 11:57:37 +0800
+X-Gm-Features: Aa3M54pLr1-19EwL6QqiWwr2QpZcf82UBtga5xxvRDgmP5pDwGRI8iqzreWFxYE
+Message-ID: <CADm8TekD0s5XgQpiLCYgb_pL6wm4PTCPneKUAaO=u0uGxT+P3A@mail.gmail.com>
+Subject: Re: [PATCH] platform/x86: samsung-laptop: Fix NULL pointer
+ dereference in samsung_sabi_exit()
+To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: corentin.chary@gmail.com, Hans de Goede <hansg@kernel.org>, 
+	platform-driver-x86@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Rong, Ston, and Punnay,
+Hi Ilpo,
 
-On Sun, 2026-12-20 at 06:17 +0800, Rong Zhang wrote:
-> On Sat, 2026-12-19 at 07:20 +0000, Jia Ston wrote:
-> > What we have seen is that outside custom mode the firmware accepts and
-> > stores the bit, but the fans do not change. That agrees with Vladyslav's
-> > report on LZCN45WW. We have not tested whether a bit set in balanced
-> > starts to act after a later switch to custom, because our driver rejects
-> > that write. Vladyslav's description suggests it does.
-> >
-> > I would lean to not enforcing. It needs no quirk table in either
-> > direction, and the hwmon code stays independent of lenovo-wmi-gamezone.
+Thanks for the review!
+
+On Sat, Dec 19, 2026 at 7:03=E2=80=AFAM Ilpo J=C3=A4rvinen
+<ilpo.jarvinen@linux.intel.com> wrote:
 >
-> Fine. I have no objection as long as you three can reach an agreement.
+> To fix this, the samsung_sabi_init() function should use sane cleanup
+> pattern, that is, cleanup itself properly using an internal rollback path
+> when something fails. Do not invoke "full exit" function at all with
+> partially initailized state.
+>
 
-Agreed on not gating Full Speed writes on custom mode.
+I'll use an internal rollback path in samsung_sabi_init() as suggested
+and send a v2 soon.
 
-To confirm the mode-switch behaviour on my Lenovo LOQ 16IRH8 (82XW,
-RTX 4060, BIOS LZCN45WW, AC power):
-- I switched from performance to balanced and wrote 0 to pwm1_enable.
-  The fans went from 4500/4500 to 3800/3800 RPM in 6 s. After switching
-  to custom without another write, they reached 5000/5100 RPM at 12 s.
-- I switched back to balanced. The fans read 5100/5100 RPM at 2 s and
-  3800/3900 RPM at 12 s. Switching back to custom brought them to
-  5000/5100 RPM at 12 s. pwm1_enable read 0 throughout, with no
-  further writes.
-
-For the capability list Rong suggested in the reply to Punnay:
-
-Capabilities:
-- LENOVO_FAN_TEST_DATA: absent (no pwm1 exposed)
-- LENOVO_FAN_METHOD: present
-- LENOVO_FAN_TABLE_DATA: present (15 rows: 5 modes x 3 sensor rows)
-- Fan Full Speed in LENOVO_CAPABILITY_DATA_00: present (GET/SET)
-
-LENOVO_FAN_TABLE_DATA (from the active table in SSDT4):
-- Mode IDs are 0x01 (quiet), 0x02 (balanced), 0x03 (performance),
-  0xFF (custom), and 0xE0 (extreme) directly (not 0x100/0xE1).
-- Each mode has three rows: (fan 1, sensor 4), (fan 2, sensor 5), and
-  (fan 1, sensor 1). Fan 1 and fan 2 share identical monotonic 10-point
-  RPM ladders in every mode:
-  - 0x01 (quiet):       0, 1400, 1700, 1900, 2200, 2500, 2900, 3500, 4500, 5300
-  - 0x02 (balanced):    0, 1400, 1900, 2200, 2500, 2900, 3500, 4500, 5000, 5300
-  - 0x03 (performance): 1700, 1900, 2200, 2500, 2700, 2900, 3100, 3500, 4500, 5300
-  - 0xFF (custom):      1400, 1700, 1900, 2500, 2700, 2900, 3100, 3500, 4500, 5300
-  - 0xE0 (extreme):     1700, 1900, 2200, 2500, 2700, 2900, 3500, 4500, 5000, 5300
-- Custom mode temperature thresholds in LENOVO_FAN_TABLE_DATA:
-  - sensor 4: 60, 70, 73, 77, 79, 82, 85, 92, 97, 100
-  - sensor 5: 48, 60, 66, 70, 74, 77, 81, 85, 89, 100
-  - sensor 1: 42, 63, 74, 76, 78, 80, 90, 95, 105, 120
-
-A few details from the LENOVO_FAN_METHOD implementation:
-- Fan_Get_Table (method 5) ignores both fan and sensor ID arguments. If
-  the 10th EC level is 0, it writes a balanced-derived default
-  (1, 2, 3, 4, 5, 6, 7, 7, 7, 7) to the EC first. It returns the same
-  10 levels in both FanTable and SensorTable.
-- Fan_Set_Table (method 6) accepts mode bytes 0x01, 0x02, 0x03, 0xFF,
-  and 0xE0 with no bounds check on the level values. Level 0 gives a
-  target of 0 RPM in every mode. Level 1 also gives 0 RPM in quiet and
-  balanced.
-- In custom mode (0xFF), the upper temperature thresholds Fan_Set_Table
-  writes to the EC match LENOVO_FAN_TABLE_DATA for sensor 4, but differ
-  for sensor 5 (48, 55, 58, 60, 65, 77, 79, 82, 89, 100) and sensor 1
-  (42, 63, 70, 72, 74, 75, 76, 90, 105, 120).
-
-Note: an AI assistant helped parse the ACPI tables and draft this reply;
-I checked the numbers against the dump and hardware logs.
-
-Thanks,
-Vladyslav
+Best regards,
+Tuo Li
