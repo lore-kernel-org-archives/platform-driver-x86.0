@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797951365;
-	b=WMU3ZHpNX0i7UpTp509/x5V3jGAD9Isl4UTwvwK6QfOP/axwF87nIBXJbh2NcpFKFCOz
-	 ZHXBlwMG8kNT0u+w/VnAvdnVHB1n+QSTAeuk7RaFplOIEQ4lTg9/SPbD3hvf9OIe4zEMg
-	 nr4Ck87wej0JnqLd0me8x/f9kcy3Se2IBITGazxS5J4FxcH9cY71DhZ173f+AkNPfhH8S
-	 9XA/Rvhh/ol/AkZyheqKs06EEhnpOP0qh+3kJ07VqTr3BJO0+nrhIx6dbTIat0NRqEcTy
-	 ZC1/pZ/jKfqWmgKRqwdMVe5ed0IdkwiuFgJJaw6GsuQUsDq4ZZg0c/NaLcJZtJ6cpkg==
+	t=1797951915;
+	b=DevYg7UIKVpYSB+qRLvnRTgL2VFOLEo/Fdb/35BqIJDz9DGgHxHfQOJKHQ7Ybx4VIvGv
+	 g4gUQr/kTuwKSfWdvi/YCPAcFhdr/PVULfOGkmXIZQK7qSV+k6ENQ0tBeh6ZyT7iJ4O8W
+	 P36jAmuzvA0UOqKxf3CtV6Rk2Xx12KML+e4WWRNQCBeuacCDdakeVUATKq2DflsWN+DPT
+	 tinOLnuHNlG2upVAOqp05qYGiKD6b8/G+XOYquHOPutYp1iXz8mHPiQk/fAlYg49/1KDZ
+	 UhMjgFAkTUxPSlFycnhtSo3hVMeVVg/iG1q9yR1j4XNOqXuQFIncTlvFNnzpd3hoMWA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951365;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0ay9+6LsRepNHDIezdaHVOI75A1NoNStHunSzOzCdfE=;
-	b=W6UwHHgzcAPMMfb+6LbEhiThfU0oFxgi7nhZU1H33r6f9tsPOZTtuLGsLHtzgLxlW3CL
-	 47zQ3HkEIoas8yR9xVw9YmYmluj6kjNq5URMNGL2yzk2TmgDFiDOtB6Th+3WBEGOxski2
-	 xbLVqZxzW4Jk/G0f42oMdGH0c+A/q3q9GgZ4kWRhKaUeXXMH7ry4D1R4XN2/BOotQ87QJ
-	 oI7n08bAWNJ/JjfJbzASP31xZY93xeu7Rh7FN2d4/jRV2gecF7LG4EohS9SkyhNfDb8Rk
-	 3SBbwxosRPO5saVKxVlLOphi4TjoL28ZlbWJiLZjq/35ja+2wSLzodbI4wJNcMGZCXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951915;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wm74jgMaak+7nWFfrB+VMwd79u2fYH6xeD/ZEqR6fn0=;
+	b=rna8UCCWomEn0t0muGGCIn5D5kE1Nj8zUecGiTerBsf9rUeA9LODJoRyPh5B5KLTbbz2
+	 ElRCdNp+l0+c2ujt+uv94nNvw+7cFYIrNNTVffgH/7VC+oTowouTv6OyEfcmDSAsC68q1
+	 BfmqNHM5Rzf1CIdxVTkSR3oBxl5K/imqF2qir7HVeBx4HV3FXyN1gfPyR0J5Rst2D4447
+	 ZLY9DCoW2Gq5OchOcuqY68ILCt3zlOzHdeBqYJkIjuFVHK9/N635LG7xJ4CmpWEnALBUL
+	 +H2a1cboPIQDviDdLZLGGPawPM02NjtjCf0WYxKosPlFeBQoLuN8fhFpOJvI2u+mCbw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FqzHzqWl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T66i1kqh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE9D606A684;
+	Tue, 22 Dec 2026 15:05:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T66i1kqh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797951915;
+	b=kiHJD4aYAT9P22ZRMmoEiOBGAKnaBIijZ/EyMJ93FHc/RsLgd9GwHvHdPPPDW9aYqfZU
+	 JolV79CdvLAJK6XOGacFeFUmxY6ery+q+S5MESQaVkmwpfgg9dkQHCn9aMmC4vk2xyu4V
+	 6fgIVIFx/8tugTg092Yp/S6+7L3b5a/dQ9jQgJqvD793dcnRWCbToPr16bTGuJaaLn7K9
+	 knAS7cWWSeFAK6Qyvw2ntaDb2PiYKN0oOz//qFnR+P7OlLT6LPk2ifXx/CtCPA+jca+iV
+	 czcJuBXVHxJ/6n7WVkHnl8f7pMrG4bCpI7uUesde+AIfER0zsid4pnmsji7Jwrzru6w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797951915;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wm74jgMaak+7nWFfrB+VMwd79u2fYH6xeD/ZEqR6fn0=;
+	b=fh5S7tyTaP3n34U66zD4eOWgR/SG0QCaPYCPdZfPUiI6jD7VFTu1wpiI+p59X1fF4YJq
+	 JZtCx3ceSaGeLVpAwrNENCDh5wkcwnNuKlA9yDJul/i+qOKB77Y0Dfmo4ZKk/Lrc9AGh6
+	 8L/RWjqk26W50nHznpqv2D3hQV6KBOW3Fz6wo9MqUS0e8oOxgu01H3iK9UErw2MeQXoS+
+	 PLOh1n02Mq1lKaBo0XdH8zS+RQVqs3f/L/ilP7piIpAQRM2XgYnY/0YeMnOsYQh95srjT
+	 AIPHGGarhZ4QlLwWsCOrQWXOZRKKxthD5GaXqcEWdkxGjOitUsfMNx0dnpVacUXMfXA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF73606A31A
-	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 14:56:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EF73606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FqzHzqWl
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c566eb60272so152111666b.1
-        for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 06:56:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797951363; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nhg4g9xO5s5XGfxQNIFXzwNg+XhOh4CvAEzBmu4nwaIUBru7P4QzDAhzWAftZxVZu4
-         f48tCXt7I+sxLd4LGhVfq1W9vDJyPHeuFTe6n5EQOmIDaJ67Lboj6EjbAqQCKNUpXWAh
-         g1pwp2oE+DMUcezOFmL0jz7JxvWbvOYqYR76jp6ZNWt63oEW2HH3PWlx/ylsnrwhGgv9
-         UynbGzl/hds8dvkV++8/J5gj+aCG+cEVT6RDFxzFGsSxpWvIlyEwzd/v6jTxyyqkS34w
-         vXUZgDirLq0SJ4cnARSF8gtgh7Chw9GabjXy4MloQdhpYvnFY7LxyHOqT4ahy9T5ziCy
-         Gphg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=0ay9+6LsRepNHDIezdaHVOI75A1NoNStHunSzOzCdfE=;
-        fh=cp/vScJF+3MygKKohoZZVFTADQSWAkP+Dtqtj/xJaW8=;
-        b=M70SZlUqM06CTVZx8HkR2TfVl2B+Ac7dtYlVEjtQraR7hr63FQ0z5Qc12fXOBk0wY6
-         KNPkLEqdl+9DScegb/HmZGBO/gQwqYH1REMdmkeUy1ijckGDo4/w2afxAf950r1+ghPr
-         /vzGV6kguXC57UwhauG6kqUr7mdqENfq/kaZkJRhgavS6+7FckGxI2rYmXLJC5LJySUp
-         +7Tx0t+rGY47OrM6+v6YfHVQiYfNzZ3uS6x7i18dQl03gxi923oNVG05PPWWDlo8uEP+
-         hhzeDUFWvaBrmih+LSGr6b0crFRifcqrXPpH5Z2bGTcWeZD18/ivUtnJjsQozRyxtmEK
-         YzaQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797951363; x=1798556163; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0ay9+6LsRepNHDIezdaHVOI75A1NoNStHunSzOzCdfE=;
-        b=FqzHzqWljA83a0As7jTMq6nE/ZqgX22R8dTQWprAPV0/zRIIusRCyRqPEXaRHgOTlk
-         KdvJ53EEoEvH2hRHl2PEIULjgvXVUhMfYFsK5IAbRYcCj/HGmfH9OA+6tVHs3qOF6QUN
-         vzDikA+9U/XdoTGKzKbZ4ADpS93z2gCXetInS/UYnjzhr2qwtNA8VrYWydBUnc/i1w1V
-         HwAOhBG56+L8zr6L6/jgliMQl72kyapTYfsqRdU+1Fr0VGMJdgQa5ISFspUGwOAv1NLb
-         Vie4hR8IELxgb2+eBj0vgxMUcoDxsFzFzC0dFq26vOJVVNQh6yN/8s9+/IKfxqDxDPXY
-         Vwtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797951363; x=1798556163;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=0ay9+6LsRepNHDIezdaHVOI75A1NoNStHunSzOzCdfE=;
-        b=wgs4j6m8+0dzGxS+u7pqh0iC0UMcDph28Rlx46WUzjVeVaxyfkJDJ8TfX12mVnhx6j
-         KurijST0wP1uCcrcGBU6FzSZUWdHFSI8dcFUgAWtCvwXm0b92YDh7Qr+j8IrGdL2JQIu
-         XCocggnnRLM6+AqwujlWCbFiXkP44BfQylm4aFaFClbJmhMTpVVrJIltBZ2IEDvYsYmO
-         o8D76A1ETlaD0t3T/jhs0D1NfETSfmzvkLX49+hJNBiAlUAvJc5ZmTPt+iJ7EhWataZY
-         Mavcz7LahmtjZRxxhEkwXcaQXG0Mn8x3dewA8mKQ4XWMjM6xMK5dZh2bFbfhTavMAKEs
-         0LhQ==
-X-Forwarded-Encrypted: i=1; AL+hErHiVsqrvf/E1UFSxkgYt/QzoWNCaZW62uXgXZ4N5RTziljzyMceNLfIraf9fQ0WHiCDZQ+QzHH9kDxQhC8AefT/7VLo@vger.kernel.org
-X-Gm-Message-State: AB4q+uEozNhgtVpHk2hMx0mw3YznE3h5PSzQFy7Biz1yU2LL8GGnkLZD
-	uYb79QuRV5qntl51xOsiTTM01wt/hlZwgkO9x9A/XEcrdewE1heuV0Iag1oHHqAe1sTjcHzYatu
-	j9+pXYYN5XcZE/Dz6QM5cJoDj0UT7VN4=
-X-Gm-Gg: AZFdTZfwkIJmvfI/N0+KFsSQWy0NocQ4qt2lKJftvp5sV7qqiQBwIgzuUxRKT1OjPbo
-	fYL39th01b/fiCYtQ/h1iAxj4u3JVSl9nWvn3DTuONLi2VxDP7jd8VLBUDcRWhPu4WgVWncyD1h
-	y29llJp24H7qtvp+3786YnsloUjaoWYykJcvB8D2+I2jmxVj3v1D6Yu3PH9ZOsWsET4jMt/jp17
-	bVifFY3e5reAPCu3qWXj9rKdggUvO/ZKEZoKxCbkxd9nA+X3x52c28IACGJFPCijTPkgbnwAOGh
-	iiAlOXGG1i9KSP9ARRTcfe3MaNMrpLXWdyGVKeXbcG2mfZ/v5awqAUEOCLb0GhNJGKHfd7Q3e60
-	pNdRQNOFqW7PogCDqdEMxXJmY1iAjEe7KibioQuBuI54COiCgZV6u9o9FwMzzgdVsM5oYWEz+x7
-	NOrFW2HYTIfyQl8SbAcHMfouZL8iMKD0mz+gnWv7VfcmkSP+wEETy9C0OVU/v2/nxO3dLyiA==
-X-Received: by 2002:a17:907:3e20:b0:c50:4b7a:de71 with SMTP id
- a640c23a62f3a-c59ea819692mr173458166b.28.1797951363329; Tue, 22 Dec 2026
- 06:56:03 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 22 Dec 2026 06:56:02 -0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 90B0D1F000D9;
+	Tue, 22 Dec 2026 15:05:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797951915;
+	bh=wm74jgMaak+7nWFfrB+VMwd79u2fYH6xeD/ZEqR6fn0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=T66i1kqhgkwMwyV9BOAdyk8PhyTYAraN0LUUO0N+P4KzUp4PpKtvG7REN8pUhmcI1
+	 JS4KLYlLgQdgA9zpbQ/OdkgcmIntbUuBPsVeQvoo6aqiblrkephSzqow7xXrTE7Tdv
+	 TzjfQ7M+HllN8UsViHugfNNT+iTq4jvoBroBAbILoa/mR3GfoUpN8L2zu0wMB1bdtM
+	 nGtwU203Kxe4TZdzD/ezI31TpMh+k7bnPvzLrkxJkVLj/HzDVJ+rXz560SK7me5mmE
+	 4lIvLJsYHmmMWfguXwrsI0nyH2X97uYKQAgAwj6npYuMXV9+Y7GjH3mH44NNuDTVx4
+	 V1RI/sX29T8/Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DC91E56857;
+	Tue, 22 Dec 2026 15:05:13 +0000 (UTC)
+From: Vincent Lemaire via B4 Relay <devnull+vincent.sshmoi.com@kernel.org>
+Date: Tue, 22 Dec 2026 16:04:36 +0100
+Subject: [PATCH] platform/x86: int3472: Add MSI Prestige 13 AI+ Ukiyoe
+ Edition
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -106,55 +83,82 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?Q?Mat=C4=9Bj_Duchaj?= <matyduchaj@gmail.com>
-Date: Tue, 22 Dec 2026 06:56:02 -0800
-X-Gm-Features: Aa3M54p0DP1oaDU56g5-PC7vwkINhKg_WOnDPfZkhMe_Ne8oZkdjgam9HWnTj-o
-Message-ID: <CA+yWORssgh4=FtPU1jVyEG8C1_-ZBxP3JXOv__=be+BzSXpzUw@mail.gmail.com>
-Subject: ThinkPad X12 Detachable Gen 1 (17ef:60fe) folio keyboard backlight
- via HID 0xC4 & non-functional tpacpi::kbd_backlight
-To: linux-input@vger.kernel.org, platform-driver-x86@vger.kernel.org
-Cc: jikos@kernel.org, bentiss@kernel.org, hansg@kernel.org, 
-	ilpo.jarvinen@linux.intel.com, mpearson-lenovo@squebb.ca, vishnuocv@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-ukiyoe-v1-1-1af40dec965d@sshmoi.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCQAxFr1KyNtCJVsSriIvJGG2sTCVpRSm9u
+ zO6fI/3/wIupuJwbBYweanrmAuETQOpj/kmqJfCQC3tAxHhPOhnFGxDSFuOfOi6HZT4aXLV9+/
+ odP6zz3yXNNV1LTi6IFvMqa9qEMvywGphXb9wI9TjiAAAAA==
+X-Change-ID: 20261222-ukiyoe-011c3bab8554
+To: Daniel Scally <dan.scally@ideasonboard.com>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: linux-media@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ Vincent Lemaire <vincent@sshmoi.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797951908; l=2036;
+ i=vincent@sshmoi.com; s=ukiyoe; h=from:subject:message-id;
+ bh=TTURPKJrqropOvBaq+mS+ANsPoT6YRKDp3iqbfKJegU=;
+ b=wiYWqjGu8UDMbsAHOpEktKhqyKCMzlv50XjB0O0W6dXPQoT+lLoiKougREJ3PCPyYq6MjH+gG
+ 5Cjm761q1WxBNTof/qoy26LmBDWnm5q/yICDFHChxFZ26KNl4ozPs9v
+X-Developer-Key: i=vincent@sshmoi.com; a=ed25519;
+ pk=DjTiHMcBm7T8dRC0sy455a3IpSkwWrqiHgK1s88Laqc=
+X-Endpoint-Received: by B4 Relay for vincent@sshmoi.com/ukiyoe with
+ auth_id=1966
+X-Original-From: Vincent Lemaire <vincent@sshmoi.com>
+Reply-To: vincent@sshmoi.com
+Content-Transfer-Encoding: 7bit
 
-Hi all,
+From: Vincent Lemaire <vincent@sshmoi.com>
 
-I recently filed Kernel Bugzilla #222426 [1] regarding keyboard backlight
-control on the Lenovo ThinkPad X12 Detachable Gen 1 (20UWS07K00, BIOS
-R1GET65W 1.40, EC R1GHT40W) with its detachable USB HID folio keyboard
-(17ef:60fe, Darfon Thinkpad X12 Detachable Gen 1 Folio case -1).
+The MSI Prestige 13 AI+ Ukiyoe Edition A2VMG uses the same MS-13Q3
+board and OV5675 camera as the Prestige 13 AI+ Evo A2VMG. Its DMI
+product name differs, so the existing exact match misses it and the
+TPS68470 driver fails to probe i2c-INT3472:06 with -ENODEV.
 
-While checking the archives, I noticed Vishnu Sankar's patch
-"[PATCH] HID: lenovo: Add keyboard backlight support for the X13
-detachable folio" (Oct 2026), which uses vendor report 0xC4 with max
-level 2 and suppresses duplicate KEY_KBDILLUMTOGGLE on Fn+Space.
+Add an exact match for the Ukiyoe Edition and reuse the Evo board
+data. With this entry the OV5675 binds to the IPU7 and the front
+camera streams video on the Ukiyoe Edition.
 
-I verified on real X12 Detachable Gen 1 hardware (kernel 7.0.0-44-generic)
-that the exact same HID protocol works on 0003:17EF:60FE.0003 (input1):
-  - Feature Report 0xC4 (2 bytes via HIDIOCGFEATURE) reads [0xC4, level]
-    where level is 0=3Doff, 1=3Dlow, 2=3Dhigh (HIDIOCSFEATURE times out).
-  - Output Report 0x09 [0x09, 0xC4, level] sets the physical backlight.
-  - Fn+Space toggles the backlight directly in firmware and emits
-    03 10 00 18 (TP_X12_RAW_HOTKEY_FN_SPACE). Every host Output Report
-    0x09 write also triggers an immediate 03 10 00 18 echo from the
-    firmware.
+Signed-off-by: Vincent Lemaire <vincent@sshmoi.com>
+---
+Tested on an MS-13Q3 running Arch Linux 7.3.9. The original driver
+reported "No board-data found for this model". With the new entry,
+cam -l lists the front camera and live video works.
 
-One important difference compared to the X13 Detachable: on the ThinkPad
-X12 Detachable Gen 1, ACPI MLCG still reports keyboard backlight support,
-so thinkpad_acpi registers a non-functional
-/sys/class/leds/tpacpi::kbd_backlight.
-Because upowerd picks the first kbd_backlight LED, thinkpad_acpi also
-needs a DMI quirk for "ThinkPad X12 Detachable Gen 1" to skip kbdlight
-so userspace binds to the hid-lenovo LED instead.
+I used an AI coding assistant to compare the logs and DMI strings with
+the driver, draft the table entry and patch description, and check the
+build. I verified live video on the laptop.
+---
+ drivers/platform/x86/intel/int3472/tps68470_board_data.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-For reference, I put together a working userspace hidraw bridge and an
-RFC 2-patch draft against torvalds/linux (0c2bc7e77f8a) here [2].
-I'm happy to test any updated hid-lenovo / thinkpad_acpi patches on this
-X12 Detachable Gen 1 hardware.
+diff --git a/drivers/platform/x86/intel/int3472/tps68470_board_data.c b/drivers/platform/x86/intel/int3472/tps68470_board_data.c
+index 9009473..3710b48 100644
+--- a/drivers/platform/x86/intel/int3472/tps68470_board_data.c
++++ b/drivers/platform/x86/intel/int3472/tps68470_board_data.c
+@@ -654,6 +654,14 @@ static const struct dmi_system_id int3472_tps68470_board_data_table[] = {
+ 		},
+ 		.driver_data = (void *)&msi_prestige_ai_evo_tps68470_board_data,
+ 	},
++	{
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Prestige 13 AI+ Ukiyoe Edition A2VMG"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "MS-13Q3"),
++		},
++		.driver_data = (void *)&msi_prestige_ai_evo_tps68470_board_data,
++	},
+ 	{
+ 		.matches = {
+ 			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
 
-[1] https://bugzilla.kernel.org/show_bug.cgi?id=3D222426
-[2] https://github.com/MatyEjsr/thinkpad-x12-kbd-backlight
+---
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+change-id: 20261222-ukiyoe-011c3bab8554
 
 Best regards,
-Mat=C4=9Bj Duchaj
+--  
+Vincent Lemaire <vincent@sshmoi.com>
+
+
