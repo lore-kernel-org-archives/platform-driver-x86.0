@@ -1,103 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930536;
-	b=3cXwDbpgTDseMwywrX1j/qJmj/66icpp/6qJlvZx9YIOCCfnNtMkQNqJZSyo8oahrJpl
-	 7NfuKDbJzlFadlOEgZAhQ62xGgeYead2r78OYCysCgZ8B6O/dxAqxp5tQsooQyKkJNJjK
-	 KYRJw8quPzZShTStOEWSa4uabc9+AHltkNQeJ1D9qC4m+MF8GL2di9CLIHqlyYfFK/7/6
-	 xl/3hCCz1b65AWpH9KmGMiB3+6DEN6yVL+dQibW6I9c+3pvBi+hhYwBc46G6GcSPsBPg6
-	 AEyozF6wkmK4NGim6LPTXvziXq3USvK1B8lPdxMkO1Wty8NdZrfC3/2jH0S8TdOPC1A==
+	t=1797935188;
+	b=OcOISkdFniMMIV2GBTFnH9o91FqraMRfILyruphOMIkCTKscSw8MpGKlKAAV7MCDRKnc
+	 H+D92Vc6g+ZaBUuot3jVqhfmvNmt7ArBbxlBQDVVEmI59W7CxFMl+RSVLJ7ERowOrShEF
+	 G0pcMvBaPLv5VJmnQQ1UDjtZvv5cO9+ccZDgEfhljjiu0hDAzLtH8ttGFD3ECIval/wcL
+	 nFJFupZMp8037n6diQMkQ89IPuagQu2MPX+rspCC8VPeBCojSQxY/3IkwX6GFVHUN5avS
+	 KTdnB31QXdGmLqhF4QTXoez8DVigiHkPuzBOnoGwiyR0xCsy6mbm21+A8Zkb9BZpxyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935188;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=da3GUpstboL6FFDmw0vN/nLLfsd2cyjd3WK2+L4/YLY=;
-	b=vr6BoWxBPqgbUY99x/+dRQKvye+dNdcj45F9UHOiWvWJmPZ9FJidK2nfwqX3+Y51my0Z
-	 srXdC8/ed1JpYkJ062xPhlmAJWD7t4lbjm0B3Q2au2Cygqnb+o8H8xhPtya3wEVr97Cof
-	 WAN9GwjmH+8UR2Yx95eHjBJmmOIzfHTddWZTtOn1Cij8sijT8GHQOWEsAHOq18CE+HR1K
-	 w5Jg51F3sdNVrRP+ojwkZ/NXa+X33oHvMISUNOIf0SMhaW2S/UEdx6Aks5nXcnuRZ9iLj
-	 6dUriVvwfRYt5vc3h5JYXGS+GRFaRTvCNddCiQ5JHe0F6iQDeC3JJzm3U1XQjSuOWrw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=a1aBA82nSxaaW+CdkY8bs6xcOUJNfypvTtJVk+EOYIw=;
+	b=OkGQHyIDSem0aysDB3LWPrLhMrt/piNXmnIT9kSmFJGb8M6pbq9wrRMXdEIdqvQl9lFk
+	 17I2CPNTkDvGiSRO0JDr/75DRo1PAPhkaGHJK5Y8XvU2vIb8WSAyJPoC1hw1diHtnXEWg
+	 IgqtV4Wt0K28/a1RXBKvd2iic9ROf4pA/h9fx4PyvmUdTzkppvdEBejX/L590/KmFtXWK
+	 EFDIi6+QX/LyWH3ONhhj+UwMoKqFn5dMfybuTKTbbYuE36fhLouRbr2FPq6liYy/COASf
+	 9pFq7UCB2EgWgh+FRWCk+4EKlUcAm/l6qqkk2u0PGe851YIKEL5O2nOpADOMaG/8CCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDLT8xKN;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoO8HqVW;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F97A606A333
-	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 09:08:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F97A606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21AA606A334
+	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 10:26:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E21AA606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDLT8xKN
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bb815fec7bso226675a91.2
-        for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 01:08:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoO8HqVW
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso390195a12.0
+        for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 02:26:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797930535; x=1798535335; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=da3GUpstboL6FFDmw0vN/nLLfsd2cyjd3WK2+L4/YLY=;
-        b=tDLT8xKNU6dkM0luV1ZXoUmVtdzMsmWsAAr0h60RApEN5jloM9S5leTZTmJfgQyMBF
-         BWl0/9TTmA6frUPikm9VQdco2MgzLiyKhD3J/cCxKP4BW1WyG7GkXl48JrJQh7bvUrdl
-         Y1FnO9ae7yXELGRApLMhwEiNZPnMRa2HNHr1k80GIC8xr+SIlM9GLEEAOIeAxiheY08l
-         fnnFvyAIi3/DwzQJb2qgtQdQoxosvRjBxDUKQROBjqRBAIiOjSS2yzBPxHSf7qMd0zI6
-         Wd+diVwYE3Iwg5EbE5QPZGK8Tn5sFb0eowmrg5gjjXnMe6kBV68E5fnz3FksCDx9w7cU
-         2REQ==
+        d=gmail.com; s=20260707; t=1797935187; x=1798539987; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=a1aBA82nSxaaW+CdkY8bs6xcOUJNfypvTtJVk+EOYIw=;
+        b=UoO8HqVWXeNFKf5UDLnghVvqMSUKFCuSfyfi020gVRTXIU+AscFrfQJYj3vAbg5wFW
+         gWJIPnKf8HEiq/uNI/II/rLBiNceFFDfcdz19OPnpbERWk3VE5awoI8OAqVwd1cWwQRc
+         Fq6SW2hG7yuV8YkqWJMw/1SwlQmAIVz1NK9/E59629NosyGcDl3Nne8TMpa6so2rjrYv
+         kCGaA2JMo6Eb9SxYoYwDXfgsrq8GSmfyuIL9nINT0bQiBzQc5V6HrRGx9y55ghf/OR69
+         qfQ+MkRo5KbqIun9hUWueHUctL3peDFeoYDL8Isrq6DPvTCo72QcM/5PSHVTbZGGf1ZK
+         4ejg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797930535; x=1798535335;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=da3GUpstboL6FFDmw0vN/nLLfsd2cyjd3WK2+L4/YLY=;
-        b=FzR0ylXihKF2hNzFs0mgFBhUvM8XrSnHglx9q/QeJe/FPpe2vB3c/rxS0ZUx9wknDU
-         m/G80SWLPs2AEvnoFFD/WH+2rcZiBauAzcCl0jMElSL22/QelAqNr4CzDFe10IORUvSO
-         oMjuVuXx+gHaUJMplBslIDDX47Pj6CxOliKcVz6eRbnyVDPYa5h/mijM8i2kyiNHfpNG
-         ulkXuJ4wrvyYWhfH3iYtfd4l7sfNQklcrTX/nEqBpMe2aqU1NrXKaFM60mjlIA6NFvtl
-         2VKwp7x6eiAqUd8VOPe23ZDYQECDa58Jj+anmr75lH9KdmgWs3/8PXibmAdbSlOq7tRC
-         JZIA==
-X-Forwarded-Encrypted: i=1; AL+hErHeXXMwIkjLlUVRMWgm9PGV3wg81Qg4Q/UOnIfmEhcOrgQw3BYdPKCRmRVabRR3Qm/MH71udDAwE56TVwDpH7+Hqisb@vger.kernel.org
-X-Gm-Message-State: AB4q+uELJbaA2gnKIyhQme94iwWbzrdanYHHJDw5Y9Hjwz7iAqK894c3
-	AydksZl4WWxFA7LylBOO7gLGZg7Ipq32r/xumjpqxvKV47XqM/BjB/bO
-X-Gm-Gg: AZFdTZcBrkIhHyyJwvGL5bbKwtiH7sINTlCJP2K3wJviWm4l3cWKx9DbRT5kU78oGYe
-	Lhdr6Un3XbQPXu33Aga/6QWazTp6yBZYaS/8BjnZBdBzEwUw2WXDI7hX35Q6jEvD3nOI6pxFvcS
-	VUH+Baw8775aNu/uBh9ETU/LaskSQmyYLfdy2oWnVmvFVpOGJ55IzrmerLw5TIL4UxrMg3OL4uE
-	eaqqUZPdwbngKxknvccqxBuwbzLumpuA5WuRcgKe+UU7HlT7TKsUs3Kbp5JtlUdLRVT7l/toyC7
-	1DKcM1+lysWPE7/wioC4SR5g2KH+A0nlw6Cz2e1bRWW7c9z2ic5QnzjlQLqYvZ+5UeF+uwdfFnk
-	oyCvOXBJExQQfoU/lqPVsF9BuYhHH38Qt/300aBKTZXdGtj1kYtwqBYwaleCUr3Q5BTHdBYmppv
-	9oBIq4inBBRcVk2xPsX3MmMfLq6SnAmGKqtK3zRrmyRfFmN/0zOnHHv38crdEPIqnvmTr0dtPRM
-	/UvThmln2eapUnO/e8w+VZvqyPi2MW0bO1m7NlMYa8MxQxBxfFPtxVv+4z8dm+/i9z+PhWgBIzJ
-	eDvDSL0J2KaBGPIzlfgCqrhPLw+vPC5eIc8VLXWN+gsVU6XRuF7n/TRu8x21Ifw/xkIbjx+rTgP
-	2ZPx3IiEPKVIuLh4K
-X-Received: by 2002:a17:90a:f944:b0:3b9:b782:b6f5 with SMTP id 98e67ed59e1d1-3bbbb48d6a2mr1258290a91.25.1797930535155;
-        Tue, 22 Dec 2026 01:08:55 -0800 (PST)
-Received: from localhost ([2401:4900:1c2a:7122:b8eb:5770:4481:42a7])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm13899985a91.10.2026.12.22.01.08.50
+        d=1e100.net; s=20260707; t=1797935187; x=1798539987;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=a1aBA82nSxaaW+CdkY8bs6xcOUJNfypvTtJVk+EOYIw=;
+        b=IyKHN3fqwqrt2KWxjbXjEtlkod+HdW64nUWGmP7vtrpaJAhqD7pmD+4HaOCesQYDvJ
+         ETjs01A1rrONWxKx+z9NyaZH8hZ/eJgI2+2odozc3vMQrFIG0nZr+crGKMyBo+BF40ej
+         Kf+DJRhZhBx4YnUohIwi+cmG1j0KwyXXZYGCD7n47Ta5kRcX6+Z4QSekqMY5tT/tBv1V
+         1kqKx6q9RiU3cqXuFCeGYs8T66K47ZUe6yxEU+RLWQORRJa/NLD4omQ8Qveh6eED53jm
+         6jLufiX9y5anVWdcfeBbtcWfGebupOfOBx+T1Ifki9S54vOJg1P5hx/C61385ixXlECT
+         n3Ag==
+X-Forwarded-Encrypted: i=1; AL+hErEJGYfGPLJXOZ5gJIp4d28b8kmU7EZEw3Tdqx1JFJ5cr88EzyUiXFxWibqsNB6jYOYQ/ct7rMdVtEMATVPlCyAarE73@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzCrkjDyOL6pcaWPUIKiw+rTcp9ZR5m80FLOULt4dczcSgCzho
+	BIBaT7vZq66r/fgbqiBFtzROF9TzghGsVhmiO/afgg+t/S1+X6Bl890=
+X-Gm-Gg: AZFdTZezQCxVxRtOIbSkPwfLh8Yo45R/e3QlzrjWHIXhWDb3n/VpY3wipJe/Sf72Rx/
+	EfdIBvWfiN2jLLol5ArgZBOEx1pycZ+Gow8GaPJ5t06rOa2cmP+aMNdcxqo4OihXELKYp42CboD
+	OyHE2NL3D2HUXcNR+5Wl2AOW31LEHoUDt+OY4rJIpIYdRhDrXGqfNjaDd4uvziYG0jnVyDmb2vJ
+	RIgz5S3u09j8MHDwfDKPnNIlFWqIbOaRUwSOLanUmOlpMaoZgmyDRBN3q9dlRbXj5HJh1tSZFnj
+	1Y/jOn5zv63/gVvueA+Q7dYLnWnMiFKWQcruw2Yn9e/Iu0mD5ccrTexY7aB59MyaiKyTefFuqNg
+	vA1wRRo0qceigVE7FROWL6pQmP17dbE1SsZq9oHLvDnBq9mBOZdF95MfnL+dCeRi+rEaA/FP7SY
+	8OXgEBQHkwnz18tl0YG70WwNPZ5IAydB/tO4s+K00w2ElpdIfKz9Wm82Hm1Qq79+jRm7LWQSS1/
+	hFjMcsYGTrDc4wx+rQZjR12Ninx3C8PtiRHn2TAHRQH8oyVyiY/1Gwp6UsvoZNwpR68sksr8XBr
+	V+NB2Bzg53Y6tq4kdkCav501Wc1w4s7nFvsHF2elLZiH6QMqATTWYaW+y0UDNWW9dD4V6C+tMWv
+	PYZbVTbkDzFXzPxemSoTvUHbu0I45EGLN
+X-Received: by 2002:a17:90a:e7d0:b0:3b9:b5d0:5eca with SMTP id 98e67ed59e1d1-3bbbbad05e1mr1358991a91.60.1797935187105;
+        Tue, 22 Dec 2026 02:26:27 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:2dc7:b03b:1671:e534])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm14927042a91.12.2026.12.22.02.26.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 01:08:54 -0800 (PST)
-From: Punnay Sharma <punnaysharma805@gmail.com>
-To: Rong Zhang <i@rong.moe>
-Cc: Jia Ston <ston.jia@outlook.com>,
-	Vladyslav Karpenko <karpenkovladyslav227@gmail.com>,
-	Aditya Dash <mradityadash@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+        Tue, 22 Dec 2026 02:26:26 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Maximilian Luz <luzmaximilian@gmail.com>,
 	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Guenter Roeck <linux@roeck-us.net>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
 	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org
-Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan curve support
-Date: Tue, 22 Dec 2026 14:38:07 +0530
-Message-ID: <20261222090807.867688-1-punnaysharma805@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <05b977be4ac2fc4bfc4cacd53225ea56326fc5a4.camel@rong.moe>
-References: <179757393008.187073.10858116710642468145@outlook.com> <70f23ffbe516d84d07449f289428ba60fc4f915e.camel@rong.moe> <179761362567.524388.7867011146823368110@outlook.com> <d4fc64eefbd820d20b16b7bdf0d537ec3ad2c8a4.camel@rong.moe> <CANw-i3mEg8V62-M0Has5BA3c4qLY1Pbc1KYcv7=++xs-ncx0Dw@mail.gmail.com> <05b977be4ac2fc4bfc4cacd53225ea56326fc5a4.camel@rong.moe>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] platform/surface: aggregator: Unregister platform hub device on remove
+Date: Tue, 22 Dec 2026 18:26:21 +0800
+Message-ID: <rc-900-20261201-vc-479-3e62a7b3ea7c@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -107,143 +99,64 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all,
+On DT systems, ssam_serial_hub_probe() registers the
+"surface_aggregator_platform_hub" platform device but does not keep a
+pointer to it, and neither ssam_serial_hub_remove() nor the module exit
+path unregisters it. The device stays registered after the serdev is
+unbound, so when root rebinds the serdev or reloads the module, the next
+probe fails to register the same device name with -EEXIST, and the
+driver cannot bind again until reboot.
 
-This answers Rong's mail. There are also a few open questions at the
-end, and an answer from anyone would help. I added Guenter to Cc.
+Keep the pointer in a static variable, as only one controller can be set
+up at a time, and unregister the hub device in ssam_serial_hub_remove().
 
-On Sun, 2026-12-20 at 05:51 +0800, Rong Zhang wrote:
-> ...since you asked about pwm1, could you confirm how many models:
->
-> - support Fan Method (i.e., custom fan curve)
-> - support Fan Test (i.e., fanX_target we currently support)
-> - support Fan Full Speed
-> [...]
+Fixes: b27622f13172 ("platform/surface: Add OF support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_ACPI=y, CONFIG_OF=y, CONFIG_SERIAL_DEV_BUS=y, CONFIG_SURFACE_AGGREGATOR=y (object only, no new warnings).
+Not runtime-tested.
+Trigger: on a DT-booted Surface, root unbinds and rebinds the surface_serial_hub serdev or reloads surface_aggregator.
+Found by our LLM-integrated static analysis tool under development.
 
-I found some more ACPI dumps (47 in total now) and counted them with a
-script. These are BIOS dumps, not models.
+ drivers/platform/surface/aggregator/core.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-                               dumps   BIOS families
-  Fan Method                      32              27
-  Fan Test                        16              14
-  Full Speed                      35              29
-  Method + Test                   16              14
-  Method + Full Speed             32              27
-  Test + Full Speed               16              14
-  all three                       16              14
+diff --git a/drivers/platform/surface/aggregator/core.c b/drivers/platform/surface/aggregator/core.c
+index 43d5988fb964..69b516312e25 100644
+--- a/drivers/platform/surface/aggregator/core.c
++++ b/drivers/platform/surface/aggregator/core.c
+@@ -634,6 +634,9 @@ static const struct acpi_gpio_mapping ssam_acpi_gpios[] = {
+ 	{ },
+ };
+ 
++/* Platform hub device registered by probe on DT systems. */
++static struct platform_device *ssam_platform_hub_pdev;
++
+ static int ssam_serial_hub_probe(struct serdev_device *serdev)
+ {
+ 	struct device *dev = &serdev->dev;
+@@ -749,6 +752,8 @@ static int ssam_serial_hub_probe(struct serdev_device *serdev)
+ 		if (IS_ERR(ph_pdev))
+ 			return dev_err_probe(dev, PTR_ERR(ph_pdev),
+ 					     "Failed to register the platform hub driver\n");
++
++		ssam_platform_hub_pdev = ph_pdev;
+ 	}
+ 
+ 	if (ssh)
+@@ -778,6 +783,10 @@ static void ssam_serial_hub_remove(struct serdev_device *serdev)
+ 	struct ssam_controller *ctrl = serdev_device_get_drvdata(serdev);
+ 	int status;
+ 
++	/* Remove the platform hub device registered by probe on DT systems. */
++	platform_device_unregister(ssam_platform_hub_pdev);
++	ssam_platform_hub_pdev = NULL;
++
+ 	/* Clear static reference so that no one else can get a new one. */
+ 	ssam_clear_controller();
+ 
 
-So every dump with Fan Test has the other two as well, and 16 dumps have
-Method + Full Speed without Fan Test. The Legion Go and Go S (3 dumps)
-only count for Full Speed, as their Fan_Get_Table works differently.
-
-> Hmm, I wonder why they are the same. Could you dump the fan tables and
-> attach it in the reply? Perhaps each level maps to an internal PWM value
-> and thus maps to different RPMs on different fans
-> [...]
-
-What I wrote was wrong, sorry. In the two-fan tables, only the Fan Test
-ranges are equal. The speeds of the levels differ between the fans on 15
-of the 29 dumps with such a table. So an internal PWM value is possible,
-but the tables don't prove it.
-
-I published the tables, as you suggested. Please refer to the website
-for them. The source of each dump is there too:
-
-  https://punnay299.github.io/lenovo-fans/
-
-I am not a web dev, but I tried my best and published the website by
-burning some tokens :) I hope it works for everybody.
-
-> [1]Any fan that:
->
-> - has a valid LENOVO_FAN_TABLE_DATA instance
-> - is controlled by Fan Method
-
-I think we should show the points for each fan that has a valid table
-and fanX_input. On 4 of the 32 dumps this hides a fan that has a table
-but is not listed in Capability Data 00.
-
-> What about the other fans on the same model? If their speed drops at the
-> same levels, we can sort levels before interpolation.
-
-They don't drop. Fan 3 of NXCN19WW is the only one in all dumps, and it
-is one of the hidden fans. So I think we can show the speeds as they
-are, without sorting.
-
-> pwmX_auto_pointY_pwm: visible if fanX satisfies [1] above; read/write
-> values are interpolated using fanX's RPM range; writing to it
-> synchronizes other fans' channels
-
-I think this is better than the mean, and it doesn't need Fan Test, so
-16 dumps would have the points without pwmX. I have a question: which
-RPM range do you mean if the fan also has pwmX? Fan 1 on my LOQ 15IRX10
-has 1900-5400 in Fan Test Data. With the first of its three tables it
-would read:
-
-  RPM:               0 1100 1600 1700 2100 2400 3000 3300 3600 4100
-  (a) table range:   0   68   99  105  130  149  186  205  223  255
-  (b) Fan Test:      0    0    0    0   14   36   80  102  123  160
-
-(a) is the lowest and highest speed in the fan's custom row of
-LENOVO_FAN_TABLE_DATA. It doesn't need Fan Test, and in all 32 dumps
-different speeds of a fan get different values. But the same value then
-means another speed in pwmX, and I found no other hwmon driver that has
-two scales.
-
-(b) is the range of pwmX, but the first four levels all read 0 here, and
-relax_fan_constraint changes nearly every point. Fans without pwmX would
-still need (a).
-
-I prefer (a), with a note in the documentation. Is that OK for you?
-
-> pwmX_auto_pointY_temp: visible if fanX satisfies [1] above; writing to it
-> synchronizes other fans' channels
-
-On 30 of the 32 dumps fan 1 has two custom rows, for sensors 4 and 1.
-The speeds are the same, but the temperatures are not. I'd use the row
-of sensor 4 if the fan has one, and its first row otherwise. On 3
-dumps fan 1 only has sensor 1 (on one of them not in every table), and
-points 5 to 10 are 127 there. I'd show that as it is.
-
-On 11 of the 32 dumps I can see that Fan_Set_Table writes three sets of
-speeds and temperatures to the EC. All three sets get the speeds of
-fan 1, although fan 2 has other speeds on 3 of these dumps. On 3 others,
-some temperatures differ from LENOVO_FAN_TABLE_DATA, like Vladyslav
-found on LZCN45WW. I can't see what the EC does with them, so I think
-it's best to show LENOVO_FAN_TABLE_DATA for each fan and document this.
-
-> -EBUSY is preferred when can't control of something because others are
-> controlling it.
-
-OK, I'll return -EBUSY outside custom mode, and -ENODATA if the mode is
-unknown.
-
-Please tell me if you don't agree with one of these.
-
-I can't answer these from the ACPI dumps. Does anyone know:
-
-1. Does a fan speed set through LENOVO_OTHER_METHOD (fanX_target, pwmX)
-   override the custom curve? Does it survive a mode change?
-
-2. What do sensors 1 and 4 in LENOVO_FAN_TABLE_DATA measure?
-
-3. Does a temperature of 127 mean that the point is never reached?
-
-4. Which fan does each of the three sets above drive?
-
-And two questions about the pwmX_auto_point* files, which are read-only
-in my series:
-
-1. They return -EBUSY while the firmware runs another thermal mode,
-   because the curve isn't used then. pwmX_enable can still read 2
-   (auto) in that case. Is that acceptable?
-
-2. With (a) above, the auto points and pwmX of the same fan have
-   different scales. Is that acceptable if it is documented, or should
-   they always share one?
-
-Thanks,
-Punnay
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
