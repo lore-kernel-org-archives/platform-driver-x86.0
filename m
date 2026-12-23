@@ -1,111 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988199;
-	b=1twTaVj8V79Q+pC+MHMGpwb1YwmsdX5roLk+vLKoGxHLcerwmOLMtaMUnELmQX4mI2Qd
-	 wky1elPLlkQiB2IHf7/0Jm46oPG6p3pf6yYwLf/NIT0c3DGanErWTve6BYptysWmvJB8Y
-	 fBjlWx4Q8J10iZ9yI2woAlt79aaW0pHRUJbKQLNCsMig8YtSC1wZxxpFmTzGt5zM5sCz+
-	 IGhtrSEB3+MrmQXOgTuJZHWaPpSa2p5q0Eya1wlXtLS4k9ji7uYlbSUR0OjsTg0P9mw/F
-	 dFYiSrR8mDhMk+7RwgMxkJ8VSK8awexcQx/VqlAblQTjlDuM+7EhmjePbDeow7NLxcg==
+	t=1798005232;
+	b=qu7I6xfx9aNGXPLrvNi5BjiIPOIKAtKZmWVZ0xTgcJz4TJJSq4if0qkOAig79QeFDpC/
+	 C8+mOrODrt7nCxuEeadwehgzL6HblpysGf32HvvxjWgjyIlVQTScZnTsAgCru20IkNIU9
+	 Tx1fnyKrDxz6+5RRBCJ7WSVFrxjrnbbCL/cdT4t27kyPfrS2ybDEDdx/Ef1J1L8Tb9OsJ
+	 4MxTiMoJK3GhRqUoFBa88p8z7Nap3NM9kreyVuxlGDmmAg94YTH6RM5z1RbM5gmIxzg7c
+	 I9cWa2Vc9O2pke6aZyQlpdkdoNVYA1PRJP1SUmDSKoh6pU0h6dShwDyIw5aCJs0Pt1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988199;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=vZOHhuCrvRGmQ6chD68GGh6eCsrxQLT5ii8YEz57u4k=;
-	b=u0he6bg4XBmNv5VgVFzWplMXLzc3QYqxGop0oxapL2F1RtTwbKgFXmFjFT8t2620A8OC
-	 XkxQrUVXCF8ZqaFK+waT2DsUPy8h1RkJthN8ESO2m4606aiy8sdOtQjguAvBY2p3FT7iX
-	 nA+B/di7MJdiwtwp4JCu6BKXXysfRK47a/OIM+vm18/feEsfFNu/exCqoJsn6//Q7pErg
-	 1c5uhHfG6Z8/E8eRAiLEV4sGJWwvsxUNy05L+D+5+mD7PQLjMkvjgX/l9vEGM5XjPfEkQ
-	 M/xBUybX1PhA+L3IZrrNoTpfmKyPsKFVJAPnOUDXPOoIdLrcs2TLUd2lQAwuVlES/eQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798005232;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=fRkf0xMCBPunEp/U6Kk/gFXq4QpbtOWpUDbp+zBWE7c=;
+	b=K8gladlDpbLBEnPVW0mq6wepeHaB9PKY4aibuC+Owaxs5Nu1stXXiF49bOLbRDg4ZlHP
+	 JJGbQ7t3HnwDoa0R+Fp8rzYw8Xr9ol359BKYMD+QuUC/ftU/sgRu9qo0oc0dy32EFgOA6
+	 2zJlm1JsMB50qx76TrEaTPPi3GIPZpWtdetGAdDEJeOCDdolmMqc6GCIphIwVfg6OxT2H
+	 14vzNe7s/qZgNFfcOI9j4GVmOUc+3OFcymVrqPZlsWBPfmwV0UO2tdFn1o1JOkVnpXIM/
+	 YdHyUx5Pp7a9uq8pC+PhFR0LtLJPmJbVhfHnfEqqYkOuSQ+y6o+boi+jzMlGC9TP/Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=bMhbTlZ9;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PUBoidlb;
-	arc=none smtp.remote-ip=103.168.172.156
-Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Acvctl+/";
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D64606A31A
-	for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 01:09:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D64606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D71606A334
+	for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 05:53:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05D71606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=bMhbTlZ9;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PUBoidlb
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id A45411400225
-	for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 20:09:57 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Tue, 22 Dec 2026 20:09:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797988197;
-	 x=1798074597; bh=vZOHhuCrvRGmQ6chD68GGh6eCsrxQLT5ii8YEz57u4k=; b=
-	bMhbTlZ9wbGQL2chMLJL/nv/sR5tlI7tWmRWdWzbnlZh+Gtv0FvHr2PrAbQmIpo2
-	D9kduAF2npGX+Zk5aBcsHDK5utOKWR/GZVYacAYudEKGgHV0TlZZt2h+mNXnQkMa
-	iH7n+/CwKhmasetCpsWbHrZR3yyRz6At9WUBBJgm6c1UFqhgYrrlhCd81w3izm+w
-	tf1olbFKYRGqwxWzvIVQ0vxiB1QlSKoxxU7MYGcT9nZ6wPhIfIs3FLRUSSDrXCRC
-	05jK4lUBBINwfTfCOfj0gmIHJd1UVegP1bJLbXFvDLsWAOMMKvwGPvk7VoZsbec4
-	JP7kiNA/pTmWErjcI3oMNw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797988197; x=
-	1798074597; bh=vZOHhuCrvRGmQ6chD68GGh6eCsrxQLT5ii8YEz57u4k=; b=P
-	UBoidlbBp0BBL8ioQ4joA8nm3xbG3NkjYhs50vdAnwe9Snkp9JEhPdXjwgAKDx8V
-	Ia4AxkF5Uz5EGc/Qejm1oovAna7O91bBPU905Gtm6ErE+5NzoavTPnG9lNJl8NSF
-	ghXlw6ouQY9cS5MYHHgY2D4vaUXbkZ9GWaUpYNE9Jma4J1LA1s1HZnZciLfc0ic3
-	EiCIlDA2m4a5zNtxTw1a2ZV2Akgi/GFt1SR0xOCI4gAZNfD8owkREpx3jLk1VnI2
-	KBwPVttRXNlmd9uO9h3flp/wtzJoASq2Z/OkACM2gLOe4dkvFHNi4YlZgjQkaHEK
-	UKEZ0LfGMMac7B823Mz7w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797988197; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PHBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm2:rsa-sha256:Uwa5AU6uIFXVC8mM8S0Gcxg4o/FFYv+qiCHt3c3Ec9q0rLP
-	SgIQFy5CA/0gctfdNB9CG5fBDQ8tlE+YLRq5/wu4/LCCko2GUPxNbOhTUuIpXFmF
-	cZxz3RtMairkxLovj6UgbBTIgMkrbdww8bIjF5v+fs54LyT+ncbpYelI+8AyMMhD
-	dVnOePOBOXItAvB0CTheOzaoEV6SieF8B6E7QgEYmB0LoCGQGhJOcAAHZiyPYQBG
-	n+J21BNG1wyOjbgTHiY7H5RIoIQrHdGqhBUi755zhyLLu/4xnBVNUfOKrxo18UAN
-	xPGdEjSnQW3S1hAjHxc2b/Y08c9dB31sDO19RAA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:klCq/ABO7H52SEeSinhVapXXg+/L+XlBgOc7godKRDc=:WEiuLy3ZClm4Pgo6tbUu9egeczsk1xsSpQRQy0KtTy8=;
-X-ME-Sender: <xms:ZB8ra-9YwZrFbZ89gPz59CirSbwCBLcaF6EIlWk8c9k0hB0CUHUcWg>
-    <xme:ZB8ra5hrHLR29WFExg8ZZY-_AbREfXj-gvw0JihxUgC5Q4cfhqUMP8iFD8dq4kcV4
-    kLR5QxmuU4iJ7OXo4e4IlJD2OCh-dVfHMgMtib49uJEG3kxAzQZ4vsF>
-X-ME-Proxy-Cause: dmFkZTFeZbKqpWqzi7/ZEwf6X7gh9x0A/FH5HrAZvA0rlPSn4Vybc/nnEF3nWh/k5dgBuV
-    C656AXQ08GkzTg4AjD0eYqwcRyTie6yv02dAhoUol0wlw9+zkSsvmAl0ilo5YglTj+qHWo
-    nccSGTGsjx1HoDYfMtCdFdILxmn5DnErS8BLC42HOZMHJz6OoXJPRUHxVHWYR62PH7S918
-    mE2rP11KsQr7JBzRlGY2BalcotTISqYpbEk1LFGprGhZYE1rI9eeG4pTEzI0dYYd0lrMcL
-    xwGPpFypwhG59qeZWhpXlTtzq4pq1673zm3/jSzG3q5knI4iwhuQJ1APlUxC0niuaWeUEY
-    WTq1joBei09J4UjmJhu/chODcz3VdA17HutNekmFnhovLyRbSZ6wmMqlXSi84h3B1D8xzk
-    cad3MavO6Z2e+YgsUDNXx0GmxXrHOGinOUPEYAlMpBUP1OqfvKekApsO/VgkFg46V+Sa6E
-    Nf7BT3oR2U7ZB0QRGxqrg3FqRctgClTVF470fvfMmmLEWG8P9r3z3jJrezLTnmafihnAVD
-    I4ypLpc10M+pIvNQhLbMsOyFLFb+5N/8m5ew6zElYibjtm7YzWRcjxn58K+X4b64UpPtj+
-    PQbCnk9Uom1u9m1TYQ6zrZZY1Y6hTDyvZ6omS9B7fdq8XEQLKS1A0YCi4Bkg
-X-ME-Proxy: <xmx:ZB8ra9rZX7WhqiOqKgZOtzLTHPrEjgTKVfpM_Ydxi9ER15h9l5qNYQ>
-    <xmx:ZB8ra9nmW2BlFNtiaykidVTKj7Zyhirfk-u-Kplhv_gerpMaVpbEuw>
-    <xmx:ZB8raxy-WoDEy4BDQKilDkOgeqC1MxbUkcw3eXPMY0VeHJSL_pT79A>
-    <xmx:ZB8ra1kF2FRxvh779OlrYUbtdTZe7wIvyen8cI496t1bnNZqkJnDYw>
-    <xmx:ZR8ra_DSaj5kM6oXlYM2siq8qnKVjKoDjqp8Pc3j4LRdLtIeP5CXBP9J>
-Feedback-ID: ibe194615:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 7B3F02C00085; Tue, 22 Dec 2026 20:09:56 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Acvctl+/
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1bf5f41deso547858a12.3
+        for <platform-driver-x86@vger.kernel.org>; Tue, 22 Dec 2026 21:53:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798005231; x=1798610031; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fRkf0xMCBPunEp/U6Kk/gFXq4QpbtOWpUDbp+zBWE7c=;
+        b=Acvctl+/ii1BkC83v1CE31MxDetmJl5nxRhCY+ToSdimDASWrllYQazWgvBfxPHB//
+         Ebeqt3UYIyklBxubrM8Dc8BO4awKTA4/q4RTHYJOnTlz3xOy19ReZlvnPagk/91Hu7Gz
+         MfGjWV0AShlLMcZDHzPZDBed3jyI6o1eBfWYGW91mz/DuRjkDhY5jMo7d6kRa3V6DGB6
+         RHW3QfDOY6wAMRuNmgy3OIOyIfiFkCeuRFnOkjOCsUsYf9kmee3bQoujZqKOEqplMSz+
+         VMG+pyI2fAnTPeb+AXopxy5N0IIxCmCyO8kntRnN+4ysAZKJJU5xEesrRvPDJ2nHK8U2
+         dOXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798005231; x=1798610031;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fRkf0xMCBPunEp/U6Kk/gFXq4QpbtOWpUDbp+zBWE7c=;
+        b=W/A6Okm9DG2h2KpR3PZY9Y/UtUwAx1/jqOldPCuCXeAZ++iQgOSUW0ANG28rJdZo0B
+         WDn3FM1JGPU4nHzxPDU1m0vvWFbUSE14hUHWZifKf59b/ezCA93uCEYWiczBnBSV/67O
+         INAZK086YWa7ykONpAB6kdvyPW8aV9fIdKjRX0hYmuS05SnzNkQSvAhBJmaXkuBfVq8c
+         TNB8RBuTFqbqffsLqBrRm4+idWh3jL+Co3AW5UwKSrovQW0dZ4LVmA+CDSdK98IluMVT
+         mb9t0mzZfp3xoVeKgusk51iZM6gnzOp4DIn9fbvAyWgBCmGs8drUUXHlaj//V8vJfr2l
+         bbNA==
+X-Gm-Message-State: AB4q+uFH05tPo62uxmFYwCbWcZsr6CL/TuiF2qfsncYlfa3tmBRaOCPQ
+	OFkSrGdIz1GoBA95lXI+MBsfi+oBtcfPLlyZvK/FXjEBCReZuSdsKGEW
+X-Gm-Gg: AZFdTZfJHnjnz6b6iSUD+ZlHLhRC/80rNNUFk6o5fszCEj0bNFJQziy7Kbst7vpFQUJ
+	gC23qbbBPh3jw+UVPzOj8FU4GldDIWgMYwXOrPT3mVj5BqbKfYUtlKxgnODxPFFohPzzje3jlal
+	pxoIAeMjJSfOgftZ0AgN8IqQzi2rIN5IGcU7TGVGipSACFdkR9UmtTBL9qCsrydsZMRskYTsXZ+
+	5SiJguhTC0t7QhlZLRfTI/XpWmhb0VQpIyc/5vFGSHZoZa7HkbT2CEAr3hjOMsNV9RE8ldI0iQv
+	CtXn+R63xzsNEMK63ouElRltQnJJKac6+pgfOzRQddcNhiUtSgTWqc1/ugSSitTPD6o2wmDACXJ
+	VSJat0qIXnFpwKeprYwUB0cttwSvEcA3hXsb4SU/synbDLMs4FJ0UNoeZaIsQD6XLwp6yckW+eb
+	1AIWMy9/zfsgnzhG/7xGQ2bruKXwnzeguvsLcPqzX0qkJ9jb3UsVBHyPoYfY66hldklmD08NpFp
+	OdHhE/1gPid1RxsShPYdI37ujGGvcmSgiUyjm4OR6BkKzh0itE/l3fARtjRRzhTNmSf+2j7b5fy
+	nJV8D9ji140Tvh2QOpfsp2TYKMTS5jVFI+fDKeNwt6UI2FGjkW4OwLCwlVxm5A==
+X-Received: by 2002:a17:90b:3b4b:b0:3bb:6edc:fdb4 with SMTP id 98e67ed59e1d1-3bbbaf8e837mr3495759a91.2.1798005231238;
+        Tue, 22 Dec 2026 21:53:51 -0800 (PST)
+Received: from dell.vpn.host.chaitin.net ([188.241.6.34])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4fdc52sm84382925ad.27.2026.12.22.21.53.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 21:53:50 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Rong Zhang <i@rong.moe>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] platform/x86: think-lmi: free signature buffers in kobj release
+Date: Wed, 23 Dec 2026 13:53:43 +0800
+Message-ID: <20261223055343.2121280-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -115,65 +96,121 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ANjdaoDE5Gk3
-Date: Tue, 22 Dec 2026 20:09:35 -0500
-From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
-To: "Matthias B." <matthias.b@posteo.de>
-Cc: 
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>
-Message-Id: <03dfc571-4089-419e-9bd8-47fa2f5b89ee@app.fastmail.com>
-In-Reply-To: <e4080429-f857-4811-b16d-089f4fb9edd9@posteo.de>
-References: <e4080429-f857-4811-b16d-089f4fb9edd9@posteo.de>
-Subject: Re: ThinkPad E14 Gen 7 (21SX, Arrow Lake-H): hard freezes in core C6, bugzilla
- 221923
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026, at 3:57 PM, Matthias B. wrote:
-> Hi Mark,
->
-> I have a ThinkPad E14 Gen 7 with a Core Ultra 7 255H (21SX004SGE, BIOS
-> 1.59, microcode 0x122). It froze hard 9 times in about 51 h of uptime.
-> With intel_idle.max_cstate=3D1 it has run for more than 1275 h without
-> such a freeze. max_cstate=3D2, which still allows core C6, froze after
-> 63 s.
->
-> I know from your comment in fwupd/firmware-lenovo#603 that the Arrow
-> Lake version of the E14 is probably not Linux certified. But this does
-> not look Linux specific, and other machines are affected:
->
-> - Owners of several ASUS models and a Lenovo Yoga Pro 9 16IAH10 report
->  =C2=A0 the same freeze in https://bugzilla.kernel.org/show_bug.cgi?id=
-=3D221923
-> - Another Yoga Pro 9 16IAH10 hangs on its factory Windows 11, with a
->  =C2=A0 similar crashlog: https://github.com/intel/crashlog/issues/122
-> - The crashlogs decode to an internal Punit/Pcode error, MCA code 0x96
->  =C2=A0 on the 285H and 0x80 on a 225H.
->
-> It resembles Intel errata ARL036 and ARL037 (C6 entry/exit), where Int=
-el
-> says the BIOS may contain a workaround.
->
-> Could you ask the firmware team, or Intel through Lenovo's channel:
->
-> 1. Does the R30 BIOS (1.59 or 1.60) contain the ARL036/ARL037
->  =C2=A0 =C2=A0workaround?
-> 2. Is this Pcode error known, and is a fix planned?
->
-> The cap costs a lot of battery life: suspend drains about 8 % per hour.
-> I can test BIOS versions or patches on this machine.
->
+tlmi_release_attr() frees signature and save_signature for pwd_admin
+and pwd_system before dropping the kobject references held in
+authentication_kset. A concurrent sysfs write to signature or
+save_signature that already holds a kernfs reference races with
+tlmi_release_attr() and frees the buffer a second time:
 
-I know it's a pain - but can you raise this on our forums (forums.lenovo=
-.com/linux) or maybe fwupd lenovo issues (https://github.com/fwupd/firmw=
-are-lenovo/issues) please. You can tag me on either (mrhpearson).
-(You can ping me directly to point at the issue - with the understanding=
- that it's Christmas holidays)
+  BUG: KASAN: double-free in signature_store+0xa7/0x110
+  Free of addr ffff88800f3528e0 by task think_lmi_user_/357
 
-I would rather not use kernel mailing lists for FW bug reports. Doesn't =
-seem fair on the poor kernel maintainers who have enough email traffic a=
-s it is without dealing with Lenovo FW issues.
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x97/0xe0
+   print_report+0x153/0x4c6
+   kasan_report_invalid_free+0xa5/0xd0
+   check_slab_allocation+0xf8/0x130
+   kfree+0x119/0x410
+   signature_store+0xa7/0x110
+   kobj_attr_store+0x57/0x80
+   sysfs_kf_write+0x1da/0x270
+   kernfs_fop_write_iter+0x3e7/0x5d0
+   vfs_write+0x6e3/0xdf0
+   ksys_pwrite64+0x113/0x230
+   do_syscall_64+0xdc/0x4d0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
 
+  Allocated by task 357:
+   kasan_save_stack+0x30/0x50
+   kasan_save_track+0x14/0x40
+   __kasan_kmalloc+0x7f/0x90
+   __kmalloc_node_track_caller_noprof+0x1aa/0x470
+   kstrdup+0x42/0xb0
+   kstrdup_and_replace+0x28/0x130
+   signature_store+0x70/0x110
+   kobj_attr_store+0x57/0x80
+   sysfs_kf_write+0x1da/0x270
+   kernfs_fop_write_iter+0x3e7/0x5d0
+   vfs_write+0x6e3/0xdf0
+   ksys_pwrite64+0x113/0x230
+   do_syscall_64+0xdc/0x4d0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-Thanks
-Mark
+  Freed by task 356:
+   kasan_save_stack+0x30/0x50
+   kasan_save_track+0x14/0x40
+   kasan_save_free_info+0x3b/0x60
+   __kasan_slab_free+0x57/0x80
+   kfree+0x162/0x410
+   tlmi_release_attr+0x155/0x360
+   tlmi_remove+0xe/0x20
+   wmi_dev_remove+0xab/0xe0
+   device_remove+0xc8/0x180
+   device_release_driver_internal+0x430/0x600
+   unbind_store+0xf5/0x110
+   drv_attr_store+0x74/0xb0
+   sysfs_kf_write+0x1da/0x270
+   kernfs_fop_write_iter+0x3e7/0x5d0
+   vfs_write+0x6e3/0xdf0
+   ksys_write+0x12a/0x250
+   do_syscall_64+0xdc/0x4d0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Free setting->signature and setting->save_signature inside
+tlmi_pwd_setting_release() instead, matching
+commit 23dcd7497c22 ("platform/x86: think-lmi: Move
+kfree(setting->possible_values) to tlmi_attr_setting_release()").
+
+Fixes: 36560efeab32 ("platform/x86: think-lmi: certificate support clean ups")
+Cc: stable@vger.kernel.org
+Reviewed-by: Rong Zhang <i@rong.moe>
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Changes in v2:
+- Include the full KASAN call, allocation, and free stacktraces (with
+  timestamps, unreliable '?' frames, register dumps, and shadow memory
+  dumps stripped) and wrap commit message prose at 72 columns (Rong
+  Zhang).
+- Collect Rong Zhang's Reviewed-by tag.
+- Note: the KASAN trace was reproduced in QEMU using a minimal custom
+  ACPI SSDT exposing the Lenovo ThinkCenter WMI certificate GUIDs while
+  racing concurrent userspace sysfs writes to Admin/signature against
+  WMI driver unbind.
+- v1: https://lore.kernel.org/r/20261221161022.557060-1-0xbeac@gmail.com
+
+ drivers/platform/x86/lenovo/think-lmi.c | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/platform/x86/lenovo/think-lmi.c b/drivers/platform/x86/lenovo/think-lmi.c
+--- a/drivers/platform/x86/lenovo/think-lmi.c
++++ b/drivers/platform/x86/lenovo/think-lmi.c
+@@ -1263,6 +1263,8 @@ static void tlmi_pwd_setting_release(str
+ {
+ 	struct tlmi_pwd_setting *setting = to_tlmi_pwd_setting(kobj);
+ 
++	kfree(setting->signature);
++	kfree(setting->save_signature);
+ 	kfree(setting);
+ }
+ 
+@@ -1458,14 +1460,6 @@ static void tlmi_release_attr(void)
+ 
+ 	kset_unregister(tlmi_priv.attribute_kset);
+ 
+-	/* Free up any saved signatures */
+-	kfree(tlmi_priv.pwd_admin->signature);
+-	kfree(tlmi_priv.pwd_admin->save_signature);
+-	if (tlmi_priv.pwd_system) {
+-		kfree(tlmi_priv.pwd_system->signature);
+-		kfree(tlmi_priv.pwd_system->save_signature);
+-	}
+-
+ 	/* Authentication structures */
+ 	list_for_each_entry_safe(pos, n, &tlmi_priv.authentication_kset->list, entry)
+ 		kobject_put(pos);
+-- 
+2.47.3
