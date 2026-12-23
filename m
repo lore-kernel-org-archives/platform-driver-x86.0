@@ -1,91 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798060459;
-	b=YUPNNeboTEuWk1Nl+LOmRUNwA/Ajr/QDGliYFc0ewBjyTnvrXLZ8T7iQFww3P312mXeJ
-	 7f9ZQY9EpytMPivr4nPosU2CRUGOVa/N0ASvadm1FUAHNWtuqWLq9V1MipLiUW+PjDtTo
-	 aRCIiG+kxErxKOV4k3qTxdj+D8aSH9szYLLa7IRxQKsFUQ6AxZpKxPVMqcmoLg2nAJeWi
-	 ad1pkwQwvPWPs3zP5eJRIHXOQCAQRQd9cB+rD8xVXitXES7c9gAf69fRD5rMLwH5P6QSo
-	 Jco8rEN9F5HTXCsC/roH5/5gNXOgXlIrAv5dZ3Jb8AiTTGxfsCykhZg3+MsQjYbSjwA==
+	t=1798063279;
+	b=Ue81AZVWiThrrjPfl4xhjalZK8ToGPzmW8ZvDpIiCHOZFfzEXimvUlxq2kMa6UlikUnQ
+	 2B7LhVxJx8ca6yeeGq8g4y+hCqy1p6WKHcYDAGAK0YaG7vQy7WS44NgV+82Ci7mnw7+HH
+	 zWkDD5s0sEnRYm5UVwuyAZqbINQbOoQKDK7DmRVNNol4M3at1ZXTEJOgwcghX95rLHWpc
+	 dkIMkDEFv/4HQ2ulAreVrBGGWQQKhWDs3PkPNh6BXDJT8eGBYmD5dNLNPw2vsGj1jDhgq
+	 8e7DafZUK8zhkPvNKrgSlYekrN2X7p9Q42weSCaO4humyaJ7Fu43lkSFVkwk6RE/deA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798060459;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=NBBsaYsCnyZ4xrlpu8s3AhRRfphcmf/Pp0XCuwK25W0=;
-	b=q1Rrd9PKYopMXRq8JCfO0OoqeAT0j0AKXKcmJ7dJee7sosz5ZAMsxgJZQihiMjclEAPm
-	 hb0fUrN/tKsau3S+YuR2YzY33OawlmE+KLkq+PUsNTnyfllEyZoiiAHNE2GEu/pd5cOYU
-	 aZfpT5MYsoE5VNcEbfNG9sBlnwyxgdwvNdQwurHBqgMU/1WatTnksSjIC4Sgam7adJB6Y
-	 yOiBC8UrKsOk3rYLZ6EdinxBTMnseqsfLFfxlxF4/aC0VpwzXJG8IRAOG1Dw7PBTA2gdo
-	 6leqBLKXmiaIocQBvzK6qLvOvwFuOXaUm9OPRKW3Nm1JpGgElrjYjYZojxRz0g4tE2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798063279;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=XN+HQO8gAUx15ffyPXMRFRM7FJNkYN/BCPa/XWoiewc=;
+	b=5b6T1eTp2NPFeNSIkwl6MAzRROysNJib6P4F/sGjnj3ZNS40gVbY/elLo351swWch1tf
+	 RR4T5Kl2Byycc3fhPBjaqh9rScJY9GwfqoZoEPukyZLKiqWFlEWQOfGifVNM4k9NN9FV9
+	 LCL5bfK2kODi+h/WFbNAKrrTlaaQl/izvCapYhdfNDGQydyHpdf7F/C9YkOgzPBtKtlkD
+	 J5MctEdYvScnZbFus2MUfR/UpG6O1fUPyT3ZgL3Gfbg86LczX2RN7IprneziKWSrthhxT
+	 gikfhlzh/iRqBl71PpH0INhHBxI8/RtKBLepkzVxZgYHpwYQ0boe8Zq9EFVJFW/o97Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xTRKZNwa;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kATyysBA;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=atR2G68v;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6882E606A31F
-	for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 21:14:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6882E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F22606A685
+	for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 22:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65F22606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xTRKZNwa
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f5a03b2257so16443955ad.2
-        for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 13:14:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kATyysBA;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=atR2G68v
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNJLpmw3697283
+	for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 22:01:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=XN+HQO8gAUx15ffyPXMRFRM7
+	FJNkYN/BCPa/XWoiewc=; b=kATyysBAgVIuxVfkxYhI5ST5uGOhF4zB4RkHjJq8
+	Cx0OFdOmFgqJ00GBDOXkbWt7CYrsEsmcmXOXhDtcjPq/Y+y0L7IL5gYWjNQDeUEQ
+	6usFEWy+NwF/HBS2dWd/E4lImUHMEv2hohUAo+aCVrvGIXo5PMFomYC2E876SFxS
+	icBZa50DDg04BHDj6mJt6C8jgZ0jpvvJ+6oupQ3DXD68SrST0EcQ0VZTkTxwm7RX
+	D9j3zqJ5kjuDnLTsBnf59Ckkg6PEWJcfHCyVjTQAY0PD+tBt9ObnN24rt8tekCAY
+	dyviSYTBIXFVXeXuTytmre7zHwsMua2f6l/3MbZRJYnk0g==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9stanh9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 22:01:18 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33713e5e6daso3082298eec.0
+        for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 14:01:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798060459; x=1798665259; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NBBsaYsCnyZ4xrlpu8s3AhRRfphcmf/Pp0XCuwK25W0=;
-        b=xTRKZNwaBrGXCDzOsB6TV/iVyIgthDSb6+PbxgpsIGvSiPZboE1SynAVVCGLZA+VOF
-         955in+JCQQ+PGRx2kG917BP698059vMnX4kBMhJLNhBGZZlLl++jK71XLuEHXB9Lw8JA
-         kWC5/2TKHCGmbC9TqoZNjeRPZ7rnTWzLPH6WKeMIrWnRCJc3o+X8nEGBly2VnKl2ULfy
-         /IyElRzFZ58oEzvxPFXBAM/Hf8fRALicEAdWdRDwwSoM1B5wy6SZUgbFsEBmuPnHfVg6
-         ziXQRvE1CYOiHpIisQKXLEKiF3BS7Zmfy6331HHaD+T9Axt94DIwMuJQVmGLZe3KB8iA
-         tbug==
+        d=oss.qualcomm.com; s=google; t=1798063277; x=1798668077; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XN+HQO8gAUx15ffyPXMRFRM7FJNkYN/BCPa/XWoiewc=;
+        b=atR2G68vJJUivMQ702pAHPWpM3rD64GvY77OMbb/O7seXLcCgYp9xMjpuxSRy5I2BD
+         j4IXmU6kUVUu1Kyab3K2tbr2RIj8ncgo+hQbU0cXhHaNn11oJhlPhNe27hwFH9+YQ/Vv
+         l4XL6O5Jsxa6la11xbqsgQTgTEuUgEnbFqp/aYR4HElnaQHSGohnksxQWQPhS+dNlZkf
+         0PuT6qPsZd7HpSCwsbui1RcfyDHZMXrjQrjRIFdliRFDkzmjAJBGKuO6h84HoHHD+fLL
+         qsCIvZa1D43cbq6V83GLPYaZ3yiOPTwwdKGE1HZWk0PrmEXEAuFpgZmox4vT978zXRQL
+         MUCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798060459; x=1798665259;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NBBsaYsCnyZ4xrlpu8s3AhRRfphcmf/Pp0XCuwK25W0=;
-        b=hx48wrcfupJy3rfkdXRMChRyTwwSfmsqkzKXClaSo/Ix/FTYkiGoo7YhX7tdE6Ods8
-         blewb4k//Cs7ebKsVKHmeSbXV04uT4ks5+AQIqRyjvnqF8VEx0OKDNcFr0+71oRdFf1L
-         1/clHyLLYeNIZYGM0SH3FtScNEz0JQbfouo3PVfUMet8GlsV/vN3YmlOEFY4YcAHkfzn
-         lz9Pxb7hEg+Sgt9Wn4sDxPVFlU6pH73ziqgV38KN9LT7eYj/ocAmgpF99YyZI7z0QuI7
-         w4t0QkeQB/megOszHrO8Z4Psav7Ghoq4fzyZrRo9I9j/WSDLeh72lewS3e/6s6BeC/rc
-         Qe5Q==
-X-Gm-Message-State: AB4q+uFFnHCClJUz3qMygZK68ffZusI6iKv2uiqfa3V4MY8DukdEY03+
-	Kgem8Cbee9OWM9U0Eq+OJ3YLH8XdNQDl45QYo0/TdjSCAPk/EUnZQ2X0g41yZoQ=
-X-Gm-Gg: AZFdTZc3XSGdjBx4RgkaaW1Y+oETAJrACVA4fvh4AeKd9gTXS0hkMoK3JGug1HnVEm5
-	FuTJshgDAr7DaBGQ+/36jOC4JpGcFvjNAtYVvnbRYxvdp1B9uDliPK3PjFZ5r92nG1wBJkFW9oC
-	lvwY07PUzrG/Eoic9Fi14/vY9ja9Wl5YcEjIahRK+VuChAxgiO32VJ6XMTEz9c3VrwJOQznuO+6
-	u0lh8/AZiynOPzFXd9WnsLiFZOKH0jDbvfWpsmGn/TwiaXI0Dxk1BGz06lDd0vfDLckTgQWlDHY
-	EdL2I7fAFWGVx2VsKhOXkh6P7RsgzQPlb7ICJk0Al7pGSWOTXYpPWFnwPDZLC5zBY4mp19vowS/
-	JY+XH2fBack1sm6pF1hAblueoygTzDdbZ+ykmf9XF1UhbB35wC+TmWjAgehpTeELp0ATrT7LDPV
-	BrN4Xn5Upp/8Lj9wu9/mP4lKPD2D0cNsyOuxZwgOosDb1+rP8CBAMapUEXNyofb12sYEDaV0VeP
-	PIWR2z6ZnS0CyD2mQ0VqV2kauveanEhQBQRhxvAjzTUV3VHd9FXcC4HL7NkhLCcKo1NzO4pb/+c
-	D2lvrVe1Jv45kY5njGvoBW+RMsnlsxR1Tp8ejcHS4StyxDsvKTunhfdikmA=
-X-Received: by 2002:a17:902:db0a:b0:2f7:672d:bc91 with SMTP id d9443c01a7336-2f772300320mr54340315ad.20.1798060458537;
-        Wed, 23 Dec 2026 13:14:18 -0800 (PST)
-Received: from solaris ([2405:201:680c:4065:1dac:a0ed:c796:ef6d])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212744sm101904665ad.22.2026.12.23.13.14.16
+        d=1e100.net; s=20260707; t=1798063277; x=1798668077;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XN+HQO8gAUx15ffyPXMRFRM7FJNkYN/BCPa/XWoiewc=;
+        b=ToG8jFVY3xHke+bJQvaNguRYmxOcpP2q8cPSlbg/lxqutVQG8mvJQwbMu4bNxMZiFt
+         OXAdzn7yBlWgxZH8p27Z2uMOZHJ4yIiVwCkeVVS05dVoBQAYkKNMZXd1WVVgPyv733Y0
+         JoNgtolmNoJa0JBHXPGoNK1ovG/QHdym6FvL+Mt73Z3dnQ8exEEawGFZbGXJmDztOMGe
+         ZfQMbepyIHaOosyuDP9iwRhNnGim5WSWi0n1jNG281tULGvVj+T3EaowGoaH5AlkzHxl
+         ksdmG1SB52q/eBPZ49i1uXJ+w9eO2/qIf8gl8ShMejSu/Oheckc4zMLwQwp3d0jKkUid
+         A/Xw==
+X-Forwarded-Encrypted: i=1; AL+hErFRdnhIiTx9KFYIp5nPPeiwPqfJnMi0OCPBYNPnw9x2j4e3fmcRc7e7bDSOjRzED7ZffgFi8gzE/sRkDItS5WTqDBWW@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbeIXklev6hb55mCi/WoiFXVsNtnubyoSvXIoRuvGb/nG7X86m
+	WwRKXVwhlfEZuvyPtoUJFB4kkqxO/7N2AFMAgENLpk3MayLLLjf/EBWfWXnnEcbuH6VvG4n6kOA
+	sxXnRBqBzzwNdIpqAT9MwMvfy7dzw2HM63cLx/UyjNu5HEefEdIsqWtD18h/yHqtvwkeHjdACS/
+	lj
+X-Gm-Gg: AZFdTZf+UoE8KBzTuEXnw5G/AGpsUIz7qqQEq/2wfzsrw5cUMFMSuIx0BLjEsJtQhOK
+	0Kt0wQC0SCQAke+9+tQyPsAx23rXB+5s++yiICcqmLXUBPdTLI/uCAAIRqHa7nlbfHbGOHal0kV
+	mfduj4wBIrisyscXW73y0G0S4y36Ix6MY7+Tlh7SSatt79yhJxExkskgkqK2Hh4zsiJqm9QL9GV
+	Z0p8gFxMdUm86yayXQyLLa4ygtMBKyxZ+skyZ5rB9+CTvJk9l56qzBQ5svns5FLsm/3utjx4tI5
+	gH9UExrFlADYDggs4rWoYLRmCNapOlau5Bsgz2rOQqGu2Xr3OLE++gFdAlJzOS6sUfPXFQAOacm
+	8bKR4kSC2lUk082Iz1HvPfk6HxzLpjErB93DxudxKvpraPV7R0QvFWwjNcKe68NCZYV4CenHy+o
+	vppNKTsehndMIdxeSMewS0wgbvF5INn7mEgQ==
+X-Received: by 2002:a05:7300:2302:b0:381:1926:dba3 with SMTP id 5a478bee46e88-38b145b529amr8368046eec.0.1798063277115;
+        Wed, 23 Dec 2026 14:01:17 -0800 (PST)
+X-Received: by 2002:a05:7300:2302:b0:381:1926:dba3 with SMTP id 5a478bee46e88-38b145b529amr8368001eec.0.1798063276581;
+        Wed, 23 Dec 2026 14:01:16 -0800 (PST)
+Received: from hu-ashoraj-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338226sm45419525eec.14.2026.12.23.14.01.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 13:14:18 -0800 (PST)
-From: Siddhartha Shashwat <siddharthashashwat@gmail.com>
-To: platform-driver-x86@vger.kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	hansg@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	technosfan14@gmail.com,
-	Siddhartha Shashwat <siddharthashashwat@gmail.com>
-Subject: [PATCH] platform/x86: hp-wmi: Fix automatic fan mode on Victus 15-fb3xxx (8DD0)
-Date: Thu, 24 Dec 2026 02:42:33 +0530
-Message-ID: <20261223211233.14444-1-siddharthashashwat@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Wed, 23 Dec 2026 14:01:16 -0800 (PST)
+Date: Wed, 23 Dec 2026 14:01:14 -0800
+From: Ashok Raj <ashok.raj@oss.qualcomm.com>
+To: Ehab Ababneh <ehab.ababneh@intel.com>
+Cc: ilpo.jarvinen@linux.intel.com, hansg@kernel.org, tony.luck@intel.com,
+        ashok.raj.linux@gmail.com, platform-driver-x86@vger.kernel.org,
+        linux-kernel@vger.kernel.org, tglx@kernel.org, mingo@redhat.com,
+        bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+        hpa@zytor.com, rostedt@goodmis.org, mhiramat@kernel.org,
+        mathieu.desnoyers@efficios.com, linux-trace-kernel@vger.kernel.org,
+        peterz@infradead.org, sathyanarayanan.kuppuswamy@linux.intel.com,
+        Ashok Raj <ashok.raj@oss.qualcomm.com>
+Subject: Re: [PATCH v4 09/18] platform/x86/intel/ifs: Select CPUs from
+ topology_cluster_cpumask() for simultaneous IFS tests
+Message-ID: <ayxEqpjTaTVZEoF3@hu-ashoraj-lv.qualcomm.com>
+References: <20261216004853.429364-1-ehab.ababneh@intel.com>
+ <20261216004853.429364-10-ehab.ababneh@intel.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -95,92 +128,66 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261216004853.429364-10-ehab.ababneh@intel.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA4NSBTYWx0ZWRfX0PbT5BjxKnJE
+ U6cakMv/J/K/qCimg8lM4nJMEbj+GfiJlTSgs5JoMO2qXT6Hi4BP87gxKAMHTt73TnNyWAKTQt4
+ 6bQoGwvHJKPwFRAnTJSSzddkdUvxd5k=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA4NSBTYWx0ZWRfX/84Hjy++PPV8
+ cpI2DS6euCoroRsOauAt087cRdsRQIX+VkHNROWR7HOw+5f7Hl44DDGE5Oxhmn8JCltNtUKiHxF
+ AzPdJtCsvXs2MXiXiiDCwYJpfCZCWSofh+IEHJq/M9JM8udvDeqh2MIJTUqoqF4skWIIx+82AfQ
+ 0UpfEs4cHRbto72PO3fXVXGIS0NGDPNn1asUJK4o9zcdaeP7JpYlrD6cJxVbfc6ko6aHf7p8Gse
+ 5wiqPmDA+s6TeKIT57adKNB3Gc/86eniL7X7Y98K/Po3sIeVIwgHnNpSaJHU1QnAE56fMO/RCRM
+ ypIihDdpjAaKQPP0hN1bM5FG2J2w0UUgQPxeeoAEGfaMmbr1UJ9nvDTEcHFD7Gt2sdHrv7diiQG
+ 7vEflTF5pEm2V+PI7bvHjmHwt5FhL8MUZbqAOj6E/CAlnKAsUN4R7F9qQGNyunt/301v6rttrxH
+ X8AA6g+WyTr+S7Gz3GQ==
+X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2c44ae cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=QyXUC8HyAAAA:8 a=7PH2oCCeVbEOQfVSQVwA:9 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-ORIG-GUID: l3PhTLFrSSit_ZK9FoDj5wGGf9fmP1NR
+X-Proofpoint-GUID: l3PhTLFrSSit_ZK9FoDj5wGGf9fmP1NR
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_06,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 spamscore=0 impostorscore=0 clxscore=1011
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230085
 
-The 8DD0 board is currently mapped to omen_v1_no_ec_board_params.
-With that mapping, writing 2 (automatic) to the hwmon pwm1_enable
-attribute while the fans are running stops both fans immediately.
-They start again about 120 seconds later, when the firmware falls
-back on its own. During this window the CPU reached 86 degrees C
-under CPU and GPU load with the fans at 0 RPM.
+On Tue, Dec 15, 2026 at 05:48:44PM -0700, Ehab Ababneh wrote:
+> From: Jithu Joseph <jithu.joseph@intel.com>
 
-The board uses the v0 thermal policy and not the Omen v1 one, and
-it needs different fan handling: resetting the fan speed when
-leaving max fan mode leaves its fans stopped, while disabling max fan
-mode and re-applying the active platform profile returns control to
-the firmware's fan curve.
+[snip]
 
-Add Victus v0 thermal profile parameters (still without EC profile
-readback) and legacy fan profile parameters with
-fan_speed_auto_reapply set, and map 8DD0 to them.
+> +/*
+> + * Run @fn simultaneously on all CPUs that must start the test together with
+> + * @cpu: all threads of the cluster if all logical processors must join,
+> + * otherwise all threads of the core.
+> + */
+> +static void ifs_stop_cpus(struct ifs_data *ifsd, int cpu, cpu_stop_fn_t fn, void *data)
+> +{
+> +	if (ifsd->all_lp_join)
+> +		stop_cluster_cpuslocked(cpu, fn, data);
+> +	else
+> +		stop_core_cpuslocked(cpu, fn, data);
+> +}
+> +
 
-Tested on an HP Victus 15-fb3012AX, board 8DD0, BIOS F.16, with
-hp-wmi.c from for-next built out of tree against kernel
-7.3.9-arch1-1:
- - writing 2 to pwm1_enable with the fans running keeps them running
- - fans ramp up under GPU load (FurMark) in automatic mode
- - after a reboot the fans follow the firmware curve immediately,
-   also after waiting more than 120 s
 
-Fixes: 955d32f51373 ("platform/x86: hp-wmi: Add Victus 15-fb3xxx support")
-Signed-off-by: Siddhartha Shashwat <siddharthashashwat@gmail.com>
----
- drivers/platform/x86/hp/hp-wmi.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+When all_lp_join is false, should SAF run only on the requested CPU, or
+on all its SMU siblings? The mask says one and the dispatch seems do do
+something different. 
 
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index d4b840bf87..a620863f42 100644
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -131,6 +131,13 @@ static const struct thermal_profile_params victus_s_thermal_params = {
- 	.ec_tp_offset	= HP_EC_OFFSET_UNKNOWN,
- };
- 
-+static const struct thermal_profile_params victus_v0_no_ec_thermal_params = {
-+	.performance	= HP_VICTUS_THERMAL_PROFILE_PERFORMANCE,
-+	.balanced	= HP_VICTUS_THERMAL_PROFILE_DEFAULT,
-+	.low_power	= HP_VICTUS_THERMAL_PROFILE_QUIET,
-+	.ec_tp_offset	= HP_NO_THERMAL_PROFILE_OFFSET,
-+};
-+
- static const struct thermal_profile_params victus_s_ec_thermal_params = {
- 	.performance	= HP_VICTUS_THERMAL_PROFILE_PERFORMANCE,
- 	.balanced	= HP_VICTUS_THERMAL_PROFILE_DEFAULT,
-@@ -178,6 +185,13 @@ struct hp_wmi_board_params {
- };
- 
- static int hp_wmi_get_fan_speed_victus_s(int fan);
-+static int hp_wmi_get_fan_speed(int fan);
-+
-+static const struct hp_wmi_fan_profile_params legacy_fan_profile_params = {
-+	.get_fan_speed	= hp_wmi_get_fan_speed,
-+	.fan_table	= false,
-+	.fan_speed_auto_reapply = true,
-+};
- 
- static const struct hp_wmi_fan_profile_params victus_s_fan_profile_params = {
- 	.get_fan_speed	= hp_wmi_get_fan_speed_victus_s,
-@@ -190,6 +204,11 @@ static const struct hp_wmi_fan_profile_params victus_s_ec_fan_profile_params = {
- 	.fan_table	= true,
- };
- 
-+static const struct hp_wmi_board_params victus_v0_no_ec_board_params = {
-+	.thermal_profile	= &victus_v0_no_ec_thermal_params,
-+	.fan_profile		= &legacy_fan_profile_params,
-+};
-+
- static const struct hp_wmi_board_params victus_s_board_params = {
- 	.thermal_profile	= &victus_s_thermal_params,
- 	.fan_profile		= &victus_s_fan_profile_params,
-@@ -420,7 +439,7 @@ static const struct dmi_system_id hp_wmi_feature_boards[] __initconst = {
- 	},
- 	{
- 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8DD0") },
--		.driver_data = (void *)&omen_v1_no_ec_board_params,
-+		.driver_data = (void *)&victus_v0_no_ec_board_params,
- 	},
- 	{
- 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8DD6") },
--- 
-2.56.1
+On systems supporting HT, have you tried disabling HT in BIOS and
+running the tests? I suppose it should work.
 
+Also just for sanity, having the sibling offline and running either just
+on the primary or the secondary alone should also work?
+
+Cheers,
+Ashok
