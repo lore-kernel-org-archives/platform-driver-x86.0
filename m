@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035606;
-	b=yDmmZQIbg6YHdVts13/+BNhpBEf82TwCrHKpz9dBIK7n65m8YFfyA5WiwKus/qGo5jbV
-	 2/EcRafSylOHITs4aKMEMc8Oi3p9VG9wa3odXIi/9hzTcCouS5yrirXKlPFMTKtDgRVD7
-	 OXYLeQtJMmwwSrrwQSeOPE7cQNO3C/oIAuLI9M0Md63qoQHUqEzzc0DL/4tI0pzW9J7sM
-	 5c6FqPKrqeZIPWcR9HCGOgiTyvE6Gkv4ABAguS3QtwiqIAIx8MKKCTNan78gFbUwqVL/5
-	 JFmHRKofB3yysm2zTrTeWkSb501nv5arUM2EXsNPmx5pQyUFWhD9evo8NT50WEwmtMw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035606;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=U0EbylKpE35FQ/XSis5kWX0jvG/hwKN4LKMFDR4FbHk=;
-	b=dUc4a+4JkI31aNLTl8KqVR4DWquqnYfc1JX4T+1RbuN/c1VLnf+SFCcugcsjb6j90CQi
-	 Nv7lJC3a88YPV78intGrSOVvnBSeJs6phTtD0PjOiutybRF3WnjzgdUp9twJDzxK0Bk53
-	 861z7n8QX+6uSrxiWE7laqK0kqrsiVbq4uw5uixIKf/Gbe/GSrGyRCjgwWjDMTzjgl8ti
-	 7wkc0aqzzCirjVbmdLAASlDUw+/xxzLN4sJB1IvJ76cCH+TqMYwI1Y+lqwMDFcaIz9t7a
-	 LCxaY+P9icUVRmp3dmCfQi/y9kQh/OCQjl2gBD1uFUxVJ25Py79Z1wdL5gLp+6TJWLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tuxedocomputers.com;
-	spf=pass smtp.mailfrom=tuxedocomputers.com;
-	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=OK8Put7+;
-	arc=none smtp.remote-ip=157.90.84.7
-Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798038265;
+	b=3RGXevIt2qXB39nxUg+hp5Psb+uVoD6D71mXGyUdXyA0QU5VnUJg7qudJN5Q+VRgCI+j
+	 M4vM4WUT2R4UdCCFdavFJM6V7dvq7uDhl60R6bPT8xxvcU5cfAltKiK6LJF7yFfSjCuOy
+	 7CVAtEc0a7ok0+gSECI57fqT6MSDtpztMvvY4bTP3cC+JGpJ8vazuLQ2s1xh+rhWnZ23r
+	 P4+JW1vQkDaB5cvfdgJy2COZ742kDZRXDuBI9+fMtbm4SyeBsJWERmI2trjrep+Qs51zF
+	 ucLtZDSOA/IldRnHnArFsSi1yRGEHJVx2tInf629Czqv+yLI6p2hSCSd5p5YNjEqaXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038265;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ud9KzOAEJIvfbDx07gKCtxKwvY53PmjodjQMpGQyb3w=;
+	b=HOLlYFdYBVlk8v6582ldRixC5uEblvNQAWd4WsP6Cu2KcW1pbPvBCkGCZ3Bg8Bkt2UVl
+	 wTZRGmGHXx54y0o3xt2m03lb7F0F4Mj2Op+Fx532lGLFxskhgPCsfOKNb9le8ZVRx+wnZ
+	 FSeqfIS4yW+c63UdhTDS9jh6dS3lBbVmXd0/2HRtal1KHzTygLD+aTX/+oCEYuA222dWF
+	 ibQM0fWcT54pT8nnvcFdA8IhAeJjKe4p2un4NH2llANWdQr1uYTyrsIRC9/1EGvDoNIVQ
+	 6HBjILpe99VWgkXiPzvna0TuKXWkjMHJP6qiJY3/ZrCSMvcVOIVrGaP/sXPdPVr1mUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qd4BdZ23;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D93606A31A
-	for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 14:20:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7D93606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D49C606A33C
+	for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 15:04:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D49C606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=OK8Put7+
-Received: from [10.10.11.130] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
-	(Authenticated sender: a.erhardt@tuxedocomputers.com)
-	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id B547D2FC004D;
-	Wed, 23 Dec 2026 15:19:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
-	s=default; t=1798035596;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=U0EbylKpE35FQ/XSis5kWX0jvG/hwKN4LKMFDR4FbHk=;
-	b=OK8Put7+td+dfxADLaFtTGvZvqz3G4w4UGe8SCTLAmwtXd1FBInKSFhs/9uzz9iRahNDIo
-	4wrulAvzoTeXWjtNRNfvAOs+RKiXmvJuyopVCyf2GjBHzsEMTNXF/Ipo+MwMgLPON3SK37
-	/se8fR68Z5W0YUq96Wm7CmgRpX/27mg=
-Authentication-Results: mail.tuxedocomputers.com;
-	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
-Message-ID: <d1815e54-0fc6-4d3a-b038-369391598f72@tuxedocomputers.com>
-Date: Wed, 23 Dec 2026 15:19:56 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qd4BdZ23
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso2252892a12.3
+        for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 07:04:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798038264; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ncBII4hLz8k9DKtMk46NODtqVx+lMbBPHkkqZ05ATJXPcy5kARL5KeUADQ/QkXHYvX
+         5FbZ023ST3+cNpefOCfGJfge7iblKqQbZTE/djUOLr+e7fx4GcgbB+XWZfgiqdory6fx
+         2Q6xYZf8gRyfX+QRIZ4QN46jkseTRszA36+pek7i/mS/CqmdVXmMTQcQHptAgAQhh9rE
+         ySphIQtUgK+iLcpU5q1QUhFhnFq1K8uPnKcXgUupa6D85F6yLbcEKIhpXhE7ZKfrTon6
+         QJ2SkCaqzoJLOXIhZhqNi1vivpjM0BbH+iJNA9aKg8lJ9DMuL/ucMQ8xFDFz15cI9FcX
+         AK5A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Ud9KzOAEJIvfbDx07gKCtxKwvY53PmjodjQMpGQyb3w=;
+        fh=XqAQvOpA7XeBZqxTXFEIHxGPoI0g6wJk7Y20vaC+JQ0=;
+        b=am4oB86muGP5/x75nfqk+UO4hV0Hw24wEn7NU4OCoCW6ILYQOzWaj+EJDTvfPZW9DP
+         APFsoT98mMCpz1HvmG4nj6pUPrpkEyN2tUpdzawAZ/3Z4t0wneh/UczHNBxAMck+edq4
+         llb1cIz8O2UOpBRWYupDkbIVOduj4mwxtgEtNlcC5A2Xrrp3IooiuiBSvKjsPBJi5H4G
+         XL/VuUvwbmUu4lmufnYTsDcSCDTTVJ01liwBBhHW3S9y8pz6D2Cms/1iWmjhUMFl6kDO
+         o16zMPsrr3W8r2cgVPKyflkF9chGvWVaJVFGRKy/eYtnkf266h4oO+WU0VAYRxK8UvUe
+         cztA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798038264; x=1798643064; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ud9KzOAEJIvfbDx07gKCtxKwvY53PmjodjQMpGQyb3w=;
+        b=Qd4BdZ23qhF5raXChq0X1nG5vNfZQbS3eBkstHlN5ZRSKgoGXr5SY0RyeBS4Oh8ffH
+         2lWxCeUjMpo53qE9NCD9T/vzrgHtQZk3Es2kYLk7MD2TLu+tpPPnd5lGihV8vDaW0yAO
+         OeRP83/XdkToh1ZHJL+bMv9Vksx+UgF8EZ8ndn9kBggA79KwPXOzrl5Lz8lICKqWPICu
+         Wb36Orf++UpywzGTLbWJtc/APE93vQLslSqdu5A+6AuBG1XPw+NecxXb0MS0vR5PpACH
+         s/22fURxLUdGvBk4nnl1y0YPNy/3cWV5hSdWMpOeBdKYbG8OrEF2n0FQ9eEP/JwJ3dyv
+         8M1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798038264; x=1798643064;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ud9KzOAEJIvfbDx07gKCtxKwvY53PmjodjQMpGQyb3w=;
+        b=oTuJ5JrIsJeRbq1FIXTRoxz/uaxMnYCxaatamqBsodXqOpR6VTd6BawAOIcjLh6HVo
+         IFRoksxjtztz9eGLAqsbILTDR68JvIdFFsU80KalsehhYNq8LKW/VFrIzrb+xe+bzwhb
+         vPpp3TBmUWZ+0U8d7lAQKHRFnhT8qoe4mA+t5fifjciVs9yi8THVcApGtJPuC6a0ho2+
+         lIgX4eyqFRLHe01+zTm7ntZ81s24l+MXrUxWpVr36zT+f+2gWy5nlXm3StYvNzkx628U
+         Skjsu093nma95RddZDvqwUMWfwGD2wKmXA1BdA8tvtkl/DEeBg6h+zeXIl9khWL86MZ0
+         SnyQ==
+X-Forwarded-Encrypted: i=1; AL+hErFdBhR2TWlmyNdFk43mEw2kQJSFnp1MEvOB62leWYKI8GcFN7nzrQA8Kldjr2UzUSejs8fj2dOuI272Jzq7lvgshORk@vger.kernel.org
+X-Gm-Message-State: AB4q+uGa7z+0pP09Y5ijeC0NEUe/i1pyE7d0zQF9e7U6lXpx6VvMPGkI
+	0m+U/NYG+jU0vuqWbwLYLx5vVWJn2rKevYwAoC5bhdh7Cf22TKpw8yW2A+5cVPsMUk3CMvR12fY
+	xLXUeTieOSy38Y+0s93WvOk/DvjWIPa0=
+X-Gm-Gg: AZFdTZeC5K7rixvOwuwaOcRKN7tOkDxOX9/N09SRrxbtIGqAzq5bkkCwsfrVyiqyvxj
+	63N7BSVf+ob9FRhfn/3797XF8QCBTwbXWihtHsV8prCUDPZ1ipI7r3CyP1zqZmh+nvJEKKqK1vD
+	j1guLgjnmG25kfze7FD8FLnxdiG8XCCe7G0JhmyE0dyARM2z80t59I3o22i2jzswRR3ER5EPyUg
+	r86oLlTfAnGuORGihJBgME6kpXxem3EU9tSheUEpwR0l7FdE3HFzjD0yYU+q+Y+qyplJk8ZcbEf
+	HwfTQxhsiyPNgzpkLdVMuTQd0sIBTuV31FIpi4cPeFRpqJWAVheQu/XiOUxR52/TX+vWCGaND9S
+	bADHVamIjXz93pYNYisvI8sru79HmRp0L5OmRGvYEcEPQlyGPfP3iDg8mZEil4Bthrb4u+10y9+
+	SZCVMXAV9PZG6nsWxxxv3wje3wX717DDlhMloQ1zvpEs/fdCAjAyZcuzcc9BElm35TkYB1o/ENh
+	TazvtpgraeKhjA0YmzSY09IapQYVsYCLQ==
+X-Received: by 2002:a05:6402:2115:b0:6d0:1817:729e with SMTP id
+ 4fb4d7f45d1cf-6d2fcc61871mr3388759a12.3.1798038263487; Wed, 23 Dec 2026
+ 07:04:23 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -60,73 +106,58 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/x86/tuxedo: Fix out-of-bounds reads in report
- handler
-To: Werner Sembach <wse@tuxedocomputers.com>, Hans de Goede
- <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, sashiko-bot <sashiko-bot@kernel.org>
-References: <20261222-nb04-fix-uninit-v1-1-3030a787e6d9@tuxedocomputers.com>
-Content-Language: en-US
-From: Aaron Erhardt <aer@tuxedocomputers.com>
-In-Reply-To: <20261222-nb04-fix-uninit-v1-1-3030a787e6d9@tuxedocomputers.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <CA+yWORssgh4=FtPU1jVyEG8C1_-ZBxP3JXOv__=be+BzSXpzUw@mail.gmail.com>
+ <CABxCQKsC7QXTdAFBwkzOOEnYzRsULYQUmeuUGTRV-P9DyAJ5mA@mail.gmail.com>
+In-Reply-To: <CABxCQKsC7QXTdAFBwkzOOEnYzRsULYQUmeuUGTRV-P9DyAJ5mA@mail.gmail.com>
+From: =?UTF-8?Q?Mat=C4=9Bj_Duchaj?= <matyduchaj@gmail.com>
+Date: Wed, 23 Dec 2026 16:04:09 +0100
+X-Gm-Features: Aa3M54rSRgGKOJkvNlrHsgJHLqyTjjBBs99L62oUgNplsdNcOkGf-rQdgifJWF4
+Message-ID: <CA+yWORtwVsqZJYCRUROypgM3ntYVn25OEm2npH2UAYL+tZ4k=A@mail.gmail.com>
+Subject: Re: ThinkPad X12 Detachable Gen 1 (17ef:60fe) folio keyboard
+ backlight via HID 0xC4 & non-functional tpacpi::kbd_backlight
+To: Vishnu Sankar <vishnuocv@gmail.com>, =?UTF-8?Q?Mat=C4=9Bj_Duchaj?= <matyduchaj@gmail.com>
+Cc: linux-input@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+	jikos@kernel.org, bentiss@kernel.org, hansg@kernel.org, 
+	ilpo.jarvinen@linux.intel.com, mpearson-lenovo@squebb.ca, cchen50@lenovo.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Am 22.12.26 um 12:55 schrieb Aaron Erhardt:
-> So far, handle_lamp_multi_update_report() does not check whether the
-> lamp_count of a report is within the bounds of the underlying data
-> structure. A malicious HID report using a large lamp_count can cause
-> array index accesses on rep->lamp_id and rep->update_channels to extend
-> past the allocated HID report buffer.
-> 
-> On top of that, the lamp_id field isn't sanitized correctly and can
-> reach values up to and including the array size, but is used to index
-> that array later.
-> 
-> Fix both issues by sanitizing the report data.
+Hi Vishnu,
 
-Sorry for the noise, please ignore this. I meant to send another patch.
-This is the same as 
-https://lore.kernel.org/all/20261221-sashiko_nb04_fix-v1-1-c769bf09f2dd@tuxedocomputers.com/
+Thanks for checking that on the X13 and X12 Gen 2 too =E2=80=94 good to kno=
+w
+it's not just a Gen 1 quirk.
 
-> 
-> Reported-by: sashiko-bot <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/bug/linux-33fd77ce-d33e-4a6c-a605-6eabd8c4deb5
-> Fixes: cfd84b3f419b ("platform/x86/tuxedo: Add virtual LampArray for TUXEDO NB04 devices")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Aaron Erhardt <aer@tuxedocomputers.com>
-> ---
->  drivers/platform/x86/tuxedo/nb04/wmi_ab.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/platform/x86/tuxedo/nb04/wmi_ab.c b/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
-> index 5c56c6b1a85e..3d1b20c97613 100644
-> --- a/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
-> +++ b/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
-> @@ -615,8 +615,13 @@ static int handle_lamp_multi_update_report(struct hid_device *hdev,
->  	int ret;
->  
->  	// Catch bad reports and fail silently according to "HID Usage Tables v1.7"
-> +	if (rep->lamp_count > LAMP_MULTI_UPDATE_REPORT_LAMP_COUNT_MAX) {
-> +		hid_dbg(hdev, "Out of bounds lamp_count in lamp_multi_update_report. Skipping whole report!\n");
-> +		return sizeof(*rep);
-> +	}
-> +
->  	for (unsigned int i = 0; i < rep->lamp_count; ++i) {
-> -		if (rep->lamp_id[i] > driver_data->lamp_count) {
-> +		if (rep->lamp_id[i] >= driver_data->lamp_count) {
->  			hid_dbg(hdev, "Out of bounds lamp_id in lamp_multi_update_report. Skipping whole report!\n");
->  			return sizeof(*rep);
->  		}
-> 
-> ---
-> base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
-> change-id: 20261222-nb04-fix-uninit-e59ddeacd822
-> 
-> Best regards,
-> --  
-> Aaron Erhardt <aer@tuxedocomputers.com>
-> 
+> One question: your script waits 80 ms before reading 0xC4 after
+> Fn+Space. Did you see the old value without it?
 
+No, the 80 ms was just me playing it safe. I just tested reading 0xC4
+immediately (0 ms delay) right after getting 03 10 00 18 from Fn+Space,
+and it already had the new value every single time:
+
+  0 -> 1: +0.05..0.27 ms -> 1
+  1 -> 2: +0.07..17.27 ms -> 2 (GET_REPORT itself took ~17 ms here)
+  2 -> 0: +0.08..0.37 ms -> 0
+
+I also timed host writes (09 c4 XX) while I was at it =E2=80=94 0xC4 update=
+s
+immediately (< 0.7 ms) and the 03 10 00 18 echo always comes back around
+3.4 to 4.0 ms later:
+
+  write 1 -> 0xC4=3D1 (+0.12..0.25 ms), echo at +3.44 ms
+  write 2 -> 0xC4=3D2 (+0.35..0.60 ms), echo at +3.99 ms
+  write 0 -> 0xC4=3D0 (+0.35..0.68 ms), echo at +3.77 ms
+  write 1 -> 0xC4=3D1 (+0.31..0.59 ms), echo at +3.73 ms
+  write 0 -> 0xC4=3D0 (+0.34..0.67 ms), echo at +3.63 ms
+
+> Would you like to send the x12 gen 1 patch on top of mine, or should I
+> include it and credit you?
+
+Feel free to include X12 Gen 1 directly in your patch series and
+credit me if you want to, I'm really new to this so I have no idea
+what effort gets credit and what doesn't. definitely Cc me when you
+send
+them and I'll be glad to test on my machine.
+
+Best,
+Mat=C4=9Bj
