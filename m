@@ -1,96 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068000;
-	b=P8Na3KIM24FX8egIIxprPyJSphUENqe0G8/Y3yJ2uAByIyRkOtNuJoSzrP8qmdpkZ8rB
-	 Ozag8udIsez0JfG7ltpABu+2XqJBrAaDIFXw2SOYA+YGzG1gvtkE9M22tHuorKrtqeAbw
-	 llmd/qkFkrMNl0Gj7Nf3/mSBA+qzC20q4aDNGO1yi0zyAiuZM7s/iCVS89sx8Nwe2CZZn
-	 3B1zNdvAnu03ppdDCLOW6nyljfwgUDDSE8yI/m1uGwkb7dXQSugaysuCrEzmwxjdljN5w
-	 tQxDcqbJELUpzPZARLFPx2ZW7itZlNXRuP2zpSmQaA+ZkSGzwyD/VfjehwvTEGNOG+Q==
+	t=1798068121;
+	b=NUu1V64PpZZMky9z5K0ntE/ysM+mxtLomJHSZLotOhekMLkB2ZVJi22pMWTpzG3R0yBp
+	 a+pT4xhkxPg9wUWYB16jARTTzUZepgnn6NFAgV+gKBbEdFR7h0SDrfNMd+VTydYbDiA5C
+	 mb6FwfbiwS+mYY6/w5m22cRzRy0xEVIa/pEEOwVaBV6sZjie80hWegx2oUkouf/79I/ZQ
+	 qt7AlvJeOnDp1KFYeh0AGmIk39/9BVdj/99cCNlYmltnGParL4z90B79LupYa+WdYPUiC
+	 XkPRCMmxz6AzKDyk7h46ts+wtQbu5YshzfJiMqNSETsJUwzGSUgGjok9bBwQBcyOsWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798068121;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Iaz+KPlerRzsd0hlcPWWr+HnypZocCQAaRZiHGHBU8A=;
-	b=HznGSJVkgQKrpSTsBzRptc9v5zZrd1yyCIB7lAKvA7Vpgqiihy8RCThGMvwMEYZdPBXb
-	 7nTuxJwpZrU0k8LHANO10g8Kywf2bi93sum8s3+UUKlkv98t1HnsdPYngiPI1g0YnlEhR
-	 512XYDq+nAjIfGah3hHbZs6htGIughSCwtNh4hJr/ow7Z2S2XjmCEkZ3hZtj7Ita0+KVv
-	 nf9eNlg2lTdvnGaIJnsveIif1jE9WniPXo87IzeCO2e1SMwVyGizIJdn34KzIJV6QdGds
-	 IUnWQVm6UlNqSnKFkzq4REXogAbkXJraIyl2Yp7e40bXCSCANdNtZyEHzoEzfvaGLVA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=RECygmbcifsUnJiphvi+J0sPRd0/Ub7qd8DeOIaYpNc=;
+	b=q0bwzD1lnp39vWqn3GPcPbnaOKRSYZc1qOiY/TV6vc6Pf4LU+Zt/4zrhZK9A+tZMlG9B
+	 4udGddUVVrUJrH5GC9+fNUWOYF553fYXNdanZOkMdmmzfGXYIcjbD0fSO/ZaxevUHZTl2
+	 U9ntSx/CQgE8Z9Zo9w+waXIoEntrT2VYyaQDp4XgQbsWoie7rCwlCt1OWecpjhUIgsqFU
+	 nviVI/M3uFa8bnC9Bfb3iGFQuioaa+2YnMpIiIjDfR2u6C/aHU7uf+o3h51F5kSRiSzlk
+	 piZAv0W0Hz/697LReQD+QZPJRTaqSsXorkHUkT0FT8QFacm9IjlOfq0ugMzaV5drK/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VnbfyjV8;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BssV6Bes;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376F5606A682
-	for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 23:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 376F5606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81EC606A31F
+	for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 23:22:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C81EC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VnbfyjV8
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so17961915e9.0
-        for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 15:19:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BssV6Bes
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f7a4fad4a4so5166245ad.1
+        for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 15:22:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798067998; x=1798672798; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Iaz+KPlerRzsd0hlcPWWr+HnypZocCQAaRZiHGHBU8A=;
-        b=VnbfyjV8JvPCpWnCr+kd3K+Vve+TEbQvfWkVdgEykH5dxfsMllUec1UwDGlVe3uOaT
-         3tWRqBFLF4ltpwdUMeq5W313M7vPXX7sDLgaOaues1uKgHu6PkJ9enAMSotlaIIx6xX+
-         kb65O/ufQhYgzMATHQF9aPp5AP3VidADgsw+TGpB/6BbiKrH0j9qJrV5d1tTWCmbZ06L
-         LkDTSJJNaVf6047qldnHGUZwsJRjBbV/L5f3icwElkhyKsAu0fViNsdyi6vPF9qXAlTQ
-         G/RHlEZavOhV5ENZK97x8e4mkPRjpHqIO2v3GiJoLTvoLtra/qZr4/AKa8NodBw+JEGw
-         tYgQ==
+        d=gmail.com; s=20260707; t=1798068120; x=1798672920; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RECygmbcifsUnJiphvi+J0sPRd0/Ub7qd8DeOIaYpNc=;
+        b=BssV6BesTtLe4gC4Lyt3r9JHnnX+g59jW2Ga8w9Tl0jzTLcA4HJxKiD+QOy03uMJar
+         Le8iXcGemCGjrYqe/VQzW1cZ119sLXMAxVFGhgZTav4vuMZgTCL+zqcfqxPVF5GI/vX5
+         WNA6ZUh7fATz16V6LhqhSkdwjEz1OK9Gzq3epb0L17N4yHLiwNOsAgtcOzfiWAHreXM+
+         oVL1wZDPPPINBCWfU3Bh+/MYomAxe6GycLl69PlZ4rhsPygmmsW3OQ83g4W77u8upBZm
+         YjMmoKAYuC7a7J+UxBFWbUWRrFv8yD1PWDMjdOP2MvBkaM7bp1z80zLUy/3SgP1zAKHn
+         A5XA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798067998; x=1798672798;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Iaz+KPlerRzsd0hlcPWWr+HnypZocCQAaRZiHGHBU8A=;
-        b=xyViKMRXx0KvWufrNmnnUt1tnnD57hyRpdBsaCWilUj5lLlj4qM1y8j/YUM4l+fNmz
-         xK7W6lTCkcIcgD0bQ/S39zO9VaoVclXLb/CeF+n4TUbcc4WjCTY9hIzDpoPTeisyZ+1W
-         as6vGVrVulorlx/kabHpp2tbTWkOMib5j7HFVq8zogOVCOTamD/Nvxkxgjsx0oyz3oq7
-         ppqJ2yznknmPe02UFH6tG74ElItEg+JCCDwGytNzC1vXdn8OKHFNRnKcC6z7SZwl8WLp
-         XZiFuMn8zBoieZ60OwfD7SzDIYDY5FSMYfcHzXZ2qkvbop2BHWeNeqgIpQNHSUq0qANA
-         X4Bg==
-X-Forwarded-Encrypted: i=1; AL+hErFujMt4OgJRsPst83zi+vPs2p0YgdeXW9li+qPHLvPk1ZETNmoat+xdrbPYVWewWqvX4Mx5ju0l+bBfCfC3Gn2XRpT1@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1hcxy6c8/LufzhYHNUjzzhrM7dWu4AjkTIGW92tGAO90q7Rhw
-	ZrRJy9r+4a29jI189oX/y6I0wuHFDYKl7yW46qMAV67XycZ39fFtsNKa
-X-Gm-Gg: AZFdTZeFXLPiKwzh02P/jECID1q5Rb/HwQQY+pmZoDeooot6AyF57NHgV1jeR9CnVeO
-	7PCf792TV3X9EGSiLi8SH82GS7dbYAeZmvfC9tysKeIv93VLT54cfVkTpXqXBm8FT3SbZNAXzwY
-	er/z0kXNjtlCeDF1usAkOlpq1goGmH1nFJ/uozP+RTTzgGRC9BPXeTZMD9id9Zb/NapBwXegGTI
-	k3+hWfI9HiEWaHmLLKjalJ0o4sNRI/YoWkYXaxq8GbATjuVYL1DHfMjn/11g6Fc0nWbtjmdVku+
-	RacwYozek0OV89VC28rmZndAlRo3AGYf0aa8QDYSXJ6M2UOyndl52kz80QBq3ngBeLZCNZ6TGIJ
-	lN9BpZrhGL0F5BzH1SprThaKUKtxIcR7zKp7yoYjS+C8gK1Ym6YmQ7c67BurVWhJe0bmqyZ4ZNl
-	ZGhQHL3b0nESZXya1u1wcaKPoo0dRVOqw+XKDA2ErrjEusztGx/PFHN1tgnAW3bZlvbzGg3xJWF
-	e5pEdMKW5L3csSLFObQQHgNV58nfv3B7wkstG8iOGPCy5Cgid9ypDFQafEM6obpuUU5wuMkw3gV
-	zt2O7cwuCNSLgCJnwltu7QwIXG+nT/35bzEHQqpb7bFNutSsyuTkUltXIMrRQlJVAdPgTNdJvUR
-	VV2eP59mD8IAz7K8zfvYPFlGMpCMKhtKgZuw=
-X-Received: by 2002:a05:600c:46c9:b0:4bd:c706:71c6 with SMTP id 5b1f17b1804b1-4bdcf895a1dmr134436125e9.7.1798067998567;
-        Wed, 23 Dec 2026 15:19:58 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8040:25d9:b2fb:d7c2:3701:7c9e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm33882911f8f.57.2026.12.23.15.19.56
+        d=1e100.net; s=20260707; t=1798068120; x=1798672920;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RECygmbcifsUnJiphvi+J0sPRd0/Ub7qd8DeOIaYpNc=;
+        b=WqZ1CWk/qT6sGuvSFX2ZWvLuoFrBw838sURPwL3WXtWxQDWtCy17jbiTr48VDuUEhK
+         7bOld7NrwLw2DSB8We2qXZb6h43Q0VRiPheHBGoA67fbGMDsA9oEEQ3GxBu9kluNxHlO
+         bAHqqUaGvDJSedsp8fqDAiaJ/1LDPShOdOuXAkHSD9Fq/0yc/KHJ2CLTbBhvxp68Tkxr
+         7ImwFx6f+/VjFA5qQcWSR9D20TD52X/C22hyjK3M6YgI6U2Xd/NQVPPBiAThucCW+D7S
+         l2QjkQ6/B3fM8xkNP2c+pj7gQYlzVPISDFJ6rFrovfWvio7IMKsY8GS6MWQ4kyH+RYOx
+         9GhA==
+X-Forwarded-Encrypted: i=1; AL+hErHJ4yg46Ec2xBP545tECNVLHqL+zRwJGoBANGHDCY21BxP8RXnDYHbvCWYFVAAHjq+g9waTc8II6O83/MN7CHn/AtCH@vger.kernel.org
+X-Gm-Message-State: AB4q+uGK57RxgSJH7Oj5hfSd+fzylrSusVdEB50Bl23Lv69CpNpwLCKl
+	bfgUtBY9zWqSJkDGos/9Yx7ChEYgNW4Zn3jNfM0qU11tBrOqbObXGe4i
+X-Gm-Gg: AZFdTZfs6XevnVoUL6EQWK/Pyc/aCLlP/RVdL4jtZQwctyjbxGRi/PfzIaR51LSPUFh
+	rEBssLT3OT2lNfms8kKQtZvSlzX8p3/sRPd+ddZJj3JvKQ24RNUt6TKvfbuuehYPGXlU51vB+6X
+	Tg0g7b1bwtf1R6gonDFqtU/u+BRah0zBlfvgKjuyrC9fgSiT1QjnQ9I5PbDcx1KpKR73JO+VXLr
+	DZc+jcSetiHdosqPpqC7acpuD5B8w/9fJx0d7HNsJIaMkM8A5YHN96E+dQRKraJjQ9u346TBAmj
+	FOzrvdNpfnGi3MxbryhY1NGS9tJfzP/EORFbEouLX1bGVv86D5qLn/NqbT+49TyW2qlJrt8K3WS
+	+6NiMn6xadvdR9tfu8ROngdUSllRfUVqdSDdAGxRy2WMSSthT44jAqhmYzda5NTM7CS+/2JaKTS
+	2p0jLZrZi75MvojjwGxakoQi0xFVzMJuzBKK/wwzG7uJMqqH5qZ3XckG3gnqGiBYyoozjbPdasT
+	xSM6WqoE5qgG3YwxpSHJ+RJlhjVCuTzzFeSiB9p/dq7QbSy0WXVYzQQL8iIxaW0xng/oSmVVDT+
+	QTibdWkqweCtBn7TGeJjGIT5ySjkPJfJmmf9KnC/+H8KE5GUCRkpTPFSWjUYJnkdPAzR8wDJuVQ
+	sR2Q7OhGtwu/szmUO
+X-Received: by 2002:a17:903:19c3:b0:2f7:2c04:e546 with SMTP id d9443c01a7336-2f765999278mr56416915ad.16.1798068120037;
+        Wed, 23 Dec 2026 15:22:00 -0800 (PST)
+Received: from localhost ([2401:4900:1c2b:c31e:bd72:69c5:c218:6f41])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm103030205ad.2.2026.12.23.15.21.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 15:19:57 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: hansg@kernel.org
-Cc: ilpo.jarvinen@linux.intel.com,
-	dmitry.torokhov@gmail.com,
+        Wed, 23 Dec 2026 15:21:59 -0800 (PST)
+From: Punnay Sharma <punnaysharma805@gmail.com>
+To: Rong Zhang <i@rong.moe>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Vladyslav Karpenko <karpenkovladyslav227@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 3/3] platform/x86: x86-android-tablets: Add Yoga Book audio GPIOs
-Date: Thu, 24 Dec 2026 00:19:45 +0100
-Message-ID: <20261223231945.1332841-4-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261223231945.1332841-1-mauriziocasciano7@gmail.com>
-References: <20261223231945.1332841-1-mauriziocasciano7@gmail.com>
+	Jia Ston <ston.jia@outlook.com>,
+	Aditya Dash <mradityadash@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	linux-hwmon@vger.kernel.org
+Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan curve support
+Date: Thu, 24 Dec 2026 04:51:41 +0530
+Message-ID: <20261223232141.16172-1-punnaysharma805@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <7ee1925cf39b966316d5703a90533280dceb92ad.camel@rong.moe>
+References: <7ee1925cf39b966316d5703a90533280dceb92ad.camel@rong.moe>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -100,126 +107,196 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Yoga Book YB1-X91F/L uses two GPIOs provided by the RT5677 codec
-itself. GPIO2 enables the second speaker amplifier and GPIO4 enables the
-headphone path, but ACPI does not map either signal.
+Hi Rong,
 
-Describe both controls with a software node attached to the codec
-device. The same node identifies the RT5677 GPIO provider, allowing the
-Yoga Book ASoC machine driver to request the controls by function name.
-Reprobe the codec after adding the node so the provider is initialized
-with the new fwnode before the machine driver requests the descriptors.
-Attach and remove the node with the tablet description lifetime.
+I tested your v2 on my LOQ 15IRX10.
+The setup and the results are in my reply to its cover letter [1].
 
-OpenAI Codex assisted with the original patch.
+Let me 1st tell you guys the current status of the series:
 
-Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Link: https://lore.kernel.org/platform-driver-x86/apLZF6b3F39z6bUc@google.com/
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
----
- .../platform/x86/x86-android-tablets/lenovo.c | 61 +++++++++++++++++++
- 1 file changed, 61 insertions(+)
+- Fan Table Data in lenovo-wmi-capdata, the live thermal mode
+  in lenovo-wmi-gamezone, the new lenovo-wmi-fan driver for
+  Fan_Get_Table, and a helper in lenovo-wmi-other that converts
+  RPM to PWM currently work and I also tested Vladyslav's v2
+  (with the fixes you suggested) of Fan Full Speed and it also works.
+  I tested it with the option that ignores Fan Test Data (see patch 4 in [1]).
 
-diff --git a/drivers/platform/x86/x86-android-tablets/lenovo.c b/drivers/platform/x86/x86-android-tablets/lenovo.c
-index 5cc7699..a5fee35 100644
---- a/drivers/platform/x86/x86-android-tablets/lenovo.c
-+++ b/drivers/platform/x86/x86-android-tablets/lenovo.c
-@@ -131,9 +131,26 @@ static const struct software_node lenovo_yb1_x91_drv2604_1_node = {
- 	.properties = lenovo_yb1_x91_drv2604_1_props,
- };
- 
-+static const struct software_node lenovo_yb1_x91_rt5677_node;
-+
-+static const struct property_entry lenovo_yb1_x91_rt5677_props[] = {
-+	/* GPIO2 drives the second speaker amp; GPIO4 drives headphones. */
-+	PROPERTY_ENTRY_GPIO("speaker-enable2-gpios",
-+			    &lenovo_yb1_x91_rt5677_node, 2, GPIO_ACTIVE_HIGH),
-+	PROPERTY_ENTRY_GPIO("headphone-enable-gpios",
-+			    &lenovo_yb1_x91_rt5677_node, 4, GPIO_ACTIVE_HIGH),
-+	{ }
-+};
-+
-+static const struct software_node lenovo_yb1_x91_rt5677_node = {
-+	.name = "rt5677",
-+	.properties = lenovo_yb1_x91_rt5677_props,
-+};
-+
- static const struct software_node *lenovo_yb1_x91_swnodes[] = {
- 	&lenovo_yb1_x91_drv2604_0_node,
- 	&lenovo_yb1_x91_drv2604_1_node,
-+	&lenovo_yb1_x91_rt5677_node,
- 	NULL
- };
- 
-@@ -340,11 +357,53 @@ static const struct x86_i2c_client_info lenovo_yogabook_x91_i2c_clients[] __init
- 	},
- };
- 
-+#define YB1_X91_RT5677_DEVICE "i2c-10EC5677:00"
- #define YB1_X91_DRV2604_0_DEVICE "i2c-DRV2604:00"
- #define YB1_X91_DRV2604_1_DEVICE "i2c-DRV2604:01"
- 
-+static struct device *lenovo_yb1_x91_rt5677_dev;
- static struct device *lenovo_yb1_x91_drv2604_devs[2];
- 
-+static void lenovo_yb1_x91_add_audio_props(struct device *dev)
-+{
-+	struct device *codec_dev;
-+	int ret;
-+
-+	codec_dev = bus_find_device_by_name(&i2c_bus_type, NULL,
-+					    YB1_X91_RT5677_DEVICE);
-+	if (!codec_dev) {
-+		dev_warn(dev, "cannot find %s, audio will be unavailable\n",
-+			 YB1_X91_RT5677_DEVICE);
-+		return;
-+	}
-+
-+	ret = device_add_software_node(codec_dev, &lenovo_yb1_x91_rt5677_node);
-+	if (ret) {
-+		put_device(codec_dev);
-+		dev_warn(dev, "failed to add properties to %s: %d\n",
-+			 YB1_X91_RT5677_DEVICE, ret);
-+		return;
-+	}
-+
-+	/* Ensure the codec GPIO provider is initialized with the new fwnode. */
-+	ret = device_reprobe(codec_dev);
-+	if (ret)
-+		dev_warn(dev, "failed to reprobe %s: %d\n",
-+			 YB1_X91_RT5677_DEVICE, ret);
-+
-+	lenovo_yb1_x91_rt5677_dev = codec_dev;
-+}
-+
-+static void lenovo_yb1_x91_remove_audio_props(void)
-+{
-+	if (!lenovo_yb1_x91_rt5677_dev)
-+		return;
-+
-+	device_remove_software_node(lenovo_yb1_x91_rt5677_dev);
-+	put_device(lenovo_yb1_x91_rt5677_dev);
-+	lenovo_yb1_x91_rt5677_dev = NULL;
-+}
-+
- static void lenovo_yb1_x91_add_haptics_props(struct device *dev, int index,
- 					     const char *name)
- {
-@@ -387,6 +446,7 @@ static void lenovo_yb1_x91_remove_haptics_props(int index)
- 
- static int __init lenovo_yb1_x91_init(struct device *dev)
- {
-+	lenovo_yb1_x91_add_audio_props(dev);
- 	lenovo_yb1_x91_add_haptics_props(dev, 0, YB1_X91_DRV2604_0_DEVICE);
- 	lenovo_yb1_x91_add_haptics_props(dev, 1, YB1_X91_DRV2604_1_DEVICE);
- 
-@@ -397,6 +457,7 @@ static void lenovo_yb1_x91_exit(void)
- {
- 	lenovo_yb1_x91_remove_haptics_props(1);
- 	lenovo_yb1_x91_remove_haptics_props(0);
-+	lenovo_yb1_x91_remove_audio_props();
- }
- 
- const struct x86_dev_info lenovo_yogabook_x91_info __initconst = {
+- the new RPM range and pwmX_auto_pointY_* are still pending. Both
+  depend on my questions below.
+
+On Wed, 2026-12-23 at 02:26 +0800, Rong Zhang wrote:
+> I think we can take the advantage of fanX_enable by defining the below
+> modes:
+>
+>    0: full speed (Fan Full Speed or Fan Test)
+>    1: manual (Fan Test)
+>    2: auto (default curve, Fan Method or Fan Test)
+>    3: auto (custom curve, Fan Method)
+
+I think you mean pwmX_enable. I'd add 3 together with write support, not
+in this series, because it needs Fan_Set_Table. Also, in Vladyslav's
+last test [2] the fans didn't follow the stored table after switching
+from custom to balanced and back, and my laptop does the same (see
+below). So a read-only driver can't know whether 3 would be true.
+
+> Still, we should validate Fan Table instances once collected by
+> ignoring unordered instances with a dev_warn().
+> [...]
+
+OK. I'd do this in lenovo-wmi-other, like your check of the Fan Test
+Data. It runs once at bind, for fans 1-4 in all five modes, before any
+fan is hidden. The debugfs file of lenovo-wmi-capdata then still shows
+the faulty instance.
+
+I'd ignore an instance if a speed or a temperature is lower than the one
+before it. Equal neighbours must stay allowed: all 32 dumps have
+instances with equal temperatures, and 14 have some with equal speeds.
+With this rule, only fan 3 of NXCN19WW is ignored.
+
+> Given that FAN_TABLE_DATA also describes the same thing, I can think of
+> (c):
+>
+>     fanX_min: min(FAN_TABLE_DATA, FAN_TEST_DATA)
+>     fanX_max: max(FAN_TABLE_DATA, FAN_TEST_DATA)
+
+Cool, I wonder why I didn't think of this approach anyway, I think it
+needs Fan Table Data in lenovo-wmi-other, so I'd add it as its own
+patch in the series, using the speeds of all modes. I found 2
+problems in the dumps:(
+
+- 16 of the 32 dumps with Fan Method have no Fan Test Data, but
+  Capability Data 00 says that the speed can be set. On a write, the
+  firmware does nothing (3 dumps), writes it to the EC field that the
+  current speed is read from (7), or writes only the low byte of the
+  RPM (6, 3rd point in [1]). So I'd show fanX_min and fanX_max for these
+  fans, but no fanX_target and no pwmX.
+
+- On 3 dumps (R3CN44WW, R8CN25WW, T2CN33WW), Fan Table Data starts at
+  0 RPM, but Fan Test Data at 1800 or 1900. If writes use the new range
+  too, writing 0 to pwmX sends a speed of 0 to the EC. On T2CN33WW these
+  are the same bytes as for auto (4th point in [1]). On my LOQ (R3CN44WW),
+  the fan then reads 0 RPM, and the EC didn't start it again when the
+  CPU got hot. I loaded the driver with relax_fan_constraint=1 and wrote
+  1 to both fanX_target, which the firmware sends as a speed of 0. With
+  a CPU load, both fans still read 0 RPM after almost 3 minutes, the
+  last 89 s of them at 80 to 89 °C. The 0 RPM in Fan Table Data is part
+  of a curve that speeds up with the temperature, a manual speed isn't.
+
+I know you'd permit the wider range for writes. But because of the
+2nd problem, I'd use the lower minimum only for the scale:
+
+- For pwmX and the auto points, 0-255 will cover (c), so 0-5400 RPM on
+  my LOQ.
+- fanX_min and the lowest speed for writes will be the minimum of Fan
+  Test Data, 1900 on my LOQ. A lower pwmX gives 1900, like 0 does in
+  your v2, and a lower fanX_target still gets -EINVAL.
+- For fanX_max and the highest speed for writes, (c) again.
+
+If fanX_min showed 0, fanX_target would still refuse 1000, and writing 0
+there means auto. The downside is that on these 3 dumps the scale starts
+below fanX_min: on my LOQ, pwmX values from 0 to 94 would all give
+1900 RPM. I'd document that. Is that OK for you?
+
+> Doing the same on Fan Method also makes sense as long as:
+>
+> - the firmware keeps the custom fan curve once set, even after switching
+> among different gamezone modes
+> - some devices don't have the constraint
+>
+> I will be OK with whatever agreement you three reach about this.
+
+As you agreed after Vladyslav's test, I'll keep -EBUSY for the auto
+points. My laptop stops following the curve too (see below). And in
+extreme mode, Fan_Get_Table returns a fixed table on 25 of the 32 dumps,
+not the stored one.
+
+Ston and Vladyslav, is this OK for you too?
+
+> > 1. Does a fan speed set through LENOVO_OTHER_METHOD (fanX_target, pwmX)
+> >    override the custom curve? Does it survive a mode change?
+>
+> Doesn't your device (LOQ 15IRX10, R3CN44WW) support Fan Method + Fan Test
+> according to the web page? Could you test it?
+
+Yes to both questions, it does. For this test I called Fan_Set_Table from
+a local test module. The CPU was at about 50 C.
+
+- fanX_target overrides the custom curve, also with a lower speed. With
+  a curve that gave 3000 and 3300 RPM, writing 2200 brought both fans to
+  2200. Writing 0 brought the curve back.
+- fanX_target survives a mode change. I set 3000 and switched from
+  custom to balanced and back, and from balanced to custom. (Before this
+  test, I hadn't set a curve.)
+
+The curve itself doesn't survive a mode change, and the fans didn't
+follow it before my first Fan_Set_Table call:
+
+- At first, Fan_Get_Table returned the levels 1, 2, 3, 4, 5, 6, 7, 8, 8,
+  8, but both fans ran at 2200 RPM in custom mode. That speed isn't in
+  Fan Table Data of my laptop, for any fan or mode.
+- After I set exactly these levels with Fan_Set_Table, the fans went to
+  1100 and 1400 RPM, which is level 2 of their tables. With level 7 they
+  went to 3000 and 3300, with level 6 to 2400 and 2700.
+- With level 7 set again, I switched to balanced. The fans went to 1100
+  and 1400 RPM and stayed there for 45 s after switching back to custom,
+  although Fan_Get_Table still returned level 7. Vladyslav saw the same
+  on LZCN45WW [2]. After writing 0 to fanX_target, they ran at 2200
+  again. After setting the same levels again, they went back to 3000 and
+  3300.
+
+I also have to add something to my last mail. I wrote that Fan_Set_Table
+writes the speeds of fan 1 for all three sensors. The AML does that, but
+fan 2 didn't run at them here. It settled at the speeds of its own table
+for levels 2, 6 and 7. (At these levels, that is also fan 1 + 300 RPM.)
+So I'd keep showing each fan's own speeds.
+
+So pwmX_auto_pointY_* would show the curve that is stored, even if the
+fans don't follow it, and a read-only driver can't see the difference.
+I'd say so in the documentation. Is that a good idea?
+
+> If we want to map all sensors to pwmX_auto_pointY_temp, we may take the
+> advantage of pwmX_auto_channels_temp, which is a bitmap:
+> [...]
+
+Hmm, I prefer leaving this out for now. Fan_Get_Table returns no temperatures
+on any of the 32 dumps. SensorTable is a copy of the levels on 11 of them, and
+all zeros on 21.
+
+In your mail to Vladyslav you also asked which sensors each model
+prefers. These are the sensors in Fan Table Data, the same in all modes:
+
+  fan 1   fan 2   fan 3   fan 4   dumps
+  1, 4    5       -       -       29
+  1       5       -       4        3 (Q7CN, RECN20WW, SMCN19WW)
+  1, 4    5       5       -        1 (NXCN19WW)
+  1, 4    1       -       -        1 (UACN23WW)
+
+RECN20WW and UACN23WW are counted twice, as the sensors differ between
+their tables.
+
+I can't see which sensor the EC prefers. On 11 dumps, Fan_Set_Table
+writes the temperatures of all three rows (sensors 4, 5 and 1) to the
+EC. They match Fan Table Data, except for:
+
+- M1CN37WW: all three sensors
+- some variants of LZCN32WW and LYCN50WW: sensors 5 and 1, with the
+  values that Vladyslav found on LZCN45WW
+
+On the other 21 dumps it writes only the levels.
+
+And in your answer to Vladyslav's test, you asked how many models have
+level 0 defined. All 32 dumps store it without a check. On 11 of them,
+the AML looks up the speed, and for level 0 it reads the length of the
+row (10) instead. This gives 0 RPM on 10 dumps and 10 RPM on T2CN33WW.
+On the other 21, the EC does the lookup, so I can't see it. A test on my
+laptop wouldn't tell, because level 1 is 0 RPM in its custom rows too.
+I'd support only levels 1-10, as you said.
+
+[1] https://lore.kernel.org/all/20261223231824.15580-1-punnaysharma805@gmail.com/
+[2] https://lore.kernel.org/all/20261222195421.637346-1-karpenkovladyslav227@gmail.com/
+
+Thanks,
+Punnay
