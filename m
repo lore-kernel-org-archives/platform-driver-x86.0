@@ -1,62 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.16.114.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798052731;
-	b=ie68VzND5rTrys+shdeE/leH/mpGPFSzjOIjBAGwcEcm7CMGGh8FSpOFMr+egt4p9AEC
-	 0AkcMzmshE9cIReSgme+r5APz+XQByasWEiMjr3a+vtg7pjm5NEtjFh7lJnqOBNBk2PUj
-	 LTyxh+thhob2dGPEPMN+8kGlaRtueykj+8LhYm8Eo8g+PEfCpo2QRD8DT7VeDqWNyMTJL
-	 DggdarPz0pYPx38B+ExvJzQVn+BCBRUBIVzr3CoFQFRuPdnU3SZ2FBs7iYWPxA/nyAEu5
-	 CnLZvXClUC9fyYXY65lep32Vm8aS6h3+lf86P8hMxQXL6iptEE9wp3seGLHngIGmxZg==
+	t=1798060459;
+	b=YUPNNeboTEuWk1Nl+LOmRUNwA/Ajr/QDGliYFc0ewBjyTnvrXLZ8T7iQFww3P312mXeJ
+	 7f9ZQY9EpytMPivr4nPosU2CRUGOVa/N0ASvadm1FUAHNWtuqWLq9V1MipLiUW+PjDtTo
+	 aRCIiG+kxErxKOV4k3qTxdj+D8aSH9szYLLa7IRxQKsFUQ6AxZpKxPVMqcmoLg2nAJeWi
+	 ad1pkwQwvPWPs3zP5eJRIHXOQCAQRQd9cB+rD8xVXitXES7c9gAf69fRD5rMLwH5P6QSo
+	 Jco8rEN9F5HTXCsC/roH5/5gNXOgXlIrAv5dZ3Jb8AiTTGxfsCykhZg3+MsQjYbSjwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798052731;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=9pDp3R2ffW/WomMmPV80WR8oj32YIzoa2PMpAJMCDjc=;
-	b=A0WDrDn9ZD1IaheQocVV2RQKLz9y7yodyarsEzXooLp4gkCJgkejhAU+fsmQaT21s4Co
-	 vPW/3hQu3mhM8o/2p3KXOSYB3F13AHHZEyrV7gJPu0RR1h4m/L8Q11eRuXP482TXhn/3F
-	 0w2RCmLPAX01lX7d4Qcg6jdDGGxhuTHA3l4ubY8b0BdlRK2lFQhuA0pw0u+DJPF58TL67
-	 IlZvNZjO9r/WENAnTy0O5mWfld21yCSzBBZtHW9MNGrO1CsOwbgD9/abtRTGCVZPsXQh4
-	 d+083ihC/2gtcLxz+EQShvRHS4WJjLUO1fHJMpye9ntI0IBrm2KkpQ+nbJBjaK/27sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798060459;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=NBBsaYsCnyZ4xrlpu8s3AhRRfphcmf/Pp0XCuwK25W0=;
+	b=q1Rrd9PKYopMXRq8JCfO0OoqeAT0j0AKXKcmJ7dJee7sosz5ZAMsxgJZQihiMjclEAPm
+	 hb0fUrN/tKsau3S+YuR2YzY33OawlmE+KLkq+PUsNTnyfllEyZoiiAHNE2GEu/pd5cOYU
+	 aZfpT5MYsoE5VNcEbfNG9sBlnwyxgdwvNdQwurHBqgMU/1WatTnksSjIC4Sgam7adJB6Y
+	 yOiBC8UrKsOk3rYLZ6EdinxBTMnseqsfLFfxlxF4/aC0VpwzXJG8IRAOG1Dw7PBTA2gdo
+	 6leqBLKXmiaIocQBvzK6qLvOvwFuOXaUm9OPRKW3Nm1JpGgElrjYjYZojxRz0g4tE2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sedf.de;
-	spf=pass smtp.mailfrom=sedf.de;
-	dkim=pass header.d=sedf.de header.i=@sedf.de header.a=rsa-sha256 header.s=20180621 header.b=ggc6xdM+;
-	arc=none smtp.remote-ip=94.16.114.15
-Received: from host.sedf.de (host.sedf.de [94.16.114.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xTRKZNwa;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5895A606A31A
-	for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 19:05:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5895A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sedf.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sedf.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6882E606A31F
+	for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 21:14:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6882E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=sedf.de header.i=@sedf.de header.a=rsa-sha256 header.s=20180621 header.b=ggc6xdM+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sedf.de;
-	s=20180621; h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
-	Subject:Cc:To:From:Date:Sender:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=9pDp3R2ffW/WomMmPV80WR8oj32YIzoa2PMpAJMCDjc=; b=ggc6xdM+JCHe24hHJHF5zPZi7Z
-	NYDvXW+FayfNrC8DgyOuNfnL3IDMRUsMo2fG75PxoX/+jmbNHTWdA6ZaeCkzYbjAYiycBMv/nw+qS
-	9byqmX3NpJoDoHteXWDGtp8elQ9dfIfJAeoLKKv19k80BPeaqI2f/Qwg95JdTAMsOq4g=;
-Received: from dynamic-002-241-178-116.2.241.pool.telefonica.de ([2.241.178.116] helo=tf.local)
-	by host.sedf.de with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <sd@sedf.de>)
-	id 1xgRba-000000004iV-1xgL;
-	Wed, 23 Dec 2026 20:02:30 +0100
-Date: Wed, 23 Dec 2026 20:05:26 +0100
-From: Sebastian =?utf-8?Q?Dalfu=C3=9F?= <sd@sedf.de>
-To: Armin Wolf <W_Armin@gmx.de>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Subject: [PATCH] platform/x86: uniwill-laptop: Add support for the TongFang
- GX4HRXL
-Message-ID: <aywbdkr2QOS2jKrw@sedf.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xTRKZNwa
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f5a03b2257so16443955ad.2
+        for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 13:14:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798060459; x=1798665259; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NBBsaYsCnyZ4xrlpu8s3AhRRfphcmf/Pp0XCuwK25W0=;
+        b=xTRKZNwaBrGXCDzOsB6TV/iVyIgthDSb6+PbxgpsIGvSiPZboE1SynAVVCGLZA+VOF
+         955in+JCQQ+PGRx2kG917BP698059vMnX4kBMhJLNhBGZZlLl++jK71XLuEHXB9Lw8JA
+         kWC5/2TKHCGmbC9TqoZNjeRPZ7rnTWzLPH6WKeMIrWnRCJc3o+X8nEGBly2VnKl2ULfy
+         /IyElRzFZ58oEzvxPFXBAM/Hf8fRALicEAdWdRDwwSoM1B5wy6SZUgbFsEBmuPnHfVg6
+         ziXQRvE1CYOiHpIisQKXLEKiF3BS7Zmfy6331HHaD+T9Axt94DIwMuJQVmGLZe3KB8iA
+         tbug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798060459; x=1798665259;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NBBsaYsCnyZ4xrlpu8s3AhRRfphcmf/Pp0XCuwK25W0=;
+        b=hx48wrcfupJy3rfkdXRMChRyTwwSfmsqkzKXClaSo/Ix/FTYkiGoo7YhX7tdE6Ods8
+         blewb4k//Cs7ebKsVKHmeSbXV04uT4ks5+AQIqRyjvnqF8VEx0OKDNcFr0+71oRdFf1L
+         1/clHyLLYeNIZYGM0SH3FtScNEz0JQbfouo3PVfUMet8GlsV/vN3YmlOEFY4YcAHkfzn
+         lz9Pxb7hEg+Sgt9Wn4sDxPVFlU6pH73ziqgV38KN9LT7eYj/ocAmgpF99YyZI7z0QuI7
+         w4t0QkeQB/megOszHrO8Z4Psav7Ghoq4fzyZrRo9I9j/WSDLeh72lewS3e/6s6BeC/rc
+         Qe5Q==
+X-Gm-Message-State: AB4q+uFFnHCClJUz3qMygZK68ffZusI6iKv2uiqfa3V4MY8DukdEY03+
+	Kgem8Cbee9OWM9U0Eq+OJ3YLH8XdNQDl45QYo0/TdjSCAPk/EUnZQ2X0g41yZoQ=
+X-Gm-Gg: AZFdTZc3XSGdjBx4RgkaaW1Y+oETAJrACVA4fvh4AeKd9gTXS0hkMoK3JGug1HnVEm5
+	FuTJshgDAr7DaBGQ+/36jOC4JpGcFvjNAtYVvnbRYxvdp1B9uDliPK3PjFZ5r92nG1wBJkFW9oC
+	lvwY07PUzrG/Eoic9Fi14/vY9ja9Wl5YcEjIahRK+VuChAxgiO32VJ6XMTEz9c3VrwJOQznuO+6
+	u0lh8/AZiynOPzFXd9WnsLiFZOKH0jDbvfWpsmGn/TwiaXI0Dxk1BGz06lDd0vfDLckTgQWlDHY
+	EdL2I7fAFWGVx2VsKhOXkh6P7RsgzQPlb7ICJk0Al7pGSWOTXYpPWFnwPDZLC5zBY4mp19vowS/
+	JY+XH2fBack1sm6pF1hAblueoygTzDdbZ+ykmf9XF1UhbB35wC+TmWjAgehpTeELp0ATrT7LDPV
+	BrN4Xn5Upp/8Lj9wu9/mP4lKPD2D0cNsyOuxZwgOosDb1+rP8CBAMapUEXNyofb12sYEDaV0VeP
+	PIWR2z6ZnS0CyD2mQ0VqV2kauveanEhQBQRhxvAjzTUV3VHd9FXcC4HL7NkhLCcKo1NzO4pb/+c
+	D2lvrVe1Jv45kY5njGvoBW+RMsnlsxR1Tp8ejcHS4StyxDsvKTunhfdikmA=
+X-Received: by 2002:a17:902:db0a:b0:2f7:672d:bc91 with SMTP id d9443c01a7336-2f772300320mr54340315ad.20.1798060458537;
+        Wed, 23 Dec 2026 13:14:18 -0800 (PST)
+Received: from solaris ([2405:201:680c:4065:1dac:a0ed:c796:ef6d])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212744sm101904665ad.22.2026.12.23.13.14.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 13:14:18 -0800 (PST)
+From: Siddhartha Shashwat <siddharthashashwat@gmail.com>
+To: platform-driver-x86@vger.kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	hansg@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	technosfan14@gmail.com,
+	Siddhartha Shashwat <siddharthashashwat@gmail.com>
+Subject: [PATCH] platform/x86: hp-wmi: Fix automatic fan mode on Victus 15-fb3xxx (8DD0)
+Date: Thu, 24 Dec 2026 02:42:33 +0530
+Message-ID: <20261223211233.14444-1-siddharthashashwat@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -66,47 +95,92 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
-The TongFang GX4HRXL is a Uniwill GX4HRXL laptop using the same
-feature set as the TUXEDO InfinityBook Pro 14/15 Gen9 AMD family.
+The 8DD0 board is currently mapped to omen_v1_no_ec_board_params.
+With that mapping, writing 2 (automatic) to the hwmon pwm1_enable
+attribute while the fans are running stops both fans immediately.
+They start again about 120 seconds later, when the firmware falls
+back on its own. During this window the CPU reached 86 degrees C
+under CPU and GPU load with the fans at 0 RPM.
 
-Add a DMI entry using the existing shared descriptor so the driver
-binds automatically on this machine.
+The board uses the v0 thermal policy and not the Omen v1 one, and
+it needs different fan handling: resetting the fan speed when
+leaving max fan mode leaves its fans stopped, while disabling max fan
+mode and re-applying the active platform profile returns control to
+the firmware's fan curve.
 
-Tested on a TongFang GX4HRXL: the driver binds via the new DMI entry,
-CPU temperature reads correctly, both fan tachometers and PWM controls
-respond under load, the keyboard backlight and its hotkey work, fn_lock
-switches the top row between F-key and media-key behavior,
-super_key_enable disables and re-enables the Super key, and the
-remaining platform sysfs controls and writable battery charge-mode
-interface are exposed.
+Add Victus v0 thermal profile parameters (still without EC profile
+readback) and legacy fan profile parameters with
+fan_speed_auto_reapply set, and map 8DD0 to them.
 
-Signed-off-by: Sebastian Dalfuß <sd@sedf.de>
+Tested on an HP Victus 15-fb3012AX, board 8DD0, BIOS F.16, with
+hp-wmi.c from for-next built out of tree against kernel
+7.3.9-arch1-1:
+ - writing 2 to pwm1_enable with the fans running keeps them running
+ - fans ramp up under GPU load (FurMark) in automatic mode
+ - after a reboot the fans follow the firmware curve immediately,
+   also after waiting more than 120 s
+
+Fixes: 955d32f51373 ("platform/x86: hp-wmi: Add Victus 15-fb3xxx support")
+Signed-off-by: Siddhartha Shashwat <siddharthashashwat@gmail.com>
 ---
- drivers/platform/x86/uniwill/uniwill-acpi.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/platform/x86/hp/hp-wmi.c | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/uniwill/uniwill-acpi.c b/drivers/platform/x86/uniwill/uniwill-acpi.c
-index a72155ff0f48..ba6e20b9e9a1 100644
---- a/drivers/platform/x86/uniwill/uniwill-acpi.c
-+++ b/drivers/platform/x86/uniwill/uniwill-acpi.c
-@@ -3336,6 +3336,14 @@ static const struct dmi_system_id uniwill_dmi_table[] __initconst = {
-                },
-                .driver_data = &phxtqxx_phxagxx_phxaqxx_phxpgxx_descriptor,
-        },
-+       {
-+               .ident = "TongFang GX4HRXL",
-+               .matches = {
-+                       DMI_MATCH(DMI_SYS_VENDOR, "TongFang"),
-+                       DMI_EXACT_MATCH(DMI_BOARD_NAME, "GX4HRXL"),
-+               },
-+               .driver_data = &gxxhrxx_gxxmrxx_xxxx4nxx_descriptor,
-+       },
-        {
-                .ident = "TUXEDO InfinityBook Pro 14/15 Gen9 AMD",
-                .matches = {
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index d4b840bf87..a620863f42 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -131,6 +131,13 @@ static const struct thermal_profile_params victus_s_thermal_params = {
+ 	.ec_tp_offset	= HP_EC_OFFSET_UNKNOWN,
+ };
+ 
++static const struct thermal_profile_params victus_v0_no_ec_thermal_params = {
++	.performance	= HP_VICTUS_THERMAL_PROFILE_PERFORMANCE,
++	.balanced	= HP_VICTUS_THERMAL_PROFILE_DEFAULT,
++	.low_power	= HP_VICTUS_THERMAL_PROFILE_QUIET,
++	.ec_tp_offset	= HP_NO_THERMAL_PROFILE_OFFSET,
++};
++
+ static const struct thermal_profile_params victus_s_ec_thermal_params = {
+ 	.performance	= HP_VICTUS_THERMAL_PROFILE_PERFORMANCE,
+ 	.balanced	= HP_VICTUS_THERMAL_PROFILE_DEFAULT,
+@@ -178,6 +185,13 @@ struct hp_wmi_board_params {
+ };
+ 
+ static int hp_wmi_get_fan_speed_victus_s(int fan);
++static int hp_wmi_get_fan_speed(int fan);
++
++static const struct hp_wmi_fan_profile_params legacy_fan_profile_params = {
++	.get_fan_speed	= hp_wmi_get_fan_speed,
++	.fan_table	= false,
++	.fan_speed_auto_reapply = true,
++};
+ 
+ static const struct hp_wmi_fan_profile_params victus_s_fan_profile_params = {
+ 	.get_fan_speed	= hp_wmi_get_fan_speed_victus_s,
+@@ -190,6 +204,11 @@ static const struct hp_wmi_fan_profile_params victus_s_ec_fan_profile_params = {
+ 	.fan_table	= true,
+ };
+ 
++static const struct hp_wmi_board_params victus_v0_no_ec_board_params = {
++	.thermal_profile	= &victus_v0_no_ec_thermal_params,
++	.fan_profile		= &legacy_fan_profile_params,
++};
++
+ static const struct hp_wmi_board_params victus_s_board_params = {
+ 	.thermal_profile	= &victus_s_thermal_params,
+ 	.fan_profile		= &victus_s_fan_profile_params,
+@@ -420,7 +439,7 @@ static const struct dmi_system_id hp_wmi_feature_boards[] __initconst = {
+ 	},
+ 	{
+ 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8DD0") },
+-		.driver_data = (void *)&omen_v1_no_ec_board_params,
++		.driver_data = (void *)&victus_v0_no_ec_board_params,
+ 	},
+ 	{
+ 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8DD6") },
 -- 
-2.53.0
+2.56.1
+
