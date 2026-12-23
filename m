@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.25
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042950;
-	b=vjGDeepA91wi+kkMdkN80WPVNh9zoBKAPE+xzrhD9MENzh1ZdJkGa96W3CFbITDnUIS5
-	 zhhACSm8ee9OJ59kwGHQYvRo95bVSrC76KMncK6eIVxFgu/YVHEc9zH7XwQTPFCksifU+
-	 aR1atc6M2sSeeLIkup9X+4pyAgRRAoltE8qTEr4+PGVksXarGyoHI/GWelB7Q8rtO1nzT
-	 BrKe/Mi/lg6E079beSw0/v/M23YWbLkbiXqKInslNI9IvXDFt9E0VNWb9IDMGu3j65T+l
-	 EP5JAmHymHRMhVOXGwyM/0eRk2vPHqRQ+8yOBByif2xy260y5yb4f7k54gEAiUJ+ihA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042950;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=U6tZns9LhSk4d/aiXFKZ/S6PZb6o+qstUxHzm0DwtdQ=;
-	b=OQIB6vF8snd88nj4TQo/EvUAOgVnL+3Iy9IeahdB7ySERVLKzVu+2vDM9vmf5OZIWTxE
-	 5OfZ2yhK/fMzMBWFvMq+qqiMRXBWFPorm2M7zHcG+HER6w/I7zeIoucrQMms0zkskcR7x
-	 Xe20W7jlgalSdXpe1WfTbOE+zHmVDymWnNnczlfGxdOcvHpvYLU6qhztYBkiAsfXe9MYV
-	 gbrx3b5RcHfvG0JWUyLVkv4R6qIbEn184GY3ahgppO/wpxeLgbOSrGfZnItGSiKlwxKQH
-	 /xlhPIPxR57+266trN25e6GTPIkypsCgU3e2nhvpW4PJH13kaqO2+pKddiPKCV1xjvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ub1uGQcI;
-	arc=none smtp.remote-ip=109.224.244.25
-Received: from mail-24425.protonmail.ch (mail-24425.protonmail.ch [109.224.244.25])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798044000;
+	b=m9fzwaocrHwKv0ENQ6W16hmvSq3hdZIqqvONKORawllKU4CTxs6kbFrI6WndnaZWt/BE
+	 IR6Rvx+9XHFxGXPKjYUe0Sum3I7I8prpP2JrORrbvSwlxhA6wTgOND6DVPwzPQGuJrvRR
+	 jnD+6+Zlc4lbxaBZFPYdMSuuHTecBETo8MDC+VgjfU77dB7AMMnWKZr6H15aAnT0XIhwh
+	 or1F4P4iVc/IHJuNm3I9hzObPz+f/KTV6qrXA2tYmNWVcMThM0RNKWepZBpFgcX4fBwJ5
+	 s/EC/KvAVUmOKp4gDzMR9GbWevfOcL5L9ECpGFMthkiv0C4qpRYtcNGIs1Z+Bg+mBwQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044000;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=jDP7jj43Vf1p8NTsGWqUl9bvOWX5brPANMoxRrVz+iM=;
+	b=T7TNtzI+E+hXh0l1snRkJZQjVOt0+Cv3N+0wJetETKCWR9AJSDd/GiHVIZsR0jsWUJA8
+	 MhZrzjC1fFTbFdnNEZyiq5WzdF74fNK7yEOS5JtH1Yi3qfAMfSLkmFiqsx5rQqVpmj+H1
+	 bJB69T/odspXVenI8/8v0akw2HPBnRApVRwZPYjD3jn+kyVO8sP23LdTbBe6Wzmbzp3GZ
+	 EQXkXgmM0PdJGdTCpuRlisDcS+N3U/K3omdFc1JbvD0zuDHSXBBDiu6KOi4oXPNuROd42
+	 T/NtULW8dMhyectnLGl7xJxiyJyMQE5oVBcFkU5fw5edueEz2gldZ1Bph1zMbsnAKjA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b="C/J/fCsG";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.13
+Received: from sender6-op-o13.zoho.com (sender6-op-o13.zoho.com [165.173.180.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 660A9606A33A;
-	Wed, 23 Dec 2026 16:22:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 660A9606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E0F606A31A;
+	Wed, 23 Dec 2026 16:39:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60E0F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ub1uGQcI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798042937; x=1798302137;
-	bh=U6tZns9LhSk4d/aiXFKZ/S6PZb6o+qstUxHzm0DwtdQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=ub1uGQcI276D4Ppp2aSXp83kMNaWyS8mIxe3C4Xp3YDVSQbRUpoFooWcsmzF0WG/V
-	 94AlG7S5+ajtlxHjWXD3qim6T6m85u1hXQegSRLnZs4XQWdf4v3p4CQyE6y8jYwoHc
-	 Unsn+AMXQZuV4Hq0Bv1rq4FC5vXzRCkZl4LuDxfK2V0vvUpeiKY14rSXtseUTurOBj
-	 TsdSIROVyoKHLdgK+SHl0kshDUrwUn6sRMSowoJDJYGUDewT0QZFcudccyh+dBUFp6
-	 Boxr0dP1VUhCtLfRI5MV8vhIenDmuqqUxSCbX5qMDkwh0QSFNsWnt+9HnVKc8tsCcC
-	 wcy/710XJ7YJw==
-Date: Wed, 23 Dec 2026 16:22:13 +0000
-To: Daniel Dadap <ddadap@nvidia.com>
-From: Alex <alexknoptech@protonmail.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH] ACPI: video: Fix dark panel after cold boot on Razer Blade 15 (2022)
-Message-ID: <FCLAPaHmbVhR024WvSyu_3ePmVAOCAvQ95ZoBGC2KiU5TSBzgiUAg7rjjLVq-e4xujtm_3L_YKV-XMTOailvsRcWDTNC4WembFA6YI02jtE=@protonmail.com>
-In-Reply-To: <ayqFLMuAPEXCjFPB@ddadap-lakeline.nvidia.com>
-References: <20261220-master-v1-1-211a0831e907@protonmail.com> <ayqFLMuAPEXCjFPB@ddadap-lakeline.nvidia.com>
-Feedback-ID: 41135899:user:proton
-X-Pm-Message-ID: 0a84a43c73957c6d4f8e24d2f042996e7b2b0cbb
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=C/J/fCsG
+ARC-Seal: i=1; a=rsa-sha256; t=1798043985; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=ajAd6ZEl4AcBNuGebQkUHwdXIMAobXE94MxXtP5GC2jAAB0Bjhnd5bKTGMFTKU+ERG+T03m8zZFIqnDzmmRyhqhgASa54/AW3m1KlMNnD1W1ijuvJbNzWwwnxAKDC0kX3sNhoF4K858Yy0DRXazLDsvulGlSvNHuJrKqln0s/jA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798043985; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=jDP7jj43Vf1p8NTsGWqUl9bvOWX5brPANMoxRrVz+iM=; 
+	b=kfEGyUCFj7Wp/ARvkVlK5kKnQvZpU6UByxXmEGyMqzFg2QzlpShjQ4/c40uJDGrn8BW/jmD0cOUNLECNU2lz+NHikI7ZWRy/qpzzQgL7wToOdVe2ueln+ToJUYZWqyD5PvDlnaivUDoJ7aHfIWX+8jqWThR8RsK8xp5KKpvf1n8=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=C/J/fCsGHRh67YCvm3H93XXj8/SFISBh/QabV1clDbXDBJ60Lr7pyc0Zl81hXuGDlBg0zdgL9R8BZaGVz+Mv1laVuwGDv89cqB1X2vc32d5Q+DAVK657p5QlCvL1S1nRfHbQvvairi3qXx1kNMki2KSNROX7bY9bVaVSWue80eTK+EuLySX7QAGgq0YYjJiWzZTnaPaU+xOhl1WJRhcXQg/uko7duEzmsoFBHOaY6/ktOzzT7Akm4gxElaXTe1s67+iF//uGIqbdFQDxYdWxP+LvnOL+4wU/l3+Us95qFvHp4aodkFX5ICok1sF/iNJ2NWVcMhbH4M4O0R0kZgtAeg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=jDP7jj43Vf1p8NTsGWqUl9bvOWX5brPANMoxRrVz+iM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798043976513713.9124107162569;
+	Wed, 23 Dec 2026 08:39:36 -0800 (PST)
+Message-ID: <25d32a0a1be89bfb2598db83d96b501ca2ce73be.camel@rong.moe>
+Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan
+ curve support
+From: Rong Zhang <i@rong.moe>
+To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, Jia Ston
+	 <ston.jia@outlook.com>, Punnay Sharma <punnaysharma805@gmail.com>
+Cc: Aditya Dash <mradityadash@gmail.com>, Mark Pearson	
+ <mpearson-lenovo@squebb.ca>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, 	platform-driver-x86@vger.kernel.org,
+ linux-hwmon@vger.kernel.org
+In-Reply-To: <20261222195421.637346-1-karpenkovladyslav227@gmail.com>
+References: <179757393008.187073.10858116710642468145@outlook.com>
+	 <70f23ffbe516d84d07449f289428ba60fc4f915e.camel@rong.moe>
+	 <179761362567.524388.7867011146823368110@outlook.com>
+	 <d4fc64eefbd820d20b16b7bdf0d537ec3ad2c8a4.camel@rong.moe>
+	 <179766483640.696560.5163132851603718041@outlook.com>
+	 <ea992220d8861a9b4cb2ea044c8bf73d4951720b.camel@rong.moe>
+	 <20261222003038.2765283-1-karpenkovladyslav227@gmail.com>
+	 <5ebf4df266bdfab20959666ff580d69e8d8fdc6f.camel@rong.moe>
+	 <20261222195421.637346-1-karpenkovladyslav227@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 24 Dec 2026 00:34:30 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -64,296 +80,88 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-Hi Daniel,
+Hi Vladyslav,
 
-Thanks for the review.
+On Tue, 2026-12-22 at 20:54 +0100, Vladyslav Karpenko wrote:
+> Hi Rong,
+>=20
+> On Wed, 2026-12-23 at 02:41 +0800, Rong Zhang wrote:
+> > On Tue, 2026-12-22 at 01:30 +0100, Vladyslav Karpenko wrote:
+> > > - Fan_Set_Table (method 6) accepts mode bytes 0x01, 0x02, 0x03, 0xFF,
+> > >   and 0xE0 with no bounds check on the level values.
+> >=20
+> > Could you test a custom fan curve in every mode and see if it works?
+>=20
+> Tested on my Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) at idle on AC
+> power (pwm1_enable=3D2) using test curves that are flat at the low points
+> (so this checks whether each mode applies the written RPMs at idle, not
+> temperature breakpoints under load):
+>=20
+> - custom (mode 0xFF): works. Writing levels [8, 8, 8, 8, 8, 8, 8, 8,
+>   9, 10] (3500 RPM at the low points) ramped both fans from 1700/1700
+>   to 3500/3500 RPM in about 18 s. Writing [6, 6, 6, 6, 6, 6, 8, 9, 10,
+>   10] (2900 RPM) brought both fans to 2900/2900 RPM in about 9 s.
+> - low-power (0x01, 3500 RPM target), balanced (0x02, 4500 RPM target),
+>   performance (0x03, 3500 RPM target), and max-power (0xE0, 4500 RPM
+>   target), each with [8, 8, 8, 8, 8, 8, 8, 8, 9, 10]: the
+>   Fan_Set_Table call returned without error in every case, but the fans
+>   did not react. Both stayed at baseline for at least 25 s (1400/1400
+>   RPM in low-power and balanced; 1900/1900 RPM in performance and
+>   max-power).
+>=20
+> Mode-switch persistence (unlike Fan Full Speed):
+> - Switching custom -> balanced released the active 2900 RPM curve (both
+>   fans dropped to 1400/1400 RPM in about 17 s). Switching back
+>   balanced -> custom without another write kept both fans at 1400/1400
+>   RPM for at least 30 s.
+> - Writing mode 0xFF with [8, 8, 8, 8, 8, 8, 8, 8, 9, 10] while in
+>   balanced was also ignored (both fans stayed at 1700/1700 RPM for at
+>   least 25 s) and did not take effect after switching to custom
+>   (remained 1700/1700 RPM for at least 30 s).
+> - Calling Fan_Get_Table after switching custom -> balanced -> custom
+>   still returned [6, 6, 6, 6, 6, 6, 8, 9, 10, 10], and calling it
+>   after each ignored write returned [8, 8, 8, 8, 8, 8, 8, 8, 9, 10],
+>   even though the fans were not following those tables.
+>=20
+> So your first condition for not enforcing custom mode (the firmware
+> keeps the custom fan curve after switching modes) does not hold on
+> this BIOS. The table was still readable, but the fans did not resume
+> following it within 30 s of switching back to custom.
 
-> Is maximum the best default? Is that what the iGPU sets the brightness to
-> when cold booting? If there's some brightness state retained in hardware/
-> firmware, independently from what systemd-backlight manages, ideally it'd
-> be nice to try to honor that, if possible.
+Then we will have to depend on lenovo-wmi-gamezone and return -EBUSY when
+not in custom mode, as Punnay has proposed.
 
-The EC itself doesn't seem to retain anything: PWMV reads back as 0
-immediately after the source query on a cold boot. The firmware does keep
-a separate level in GNVS (BRTL, 0-100), which is what the GFX0 output
-device's _BQC returns and _BCM updates. I checked it with a small
-read-only module: BRTL (and _BQC) read 100 after a cold boot, after
-changing the brightness, and after a warm reboot, while the EC level
-(PWMV) was 66 and 217 in those runs. So it is a static firmware default
-that doesn't track the actual brightness. Honouring it would give the
-maximum on this machine anyway, which is presumably also what the
-firmware drives the panel at before the switch to EC control.
+>=20
+> > > Level 0 gives a
+> > >   target of 0 RPM in every mode. Level 1 also gives 0 RPM in quiet an=
+d
+> > >   balanced.
+> >=20
+> > I assume this implies that the 10-point RPM ladder describes level 1-10=
+.
+>=20
+> Yes. Fan_Set_Table maps level N to entry N (1-based) of the 10-entry
+> LENOVO_FAN_TABLE_DATA ladder for the mode byte. On hardware I could
+> only confirm it in custom: level 8 gave entry 8 (3500 RPM) and level
+> 6 gave entry 6 (2900 RPM).
 
-So for v2 I'd keep the maximum as the quirk's default, overridable with
-the new parameter you suggest below.
+Hmm, I wonder, how many models have level 0 defined? I am not sure if the
+ACPI dumps will answer the question. Punnay, Jia, could you kindly check
+your dumps and test it on your devices?
 
-> It could make sense to add a command line parameter [...] initialized to =
-a
-> negative value, meaning "leave the level as-is" [...] and the quirk can
-> set the new property if the user hasn't already set it themselves.
-
-Agreed, I'll do that for v2.
-
-> I'd accept either the ACPI video driver or the EC backlight driver as
-> appropriate places for this quirk, but I think the EC backlight driver
-> makes a little more sense.
-
-One concern with moving it. The backlight goes dark at the source query,
-i.e. when the GPU driver probes, which on this machine happens in the
-initramfs. video.ko is always pulled in along with i915, but
-nvidia-wmi-ec-backlight is not: dracut's drm module currently only adds
-drivers/video/backlight and privacy screen providers from
-drivers/platform/x86. With the quirk in the EC backlight driver, the
-passphrase prompt would stay dark on a stock setup until the module is
-also added to the initramfs.
-
-I see two options:
- 1) keep the quirk in video_detect.c, but move the shared WMI wrappers
-    into include/linux/platform_data/x86/nvidia-wmi-ec-backlight.h so
-    nothing is duplicated, with the parameter living there; or
- 2) move it into nvidia-wmi-ec-backlight as you suggest, and send a
-    dracut change to include the module when the WMI GUID is present.
-
-Do you have a preference? I lean towards 1) since it works without
-initramfs changes, but I'm happy to go with 2).
-
-> "ACPI: video: " should be defined in the pr_fmt macro.
-
-Will do.
+It's not a big deal not to support level 0 by default though --
+supporting  level 1-10 is good enough :)
 
 Thanks,
-Alex
+Rong
 
-
-On Tuesday, December 22nd, 2026 at 9:12 AM, Daniel Dadap <ddadap@nvidia.com=
-> wrote:
-
-> On Sun, Dec 20, 2026 at 07:01:38PM -0500, Alex Knop via B4 Relay wrote:
-> > From: Alex Knop <alexknoptech@protonmail.com>
-> >
-> > On the Razer Blade 15 (2022) the internal panel goes dark during early
-> > boot after a cold boot, as soon as the GPU driver loads, and stays dark
-> > until userspace (systemd-backlight) restores a brightness level. With
-> > i915 in the initramfs this hides the LUKS passphrase prompt. Warm
-> > reboots are not affected.
-> >
-> > The cause is the firmware's WMI brightness method (\_SB.PC00.AWMI.WMAA)=
-.
-> > Querying the brightness source, which nvidia_wmi_ec_supported() does on
-> > the first acpi_video_get_backlight_type() call, is not side-effect free=
-:
-> > the GET also switches the EC to EC brightness control:
-> >
-> >     Case (0x02)
-> >     {
-> >         If ((MODF =3D=3D Zero))
-> >         {
-> >             \_SB.PC00.LPCB.EC0.SCPS |=3D 0x40
-> >             Return (0x02)
-> >         }
 >=20
-> Interesting side effect. It makes some amount of sense, I suppose (use EC=
--
-> driven backlight if the OS supports it, fall back to GPU-driven otherwise=
-),
-> but I hate it.
+> Note: an AI assistant helped write the temporary probe module and test
+> scripts, run the tests on my machine, and draft this reply; I reviewed
+> the results and reply before sending.
 >=20
-> >
-> > After a cold boot the EC brightness level (EC0.PWMV) is still 0 at this
-> > point, so the backlight turns off. After a warm reboot the EC keeps its
-> > mode and level from the previous boot, so nothing visible happens.
-> >
-> > Add a DMI quirk which, once the source query has reported EC control,
-> > sets the EC brightness level to the maximum if it reads back as 0.
-> > Userspace still restores its saved brightness level later as before.
->=20
-> Is maximum the best default? Is that what the iGPU sets the brightness to
-> when cold booting? If there's some brightness state retained in hardware/
-> firmware, independently from what systemd-backlight manages, ideally it'd
-> be nice to try to honor that, if possible.
->=20
-> This is probably a silly concern, but I wonder whether anybody would want
-> their backlight to actually stay dark until systemd-backlight sets it. It
-> could make sense to add a command line parameter (most likely to the EC
-> backlight driver, but it could also make generic sense in backlight core)
-> that lets a user set a desired initial backlight level, rather than makin=
-g
-> this behavior totally unconditional on systems with the quirk applied.
->=20
-> Such a parameter could be initialized to a negative value, meaning "leave
-> the level as-is", or overriden to a user-set value, which would let users
-> set an explicit value if they do want a blank screen, or if they want to
-> avoid the blank screen but don't want maximum brightness, either. Then we
-> could add the quirk to the EC backlight driver instead of the ACPI video
-> driver (there's another reason I think the quirk makes sense in the EC
-> backlight driver, which I'll get into below) and the quirk can set the ne=
-w
-> property if the user hasn't already set it themselves.
->=20
-> >
-> > Signed-off-by: Alex Knop <alexknoptech@protonmail.com>
-> > ---
-> > Tested on a Razer Blade 15 (2022), BIOS 2.06, with a Fedora 7.3.9
-> > kernel. The LUKS prompt is visible after cold boots, and the EC level
-> > is still restored by systemd-backlight afterwards. ACPI dump and boot
-> > logs available on request.
-> > ---
-> >  drivers/acpi/video_detect.c | 71 +++++++++++++++++++++++++++++++++++++=
-+++++++-
-> >  1 file changed, 70 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
-> > index 2050b8ff5..6049a07d8 100644
-> > --- a/drivers/acpi/video_detect.c
-> > +++ b/drivers/acpi/video_detect.c
-> > @@ -77,6 +77,49 @@ find_video(acpi_handle handle, u32 lvl, void *contex=
-t, void **rv)
-> >  =09return AE_OK;
-> >  }
-> >
-> > +static bool nvidia_wmi_ec_init_level;
-> > +
-> > +static acpi_status nvidia_wmi_ec_level_call(enum wmi_brightness_mode m=
-ode,
-> > +=09=09=09=09=09    u32 val, u32 *ret)
-> > +{
-> > +=09struct wmi_brightness_args args =3D {
-> > +=09=09.mode =3D mode,
-> > +=09=09.val =3D val,
-> > +=09};
-> > +=09struct acpi_buffer buf =3D { (acpi_size)sizeof(args), &args };
-> > +=09acpi_status status;
-> > +
-> > +=09status =3D wmi_evaluate_method(WMI_BRIGHTNESS_GUID, 0,
-> > +=09=09=09=09     WMI_BRIGHTNESS_METHOD_LEVEL, &buf, &buf);
-> > +=09if (ACPI_SUCCESS(status) && ret)
-> > +=09=09*ret =3D args.ret;
-> > +
-> > +=09return status;
-> > +}
->=20
-> It's a little bit unfortunate to do this here, and duplicate (an admitted=
-ly
-> very small amount of) code from the EC backlight driver. I'd accept eithe=
-r
-> the ACPI video driver or the EC backlight driver as appropriate places fo=
-r
-> this quirk, but I think the EC backlight driver makes a little more sense=
-.
->=20
-> > +
-> > +/*
-> > + * On some models querying the brightness source switches the EC to EC
-> > + * brightness control, while after a cold boot the EC brightness level=
- is
-> > + * still 0. This turns the panel backlight off until userspace restore=
-s a
-> > + * brightness level, hiding early boot output such as a disk unlock pr=
-ompt.
-> > + * Set the level to the maximum when it is 0, as the backlight was on =
-before.
-> > + */
-> > +static void nvidia_wmi_ec_set_initial_level(void)
-> > +{
-> > +=09u32 level, max;
-> > +
-> > +=09if (ACPI_FAILURE(nvidia_wmi_ec_level_call(WMI_BRIGHTNESS_MODE_GET, =
-0,
-> > +=09=09=09=09=09=09  &level)) || level)
-> > +=09=09return;
-> > +
-> > +=09if (ACPI_FAILURE(nvidia_wmi_ec_level_call(WMI_BRIGHTNESS_MODE_GET_M=
-AX_LEVEL,
-> > +=09=09=09=09=09=09  0, &max)) || !max)
-> > +=09=09return;
-> > +
-> > +=09pr_info("ACPI: video: EC backlight level is 0, setting it to %u\n",=
- max);
->=20
-> "ACPI: video: " should be defined in the pr_fmt macro. I have a patch
-> https://lore.kernel.org/linux-acpi/20261215163526.214291-1-ddadap@nvidia.=
-com/
-> out for review which adds:
->=20
-> +#define pr_fmt(fmt) "ACPI: video: " fmt
->=20
-> to video-detect.c; if the quirk stays in here, you should do the same, an=
-d
-> it's a trivial resolve between the patches regardless of which lands when=
-.
->=20
-> > +=09nvidia_wmi_ec_level_call(WMI_BRIGHTNESS_MODE_SET, max, NULL);
-> > +}
-> > +
-> >  static bool nvidia_wmi_ec_supported(void)
-> >  {
-> >  =09struct wmi_brightness_args args =3D {
-> > @@ -96,7 +139,13 @@ static bool nvidia_wmi_ec_supported(void)
-> >  =09 * If brightness is handled by the EC then nvidia-wmi-ec-backlight
-> >  =09 * should be used, else the GPU driver(s) should be used.
-> >  =09 */
-> > -=09return args.ret =3D=3D WMI_BRIGHTNESS_SOURCE_EC;
-> > +=09if (args.ret !=3D WMI_BRIGHTNESS_SOURCE_EC)
-> > +=09=09return false;
-> > +
-> > +=09if (nvidia_wmi_ec_init_level)
-> > +=09=09nvidia_wmi_ec_set_initial_level();
-> > +
-> > +=09return true;
-> >  }
-> >
-> >  /* Force to use vendor driver when the ACPI device is known to be
-> > @@ -119,6 +168,12 @@ static int video_detect_force_native(const struct =
-dmi_system_id *d)
-> >  =09return 0;
-> >  }
-> >
-> > +static int video_detect_nvidia_wmi_ec_init_level(const struct dmi_syst=
-em_id *d)
-> > +{
-> > +=09nvidia_wmi_ec_init_level =3D true;
-> > +=09return 0;
-> > +}
-> > +
-> >  static int video_detect_portege_r100(const struct dmi_system_id *d)
-> >  {
-> >  =09struct pci_dev *dev;
-> > @@ -884,6 +939,20 @@ static const struct dmi_system_id video_detect_dmi=
-_table[] =3D {
-> >  =09=09},
-> >  =09},
-> >
-> > +=09/*
-> > +=09 * Models where querying the nvidia-wmi-ec brightness source switch=
-es
-> > +=09 * the EC to EC brightness control while the EC level is still 0 af=
-ter
-> > +=09 * a cold boot, turning the backlight off.
-> > +=09 */
-> > +=09{
-> > +=09 .callback =3D video_detect_nvidia_wmi_ec_init_level,
-> > +=09 /* Razer Blade 15 (2022) */
-> > +=09 .matches =3D {
-> > +=09=09DMI_MATCH(DMI_SYS_VENDOR, "Razer"),
-> > +=09=09DMI_MATCH(DMI_PRODUCT_NAME, "RZ09-0421"),
-> > +=09=09},
-> > +=09},
-> > +
-> >  =09/*
-> >  =09 * Models which have nvidia-ec-wmi support, but should not use it.
-> >  =09 * Note this indicates a likely firmware bug on these models and sh=
-ould
-> >
-> > ---
-> > base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-> > change-id: 20261220-master-6edd92ac5845
-> >
-> > Best regards,
-> > --
-> > Alex Knop <alexknoptech@protonmail.com>
-> >
-> >
-> 
+> Thanks,
+> Vladyslav
