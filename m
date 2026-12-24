@@ -1,70 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798118842;
-	b=xcMZSXat7uyJ4q36mgZPk1QyRmh5UIMD/1+iGzi1cHJ+yGyPSICaholnrZkfLkF0utO1
-	 GOi7+jWpy7EzsmsLLCEKSf1y6gtoRBrtTMsFwUTHFa6EL1LmC17x8VKNf7iAMddxBv5BE
-	 Zic8hzKZMR+oM/KMvrKp1jtpT38i9E3Ii1sK68HPW5bKKq0w+OgvzNnCJIXHhEerSlmeN
-	 pn9CB3pJCDaNN/SydhiUuyihuFUQxBNVi9+qR3aNgD4MOKZCZyYmYhTF3+N/ozD3I4h+v
-	 VqLMq3fbVG6ERn08QLX+GrG4V41Pl5pmFnOfzLKGet3XafUzCAZgg03nKZPJo/IBsAw==
+	t=1798118924;
+	b=5YxfA8uggJ378hvsJBoInoFsr08UYbnCo5vA5tIwc2zAz4uSkBlwHpt4KILt1RezKlsz
+	 bzG6Yne5TFVyc20iuyy8GNiYn4lWLhazY9lH+i30jMBaWBAEJZqtZRGyC2vG8EoTHjdvg
+	 IgvMHIUOT15IPMW2bj6pcEDbH8ahlmFK6LW6epOguDxkBA1DhbihXRZcsX2km3+6Kdk0P
+	 t281RRnv3Kej5ay7V9RlN/Svu9dwW1m2Deti84XqV5eYMgS/PeojmHVox2m+7OHFEJmZ5
+	 0yrM6+jvEJm/ZLcZrGs0C85LSgUS1AchwOg5fxW85LpFBefEeso+q7Enpb+C09OWcnw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118924;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
 	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=DveY//pEX1Oa6B8wqP0DxPO1TJcegFBPuv4AtRzZMRU=;
-	b=Ix5UTEIMr78BqJXVOQEWrTBvJFWwcy4nz+9LFGyAhB+mucr+Hxp1sO7qgUuJhM9sFLk1
-	 p0EF5GbGxf/keI7tL6ktND4pSfbsDlWoUcuM8J/Aga07Rj7SlBOQQcSvgvByWKhBUO6Xh
-	 CeJgERFOue/Wy8oYx9AIR7fY7aq72SaexV9DoFI+xkT4FrhEILBu0+ymkOum1C1F8pHPy
-	 zBP0z+cl2PpMPc+o1nuNIEye7yoEC1r7crNf0lDzTImf4MN2nH34Sdvr06w/MW9ehQe+i
-	 0QGT9RfLaXqUBVuXtPYBs1VkT8iUlnOfdZ+TDdJPHgyT/RBZVCphdgCnmZEZTTOa48A==
+	bh=sfQma5UE4c2MMVgpJe6MraW/mWnXR5BydhvQIOeinYo=;
+	b=VLMPC+POJrqidl/I8Lb1CCvCRQvXyTki0fdFEtIgxDh97v6OVK5lfJZH3NFCuUXKt3Fi
+	 lBltwiHdecLERo1NSYtR1XNKTANdc2OWWqMpC2divElHeb3VRTzAB1SmCTdhlFVT9fggf
+	 iRfSaj3kieRa4p5c8o5/Jl8jDo1JgyGxxmhx1nbXD2oW+0Ns0adaeFmu8UoNcYOk2y0w+
+	 Diw3HFp5JdQT91k5NsncjMxFq5KggRq8k0bfpxqtvqa0nZ564w/7/lzuVLZlDItpNA4Sr
+	 KMutJdkq98t1X27LM1LHaQfjMcRrEr7MkpB0uQXYg619HnNfv3iiAkupAHzudCJXF2Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=YwxQIPmz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=e1rkd0VL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61284606A31A;
-	Thu, 24 Dec 2026 13:27:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61284606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B710606A31A;
+	Thu, 24 Dec 2026 13:28:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B710606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=YwxQIPmz
-ARC-Seal: i=1; a=rsa-sha256; t=1798118817; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=e1rkd0VL
+ARC-Seal: i=1; a=rsa-sha256; t=1798118889; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=MRGG4q/PcqliSEtG2DPwt2wtfmyz3tRTW69VPa/0X8Rp9xTnURP1zL9t/sPtwUpw0/Sj9p59f6ONeVjDkT5aU76wa8w5JzA+i/HsL88NYj9nBs9UcOluN713AT3EeeR3po34msEF0UduZb/ar0lS6HeXQd8lQMOpE0e6Q4kKBIM=
+	b=baeUOZvAoCDujVq4EcSV5aay852DVuzEhPov8awG8ujSZOFAMkvVSaQEJffQkEJuQSloUHOQusrXCu7WcmIGOu7Q4A5tsBDJu3cSFypnZ4QTEqWFsyBp9Ibu8AttyNrz/mjdurldHAdWYjiBu2Ni6JyPgkpAqW9mrD0E0fBppaA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798118817; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=DveY//pEX1Oa6B8wqP0DxPO1TJcegFBPuv4AtRzZMRU=; 
-	b=LJCuHDqgq08fx0wpNF+NBwCAiOP4RfQFiYtcrzWKvrB14ljTPlzUi885Zv9fyfdWg+slNhNYg7I/Bdl0bQVH65R1rLVvLuNjoSux4qu2UmMH8rQ/0FuMMtKC/IEKyA3hA8cVkB3EkMgK3t7anvN8Q7+QI93i4DmlFFmvH7OFKkc=
+	t=1798118889; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=sfQma5UE4c2MMVgpJe6MraW/mWnXR5BydhvQIOeinYo=; 
+	b=Kc4ogrVfPq/B/6NCA9URpzFHdqS4X4rzRjYhX4epSbWp6c59aSdh/hEoEru0cOwmUFSxPZFRjwkPl7C//bHXhpE2PgkgwbBKWx3AFRr0PyaG1VHdGl6SbMaOY/HC0mRKfI7KB3840PNy9FhLz4DHzG8UrzFVqvithFQ5e7FmfIA=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=YwxQIPmzuIGR6JKUokdVNTWK27A2W7MS1mErWjLIjQ0+B/gYgKli7/e4eP+ayJGxpD4WMad63CxSY5kP1xh4SsCl3nihA9DRjLuBVnIAMbLCTlbSBIycuPtn54Jo2KmqFHLhTfNP5am4r+A3PThIo5ak0JwIqJyHIOANOH9U1DZV3SMJ42eY72olGHT4osa0J8ZQwoqCPxXPlgdzYbz46ea7WQVz10I/nQHtdk4z6C/DvtJ0woD/wn8jmCbY7EltsLFvbt7Zhn5nXwZPx0bLnwiXWMSm0ah6NGsW1FID9XDsoeTnl+RiL1xJyD8slz/nTdFuW9y2qPb9ylCKNDBXoA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=DveY//pEX1Oa6B8wqP0DxPO1TJcegFBPuv4AtRzZMRU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798118814987234.4942284604898;
-	Thu, 24 Dec 2026 05:26:54 -0800 (PST)
-Message-ID: <83eea112546b652876fd338b3c7a45b6a7a12202.camel@rong.moe>
-Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan
- curve support
+DKIM-Signature: a=rsa-sha256; b=e1rkd0VL3PmIxcTWIr+uaWLaNq3F3eQGr0njnZzqFhJJKXojqGpyTm1jzlC51efvq5V9YJn9y8auUnmTJUcZuCnmMZmCxQXr3T2ut6vDO5mA9fjfzh1JOIsSdpl9vSuDhkcc50pOoQN6n4+Z8Z0p4sZ+0oRmSlK0sSirjjlkZKeD5omVv63lXle5NDzU50T4BpvdE0MGh9m6+x+fBFavE5yFt/Ax7CJ+I1atn5e9huPcWZQ5QuBX12t+meDvHrkPCjL0G5OhSLlO8hO1HCmnNQJk6JO9oIkTznODaZXK/PCoESbGs6lNCOu09LVD2C4ts44MYxpBd4681jk8Bff3yg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=sfQma5UE4c2MMVgpJe6MraW/mWnXR5BydhvQIOeinYo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798118887886107.14115801966398;
+	Thu, 24 Dec 2026 05:28:07 -0800 (PST)
+Message-ID: <05c248d2cc50c62b05949e610983aed4341a1b55.camel@rong.moe>
+Subject: Re: [PATCH v2 0/6] platform/x86: lenovo-wmi-other: Improve fan
+ reporting and add simulated PWM control
 From: Rong Zhang <i@rong.moe>
 To: Punnay Sharma <punnaysharma805@gmail.com>
 Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark"	
  <derekjohn.clark@gmail.com>, Vladyslav Karpenko
  <karpenkovladyslav227@gmail.com>,  Hans de Goede <hansg@kernel.org>, Ilpo
  =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	platform-driver-x86@vger.kernel.org, Jia Ston <ston.jia@outlook.com>,
- Aditya Dash <mradityadash@gmail.com>, Guenter Roeck <linux@roeck-us.net>, 
-	linux-hwmon@vger.kernel.org
-In-Reply-To: <20261223232141.16172-1-punnaysharma805@gmail.com>
-References: <7ee1925cf39b966316d5703a90533280dceb92ad.camel@rong.moe>
-	 <20261223232141.16172-1-punnaysharma805@gmail.com>
+	platform-driver-x86@vger.kernel.org, Armin Wolf <W_Armin@gmx.de>, Jonathan
+ Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy
+ Dunlap	 <rdunlap@infradead.org>, Gabriele <rocchiagabriele@proton.me>, 
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ stable@vger.kernel.org
+In-Reply-To: <20261223231824.15580-1-punnaysharma805@gmail.com>
+References: <20261218-lwmi-fan-pwm-v2-0-f2546bdfa010@rong.moe>
+	 <20261223231824.15580-1-punnaysharma805@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 24 Dec 2026 21:21:46 +0800
+Date: Thu, 24 Dec 2026 21:22:40 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -79,270 +81,157 @@ X-ZohoMailClient: External
 
 Hi Punnay,
 
-On Thu, 2026-12-24 at 04:51 +0530, Punnay Sharma wrote:
+On Thu, 2026-12-24 at 04:48 +0530, Punnay Sharma wrote:
 > Hi Rong,
 >=20
-> I tested your v2 on my LOQ 15IRX10.
-> The setup and the results are in my reply to its cover letter [1].
+> On Fri, 2026-12-18 at 03:11 +0800, Rong Zhang wrote:
+> > This series fixes these problems and adds simulated pwmX/pwmX_enable
+> > channels, so that standard userspace fan control tools can drive the
+> > fans. pwmX is linearly mapped onto the fan's RPM range, and pwmX_enable
+> > provides the usual full-speed/manual/auto modes.
 >=20
-> Let me 1st tell you guys the current status of the series:
+> I tested v2 on my Lenovo LOQ 15IRX10 (83JE, BIOS R3CN44WW), and it
+> works:
 >=20
-> - Fan Table Data in lenovo-wmi-capdata, the live thermal mode
->   in lenovo-wmi-gamezone, the new lenovo-wmi-fan driver for
->   Fan_Get_Table, and a helper in lenovo-wmi-other that converts
->   RPM to PWM currently work=C2=A0
->=20
+> Tested-by: Punnay Sharma <punnaysharma805@gmail.com> # Lenovo LOQ 15IRX10
 
-Ack.
-
-> and I also tested Vladyslav's v2
->   (with the fixes you suggested) of Fan Full Speed and it also works.
->   I tested it with the option that ignores Fan Test Data (see patch 4 in =
-[1]).
->=20
-> - the new RPM range and pwmX_auto_pointY_* are still pending. Both
->   depend on my questions below.
->=20
-> On Wed, 2026-12-23 at 02:26 +0800, Rong Zhang wrote:
-> > I think we can take the advantage of fanX_enable by defining the below
-> > modes:
-> >=20
-> >    0: full speed (Fan Full Speed or Fan Test)
-> >    1: manual (Fan Test)
-> >    2: auto (default curve, Fan Method or Fan Test)
-> >    3: auto (custom curve, Fan Method)
->=20
-> I think you mean pwmX_enable. I'd add 3 together with write support, not
-> in this series, because it needs Fan_Set_Table. Also, in Vladyslav's
-> last test [2] the fans didn't follow the stored table after switching
-> from custom to balanced and back, and my laptop does the same (see
-> below). So a read-only driver can't know whether 3 would be true.
-
-I meant we we'll add 3 when introducing write support. For now this is
-just a description of each mode's associated interfaces.
+Thanks for testing.
 
 >=20
-> > Still, we should validate Fan Table instances once collected by
-> > ignoring unordered instances with a dev_warn().
-> > [...]
+> The test kernel was your v2 on its base commit, merged with v7.4, includi=
+ng
+> my fan curve patches, Vladyslav's Fan Full Speed patch and a few local
+> test changes on top. KASAN was enabled and reported nothing. The laptop
+> has two fans and Fan Test Data, and it was on AC power.
 >=20
-> OK. I'd do this in lenovo-wmi-other, like your check of the Fan Test
-> Data. It runs once at bind, for fans 1-4 in all five modes, before any
-> fan is hidden. The debugfs file of lenovo-wmi-capdata then still shows
-> the faulty instance.
+> - Patch 1: gpu_nv_cpu_boost shows up now, with a current_value of 0. It
+>   is hidden on my Fedora 7.3.8 kernel.
+> - Patch 2: the firmware reports a valid range, 1900-5400 RPM for both
+>   fans, so the new checks didn't trigger. Writing 1800 or 5500 to
+>   fanX_target returns -EINVAL.
+> - Patch 3: I couldn't trigger the new check, as the firmware never
+>   returned an invalid RPM.
+> - Patch 4: with a local test option that ignores Fan Test Data, only
+>   fanX_input and fanX_div were left for both fans + pwm1_enable from
+>   Vladyslav's patch.
+> - Patches 5 and 6: fanX_target =3D 3000 gives 3000 RPM, pwmX =3D 0 gives
+>   1900 and pwmX =3D 128 gives 3600. pwmX_enable accepts 0, 1 and 2 and
+>   works as documented.
 >=20
-> I'd ignore an instance if a speed or a temperature is lower than the one
-> before it. Equal neighbours must stay allowed: all 32 dumps have
-> instances with equal temperatures, and 14 have some with equal speeds.
-> With this rule, only fan 3 of NXCN19WW is ignored.
-
-Ack.
-
+> I noticed 2 things in the behavior of the EC:
 >=20
-> > Given that FAN_TABLE_DATA also describes the same thing, I can think of
-> > (c):
-> >=20
-> >     fanX_min: min(FAN_TABLE_DATA, FAN_TEST_DATA)
-> >     fanX_max: max(FAN_TABLE_DATA, FAN_TEST_DATA)
->=20
-> Cool, I wonder why I didn't think of this approach anyway, I think it
-> needs Fan Table Data in lenovo-wmi-other, so I'd add it as its own
-> patch in the series,=C2=A0
->=20
+> - pwmX_enable =3D 0 sets fanX_target to 5400, but both fans settled at
+>   4600 RPM. I only tried this in balanced mode.
 
-Adding a new component binding should anyway take up a dedicated commit
-:-)
+This should be OK. fanX_target and fanX_input are not guaranteed to be
+consistent from day 1.
 
-> using the speeds of all modes.=C2=A0
->=20
+> - When the EC has to slow the fans down, for example after writing 2 to
+>   pwmX_enable, both fans can read 0 RPM for 5 to 24 s before they reach
+>   the new speed.
 
-Ack.
-
-> I found 2
-> problems in the dumps:(
->=20
-> - 16 of the 32 dumps with Fan Method have no Fan Test Data, but
->   Capability Data 00 says that the speed can be set. On a write, the
->   firmware does nothing (3 dumps), writes it to the EC field that the
->   current speed is read from (7), or writes only the low byte of the
->   RPM (6, 3rd point in [1]). So I'd show fanX_min and fanX_max for these
->   fans, but no fanX_target and no pwmX.
-
-Ack.
+My device also has the same behavior. I assume setting the fans to auto
+mode also resets the EC's state machine and hysteresis.
 
 >=20
-> - On 3 dumps (R3CN44WW, R8CN25WW, T2CN33WW), Fan Table Data starts at
->   0 RPM, but Fan Test Data at 1800 or 1900. If writes use the new range
->   too, writing 0 to pwmX sends a speed of 0 to the EC. On T2CN33WW these
->   are the same bytes as for auto (4th point in [1]). On my LOQ (R3CN44WW)=
-,
->   the fan then reads 0 RPM, and the EC didn't start it again when the
->   CPU got hot. I loaded the driver with relax_fan_constraint=3D1 and wrot=
-e
->   1 to both fanX_target, which the firmware sends as a speed of 0. With
->   a CPU load, both fans still read 0 RPM after almost 3 minutes, the
->   last 89 s of them at 80 to 89 =C2=B0C. The 0 RPM in Fan Table Data is p=
-art
->   of a curve that speeds up with the temperature, a manual speed isn't.
-
-Hmm, considering that you want to enforce the per-point minimum floors
-(1,1,1,1,1,1,1,1,3,5), it also makes sense to disallow stopping the fan
-by default. Both constraints can be relaxed by relax_fan_constraint=3D1.
-
+> One more thing, about suspend. In lwmi_om_fan_info_init() you wrote this
+> comment:
 >=20
-> I know you'd permit the wider range for writes. But because of the
-> 2nd problem, I'd use the lower minimum only for the scale:
+>   Note that S0ix (s2idle) preserves the RPM target, so we don't need
+>   suspend/resume callbacks. This behavior has not been tested on S3-
+>   capable devices, but I doubt if such devices even have this interface.
 >=20
-> - For pwmX and the auto points, 0-255 will cover (c), so 0-5400 RPM on
->   my LOQ.
-> - fanX_min and the lowest speed for writes will be the minimum of Fan
->   Test Data, 1900 on my LOQ. A lower pwmX gives 1900, like 0 does in
->   your v2, and a lower fanX_target still gets -EINVAL.
-> - For fanX_max and the highest speed for writes, (c) again.
+> My laptop is one of these devices. It has this interface, and it uses S3
+> for suspend by default (/sys/power/mem_sleep reads "s2idle [deep]").
 >=20
-> If fanX_min showed 0, fanX_target would still refuse 1000, and writing 0
-> there means auto. The downside is that on these 3 dumps the scale starts
-> below fanX_min: on my LOQ, pwmX values from 0 to 94 would all give
-> 1900 RPM. I'd document that. Is that OK for you?
+> So if the EC forgets the RPM target during S3, fanX_target and
+> pwmX_enable would still show the old values after resume. I can't test
+> this myself: on my Fedora 44, the screen stays black after a suspend
+> until I force a reboot. I suspect the NVIDIA driver, but I prefer not to
+> mess with my sleep settings. Maybe someone else with S3 can try it.
 
-Ack. Some BLDC fans with PWM control also work similarly, so there is no
-semantic issue.
+Noted. I'd prefer to ignore the case for the time being until someone
+submits a bug report.
 
 >=20
-> > Doing the same on Fan Method also makes sense as long as:
-> >=20
-> > - the firmware keeps the custom fan curve once set, even after switchin=
-g
-> > among different gamezone modes
-> > - some devices don't have the constraint
-> >=20
-> > I will be OK with whatever agreement you three reach about this.
+> I also checked the fan speed setter in the 47 ACPI dumps I collected
+> [1], and some firmware does things that lenovo-wmi-other doesn't expect.
+> I tested the 2nd point and the R3CN44WW part of the 4th point on my
+> laptop, the rest is from the ACPI tables. The first 3 points are about
+> code that is already in mainline, but pwmX and pwmX_enable use it as
+> well.
 >=20
-> As you agreed after Vladyslav's test, I'll keep -EBUSY for the auto
-> points. My laptop stops following the curve too (see below). And in
-> extreme mode, Fan_Get_Table returns a fixed table on 25 of the 32 dumps,
-> not the stored one.
+> 1. On T2CN33WW (it has Fan Test Data), SetFeatureValue() for both fans
+>    sends the command to the EC and then returns the speed field of
+>    fan 1, not 0 or 1:
+>=20
+>        ^^PCI0.LPC0.EC0.ERCD (Local0)
+>        Return (^^PCI0.LPC0.EC0.FA1S)
+>=20
+>    So while fan 1 is turning, lwmi_om_fan_get_set() returns -EIO
+>    although the command was sent, and last_target keeps its old value.
+>    No other dump with Fan Test Data returns anything but 0 or 1.
 
-Ack.
+Hmm, I'd prefer to introduce a quirk table entry, as I don't want to
+loosen the return value check on other models.
 
->=20
-> Ston and Vladyslav, is this OK for you too?
->=20
-> > > 1. Does a fan speed set through LENOVO_OTHER_METHOD (fanX_target, pwm=
-X)
-> > >    override the custom curve? Does it survive a mode change?
-> >=20
-> > Doesn't your device (LOQ 15IRX10, R3CN44WW) support Fan Method + Fan Te=
-st
-> > according to the web page? Could you test it?
->=20
-> Yes to both questions, it does. For this test I called Fan_Set_Table from
-> a local test module. The CPU was at about 50 C.
->=20
-> - fanX_target overrides the custom curve, also with a lower speed. With
->   a curve that gave 3000 and 3300 RPM, writing 2200 brought both fans to
->   2200. Writing 0 brought the curve back.
-> - fanX_target survives a mode change. I set 3000 and switched from
->   custom to balanced and back, and from balanced to custom. (Before this
->   test, I hadn't set a curve.)
->=20
-> The curve itself doesn't survive a mode change, and the fans didn't
-> follow it before my first Fan_Set_Table call:
->=20
-> - At first, Fan_Get_Table returned the levels 1, 2, 3, 4, 5, 6, 7, 8, 8,
->   8, but both fans ran at 2200 RPM in custom mode. That speed isn't in
->   Fan Table Data of my laptop, for any fan or mode.
-> - After I set exactly these levels with Fan_Set_Table, the fans went to
->   1100 and 1400 RPM, which is level 2 of their tables. With level 7 they
->   went to 3000 and 3300, with level 6 to 2400 and 2700.
-> - With level 7 set again, I switched to balanced. The fans went to 1100
->   and 1400 RPM and stayed there for 45 s after switching back to custom,
->   although Fan_Get_Table still returned level 7. Vladyslav saw the same
->   on LZCN45WW [2]. After writing 0 to fanX_target, they ran at 2200
->   again. After setting the same levels again, they went back to 3000 and
->   3300.
->=20
-> I also have to add something to my last mail. I wrote that Fan_Set_Table
-> writes the speeds of fan 1 for all three sensors. The AML does that, but
-> fan 2 didn't run at them here. It settled at the speeds of its own table
-> for levels 2, 6 and 7. (At these levels, that is also fan 1 + 300 RPM.)
-> So I'd keep showing each fan's own speeds.
->=20
-> So pwmX_auto_pointY_* would show the curve that is stored, even if the
-> fans don't follow it, and a read-only driver can't see the difference.
-> I'd say so in the documentation. Is that a good idea?
-
-Ack. Our driver(s) are just shims between hwmon and WMI. If the WMI
-methods do not provide an approach to verify the data's validity, we
-simply trust whatever the firmware reports.
+If your read-only fan curve series will add a quirk table for *other*
+reasons, you can add one for T2CN33WW in a dedicated commit. Otherwise,
+I'd prefer to defer to your write support series afterward, at which
+point a quirk table seems to be essential anyway.
 
 >=20
-> > If we want to map all sensors to pwmX_auto_pointY_temp, we may take the
-> > advantage of pwmX_auto_channels_temp, which is a bitmap:
-> > [...]
->=20
-> Hmm, I prefer leaving this out for now. Fan_Get_Table returns no temperat=
-ures
-> on any of the 32 dumps. SensorTable is a copy of the levels on 11 of them=
-, and
-> all zeros on 21.
+> 2. On R3CN44WW and R8CN25WW, writing 0 (auto) to fanX_target sends the
+>    same command for fan 1 and fan 2, without a fan number. On my laptop
+>    this releases both fans: with both at 3000 RPM, I wrote 0 to one of
+>    them, and both went back to auto. fanX_target of the other fan still
+>    read 3000, and its pwmX_enable 1.
 
-Did you mean the read-only driver will not expose pwmX_auto_pointY_temp
-for the time being?
-
-I am not opposed to this if you plan to defer it until write support is
-introduced.
+Ditto.
 
 >=20
-> In your mail to Vladyslav you also asked which sensors each model
-> prefers. These are the sensors in Fan Table Data, the same in all modes:
->=20
->   fan 1   fan 2   fan 3   fan 4   dumps
->   1, 4    5       -       -       29
->   1       5       -       4        3 (Q7CN, RECN20WW, SMCN19WW)
->   1, 4    5       5       -        1 (NXCN19WW)
->   1, 4    1       -       -        1 (UACN23WW)
->=20
-> RECN20WW and UACN23WW are counted twice, as the sensors differ between
-> their tables.
->=20
-> I can't see which sensor the EC prefers. On 11 dumps, Fan_Set_Table
-> writes the temperatures of all three rows (sensors 4, 5 and 1) to the
-> EC. They match Fan Table Data, except for:
->=20
-> - M1CN37WW: all three sensors
-> - some variants of LZCN32WW and LYCN50WW: sensors 5 and 1, with the
->   values that Vladyslav found on LZCN45WW
->=20
-> On the other 21 dumps it writes only the levels.
+> 3. Only with expose_all_fans=3D1 and relax_fan_constraint=3D1: some
+>    firmware without Fan Test Data doesn't divide the RPM by 100 and
+>    keeps only the low byte. 1100 arrives as 76, and 2560 as 0. I found
+>    this on NSCN37WW, NMCN28WW, NMCN29WW, NZCN28WW, NRCN25WW, NXCN19WW
+>    and the Legion Go S (QCCN16WW, QCCN17WW). The comment about fanY_div
+>    in lwmi_om_hwmon_read() says that the WMI method divides the value.
 
-Their firmware may still monitor the corresponding sensors as per
-FAN_TABLE_DATA describes.
+It's OK. The comment simply describes the expected behavior on well-
+implemented firmware, not a conclusion. OTOH, relax_fan_constraint=3D1
+writes raw values to firmware for two reasons:
 
-Given that we don't really know which sensor the EC prefers, introducing
-pwmX_auto_channels_temp should at least help us report FAN_TABLE_DATA
-curves to userspace for its reference.
+- to debug faulty firmware easily
+- to stop the fan even if FAN_TEST_DATA disallows
 
 >=20
-> And in your answer to Vladyslav's test, you asked how many models have
-> level 0 defined. All 32 dumps store it without a check. On 11 of them,
-> the AML looks up the speed, and for level 0 it reads the length of the
-> row (10) instead. This gives 0 RPM on 10 dumps and 10 RPM on T2CN33WW.
-> On the other 21, the EC does the lookup, so I can't see it. A test on my
-> laptop wouldn't tell, because level 1 is 0 RPM in its custom rows too.
-> I'd support only levels 1-10, as you said.
+> 4. Patch 2 says that writing 1 to 99 to fanX_target stops the fan, while
+>    0 means auto. On 14 of the 16 dumps with Fan Test Data, the firmware
+>    sends the same bytes to the EC for 1 as for 0. Only R3CN44WW and
+>    R8CN25WW have a separate command for auto.=C2=A0
+>=20
 
-I guess we could allow setting level 0 when relax_fan_constraint=3D1, but
-that=E2=80=99s a story for another day ;-)
+And mine.
+
+> Today this only matters
+>    with relax_fan_constraint=3D1, as no minimum in these dumps is below
+>    1500 RPM.
+
+Exactly. We only care about the default behavior, i.e., expose_all_fans=3D0
+and relax_fan_constraint=3D0.=C2=A0Any other setup is only meant for debug
+purposes or niche use cases, and thus unsupported. As long as the default
+setup does not expose the faulty behavior, we can safely ignore it.
+
+>=20
+> I don't think any of these has to block your series.
+
+Agreed.
 
 Thanks,
 Rong
 
 >=20
-> [1] https://lore.kernel.org/all/20261223231824.15580-1-punnaysharma805@gm=
-ail.com/
-> [2] https://lore.kernel.org/all/20261222195421.637346-1-karpenkovladyslav=
-227@gmail.com/
+> [1] https://punnay299.github.io/lenovo-fans/
 >=20
 > Thanks,
 > Punnay
