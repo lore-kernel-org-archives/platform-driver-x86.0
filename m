@@ -1,93 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798077559;
-	b=nypDoj0uCSEpEUNrORV+lh4mT50qvmkhznCJzxF3++19SwQnFX37x9ZhN+fufigIekgp
-	 llhFvqATANPD+QJYk0XWk2rz98IBAEn72NChTaNTuB41bl5npXOGOYhriyrK1/RAjIXqS
-	 3n7XVTM9w7rboBqM6+ntf9mGzS2tYjfOijNruT46De75Pu9O4xIf9NYlnqKGgIVkPE+uR
-	 18K0rIt/xk/0q7cNRrm6FQz6J/vXImh9A+VRMKeWPqSRDoNHXI9QXAB2RrZJwO0L9G2HF
-	 /S5cEspJA7Ij9lw1mimz/5975TUwymWDU0vsY9PQIuHjcUnpWhZ9fVHBUaoUITvgr1w==
+	t=1798077560;
+	b=YSVTsXGRiNFa/MO/j3e++TK1YQIHLWfe/eia42TBLsr62ZxPj0wTnFHo+xR7Zrw5Dfj9
+	 ShowLFJ2f6Bch0vgw/yzq9J62Ss0ZJWzVMQld5uiWzYo3VtJxj1KJO6iOTuX9bePYmYsh
+	 VTtfk4/bAS5NjJf6/eTMr2vQUqTtmuaWsidAOzuN8YWMwl3w6MhPHev8xDcixuLl8qO0+
+	 6mmuR1IcAzfaC8WfY+ENZtU+rmlNOE5Ne3qDsLTxgsoISRkwKZiyfXWoDYkjIMDqxYw6B
+	 6HjhQkRp20vfPB2MJEvZ2A3/EYMfJo2pEU7eeaBRCHY/VczTpePxJWT2bg6KZg3IXRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798077559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798077560;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2Pzj9LEXcBdju7/iLR73JcbRnyi1taWbqqIIrh0RvAw=;
-	b=DNd2o0jtlnbIXIekF6RaKvyiNwrlOSuEI2eiWoxhat28otxSRrE9F/jecYdVy3PqMNvR
-	 +n706BtUwYvutBEOqmNN+nLu3O9IiU0hh+V79c5AJAIyE6VuadrTu0TKyWqoUEutTxyNq
-	 QL9V8y9m4Vf5sjlmh6vUZgMn84sVTTMaN+eJbG+64A42M0LAGZp36q48JTUBy3G3Zvlhv
-	 nOLbGRnE0u+2rxdBEvjFgc0q1tWMgKSaObLu2Dt+5RpWfydkQl0WHsdsKWKQ1fFrg8mvU
-	 h8AmBProEDdRwU8ASe9JfoYFMypZp9f6NF645svJ8Nx46MYZsQEaKrDDYsoLeCKrLEw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=INaZXay+RpjsRN5hyuGs/1w6fnwSiZ30Txt3Zuv1pJA=;
+	b=bKS5PP2Nc36GPTrDhW+EvYsMYjeC2/KNDZQb+z7EYOz0jdlIQ3s3Zkeg9ch8QRYJyywV
+	 aw0NRwQaF4yPf575xFWYWGWPpq+N6k23cl9wZQqQzDjAhFQIN5DJl8E911vOQq+m+1BLL
+	 kAvYEBGCPfL8kiZOm0mehO/ijsCBJ5wRKy4ct2XDTLcBFhDdvIMxGCGc8dU+5IvxoX2El
+	 HQnTYKmeffZncGjv8VHhlCduXE/qWwbHPOEaqk5jJRefrNnAw2ibkscGSXtCb/RLNQnCF
+	 dLinqa16EfT2HBcnCJGWXMR/7j1Z4/IpLQ218GXnAXSmMgyP87z8j4t/OpJWQKxLVNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TKA7yL7a;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YkqMBtet;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB57606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 122C5606A338
 	for <platform-driver-x86@vger.kernel.org>; Thu, 24 Dec 2026 01:59:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AB57606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 122C5606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TKA7yL7a
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f10ba7c8e8so1490776f8f.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YkqMBtet
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso1411532f8f.2
         for <platform-driver-x86@vger.kernel.org>; Wed, 23 Dec 2026 17:59:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798077557; x=1798682357; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2Pzj9LEXcBdju7/iLR73JcbRnyi1taWbqqIIrh0RvAw=;
-        b=TKA7yL7aLteNq67uvqIb3tk3YnXkCUSvvhRrhrWB+p0SzNjPjRF/T8IfwY+9yzcXf8
-         m3QDditNVcgje6mHUPL6hMvjbD6iuOeHN5E8i136QKDpBrxiROEOpJ5USSfB+AdkMiMc
-         g8VVjPCSpcbtRXvPyjOC4NeSKIs1xPBsqsPMSDhwXZdSyGqt6IRcY+cmCQWGYwdB5GlS
-         DsjRba09vY72ZJnmsvuef5ihC1fOtFou84l0Vz8Imf2Cc83OiSokR7tgI+E28VhAeT19
-         P5J+z2VjUl09tzQ8NhUAG89a/54KmUfeBT0sj50amcDu3GhHjcoN0Ns0nEEYJLMFMrtK
-         uW4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798077557; x=1798682357;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798077558; x=1798682358; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2Pzj9LEXcBdju7/iLR73JcbRnyi1taWbqqIIrh0RvAw=;
-        b=PHbZ5ZHHfREUkygQcy46wdTCSzdDlmP1RYTPhMKOVjtoDoO70uhtzkfLzSV77O22St
-         SbRwRDI7GsdZNV5Qi/csvd85xFS1OM+emGTjLzpv5/EjsQIHzr0atVMk4C6sVoW99CGW
-         lfsjHgG1zDIrKEKsas9XYwQLA6Ey6ocLp8XD3a4amRS+3t145N0F9loprhi25VDHpfSA
-         EiBp/a5xt369EAbsRiq2EYsmNW3BJIMwdLzEKEnIgnfiUOgucsT6o3vDI6ayFGyli9e3
-         R5HmJLP9iGTxK2Xl0biUAb0+DEl3zyjJNy/c+IZ6xlJIq2/T8CpvGcwjsCTLLxPPMZfO
-         aa3w==
-X-Forwarded-Encrypted: i=1; AL+hErHDzhZQM52+GwcIgnhDNnCWGC987X8aOTy2+jeiZGz9VdsnCXTWvmoqiaB4o1I7l32D6RSstYsHQ+AYsEYh3+kcch2D@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpBXs22W3SWI5CH8yDyg7LYHQAnSHE49y9+Q8CQh75XNVfo+F3
-	UUJLuUXuLniGCmjsfUTfyTpR9L1fPivJLvdMIVReBb5fw6PRa6wY2SY0
-X-Gm-Gg: AZFdTZeDDZ6wa//mjjEVW6hSCxsPkGuErlqtKwXboma7FbkATwEZWRDpD+HSV5XfubQ
-	KY0nzlW3tJkCvvGiyOP1FYIkZkjvIV4Jh3sDZEaz/x7YVXGZdvqX1jzNOIqDWP0VzJ5RMmNqD16
-	a6I3FuHJi4wKGJxZ66nUPWfLi0vTIcS9SAHfXiuSUqfl0GAWw9kMkB1mOWR6DU5Ff0xyEDxbLcJ
-	To6+c4uOOILLSeNvRgO8+GJikn7++ye/0hNwFUDCvpMoVqWGZI7V1nSOT1R8Aw6+0B3j7SqUeDh
-	l0VAHm7FSixFjclCCYUxVVQt6ZpvmC4Ao/iWo2RItvJV0yWSQ+mVfUdNQk+VA+2qobqMUFOxZ9U
-	SNAPBffuuucQB66SmYLpMdLdRjpXwUKy5IZSMuc2a3oUb/f03Fq4uIw7SFE84OVD769sNmKbY8a
-	ImK3o92zKNoe9uJfWFeaKqKIDWy6XM0k/6GuwwXe7NCzp2RK+bSNJ2/P8gsIg9lvkWuLg1j/b1h
-	4x7/buiS+Npu7TrWk56kwXOhaZqU67qQAaWAddlRr/RoUavfr/IiUkGOJkMqNhLAPJuo96s8LOR
-	93UMmah/3gBqbIkD/EwLfwhhpif9by7PI/OoIv2WzDySpQTR6rOi0UyntRI7tffJviKNR9Lc9Ms
-	zarBs31qzXclEfGxywOfSpSopi/MgQZ5De5ZyMS4o2yDT6oC6e99nI0UF
-X-Received: by 2002:a05:6000:1868:b0:49f:eb4b:faa3 with SMTP id ffacd0b85a97d-4effe8ba48fmr13842323f8f.9.1798077557392;
-        Wed, 23 Dec 2026 17:59:17 -0800 (PST)
+        bh=INaZXay+RpjsRN5hyuGs/1w6fnwSiZ30Txt3Zuv1pJA=;
+        b=YkqMBtettpXllP10M3YXIPIzpJBNllV60y4CWaR3UaughlTps1lv7tFU3tlUUquWu9
+         o0eRsEUPRJ1hibBolLw2Z7ye6TuFV9KzJ6RHxsogJ9jbZIJi3jR6RAh04Mv/8AJBVo7M
+         1W+R2xEm3+gbqG8gjbqmxg2do1jXbqdk7Y+H/hDOWL5KOTTL99N05N5hS8TeNyWvcvkK
+         njDyBqH17dyRAn4GpDAHr3966sClo3F/biT4A3R9rPdpRd7P1hYebCyxu5d/hE0Hn/xP
+         SIBHxoc3vp8wC3viQnUpk7dlDj76fM0noGCuVzEeZYdM5XQ5yDOVwH2f4aXOCsra0yJV
+         b9sw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798077558; x=1798682358;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=INaZXay+RpjsRN5hyuGs/1w6fnwSiZ30Txt3Zuv1pJA=;
+        b=kRyK8BqJOhDELkqXMUcebYMT3YAMCjTJdI9sblW+q6QX2WxElyMWL4YulfH5zy6391
+         +OEvE6IuPoAbpmfoBpQOi1Tvbe2PDbuTpaVzaXCXy1IZCNSY6MXV1Q73cEW15q63JO8J
+         T5deYgGwog3oAyOe6ngl2ypWZaSyP7lb3sqtvh214IBBINrNwevJrsJqtAWsdj+KsopR
+         5P7RoHsSs54Bdl/aZcsjHfk4eeAa9E/GHIL6Jbl2V5vdccy+HNkAhrVDijHkPN8TtdG/
+         PBTa7S892uZOUskdBbFDc7rK0APetJNBeL89XTemgnVVDtytOJg+D1VtXw/wu2Lq13S7
+         aKrA==
+X-Forwarded-Encrypted: i=1; AL+hErHU8XEj5kvJDTqEivNp9w27poBLr+mQCVkQVwtbjkVb/3gmRwHLCwDkO42en9Ma1w3czsb5ATJ9cJ8to8F+b1NPQBRa@vger.kernel.org
+X-Gm-Message-State: AB4q+uGTVJZsWaKEfQrmW4wYeoMk0IwICZou/TtHJkFQgMZ3I+ViFDhP
+	CgeH0IukWVZ02ezAxrYgos8g2bW0J65RAHximH4e3S+n6MlhTYF2m2TybhtIIF6h
+X-Gm-Gg: AZFdTZemHAKzO0vwPbOwVcNAfI0vD7EFjMudQ7YJufIM7jq+RiXurxG8C4r4j/j5lSn
+	ZTFx2J9h7r5q/7xO/XZUOITbv5QTPyAQ6agVTAl3t9RU+98YkSp3Ph1TyNCj2tvOEZHW9oczoub
+	Mv1tA5/tPbYzIvGgX2zm0HqBEwo+dE2P5+uMrul8a61w33mzFPKPp1NYUwmsJkfg5J5og1CzOFb
+	7h94udBvCozhbcFFuTA9yGdLh7AwZ27lBA6Xo5jwpzPdMtKsnW5yBeP0dLIhkkdEPAWMHY4ngdp
+	GCPl79/1rZ+S6gAlTHXWds5abhGm8BRF3Y4xmR6biY+LAsgOLKRpQp9EDXZiv2LRHJr+ofHiSD1
+	T4vpeEvUFTC5mrBrTjgjfOjf7wAGvmBXrYreMJHsLL9uE2zK/O0kQgpa16bemzVLG+zPA9vCYxB
+	4mPfvRQJo0EbRBC3DPRjLdurwHUxTgURuWfczVyER6ldTcsktyxYmolRrdb9IlpzsQdll75oSAp
+	LKPYkWIWp+zR2140UZC1ksLOu+ozfuOACNa18CxbtSqScctEvmnoDYW0je5QrUV3AI305q6R7Hj
+	WI3sR6x6/DoQ2423OvnbNlWYlDeyEYR8GY3vD51zCK9kGrjeVZ70HXXqdwRf2ejLxBI7orXOYWX
+	3B2mEOurY37sVoMW6sTmmBQhnACYTvXA2w+o=
+X-Received: by 2002:a05:6000:29da:b0:4f1:4e5f:a525 with SMTP id ffacd0b85a97d-4f14e5fa7ccmr1532241f8f.12.1798077558465;
+        Wed, 23 Dec 2026 17:59:18 -0800 (PST)
 Received: from 1Z10 ([2a02:b123:8040:25d9:b2fb:d7c2:3701:7c9e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm18273532f8f.26.2026.12.23.17.59.14
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm18273532f8f.26.2026.12.23.17.59.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:59:16 -0800 (PST)
+        Wed, 23 Dec 2026 17:59:18 -0800 (PST)
 From: Maurizio Casciano <mauriziocasciano7@gmail.com>
 To: hansg@kernel.org
 Cc: ilpo.jarvinen@linux.intel.com,
 	dmitry.torokhov@gmail.com,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 0/2] platform/x86: x86-android-tablets: Yoga Book headset detection
-Date: Thu, 24 Dec 2026 02:59:09 +0100
-Message-ID: <20261224015911.1697193-1-mauriziocasciano7@gmail.com>
+Subject: [PATCH v5 1/2] platform/x86: x86-android-tablets: Isolate optional GPIO IRQ clients
+Date: Thu, 24 Dec 2026 02:59:10 +0100
+Message-ID: <20261224015911.1697193-2-mauriziocasciano7@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261224015911.1697193-1-mauriziocasciano7@gmail.com>
+References: <20261224015911.1697193-1-mauriziocasciano7@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -99,36 +102,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Instantiate the TS3A227E headset detector on the Yoga Book
-YB1-X91F/L without making fuel-gauge registration depend on a
-second client.
+A failure to instantiate an additional peripheral currently tears
+down working clients as well. This one-shot platform probe cannot
+retry deferred GPIO dependencies. Let boards mark a GPIO interrupt
+client as optional if its driver sets the IRQ trigger on request.
+Release its GPIO on failure, including failure to map the IRQ,
+and clear the failed slot. Avoid changing the trigger before the
+client is registered.
 
-This supersedes v4.
-https://lore.kernel.org/r/20261223231945.1332841-1-mauriziocasciano7@gmail.com/
+The Yoga Book needs this for its headset detector, which depends
+on a GPIO controller unrelated to its existing fuel gauge.
 
-Changes since v4
+Sashiko highlighted the failure path. OpenAI Codex assisted
+with implementation, testing and the commit message.
 
-- Isolate optional GPIO interrupt client failures and release the
-  GPIO on setup errors. Let the client request the trigger type.
-- Keep the 2.7 V reference and one-second insertion delay.
-- Drop both live software-node attachments and reprobes. The
-  separate Input patch handles haptics at probe. The companion
-  ASoC series handles codec GPIO lookup.
+Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
+---
+ .../platform/x86/x86-android-tablets/core.c   | 32 +++++++++++++++++--
+ .../x86-android-tablets/x86-android-tablets.h |  1 +
+ 2 files changed, 30 insertions(+), 3 deletions(-)
 
-The fuel gauge can now remain registered if headset setup fails.
-The sound card still requires the detector. A skipped client is
-not retried by the one-shot tablet probe.
-
-On a YB1-X91L running Linux 7.4 with the companion changes, the
-battery gauge reported charge and the switch used GPIO 77. A JBL
-headset was detected with its microphone. Play/pause worked before
-and after one s2idle cycle. Failure paths were tested with mocks.
-I did not test the X91F.
-
-Sashiko identified issues in earlier drafts. OpenAI Codex assisted
-with analysis, implementation, testing and patch descriptions.
-
-Base commit 47c288728a64eb14e1a8f739bcb6309dcb0173e7
-
-With Best Regards,
-Maurizio Casciano
+diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
+index 5cd200489..9f7dc08de 100644
+--- a/drivers/platform/x86/x86-android-tablets/core.c
++++ b/drivers/platform/x86/x86-android-tablets/core.c
+@@ -203,13 +203,29 @@ get_i2c_adap_by_pci_parent(const struct x86_i2c_client_info *client_info)
+ }
+ 
+ static __init int x86_instantiate_i2c_client(const struct x86_dev_info *dev_info,
+-					     int idx)
++					     int idx, struct gpio_desc **gpio)
+ {
+ 	const struct x86_i2c_client_info *client_info = &dev_info->i2c_client_info[idx];
+ 	struct i2c_board_info board_info = client_info->board_info;
+ 	struct i2c_adapter *adap;
+ 
+-	board_info.irq = x86_acpi_irq_helper_get(&client_info->irq_data);
++	if (client_info->optional_gpio_irq) {
++		const struct x86_acpi_irq_data *irq = &client_info->irq_data;
++		int ret;
++
++		if (irq->type != X86_ACPI_IRQ_TYPE_GPIOINT)
++			return -EINVAL;
++
++		/* Leave trigger configuration to the requesting driver. */
++		ret = x86_android_tablet_get_gpiod(irq->chip, irq->index, irq->con_id,
++						   false, GPIOD_ASIS, gpio);
++		if (ret)
++			return ret;
++
++		board_info.irq = gpiod_to_irq(*gpio);
++	} else {
++		board_info.irq = x86_acpi_irq_helper_get(&client_info->irq_data);
++	}
+ 	if (board_info.irq < 0)
+ 		return board_info.irq;
+ 
+@@ -543,7 +559,17 @@ static __init int x86_android_tablet_probe(struct platform_device *pdev)
+ 
+ 	i2c_client_count = dev_info->i2c_client_count;
+ 	for (i = 0; i < i2c_client_count; i++) {
+-		ret = x86_instantiate_i2c_client(dev_info, i);
++		struct gpio_desc *gpio = NULL;
++
++		ret = x86_instantiate_i2c_client(dev_info, i, &gpio);
++		if (ret < 0 && dev_info->i2c_client_info[i].optional_gpio_irq) {
++			dev_warn(&pdev->dev, "skipping optional I2C client %s: %pe\n",
++				 dev_info->i2c_client_info[i].board_info.type, ERR_PTR(ret));
++			if (gpio)
++				devm_gpiod_put(&pdev->dev, gpio);
++			i2c_clients[i] = NULL;
++			continue;
++		}
+ 		if (ret < 0) {
+ 			x86_android_tablet_remove(pdev);
+ 			return ret;
+diff --git a/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h b/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
+index 6e6534f8f..489ba68da 100644
+--- a/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
++++ b/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
+@@ -53,6 +53,7 @@ struct x86_i2c_client_info {
+ 	struct i2c_board_info board_info;
+ 	char *adapter_path;
+ 	struct x86_acpi_irq_data irq_data;
++	bool optional_gpio_irq; /* Client driver sets the IRQ trigger. */
+ };
+ 
+ struct x86_spi_dev_info {
