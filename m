@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798148067;
-	b=xNTn6SCnlqg95r9Gy467qLir4rkFH9SfPVNwLy1LHZyLl1ni19BeORF2jYjCRKtbqxzE
-	 XIJxTFEEjIl2kqK2pdDgHVC70SGZSt7WZOhvDs6Nh/ZeNU0n/NeTqW07L7g/rqp05vNHz
-	 m/nozV7KLP8e6d+PIBsR8DVcnd9UQ9VeUzVKhEK/+T120SN+ARgrqxumq02IYfhrWxA+/
-	 goUrMp68i08iGBv/tsO6zWwCqGIoLhqtx9joXsQUiOg8yRVfcBpl1CL+p5fQQ/H6uhRwZ
-	 eKqZlC4K23AysIqgkSnek5H2OfMBC1ebddfF3A0cfdMYegn1/7SUNjTdApCnijS5diA==
+	t=1798148068;
+	b=Enj0R5CcHx8uIuG6dIh7jnsSSCKmkmAldhwMUyuPPxCpJbT/FsqyVTTIDP43ScxYHj+X
+	 l/6YfYauFqdRqvVl9BCWRv1VIR4NZBvYqXxdzajR1InbqK+yJ2+Dfpi5KV6yoGR2HFH4b
+	 LNugolA39JOdQZavqRoN+3vxcsQdwk+qBOO7tpuXmB5O5V/mVXznrOIuO4AZpHVGsWIeM
+	 juZOBvpXvmMoGq9FUAUhKQmcxnkYXGqsfhTGKI3NLl0+kE0LLXVQZ7PSaAKJXrv3noCWY
+	 HWBbfkda9HUvosSt31D7/UHP9nHIRnScsIFp7MWYmpK8slDyWAbSnHbPdAaSHu6bneA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798148067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798148068;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jgKN4M2aE5WZoz2DclzVLTaxmfINiXz1sWOB04eHmo8=;
-	b=t5ji0AqGSu9Lbz9JS1g+LAHHIDdJKBL9oUnm9KtGgbWPbtnC132jzYT5Vv1Jwk29a9m1
-	 VcUk4XRsWAKyJB2kDyXJ3ko1zGN8rb2jA8+dcEC6U9zQzB1hwkijwgzdYCVrlaiEY+jCy
-	 B9qOoVE2jBSamuiEDq5xKpNlB2smSPnHmOUy7t7ylcPEm7tmJXNcMzr4eyi4w8bMYk3hr
-	 FQ3kxp7qUfz7Eo6Iz3YGlPtEHcwmK+WamnuWJ7/n36jliRXhVpJILpVG+w3MkH26CBRfC
-	 bkHiA7IkXgt7uVCxLGK//hQPbGi+8bmy/2KXbfVav9HzsOh3930PUkiXFqjXJdf5zHQ==
+	bh=c6XCCnvl5+vAgqfLb7cjjhXvsUaSJVgoSHP2iL43x1Y=;
+	b=dvN4OFYWY093shCHwTM+q/bC6TFo+IaRfWYJg32EV3vGsI4rfEE1MTh6in9VlKd1NQuv
+	 GGk85CzlyYFO+GCqFQ6P8fmbekzJMYUMOrfqvhpQdz6ugluG5vEcZXgcuy6mikFeXJDDc
+	 DQXfMhv5Pa9so+H7vIGW7A6hhyAiB9qHVp7j9kwGZyfiLdGDT9qUcPNeP2ooa1J9igAp4
+	 Ma+BsBFHU/hiY4PNeN5A21cq7BmGcIkc4wAJOErwIvsyuw9vNujnWBOAPF8T2DtDcWKix
+	 FXfBaZ9AvLlGx6k9Y6FddWZRMXeDAJ1zxr26RGpv/V/yNTDMF30ZDljk0fSrFoGV7JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aofUonlI;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=emHUDdmy;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F7F606A68B
-	for <platform-driver-x86@vger.kernel.org>; Thu, 24 Dec 2026 21:34:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F7F606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A80B606A685
+	for <platform-driver-x86@vger.kernel.org>; Thu, 24 Dec 2026 21:34:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A80B606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aofUonlI
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4efce145bdbso1827902f8f.0
-        for <platform-driver-x86@vger.kernel.org>; Thu, 24 Dec 2026 13:34:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=emHUDdmy
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso1823422f8f.2
+        for <platform-driver-x86@vger.kernel.org>; Thu, 24 Dec 2026 13:34:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798148064; x=1798752864; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798148067; x=1798752867; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jgKN4M2aE5WZoz2DclzVLTaxmfINiXz1sWOB04eHmo8=;
-        b=aofUonlIH/QRSh3uVLeKfYDBYAIa9J45Lp4BaFd1+Gkc4jKPJSpz1YFRu6nbELhGsU
-         E6UGNTZTGJD7SFg76rom9DYJBbdWsKUW7nwbCnqvW0AyExMc4HMxpaP62s4abpRorlyB
-         n2N7sgPICEl2E6V3D2RTuqaXMQW99cJ3Ol2OAXRyYNrvsL9X9LZo8Jfat8iK6LPPZWSV
-         BUdJJwRgNDEEOTBbZRTM5PdICzro371FNSm4la+kek3/lm7kf10HcIaFn5Cv5oXrYsca
-         Ge3PF1yrbs8J5ZOGGHxdL+RtmUpKcsWSlS7aWfCXl6F136IvXnNttzo7lKIiSHfApvGk
-         M7ZQ==
+        bh=c6XCCnvl5+vAgqfLb7cjjhXvsUaSJVgoSHP2iL43x1Y=;
+        b=emHUDdmyzo+ojSjUAKk+DRzqsW6BCROTaK74eq0qwJJvhYy/tmbrps3W0fVHF1LLq+
+         Nh2orV8gqKPlWtMAHH0u4ufBcFgrXYUAkiP3OxFBIbgTOSm0m5zdLC+UsC/9OAB3PZlY
+         lA/eh4xUz3xMLn6kWycc/QpsYNPcMbJ+Y0PyJFkFPHSJGCk+vO8cGVId3XyiJ1XKYest
+         ybKhNSO+gE//Y1IWtH/rbqTgewaEwCjd4vrgYuFfpjLSsLc7mTBdQmVWIoHH7HN7OyH9
+         zQpJrOBQw127/8fNAOOvV2jnaFtHzSlmV7sPS8Nffg2JurK9DTpDSbXLqSE01e5TyC04
+         okCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798148064; x=1798752864;
+        d=1e100.net; s=20260707; t=1798148067; x=1798752867;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jgKN4M2aE5WZoz2DclzVLTaxmfINiXz1sWOB04eHmo8=;
-        b=NGXYRmeQlz7qcgnO9pe4ODJxfN3eECBIKXxSvIXER5omP1Htp5RA+O7xSmxZYLY712
-         +o52x38t2xy0ytdDzUpiDfNi1EriZNnGQNOL0AJ25SCpWYkkiwT5vyCCvXtZUu6aGOCf
-         kdTsAvFYjUpiJ6pKUcu/JrMGtPKJG64XzShuitPavNEc61MxZ0226oj1ci2styeIRWw+
-         GzVS9rG9dclu9r8XP6SxdygNEzdJyvJImGXaabO0cs9GDIJltHl+1jMdvzVRMNsO2ZEN
-         nsMzcvWjWcCCGx3Rj2lPcbut2ac8KAq3ebmFJTUmQsPYZONhIZC4EiX9wb18YtvtbXuo
-         c/5g==
-X-Forwarded-Encrypted: i=1; AL+hErG8QGp0RxhNgvb//MCQz6OTwN4qweGJmmXKwn1yc1MfLd0WejKkmtk12mTHzrQnn8V505W/+8yvQgy+UIoDdohxhw4M@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9sgqcKGRAJoGEPlZONNC2C/0k28kId6lECGG5FSQkj3nvGg4m
-	92UFTcxsvsz4ogJlL68nIOa8hScjoAnxKkSZkJXV5lMx5TntUYa5wPWk
-X-Gm-Gg: AZFdTZcVjWK5ZrL2skJLeVnrHrbcj6EVIlqT2VwOMFwNMLeq4GnaJ+v+8+Q2J26lj9X
-	ywQzBjtAA6FcAzjXDADBCfcp2VGbMzjoWwXvYnBfgPZCZiN8Db+REj7qJshsHDLmP6Tv0zXejSS
-	uKZUyrHWc/76tNq8WbleHNDj7oKwKHsoyiXGzHu2t48BsmFtLFNeJcAKJ40tx4OZVCkSq2Rf/jj
-	+nD2rEGo+HV15YlZZ+QzCMkaLpJ7IUHRZhQksnebiJD3QdEBCxMjUBWfD2u1O25y8ZGXALetaC/
-	Ve5g8/hUO/vwg424JrOv7TMEZdZVQ7goSDxSkci4pCKrXiW00t3dgIStJULH4rZ1bR+X4E1I9xy
-	HA1mKpf6lccYa8oFMY3y7SxYmtqyOMahxFoqctL8TierfdfAPTrgvBIhA43BQpIChUsTmbVBcG3
-	U/ldpF6UH8XtVT8J9dkbUMjpsVRWdHEOslsAa3TFCJG1cCfacCu0HQwfxsGIbnFazhGO/MjO9Hx
-	FPcxfI6qblcUaWjzJwbtXiQQMEATey9EugEt5S52phQMcotAHF++sIaQUSRVOE5fBkO7No+M9li
-	ERjW2KcIx5iceNu1fsY1fzuUXoz9EosgNQxnLv1NfFEHprw9t536BYKffCvytcvvuyr5vv13JsK
-	dpXMDLXXzoAVtU0FcXUDolx30+WwH+8mdZzU=
-X-Received: by 2002:a05:6000:2283:b0:4f1:5064:ea0c with SMTP id ffacd0b85a97d-4f15064ebb5mr4854965f8f.30.1798148064517;
-        Thu, 24 Dec 2026 13:34:24 -0800 (PST)
+        bh=c6XCCnvl5+vAgqfLb7cjjhXvsUaSJVgoSHP2iL43x1Y=;
+        b=mlugU/fLK+5s+MaGangh6ymC23f/lmoq0XmePMhbt2FqcDgsqQJw6yLaoWGrGqIp1U
+         DeiE6KtiVQya1jHinRjRbo6KPSbDGGNLnyZLHy2Ztas03EMRxSngy1LUNpAKVLnnldK3
+         Pi8sOaEQlZO3rrqcUCeUiha0/hVXPv3soS1DIFaInw/259qJmxgdhW3V0fXFiobEeLEP
+         G3C3cFp9sfnOlAv7cK/NLTtSnXxkVMMDGr6LgYNJ2lEUAnQKvcrzWKK33C7ueuxuPzmO
+         YSbhVI6u2o1OnVpU6xF3oqxFbTzQaI9NdeT0COSJC+hpct2Lycnaug0LLGqEads4Etxs
+         jddg==
+X-Forwarded-Encrypted: i=1; AL+hErGJuQgdI+CfoSDwRjdotZd4Q2XNivacvFEb+XFmHVBbNpCP6YvYVkPm+QaQ0OvKV2KVdnPLLPbSSSs4SVM/JA/3ivHd@vger.kernel.org
+X-Gm-Message-State: AB4q+uHv0zEw5cA2nKu1YX18e4eCnVv4ObFfp9aTCBya7mENo5M8km9K
+	P+zJmGx6TEBWUWD2788hSanjzgOq3WiZ33nTh+B4b2Knk6eg7pfbE6aC
+X-Gm-Gg: AZFdTZdm4qVXUwXV7X5KD6wUOu0Juul8niI7eZnzCEp/xGWOm2xVdLGjdUX3p105Wn9
+	GUfV+x9a+gS7QWdAkOVdq2sJoslUPN4YMnty0hra+wYxjloXBaD8l+diTJ5/ThQekDJ8v5v8B7s
+	x8RTxgtJZn5vfcX5Dq3pz0zP4ZsevjSkyhVB/9hhDtZIcDuSg378e1lmQTjX7e4miCI/EZmnQyJ
+	tvFzPViDzoB6XWeGJPaRJgX1VGKUsLIRG6f64PmH49LxRgxLDwZXvWIk+sK6NLBIgT+6LRnYrO7
+	D0YsRE0BJ1kk3nxDBj+/t+HrSeKz3Ybn37G9Hv2FWSIrnkP4uR1ILBgvm3u4nl+YR9SIYz+3nAQ
+	vcEBViC2Hzv1Jf11r/9HCMfkff+Fd2hjOEtU1zhAlIzma0Ai4+XlDVwAskhTu/ab/s+DGkcAuHw
+	aWmkxvOUXpgVHlfIwSWCIkbDXy5QI3azMVy7ZPZTg091Qk8xBs+uj9R+YdPt7dVfz7SFJCV/wdf
+	vITlXBgFnf9IaIwmJfF5vCkDcCdjFBj1EAoy0eKGo3h+pxVOAZynHtXtjXssPF/eGii6EswVxhQ
+	vwpnZPjGbEsPcsZgjhAujJ+XvJUNg2IX0WsFy8U2T8mYIcRhFIwmMVhDVNfggcEoeYplLubKsiL
+	ZuTrbOa57HiBENwQP1Af+kwymony0w9TMJHGQ7V12fNCiBBjubjMAjXDK
+X-Received: by 2002:a05:6000:2512:b0:4f1:412e:ccc1 with SMTP id ffacd0b85a97d-4f1412ece73mr12136904f8f.14.1798148066593;
+        Thu, 24 Dec 2026 13:34:26 -0800 (PST)
 Received: from 1Z10 ([2a02:b123:8040:8fab:8939:85a5:aa94:2f56])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm22703787f8f.48.2026.12.24.13.34.21
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm22703787f8f.48.2026.12.24.13.34.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 13:34:23 -0800 (PST)
+        Thu, 24 Dec 2026 13:34:25 -0800 (PST)
 From: Maurizio Casciano <mauriziocasciano7@gmail.com>
 To: hansg@kernel.org
 Cc: mpearson-lenovo@squebb.ca,
@@ -89,9 +89,9 @@ Cc: mpearson-lenovo@squebb.ca,
 	dmitry.torokhov@gmail.com,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 2/3] platform/x86: x86-android-tablets: Add Yoga Book TS3A227E
-Date: Thu, 24 Dec 2026 22:34:12 +0100
-Message-ID: <20261224213413.404893-3-mauriziocasciano7@gmail.com>
+Subject: [PATCH v6 3/3] platform/x86: lenovo: Supply Yoga Book actuator properties before probe
+Date: Thu, 24 Dec 2026 22:34:13 +0100
+Message-ID: <20261224213413.404893-4-mauriziocasciano7@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213413.404893-1-mauriziocasciano7@gmail.com>
 References: <20261224213413.404893-1-mauriziocasciano7@gmail.com>
@@ -106,95 +106,188 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Yoga Book YB1-X91F/L firmware describes the TS3A227E headset
-detector as a secondary resource of the RT5677 codec rather than as an
-independent I2C device. No client is therefore created for it.
+The YB1-X91F/L firmware enumerates two DRV2604 devices but omits
+their mode, library, rated voltage and enable GPIOs. Register an
+I2C bus notifier before ACPI enumeration and provide the missing
+properties on client addition. This covers late adapters and
+driver rebinds without detaching a working driver.
 
-Instantiate the device on I2C1 at address 0x3b. Let its driver
-request the active-low level interrupt. Match the button reference
-to the nominal 2.7 V output of RT5677 MICBIAS1. With the Android
-kernel's 2.8 V reference, a Blukar headset produced spurious
-volume-down events on resume. This setting changes only the
-detector reference.
+Keep the GPIO provider referenced until the client is removed.
+The I2C core removes the software node before the final bus
+notification, so the notifier only drops its provider reference.
 
-Allow one second for the plug to seat before impedance detection.
-At the default 90 ms the switch sometimes classified a JBL headset
-as headphones. Repeating detection without touching the plug then
-found the microphone. At 150 ms we also observed an incorrect button
-event. One second is the next available setting and adds 910 ms
-to the nominal insertion delay.
+With the default voltage settings, both DRV2604L controllers on
+the YB1-X91L report failed auto-calibration even though the keys
+vibrate. For the 205 Hz AAC ELV1030A actuators listed in the
+maintenance manual, the default 0x90 rated voltage code requests
+3.56 V RMS at the default 300 us sample time. The 0x90 overdrive
+clamp limits the peak to 3.06 V (TI SLOS866F, equations 5 and 9).
 
-Request pinctrl-cherryview before the one-shot probe looks up the
-interrupt GPIO. The client driver supplies the trigger flags.
-Make the detector optional to keep the BQ27542 client registered
-when its interrupt provider is missing. The sound card still needs
-the detector for safe jack routing. A failed setup leaves audio
-unavailable until the tablet driver is loaded again.
+The drv260x conversion maps 1800 mV to 0x51, one step below the
+0x52 in Lenovo's vibrator driver. This targets about 2 V RMS on
+the DRV2604L without raising the clamp.
 
-OpenAI Codex assisted with trace analysis, code, testing and the
-commit message.
+Dmitry Torokhov requested keeping these quirks in board code.
+Sashiko flagged the borrowed GPIO reference. OpenAI Codex assisted
+with implementation, testing and the commit message.
 
-Link: https://www.ti.com/lit/ds/symlink/ts3a227e.pdf
+Link: https://lore.kernel.org/r/ayys1-Mdc1o_huii@google.com/
+Link: https://www.ti.com/lit/ds/symlink/drv2604l.pdf
+Link: https://pcsupport.lenovo.com/us/en/products/tablets/yoga-series/yoga-book/downloads/ds119813
 Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
 ---
- .../platform/x86/x86-android-tablets/lenovo.c | 36 ++++++++++++++++++-
- 1 file changed, 35 insertions(+), 1 deletion(-)
+ drivers/platform/x86/lenovo/Kconfig           |  11 ++
+ drivers/platform/x86/lenovo/Makefile          |   1 +
+ .../platform/x86/lenovo/yogabook-haptics.c    | 109 ++++++++++++++++++
+ 3 files changed, 121 insertions(+)
+ create mode 100644 drivers/platform/x86/lenovo/yogabook-haptics.c
 
-diff --git a/drivers/platform/x86/x86-android-tablets/lenovo.c b/drivers/platform/x86/x86-android-tablets/lenovo.c
-index e45188094f0..eed9860adf5 100644
---- a/drivers/platform/x86/x86-android-tablets/lenovo.c
-+++ b/drivers/platform/x86/x86-android-tablets/lenovo.c
-@@ -262,7 +262,19 @@ const struct x86_dev_info lenovo_yogabook_x90_info __initconst = {
- 	.init = lenovo_yb1_x90_init,
- };
+diff --git a/drivers/platform/x86/lenovo/Kconfig b/drivers/platform/x86/lenovo/Kconfig
+index d0bfa6673bcd1..8ff8f31414651 100644
+--- a/drivers/platform/x86/lenovo/Kconfig
++++ b/drivers/platform/x86/lenovo/Kconfig
+@@ -242,6 +242,17 @@ config YOGABOOK
+ 	  To compile this driver as a module, choose M here: the module will
+ 	  be called lenovo-yogabook.
  
--/* Lenovo Yoga Book X91F/L Windows tablet needs manual instantiation of the fuel-gauge client */
-+static const struct property_entry lenovo_yb1_ts3a227e_props[] = {
-+	/* Match the nominal 2.7 V output of RT5677 MICBIAS1. */
-+	PROPERTY_ENTRY_U32("ti,micbias", 6),
-+	/* Allow the plug to seat before measuring its impedance. */
-+	PROPERTY_ENTRY_U32("ti,debounce-insertion-ms", 1000),
-+	{ }
++config YOGABOOK_HAPTICS
++	bool "Lenovo Yoga Book YB1-X91F/L actuator configuration"
++	depends on ACPI && DMI && I2C=y && GPIOLIB
++	depends on INPUT_DRV260X_HAPTICS
++	default y if YOGABOOK || X86_ANDROID_TABLETS
++	help
++	  Provide the missing firmware properties of the DRV2604 haptic
++	  actuators before their I2C clients probe. The actuator driver
++	  itself can still be a module. Enable this for the Windows models
++	  of the first generation Lenovo Yoga Book.
++
+ config YT2_1380
+ 	tristate "Lenovo Yoga Tablet 2 1380 fast charge driver"
+ 	depends on SERIAL_DEV_BUS
+diff --git a/drivers/platform/x86/lenovo/Makefile b/drivers/platform/x86/lenovo/Makefile
+index 12816d8d5e24a..fa962b12e85bb 100644
+--- a/drivers/platform/x86/lenovo/Makefile
++++ b/drivers/platform/x86/lenovo/Makefile
+@@ -11,6 +11,7 @@ lenovo-target-$(CONFIG_LENOVO_WMI_HOTKEY_UTILITIES)	+= wmi-hotkey-utilities.o
+ lenovo-target-$(CONFIG_LENOVO_YB9_KBDOCK)	+= yb9-kbdock.o
+ lenovo-target-$(CONFIG_LENOVO_YMC)	+= ymc.o
+ lenovo-target-$(CONFIG_YOGABOOK)	+= yogabook.o
++lenovo-target-$(CONFIG_YOGABOOK_HAPTICS)	+= yogabook-haptics.o
+ lenovo-target-$(CONFIG_YT2_1380)	+= yoga-tab2-pro-1380-fastcharger.o
+ lenovo-target-$(CONFIG_LENOVO_WMI_CAMERA)	+= wmi-camera.o
+ lenovo-target-$(CONFIG_LENOVO_WMI_CAPDATA)	+= wmi-capdata.o
+diff --git a/drivers/platform/x86/lenovo/yogabook-haptics.c b/drivers/platform/x86/lenovo/yogabook-haptics.c
+new file mode 100644
+index 0000000000000..b754942b6a7eb
+--- /dev/null
++++ b/drivers/platform/x86/lenovo/yogabook-haptics.c
+@@ -0,0 +1,109 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/* Missing actuator properties on the Windows Lenovo Yoga Book. */
++
++#include <linux/acpi.h>
++#include <linux/device.h>
++#include <linux/dmi.h>
++#include <linux/gpio/machine.h>
++#include <linux/gpio/property.h>
++#include <linux/i2c.h>
++#include <linux/init.h>
++#include <linux/property.h>
++
++#include <dt-bindings/input/ti-drv260x.h>
++
++struct yb1_actuator {
++	const char *name;
++	const char *controller;
++	unsigned int pin;
++	struct device *provider;
 +};
 +
-+static const struct software_node lenovo_yb1_ts3a227e_node = {
-+	.properties = lenovo_yb1_ts3a227e_props,
++static struct yb1_actuator yb1_actuators[] = {
++	{ "i2c-DRV2604:00", "INT33FF:00", 79 },
++	{ "i2c-DRV2604:01", "INT33FF:01", 47 },
 +};
 +
-+/* Lenovo Yoga Book X91F/L Windows tablet needs extra platform descriptions. */
- static const struct x86_i2c_client_info lenovo_yogabook_x91_i2c_clients[] __initconst = {
- 	{
- 		/* BQ27542 fuel-gauge */
-@@ -273,10 +285,32 @@ static const struct x86_i2c_client_info lenovo_yogabook_x91_i2c_clients[] __init
- 			.swnode = &fg_bq25890_supply_node,
- 		},
- 		.adapter_path = "\\_SB_.PCI0.I2C1",
-+	}, {
-+		/* The jack-detection IC is described as a secondary RT5677 resource. */
-+		.board_info = {
-+			.type = "ts3a227e",
-+			.addr = 0x3b,
-+			.dev_name = "ts3a227e",
-+			.swnode = &lenovo_yb1_ts3a227e_node,
-+		},
-+		.adapter_path = "\\_SB_.PCI0.I2C1",
-+		.irq_data = {
-+			.type = X86_ACPI_IRQ_TYPE_GPIOINT,
-+			.chip = "INT33FF:00",
-+			.index = 77,
-+			.con_id = "ts3a227e_irq",
-+		},
-+		.optional_gpio_irq = true,
- 	},
- };
- 
-+static const char * const lenovo_yb1_x91_modules[] __initconst = {
-+	"pinctrl-cherryview",
-+	NULL
++static int yb1_add_properties(struct device *dev, struct fwnode_handle *gpio,
++			      unsigned int pin)
++{
++	const struct property_entry props[] = {
++		PROPERTY_ENTRY_U32("mode", DRV260X_LRA_MODE),
++		PROPERTY_ENTRY_U32("library-sel", DRV260X_LIB_EMPTY),
++		/* Keep the 205 Hz AAC ELV1030A below the overdrive clamp. */
++		PROPERTY_ENTRY_U32("vib-rated-mv", 1800),
++		PROPERTY_ENTRY_GPIO("enable-gpios", gpio, pin, GPIO_ACTIVE_HIGH),
++		{ }
++	};
++	struct fwnode_handle *node __free(fwnode_handle) = NULL;
++
++	node = fwnode_create_software_node(props, NULL);
++	if (IS_ERR(node))
++		return PTR_ERR(node);
++
++	/* i2c_unregister_device() removes the client's software node. */
++	return device_add_software_node(dev, to_software_node(node));
++}
++
++static int yb1_i2c_notify(struct notifier_block *nb, unsigned long action, void *data)
++{
++	struct device *dev = data;
++	struct device *provider;
++	struct yb1_actuator *act;
++	int ret;
++
++	if (action != BUS_NOTIFY_ADD_DEVICE && action != BUS_NOTIFY_REMOVED_DEVICE)
++		return NOTIFY_DONE;
++
++	if (!i2c_verify_client(dev))
++		return NOTIFY_DONE;
++
++	/* The I2C device name remains unique through BUS_NOTIFY_REMOVED_DEVICE. */
++	for (act = yb1_actuators; act < yb1_actuators + ARRAY_SIZE(yb1_actuators); act++)
++		if (!strcmp(dev_name(dev), act->name))
++			break;
++	if (act == yb1_actuators + ARRAY_SIZE(yb1_actuators))
++		return NOTIFY_DONE;
++
++	if (action == BUS_NOTIFY_REMOVED_DEVICE) {
++		put_device(act->provider);
++		act->provider = NULL;
++		return NOTIFY_DONE;
++	}
++
++	if (!has_acpi_companion(dev) || device_property_present(dev, "mode"))
++		return NOTIFY_DONE;
++
++	provider = acpi_bus_find_device_by_name(act->controller);
++	if (!provider) {
++		dev_err(dev, "missing GPIO controller %s\n", act->controller);
++		return NOTIFY_DONE;
++	}
++
++	ret = yb1_add_properties(dev, acpi_fwnode_handle(to_acpi_device(provider)), act->pin);
++	if (ret) {
++		put_device(provider);
++		dev_err(dev, "failed to add actuator properties: %d\n", ret);
++	} else {
++		/* The software node stores a borrowed ACPI GPIO reference. */
++		act->provider = provider;
++	}
++
++	return NOTIFY_DONE;
++}
++
++static struct notifier_block yb1_i2c_notifier = {
++	.notifier_call = yb1_i2c_notify,
 +};
 +
- const struct x86_dev_info lenovo_yogabook_x91_info __initconst = {
-+	.modules = lenovo_yb1_x91_modules,
- 	.i2c_client_info = lenovo_yogabook_x91_i2c_clients,
- 	.i2c_client_count = ARRAY_SIZE(lenovo_yogabook_x91_i2c_clients),
- };
++static int __init yb1_haptics_init(void)
++{
++	if (!dmi_match(DMI_PRODUCT_NAME, "Lenovo YB1-X91L") &&
++	    !dmi_match(DMI_PRODUCT_NAME, "Lenovo YB1-X91F"))
++		return 0;
++
++	return bus_register_notifier(&i2c_bus_type, &yb1_i2c_notifier);
++}
++
++/* After I2C core initialization and before ACPI enumerates the adapters. */
++arch_initcall(yb1_haptics_init);
