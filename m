@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.172.75
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798128503;
-	b=ya9dWa6tlviPsuYf0Fx6C0e5bNT81bO8msBA7hJyvyHI7xMCzSIqoHMxNLnKWE9DwZkC
-	 d31kf0aXT05+BTILapwAtByEgsTTDftdoYpzCWm1uZIPim32rtIMbn2mBzRiKzrGaPprX
-	 tRmAQf1B42iZZfzKjCeFB+ery3tKTFmamc5NHHYmK1AGkUGJ6fxNc8rNphZOAGs/82BEq
-	 3OjFLSgjkuKUIbu3e+EL2J6AE8KjIKE07wXfYt3AT6VXCT13MXvG8VxT1A8Kcpwzr6p9P
-	 6YIaAL34wheJR17OfbOb1SKgkl3rWPc2ZtefCjJPdG/vyuw5Y2u5o1ErT6DsY3zRDQA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798128503;
-	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:Message-ID:
-	 Date:MIME-Version:User-Agent:Content-Language:To:From:Subject:Cc:
-	 Content-Type:Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=pXmcFNRshcwVI/kYw9MB2tAvfZ6n3hF14rGYWdciJqw=;
-	b=X2Sad+JX1Qd7jP50tKCRo/CU1OReg/LcrLbq3m9BmUOXKRJBV0+siiyMKfHlFmfAhv48
-	 cyYVkwjztZoyc0iGcMYY/lZaYYxjOvRw7UgCliSRitQbV7rzCapAeMZ1iV6Zpk/nVnf0v
-	 btSJlp1LDBikzpeVn8ExXz/Fn94Rf6RjG4Jk6CqusTDeyt+C7QbcI2yuzbYGz9TBRqle1
-	 2Dr63CUa1BVcm07Zr8fE6siNks1O65tnYsjiCcaztDsSELRS1MF75hFKiKEvtlVObGBJ9
-	 u9Ghz0lcNhzxFtQn4/+z7wnIgzE9F4JVB9I3G5oO9E9tWKPhCN7t/8toXEhF3DTOPrg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jcenatus.net;
-	spf=pass smtp.mailfrom=jcenatus.net;
-	dkim=pass header.d=jcenatus.net header.i=@jcenatus.net header.a=rsa-sha256 header.s=ovhmo3202708-selector1 header.b=r7QUa+Zn;
-	arc=none smtp.remote-ip=87.98.172.75
-Received: from 4.mo560.mail-out.ovh.net (4.mo560.mail-out.ovh.net [87.98.172.75])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798132872;
+	b=D0ZmN18VxD1SYvGrkfxkEJn5tuTikUxrHdFkrdJQaorLO+rgePzhFROTofRlA75bL7av
+	 7nS375iBCsqSUonmBwHN1S0XfAYTI17NU2dYlSDFc8zGtu7gLI8gpwp9plKxazWGKWg4U
+	 CWiXJ2yUEsbVx8P+7XtxTEJKRvv868Fd1f8jcO+5nNlhkeFi+oZ839Z97F4peLwoEaVWH
+	 lHoKwYokwNlMriRW3i/t40Fk9ASZwSkl+LiZ38pElc8Q6LIfTGxQg/kQAUqbZFYjUKR8w
+	 VUawmtVRv9H0VqFq8SMB2WwI+taQTGy044YGlbEnAOYlDwSUIfKGl31Ko94Avnj9SDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798132872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=jwBJIWTCkMwkqPUN3HbMWGXUdW8WWgSr+99ONqRYgB0=;
+	b=RmRRMz3cNr0ntXnlsiZVkENLb8LO6xf+wfAKIs40Bxu9FW4VD9jyeaFGbvi8DH3RAsXJ
+	 QfluQk2FhdrOzx90VOXtFV9gCgXXRJJalHJLrxZ0CkpXQ2uKRGRjXhwjd4blWC2sW8E06
+	 VifKf8SnKltQ/8m2jCEJTlv9DjU+obtJkJs1N/pU/BeNUDrgYsirNPk6lE/Z1WA8Fgffs
+	 bL6DeT95M2MQvuPdZmjWAFfo0oirHeR1s5F16BeHUKE8twk+yWrz0vR5XVj+ia17MJtst
+	 Do2VJd2tldF3VNeBIKOHnIbR5FxArhiwfvQzRrjY4wjS7uEsWV7OOZFxEBbXX7T+/PQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gTMXWesO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
+Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDA9606A31A
-	for <platform-driver-x86@vger.kernel.org>; Thu, 24 Dec 2026 16:08:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FDA9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jcenatus.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jcenatus.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B94DB606A31A
+	for <platform-driver-x86@vger.kernel.org>; Thu, 24 Dec 2026 17:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B94DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jcenatus.net header.i=@jcenatus.net header.a=rsa-sha256 header.s=ovhmo3202708-selector1 header.b=r7QUa+Zn
-Received: from director4.ghost.mail-out.ovh.net (unknown [10.110.0.145])
-	by mo560.mail-out.ovh.net (Postfix) with ESMTP id 4jwDL52wmsz9vRT
-	for <platform-driver-x86@vger.kernel.org>; Thu, 24 Dec 2026 16:08:13 +0000 (UTC)
-Received: from ghost-submission-7d56dd4568-kdsz9 (unknown [10.110.54.131])
-	by director4.ghost.mail-out.ovh.net (Postfix) with ESMTPS id A18EFC22B4;
-	Thu, 24 Dec 2026 16:08:11 +0000 (UTC)
-Received: from jcenatus.net ([37.59.142.111])
-	by ghost-submission-7d56dd4568-kdsz9 with ESMTPSA
-	id VWEDH2tDLWuO1gMAArzfgw
-	(envelope-from <contact@jcenatus.net>); Thu, 24 Dec 2026 16:08:11 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-111S005d1dd019b-b8c6-4858-882d-5e9dbc5e20cc,
-                    5EFE53F7A17260083C68D60E20EBCCFC64A050B2) smtp.auth=contact@jcenatus.net
-X-OVh-ClientIp:80.215.83.61
-Message-ID: <12b6193a-c0a8-40f7-a7f3-b6f5fea9a8e9@jcenatus.net>
-Date: Thu, 24 Dec 2026 17:08:10 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gTMXWesO
+Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b90929cf7bso7675747b3.1
+        for <platform-driver-x86@vger.kernel.org>; Thu, 24 Dec 2026 09:21:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798132871; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nsP3+VyfI5y3yZnMQydvW2nd09Lx91+XuZKqdP4wZyNamwEWQOvyEJpCJWRumURAvy
+         Rk5YbghzcW5YNQtlXZqxvzzDcfZ0e7BESuzYOsWGPUKh8rb1G9m99SM1tnLVZ+1Z+OTu
+         +GfORXO7sAU7avXMrUZisMkAdgGUSXmpwBYWnnbTSUGge56wsu8DsGvdcpREq0Hp+NL0
+         sqDBB/din8vgtxwXEvXtGTcbEUGlpC0OsUkVmqpGx6agOmARPPengHTkiK0ex0ka2Uee
+         AxiqoWJqvBVmf49v9nH0j6o0apN1HApRKNcBMCz7HeMDn9yTKOhC+6LX6CBxZ1UjgkaM
+         XKug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=jwBJIWTCkMwkqPUN3HbMWGXUdW8WWgSr+99ONqRYgB0=;
+        fh=GqCY/lrKtjWYr2RgYlCTkVCSPZ985pzI0Fwgg+f9R54=;
+        b=HLPm28iAlnjyvGueBb8k62LO1PuCTnilA6ckiKCOnDkk3eyuxrfZMAyuf8xi1KZjri
+         7fQ21clkbbtXkPxQT3D8iRZE03XaCyxdUEkl490OwsXZySKGvCnrfHVYkv1Zfq8p6TSW
+         aWB8unMIJjbD6XxndsYjBvw7Qj+uNMr6K/BtmTHkGuInyCcnkelQ+Z++TdiNibS6tGpT
+         k51gWWuCD7nqM2zeyjl+v3rY0LyZauc1xbQtP4dS+b9NU3xsxLY7ptNU91L028WQFhHX
+         fm7Vd0xfW8Kf9uckYyCT3E0UD9rdCmBsTmXH8zoErmqYluIfFL7K6Eggm3bmQa2KZIvF
+         il/Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798132871; x=1798737671; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jwBJIWTCkMwkqPUN3HbMWGXUdW8WWgSr+99ONqRYgB0=;
+        b=gTMXWesOp6DeZCMLpgvliWtgQsP5YePxaP060SM45hVE9Wa4LhXjLx1dp3kMFlFZEL
+         tI/TjQi7IMPElHcKzGHf+9onGuZL5Stye7qQEaXjENf2fjLFka8qYL35XnrC5AT6wEjj
+         TDrd+wwHTLCUh+Spo16hvOx46BlH6CqkDLFgyaLRlLJeAcnbvrYHlh/zJMqzyfJ7ghOk
+         cqxvo2M2fH828rfG+O0G2jbpE4j3FFSoM64V+aK8j5ri4XsOjFu1+o4xCtXhyR55CgRT
+         g7nFeE7gq+INfYSLmgppigjPXGmGRF2KcBoAJ16TVWjBZdLIOgac8WaWc3yqTxHKYqxr
+         O0gA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798132871; x=1798737671;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jwBJIWTCkMwkqPUN3HbMWGXUdW8WWgSr+99ONqRYgB0=;
+        b=ZcdyTzn7cAF2nLSi3jDZ/EkpAESwW+g3YV93nZJis/FGxEz/18F8Mt7PVq2DJ92fLJ
+         QQEVTEBpng1wCeOLXGr8noBuk38swO8BoPrRx7Mo4gQHIZO9NqmYSYciGdvYUPgFuzij
+         DSpKka+WDi7eB+tbfkx/cCuHI2Jx0HPQClqvcBVUxkMguk4188szbSgFBPGw3YZuDmSE
+         tVFlQWRWwS5sTE3icRcfsT+LRnzVyxwMkQQK12oSoGX4EvLfIMIk9vg/iuBDIci8rioP
+         Kz37Y9PC74QFP+P7AnuyAwSYCFxMc/YFKZ6sbL/Ip4EIWLb3PR1YTKr5sDinM894jRk/
+         p3SA==
+X-Forwarded-Encrypted: i=1; AL+hErEn5rZvYPss/2t9slLrTsytzLcO9v5hPc0zuIEF35nWUagQTDQvm+FLnaWCZ1Fh2y8Wi4kaRsNQPF3GPgShDpq86RWo@vger.kernel.org
+X-Gm-Message-State: AB4q+uFniOvoiiAULdGcHMAp99UvJkFo91GzIwG/Z3HAccGmKQU8gPhk
+	ZYbqKEyT0qocN0qdpGQGwkspVU0zHS7tlnJdF4HALog1w8bXmmIkgbiowvHMJiWP/jYWq5tYMw6
+	9yGoeeUC00af5paiaYT20O5kvVdur8eA=
+X-Gm-Gg: AZFdTZexPklZkIVvxFxiSVxVYPdWLIkcLRnJFYbaMR2YGlUeFJCzPLMzDmrYy6ngoxw
+	Kv4MJ+4TlyOwY84Et0dkaTzpNKCQLthzwtseu5ZQlgqRrlGrciVopdhlOGUcfA0aCtYaHlcMAyv
+	lCCbC5bhCsYmYwHqYh+THDU+IrWlBfSppjcgLNiwiLzSDdW4kHiGHtYX4Mq4NH0U1ZQkIi0wrUK
+	K/M2zHlEzFAW48rX5VM/YZf8vncAzkQXx/Rst43Hi6GGLAbTLlhE9J6UC7hnNmG6uizD/cCZYkV
+	d9IN2LwNF3Bw/DQxLguaBLaj7uPzfEP5AQ94TTspwoAtMNLieEnXDA/t7t6qOGI22oXOua83Uys
+	3lShHxtCik6fsx8s+T5ynATz98hODYDYy8KVn0WatK49X6lOj7EisluE/usSXrykoUoQ+kLmnCa
+	Mjx/TWV68+v717zzxoDcC0XNahbpyRQvVWQPu9F1Hd29QMz+KrtBVbOMRAruSyu9Ghlxe7+6pp
+X-Received: by 2002:a05:690e:1909:b0:67c:a46:f448 with SMTP id
+ 956f58d0204a3-6820eb90ee8mr2437637d50.72.1798132870673; Thu, 24 Dec 2026
+ 09:21:10 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -58,113 +104,44 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Content-Language: en-MW
-To: rafael@kernel.org, daniel.lezcano@kernel.org, linux-pm@vger.kernel.org
-From: Jean-Luc Cenatus <contact@jcenatus.net>
-Subject: [BUG] thermal: intel: SoC Power Slider masks OEM quiet platform
- profile on Panther Lake
-Cc: rui.zhang@intel.com, lukasz.luba@arm.com, josh@joshuagrisham.com,
- hansg@kernel.org, ilpo.jarvinen@linux.intel.com,
- platform-driver-x86@vger.kernel.org, rafael.j.wysocki@intel.com
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-x-ovh-tracer-id: 4858539577070313669
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: 0
-X-VR-SPAMCAUSE: dmFkZTGdyTMed/11N7GVH4ft1mGDH6vrHc4U3+R0okvbaTR1zEOYggyr7VCjMvs47cTBGexqrm3uc6nzf1sqxfAQBYzO0UuhmPcG/pwAKur9/wGTrZJSqrg8WUWPKdWLKd6dIJyAFoPymWwSnHQiVwjxGzBWgX+Mujiu7Zt3o2B9jGJEvCeVCfh4tE3skBbStgf/tj9m9E8pzRxSgjIqRbmFw3q18YvXyerCmt93OUJJKjpMSzFRre3NGr1alfVxzaG8W9YtzXdqDM127aADBCg+was5fosAWPL6gSvEwMASzgJoU6TUUtEzStvbjEa+IAylXbwrYco8+hJLk8ADxocre++tDB/eds1MMOi83M40FM0i4WxFkxoyyfF3jXmUtd+VA8pTf5M7a6yHVXzg6KrWkrs1EgbSSrIGekFzmpHU4xv8tVly9DhdWjke6CrlmYHpxXHpitbHmVLi8HVUKSInULXmLKxNw5APRWKtj6f1zs4d/v3PAjWQRkFhATtsRcbfCJ9bQayWFuIAYTwsQVo6IepnRmQ6hBicfM8F+q2ZfYvmQge+8HvIh89CmKswh9bC9tYiiVLBdJ3n2ijV+w2RAhfvBLpj2aX0vEhOTkIHq1RMkWA4QxQtSwQP5+kjIQsCcRhFsmg7KjOnkHNdydah7YG2Yb8kg0jBBTvwcAWqQxt7VQ
-DKIM-Signature: a=rsa-sha256; bh=pXmcFNRshcwVI/kYw9MB2tAvfZ6n3hF14rGYWdciJqw=;
- c=relaxed/relaxed; d=jcenatus.net; h=From; s=ovhmo3202708-selector1;
- t=1798128493; v=1;
- b=r7QUa+ZnVDKCQwhIUjIiAXzV1j3FvMDX/QjnzkB6erlL+ENGTKT9TFGDtsmdlGTrP1eSrsot
- M6ZGtkQHiDes0P5ol5Npi5VhlZr9evgDXDSGa5FmpwlrNPYzdT+0B7b7h8JS+AOxyTc5ahV9PoA
- AyyUfwExaUD05RUmhfbQldfPBuGvWhFNagB2wd7DmDjUNrAJHjtLt2l0byhXv45oFH5Lk2Aqr7h
- NIwrN3ZtlqHJRtW98+263Ho5gl864MZBMvHuMQk2r317VS4kYD/2n2goEq14a0Rxygxykz/FD4S
- jSChGi1RwAwj2NvqBWSgJ0fpIEYhif8h1t7r12V45dVpw==
+References: <CAH1PsxP8ySSetep31tBoVb-njzGJpStpZ64mnc84shn3TJMZPw@mail.gmail.com>
+ <3bc2665f-f6e0-40ba-adbf-8777ee008fcd@gmail.com>
+In-Reply-To: <3bc2665f-f6e0-40ba-adbf-8777ee008fcd@gmail.com>
+From: Matteo Bulloni <matteo.bulloni.27@gmail.com>
+Date: Thu, 24 Dec 2026 18:20:59 +0100
+X-Gm-Features: Aa3M54qntJ_WLwmBxunlm6BJ_IbtmFMYlZlFIuR8_n53pHDLjfl_uBMJ47f2jr4
+Message-ID: <CAH1PsxNzBpO9EMHpN+Bc_Qce4nn-t_Sx6bumYYzFffpeaVvQhg@mail.gmail.com>
+Subject: Re: [ibm-acpi-devel] PrivacyGuard doesn't work even by sending ACPI
+ commands directly
+To: Nitin Joshi <nitjoshi@gmail.com>
+Cc: ibm-acpi-devel@lists.sourceforge.net, mpearson-lenovo@squebb.ca, 
+	platform-driver-x86@vger.kernel.org, njoshi1@lenovo.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+Hi Nitin,
 
-I would like to report an interoperability issue between the Intel SoC 
-Power Slider and the samsung-galaxybook platform profile driver on a 
-Panther Lake-based laptop.
+Thanks for looking into this. I am not able to test Ubuntu 26.04 right
+now; I will report when I upgrade this machine.
 
-I have also reported this issue to the samsung-galaxybook driver maintainer:
+However, I do not think the GNOME version matters here. Please see my
+second mail in this thread, sent a few minutes before your reply. The
+filter turns on before userspace starts, and the cause is in the BIOS:
+the _AEI table lists GPIO 68 as an event interrupt, but that pin is
+the PrivacyGuard control output (PLEN in the DSDT). Linux requests it
+as an interrupt, which makes it an input, so SSSS no longer reaches
+the panel.
 
-https://github.com/joshuagrisham/samsung-galaxybook-extras/issues/95
+Booting with gpiolib_acpi.ignore_interrupt=AMDI0030:00@68 fixes it
+completely here: the filter is off after boot and Fn+D toggles it.
 
-System information:
+Current mainline has no quirk for 20XF/20XG in
+drivers/gpio/gpiolib-acpi-quirks.c, so I expect a newer kernel to
+behave the same without the parameter. It does have the same kind of
+quirk for the 21AB (R1QET54W, GPIO 11, Caps Lock LED).
 
-- Device: Samsung Galaxy Book6 Ultra
-- CPU: Intel Core Ultra X7 358H (Panther Lake)
-- ACPI HID: SAM0430
-- Distribution: Fedora 45
-- Kernel: 7.3.9-300.fc45.x86_64
-- Power management: TuneD / tuned-ppd 2.29.0 (KDE Plasma)
+Could the stale _AEI entry be removed in a future R1NET BIOS? In the
+meantime I can send a quirk patch for 20XF/20XG to linux-gpio, and an
+acpidump if useful.
 
-Both drivers register a platform profile handler, but expose different 
-sets of supported profiles:
-
-```
-$ grep -H . /sys/class/platform-profile/*/{name,choices}
-/sys/class/platform-profile/platform-profile-0/name:samsung-galaxybook
-/sys/class/platform-profile/platform-profile-1/name:SoC Power Slider
-/sys/class/platform-profile/platform-profile-0/choices:low-power quiet 
-balanced performance
-/sys/class/platform-profile/platform-profile-1/choices:low-power 
-balanced performance
-```
-
-As a result, the global platform profile interface exposes only:
-
-```
-$ cat /sys/firmware/acpi/platform_profile_choices
-low-power balanced performance
-```
-
-While this is consistent with the platform profile framework's 
-intersection semantics, it prevents userspace power management services 
-from selecting the OEM-specific quiet profile through the global interface.
-
-This issue appears to be related to the following commit enabling the 
-SoC Power Slider on Panther Lake:
-
-https://github.com/torvalds/linux/commit/018d046a1a
-
-I have not performed a kernel bisect to confirm this.
-
-The Intel handler is registered by proc_thermal_pci:
-
-```
-$ readlink -f /sys/class/platform-profile/platform-profile-1/device/driver
-/sys/bus/pci/drivers/proc_thermal_pci
-```
-
-The processor_thermal_soc_slider module is a dependency of 
-processor_thermal_device and does not appear to expose a parameter for 
-selectively disabling its platform profile handler:
-
-```
-$ modinfo -p processor_thermal_soc_slider
-slider_balance:Set slider default value for balance
-slider_offset:Set slider offset
-```
-
-A possible userspace workaround is to configure TuneD to bypass the 
-global platform profile interface and target the Samsung handler 
-directly. However, this requires system-specific configuration and does 
-not address the underlying interoperability issue.
-
-Would it be appropriate to:
-
-- Provide a mechanism to selectively disable the Intel SoC Power Slider 
-platform profile handler while preserving the remaining Intel thermal 
-management functionality?
-- Allow OEM platform profile handlers to take precedence where appropriate?
-- Address this through another mechanism in the platform profile framework?
-
-I would appreciate your guidance on the intended coexistence of these 
-handlers and the preferred upstream solution.
-
-I am happy to provide additional diagnostic information or test patches.
-
-Thanks!
+Thanks,
+Matteo Bulloni
