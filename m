@@ -1,91 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798231613;
-	b=3pveiwuEvB5u5oVhYo1udH9K/txa0yFawLqC+QHe3Mm16jTT4wXn2VUqA2KR2CcPWAX2
-	 9jfL1rcDE0exhHgMpRljjdKHEprewnAR5huTS7M1VGomihtCtqIjTBLqUjNTxwQn9P3ol
-	 IzrUeKJEEo7uh/Fc99X4b8rYuw9yfDnAlVLG2iwpW+BdlxiFfmSk0qOk7h4n+YqHSaYlD
-	 EulhanW8OevkFW3SNGX5aFIIJIdYvbB3TjMBrqR7/NZHgGiH3pmaIcDOZHekDFyuIL+jZ
-	 gIWO9GoUN4DqTCjC3ZMKwus2fpKyVCnaT+lYK2I//T59G1TB21ZfJqbBqwP+82xyfFA==
+	t=1798233626;
+	b=Dk6nbYM7R7gtf1dIRV3ZjVWpNaG3AwSrQpUM1fTSniqDtEER2/vcXrKZbRp+hClSkP+S
+	 KmAN/pHKhG6z7dGgBR4RlL4xiR/PNQt5uaEB8RuPtBfVkzRzNmvttrTsw9anyGADLhiRA
+	 WT0L17Vb0cyu5qNwmSkHv2u9X8PhbK4kFLQy8N4wSqscqVyO7CgCngLlfiDkU+WSHvtD8
+	 eRr/Plbqnl2JGFLA31GLFSy6ohZI61j+rnBuoHWcTvWR/tTfMC0FNLQtLxoYOHyLe4MAI
+	 q5Q4uLnsnvyUI3szIR3DTPIuB4+gC7EBGUpBeyBmViefAtQS9exN4QCXf1qMzv5czTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798231613;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=uz1kBPllKoJ8T5EFVu/nOvSEq5IrrOhwqatUWARSwBA=;
-	b=WaxYmrYUIB+h3cS5vRREPtlKdas3lkW8yQalVDNliGT7es8PWCpiL4ZXCRfIJJ1yLN8+
-	 /LZPbkIK1NpLFCmFqafg6rgmxGY4hD1+ovdcMDs7coiwT1sX8w784w7wa8H0AfhIYtujn
-	 +Z3ItOlDsKypkrojx/Sb03N4WK5I5QuCB3J082ixNFPlUAqkeghLmzg1epWnLWYgdOAXg
-	 et+hlZC2HjzlAmXgclmORLLzF5LfFkojtwQQhXL0A3WJZn4YVhtXVKpZzWqWmk371pYKa
-	 4HBk3nXci2Dwlzgnv9C3A8/BoTyRO+13qWvR7/QdiLm91UILuIhdRnTKEvgPTjkiyRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798233626;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dxtR+Lh5kef0YpkkSThBqT2OkAm+4rUGrrFt2zgpVYE=;
+	b=igeMeCQS0f+yBbgAT+s5a3BNqzIaTDhWJrQBXD4qtP0AKN7mTUjn1u/Hw253tEBcKwVx
+	 MkD23n4779fgZmziy7mdt6h2qEasCxLro2wOGqdIbnyU2gTCzcgN/uwgEq1kEjsBqLOby
+	 u0rP5TqJp0qs44B6C8YlLbM8B1udVKo1CtWFqXnkcpxj3N4RTNsBgJwMWH6jCx1VhkxK/
+	 3pxzgrZQKPFkOGeCoM467CokAdqFHIAh6VGTlpR9bTDGUiHDLrHuOt5D1onOlIsuiuSUy
+	 01cYiW8XFoW1PaC8JiIqRE8WudtecsblthZf7UjAheeTMtBSxb8wKvfcDL78dsL4ezA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW7tsWLP;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bw+iksEV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0498B606A31F
-	for <platform-driver-x86@vger.kernel.org>; Fri, 25 Dec 2026 20:46:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0498B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89EE1606A31A;
+	Fri, 25 Dec 2026 21:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW7tsWLP
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so25054895e9.3
-        for <platform-driver-x86@vger.kernel.org>; Fri, 25 Dec 2026 12:46:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798231611; x=1798836411; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uz1kBPllKoJ8T5EFVu/nOvSEq5IrrOhwqatUWARSwBA=;
-        b=FW7tsWLPbu5uXCmudZzrmphUzjKXewmL7941aPUnkE/KEVfgMWOwIXRdPv8AMpCMcG
-         oQbPAn5dyll39X5uGyKiXHOwlU92LT+tIXhnoWo3MTov4DXsZGPBBvo7YhxU+N9d0lj8
-         kFD1m4cwieyJGxk81FEK1Vj75v1yucSBK0o5/frmGe8VOeYXkbjUx4HRWJMyagJooqkq
-         Yv6jiyPuWHBei/twIGJf0DNUT2xj40oIDD4Ziee6tXYqVVQdwwmIkVzYOkWrgUkya08D
-         KuR8U8s+TjVtDLG3RBf67eDfZGZgdiQeiVVOb2d1Z/VbSf5mf9Uc2fUHpve0HKAGeiWS
-         pcvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798231611; x=1798836411;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uz1kBPllKoJ8T5EFVu/nOvSEq5IrrOhwqatUWARSwBA=;
-        b=ONUE07W20ezRRPI2id7S+EHCM9jVLeSp92TaNH6u107vdXQ/DFa9lcM7njm1cnQiyo
-         4uANPvmY6XSoT3L3Ba1+lfFsFq+nXzllD+Jf5WSUPp7UJwPbESdikCyLCM9Adk7Nfm0/
-         lff9cRO37WMicwJLRp5Nv1nlaD9dAYvjYERcI46Z2sFeBDxkE9lttKp1YUsHgEwTWo87
-         ANNKqPKD56zAUp9vSnyyCyoTGL30k7VN3UsZx+LddxeycMzyPJTAiYM4vtzEWQNmze7d
-         mK3LXD8gn4b1om3haTiPQBn/lyUSj02M4Eor045HkK+Cd4O9jsaeislSc4lLN84+gdOp
-         +PMg==
-X-Gm-Message-State: AB4q+uFFCP11rvzBOvoQBW7uUiOyMceKaWP2zgowvhhUv3cu3HJo3s7v
-	wb92H7+ochsOtWt+Doc/+uy2YmhAW+1JrLAqJtxyhkFtBKJO91JpzJyD
-X-Gm-Gg: AZFdTZczq6LfV9YIbANN+tdxN834WuApVdffG/qnwzXCrIVsNJU+DF32BVCEZBtt4oW
-	pczsAOO2dmy4ZAKm6+SsXP3BY+EFuaK8P3zwL7XnCnqh6PqB7jcoNEmHnvRzAUmm5uV2eUzpMNZ
-	BwQg3XSDCDhsrlwBhnyWL+erSFCiZIgUFvXXHOQ6IF4UPeHl1q0EeprDzJAI7ENh1JMgnW3fQvB
-	KI0udiI9QnMMg0SQbLopOk0Jw3agIwohWs0c4r/e4OFBIWmIvud4/NRagOubBKwdpmluy3eixXt
-	GXd4elmT16TV65HQ7oeUKz/UhKfpXf2OkVcrmapQHSSB6/Fjsv7GlAsHcNqvyrvQvGilmddG4T4
-	jYG4vIsr82pzUGvn/DrpJF3mzcxQxP59uBo9fxAEdcMmdk1PLL+VV/nuUN7/Hn1/Si31MAlSMC6
-	TMmNUH9b12hH2vWdugSvooPq/K1tHBdd5Xv1UvdkryPzxNdC1Xp3a85tt4EiIQzVIBcW9z+4Cgu
-	A+18+cuzpDw6arEOOgdTXymoLcrHID2yk8S39Hk5fh861PVuC9y2ET55T+m5lrPpLBxjjGpLi2W
-	MQt5m8MGe7hi8fYXiBjkECRnQlKQMGkzEDNakEyrhis6z/YmXWd/r0PHQy0CZf1KDu4k4hxn24N
-	sd2o5mWhNrgA3ets3OVkEUfkdjLI=
-X-Received: by 2002:a05:600c:4e08:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdcf8bffbfmr195406365e9.31.1798231611237;
-        Fri, 25 Dec 2026 12:46:51 -0800 (PST)
-Received: from hp-omnibook-14t-fm000 ([2.176.23.235])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm517434495e9.11.2026.12.25.12.46.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 12:46:51 -0800 (PST)
-From: Alireza Ahani <alirezaahani1386@gmail.com>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alireza Ahani <alirezaahani1386@gmail.com>
-Subject: [PATCH] platform/x86: hp-wmi: Add HP OmniBook X Flip 14-fm0xxx and use SBCO mode 0x04 for auto
-Date: Sat, 26 Dec 2026 00:16:46 +0330
-Message-ID: <20261225204646.762103-1-alirezaahani1386@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bw+iksEV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30E151F000D9;
+	Fri, 25 Dec 2026 21:20:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798233626;
+	bh=dxtR+Lh5kef0YpkkSThBqT2OkAm+4rUGrrFt2zgpVYE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Bw+iksEVuccdsLMFHuTI/NYf6QMpWbwBDg8Pgs6hDkWJptepd79wjyj+eDRrNe8Gl
+	 lng3rszD8MTBhQ7ZyqCrgVAO8mRubd7XhQhmcSuZautJ0CUAZlMSvBYaqlZc+OvIf0
+	 ZaZdDoG3kJ75h5SkAj+tLHY3gxPYBlKWkIgt5+zZmpcy4LOWaCRCVeRu/50YUiy9KR
+	 uXKP5/huKvRwIncwUikKZGB0Ay5uDgT5/Yx8/DO0oUfOmKNbWFT8Lhnsa8mTqOgyvB
+	 ijR7tMNEK4DlRZv3NM1qQIN86W0zaXGoGiiQzRdpBNa12ENqts4EbqtVy9HR45XhX7
+	 QYkbA6unxYd8Q==
+Date: Fri, 25 Dec 2026 22:20:22 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Kennedy Cheskaki <kkituyi@hotmail.com>
+Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>, 
+	platform-driver-x86@vger.kernel.org, linux-i2c@vger.kernel.org, Lee Jones <lee@kernel.org>, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] mfd: intel_soc_pmic_chtwc: Add Athesi RT80 model
+Message-ID: <ay7dujqyzGwTT6et@zenone.zhora.eu>
+References: <3a4455ff-77f7-4c24-b1bb-dc4f9bf07574@oss.qualcomm.com>
+ <PA1P192MB3260AF733D90400F8124AC3AB75F2@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -95,66 +58,65 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <PA1P192MB3260AF733D90400F8124AC3AB75F2@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
 
-On the HP OmniBook X Flip 14-fm0xxx (board vendor "HP", board name
-"8D9F", BIOS F.20), the firmware implements HP WMI 0x2B (\GBCO / \SBCO)
-with:
+Hi Kennedy,
 
-  - mode 0x05 (inhibit-charge): writes EC OCMD 0x51 = 0x81,
-    OCMD 0x58 = 0x80, BCCO = 1
-  - mode 0x00 (current HPWMI_CHARGE_MODE_AUTO): writes EC OCMD 0x51 = 0x81,
-    OCMD 0x50 = 0x81, BCCO = 0 (does NOT reset OCMD 0x58)
-  - mode 0x04: writes EC OCMD 0x51 = 0x81, OCMD 0x50 = 0x81,
-    OCMD 0x58 = 0x81, BCCO = 0
+next time, please, don't send subsequent versions as
+--in-reply-to, they are a bit harder to find.
 
-Because mode 0x00 does not clear OCMD 0x58, writing "auto" after
-"inhibit-charge" (0x05) leaves the battery stuck in "Not charging"
-(power_now = 0 uW) on board 8D9F. Mode 0x04 is a strict superset of mode
-0x00 that also clears OCMD 0x58 and cleanly resumes charging without
-reconnecting AC.
+Besides it's also recommended to add a cover letter (PATCH 0/2).
 
-Switch HPWMI_CHARGE_MODE_AUTO to 0x04 and add board 8D9F to
-hp_wmi_charge_control_quirks.
+Lee, if OK with you I can take this series in i2c.
 
-Tested on HP OmniBook X Flip Laptop 14t-fm000 (board 8D9F, BIOS F.20):
-  - GBCO initial read returned 0x00
-  - inhibit-charge (0x05) -> BAT0/status = "Not charging", power_now = 0 uW
-  - auto (0x00) -> remained "Not charging", power_now = 0 uW
-  - auto (0x04) -> cleanly resumed "Charging" (~27 W) without replugging AC
-  - force-discharge (0x02) -> BAT0/status = "Discharging"
+Andi
 
-Signed-off-by: Alireza Ahani <alirezaahani1386@gmail.com>
----
- drivers/platform/x86/hp/hp-wmi.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index 111111111111..222222222222 100644
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -593,7 +593,7 @@
-  * GBCO returns literal status values in bits 7:0.
-  */
- #define HPWMI_CHARGE_MODE_MASK			GENMASK(15, 8)
--#define HPWMI_CHARGE_MODE_AUTO			0x00
-+#define HPWMI_CHARGE_MODE_AUTO			0x04
- #define HPWMI_CHARGE_MODE_FORCE_DISCHARGE	0x02
- #define HPWMI_CHARGE_MODE_INHIBIT		0x05
- 
-@@ -715,6 +715,13 @@ static const struct dmi_system_id hp_wmi_charge_control_quirks[] __initconst = {
- 			DMI_MATCH(DMI_BOARD_NAME, "8E3B"),
- 		},
- 	},
-+	{
-+		/* HP OmniBook X Flip 14-fm0xxx */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8D9F"),
-+		},
-+	},
- 	{}
- };
- #endif
--- 
-2.48.1
+On Wed, Dec 16, 2026 at 12:13:26AM +0300, Kennedy Cheskaki wrote:
+> Add INTEL_CHT_WC_ATHESI_RT80 to enum intel_cht_wc_models and match the
+> Athesi RT80 rugged tablet via DMI in cht_wc_model_dmi_ids[] so drivers
+> such as i2c-cht-wc can identify the board without duplicating DMI checks.
+> 
+> Signed-off-by: Kennedy Cheskaki <kkituyi@hotmail.com>
+> ---
+> Changes in v2:
+> - Split MFD model enum and DMI matching into a dedicated patch as
+>   suggested by Hans de Goede.
+> 
+>  drivers/mfd/intel_soc_pmic_chtwc.c | 7 +++++++
+>  include/linux/mfd/intel_soc_pmic.h | 1 +
+>  2 files changed, 8 insertions(+)
+> 
+> diff --git a/drivers/mfd/intel_soc_pmic_chtwc.c b/drivers/mfd/intel_soc_pmic_chtwc.c
+> index 1111111..2222222 100644
+> --- a/drivers/mfd/intel_soc_pmic_chtwc.c
+> +++ b/drivers/mfd/intel_soc_pmic_chtwc.c
+> @@ -180,6 +180,13 @@ static const struct dmi_system_id cht_wc_model_dmi_ids[] = {
+>  			DMI_MATCH(DMI_SYS_VENDOR, "Intel Corporation"),
+>  			DMI_MATCH(DMI_PRODUCT_VERSION, "Blade3-10A-001"),
+>  		},
+> +	}, {
+> +		/* Athesi RT80 */
+> +		.driver_data = (void *)(long)INTEL_CHT_WC_ATHESI_RT80,
+> +		.matches = {
+> +			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "ATHESI"),
+> +			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "ATHESI RT80"),
+> +		},
+>  	},
+>  	{ }
+>  };
+> diff --git a/include/linux/mfd/intel_soc_pmic.h b/include/linux/mfd/intel_soc_pmic.h
+> index 1111111..2222222 100644
+> --- a/include/linux/mfd/intel_soc_pmic.h
+> +++ b/include/linux/mfd/intel_soc_pmic.h
+> @@ -19,6 +19,7 @@ enum intel_cht_wc_models {
+>  	INTEL_CHT_WC_XIAOMI_MIPAD2,
+>  	INTEL_CHT_WC_LENOVO_YOGABOOK1,
+>  	INTEL_CHT_WC_LENOVO_YT3_X90,
+> +	INTEL_CHT_WC_ATHESI_RT80,
+>  };
+>  
+>  /**
+> -- 
+> 2.56.1
