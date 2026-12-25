@@ -1,56 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798216206;
-	b=MRrNWkHYTnjcLWuQp//7gjz6j4bNqXBelKV5jlmpA+OeKqmXcnH7VW1C214cFZLw6W8S
-	 SsFl9PAMi1dQoY86HVd382nnzavW0BmuFf798NcRcqE9Flde3ZtdJPEu/SedmiFR5FwMl
-	 cgEZYGSXIFtqLxrcov5Dfd0n+1nZoHAl0aI9ROels4yP51TqHAS027vI+shDa6J7dm4eK
-	 awrIBaVffSK7s4qOyiUGEODTCmdxG+egq69sSOUsFIirjkjxA2YZP63oOZGlZE8e3cUw0
-	 o+CavTlFOknp6yqUcfbCnH6oUXQRoJ3P0HKMg927KD6JLcfw5pbjrgaK2CTmnRIkLVQ==
+	t=1798231613;
+	b=3pveiwuEvB5u5oVhYo1udH9K/txa0yFawLqC+QHe3Mm16jTT4wXn2VUqA2KR2CcPWAX2
+	 9jfL1rcDE0exhHgMpRljjdKHEprewnAR5huTS7M1VGomihtCtqIjTBLqUjNTxwQn9P3ol
+	 IzrUeKJEEo7uh/Fc99X4b8rYuw9yfDnAlVLG2iwpW+BdlxiFfmSk0qOk7h4n+YqHSaYlD
+	 EulhanW8OevkFW3SNGX5aFIIJIdYvbB3TjMBrqR7/NZHgGiH3pmaIcDOZHekDFyuIL+jZ
+	 gIWO9GoUN4DqTCjC3ZMKwus2fpKyVCnaT+lYK2I//T59G1TB21ZfJqbBqwP+82xyfFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798216206;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:
-	 Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=LIzuVOXQxng7Hx94oEDScFKb5pTDZu87e9J1Aa1JcCo=;
-	b=DQrDLd87GVjWjJDhljki6B4a45HaWo+wUBbP8/dbBz/1Yog1wtPuXbQiayIQEe3PQ8q4
-	 l9muiDnP5I5q/xccLtbnBZWxMce50sqsmyBLCI9OAdgHGmIr2kbS5amuKmWq+G0eOT8bT
-	 I71GTkgY1puOUNevEtrUTLZ8X20boO9ZoUesie0fh91gkSb9dSCAZAqtJdZC79fZSGm/Y
-	 l2Ly5fL3gfSqsknCJPpCDHsbljuKbW0vU23xeqqbVA5hn7MM26JoZjZxCC+qr5xKlhvO6
-	 NAlNZ0cK9i9KUDXqB3XfuQtiEmiwKAG+QD0DHKYNGqjIH4y7uQ3HSHBkgCLI37dbv7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798231613;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=uz1kBPllKoJ8T5EFVu/nOvSEq5IrrOhwqatUWARSwBA=;
+	b=WaxYmrYUIB+h3cS5vRREPtlKdas3lkW8yQalVDNliGT7es8PWCpiL4ZXCRfIJJ1yLN8+
+	 /LZPbkIK1NpLFCmFqafg6rgmxGY4hD1+ovdcMDs7coiwT1sX8w784w7wa8H0AfhIYtujn
+	 +Z3ItOlDsKypkrojx/Sb03N4WK5I5QuCB3J082ixNFPlUAqkeghLmzg1epWnLWYgdOAXg
+	 et+hlZC2HjzlAmXgclmORLLzF5LfFkojtwQQhXL0A3WJZn4YVhtXVKpZzWqWmk371pYKa
+	 4HBk3nXci2Dwlzgnv9C3A8/BoTyRO+13qWvR7/QdiLm91UILuIhdRnTKEvgPTjkiyRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinsec.com.cn;
-	spf=pass smtp.mailfrom=kylinsec.com.cn;
-	arc=none smtp.remote-ip=54.206.34.216
-Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW7tsWLP;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B69C6606A31A;
-	Fri, 25 Dec 2026 16:30:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B69C6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
-X-QQ-mid: zesmtpsz6t1798216131t08ed6853
-X-QQ-Originating-IP: /DM/F9r5YQ4ntTNVTZ/ilZP3+lkxhm+ZZ6uWi/gEmo4=
-Received: from yoga14s ( [113.246.118.206])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 26 Dec 2026 00:28:49 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 4864087372457192802
-From: Luo Qiu <luoqiu@kylinsec.com.cn>
-To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ike Panhc <ikepanhc@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Hans de Goede <hansg@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0498B606A31F
+	for <platform-driver-x86@vger.kernel.org>; Fri, 25 Dec 2026 20:46:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0498B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW7tsWLP
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so25054895e9.3
+        for <platform-driver-x86@vger.kernel.org>; Fri, 25 Dec 2026 12:46:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798231611; x=1798836411; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uz1kBPllKoJ8T5EFVu/nOvSEq5IrrOhwqatUWARSwBA=;
+        b=FW7tsWLPbu5uXCmudZzrmphUzjKXewmL7941aPUnkE/KEVfgMWOwIXRdPv8AMpCMcG
+         oQbPAn5dyll39X5uGyKiXHOwlU92LT+tIXhnoWo3MTov4DXsZGPBBvo7YhxU+N9d0lj8
+         kFD1m4cwieyJGxk81FEK1Vj75v1yucSBK0o5/frmGe8VOeYXkbjUx4HRWJMyagJooqkq
+         Yv6jiyPuWHBei/twIGJf0DNUT2xj40oIDD4Ziee6tXYqVVQdwwmIkVzYOkWrgUkya08D
+         KuR8U8s+TjVtDLG3RBf67eDfZGZgdiQeiVVOb2d1Z/VbSf5mf9Uc2fUHpve0HKAGeiWS
+         pcvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798231611; x=1798836411;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uz1kBPllKoJ8T5EFVu/nOvSEq5IrrOhwqatUWARSwBA=;
+        b=ONUE07W20ezRRPI2id7S+EHCM9jVLeSp92TaNH6u107vdXQ/DFa9lcM7njm1cnQiyo
+         4uANPvmY6XSoT3L3Ba1+lfFsFq+nXzllD+Jf5WSUPp7UJwPbESdikCyLCM9Adk7Nfm0/
+         lff9cRO37WMicwJLRp5Nv1nlaD9dAYvjYERcI46Z2sFeBDxkE9lttKp1YUsHgEwTWo87
+         ANNKqPKD56zAUp9vSnyyCyoTGL30k7VN3UsZx+LddxeycMzyPJTAiYM4vtzEWQNmze7d
+         mK3LXD8gn4b1om3haTiPQBn/lyUSj02M4Eor045HkK+Cd4O9jsaeislSc4lLN84+gdOp
+         +PMg==
+X-Gm-Message-State: AB4q+uFFCP11rvzBOvoQBW7uUiOyMceKaWP2zgowvhhUv3cu3HJo3s7v
+	wb92H7+ochsOtWt+Doc/+uy2YmhAW+1JrLAqJtxyhkFtBKJO91JpzJyD
+X-Gm-Gg: AZFdTZczq6LfV9YIbANN+tdxN834WuApVdffG/qnwzXCrIVsNJU+DF32BVCEZBtt4oW
+	pczsAOO2dmy4ZAKm6+SsXP3BY+EFuaK8P3zwL7XnCnqh6PqB7jcoNEmHnvRzAUmm5uV2eUzpMNZ
+	BwQg3XSDCDhsrlwBhnyWL+erSFCiZIgUFvXXHOQ6IF4UPeHl1q0EeprDzJAI7ENh1JMgnW3fQvB
+	KI0udiI9QnMMg0SQbLopOk0Jw3agIwohWs0c4r/e4OFBIWmIvud4/NRagOubBKwdpmluy3eixXt
+	GXd4elmT16TV65HQ7oeUKz/UhKfpXf2OkVcrmapQHSSB6/Fjsv7GlAsHcNqvyrvQvGilmddG4T4
+	jYG4vIsr82pzUGvn/DrpJF3mzcxQxP59uBo9fxAEdcMmdk1PLL+VV/nuUN7/Hn1/Si31MAlSMC6
+	TMmNUH9b12hH2vWdugSvooPq/K1tHBdd5Xv1UvdkryPzxNdC1Xp3a85tt4EiIQzVIBcW9z+4Cgu
+	A+18+cuzpDw6arEOOgdTXymoLcrHID2yk8S39Hk5fh861PVuC9y2ET55T+m5lrPpLBxjjGpLi2W
+	MQt5m8MGe7hi8fYXiBjkECRnQlKQMGkzEDNakEyrhis6z/YmXWd/r0PHQy0CZf1KDu4k4hxn24N
+	sd2o5mWhNrgA3ets3OVkEUfkdjLI=
+X-Received: by 2002:a05:600c:4e08:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdcf8bffbfmr195406365e9.31.1798231611237;
+        Fri, 25 Dec 2026 12:46:51 -0800 (PST)
+Received: from hp-omnibook-14t-fm000 ([2.176.23.235])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm517434495e9.11.2026.12.25.12.46.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 12:46:51 -0800 (PST)
+From: Alireza Ahani <alirezaahani1386@gmail.com>
+To: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
 Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] platform/x86: ideapad-laptop: Fix DYTC profile use-after-free
-Date: Sat, 26 Dec 2026 00:28:42 +0800
-Message-ID: <DA72EC727754554D+20261225162842.4041-1-luoqiu@kylinsec.com.cn>
-X-Mailer: git-send-email 2.98.0
+	linux-kernel@vger.kernel.org,
+	Alireza Ahani <alirezaahani1386@gmail.com>
+Subject: [PATCH] platform/x86: hp-wmi: Add HP OmniBook X Flip 14-fm0xxx and use SBCO mode 0x04 for auto
+Date: Sat, 26 Dec 2026 00:16:46 +0330
+Message-ID: <20261225204646.762103-1-alirezaahani1386@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -60,187 +95,66 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: NULd4DJcKZL/Kw8r4CddLKIjyatcFsoCJnFUydhP5FBv+Npy9qx4Z3Ws
-	0+QnIL6WiZt6g4WkLkluuYYrjmJI4JxVijnEUdnekYalI9YxWhCyPsacmVjrZHGiDd3QyI+
-	gZUnNsGgKxqfjMI1Z2d34f80kpC7AmS+hpd5tBE3AW3GOB20ISmA2yArYaVRmfmY8RbarDW
-	eVqwb5mDEh3B8BjmBzSbod35NY0pLlcK9rnAuiwxjUehV0hmx+qTUeohLwxntvE8VnptHFa
-	a/W/V+CV5bjHlebJesJgD2F5RF4Ty5FgSWFNN6JVsXE6jJy4CNHmW5nvxk8iKJ1m4e2O/uN
-	Cma+ptnmjRDY0AVMh1btzoGKOHf2BKDwh64dV14ToxKI7/LaZOmV4te+VIJDyUVioFHKjwL
-	dDaKVSQ5X7SU0O3CMD6J2l4E2MWkb33WSBEYm+U7xnLMElaXO/eTw97l3TQlsBq8cb2msXU
-	B70TmX+EpwumnOd2AZwE+iAi7ix6XIuZZx24EJeZA5AU4tro86N6251LUBh8STCiPuaZDfa
-	yACUxTWF1di54zYK9cvVQ/A+DY4DHdIfyJuCrPzEQG7hkNvBZElOi7OtBcuFT+6BxNllRk+
-	fgCNt3cE73v6S2koe6+vGg7TktvsSFbQCwpor7YhgeizGT7CtdtHpO+WGyJy/lp9RG8ZCAX
-	RV++0/K93owUNCbJGBZk3i7fJUMm7+iCF51La0m0kRKh5Q5n7sUyaJXV+N4NT9/ZY62/klE
-	WBMP46psZlMA/HqTFrX7nxuOneL0eUMnHNICo2GP+9Qius8qyJOLl3g+hJAtvVecOeU0JhF
-	tL0BcJYqkpKJIxnBe+Y6Pb4GXi48sTqTwQ0BnOKUQ3p7kSH+FjNtIaNNNLi6Gh3KDo1T6Rd
-	m91MQJoWrYXaAycUjhgcEUSkNwOv2XGZqnRiSYSK5wunaImqW9DZUuy5YvK0NAQZheyWb78
-	NNOr65Du5wtQIZjR095WXbaJZ4Qc5F95SVK7MCDGjUxxP/6UM6b9vVUS5
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-RECHKSPAM: 0
 
-ideapad_dytc_profile_exit() is called from both
-ideapad_acpi_remove() and the probe failure path. It destroys
-priv->dytc->mutex and frees priv->dytc, but the platform profile
-device is registered with devm_platform_profile_register().
+On the HP OmniBook X Flip 14-fm0xxx (board vendor "HP", board name
+"8D9F", BIOS F.20), the firmware implements HP WMI 0x2B (\GBCO / \SBCO)
+with:
 
-Devres cleanup runs after the driver remove callback, so the profile
-device remains registered after its drvdata has been freed. A concurrent
-read of its profile sysfs attribute then calls into the driver with the
-stale pointer:
+  - mode 0x05 (inhibit-charge): writes EC OCMD 0x51 = 0x81,
+    OCMD 0x58 = 0x80, BCCO = 1
+  - mode 0x00 (current HPWMI_CHARGE_MODE_AUTO): writes EC OCMD 0x51 = 0x81,
+    OCMD 0x50 = 0x81, BCCO = 0 (does NOT reset OCMD 0x58)
+  - mode 0x04: writes EC OCMD 0x51 = 0x81, OCMD 0x50 = 0x81,
+    OCMD 0x58 = 0x81, BCCO = 0
 
-  BUG: KASAN: slab-use-after-free in dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
+Because mode 0x00 does not clear OCMD 0x58, writing "auto" after
+"inhibit-charge" (0x05) leaves the battery stuck in "Not charging"
+(power_now = 0 uW) on board 8D9F. Mode 0x04 is a strict superset of mode
+0x00 that also clears OCMD 0x58 and cleanly resumes charging without
+reconnecting AC.
 
-  Call Trace:
-    dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
-    profile_show+0xe4/0x1d0
-    dev_attr_show+0x4a/0x90
-    sysfs_kf_seq_show+0x29e/0x4a0
+Switch HPWMI_CHARGE_MODE_AUTO to 0x04 and add board 8D9F to
+hp_wmi_charge_control_quirks.
 
-  Allocated by task 411:
-    ideapad_acpi_add+0xd1f/0x2420 [ideapad_laptop]
+Tested on HP OmniBook X Flip Laptop 14t-fm000 (board 8D9F, BIOS F.20):
+  - GBCO initial read returned 0x00
+  - inhibit-charge (0x05) -> BAT0/status = "Not charging", power_now = 0 uW
+  - auto (0x00) -> remained "Not charging", power_now = 0 uW
+  - auto (0x04) -> cleanly resumed "Charging" (~27 W) without replugging AC
+  - force-discharge (0x02) -> BAT0/status = "Discharging"
 
-  Freed by task 7150:
-    kfree+0x1c7/0x500
-    ideapad_acpi_remove+0x148/0x3d0 [ideapad_laptop]
-    device_release_driver_internal+0x35c/0x560
-    unbind_store+0xde/0x100
-
-Subsequent reads through the stale drvdata also observe corrupted
-values. They trigger WARN_ON(val >= PLATFORM_PROFILE_LAST) in
-get_class_profile() and fail with -EINVAL.
-
-Keep the DYTC allocation and mutex lifetime under devres by
-registering a release action before registering the platform profile.
-Reverse-order devres cleanup then unregisters the profile before
-destroying the mutex and freeing dytc. The caller continues probing when
-DYTC setup fails, so release the action immediately if platform profile
-registration fails.
-
-Fixes: 0d882fae334b ("platform/x86: ideapad-laptop: Use devm_platform_profile_register()")
-Cc: stable@vger.kernel.org
-Suggested-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Luo Qiu <luoqiu@kylinsec.com.cn>
+Signed-off-by: Alireza Ahani <alirezaahani1386@gmail.com>
 ---
-Changes in v2:
-- Manage the complete DYTC lifetime through devres: register a release
-  action for dytc and its mutex before the devm-managed platform profile
-  registration. Reverse-order cleanup unregisters the profile before
-  destroying the mutex and freeing dytc.
-- Release the action immediately if platform profile registration fails,
-  because probe continues without DYTC after non-fatal initialization
-  errors.
-- Assign priv->dytc only after all registrations succeed.
-- Add Cc: stable and Suggested-by tags, and update the commit description.
+ drivers/platform/x86/hp/hp-wmi.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
- drivers/platform/x86/lenovo/ideapad-laptop.c | 57 +++++++++-----------
- 1 file changed, 26 insertions(+), 31 deletions(-)
-
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index 391d282113f5..d6c9319ebf00 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -1203,8 +1203,18 @@ static const struct platform_profile_ops dytc_profile_ops = {
- 	.profile_set = dytc_profile_set,
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index 111111111111..222222222222 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -593,7 +593,7 @@
+  * GBCO returns literal status values in bits 7:0.
+  */
+ #define HPWMI_CHARGE_MODE_MASK			GENMASK(15, 8)
+-#define HPWMI_CHARGE_MODE_AUTO			0x00
++#define HPWMI_CHARGE_MODE_AUTO			0x04
+ #define HPWMI_CHARGE_MODE_FORCE_DISCHARGE	0x02
+ #define HPWMI_CHARGE_MODE_INHIBIT		0x05
+ 
+@@ -715,6 +715,13 @@ static const struct dmi_system_id hp_wmi_charge_control_quirks[] __initconst = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "8E3B"),
+ 		},
+ 	},
++	{
++		/* HP OmniBook X Flip 14-fm0xxx */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8D9F"),
++		},
++	},
+ 	{}
  };
- 
-+static void ideapad_dytc_profile_release(void *data)
-+{
-+	struct ideapad_dytc_priv *dytc = data;
-+
-+	mutex_destroy(&dytc->mutex);
-+	kfree(dytc);
-+}
-+
- static int ideapad_dytc_profile_init(struct ideapad_private *priv)
- {
-+	struct device *dev = &priv->platform_device->dev;
-+	struct ideapad_dytc_priv *dytc;
- 	int err, dytc_version;
- 	unsigned long output;
- 
-@@ -1236,45 +1246,33 @@ static int ideapad_dytc_profile_init(struct ideapad_private *priv)
- 		return -ENODEV;
- 	}
- 
--	priv->dytc = kzalloc_obj(*priv->dytc);
--	if (!priv->dytc)
-+	dytc = kzalloc_obj(*dytc);
-+	if (!dytc)
- 		return -ENOMEM;
- 
--	mutex_init(&priv->dytc->mutex);
-+	mutex_init(&dytc->mutex);
- 
--	priv->dytc->priv = priv;
-+	err = devm_add_action_or_reset(dev, ideapad_dytc_profile_release, dytc);
-+	if (err)
-+		return err;
-+
-+	dytc->priv = priv;
- 
- 	/* Create platform_profile structure and register */
--	priv->dytc->ppdev = devm_platform_profile_register(&priv->platform_device->dev,
--							   "ideapad-laptop", priv->dytc,
--							   &dytc_profile_ops);
--	if (IS_ERR(priv->dytc->ppdev)) {
--		err = PTR_ERR(priv->dytc->ppdev);
--		goto pp_reg_failed;
-+	dytc->ppdev = devm_platform_profile_register(dev, "ideapad-laptop",
-+						     dytc, &dytc_profile_ops);
-+	if (IS_ERR(dytc->ppdev)) {
-+		err = PTR_ERR(dytc->ppdev);
-+		devm_release_action(dev, ideapad_dytc_profile_release, dytc);
-+		return err;
- 	}
- 
-+	priv->dytc = dytc;
-+
- 	/* Ensure initial values are correct */
- 	dytc_profile_refresh(priv);
- 
- 	return 0;
--
--pp_reg_failed:
--	mutex_destroy(&priv->dytc->mutex);
--	kfree(priv->dytc);
--	priv->dytc = NULL;
--
--	return err;
--}
--
--static void ideapad_dytc_profile_exit(struct ideapad_private *priv)
--{
--	if (!priv->dytc)
--		return;
--
--	mutex_destroy(&priv->dytc->mutex);
--	kfree(priv->dytc);
--
--	priv->dytc = NULL;
- }
- 
- /*
-@@ -2975,8 +2973,6 @@ static int ideapad_acpi_add(struct platform_device *pdev)
- 	ideapad_backlight_exit(priv);
- 
- backlight_failed:
--	ideapad_dytc_profile_exit(priv);
--
- 	for (i = 0; i < IDEAPAD_RFKILL_DEV_NUM; i++)
- 		ideapad_unregister_rfkill(priv, i);
- 
-@@ -3007,7 +3003,6 @@ static void ideapad_acpi_remove(struct platform_device *pdev)
- 				   ideapad_acpi_notify);
- 
- 	ideapad_backlight_exit(priv);
--	ideapad_dytc_profile_exit(priv);
- 
- 	for (i = 0; i < IDEAPAD_RFKILL_DEV_NUM; i++)
- 		ideapad_unregister_rfkill(priv, i);
+ #endif
 -- 
-2.98.0
-
+2.48.1
