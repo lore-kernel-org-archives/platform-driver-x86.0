@@ -1,94 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798284913;
-	b=GpiLnA3DosvRfhfccpRF/wTS48abj5QO/iBUhy0vy3kIToaRiUcbu5GT0OUEA2eAzx9f
-	 wkmTaLuCp0tgzu+e/G/rJ3buLVERQw/x0N+I+LPUCZ3Gj3wiM1M+GhpWfS5vPH1+zA5hP
-	 tGkFiodlxZfozi6lH1IovesH1hgLchvC4VORdboQjMmI8xyA7cum0YJDxm4YREUzrsPF6
-	 DlwYSpIG79W8NZXjPXRxUjCnuCKXh8ZpGnnwl1MNK+8cnOq8RZwyERZFCJgleJ9e3w9rO
-	 AZtJfvlzJYiKl+ctWP9s8tlOc26DpQEqGpTmerkEEQB9qIPdoYff4c8yE2bJKV7WMmw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798284913;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798285484;
+	b=cEAPudqyChkckLLi41EFYnXQ4fWqVEGOyyKqjIJvRu68YpTpjfW6Sm6CRAaqjLu5echn
+	 2gM/DFMgZDwZkNfV+u3AcjbNniuGNbL0JqrQpxUhm9R2DyBPe2TgAZ8NwzCKorxWMpPj/
+	 W3objD7xqny1mndd6WEKwxAexTyam4TmbzLpdhR6bB72sEV0I6kXl2yrxYgysva9zNjlY
+	 cl/+xMkh4I7c9Q9awIroukKWZZ5GsX3dzYxMOCgA/TP1oaAJXMSHbg1BXq7m4vZ4sg7J7
+	 QjZRrxrUOjtgc6TkC08ZkvL5mvAYr/G+SU8g8MhaiVVXbTIReFo+CYq6JIQ+HPdXjGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285484;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yW2x9p1WpDW8Kbdnm8x8Afo2Y6HRjtQU3rPN45nqtAI=;
-	b=Nakp5c040tnJAuEKRGfdzOUzEIPl/L+6GOwkEFf0LqmkBPyD9BZue/zlHifRcoelM/Wu
-	 v9PquwIG2Cl5SVg90xtM8ER4RUPOpSsYjveb9Gim/GVRgc3b1qxs8WlKRa9HztGOtvEoo
-	 wtykmRMgf7iqd6EPaR382NP94EMfECnEoDVNAESYR8hNWAXIkVYjihhK+XEcntr9RD/Yy
-	 jJkbk2P8G8iJ/hGR25uyc953asJGR2AC0CYncOBhseJFOkpVptstyReVj7MTnwlkrV1Ub
-	 PBNROTUmQHiNrKv/611CN3rMhD5dGyEw1O+DwKTj2FSnXmnqJR8uPqy6oHKqAz/TFZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=/sPXZSZ/XXJnFUJ6KPP0UXf2N6PkD7hYN+mdgeAFCRg=;
+	b=Tw53KxRriL9JT/7cV6hPkm/7+EcMfuMH7e64Qw3hvM89/7avpYKG8p1hblsQE/xFrYuh
+	 p6F68kUNCAF8qP3H5vLNPZmqGje/eToCr3ycuOwl0ugelvb1cqF41yg4AqDQpvLyY3dep
+	 fHPmr3tcutB8cTGCqVX2qF0gUTuisDUZYe26vgtVEYpaBo2//086Ci0rXZ1lXLAyb83BH
+	 xr/IRkZ+JKapFGpedNN2/Nt5R/sriePwpksJ7kG/TcG89ENfMyEVeGRjJ2PabZQSlDu/k
+	 xWOieGHUb/hw2tu15zoIfeOU17PF8rjL6gO+4FmW3ZjB3R/VBGmLLqzeABsxthDQs8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUtqyNIi;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDiXr2wG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.170
+Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 454CE606A31F
-	for <platform-driver-x86@vger.kernel.org>; Sat, 26 Dec 2026 11:35:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 454CE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50E0606A31A
+	for <platform-driver-x86@vger.kernel.org>; Sat, 26 Dec 2026 11:44:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A50E0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUtqyNIi
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso2923514f8f.3
-        for <platform-driver-x86@vger.kernel.org>; Sat, 26 Dec 2026 03:35:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDiXr2wG
+Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-58640fc199eso1559193b6e.0
+        for <platform-driver-x86@vger.kernel.org>; Sat, 26 Dec 2026 03:44:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798285482; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JXYXajGjoAp2MPCIdmqfaLU7sKZtsQLQBmp3YSj8weRQbGu2m8Se0l5EamSFHY+8UG
+         /yfFkrQDxTtJ17A7n7Nl02QAwAkIQIZdpiP+j7AivQxb1T5seFtiWB/WR34fujQ97+HZ
+         gmEmb3BU2mANTfckZGNVsc2zrbCnyTlwtyGl+xiguwF3uqQ0F4tK41JylebZ8sY5z+n9
+         gsUqIA5s/R20kg1IhGSYGUnI/AbYH9fjANGLLDam7qClhD/mzUPKXpMpkLYUS+158ldZ
+         a/eWt1Uq993eazi02BkUj5MexR7hqtT6LLRzsxGRTddam+7wsHNAlal08rRNjJ4wUqti
+         1DIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=/sPXZSZ/XXJnFUJ6KPP0UXf2N6PkD7hYN+mdgeAFCRg=;
+        fh=dESKRO3B9KwmH2g3sVkWB9V85kkb1H6+HY8x6N6oEKg=;
+        b=bqaDuKaaLS3/g/9OG4F4Zt1nPEs0WasGuCU9ED4Svy6YoAcs1xZakeoqb4PxWGRXBq
+         OpObcgY9ERp+i0UgINvDriT+eRj8lcbdq7Y5bf8U5k+ounHcaQKWreNxHl0JRKqDeXju
+         k1oD1loeUMwfzfZWiuP9ClDGphFvCHUggrx80jZi41NqAdMFZQoVT11GhlYHN5IRXywy
+         HS7pwyyYyWloH/CY7eiqWRyW/bHMzhhW/P+X+tEQmE8uEpP6M/IxYZnyDhNCzLSpzXDj
+         BRZ/MOGpzd1tkFybG+pncOAupFA+Gwecy+v4tyw+YmBNjo5RT61p4RpAeb5ltJ82Usth
+         i9WA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798284910; x=1798889710; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yW2x9p1WpDW8Kbdnm8x8Afo2Y6HRjtQU3rPN45nqtAI=;
-        b=CUtqyNIid2+LUwzb+R/MbPN/sInBemh4kt1o4xyUw5XmKfUPR88rwE4r0ekR+AVXPp
-         896/yT877eK0r4I+ZOCypAujWm6RZuAZgfcXXC7dWGF+L/93GOwCA81KHmkNG+7sm15v
-         F7oJsShBacT+9NOuwcdyh6Q7plxNfnWKNhv8JQcW69uogQ2xm73JdbjEjKZESwItzXjI
-         +FNfPFh9kPFbIca3xBanfjtT/SWaBClgmnl8dOv31yyWtF6O8cujtYzTAKcZSZ1y6X+G
-         08U5UtUOc85vPEPzw+AutsaIhQ2JCSxGCrO9aWmIxk8Mo/T60Zt2kgoSkZoU9EC/V/Xv
-         SaTA==
+        d=gmail.com; s=20260707; t=1798285482; x=1798890282; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/sPXZSZ/XXJnFUJ6KPP0UXf2N6PkD7hYN+mdgeAFCRg=;
+        b=UDiXr2wGEq1ElqqEO++JJVEOgJGR/jK5OQU+H96MgdgxnsInXksjq3OpVAl/bHWP9r
+         SHfcKBCA/U4lMQAD5FPLl0kdll5ibvII+fIBgm1SfwIeIRjMlCJldFoCTskvMfUXp3ik
+         Ubd+rcXehKb6fZorubfBubBp24+LZ71nNGZQ1GrCmFKKFb+WPy7RYDEEkavqK0gpoZv1
+         M8sv0guKNHMmd87k1bu38Z/6hvQXfQehk3yWBYSFb3UdSmXFLK+p2WLpcNDY3/eFz2zZ
+         Y004q4lG/4bbVniQsPIOSbG1yDWivCP26id/PiIBS0NkRio9QMUvL5Uxhb0kR7FGqTns
+         zQiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798284910; x=1798889710;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yW2x9p1WpDW8Kbdnm8x8Afo2Y6HRjtQU3rPN45nqtAI=;
-        b=b6FTjcM3o1DLP4kkYyy7BndELYHb4B9vpceoQErBBgSZABBBX0BjEck0TMf3l0yxbh
-         8NoAE8nVx6tjBjEsKjYyIiLg6+UVh0psPPBpDD6dGXVkJkwB5z2WaVqChycVu5YMmMlR
-         OOVdptF4fGyJzY1wwywYdJa3gZMY0eqRn4NyIuZgcZt0YCeJZFSmVGcrwNj/2WkxZGAa
-         p9BqZZuRQyIkWuIbdxdlxiKHn5iMNysDPUmBo/D00IwdErLh7evK2UnaLv3+x+z2//sw
-         KknqJ/8Dv7m4Ax4o8yINDeqHikugZGtjye2Y6L20D8VUKYPH1l1gtw/NpnPA2gIX+aWb
-         Jq+w==
-X-Forwarded-Encrypted: i=1; AL+hErGT2sOz3l+L391GFvpFACp4/4Ftup9ubNhHa/SE9AYwtlMA6UaE5XNq5tEEWzTvpg38yO5LSNc2dzKcYwsRXeL1yk15@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTQipVlBF1WiGimlrFsN86WwSZ51qqyEKVr41AvXGtOK8Ir4Il
-	WX/mstffrivMZTw1d2JTmrj8O+5LPRytCSxURFIMA3RTl7vFzgYAw3tS
-X-Gm-Gg: AZFdTZf0tjPVOUNKYSa2uj27X8FqCmpngwlGD6VZkrnjXGh1T7+xlTQn+7yTRweMJPC
-	RtK0HTJLfeZyYIGdSl82DbEO48XbPiEUKRYzDWzYql2PymlmTp90Lbu+0z2rGgAOi4nOpWEG348
-	NTmJExZGN0wCh8tmlhMRmpxGsutGPhDxIj22NE+XCJQZcfWE+sCI5+2EORrlAckv/rpVkZ3igLW
-	RvpaAohRb/RjnkZqbqvhlp3xpyg6MBo622xb/3dn5ZYL6zA6ptrML1j4zx4wUdyGFaus56guoMr
-	8fBQ0U5N5QPXASMwdbhkX6yLdBp6Y3/0DjpdLn+kVpDjcXa8DW7l/ag+EtRCYIKGqwJvJhPkvkb
-	mxO6ZK4nXGRe9cRLKZBpOr1KA8wvaTZcnj8Uvpm0b2vt4NXjGPl5HJtpWnKjuUa2U6Fe0TCvpan
-	JiJ+vtAUabPDowCVxrzPR5B8e9UyC9WmxnhmkjjVt38mWuHeuFi1odBemRrF2H0GLGXYwZqTIoU
-	vV4mGqcCx+T5TcKz41Lhw88fGfHuClVryMwObP7AbRhCxu31ehEEFw0BBF3EpxdhCRB3mdSzuhb
-	xh2XVhDZZmPOpyfhjOLFxsTkAljpEq+Projphzk3i1X0HMmwHtPjzslnseOD9scczEK/PkC2H1K
-	Rz722hEztFqchkqMQgR87QehcJSOoKE5uqTczwqv4v1kN1oY=
-X-Received: by 2002:a05:6000:41d1:b0:4ec:3253:79c3 with SMTP id ffacd0b85a97d-4f00e1d868emr22850144f8f.52.1798284910308;
-        Sat, 26 Dec 2026 03:35:10 -0800 (PST)
-Received: from bazzite.cable.virginm.net (cpc158825-hari22-2-0-cust258.20-2.cable.virginm.net. [86.18.133.3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm46420765f8f.50.2026.12.26.03.35.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 03:35:09 -0800 (PST)
-From: David Melikidze <mezigore@gmail.com>
-To: "Lee, Chun-Yi" <jlee@suse.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Armin Wolf <W_Armin@gmx.de>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] platform/x86: acer-wmi: Add hwmon support for Predator PA08-I51
-Date: Sat, 26 Dec 2026 11:34:52 +0000
-Message-ID: <20261226113453.120717-1-mezigore@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1798285482; x=1798890282;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/sPXZSZ/XXJnFUJ6KPP0UXf2N6PkD7hYN+mdgeAFCRg=;
+        b=2CtfJAv8EJP91L2y9wF8XznGFNq0JeN+XGsb1E6D8dzkSA+xIUx/nL4Ug9SC/0YFw4
+         aY93itOKyzY37jCKWvArskNQbgZzjOMm7Du53OCWCxvnTK5PXfTu9gG2A2mMbUdIz8jz
+         WgfOY48NH08J2mauvY7kYNYdw3VP98w71uC6L/+T8RogFo95iAvgxRpnMWz19StxU1eV
+         a3BK7RTPPU6fnFBMvK2Z8UnEx1qwZfmGLbRZwuTeUjLwORUvH3UOWiiJdUdBV8HXS5/Y
+         k1+LckUc1UP8dvhljW7esBExjFlbWjTGjWeyUrdM40cwiBpt9m1ANGmgy0xxZHrDC5kH
+         Szeg==
+X-Forwarded-Encrypted: i=1; AL+hErGgOF640ZM0WlyIQjDP7vuNRrMdFvkcc24I39fbVVgmUMnGAnsNXl8DWL8LV2YeypW5daslf7SozZgsFJkyzzHWhiPi@vger.kernel.org
+X-Gm-Message-State: AB4q+uHrCqVm8a/4KmbaC/gMyt0jZiuCwxgjzFPVyANNYDoBJq2hdfX9
+	v8Nrl0dRegoxQ6WkdHwXt6LgFpFbnN2WjlEbyNWdnN1dqrCQqvKdFUUBRfif4P5bj0NZUMQv4kQ
+	C+p7Xy1fwELR7dgRC8OK992AcIJkVw746U66v
+X-Gm-Gg: AZFdTZdGgBNCijotn1+SW/mK2JBk7UUrjz53+lYUi2WPnR+fDUiDrtMvCtaptBS4yBL
+	7FCG1qc7w9XPp5Z9F45yChEGgo2a8TFppeFAJ49hO4yflqnBgzTdON3bmU/HU3yhU0sMmG9eX+g
+	kTTnUpQR/8wjuRCi3fwCyENLupmMW2X7mKbv4WuGgUFcatRwde8um7HalEZVyq7Bj92XYtpKHky
+	cuCur9vZT6LM4E6V3dVlMUw1OfzaqFQjfy8nzpoKbPdm5+KeG0mcvoIyF/e75nX2bK0zJtBe4EL
+	MWhSHVfBrgxX25fFXYte6wEYQN7Vp+K84PrMLe0CSkm7mLmGGe6ue1mEbynw7bJZKdelqVlTIu/
+	BWzz8ac5v1+7QDDbC39tAJjCoJEKqNDYMxp9WGbHtYnC8Ctr4n0CCu20y
+X-Received: by 2002:a05:6808:3c4d:b0:586:e203:66b8 with SMTP id
+ 5614622812f47-5899d9d1d90mr11674586b6e.37.1798285482531; Sat, 26 Dec 2026
+ 03:44:42 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -98,128 +101,96 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: =?UTF-8?B?SmVzw7pzIFJvZHLDrWd1ZXogR29uesOhbGV6LUN1YWRyb3M=?= <jesus.rguezglezcuadros@gmail.com>
+Date: Sat, 26 Dec 2026 12:44:31 +0100
+X-Gm-Features: Aa3M54rxFCry0mi_mEUtuIMHgD7PFjEuQmOMq-Ackl0RDDaKqN5HR9LGYyaHQUo
+Message-ID: <CALLhKK=PUxo4ByfM4f+C2HHdcP2qJLKZsiDPzjx0kRPSTjpGmg@mail.gmail.com>
+Subject: [REGRESSION] platform/x86: lg-laptop: KEY_UNKNOWN on Caps Lock LED
+ changes since native ACPI events
+To: W_Armin@gmx.de, matan@svgalib.org
+Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
+	platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The Acer Predator Atlas 8 handheld (PA08-I51) implements the
-GetGamingSysInfo() sensor interface, but its firmware reports its two
-fan speeds with sensor IDs 0x04 and 0x08 instead of the CPU and GPU fan
-IDs 0x02 and 0x06. The supported sensor bitmap is 0x8D (IDs 1, 3, 4 and
-8), so the fans are currently not exposed.
+Hello,
 
-Allow a quirk to override the fan sensor IDs and enable hwmon for this
-model. The platform profile interface is not enabled because reading
-the current profile fails on this firmware.
+Since Linux 7.3, lg-laptop reports KEY_UNKNOWN each time the Caps Lock LED
+changes on LG gram laptops, which makes the LED flicker and end up off.
 
-Tested on a PA08-I51 (BIOS V1.05, EC 1.3): fan1_input matches the CPU
-fan speed read from the EC (about 2350 RPM), fan2_input reads 0 while
-the second fan is stopped, and temp1_input/temp3_input match the EC CPU
-and external temperatures. The platform profile and rfkill are
-unaffected.
+The firmware sends an event when the keyboard lock LEDs change. The driver
+has no keymap entry for it, so userspace gets a stray KEY_UNKNOWN press
+from "LG WMI hotkeys". On Hyprland this starts a loop: the compositor
+switches to that "keyboard", whose Caps Lock is off, and clears the LED
+again. Caps Lock stays active, but the LED says it is off. On another LG
+gram the same events also break Korean input while Caps Lock is on [1].
 
-This patch was drafted with an LLM coding assistant (opencode with
-Claude Opus 5.5) from my ACPI table dumps and EC readings; I reviewed
-the code and tested it on the device.
+This looks like the same root cause as the Super key problem fixed by
+9e60bf3fb734 ("platform/x86: lg-laptop: Fix input of super key"). That fix
+does not cover these scancodes, and mainline as of a79543c10b20 has no
+entry for them.
 
-Signed-off-by: David Melikidze <mezigore@gmail.com>
----
-Changes in v2:
- - None. Sent again as 1/2 of a series, because the new 2/2 (fan
-   control) builds on it.
+Hardware: LG gram 14Z90P-G.AA89B (2021), BIOS T2ZF0360, x86_64
+Distribution: Omarchy (Arch Linux based)
+Kernel: 7.3.10-6-omarchy, gcc 16.2.1
+Driver: also reproduced with lg-laptop.c from mainline a79543c10b20,
+built as a module for that kernel
 
-v1: https://lore.kernel.org/r/20261212135500.55742-1-mezigore@gmail.com
+How to reproduce:
 
- drivers/platform/x86/acer-wmi.c | 35 +++++++++++++++++++++++++++++++--
- 1 file changed, 33 insertions(+), 2 deletions(-)
+1. Run evtest on the "LG WMI hotkeys" device.
+2. Press Caps Lock twice.
 
-diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
-index 8b28f4610..d0460bb0a 100644
---- a/drivers/platform/x86/acer-wmi.c
-+++ b/drivers/platform/x86/acer-wmi.c
-@@ -137,7 +137,9 @@ enum acer_wmi_predator_v4_sensor_id {
- 	ACER_WMID_SENSOR_CPU_TEMPERATURE	= 0x01,
- 	ACER_WMID_SENSOR_CPU_FAN_SPEED		= 0x02,
- 	ACER_WMID_SENSOR_EXTERNAL_TEMPERATURE_2 = 0x03,
-+	ACER_WMID_SENSOR_CPU_FAN_SPEED_2	= 0x04,
- 	ACER_WMID_SENSOR_GPU_FAN_SPEED		= 0x06,
-+	ACER_WMID_SENSOR_GPU_FAN_SPEED_2	= 0x08,
- 	ACER_WMID_SENSOR_GPU_TEMPERATURE	= 0x0A,
- };
- 
-@@ -407,6 +409,7 @@ struct quirk_entry {
- 	bool platform_profile;
- 	bool pwm;
- 	bool commun_bluetooth;
-+	const enum acer_wmi_predator_v4_sensor_id *fan_sensors;
- };
- 
- static struct quirk_entry *quirks;
-@@ -519,6 +522,17 @@ static struct quirk_entry quirk_acer_predator_pt14_51 = {
- 	.pwm = true,
- };
- 
-+/* Fan sensor IDs used by the Predator Atlas 8 firmware instead of 0x02/0x06 */
-+static const enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_sensors_2[] = {
-+	[0] = ACER_WMID_SENSOR_CPU_FAN_SPEED_2,
-+	[1] = ACER_WMID_SENSOR_GPU_FAN_SPEED_2,
-+};
-+
-+static struct quirk_entry quirk_acer_predator_pa08_i51 = {
-+	.hwmon = true,
-+	.fan_sensors = acer_wmi_fan_sensors_2,
-+};
-+
- static struct quirk_entry quirk_acer_predator_v4 = {
- 	.hwmon = true,
- 	.platform_profile = true,
-@@ -754,6 +768,15 @@ static const struct dmi_system_id acer_quirks[] __initconst = {
- 		},
- 		.driver_data = &quirk_acer_nitro_anv16_71,
- 	},
-+	{
-+		.callback = dmi_matched,
-+		.ident = "Acer Predator PA08-I51",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Predator PA08-I51"),
-+		},
-+		.driver_data = &quirk_acer_predator_pa08_i51,
-+	},
- 	{
- 		.callback = dmi_matched,
- 		.ident = "Acer Predator PH315-53",
-@@ -3013,6 +3036,14 @@ static const enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_channel_to_sensor_
- 	[1] = ACER_WMID_SENSOR_GPU_FAN_SPEED,
- };
- 
-+static enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_sensor_id(int channel)
-+{
-+	if (quirks->fan_sensors)
-+		return quirks->fan_sensors[channel];
-+
-+	return acer_wmi_fan_channel_to_sensor_id[channel];
-+}
-+
- static const enum acer_wmi_gaming_fan_id acer_wmi_fan_channel_to_fan_id[] = {
- 	[0] = ACER_WMID_CPU_FAN,
- 	[1] = ACER_WMID_GPU_FAN,
-@@ -3040,7 +3071,7 @@ static umode_t acer_wmi_hwmon_is_visible(const void *data,
- 
- 		fallthrough;
- 	case hwmon_fan:
--		sensor_id = acer_wmi_fan_channel_to_sensor_id[channel];
-+		sensor_id = acer_wmi_fan_sensor_id(channel);
- 		break;
- 	default:
- 		return 0;
-@@ -3080,7 +3111,7 @@ static int acer_wmi_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
- 		return 0;
- 	case hwmon_fan:
- 		command |= FIELD_PREP(ACER_PREDATOR_V4_SENSOR_INDEX_BIT_MASK,
--				      acer_wmi_fan_channel_to_sensor_id[channel]);
-+				      acer_wmi_fan_sensor_id(channel));
- 
- 		ret = WMID_gaming_get_sys_info(command, &result);
- 		if (ret < 0)
--- 
-2.56.1
+Result with the mainline driver (only the scancode and key press lines,
+Num Lock was on):
 
+Caps Lock on:
+type 4 (EV_MSC), code 4 (MSC_SCAN), value d000006
+type 1 (EV_KEY), code 240 (KEY_UNKNOWN), value 1
+
+Caps Lock off:
+type 4 (EV_MSC), code 4 (MSC_SCAN), value d000002
+type 1 (EV_KEY), code 240 (KEY_UNKNOWN), value 1
+
+Expected: no key event, because no hotkey was pressed.
+
+The owner of an LG gram 14ZD90R (BIOS R0ZH0330) sees the same two
+scancodes. According to the ACPI tables of that machine, the event is
+0xd000000 plus a 3-bit LED state, so 0xd000000 to 0xd000007 are possible
+[1]. Only 0xd000002 and 0xd000006 have been seen so far.
+
+Why I think it is a regression: up to 7.2, wmi_notify() reported an event
+only if the keymap had a KE_KEY entry for it, so unknown codes were
+dropped. Since ad873d634095 ("platform/x86: lg-laptop: Add support for
+native ACPI events") the driver calls sparse_keymap_report_event(), which
+sends KEY_UNKNOWN for unknown codes. This comes from reading the code. I
+have not bisected it or tested 7.2 on this machine.
+
+Possible fix: ignore the eight codes in wmi_keymap, like the Super key
+codes:
+
+/* Lock LEDs changed, low 3 bits are the new LED state */
+{ KE_IGNORE, 0xd000000, { KEY_UNKNOWN }},
+... same for 0xd000001 to 0xd000007
+
+I tested this on top of the same mainline driver: Caps Lock no longer
+produces any event on "LG WMI hotkeys", and the touchpad toggle key still
+sends KEY_F21.
+
+Limits of this report: only the driver was from mainline. The kernel is a
+distribution kernel, not a vanilla one, and it was tainted by the
+VirtualBox modules.
+
+I can test patches on this laptop and send dmesg or the kernel config if
+they help.
+
+I used an AI assistant (Claude Opus 5.6 in Claude Code) to analyse the
+driver, prepare the possible fix and write this report. I recorded the
+evtest output myself with real key presses.
+
+[1] https://www.google.com/url?q=https://github.com/omacom/omarchy/issues/22824&source=gmail&ust=1798371771759000&sa=E
+
+#regzbot introduced: ad873d634095
+
+Thanks,
+Jesus Rodriguez (GitHub: 5d0tal1gat0r)
