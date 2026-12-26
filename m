@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798284912;
-	b=1UYZbzXDYpzCBEX+IHR7+6Vg31g/9BYhR8+JKN4tMomeGr8FNahp15LQHzkf09vJsu6K
-	 GVue5RtvotJ4Y+yht7adBP1fDCuxQD5dLp79FUylSdjBQlp1ODUIYaHxm3XztAs+YyQA0
-	 w1NyiH2GDPiIyqpe2BXZrGglM2Oj/lvWIkiwi3wWnYVxDBZ5iuKoxyPBNgwbgZSw0Kx32
-	 DI/zg6FNH9zolblcO+Z9VcfI6jUk6XCKPinyfweNX4tLsadOF3jyPh7hksxYnuNo2MCrr
-	 6jL4VvoLXcLfIHKrrwyX4f23mmzt47DcLa9G70OMGFIerMvp2GR8JKSlUDdmnGjlsvw==
+	t=1798284913;
+	b=GpiLnA3DosvRfhfccpRF/wTS48abj5QO/iBUhy0vy3kIToaRiUcbu5GT0OUEA2eAzx9f
+	 wkmTaLuCp0tgzu+e/G/rJ3buLVERQw/x0N+I+LPUCZ3Gj3wiM1M+GhpWfS5vPH1+zA5hP
+	 tGkFiodlxZfozi6lH1IovesH1hgLchvC4VORdboQjMmI8xyA7cum0YJDxm4YREUzrsPF6
+	 DlwYSpIG79W8NZXjPXRxUjCnuCKXh8ZpGnnwl1MNK+8cnOq8RZwyERZFCJgleJ9e3w9rO
+	 AZtJfvlzJYiKl+ctWP9s8tlOc26DpQEqGpTmerkEEQB9qIPdoYff4c8yE2bJKV7WMmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798284912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798284913;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ksr0OgMHq2z41vl2JS6b2MK8hjzj0c5kEhsipExyHTY=;
-	b=BtMgf1jp+7lPsi8rT4vjCaxXYkhb6t0CSz2lo1plYki0oy1sb5nmMgxNlpzyizcCChKb
-	 Qr67wdjc99B1PbRFGz0QhTdlS3yihX5e5M9zOMMkvLG7BH3D+PIJWOqV6yMBaT/42N06J
-	 VKLxamgEKDTk4QUXhrEsPsoabNMtuP1W0SmQ8/QKr8aA4rJr9hTmLOKlJe/rh68j8a9pU
-	 2hFRBX3FMPav3pJOIH2elDUJuypDojwyednGcB8Q4HQS6sNu9PxLuDt5CLRuHzZoscLF6
-	 GFWkJpUBsAL7MEPX2cRd4T7LQi24+cu78ri0sUm8g5WdxnCs6rqPCCdarCyaqd8qcVw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yW2x9p1WpDW8Kbdnm8x8Afo2Y6HRjtQU3rPN45nqtAI=;
+	b=Nakp5c040tnJAuEKRGfdzOUzEIPl/L+6GOwkEFf0LqmkBPyD9BZue/zlHifRcoelM/Wu
+	 v9PquwIG2Cl5SVg90xtM8ER4RUPOpSsYjveb9Gim/GVRgc3b1qxs8WlKRa9HztGOtvEoo
+	 wtykmRMgf7iqd6EPaR382NP94EMfECnEoDVNAESYR8hNWAXIkVYjihhK+XEcntr9RD/Yy
+	 jJkbk2P8G8iJ/hGR25uyc953asJGR2AC0CYncOBhseJFOkpVptstyReVj7MTnwlkrV1Ub
+	 PBNROTUmQHiNrKv/611CN3rMhD5dGyEw1O+DwKTj2FSnXmnqJR8uPqy6oHKqAz/TFZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKkT0miV;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUtqyNIi;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87120606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 454CE606A31F
 	for <platform-driver-x86@vger.kernel.org>; Sat, 26 Dec 2026 11:35:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87120606A320
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 454CE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKkT0miV
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4efb90d8790so2504853f8f.0
-        for <platform-driver-x86@vger.kernel.org>; Sat, 26 Dec 2026 03:35:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUtqyNIi
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso2923514f8f.3
+        for <platform-driver-x86@vger.kernel.org>; Sat, 26 Dec 2026 03:35:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798284911; x=1798889711; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ksr0OgMHq2z41vl2JS6b2MK8hjzj0c5kEhsipExyHTY=;
-        b=KKkT0miVLhv7smJ0/FTEtDxGQyqj+/y3KPQfok9XLDrw94kM+4f8bkFRSuGU112kGJ
-         UYNwyqfV7aTFkEBqn+6vFz9bv8nxPPFER+477xd2IYA52jVCX78oYYLB92Y0kB7SZfvT
-         JCiYm+XRuVZzr1/TLHFtNm1jHuMtutbg5S5Hj/uWZGRM7UJau6/Moamq2l8Cad6kkbIr
-         YokJ04Ywlg3m8NzYy/1FPvK4WVD3U20BFsUU0H5ZNPOqOBcwSTdXeqsdcrZ0jETPcskw
-         qVvIjAFkR3NelVoXp+YLwhLjZRBW9+G8mt3aZSwhv2WH8mG46Xs9WJbaqrUvx98FSVAA
-         pyAQ==
+        d=gmail.com; s=20260707; t=1798284910; x=1798889710; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yW2x9p1WpDW8Kbdnm8x8Afo2Y6HRjtQU3rPN45nqtAI=;
+        b=CUtqyNIid2+LUwzb+R/MbPN/sInBemh4kt1o4xyUw5XmKfUPR88rwE4r0ekR+AVXPp
+         896/yT877eK0r4I+ZOCypAujWm6RZuAZgfcXXC7dWGF+L/93GOwCA81KHmkNG+7sm15v
+         F7oJsShBacT+9NOuwcdyh6Q7plxNfnWKNhv8JQcW69uogQ2xm73JdbjEjKZESwItzXjI
+         +FNfPFh9kPFbIca3xBanfjtT/SWaBClgmnl8dOv31yyWtF6O8cujtYzTAKcZSZ1y6X+G
+         08U5UtUOc85vPEPzw+AutsaIhQ2JCSxGCrO9aWmIxk8Mo/T60Zt2kgoSkZoU9EC/V/Xv
+         SaTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798284911; x=1798889711;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ksr0OgMHq2z41vl2JS6b2MK8hjzj0c5kEhsipExyHTY=;
-        b=0NZbNBT0RPltFp4+BpwWkwrVJGTJbBywaKtvsShVyEqou1Hz4rGo7BwNRUBoHVVmBe
-         U9Qc3Pr2ZfIS1piFVyebvo/BOqacKioXF+MhRhr3SntAZmYJknAwkbpsb/7yvtuYRco3
-         1kKf3TmviT/rDy+EPb2Go4DcNG/C9x0BPvZA6mJjIacRQch3tUi5SsdkB/G80EZX3g7P
-         myzja0/NrZk9/wjs8y2X7ctc1E3eAUrfbH+nxfCNtREczDXuF69PpN11X83Qo6/BY6GX
-         9FR/PViEE60uUu/ZJF1TfZuOgqnCgNM+wHq8N5h/8Iny7tggOEvvpl/YYqDvC2H+e//O
-         ueEA==
-X-Forwarded-Encrypted: i=1; AL+hErEGpZovqybB60lkN96xKlfn/lIIeT253BogfrBIaAhoaGRyCdCDYVGQ4rWazxLqvKxQDD0szgCgG82Xx3jv9qbwW7A7@vger.kernel.org
-X-Gm-Message-State: AB4q+uGssLrI2uTF8wfGY7k4pFEm2FNXG+/5CbFBOHaZemgMu7IuJXNo
-	Tdq1u9Xpr4FDO7ewzUNEwyy/PM9Wg+9mZ+sfOH43FQcW4zVsuYI2G9MB
-X-Gm-Gg: AZFdTZex3AosLVgoJVhKmI9BoVBOFNdlELxm7b9YXKtCnX/eKTf2CuoNvsoBrhYEZxr
-	k0+H8SN9X/Aak+Uza7d98SdLTZMFSOMYg2l5lrwFjA1vZIEPenHI5vSX3fvpwcDUCT6dLp75yl9
-	TLoLmxUgiCruLQGLF1xPLOx/dUoH1P43o+XRmfoxGyCAQbLpEdf7GHa87zbslaRxDu3L9YWux3m
-	E9/HAg2CFInWlSahVP+h+TI4bvvD6jhEltxmc5m/sdZMMRCzrrC/+XOm7kF3dW94tA/AZZO1ygE
-	tv5IXer36qdA/SuEPKxCUPiR5pFycLiIjLiHQ1fVYxKcdZ+s7+8mAtMTqM5eAru6pyZ0dxDDrF+
-	9/hzyKVGA7YGtvvuWXMxTDtGlrqGndFP2Zwzf9faxUnxHnv/jY7f/vCLLqFeN6JkoBTYNfJAyP7
-	XJ5x0G9lYAx3OnkJKQsE6fQsywf/zpquBlNzKilc6+ienildYUqRzHSlidWIOYFwhlnTwYm2JcO
-	OQsKJpK9ICBdWstmTf2QkM8VzDc0xCTVoaAdUeE4TLEuorAgsO+RFtBEOR1gNPCQDav7vnVC7zY
-	5UwORzsK0Mk2pa0KzqtV9dt/v7COspEIJBZopSSTjVxgoMhv/oydMtGSVEpn1DwKI4PoVHFbzo+
-	RCnjEsHEFm9qLV2hwz1eM8/dPZ+mktYzcqc6piqYUt53VFpc=
-X-Received: by 2002:a05:6000:288b:b0:4f1:382e:8708 with SMTP id ffacd0b85a97d-4f1382e8a30mr20386705f8f.51.1798284910918;
+        d=1e100.net; s=20260707; t=1798284910; x=1798889710;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yW2x9p1WpDW8Kbdnm8x8Afo2Y6HRjtQU3rPN45nqtAI=;
+        b=b6FTjcM3o1DLP4kkYyy7BndELYHb4B9vpceoQErBBgSZABBBX0BjEck0TMf3l0yxbh
+         8NoAE8nVx6tjBjEsKjYyIiLg6+UVh0psPPBpDD6dGXVkJkwB5z2WaVqChycVu5YMmMlR
+         OOVdptF4fGyJzY1wwywYdJa3gZMY0eqRn4NyIuZgcZt0YCeJZFSmVGcrwNj/2WkxZGAa
+         p9BqZZuRQyIkWuIbdxdlxiKHn5iMNysDPUmBo/D00IwdErLh7evK2UnaLv3+x+z2//sw
+         KknqJ/8Dv7m4Ax4o8yINDeqHikugZGtjye2Y6L20D8VUKYPH1l1gtw/NpnPA2gIX+aWb
+         Jq+w==
+X-Forwarded-Encrypted: i=1; AL+hErGT2sOz3l+L391GFvpFACp4/4Ftup9ubNhHa/SE9AYwtlMA6UaE5XNq5tEEWzTvpg38yO5LSNc2dzKcYwsRXeL1yk15@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTQipVlBF1WiGimlrFsN86WwSZ51qqyEKVr41AvXGtOK8Ir4Il
+	WX/mstffrivMZTw1d2JTmrj8O+5LPRytCSxURFIMA3RTl7vFzgYAw3tS
+X-Gm-Gg: AZFdTZf0tjPVOUNKYSa2uj27X8FqCmpngwlGD6VZkrnjXGh1T7+xlTQn+7yTRweMJPC
+	RtK0HTJLfeZyYIGdSl82DbEO48XbPiEUKRYzDWzYql2PymlmTp90Lbu+0z2rGgAOi4nOpWEG348
+	NTmJExZGN0wCh8tmlhMRmpxGsutGPhDxIj22NE+XCJQZcfWE+sCI5+2EORrlAckv/rpVkZ3igLW
+	RvpaAohRb/RjnkZqbqvhlp3xpyg6MBo622xb/3dn5ZYL6zA6ptrML1j4zx4wUdyGFaus56guoMr
+	8fBQ0U5N5QPXASMwdbhkX6yLdBp6Y3/0DjpdLn+kVpDjcXa8DW7l/ag+EtRCYIKGqwJvJhPkvkb
+	mxO6ZK4nXGRe9cRLKZBpOr1KA8wvaTZcnj8Uvpm0b2vt4NXjGPl5HJtpWnKjuUa2U6Fe0TCvpan
+	JiJ+vtAUabPDowCVxrzPR5B8e9UyC9WmxnhmkjjVt38mWuHeuFi1odBemRrF2H0GLGXYwZqTIoU
+	vV4mGqcCx+T5TcKz41Lhw88fGfHuClVryMwObP7AbRhCxu31ehEEFw0BBF3EpxdhCRB3mdSzuhb
+	xh2XVhDZZmPOpyfhjOLFxsTkAljpEq+Projphzk3i1X0HMmwHtPjzslnseOD9scczEK/PkC2H1K
+	Rz722hEztFqchkqMQgR87QehcJSOoKE5uqTczwqv4v1kN1oY=
+X-Received: by 2002:a05:6000:41d1:b0:4ec:3253:79c3 with SMTP id ffacd0b85a97d-4f00e1d868emr22850144f8f.52.1798284910308;
         Sat, 26 Dec 2026 03:35:10 -0800 (PST)
 Received: from bazzite.cable.virginm.net (cpc158825-hari22-2-0-cust258.20-2.cable.virginm.net. [86.18.133.3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm46420765f8f.50.2026.12.26.03.35.10
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm46420765f8f.50.2026.12.26.03.35.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 03:35:10 -0800 (PST)
+        Sat, 26 Dec 2026 03:35:09 -0800 (PST)
 From: David Melikidze <mezigore@gmail.com>
 To: "Lee, Chun-Yi" <jlee@suse.com>,
 	Hans de Goede <hansg@kernel.org>,
@@ -86,12 +85,10 @@ To: "Lee, Chun-Yi" <jlee@suse.com>,
 Cc: Armin Wolf <W_Armin@gmx.de>,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] platform/x86: acer-wmi: Add fan control for Predator PA08-I51
-Date: Sat, 26 Dec 2026 11:34:53 +0000
-Message-ID: <20261226113453.120717-2-mezigore@gmail.com>
+Subject: [PATCH v2 1/2] platform/x86: acer-wmi: Add hwmon support for Predator PA08-I51
+Date: Sat, 26 Dec 2026 11:34:52 +0000
+Message-ID: <20261226113453.120717-1-mezigore@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261226113453.120717-1-mezigore@gmail.com>
-References: <20261226113453.120717-1-mezigore@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -103,265 +100,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The gaming fan behavior and fan speed methods address each fan through a
-bit in a fan bitmap and a fan ID. The driver only knows the CPU fan (bit 0,
-ID 1) and the GPU fan (bit 3, ID 4), and hard-codes the positions of
-their mode fields. The Acer Predator Atlas 8 handheld (PA08-I51) has two
-system fans instead, at bits 1 and 2 with IDs 2 and 3, as used by Acer's
-Windows software.
+The Acer Predator Atlas 8 handheld (PA08-I51) implements the
+GetGamingSysInfo() sensor interface, but its firmware reports its two
+fan speeds with sensor IDs 0x04 and 0x08 instead of the CPU and GPU fan
+IDs 0x02 and 0x06. The supported sensor bitmap is 0x8D (IDs 1, 3, 4 and
+8), so the fans are currently not exposed.
 
-Describe each fan with its speed sensor, fan ID and behavior bit, and
-compute the position of its mode field from the bit: two bits per fan,
-starting at bit 16 when setting and at bit 8 when getting, which matches
-the existing CPU and GPU masks. Enable pwm for the PA08-I51 with its two
-fans.
+Allow a quirk to override the fan sensor IDs and enable hwmon for this
+model. The platform profile interface is not enabled because reading
+the current profile fails on this firmware.
 
-Report a stored fan mode of 0 as pwm_enable 2. The firmware returns 0
-when no mode has been set, as after an EC reset, and then runs its own
-automatic control; reading pwm_enable failed with -ENXIO in that case.
+Tested on a PA08-I51 (BIOS V1.05, EC 1.3): fan1_input matches the CPU
+fan speed read from the EC (about 2350 RPM), fan2_input reads 0 while
+the second fan is stopped, and temp1_input/temp3_input match the EC CPU
+and external temperatures. The platform profile and rfkill are
+unaffected.
 
-Tested on a PA08-I51 (BIOS V1.05, EC 1.3): pwm1 and pwm2 at 30 % and
-70 % give about 1700 and 3900 rpm, pwm_enable 0 about 5500 rpm, and
-pwm_enable 2 returns both fans to the firmware's automatic control,
-which stopped them again within 20 s at idle. With the stored mode 0
-left by an EC reset, pwm_enable reads 2.
-
-This patch was prepared with an LLM coding assistant (opencode with
-Claude Opus 5.5); I reviewed it and tested it on the device.
+This patch was drafted with an LLM coding assistant (opencode with
+Claude Opus 5.5) from my ACPI table dumps and EC readings; I reviewed
+the code and tested it on the device.
 
 Signed-off-by: David Melikidze <mezigore@gmail.com>
 ---
-New in v2; it applies on top of 1/2.
+Changes in v2:
+ - None. Sent again as 1/2 of a series, because the new 2/2 (fan
+   control) builds on it.
 
- drivers/platform/x86/acer-wmi.c | 107 ++++++++++++++++++--------------
- 1 file changed, 62 insertions(+), 45 deletions(-)
+v1: https://lore.kernel.org/r/20261212135500.55742-1-mezigore@gmail.com
+
+ drivers/platform/x86/acer-wmi.c | 35 +++++++++++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
-index d0460bb0a..377a38dbf 100644
+index 8b28f4610..d0460bb0a 100644
 --- a/drivers/platform/x86/acer-wmi.c
 +++ b/drivers/platform/x86/acer-wmi.c
-@@ -78,14 +78,16 @@ MODULE_LICENSE("GPL");
- #define ACER_WMID_GET_GAMING_MISC_SETTING_METHODID 23
- 
- #define ACER_GAMING_FAN_BEHAVIOR_CPU BIT(0)
-+#define ACER_GAMING_FAN_BEHAVIOR_SYS_1 BIT(1)
-+#define ACER_GAMING_FAN_BEHAVIOR_SYS_2 BIT(2)
- #define ACER_GAMING_FAN_BEHAVIOR_GPU BIT(3)
- 
- #define ACER_GAMING_FAN_BEHAVIOR_STATUS_MASK GENMASK_ULL(7, 0)
- #define ACER_GAMING_FAN_BEHAVIOR_ID_MASK GENMASK_ULL(15, 0)
--#define ACER_GAMING_FAN_BEHAVIOR_SET_CPU_MODE_MASK GENMASK(17, 16)
--#define ACER_GAMING_FAN_BEHAVIOR_SET_GPU_MODE_MASK GENMASK(23, 22)
--#define ACER_GAMING_FAN_BEHAVIOR_GET_CPU_MODE_MASK GENMASK(9, 8)
--#define ACER_GAMING_FAN_BEHAVIOR_GET_GPU_MODE_MASK GENMASK(15, 14)
-+/* Two mode bits per fan bitmap bit, from bit 16 when setting and bit 8 when getting */
-+#define ACER_GAMING_FAN_BEHAVIOR_SET_MODE_SHIFT(bit) (16 + 2 * (bit))
-+#define ACER_GAMING_FAN_BEHAVIOR_GET_MODE_SHIFT(bit) (8 + 2 * (bit))
-+#define ACER_GAMING_FAN_BEHAVIOR_MODE_MASK GENMASK_ULL(1, 0)
- 
- #define ACER_GAMING_FAN_SPEED_STATUS_MASK GENMASK_ULL(7, 0)
- #define ACER_GAMING_FAN_SPEED_ID_MASK GENMASK_ULL(7, 0)
-@@ -145,10 +147,20 @@ enum acer_wmi_predator_v4_sensor_id {
- 
- enum acer_wmi_gaming_fan_id {
- 	ACER_WMID_CPU_FAN	= 0x01,
-+	ACER_WMID_SYS_FAN_1	= 0x02,
-+	ACER_WMID_SYS_FAN_2	= 0x03,
- 	ACER_WMID_GPU_FAN	= 0x04,
+@@ -137,7 +137,9 @@ enum acer_wmi_predator_v4_sensor_id {
+ 	ACER_WMID_SENSOR_CPU_TEMPERATURE	= 0x01,
+ 	ACER_WMID_SENSOR_CPU_FAN_SPEED		= 0x02,
+ 	ACER_WMID_SENSOR_EXTERNAL_TEMPERATURE_2 = 0x03,
++	ACER_WMID_SENSOR_CPU_FAN_SPEED_2	= 0x04,
+ 	ACER_WMID_SENSOR_GPU_FAN_SPEED		= 0x06,
++	ACER_WMID_SENSOR_GPU_FAN_SPEED_2	= 0x08,
+ 	ACER_WMID_SENSOR_GPU_TEMPERATURE	= 0x0A,
  };
  
-+/* A fan as seen by the gaming WMI methods */
-+struct acer_wmi_fan {
-+	enum acer_wmi_predator_v4_sensor_id sensor;
-+	enum acer_wmi_gaming_fan_id id;
-+	u16 behavior;
-+};
-+
- enum acer_wmi_gaming_fan_mode {
-+	ACER_WMID_FAN_MODE_DEFAULT	= 0x00,
- 	ACER_WMID_FAN_MODE_AUTO		= 0x01,
- 	ACER_WMID_FAN_MODE_TURBO	= 0x02,
- 	ACER_WMID_FAN_MODE_CUSTOM	= 0x03,
-@@ -409,7 +421,7 @@ struct quirk_entry {
+@@ -407,6 +409,7 @@ struct quirk_entry {
  	bool platform_profile;
  	bool pwm;
  	bool commun_bluetooth;
--	const enum acer_wmi_predator_v4_sensor_id *fan_sensors;
-+	const struct acer_wmi_fan *fans;
++	const enum acer_wmi_predator_v4_sensor_id *fan_sensors;
  };
  
  static struct quirk_entry *quirks;
-@@ -522,15 +534,24 @@ static struct quirk_entry quirk_acer_predator_pt14_51 = {
+@@ -519,6 +522,17 @@ static struct quirk_entry quirk_acer_predator_pt14_51 = {
  	.pwm = true,
  };
  
--/* Fan sensor IDs used by the Predator Atlas 8 firmware instead of 0x02/0x06 */
--static const enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_sensors_2[] = {
--	[0] = ACER_WMID_SENSOR_CPU_FAN_SPEED_2,
--	[1] = ACER_WMID_SENSOR_GPU_FAN_SPEED_2,
-+/* The Predator Atlas 8 has two system fans instead of a CPU and a GPU fan */
-+static const struct acer_wmi_fan acer_wmi_fans_pa08_i51[] = {
-+	{
-+		.sensor = ACER_WMID_SENSOR_CPU_FAN_SPEED_2,
-+		.id = ACER_WMID_SYS_FAN_1,
-+		.behavior = ACER_GAMING_FAN_BEHAVIOR_SYS_1,
-+	},
-+	{
-+		.sensor = ACER_WMID_SENSOR_GPU_FAN_SPEED_2,
-+		.id = ACER_WMID_SYS_FAN_2,
-+		.behavior = ACER_GAMING_FAN_BEHAVIOR_SYS_2,
-+	},
- };
- 
- static struct quirk_entry quirk_acer_predator_pa08_i51 = {
- 	.hwmon = true,
--	.fan_sensors = acer_wmi_fan_sensors_2,
-+	.pwm = true,
-+	.fans = acer_wmi_fans_pa08_i51,
- };
- 
- static struct quirk_entry quirk_acer_predator_v4 = {
-@@ -1787,13 +1808,13 @@ static int WMID_gaming_set_fan_behavior(u16 fan_bitmap, enum acer_wmi_gaming_fan
- 	u64 input = 0;
- 	u64 result;
- 
--	input |= FIELD_PREP(ACER_GAMING_FAN_BEHAVIOR_ID_MASK, fan_bitmap);
-+	unsigned long bitmap = fan_bitmap;
-+	unsigned int bit;
- 
--	if (fan_bitmap & ACER_GAMING_FAN_BEHAVIOR_CPU)
--		input |= FIELD_PREP(ACER_GAMING_FAN_BEHAVIOR_SET_CPU_MODE_MASK, mode);
-+	input |= FIELD_PREP(ACER_GAMING_FAN_BEHAVIOR_ID_MASK, fan_bitmap);
- 
--	if (fan_bitmap & ACER_GAMING_FAN_BEHAVIOR_GPU)
--		input |= FIELD_PREP(ACER_GAMING_FAN_BEHAVIOR_SET_GPU_MODE_MASK, mode);
-+	for_each_set_bit(bit, &bitmap, 16)
-+		input |= (u64)mode << ACER_GAMING_FAN_BEHAVIOR_SET_MODE_SHIFT(bit);
- 
- 	status = WMI_gaming_execute_u64(ACER_WMID_SET_GAMING_FAN_BEHAVIOR_METHODID, input,
- 					&result);
-@@ -1825,14 +1846,13 @@ static int WMID_gaming_get_fan_behavior(u16 fan_bitmap, enum acer_wmi_gaming_fan
- 		return -EIO;
- 
- 	/* Theoretically multiple fans can be specified, but this is currently unused */
--	if (fan_bitmap & ACER_GAMING_FAN_BEHAVIOR_CPU)
--		value = FIELD_GET(ACER_GAMING_FAN_BEHAVIOR_GET_CPU_MODE_MASK, result);
--	else if (fan_bitmap & ACER_GAMING_FAN_BEHAVIOR_GPU)
--		value = FIELD_GET(ACER_GAMING_FAN_BEHAVIOR_GET_GPU_MODE_MASK, result);
--	else
-+	if (!fan_bitmap)
- 		return -EINVAL;
- 
--	if (value < ACER_WMID_FAN_MODE_AUTO || value > ACER_WMID_FAN_MODE_CUSTOM)
-+	value = (result >> ACER_GAMING_FAN_BEHAVIOR_GET_MODE_SHIFT(__ffs(fan_bitmap))) &
-+		ACER_GAMING_FAN_BEHAVIOR_MODE_MASK;
++/* Fan sensor IDs used by the Predator Atlas 8 firmware instead of 0x02/0x06 */
++static const enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_sensors_2[] = {
++	[0] = ACER_WMID_SENSOR_CPU_FAN_SPEED_2,
++	[1] = ACER_WMID_SENSOR_GPU_FAN_SPEED_2,
++};
 +
-+	if (value > ACER_WMID_FAN_MODE_CUSTOM)
- 		return -ENXIO;
- 
- 	*mode = value;
-@@ -3031,29 +3051,24 @@ static const enum acer_wmi_predator_v4_sensor_id acer_wmi_temp_channel_to_sensor
- 	[2] = ACER_WMID_SENSOR_EXTERNAL_TEMPERATURE_2,
++static struct quirk_entry quirk_acer_predator_pa08_i51 = {
++	.hwmon = true,
++	.fan_sensors = acer_wmi_fan_sensors_2,
++};
++
+ static struct quirk_entry quirk_acer_predator_v4 = {
+ 	.hwmon = true,
+ 	.platform_profile = true,
+@@ -754,6 +768,15 @@ static const struct dmi_system_id acer_quirks[] __initconst = {
+ 		},
+ 		.driver_data = &quirk_acer_nitro_anv16_71,
+ 	},
++	{
++		.callback = dmi_matched,
++		.ident = "Acer Predator PA08-I51",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Predator PA08-I51"),
++		},
++		.driver_data = &quirk_acer_predator_pa08_i51,
++	},
+ 	{
+ 		.callback = dmi_matched,
+ 		.ident = "Acer Predator PH315-53",
+@@ -3013,6 +3036,14 @@ static const enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_channel_to_sensor_
+ 	[1] = ACER_WMID_SENSOR_GPU_FAN_SPEED,
  };
  
--static const enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_channel_to_sensor_id[] = {
--	[0] = ACER_WMID_SENSOR_CPU_FAN_SPEED,
--	[1] = ACER_WMID_SENSOR_GPU_FAN_SPEED,
-+static const struct acer_wmi_fan acer_wmi_fans_default[] = {
-+	{
-+		.sensor = ACER_WMID_SENSOR_CPU_FAN_SPEED,
-+		.id = ACER_WMID_CPU_FAN,
-+		.behavior = ACER_GAMING_FAN_BEHAVIOR_CPU,
-+	},
-+	{
-+		.sensor = ACER_WMID_SENSOR_GPU_FAN_SPEED,
-+		.id = ACER_WMID_GPU_FAN,
-+		.behavior = ACER_GAMING_FAN_BEHAVIOR_GPU,
-+	},
- };
- 
--static enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_sensor_id(int channel)
-+static const struct acer_wmi_fan *acer_wmi_get_fan(int channel)
- {
--	if (quirks->fan_sensors)
--		return quirks->fan_sensors[channel];
--
--	return acer_wmi_fan_channel_to_sensor_id[channel];
-+	return &(quirks->fans ?: acer_wmi_fans_default)[channel];
- }
- 
--static const enum acer_wmi_gaming_fan_id acer_wmi_fan_channel_to_fan_id[] = {
--	[0] = ACER_WMID_CPU_FAN,
--	[1] = ACER_WMID_GPU_FAN,
--};
--
--static const u16 acer_wmi_fan_channel_to_fan_bitmap[] = {
--	[0] = ACER_GAMING_FAN_BEHAVIOR_CPU,
--	[1] = ACER_GAMING_FAN_BEHAVIOR_GPU,
--};
--
- static umode_t acer_wmi_hwmon_is_visible(const void *data,
- 					 enum hwmon_sensor_types type, u32 attr,
- 					 int channel)
-@@ -3071,7 +3086,7 @@ static umode_t acer_wmi_hwmon_is_visible(const void *data,
++static enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_sensor_id(int channel)
++{
++	if (quirks->fan_sensors)
++		return quirks->fan_sensors[channel];
++
++	return acer_wmi_fan_channel_to_sensor_id[channel];
++}
++
+ static const enum acer_wmi_gaming_fan_id acer_wmi_fan_channel_to_fan_id[] = {
+ 	[0] = ACER_WMID_CPU_FAN,
+ 	[1] = ACER_WMID_GPU_FAN,
+@@ -3040,7 +3071,7 @@ static umode_t acer_wmi_hwmon_is_visible(const void *data,
  
  		fallthrough;
  	case hwmon_fan:
--		sensor_id = acer_wmi_fan_sensor_id(channel);
-+		sensor_id = acer_wmi_get_fan(channel)->sensor;
+-		sensor_id = acer_wmi_fan_channel_to_sensor_id[channel];
++		sensor_id = acer_wmi_fan_sensor_id(channel);
  		break;
  	default:
  		return 0;
-@@ -3111,7 +3126,7 @@ static int acer_wmi_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+@@ -3080,7 +3111,7 @@ static int acer_wmi_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
  		return 0;
  	case hwmon_fan:
  		command |= FIELD_PREP(ACER_PREDATOR_V4_SENSOR_INDEX_BIT_MASK,
--				      acer_wmi_fan_sensor_id(channel));
-+				      acer_wmi_get_fan(channel)->sensor);
+-				      acer_wmi_fan_channel_to_sensor_id[channel]);
++				      acer_wmi_fan_sensor_id(channel));
  
  		ret = WMID_gaming_get_sys_info(command, &result);
  		if (ret < 0)
-@@ -3122,7 +3137,7 @@ static int acer_wmi_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
- 	case hwmon_pwm:
- 		switch (attr) {
- 		case hwmon_pwm_input:
--			fan = acer_wmi_fan_channel_to_fan_id[channel];
-+			fan = acer_wmi_get_fan(channel)->id;
- 			ret = WMID_gaming_get_gaming_fan_speed(fan, &speed);
- 			if (ret < 0)
- 				return ret;
-@@ -3130,12 +3145,14 @@ static int acer_wmi_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
- 			*val = fixp_linear_interpolate(0, 0, 100, U8_MAX, speed);
- 			return 0;
- 		case hwmon_pwm_enable:
--			fan_bitmap = acer_wmi_fan_channel_to_fan_bitmap[channel];
-+			fan_bitmap = acer_wmi_get_fan(channel)->behavior;
- 			ret = WMID_gaming_get_fan_behavior(fan_bitmap, &mode);
- 			if (ret < 0)
- 				return ret;
- 
- 			switch (mode) {
-+			/* Nothing stored (after an EC reset): the firmware's own curve */
-+			case ACER_WMID_FAN_MODE_DEFAULT:
- 			case ACER_WMID_FAN_MODE_AUTO:
- 				*val = 2;
- 				return 0;
-@@ -3167,13 +3184,13 @@ static int acer_wmi_hwmon_write(struct device *dev, enum hwmon_sensor_types type
- 	case hwmon_pwm:
- 		switch (attr) {
- 		case hwmon_pwm_input:
--			fan = acer_wmi_fan_channel_to_fan_id[channel];
-+			fan = acer_wmi_get_fan(channel)->id;
- 			speed = fixp_linear_interpolate(0, 0, U8_MAX, 100,
- 							clamp_val(val, 0, U8_MAX));
- 
- 			return WMID_gaming_set_gaming_fan_speed(fan, speed);
- 		case hwmon_pwm_enable:
--			fan_bitmap = acer_wmi_fan_channel_to_fan_bitmap[channel];
-+			fan_bitmap = acer_wmi_get_fan(channel)->behavior;
- 
- 			switch (val) {
- 			case 0:
 -- 
 2.56.1
 
