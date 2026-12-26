@@ -1,47 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.168.98.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798297658;
-	b=ajWi8O6gGvOCvYgB3SyAo7zCk9qBCsqicSUde6dwVd10/NpYVNrwHV9ZmHbGUNJc9JFQ
-	 xbe1CVTAJBXbSTXS8bFGaLid5Ij2EgAnPnKPOhrUjETfbDIUIZXd9YOazk7d7hbYJ5ev0
-	 Y6KAxCP7ahiTtbJq0YgZId9AXh0Zou1+sLcn5u9vVzN2LNARg80Z2Lkc9JJi353Yga6J+
-	 8iSyLaFn68qESeVPxjgPqW5u1CQKW0zROa4BHDaYVZBknKlCTnV7TGdmBvG0dXUpcJKe/
-	 BD2b8lY4fAZZGIqJXoGLgyduKX0kJvgjfWHMBqmCBC8boluPKvyu7zbfkKTwms1cgSg==
+	t=1798301692;
+	b=ME9pYZMpoKHmPHP492GBvIO2tNCEvn3cL4iwqagCFezfgTAI/+zuAfKufLDnj2vlCF3L
+	 398PhKO6t+WL5oW6ZomxiQMqmg4Z+esWk8Z8l9dSK1Bab13QDB7etrIBs72ACAV5sScua
+	 9s5uZ2UwWR4YAfbB56WhUlnrBQGzeVWeH/RufV5kGEDJ0gjgvtXuq8tQhxt3K868eMrm1
+	 cJZa4MUM17A03OJBi6m8w9NLq6fl4LBFfpMQGuQRzDCGrhTId7B3WoKZI4SuGJHeezq5H
+	 LlqgBAzaJ9tg9o/BCq8vTJdXA+EexHSKDlYlxeq8XC2yVgKkEwum2p3loX415Y88UNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798297658;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VupyYkAbowgF43RkQT8U/Qe5apqVI+skjaecJWB2lu4=;
-	b=N7aELnbl6qweJLIP+RR6mNOBDfFL0VwtA9BwWfiOOc9fwnwlHxKYdiPtx83xGgLo+YSO
-	 3ZzxjiigQRLcKCmXA7QNZsQcz6saD0EBp6LOZS9Wj4tgeV8i5YIBPHVPPiBNxq9EPfebq
-	 Ar3uwCv9P0em8IjckitCHLqI9SVgjApvLmTfasWnSakQOh+t1DFOFZiTlrIA33Us2MJ2r
-	 fkiuYnBqVtlfIUuSEq48Fv1aEYLHdaxp2neGDiNVQmpbzZ0W+DWGhydALzGXnhp4+u5ad
-	 /N5Zz3H0ZXtICy6dNq2j1S6Cmz2gtQ8UdYoUmM7ERHQKjROFI0KRBSPlTRk0w/sSFRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798301692;
+	h=DMARC-Filter:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:X-Spamd-Bar:X-Spam-Level;
+	bh=b7agzE2mJ/Y6KJfxIdVKpJISrJLVfMwnEmtMQgUGzDU=;
+	b=SQ0ZbAzTPjB3x9ujLgrM/y23baz/HYVqQAOSuyFoVrkfiYQlnlLoFbysVWE4AunUkE0K
+	 qwkkXunWnBwtllRX7ljxIvSE8sd8CUgjE6WG7UKKkuJOb++gJyOKvGJaFfgWmM2BsOtkd
+	 UWSbrG79htZHJRxJpYLAALNuCblkhES/5IAzLOdnzCKZObUCmWAerqUE1DTwMYA64mU07
+	 SrEGTN3rZd3OTXiivSJ/oH9oCx1VAufPO5h7H+c/b2/LH9vym715aLaCWVP9bCFrN+jPs
+	 3GXslK2i98+1IOVX/O9ncU/3YFt7BPOO8rmN6yZsrmxBT+smLSSTRKbmufPHucgO+OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONwJWYir;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=eton142.org;
+	spf=pass smtp.mailfrom=eton142.org;
+	arc=none smtp.remote-ip=104.168.98.186
+Received: from mail.eton142.org (mail.eton142.org [104.168.98.186])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E853A606A326;
-	Sat, 26 Dec 2026 15:07:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONwJWYir
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B8531F000DE;
-	Sat, 26 Dec 2026 15:07:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798297657;
-	bh=VupyYkAbowgF43RkQT8U/Qe5apqVI+skjaecJWB2lu4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ONwJWYiroNEjyzSoN9K5OGMr2ilMbZen6l5accc1EB+eX012iF1bEGyBtGbsOufSy
-	 X0aWb871+9N11UiwYyKZBvQt7xWijh+6/p/Su+AmSnSKqghHJILqLPaZnTEGykdl4y
-	 6lTVYGArQxC+S0K+N+eg0NrmYHDSuqkJSmQSgHa1XbezkyBA/OTAm+11mbK6W7ngTm
-	 jJuYO0dBM4RrXXtTH307dtO7bNwjOK+3HOIdl4+0D64lwsK2Dfj8zeJXEiQEZL6rMV
-	 1IxxGt37zzrDJy+8s2LEvyvufSFasvZdI2Mkj13EpjTRUtRKsLsPCsSb2QChJ/lx3n
-	 Nl6p3dx3ftJVA==
-Message-ID: <f96f3a60-9bb0-44eb-9ab4-ca9d9a3434a6@kernel.org>
-Date: Sat, 26 Dec 2026 16:07:34 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB98606A31A
+	for <platform-driver-x86@vger.kernel.org>; Sat, 26 Dec 2026 16:14:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDB98606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eton142.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eton142.org
+From: Eton142 <eton@eton142.org>
+Authentication-Results: mail.eton142.org;
+	auth=pass smtp.mailfrom=eton@eton142.org
+To: Alex Hung <alexhung@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org,
+	Eton142 <eton@eton142.org>
+Subject: [PATCH] platform/x86: intel-hid: Handle release-only power button on MSI Crosshair 17 HX
+Date: Sat, 26 Dec 2026 16:09:48 +0000
+Message-ID: <20261226161150.555240-1-eton@eton142.org>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -51,113 +49,111 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/x86: touchscreen_dmi: Add info for the Chuwi Hi8
- (CWI513) with ICN8505
-To: Jasper Firth <jasper.m.f@hotmail.com>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: linux-input@vger.kernel.org, platform-driver-x86@vger.kernel.org
-References: <SYYP282MB17434BFA758F388A047F3997DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <SYYP282MB17434BFA758F388A047F3997DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Spamd-Bar: +
+X-Spam-Level: *
 
-Hi,
+On the MSI Crosshair 17 HX D14VGKG (BIOS E17T2IMS.110, EC firmware
+17T2EMS1.110) the power button is routed through the Intel HID event
+filter (INTC1078, \_SB.HIDD). The DSDT forwards EC queries to it:
 
-On 26-Dec-26 14:04, Jasper Firth wrote:
-> Some Chuwi Hi8 tablets with model number CWI513 have a ChipOne ICN8505
-> touchscreen, ACPI _HID "CHPN0001" and _SUB "HAMP0001", and a BIOS
-> (American Megatrends 5.11, dated 05/21/2016) whose DMI sys_vendor and
-> product_name are both "Default string".
-> 
-> The touchscreen works after boot, because the UEFI has loaded its
-> firmware by then. Suspend puts the controller in hibernate mode and it
-> loses that firmware, so chipone_icn8505 has to upload it again on
-> resume. It asks for chipone/icn8505-HAMP0001.fw, which is not in
-> linux-firmware, and the touchscreen stays dead until the next reboot.
-> 
-> The firmware is embedded in the UEFI's I2cHid driver. It is
-> byte-for-byte the one already listed for the Chuwi Vi8 Plus, only the
-> name asked for differs. Add an entry for it, so that
-> firmware_request_platform() can find it.
-> 
-> Match on board_vendor, board_name and the BIOS date, as the existing
-> bytcr_rt5651 quirk for this tablet does.
-> 
-> Checked with efi=debug on such a unit: the firmware is in an EFI boot
-> services code region, 8-byte aligned, and its SHA-256 matches. With this
-> patch on 6.18.70, and no firmware file in /lib/firmware, the touchscreen
-> works again after suspend.
-> 
-> Signed-off-by: Jasper Firth <jasper.m.f@hotmail.com>
+  _QCE -> PWPR -> Notify (HIDD, 0xCE)   /* press */
+  _QCF -> PWRR -> Notify (HIDD, 0xCF)   /* release */
 
-Thanks, patch looks good to me:
+However, the EC never issues query 0xCE. Tracing ec.c with dynamic debug
+shows exactly one query per button press, always 0xCF, with SCI_EVT
+cleared after each query, so no press event is being lost. Since 0xCF
+is KE_IGNORE in the 5 button array keymap, short power button presses
+are never reported to userspace on this machine.
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Add a DMI quirk for platforms that only send the release event, and
+report a full KEY_POWER press and release when 0xCF arrives. Also treat
+0xCF as a wakeup event in wakeup mode on these platforms.
 
-Regards,
+Signed-off-by: Eton142 <eton@eton142.org>
+---
+Tested on the affected machine: a short power button press now triggers
+the configured action (tested with hibernate and sleep), and the power
+button wakes the system from s2idle with keyboard wakeup disabled.
 
-Hans
+ drivers/platform/x86/intel/hid.c | 38 +++++++++++++++++++++++++++++++-
+ 1 file changed, 37 insertions(+), 1 deletion(-)
 
-
-
-
-> ---
-> The problem was diagnosed with the help of an AI coding assistant, Claude
-> Opus 5.6, which also wrote the patch and drafted its changelog. I tested
-> the result on my tablet.
-> ---
->  drivers/platform/x86/touchscreen_dmi.c | 22 ++++++++++++++++++++++
->  1 file changed, 22 insertions(+)
-> 
-> diff --git a/drivers/platform/x86/touchscreen_dmi.c b/drivers/platform/x86/touchscreen_dmi.c
-> index 606bdbb4d..b15908b92 100644
-> --- a/drivers/platform/x86/touchscreen_dmi.c
-> +++ b/drivers/platform/x86/touchscreen_dmi.c
-> @@ -85,6 +85,18 @@ static const struct ts_dmi_data chuwi_hi8_air_data = {
->  	.properties	= chuwi_hi8_air_props,
->  };
->  
-> +static const struct ts_dmi_data chuwi_hi8_cwi513_data = {
-> +	.embedded_fw = {
-> +		.name	= "chipone/icn8505-HAMP0001.fw",
-> +		.prefix = { 0xb0, 0x07, 0x00, 0x00, 0xe4, 0x07, 0x00, 0x00 },
-> +		.length	= 35012,
-> +		.sha256	= { 0x93, 0xe5, 0x49, 0xe0, 0xb6, 0xa2, 0xb4, 0xb3,
-> +			    0x88, 0x96, 0x34, 0x97, 0x5e, 0xa8, 0x13, 0x78,
-> +			    0x72, 0x98, 0xb8, 0x29, 0xeb, 0x5c, 0xa7, 0xf1,
-> +			    0x25, 0x13, 0x43, 0xf4, 0x30, 0x7c, 0xfc, 0x7c },
-> +	},
-> +};
-> +
->  static const struct property_entry chuwi_hi8_pro_props[] = {
->  	PROPERTY_ENTRY_U32("touchscreen-min-x", 6),
->  	PROPERTY_ENTRY_U32("touchscreen-min-y", 3),
-> @@ -1180,6 +1192,16 @@ const struct dmi_system_id touchscreen_dmi_table[] = {
->  			DMI_MATCH(DMI_PRODUCT_NAME, "X1D3_C806N"),
->  		},
->  	},
-> +	{
-> +		/* Chuwi Hi8 (CWI513) with a BIOS using generic DMI strings */
-> +		.driver_data = (void *)&chuwi_hi8_cwi513_data,
-> +		.matches = {
-> +			DMI_MATCH(DMI_BOARD_VENDOR, "Hampoo"),
-> +			DMI_MATCH(DMI_BOARD_NAME, "Cherry Trail CR"),
-> +			/* Above matches are too generic, add bios-date match */
-> +			DMI_MATCH(DMI_BIOS_DATE, "05/21/2016"),
-> +		},
-> +	},
->  	{
->  		/* Chuwi Hi10 Air */
->  		.driver_data = (void *)&chuwi_hi10_air_data,
-> 
-> ---
-> base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
-> change-id: 20261226-hi8-touch-2029dd88587e
-> 
-> Best regards,
-> --  
-> Jasper Firth <jasper.m.f@hotmail.com>
-
+diff --git a/drivers/platform/x86/intel/hid.c b/drivers/platform/x86/intel/hid.c
+index 38f5ef0a90..ee33bf9bf3 100644
+--- a/drivers/platform/x86/intel/hid.c
++++ b/drivers/platform/x86/intel/hid.c
+@@ -258,12 +258,29 @@ static const struct dmi_system_id dmi_auto_add_switch[] = {
+ 	{} /* Array terminator */
+ };
+ 
++/*
++ * On some MSI laptops the EC only sends the power button release event (0xcf)
++ * and never the press event (0xce), so without this quirk short power button
++ * presses are never reported.
++ */
++static const struct dmi_system_id power_button_release_only_list[] = {
++	{
++		.ident = "MSI Crosshair 17 HX D14VGKG",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Crosshair 17 HX D14VGKG"),
++		},
++	},
++	{ }
++};
++
+ struct intel_hid_priv {
+ 	struct mutex mutex; /* Avoid notify_handler() racing with itself */
+ 	struct input_dev *input_dev;
+ 	struct input_dev *array;
+ 	struct input_dev *switches;
+ 	bool wakeup_mode;
++	bool power_button_release_only;
+ };
+ 
+ #define HID_EVENT_FILTER_UUID	"eeec56b3-4442-408f-a792-4edd4d758054"
+@@ -617,7 +634,8 @@ static void notify_handler(acpi_handle handle, u32 event, void *context)
+ 		 * send notifies with the power button event code to this
+ 		 * device object on power button actions while suspended.
+ 		 */
+-		if (event == 0xce)
++		if (event == 0xce ||
++		    (priv->power_button_release_only && event == 0xcf))
+ 			goto wakeup;
+ 
+ 		/*
+@@ -651,6 +669,22 @@ static void notify_handler(acpi_handle handle, u32 event, void *context)
+ 		return;
+ 	}
+ 
++	/*
++	 * Platforms that only send the release event: report a full power
++	 * button press and release when it arrives.
++	 */
++	if (priv->power_button_release_only && event == 0xcf) {
++		if (priv->array) {
++			sparse_keymap_report_event(priv->array, 0xce, 1, true);
++		} else {
++			input_report_key(priv->input_dev, KEY_POWER, 1);
++			input_sync(priv->input_dev);
++			input_report_key(priv->input_dev, KEY_POWER, 0);
++			input_sync(priv->input_dev);
++		}
++		return;
++	}
++
+ 	/*
+ 	 * Needed for suspend to work on some platforms that don't expose
+ 	 * the 5-button array, but still send notifies with power button
+@@ -752,6 +786,8 @@ static int intel_hid_probe(struct platform_device *device)
+ 		return -ENOMEM;
+ 	dev_set_drvdata(&device->dev, priv);
+ 
++	priv->power_button_release_only = dmi_check_system(power_button_release_only_list);
++
+ 	err = devm_mutex_init(&device->dev, &priv->mutex);
+ 	if (err)
+ 		return err;
+-- 
+2.98.0
