@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285484;
-	b=cEAPudqyChkckLLi41EFYnXQ4fWqVEGOyyKqjIJvRu68YpTpjfW6Sm6CRAaqjLu5echn
-	 2gM/DFMgZDwZkNfV+u3AcjbNniuGNbL0JqrQpxUhm9R2DyBPe2TgAZ8NwzCKorxWMpPj/
-	 W3objD7xqny1mndd6WEKwxAexTyam4TmbzLpdhR6bB72sEV0I6kXl2yrxYgysva9zNjlY
-	 cl/+xMkh4I7c9Q9awIroukKWZZ5GsX3dzYxMOCgA/TP1oaAJXMSHbg1BXq7m4vZ4sg7J7
-	 QjZRrxrUOjtgc6TkC08ZkvL5mvAYr/G+SU8g8MhaiVVXbTIReFo+CYq6JIQ+HPdXjGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285484;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=/sPXZSZ/XXJnFUJ6KPP0UXf2N6PkD7hYN+mdgeAFCRg=;
-	b=Tw53KxRriL9JT/7cV6hPkm/7+EcMfuMH7e64Qw3hvM89/7avpYKG8p1hblsQE/xFrYuh
-	 p6F68kUNCAF8qP3H5vLNPZmqGje/eToCr3ycuOwl0ugelvb1cqF41yg4AqDQpvLyY3dep
-	 fHPmr3tcutB8cTGCqVX2qF0gUTuisDUZYe26vgtVEYpaBo2//086Ci0rXZ1lXLAyb83BH
-	 xr/IRkZ+JKapFGpedNN2/Nt5R/sriePwpksJ7kG/TcG89ENfMyEVeGRjJ2PabZQSlDu/k
-	 xWOieGHUb/hw2tu15zoIfeOU17PF8rjL6gO+4FmW3ZjB3R/VBGmLLqzeABsxthDQs8g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDiXr2wG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.170
-Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798288346;
+	b=vgLO4KX3IxHHa4z52oNt3Drhhr2lUkMcwmN3Hl8J1GwEN2ScD8yYUOEtUaWZNDBu8dQ2
+	 V2KFQIRKTiUrMLmNqoYNSJB+UKYvOE0OeyTRufBj1vQhP6jZi/PtK5lVrPKCnU9sp5PYK
+	 gyt+omBgq8Q1NrqMEWiESPlKI3kQ+RJ8WBfdoae/k6RIrMyvp6IwTk+7XvTkylbmCbKvt
+	 BN1LC8X1zpM7i/Q+ltgzpbQqSLzn03JJhhExj3gKYCfuukmgTUD/oNJvaxbz+7TRymYK6
+	 sgqLB4kTKPXjHWTMqIlURWZfQrJi3cP1x59gwowxnzeddcqDa0SkY/3d3Fm3XnRAxiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798288346;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:X-Bugzilla-URL:
+	 Auto-Submitted:MIME-Version;
+	bh=nrGVQfIwXtAqj4P273jjYuMQeVcj8NTfbSPcIMYOHfE=;
+	b=DA33ZkIJsYIjBQg+th/zj0r0OAiZmODDV5uWhgiCUf7hvIql1BZemDJIGiEvKAEFCeY+
+	 PXaz1ZUCFtZmZ5gBHVwrjRXwg15KRfNvrz++KMFdYdx4zRW/ncx3b9Wcq65R02g+YwHa0
+	 VH8nLoBmMJ0DcsglILw9UmnAUjoqDRPBt4yEOND6ZAQSphHyq1WA4QLut8JJO8TjcGINM
+	 oJuWrIvWNCWts+hGSlrF4qS78mjRF445jYBXgmqsYBToZ2ovi4nFVvQtXWqPchPbBhMgE
+	 YEnQq7ANUkE6AZV8KNf4y9fhy1Iy53qYYG6UlCmKKeXCfEAk9L1oDmtWirc5RsbuClw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WD8WPCDz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50E0606A31A
-	for <platform-driver-x86@vger.kernel.org>; Sat, 26 Dec 2026 11:44:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A50E0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7AB4606A31A
+	for <platform-driver-x86@vger.kernel.org>; Sat, 26 Dec 2026 12:32:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDiXr2wG
-Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-58640fc199eso1559193b6e.0
-        for <platform-driver-x86@vger.kernel.org>; Sat, 26 Dec 2026 03:44:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798285482; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JXYXajGjoAp2MPCIdmqfaLU7sKZtsQLQBmp3YSj8weRQbGu2m8Se0l5EamSFHY+8UG
-         /yfFkrQDxTtJ17A7n7Nl02QAwAkIQIZdpiP+j7AivQxb1T5seFtiWB/WR34fujQ97+HZ
-         gmEmb3BU2mANTfckZGNVsc2zrbCnyTlwtyGl+xiguwF3uqQ0F4tK41JylebZ8sY5z+n9
-         gsUqIA5s/R20kg1IhGSYGUnI/AbYH9fjANGLLDam7qClhD/mzUPKXpMpkLYUS+158ldZ
-         a/eWt1Uq993eazi02BkUj5MexR7hqtT6LLRzsxGRTddam+7wsHNAlal08rRNjJ4wUqti
-         1DIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=/sPXZSZ/XXJnFUJ6KPP0UXf2N6PkD7hYN+mdgeAFCRg=;
-        fh=dESKRO3B9KwmH2g3sVkWB9V85kkb1H6+HY8x6N6oEKg=;
-        b=bqaDuKaaLS3/g/9OG4F4Zt1nPEs0WasGuCU9ED4Svy6YoAcs1xZakeoqb4PxWGRXBq
-         OpObcgY9ERp+i0UgINvDriT+eRj8lcbdq7Y5bf8U5k+ounHcaQKWreNxHl0JRKqDeXju
-         k1oD1loeUMwfzfZWiuP9ClDGphFvCHUggrx80jZi41NqAdMFZQoVT11GhlYHN5IRXywy
-         HS7pwyyYyWloH/CY7eiqWRyW/bHMzhhW/P+X+tEQmE8uEpP6M/IxYZnyDhNCzLSpzXDj
-         BRZ/MOGpzd1tkFybG+pncOAupFA+Gwecy+v4tyw+YmBNjo5RT61p4RpAeb5ltJ82Usth
-         i9WA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798285482; x=1798890282; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/sPXZSZ/XXJnFUJ6KPP0UXf2N6PkD7hYN+mdgeAFCRg=;
-        b=UDiXr2wGEq1ElqqEO++JJVEOgJGR/jK5OQU+H96MgdgxnsInXksjq3OpVAl/bHWP9r
-         SHfcKBCA/U4lMQAD5FPLl0kdll5ibvII+fIBgm1SfwIeIRjMlCJldFoCTskvMfUXp3ik
-         Ubd+rcXehKb6fZorubfBubBp24+LZ71nNGZQ1GrCmFKKFb+WPy7RYDEEkavqK0gpoZv1
-         M8sv0guKNHMmd87k1bu38Z/6hvQXfQehk3yWBYSFb3UdSmXFLK+p2WLpcNDY3/eFz2zZ
-         Y004q4lG/4bbVniQsPIOSbG1yDWivCP26id/PiIBS0NkRio9QMUvL5Uxhb0kR7FGqTns
-         zQiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798285482; x=1798890282;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/sPXZSZ/XXJnFUJ6KPP0UXf2N6PkD7hYN+mdgeAFCRg=;
-        b=2CtfJAv8EJP91L2y9wF8XznGFNq0JeN+XGsb1E6D8dzkSA+xIUx/nL4Ug9SC/0YFw4
-         aY93itOKyzY37jCKWvArskNQbgZzjOMm7Du53OCWCxvnTK5PXfTu9gG2A2mMbUdIz8jz
-         WgfOY48NH08J2mauvY7kYNYdw3VP98w71uC6L/+T8RogFo95iAvgxRpnMWz19StxU1eV
-         a3BK7RTPPU6fnFBMvK2Z8UnEx1qwZfmGLbRZwuTeUjLwORUvH3UOWiiJdUdBV8HXS5/Y
-         k1+LckUc1UP8dvhljW7esBExjFlbWjTGjWeyUrdM40cwiBpt9m1ANGmgy0xxZHrDC5kH
-         Szeg==
-X-Forwarded-Encrypted: i=1; AL+hErGgOF640ZM0WlyIQjDP7vuNRrMdFvkcc24I39fbVVgmUMnGAnsNXl8DWL8LV2YeypW5daslf7SozZgsFJkyzzHWhiPi@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrCqVm8a/4KmbaC/gMyt0jZiuCwxgjzFPVyANNYDoBJq2hdfX9
-	v8Nrl0dRegoxQ6WkdHwXt6LgFpFbnN2WjlEbyNWdnN1dqrCQqvKdFUUBRfif4P5bj0NZUMQv4kQ
-	C+p7Xy1fwELR7dgRC8OK992AcIJkVw746U66v
-X-Gm-Gg: AZFdTZdGgBNCijotn1+SW/mK2JBk7UUrjz53+lYUi2WPnR+fDUiDrtMvCtaptBS4yBL
-	7FCG1qc7w9XPp5Z9F45yChEGgo2a8TFppeFAJ49hO4yflqnBgzTdON3bmU/HU3yhU0sMmG9eX+g
-	kTTnUpQR/8wjuRCi3fwCyENLupmMW2X7mKbv4WuGgUFcatRwde8um7HalEZVyq7Bj92XYtpKHky
-	cuCur9vZT6LM4E6V3dVlMUw1OfzaqFQjfy8nzpoKbPdm5+KeG0mcvoIyF/e75nX2bK0zJtBe4EL
-	MWhSHVfBrgxX25fFXYte6wEYQN7Vp+K84PrMLe0CSkm7mLmGGe6ue1mEbynw7bJZKdelqVlTIu/
-	BWzz8ac5v1+7QDDbC39tAJjCoJEKqNDYMxp9WGbHtYnC8Ctr4n0CCu20y
-X-Received: by 2002:a05:6808:3c4d:b0:586:e203:66b8 with SMTP id
- 5614622812f47-5899d9d1d90mr11674586b6e.37.1798285482531; Sat, 26 Dec 2026
- 03:44:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WD8WPCDz
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 58D1A1F000DB
+	for <platform-driver-x86@vger.kernel.org>; Sat, 26 Dec 2026 12:32:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798288346;
+	bh=nrGVQfIwXtAqj4P273jjYuMQeVcj8NTfbSPcIMYOHfE=;
+	h=From:To:Subject:Date;
+	b=WD8WPCDzr5Om7H/8uamQp4Oa4VU6e29U2xctfRtpYP0wokcO1QdGfY+f5XYv6cUwz
+	 E5k4jKiGhmwLjCEwJ2C909d9cpHOVRphL2zJJb9g95U7KDPrsBvTilpLx5AuTOyWF8
+	 zCrAmXuXNjHO467fPSf7a7Sm+2RBV4sLQPRs2QSxDY+m1v2Kw/nT7fYKD2hBDhKiDx
+	 yh70OKi8vHipX8Eoo2NImeabeyhMH2SDl9pA+Whasx5HykXI4wz3sU+yqkr2AUCuTR
+	 i9RgTVUTQs6GikMVmRxQq4aZRKjYt6wxoC5zsfjBDbPNR7lkavNmtVZvg7u7VAiyeK
+	 qig5bBXWfLJqg==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id 5393A240069F; Sat, 26 Dec 2026 12:32:26 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: platform-driver-x86@vger.kernel.org
+Subject: [Bug 222485] New: [BUG] platform/x86: bitland-mifs-wmi: suspend
+ fails with -EIO (-5) on Redmi Book Pro 15 2022 (TIMI TM2113)
+Date: Sat, 26 Dec 2026 12:32:26 +0000
+X-Bugzilla-Reason: None
+X-Bugzilla-Type: new
+X-Bugzilla-Watch-Reason: AssignedTo drivers_platform_x86@kernel-bugs.osdl.org
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: Platform_x86
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: lukasz.kulisz@gmail.com
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: drivers_platform_x86@kernel-bugs.osdl.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: bug_id short_desc product version rep_platform
+ op_sys bug_status bug_severity priority component assigned_to reporter
+ cf_regression
+Message-ID: <bug-222485-215701@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -101,96 +83,130 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?SmVzw7pzIFJvZHLDrWd1ZXogR29uesOhbGV6LUN1YWRyb3M=?= <jesus.rguezglezcuadros@gmail.com>
-Date: Sat, 26 Dec 2026 12:44:31 +0100
-X-Gm-Features: Aa3M54rxFCry0mi_mEUtuIMHgD7PFjEuQmOMq-Ackl0RDDaKqN5HR9LGYyaHQUo
-Message-ID: <CALLhKK=PUxo4ByfM4f+C2HHdcP2qJLKZsiDPzjx0kRPSTjpGmg@mail.gmail.com>
-Subject: [REGRESSION] platform/x86: lg-laptop: KEY_UNKNOWN on Caps Lock LED
- changes since native ACPI events
-To: W_Armin@gmx.de, matan@svgalib.org
-Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
-	platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222485
 
-Since Linux 7.3, lg-laptop reports KEY_UNKNOWN each time the Caps Lock LED
-changes on LG gram laptops, which makes the LED flicker and end up off.
+            Bug ID: 222485
+           Summary: [BUG] platform/x86: bitland-mifs-wmi: suspend fails
+                    with -EIO (-5) on Redmi Book Pro 15 2022 (TIMI TM2113)
+           Product: Drivers
+           Version: 2.5
+          Hardware: IA-64
+                OS: Linux
+            Status: NEW
+          Severity: normal
+          Priority: P3
+         Component: Platform_x86
+          Assignee: drivers_platform_x86@kernel-bugs.osdl.org
+          Reporter: lukasz.kulisz@gmail.com
+        Regression: No
 
-The firmware sends an event when the keyboard lock LEDs change. The driver
-has no keymap entry for it, so userspace gets a stray KEY_UNKNOWN press
-from "LG WMI hotkeys". On Hyprland this starts a loop: the compositor
-switches to that "keyboard", whose Caps Lock is off, and clears the LED
-again. Caps Lock stays active, but the LED says it is off. On another LG
-gram the same events also break Korean input while Caps Lock is on [1].
+Hi,
 
-This looks like the same root cause as the Super key problem fixed by
-9e60bf3fb734 ("platform/x86: lg-laptop: Fix input of super key"). That fix
-does not cover these scancodes, and mainline as of a79543c10b20 has no
-entry for them.
+After upgrading from Linux 7.3.9 to 7.4.0 (CachyOS 7.4.0-3-cachyos),
+system suspend (s2idle) completely fails on my Redmi Book Pro 15 2022
+(TIMI TM2113) because bitland_mifs_wmi_suspend() returns -5 (-EIO).
 
-Hardware: LG gram 14Z90P-G.AA89B (2021), BIOS T2ZF0360, x86_64
-Distribution: Omarchy (Arch Linux based)
-Kernel: 7.3.10-6-omarchy, gcc 16.2.1
-Driver: also reproduced with lg-laptop.c from mainline a79543c10b20,
-built as a module for that kernel
+Because KDE PowerDevil retries suspend every ~11 seconds while the lid
+is closed, this puts the laptop into an infinite suspend/abort loop and
+heavily drains the battery.
 
-How to reproduce:
+Hardware & System Info
 
-1. Run evtest on the "LG WMI hotkeys" device.
-2. Press Caps Lock twice.
+Kernel: Linux 7.4.0-3-cachyos (x86_64) =E2=80=94 regression compared to 7.3=
+.9
+  (where bitland-mifs-wmi was not present / not bound)
+CPU: AMD Ryzen 7 6800H with Radeon Graphics
 
-Result with the mainline driver (only the scancode and key press lines,
-Num Lock was on):
+DMI:
+  sys_vendor:      TIMI
+  product_name:    Redmi Book Pro 15 2022
+  product_family:  Mi Laptop
+  product_sku:     TM2113-39463
+  board_vendor:    TIMI
+  board_name:      TM2113
+  board_version:   V24H2
+  bios_vendor:     TIMI
+  bios_version:    RMARB5B0P1010
+  bios_date:       06/28/2023
+  bios_release:    1.16
 
-Caps Lock on:
-type 4 (EV_MSC), code 4 (MSC_SCAN), value d000006
-type 1 (EV_KEY), code 240 (KEY_UNKNOWN), value 1
+# WMI Devices Present
 
-Caps Lock off:
-type 4 (EV_MSC), code 4 (MSC_SCAN), value d000002
-type 1 (EV_KEY), code 240 (KEY_UNKNOWN), value 1
+  05901221-D566-11D1-B2F0-00A0C9062910-5  drv=3Dwmi-bmof     oid=3DAB  coun=
+t=3D1
+  05901221-D566-11D1-B2F0-00A0C9062910-7  drv=3Dwmi-bmof     oid=3DBA  coun=
+t=3D1
+  1DCEAF0A-4D63-44BB-BD0C-0D6281BFDDC5-2  drv=3Dnone         notify=3D22 co=
+unt=3D1
+  3F9E3C26-B077-4F86-91F5-37FF64D8C7ED-3  drv=3Dnone         notify=3D23 co=
+unt=3D1
+  46C93E13-EE9B-4262-8488-563BCA757FEF-0  drv=3Dredmi-wmi    notify=3D20 co=
+unt=3D1
+  ABBC0F6A-8EA1-11D1-00A0-C90629100000-6  drv=3Dnone         oid=3DAA  coun=
+t=3D1
+  B60BFB48-3E5B-49E4-A0E9-8CFFE1B3434B-4  drv=3Dbitland-mifs-wmi oid=3DAA c=
+ount=3D1
+  FA78E245-2C0F-4CA1-91CF-15F34E474850-1  drv=3Dnone         notify=3D21 co=
+unt=3D1
 
-Expected: no key event, because no hotkey was pressed.
+(Note: 46C93E13-EE9B-4262-8488-563BCA757FEF-0 is bound by redmi-wmi;
+bitland-mifs-wmi binds to B60BFB48-3E5B-49E4-A0E9-8CFFE1B3434B-4.)
 
-The owner of an LG gram 14ZD90R (BIOS R0ZH0330) sees the same two
-scancodes. According to the ACPI tables of that machine, the event is
-0xd000000 plus a 3-bit LED state, so 0xd000000 to 0xd000007 are possible
-[1]. Only 0xd000002 and 0xd000006 have been seen so far.
+Symptoms & Kernel Logs
 
-Why I think it is a regression: up to 7.2, wmi_notify() reported an event
-only if the keymap had a KE_KEY entry for it, so unknown codes were
-dropped. Since ad873d634095 ("platform/x86: lg-laptop: Add support for
-native ACPI events") the driver calls sparse_keymap_report_event(), which
-sends KEY_UNKNOWN for unknown codes. This comes from reading the code. I
-have not bisected it or tested 7.2 on this machine.
+1. Reading the registered platform_profile fails with -EIO:
 
-Possible fix: ignore the eight codes in wmi_keymap, like the Super key
-codes:
+   $ cat /sys/class/platform-profile/platform-profile-0/name
+   bitland-mifs-wmi
+   $ cat /sys/class/platform-profile/platform-profile-0/profile
+   cat: /sys/class/platform-profile/platform-profile-0/profile: Input/output
+error
 
-/* Lock LEDs changed, low 3 bits are the new LED state */
-{ KE_IGNORE, 0xd000000, { KEY_UNKNOWN }},
-... same for 0xd000001 to 0xd000007
+   Kernel logs:
+   platform_profile: Failed to get profile for handler bitland-mifs-wmi
 
-I tested this on top of the same mainline driver: Caps Lock no longer
-produces any event on "LG WMI hotkeys", and the touchpad toggle key still
-sends KEY_F21.
+2. Keyboard backlight LED calls also fail with -5 (-EIO):
 
-Limits of this report: only the driver was from mainline. The kernel is a
-distribution kernel, not a vanilla one, and it was tainted by the
-VirtualBox modules.
+   leds bitland-mifs-wmi::kbd_backlight: Setting an LED's brightness failed
+(-5)
 
-I can test patches on this laptop and send dmesg or the kernel config if
-they help.
+3. Every suspend attempt immediately aborts in bitland_mifs_wmi_suspend():
 
-I used an AI assistant (Claude Opus 5.6 in Claude Code) to analyse the
-driver, prepare the possible fix and write this report. I recorded the
-evtest output myself with real key presses.
+   PM: suspend entry (s2idle)
+   Filesystems sync: 0.005 seconds
+   Freezing user space processes
+   Freezing user space processes completed (elapsed 0.003 seconds)
+   OOM killer disabled.
+   Freezing remaining freezable tasks
+   Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+   printk: Suspending console(s) (use no_console_suspend to debug)
+   leds bitland-mifs-wmi::kbd_backlight: Setting an LED's brightness failed
+(-5)
+   bitland-mifs-wmi B60BFB48-3E5B-49E4-A0E9-8CFFE1B3434B-4: PM:
+dpm_run_callback(): bitland_mifs_wmi_suspend [bitland_mifs_wmi] returns -5
+   bitland-mifs-wmi B60BFB48-3E5B-49E4-A0E9-8CFFE1B3434B-4: PM: failed to
+suspend: error -5
+   PM: Some devices failed to suspend, or early wake event detected
+   leds bitland-mifs-wmi::kbd_backlight: Setting an LED's brightness failed
+(-5)
+   PM: suspend exit
 
-[1] https://www.google.com/url?q=https://github.com/omacom/omarchy/issues/22824&source=gmail&ust=1798371771759000&sa=E
+   systemd-sleep: Failed to put system to sleep. System resumed again:
+Input/output error
 
-#regzbot introduced: ad873d634095
+Workaround Verification
 
-Thanks,
-Jesus Rodriguez (GitHub: 5d0tal1gat0r)
+Unloading the module (`modprobe -r bitland_mifs_wmi`) immediately fixes
+suspend =E2=80=94 s2idle enters and resumes cleanly (verified with a 6-minu=
+te
+suspend/resume cycle with no PM errors).
+
+I am happy to provide an acpidump / BMOF dump or test patches if helpful.
+
+Best regards,
+=C5=81ukasz Kulisz
+
+--=20
+You are receiving this mail because:
+You are watching the assignee of the bug.=
