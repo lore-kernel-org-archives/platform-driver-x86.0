@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.239.196.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798402202;
-	b=vfDNGsjuGt3PrZLCBCW7KkfERn70XCROgRHma6DPzouIYRi8ypvudyuiYwamkFzfKjvw
-	 3//ZIvgppu1yUaa+eyhAKmKSacgRv2+hWYC7cI7+GCASv+GBDqtJoXuy0wd3ckvB9taGd
-	 JgwWcTGRKUZq601RmHomDoPfdhIOUQMps2PhGq3ENSOGlHd8Clc55C9P1yJFeTvK/cwMX
-	 Jdiwsyn0V+S2tsohni+CGe+ZGCV2KND4QLB6dvXYd2QHXcqRETObZwpcCxEpWhQuTQcl+
-	 QSuTR52Wye/hC1S4p7aM5S2ErZxla7xk9CCYCibtGrHjBTKO0ZaS7MWJp2PJhjvEqQA==
+	t=1798403177;
+	b=2lbm0KmN3a/OPlT9LH0l08AwTOSIDVORFhzIrAoHRmJgTZSMVA/6KwUnMtop7U/gXi9y
+	 Ux4J6eTghHwcgKCFepbRU2nAlDlO2DJHsV0LE7BCt5TwS+H7Nn6cQWkn5fOnR8ZHPK3Zw
+	 yvpQbsZ0tU3y6aFN/3f/TNbnijPxVGmIzOGq5J12NVRYV8M4vfYROm2NmCX+nGisFxyVr
+	 8kYBuSy2S5hqlU9V6erRLv0AhNv0dwx5jkuwaaFHJMCdEd04xMzrKxDsJMCV1P5XhEB2T
+	 L7jdSXOVXKsjjljVdgOVWkU61tO1/O9Hsq3PktcA0QmkYEZ0Yl8iFxBp7qshqUck9LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798402202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798403177;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:From:Subject:To:Cc:References:Content-Language:
 	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
 	 X-Spam-Score:X-Spam-Report;
-	bh=KuzmUgF6Woz+OHIU5uwsJQjk0duxPXIEfxA2f6wO89c=;
-	b=0Co9qaIV2H83nkt6LMHpcDv/ACLq5D+vvyMA04RhbeNJRJfq70obYNwGfn69YytWGPOf
-	 UVrCS/oE14dp5LxaGXdXZmaRKeARXpbT7/PuOU2iOq73GDemLaCaEKfuDIcf+hR8jPg+U
-	 9bnk/319k6IHpzzqKmUHcj+7FfH4EKX3P1lOc00wGiLjfsWOSeEXmCmire0fh0C5MdRy/
-	 SjKCDuOuNVpeKu9Wp9qw80F3nILnmHgdJ6hySGcycL10TYiJ/bqTNlCXQr9FrEAVLNQgw
-	 Dq3gequJ5/LGiRo8c4GOZrtJW8cDfElx57l2c6TVlGj446Rsmx45FeJaCkAZ8yxL1LQ==
+	bh=KK7Iq/lfvQUC/+vJmV8usPRGUATFh5vWxskRdVm4rn4=;
+	b=ZKtF+WJueEYUpKluciq992MDmlEEVIanwr8yuNvQKE97l5oWt1+//7W2z+Xm3eSdIG7H
+	 q8101PygKHz0NWu80J4ZhyX3UMWNRRsjo5be55f+PZi96Z2kzFIkqufYCX+ZonylPtcAb
+	 rOrzSExlxSXDtI2qqQcPZukO54x2jdNnwtZpqAnDjAjnRWV3mY2MFzgmcN9FN/DfWaIhC
+	 7CGmLhaIv16eB6Ig9BHzKxGV/nsf+YYQURK98uMDM30P7BfE/e6nTAu4VqDlAsw5hK+XQ
+	 llTtric9onCaodIiQcNoxfFolLkf/C4wiMmREci5IenfuBx3gdF1bv6Ui/ahMnKv80A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=how.dk;
 	spf=pass smtp.mailfrom=how.dk;
-	dkim=pass header.d=how.dk header.i=@how.dk header.a=rsa-sha256 header.s=s2026 header.b=Jo6CKz8H;
+	dkim=pass header.d=how.dk header.i=@how.dk header.a=rsa-sha256 header.s=s2026 header.b="yW/3SLuc";
 	arc=none smtp.remote-ip=89.239.196.34
 Received: from mail1.how.dk (mail1.how.dk [89.239.196.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 902A4606A339;
-	Sun, 27 Dec 2026 20:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 902A4606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C3E606A31A;
+	Sun, 27 Dec 2026 20:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55C3E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=how.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=how.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=how.dk header.i=@how.dk header.a=rsa-sha256 header.s=s2026 header.b=Jo6CKz8H
+	dkim=pass (2048-bit key) header.d=how.dk header.i=@how.dk header.a=rsa-sha256 header.s=s2026 header.b=yW/3SLuc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=how.dk;
 	s=s2026; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:
 	To:Subject:From:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=KuzmUgF6Woz+OHIU5uwsJQjk0duxPXIEfxA2f6wO89c=; b=Jo6CKz8HqVpFAv5TdXk9b4AhSd
-	bWu9q5ITvCW5q1cRjQ4jyJfcf5uq7PTuPCsjCLSk/M57ROVRAO0pT7IvI85udci1DRXu3/YsAH4Hy
-	arBCfSi9JcBl1BWZWOCPQ4dLQupy9acXBLOsE98NV7QkSFKBwWzvA0npMpQSf3gtzumC+QMNYS9C1
-	16iUR2MinENrckUeIR7tkF3Yb6QGlfor9gkBifdD2n5RgFQTaMICYGS+TYu4KVaYeooExVZ3BdjG1
-	s04KZz2qBh6sPY9LxVFJ1RAS/TqGzgJFw93MItgnXoBHxVOP+xW4Kk+PUYOSaSW4mC7jqTYpGUksS
-	RkLYWK6Q==;
+	bh=KK7Iq/lfvQUC/+vJmV8usPRGUATFh5vWxskRdVm4rn4=; b=yW/3SLuc+qviSt9u/nxtqg39kb
+	V5niP96xaDICSurcYclByJi6Y9ykdMplE4h49S7nMpWzJvXgv/gwX3QLCYXLnApJqlkpGIcBR87JQ
+	hFoLGpxYBuRu9uCe1c+nNam5/+iGqbYKOvprm3BxvmP8zkbT+acdm/GzIWxuLU3waZh3fAOtYaATI
+	oLbYyoPJiCPWPp/t2nYlMFE/nMIVsn69XIbsQHk2DBTZrMjwdQ+PDv6+gKYR2ZNPn5hfgTThbf6k6
+	hoYeP0ZUE5NYTxcgqKA5vcg1XqjdfwOyshdKaHrZB10cK+qPZ9TUdg7Q2XM2781a2oU0daneKdb5T
+	nwkUUM6g==;
 Received: from 89.239.196.35.static.fibianet.dk ([89.239.196.35] helo=[192.168.20.10])
 	by mail1.how.dk with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
 	(Exim 4.98.2)
 	(envelope-from <linux@how.dk>)
-	id 1xhuYo-00000000NlK-0vSH;
-	Sun, 27 Dec 2026 21:09:42 +0100
-Message-ID: <3c9351c7-e1e7-499b-a668-fd3132090d02@how.dk>
-Date: Sun, 27 Dec 2026 21:09:45 +0100
+	id 1xhuod-00000000O6L-2d53;
+	Sun, 27 Dec 2026 21:26:03 +0100
+Message-ID: <dc86505d-0ee5-47ae-bb73-e9bd9e73dc88@how.dk>
+Date: Sun, 27 Dec 2026 21:26:07 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -112,9 +112,9 @@ X-Spam-Report: Spam detection software, running on the system "mail1.how.dk",
 Hi Rong,
 
 On Sun, 27 Dec 2026 23:37:56 +0800, Rong Zhang wrote:
- > Given the mid-air collisions, it's hard for the maintainers to track too
- > many correlated series. I'd suggest you wait until the mentioned series
- > enter Ilpo's tree and rebase your series then.
+> Given the mid-air collisions, it's hard for the maintainers to track too
+> many correlated series. I'd suggest you wait until the mentioned series
+> enter Ilpo's tree and rebase your series then.
 
 Thanks for the pointers and the quick review!
 
