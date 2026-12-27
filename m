@@ -1,97 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798338121;
-	b=pijhg+04vfPs1iPk99xwXb6/ylgGkE7lxAokCMCyKHc5qfI4h+OjojG6P1VbmI1YVE4f
-	 /jK5g0OLJA2iYLA/W1ezpIKmNF1cf9CjA9KcuFqWJW9KxZMpdt1/wh+o6W6vx8SqBOm7w
-	 un2kHK/PuYVNezj/2qz5wt94DYz6t23ED4sMOc6Zk/lv/1t2DbamQqgSy1GTSE7bAVQVq
-	 QE4BSnL5r132z/ZGUi+oBgzFQxMdioYW1hdWBoSKM80+ckJSvnl/poNA14H75I/Bzo+wd
-	 wG35HT5yb2bJTDg0mmk4nAG/mZVKP22jtnNpk7gaksPG3Twaqsq2WXbmB6/9ekbF6oA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798338121;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=ee3efiFFKTiAbA8iXagbh0W5ANN7H1zma9RxpYjHTLo=;
-	b=sANz0msMHjGjnJTtvYppUb3VQd9G7j15Nkgap6Vl1xxxwqHZuAULPwTxh17UPGKS2L1z
-	 daEDiD0AQO3fTHrU4VkJ1iEnMsX1LnHMkWDqbmIXW+/t4SztCM4sbTbsIgyP3z/ugNFnY
-	 bAaiXxW7Enkh+tIqFQi2SyYuUv1U4WwPHGKoLVBYz9IhB+K4Fh8tH4IOFKGtRTDl8fje+
-	 abW4b9KAlQY8FxfkUFg5eECODa/JggeYMeK80R/VKk/mqtHktUR3OIN/iratghjdcy4kJ
-	 yC6TKm8q3VaTJXnx+Ajwz/pW7kM24lHbXlgOB5gdLV7ppYUrmZlS1h3P7Zm4VTvK6jA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798367352;
+	b=0uCHZjtWREdu0NBWz8cDjufRvdyzakY5u4q40FL0ZM9XSlClnJYKjHGcnKNObplBJ1jq
+	 cz6Be4/V1qrDwdFhQf4JmEQqdV3OAywwOAPa+wy8UMWC2UikMbfKm8LG76UJceM382AHx
+	 Zirb/AjvjWvJt7rcUz25q4nkK1hLnWuExU3brG3qkOxLmHGMfd7RWeBdCDvhdZCio5rVn
+	 0GzRfApHCCSD1y60XZO5Vz9PgCw8jXFuUGjZMIktT8AX8+WDcgComE2+fksSeXVNSG6NS
+	 DoWZ4rc81kjdOi75Qf4d5V+Rk5bMguXo2aSDRAt3/10Yt6pFzenNchFtNxatgAuBDSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798367352;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=pYGJtk++f68sAYO5GA6XP0lNA6+mQ5ncX4pJ3UeD1N8=;
+	b=W2KY4QwgG7tFlzmT/ML9ocrKicDQSDuxEEUp+OJyav07BjOVlPzm5OeB0aBi0pUrm74e
+	 3O2Tj+OutcME0RrcxcCl13n7kS8kVBS+D1CjrjmGwjMFwjgXE+lAYvbumPOUWcPCg6bKh
+	 xUNqtPKCEspumuionksBldPvQZJguwKIIVvnkKmhRV/6qDiEARzpIXUnwbKHVwbUh2T/h
+	 mgeALsE2heEMFphu6Qm1Vs0JER5nMF4eQi73MrBOrgwB/F3+74Y3I2CqSL3i7DezgK3KR
+	 n8qudU3pE9U3UREXw6oUxTWJ53qCCwrwYBxrHDIY9NhNjd5J9sLvqu9D1wdmLSxtoZg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=joshuagrisham.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="sjRFNx/c";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C46606A31A
-	for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 02:22:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69C46606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDDD606A31A
+	for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 10:29:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBDDD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshuagrisham.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sjRFNx/c
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38d03109f4cso3774858eec.0
-        for <platform-driver-x86@vger.kernel.org>; Sat, 26 Dec 2026 18:22:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798338120; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Os9w2GkI9k2CXRhvCeWMrjicuVtXs0gQfPyBj6xMDmLAKg7+CqD0ZXLSh1mFl8YCAC
-         NWVMaiuX9Aw4pfRz87MsbeCmJCMZ6VaTZTRhbKNz7sotX9oC9RXtFQ1g1j1zd7r8uZXE
-         jagKMj48PFWbqfdh34JmwKJO/RP0uh6bjwd9QnQtA78iWHS/8cMjJ1giDumo1IUVXHZc
-         +Z34TGyk2V5ZCD2eD00eBJu1IxEQxGlIiphrlhyLdlmT+zm+EOy5Qfuk40fzyCUcy1e5
-         8Y1GlEAlsUEYjwp6QJ/8wHLboSSgcdoLkIhaege0k7aeMeuASBON6ulnGpWhkAo1y5BD
-         vk1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=ee3efiFFKTiAbA8iXagbh0W5ANN7H1zma9RxpYjHTLo=;
-        fh=+8/DZkTEBS63oIvnIquvcB1r/23r4X+hCU1qZALOeuk=;
-        b=jMg97d6fEBbZUS4RQ1Y2XDw8IkiyrCAFpsrRnVGnFF0zRKrkkiV6WtVP+dpP1SlpU6
-         uOt38xfqD3uK9djk9BMkKPpPohNb2fe3pA1gRxpMgLlHe3TIx32vDurBLBBY8Z8c/4JB
-         8pjy505r4MJQIe3ocCIvPQhAcgrQaN45imydcYBFWLt/szgEpJ8SR4a42ZOAjyoj3gJV
-         E07W40Unky42CHG+eW30tgeWq2x+czaivrb/nFVSdJHSzONR1kIFt2x3mq09i+LaW4oo
-         RwDKuGRLI85f4CH/v9lbjnmZZ9SNKgS3bm5h7frPx2+mqZfLBnrzkNEMATX3Yhp/+jvr
-         5mSA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798338120; x=1798942920; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ee3efiFFKTiAbA8iXagbh0W5ANN7H1zma9RxpYjHTLo=;
-        b=sjRFNx/c/a6faYeJ4bOI7r0LIXWDzYTMWgx1pzXe7A8qBej9T6uoFZRqbxD52SXVUj
-         kjHZTGtQRecnpOrj64YxrSp5E44dPti7GASHw6JpkA5/LExe7zEvjw3xyk7RwO7YnQ9t
-         Jc9OTQGsTyDg09VeUk5RW2cmODJFJqGneeeUNuo24O4hMg7Ne+A84KfxinWxLhC0NAHH
-         IvAToPmR3dRAB62XwHNqZVbwok63ExG6CGXCjy0H5bS1S0kaaDEO6YaBmSXUYtu0cqSi
-         /0C1r1uUDaeMwOVK24M+DlJze06NGoyaPz7CvP6K50qLvhIXuWygpnYB/IF3YtqSq6TG
-         x1WA==
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-9264e17585dso39002966d6.2
+        for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 02:29:11 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798338120; x=1798942920;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ee3efiFFKTiAbA8iXagbh0W5ANN7H1zma9RxpYjHTLo=;
-        b=GuD3Mn26aUR+c1aP81bDODq5jknTbSSrpoeA5WVCslAUfBaIq8GLj//w65QidAgOyx
-         xGvNyWRHxMagDf4NKckRLFY5sLvMtZDJds+DQfan7vdGsKiag12bL76XoYhWSXTUoawx
-         w0zLKFS3RgoZ5JKeO6zJRFOfGq7t1Hkm3izCUqjV4LZAuKHBnoBCU+EjLqNIlYNSVqga
-         LoHPi73lJNkdqgRcXlCznF7VZkd8RTuRclCdXWNLlLN8KWSmSSiI5AWEfqfF1Es9tN5a
-         9fQZtDGqRSlf3/4Xjckvb26qbmAo9Awi7WXgnvltK1xZgZMd2sK1u2L40rd8b4S5Pgt0
-         mIZA==
-X-Gm-Message-State: AB4q+uE43Vt8Bavk1Yi2oBOFcXW0X6Rv0Xel5Ccma2fhdEpJqhfrYh4p
-	+dzI/TfNYrljBW5BJqU4wVAYEiotZX0kD4qiGbDS85PwVXhTxROfW5PStXmO7/5y3kixblIZP4c
-	Cw9p58dHNN0R16T0bMmZcGuTk+GKwtOrv4hltFu0=
-X-Gm-Gg: AZFdTZdkMK9e7YRjhQmkC7qLXVnaXSztsVzboUOUTKKLOVsG7fdHfLh+/PkFgqrTz3C
-	ztFAzX5pyS4nrdrgTbgevl/qfJQQqRO+d22Exte76SHkIuCEUX6Z+WpAVHnRu4sP32OYdQZnC3Q
-	fuoibGHLXKA7ulB9hlEhzyH6OoXF+aXXMPVK6IZ3gV8FinpDAbP+3CV8BJEJL+N50ZibHJR0QO3
-	OAzBAwwHFnKXTNQa4N6nLgg6EluHaiCT+5p0adZ9jiirEsOaZMX3jRF+zJlzxSpIkfcp/R7x+PA
-	N32YVaV1oTPgCqVYWiNWn9PpaYSFgITKVcfUJkgs9q+4hniHTMGo7qVADD/9uzzpNKAg5sgOFO9
-	i0Ftwf8pczMy2co4gonIfy9o+jWPtZyzug5u0pmiidCZVwHNYVzZFloFjE4ke3GJbs4lW8FUgRV
-	X/g4Yj3IxMS9oxZH6fidRLuL54/LyFb4EM31/FQ3eAockl5WfQALay2vKoLLosNIIHnQU8o4HM/
-	4PGfy6soyiKH/84BOLXn3dzZzBTLqYTOlI7ufCKZFYVHspfry+YZRGEzA==
-X-Received: by 2002:a05:7023:e47:20b0:1bb:4ee3:95cb with SMTP id
- a92af1059eb24-1c9b731ba07mr16020901c88.12.1798338120262; Sat, 26 Dec 2026
- 18:22:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798367351; x=1798972151;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pYGJtk++f68sAYO5GA6XP0lNA6+mQ5ncX4pJ3UeD1N8=;
+        b=PH/HgfngTQRNyMg8YCs74wHTodRPaljH6V10CkxuScJ/GJkte8odjCLwtAVGakFDpP
+         h+t7mRL5RbhYmCKSCAZIOluaiVAJJdaNEJv7D0Msd8VrsGCvI9sldYqearxxb9ZdJ6Sy
+         v/+QLydBq+2+QlbaAE3t5Fwuvp5W7WmOOA7gNUMrfu3uUiA3mlDurONhZEuV+2f8Xz4v
+         Mig0weHRO3nxR2sgyODRaKArrsxh69Yu8O3lk+UzvvRWijBP9hB1H4ZQqRMhDPjkCYuZ
+         TTOUyl4a6WTd+E5lR0kbelf75Uu14eb3Sjif3dxWJ02fO1A1aka1xq4BUYbN7GW/PSTX
+         g9fA==
+X-Forwarded-Encrypted: i=1; AL+hErHzY5/HO9gwvwq5AXyK8Y+wJmyGwFY7AUh6E5ZV5yYfULUu5dz25QSddg42w1llGyqW7h1MGzF8pUxai+sPiJFaQ7c7@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGWpTT43vtca+n3lbXrubt1JOuVOb0oIy1X2CyoV87aMCasJLv
+	Gs3liOpCZjwVuHrfOthdRCIxHE2Istm7seX1LatK68N178tvtPgsv/yeAxTNw9V2VpA=
+X-Gm-Gg: AZFdTZfxXXSB3uBGABO8vkzJWhEdqO2Wn01gNfpFhD9odk3g9qgxy7fCxUdPD8ifZhN
+	36FzXF5DuLSzrT3KtcKlqetDm7ZwZi05h1ulRfHF6JwKHIP1vmtChoBPVrOw4D3XNKkmOx6yELS
+	JdXKoE/evRdQRF4WILui3kmDeOThicDfTRSEX6N+GY/q00V7QUtzqTxErkRvZjEJVD2zu4mRww+
+	6sBoeRzgHBnZmBuA4lZrcri56wDTj+qGSpiJsC8PihLkeaOFzwSV7Dkgv8+NcX5WeL9EaT7uD2q
+	iE5yxqIJNbM8i/9yM4nGHViz++Gn2FIxOfGVXQIEKEam+li3lshoD/GO4ar6r4/pT3gQrh/nCnh
+	m6hv0WF8s5AXlJnyZbWoAbC6y3vH7WQ73JmkyX015gCAko/waXBE1xNbUq0OJ+9ZrHwF/tkVmbp
+	en+76mKXTzQTfoySKMISvqiGmP+P+GGeEhjpn/xEvSnuVGGyjoEMvIKR+DABaG5JaHU81D+B5QN
+	xBCBZVc4ZIiz+zdla1lrw/xWYlP30/yWfIpRfEwUKMAtSK8VhmRHc9rU2mheC8WY3s6EPk5BJn1
+	/CagPZk92RxvOQ6KzNAS/TShG01vOKu2KcrUn6qTmQfN6i973MW8hWrUbrBwF0QhuE7Qqdpp+Hy
+	AVO+fUda0xIJXAqruE5D8wfsqlH7XZ3gw4FQiCAK4
+X-Received: by 2002:ad4:5d61:0:b0:924:987e:fd70 with SMTP id 6a1803df08f44-9249fe623f8mr304718856d6.39.1798367350962;
+        Sun, 27 Dec 2026 02:29:10 -0800 (PST)
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com. [209.85.160.170])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef23208sm208109066d6.24.2026.12.27.02.29.10
+        for <platform-driver-x86@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Dec 2026 02:29:10 -0800 (PST)
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-56077e737d8so51000781cf.3
+        for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 02:29:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFis4jNL6X2GVkfyV0fDsBbvHY1f+7z0Ju0s+TA8/P96SAQ5Mu8aWpS54rgE3jxJEUEPCxfNw9MUt7kqE2QB7SNg6ZX@vger.kernel.org
+X-Received: by 2002:a05:622a:1922:b0:560:75eb:2ef2 with SMTP id
+ d75a77b69052e-5608f488dffmr275518321cf.73.1798367350118; Sun, 27 Dec 2026
+ 02:29:10 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -101,36 +81,127 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?Q?Bruno_Nicol=C3=A1s_Villoria?= <b.n.v.m.94@gmail.com>
-Date: Sat, 26 Dec 2026 23:17:34 -0300
-X-Gm-Features: Aa3M54odcWIVxHDP1GlAMhoQ9z0dNzmWjvLgwc4rFk1P-38FlTlZPgcIkxf4eUg
-Message-ID: <CAEGd9T7TU3jMmf8qgQ46xEtSwcNK=a8ZAyrS2DVjAEfhjc8SUQ@mail.gmail.com>
-Subject: latform/x86: hp-wmi: Victus 15-fb2xxx (board 8D07) missing
- platform_profile and post-s2idle GPU power drop
-To: platform-driver-x86@vger.kernel.org
-Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com
+References: <12b6193a-c0a8-40f7-a7f3-b6f5fea9a8e9@jcenatus.net>
+In-Reply-To: <12b6193a-c0a8-40f7-a7f3-b6f5fea9a8e9@jcenatus.net>
+From: Joshua Grisham <josh@joshuagrisham.com>
+Date: Sun, 27 Dec 2026 11:28:58 +0100
+X-Gmail-Original-Message-ID: <CAMF+KeaCT5wKPQ=dQebioa661snWLe-QipLRvWm7JNhEKNNmfw@mail.gmail.com>
+X-Gm-Features: Aa3M54rAXM6gWqXZCLjcOIxcyQnOG9JvFM2UMKR2jD9yZq1aaA_xgBa1M2tZSHM
+Message-ID: <CAMF+KeaCT5wKPQ=dQebioa661snWLe-QipLRvWm7JNhEKNNmfw@mail.gmail.com>
+Subject: Re: [BUG] thermal: intel: SoC Power Slider masks OEM quiet platform
+ profile on Panther Lake
+To: Jean-Luc Cenatus <contact@jcenatus.net>
+Cc: rafael@kernel.org, daniel.lezcano@kernel.org, linux-pm@vger.kernel.org, 
+	rui.zhang@intel.com, lukasz.luba@arm.com, josh@joshuagrisham.com, 
+	hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
+	platform-driver-x86@vger.kernel.org, rafael.j.wysocki@intel.com
 Content-Type: text/plain; charset="UTF-8"
 
-Hi maintainers, I am reporting a missing board entry in
-drivers/platform/x86/hp/hp-wmi.c for the Victus by HP Gaming Laptop
-15-fb2xxx (DMI board_name 8D07). System details: - Distribution:
-Debian Trixie - Kernel: 7.3.4+deb13-amd64 - sys_vendor: HP -
-product_name: Victus by HP Gaming Laptop 15-fb2xxx - board_name: 8D07
-- bios_version: F.09 - dGPU: AMD Radeon RX 6550M (amdgpu) Observed
-behavior: 1. hp_wmi is loaded (hp-wmi.ko.xz, bound to WMI GUID
-5FB7F034-2C63-45E9-BE91-3D44E2C707E4), but
-/sys/firmware/acpi/platform_profile and
-/sys/firmware/acpi/platform_profile_choices are not created
-(/sys/firmware/acpi only contains bgrt, hotplug, interrupts,
-pm_profile, and tables). 2. After resuming from s2idle while plugged
-into AC power, the RX 6550M sometimes remains stuck at reduced power
-during intensive workloads such as gaming, even though amdgpu's hwmon
-power1_cap, power1_cap_default, and power1_cap_max all remain at
-50000000 (50 W) before and after suspend. This looks closely related
-to the December 14, 2026 patch series "[PATCH v6 0/4] platform/x86:
-hp-wmi: fix platform profile and s2idle handling on Victus 15-fb0xxx
-(8A3D)". Could board 8D07 be evaluated for addition to the Victus S
-board table in hp-wmi.c as well? I have a copy of
-/sys/firmware/acpi/tables/DSDT saved locally and can share it or run
-any EC/WMI test commands needed to verify the thermal offset and
-profile values on 8D07. Thanks, Bruno
+Hi Jean-Luc,
+
+Thank you for the clear report!
+
+I believe this is already fixed in mainline by 995c3787255d ("thermal:
+intel: int340x: Add 'quiet' to hidden choices of SoC power slider"),
+which will be in 7.5. With that, "quiet" should show up in the global
+platform_profile_choices again.
+
+Could you test it when 7.5-rc1 is out? Feel free to reply here with the
+result if you would like.
+
+From what I can tell the link to your issue was here:
+https://github.com/joshuagrisham/samsung-galaxybook-extras/issues/120
+
+Thank you again!
+
+Best regards,
+Joshua
+
+Den tors 24 dec. 2026 kl 17:08 skrev Jean-Luc Cenatus <contact@jcenatus.net>:
+>
+> Hi,
+>
+> I would like to report an interoperability issue between the Intel SoC
+> Power Slider and the samsung-galaxybook platform profile driver on a
+> Panther Lake-based laptop.
+>
+> I have also reported this issue to the samsung-galaxybook driver maintainer:
+>
+> https://github.com/joshuagrisham/samsung-galaxybook-extras/issues/95
+>
+> System information:
+>
+> - Device: Samsung Galaxy Book6 Ultra
+> - CPU: Intel Core Ultra X7 358H (Panther Lake)
+> - ACPI HID: SAM0430
+> - Distribution: Fedora 45
+> - Kernel: 7.3.9-300.fc45.x86_64
+> - Power management: TuneD / tuned-ppd 2.29.0 (KDE Plasma)
+>
+> Both drivers register a platform profile handler, but expose different
+> sets of supported profiles:
+>
+> ```
+> $ grep -H . /sys/class/platform-profile/*/{name,choices}
+> /sys/class/platform-profile/platform-profile-0/name:samsung-galaxybook
+> /sys/class/platform-profile/platform-profile-1/name:SoC Power Slider
+> /sys/class/platform-profile/platform-profile-0/choices:low-power quiet
+> balanced performance
+> /sys/class/platform-profile/platform-profile-1/choices:low-power
+> balanced performance
+> ```
+>
+> As a result, the global platform profile interface exposes only:
+>
+> ```
+> $ cat /sys/firmware/acpi/platform_profile_choices
+> low-power balanced performance
+> ```
+>
+> While this is consistent with the platform profile framework's
+> intersection semantics, it prevents userspace power management services
+> from selecting the OEM-specific quiet profile through the global interface.
+>
+> This issue appears to be related to the following commit enabling the
+> SoC Power Slider on Panther Lake:
+>
+> https://github.com/torvalds/linux/commit/018d046a1a
+>
+> I have not performed a kernel bisect to confirm this.
+>
+> The Intel handler is registered by proc_thermal_pci:
+>
+> ```
+> $ readlink -f /sys/class/platform-profile/platform-profile-1/device/driver
+> /sys/bus/pci/drivers/proc_thermal_pci
+> ```
+>
+> The processor_thermal_soc_slider module is a dependency of
+> processor_thermal_device and does not appear to expose a parameter for
+> selectively disabling its platform profile handler:
+>
+> ```
+> $ modinfo -p processor_thermal_soc_slider
+> slider_balance:Set slider default value for balance
+> slider_offset:Set slider offset
+> ```
+>
+> A possible userspace workaround is to configure TuneD to bypass the
+> global platform profile interface and target the Samsung handler
+> directly. However, this requires system-specific configuration and does
+> not address the underlying interoperability issue.
+>
+> Would it be appropriate to:
+>
+> - Provide a mechanism to selectively disable the Intel SoC Power Slider
+> platform profile handler while preserving the remaining Intel thermal
+> management functionality?
+> - Allow OEM platform profile handlers to take precedence where appropriate?
+> - Address this through another mechanism in the platform profile framework?
+>
+> I would appreciate your guidance on the intended coexistence of these
+> handlers and the preferred upstream solution.
+>
+> I am happy to provide additional diagnostic information or test patches.
+>
+> Thanks!
