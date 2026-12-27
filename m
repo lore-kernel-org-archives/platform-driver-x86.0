@@ -1,68 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798386342;
-	b=21noN/+h8MtyRh7BCOu5UFflFJNy7+CQRgj5RnDnx4U1LuMDyG1EQ7PMDUgaVLulJ61X
-	 AAFQ5m1GyPRpfVJHsvr1JLeX2QEYTU71BI5QsNXz7jo0N32shSjDybnXsJCUtSl8as768
-	 2IpGdjVP9j0aXpIw5js5/6aCHgjuI9hxLY1t2miMzATIeWxQOmukopakyHPAx7n7d8NWk
-	 PFBmplCkxy+OkFpmyQnrAnAi9DekHAG+qyzOnLG37EKlYmYbvJESlExDZbmgx3RXGY0ix
-	 9RLpw/C9kfp1B4x4M2uPxXN9FOf/0kdM7dxIK+P1rxegPyk2kDEOmCQg1iiEYcsU4xQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798386342;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=mTuNNzAt41WhQZit7qrQw7beO2TeMA5r5j9QOzV54B8=;
-	b=MPxUNSItaywoTAsD1VqioGpv+sWiPvZKQOp+yalwsrMQbMOUfLWkE1OmRQKDbUKDkZBJ
-	 +lYA/QtevLonv9H/oTyhAZpafAY76pYzHqEEzBtpwpO/+hCP4OZhf+b47J95J468ty3AW
-	 lPUHnJ8CdQRMQz26QSyXFuvfu9ELLfMx2/UuM4CqMJYrj0UYJvW5diSjdSqfuyj+tN/A8
-	 otuUdABuC3iaugs2QKgvokP/nCEUl4M2SF2xUpjBUA1YQLgp+4KJjECZHcdYNh96L/Inh
-	 ojXqoMcOskE5/llsj1yoYu53EnbI0V/9rWdIHjQxRnBzN+2VOJmRrcQCc4dyNQ8BB3Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Ugm36BUT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.10
-Received: from sender6-op-o10.zoho.com (sender6-op-o10.zoho.com [165.173.180.10])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798386638;
+	b=XgwHry/LoztHJyUUr4B8FGe1xO3JdLGH9yJ1fzjGs+W0XwWtOFSub4JS5quA/TVh92LK
+	 1H+wk0LmCr4GUvNXYJxiJihMnq4AAlOj8bGOhN6Xoq8xZyym3qD14XC7CmUGk7Chsncsi
+	 qybbVeog7b8slEAs+hPeRuOaREaGpAM/+RTSTFgTJR9HDnGsP7mQO1deLO6KcawI+s5hB
+	 /JGDZLpJ2s188gnRmPm/G4yBbYowxWyN361xWWD5EetYlcEdvQ9pNgTd/6SsJtgCLdQmT
+	 DhMJ3+G/66NQvzzOggg/o3Ysx76aJW4b9d7RtM7dc4qrlDztjiSipZQLfJJt5as42BQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798386638;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=FOFy55rFkUn++IEN1he0s/cfQ6mFXIaTnizw6mNgoIM=;
+	b=eXyd/ah+xpkcyFBk7nM94FFpyTxuwolGaGs5M1HbnDLRatZ4VPOXdzjG2lwPvAmoTxzI
+	 I8CNybNEljM4TJsbTOoDsxN0MNBxcENrSSalUUViqfsq65mF3VzG63otuvKiWCZBXFK3O
+	 MH3W1aE1wvH4Wy2CMnZ+E+LcJmBM/j/aozFJ9TdnEaOGg0Q/28G89MGwNhpbmPlg4ljez
+	 NbuU/TvAoRYImKS6cmwBUnCeQNy12C1rpqdhsXvLm9vvP0I2sisFsGnue17WJz99R46PS
+	 KJq8sNASz8GboIUW984QROdWKaZlMvrRvaakQV40UZ8nwmJg1s0emEWFFjZZ6D6dI9Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qXgdsVCO;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A1E606A31A;
-	Sun, 27 Dec 2026 15:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13A1E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB77606A31A
+	for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 15:50:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB77606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Ugm36BUT
-ARC-Seal: i=1; a=rsa-sha256; t=1798386329; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=jQHp5zx3Ole3oDG0bvWJSq5Rvf6iZtyWE8iH/zHFgShC14PMZZdtrbsJlcrxAWQnN8Ec39vd9S5PHlbf64KNxnsKn9uVfoEv3wlWImA/1+BlExe0oi2pfvc7OTgG0GUEkeUwpOXyCDBGktRpLAPobQS6bi4RSmXLRR+tlJ2rD/c=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798386329; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=mTuNNzAt41WhQZit7qrQw7beO2TeMA5r5j9QOzV54B8=; 
-	b=UrvcQIsB1kuwzpDfgEDHsAce3by0xUyutxxJ90LlwDzlIXnPhEdJj1+KGv705snJN3WsGV5YGmuPLIwiVGGDL85ABKYhgo+RsldFSzS8nDzAp7/iNRODS2Uha4RxOlvRW4YUK4ejcMtvoY+3SFJvo0jA3wcH//hoNMcV49ngDVY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=Ugm36BUT8rfCP6M5ZwI3h2Oc5Vq7nRXbwvgk+Fk4XKNMm5ZyE9jKfe3s4R2xLc0QdYTFt6rNSO9TGBMzb5vtXKoJUkCMsdep6m3a7HZTt3WOj3LH9JhGhf6h5mwPaj3FCMvgxWC6I1NzE00/IQj8OMHEuW17tJbUhMwTLPGDI/A0qlzgtp+KJvuuWnAzKppmpmGI0IJcQY1OXsxSfa2ywqOPxK0MmpFKP2A0zcnZylrrk/9W299dxDmk96yKoufoSIeeGNJgAYgrKgL3Autw0oOtRlBoTx5LbjVVLaBd6b5DXNwXlCS+Y68lDfbo7LJrP8wOFmwZqd0uURRQ/cz88A==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=mTuNNzAt41WhQZit7qrQw7beO2TeMA5r5j9QOzV54B8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179838632447757.567549255917015;
-	Sun, 27 Dec 2026 07:45:24 -0800 (PST)
-Message-ID: <87d13e262bde6f7c7390c55247a076197c4b1cad.camel@rong.moe>
-Subject: Re: [PATCH] platform/x86: ideapad-laptop: Fix rfkill use-after-free
-From: Rong Zhang <i@rong.moe>
-To: Luo Qiu <luoqiu@kylinsec.com.cn>
-Cc: "ilpo.jarvinen" <ilpo.jarvinen@linux.intel.com>, ikepanhc	
- <ikepanhc@gmail.com>, mpearson-lenovo <mpearson-lenovo@squebb.ca>, 
- "derekjohn.clark" <derekjohn.clark@gmail.com>, hansg <hansg@kernel.org>,
- platform-driver-x86	 <platform-driver-x86@vger.kernel.org>, linux-kernel	
- <linux-kernel@vger.kernel.org>
-In-Reply-To: <DNVM00LZ5G9H.2P0IFXLXHLB1W@kylinsec.com.cn>
-References: <C715C8240FC0D76B+20261226140252.21931-1-luoqiu@kylinsec.com.cn>
-	 <179831309289.25444.16107490104447298046.b4-review@b4>
-	 <DNVM00LZ5G9H.2P0IFXLXHLB1W@kylinsec.com.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 27 Dec 2026 23:40:09 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qXgdsVCO
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so28215645e9.2
+        for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 07:50:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798386636; x=1798991436; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FOFy55rFkUn++IEN1he0s/cfQ6mFXIaTnizw6mNgoIM=;
+        b=qXgdsVCOnQKC8ejL4/jh2GtceficFzksK5pDEn63Pjn3xjdiNQebf2+yQjsTYKe/1s
+         H4/bP+ZCLbRUVt6ISVsPo3P8D7E4pY9uTB2W95aFLtKqvFDGG+Ud9gbsI/EnAU0qvB2p
+         5OJDKfPdf5Sqsw97mtACywMrI02sg04iiioElDmjIxJZfBi6cIjxXkloscmdr38O7URu
+         9RlpT47N2ORPY4IukWUTdFAaSmURuDiUI0jJfsA3Z8s0ES3mkoATkzrglogNTdXkpxHF
+         3LP0TOFu3Ed05HVpYio1iraVTtDoN/T1y9sK2rQLfwJvSPWctYj6e888rMqcB9AgWbTJ
+         RScg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798386636; x=1798991436;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=FOFy55rFkUn++IEN1he0s/cfQ6mFXIaTnizw6mNgoIM=;
+        b=mwLyPc+7dphTP5bblz8rsWc4NWWgVQiAPyDqtWnaVhfTxQ/N56Qp2RCEgqgJET59ur
+         D4j+iKGOSTABNTpCprX1OG1Q6w7SITbgjmVuZV3TItqhrpOGuEznUXD04jh+uIjGEMUJ
+         Wqwz9ee7IJIpEreXdwVqBT1DUM3+AjEV3tmmryuUprhg8XjQgHxKArudRWI5v1mlYnGn
+         o1VbEoGcrsyEjiix3hWx1lDj+TTfaHU65qzVrdGFaBFYC24q4mrI6STE4eqMLWbbGwr9
+         /B+wcbwJ+TvRWvGPY1NH+0QoZoXMxMesuVwgPK9uNerWMsUD0ZvRkF7sINxWiAQMy6Tm
+         0qeQ==
+X-Gm-Message-State: AB4q+uH5hYjgGOQeLXz6Ij1tvlhiuV5shMr37fWwJF6O8pDS2Ejg9VOM
+	8ATdU47GGtyrx/UHgrhEnzTwXh8iLv4bIBg7Tgh0gX8YDHNInoW6TAH6
+X-Gm-Gg: AZFdTZfS7qO4zoYDXhqQokRW/B0yK6kA1imfJhxsaCJvpM6Ui52E8ajLtKkzXZ97kpl
+	78jALVoGDofHazuPcob7TwD6dzHl2KHZfDq501K05l5BKhUwsy9UmO2Yz8IbON2dqmY4WkwetJW
+	iLmgNxWjAm5Co2IObpWi1JkIWZ+VLsNn+7FeNGutwuCHW745A/GYBDYiV8/aMSGBTnj2QSGR3q4
+	FkpWMurAgT2QY+NyLMaphAERwSy04rTKYrLX2ME86uuyhfbSnFXPGZtav2KBmVk9Do+dY1KwB2x
+	NgVnCZa4EP0CrT3nBB8ztxcZq2Cke7se3pjxLEyOw8SBHLGrcZ71gM2fjbjsYxnIDGCWqAMl4+/
+	SK7+h7oGx7BZVihyz+Ciz22altuZBYCQ07BkCH/3of9XHB9Ooof5Aqu3X0zxEVFCV8rTvcxPKUy
+	G61RulIW6uLXLdsmpt7twr/Fra8yUeJCEgfqtAyRTbSnn3YpBIzjWmEqYIOb/2t2eIIWX2My5pq
+	YJL+wmL/ETicxEN9GRUYWFpA+FMLFMr0KDyHffddPOdNiB7lCO1ijqzvbfs+dBp2WHRM57+gQZv
+	A/F34okUA3xNy9kvAsPkM5Hv5ABqpxbtt3OKbdeNY5z7e1Cq6DQ=
+X-Received: by 2002:a05:600c:310e:b0:4bc:3ac7:ad24 with SMTP id 5b1f17b1804b1-4bdcf8cc5f5mr300355335e9.19.1798386635712;
+        Sun, 27 Dec 2026 07:50:35 -0800 (PST)
+Received: from [127.0.1.1] ([85.105.252.11])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm643546935e9.4.2026.12.27.07.50.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 07:50:35 -0800 (PST)
+From: Bartu Alev <bartualev@gmail.com>
+Date: Sun, 27 Dec 2026 18:50:20 +0300
+Subject: [PATCH] platform/asus: asus-nb-wmi: Map 0x38 to KEY_PROG1 to match
+ hid-asus
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -72,52 +90,59 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261227-asus-prog-key-fix-v1-1-530f5ff57fa8@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDQAyF4VeRrA04ofXSV5EuxjFqLKhMnFIR3
+ 72jLr8D599B2QsrvJIdPH9FZZ4iTJqAG+zUM0obDZRRbogKtBoUFz/3+OENO/lhVlZFZx7uaam
+ C+Fs8x/lq1u/bGpqR3XqG4Dj+KpUyQXUAAAA=
+X-Change-ID: 20261227-asus-prog-key-fix-0897f14c5a29
+To: Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
+ Ahmed Yaseen <yaseen@ghoul.dev>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Misaka19465 <misaka19465@olddoctor.net>
+Cc: platform-driver-x86@vger.kernel.org, Bartu Alev <bartualev@gmail.com>
+X-Mailer: b4 0.15.2
 
-Hi Luo,
+hid-asus maps the ROG / Armoury Crate key (0x38) to KEY_PROG1, while
+asus-nb-wmi maps 0x38 to KEY_PROG3. Map 0x38 to KEY_PROG1 in
+asus-nb-wmi so both drivers emit the same keycode for this key.
 
-On Sun, 2026-12-27 at 23:10 +0800, Luo Qiu wrote:
-> On Sun Dec 27, 2026 at 3:24 AM CST, Rong Zhang wrote:
-> > Hi Luo,
-> >=20
-> > Thanks for working on this.
-> >=20
-> > On Sat, 26 Dec 2026 22:02:52 +0800, Luo Qiu wrote:
-> > > ideapad_register_rfkill() destroys the rfkill object when
-> > > rfkill_register() fails, but leaves priv->rfk[dev] pointing to the fr=
-eed
-> > > memory. The caller ignores the error and ideapad_sync_rfk_state() can
-> > > then pass the dangling pointer to rfkill_set_hw_state(). Probe cleanu=
-p
-> > > or driver removal can later pass the same pointer to rfkill_unregiste=
-r()
-> > > and call rfkill_destroy() a second time.
-> > >=20
-> > > Clear priv->rfk[dev] after rfkill_destroy() in the registration failu=
-re
-> > > path, and also clear it in ideapad_unregister_rfkill() so the unregis=
-ter
-> > > helper is idempotent.
-> > >=20
-> > > Fixes: 58ac7aa0c308 ("Add Lenovo ideapad driver")
-> >=20
-> > CC stable.
-> >=20
-> > With it fixed:
-> >=20
-> > Reviewed-by: Rong Zhang <i@rong.moe>
->=20
-> Hi Rong,
-> Thanks for the review. I've added Cc: stable@vger.kernel.org and carried
-> your Reviewed-by tag in v2.
->=20
-> v2: https://lore.kernel.org/all/9DB430A30105CB5F+20261227145520.10141-1-l=
-uoqiu@kylinsec.com.cn/
+Fixes: f56e676a7f1c ("platform/x86: asus-wmi: Add key mappings")
+Signed-off-by: Bartu Alev <bartualev@gmail.com>
+---
+hi all,
 
-Usually you don't need to reply to the previous revision to notify about
-the new one as long as the latter reaches the maintainers, unless you
-have extra opinions or explanations strongly related to the previous one.
+although they use the same 0x38(ROG/Armoury key) code, different key
+assignments have been made. this patch fixes this issue.
 
-Thanks,
-Rong
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=1caccc2565a83b79dd6e4af15bea35995487a379
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f56e676a7f1ca7de9002526df3d2ee0e47dfd8ce
+https://github.com/OpenGamingCollective/asusctl/pull/518
+---
+ drivers/platform/asus/asus-nb-wmi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/platform/asus/asus-nb-wmi.c b/drivers/platform/asus/asus-nb-wmi.c
+index 756e3ab23d3a5..2217fb176f58c 100644
+--- a/drivers/platform/asus/asus-nb-wmi.c
++++ b/drivers/platform/asus/asus-nb-wmi.c
+@@ -660,7 +660,7 @@ static const struct key_entry asus_nb_wmi_keymap[] = {
+ 	{ KE_KEY, 0x32, { KEY_MUTE } },
+ 	{ KE_KEY, 0x33, { KEY_SCREENLOCK } },
+ 	{ KE_KEY, 0x35, { KEY_SCREENLOCK } },
+-	{ KE_KEY, 0x38, { KEY_PROG3 } }, /* Armoury Crate */
++	{ KE_KEY, 0x38, { KEY_PROG1 } }, /* Armoury Crate */
+ 	{ KE_KEY, 0x40, { KEY_PREVIOUSSONG } },
+ 	{ KE_KEY, 0x41, { KEY_NEXTSONG } },
+ 	{ KE_KEY, 0x43, { KEY_STOPCD } }, /* Stop/Eject */
+
+---
+base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
+change-id: 20261227-asus-prog-key-fix-0897f14c5a29
+
+Best regards,
+--  
+Bartu Alev <bartualev@gmail.com>
+
