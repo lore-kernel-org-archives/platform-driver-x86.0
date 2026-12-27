@@ -1,89 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798405155;
-	b=1zY2a38QdAFOFxpXXKfclKhf040T9xtbDjYltlWPOufJckzjuK1CjJGn8lVNfsdk605u
-	 zauPadmHEDAh70m0tlev5H8c1MLk1HjftrUw/RE5eX9mwWbscX/uocC278O5H70DRA/jL
-	 yilC2iYjJit83VW1ajH1oeWShTAhR7eZuKT46yhp13/5TpSVpS+qeUmEC9YEYzW2X/VbR
-	 OExAejqzIlZHg8nH3G9jv/SZaaDO7LSYp2BUdD+HPuSY4JW0Ui5m4lkCOcjyGrUingJN4
-	 yNoaE0U9g6FbIhgKUxgsEfz3ZCq2jvlX4YLiYsaNm2WKmJswPaH9JWTOW2vD4zw8q5A==
+	t=1798408037;
+	b=wlcUqnq+hfRuQZYfRyvgchx3sAaKe6MWYhGk7tVfsdxFNEbjXK5/8NFXtmEgyt8Ztg+2
+	 iVvxeKa9Hlcwf6lvNTGYAbWeb4lThibu/ewMN4QpLI32SR2+yLckQlpf5HlY6GuR86ghs
+	 wFrkPSdmSTJfxQOZe7nf6NTHMatyEdXCZAS1RFb6b8CEUiaQLcSau2L7kbMyp38n2YYwz
+	 NGtkGXO58ZLCOgG8i6Bmw2HProtZwfjFfT4dUjspgcF3/tgWL39i1mf45fbi/DLxAFzYo
+	 W8FU4k9VEwwepBYXGeHlyYkWWBh8u9yog7pCktRDew1QSRcCFuCQWgyOuptTfytXo2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798405155;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MudRE7yHdJ2yFH92m++YwQi08IXvgWG2s4hEEqHxaHU=;
-	b=PmnGzWDDNlqS3b+eWTeM/I7oz4SfyWmH3ZBUnAyjNTmThe2jDrOLQHx7Skhc7T8RZ0kV
-	 g9zXMljfgK7ML9ucCqiLriLvYp39f2JEng9jT1MLOewmWj9QJKoKqJPsQ9SwkjuimfMNI
-	 S/PZVkDoyJNeNMH++qnX0YZXFNrhI9CFTXDSQ77SZvbJvfGwQ8DmIqWKUSCVFFezgPmpy
-	 Fmy1xS7gGEa1ifoEs7bgZ+RXXHKQC1X04rYzcoa6GGGD2roW9Xxha720JXs5Ol+oT2JGp
-	 7GgxHkC3ckVg8htEBVqkhwkuHUuMA9oYMbabFpRv9ZLECnheZqzbmr0vp90ZeikCkgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798408037;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=vKbf+pxCyACkidPwRRAORYjwsAlGZPTpqO+97ci8RqI=;
+	b=2ouJFI0p7i7GUbW3WzqM+4Q4rmSszCIxsY8Qncmt3m3XxoMrjZZZ0lU3EtLM9BNjVCrm
+	 TX2vHwWh27pI5xgO0aZynaqhXDTbeDk/w7/2vwf3Ha+bmg+oDe7d7nIcXtj634QitS81X
+	 E/EPr2cXXk6ShIqdRhgz/ZlQy8oHqk/pnQkXAIhsc3DITuiNg6OzQ+aQrfrWEyXmkfyUl
+	 8l0i64vaUIb6691egtFQ/CTJsheOjee5hoit4zwKMAjaC80Eq5fFzuj0mdtTYT4rocTzc
+	 DUH/D7Sn46/79YAe805uRpUIc8X5h5OyQE/XXh51zQr6zEMHf16j8VHvEj43hG5gZJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djLrigoS;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=ljones.dev;
+	spf=pass smtp.mailfrom=ljones.dev;
+	dkim=pass header.d=ljones.dev header.i=@ljones.dev header.a=rsa-sha256 header.s=sig1 header.b=zPRcpz84;
+	arc=none smtp.remote-ip=57.103.89.191
+Received: from outbound.ci.icloud.com (ci-2005f-snip4-11.eps.apple.com [57.103.89.191])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A77606A325
-	for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 20:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27A77606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88744606A32A
+	for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 21:47:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88744606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ljones.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ljones.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djLrigoS
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so3223008f8f.2
-        for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 12:59:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798405153; x=1799009953; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MudRE7yHdJ2yFH92m++YwQi08IXvgWG2s4hEEqHxaHU=;
-        b=djLrigoSwDxwYdsRTgv8zh8edSal6nRJTjs/uH5QmnxyNKxgCNlSG5egCYJt7mY6eg
-         H0N2/AnxrH+71ljA3TG/+M7rcdmjWp3LV/XrfmPLRnPdLv5YP+qc6Qsfgfn2FmuIw7H3
-         t2ovmBHf3FCF4AxX6xKKaexfFZv1F8w2cdSgLdO+HbjhwD7QVMNYKVbjJy85j8XnSSkR
-         GTwidQAwrkf4C/8uYVpoxUnfLH9t61oyAwTBl1clfKFiygr3a7S9JhOO3Tzpnpv/Zp6q
-         eQegU7ldsTNbkNB6ayAWwts/N+juUJmhf7rNDrx/txQlFLOpPIytro2Ro00wVv8Zx0jl
-         EE2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798405153; x=1799009953;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MudRE7yHdJ2yFH92m++YwQi08IXvgWG2s4hEEqHxaHU=;
-        b=wJJ8D+zuXDlFImmbaMR60K7gS5TurWQ7B5ZMIuWkYIKU7UR1hkKlmlO1hGpbT8YJ8R
-         0tFdY7cAQf4RL0gZjRnIn/IwVnGBnSs2B/Met8oD3ba7fRfMqCmsns1Sd8cMCLQLrRFX
-         mQ9Vt9EITLTv455VT2IG/cqCHLc+CVYvEhjNjfG8hnFaS29QCDT0JmY4Na80pYSKUwOC
-         D1E/jsD64F/szsH06Ak4SjBouDeR4lyHKYcJkMLojtD255t935RakuSfhd7xe6yS2JcG
-         zsbqP93LLOIRyKsbSAIyuJnqtki7w8mYMKIW042LG56Mx3MrQ42FpaKyUtM3UiBv6nCB
-         TW0Q==
-X-Forwarded-Encrypted: i=1; AL+hErF/A02xQCw259lBlNq4A58qjg+7MfSzTvXoOtob1wbQid1EeoIEhAsGvzOMbcyS2ukhK2CFgsyKCelyXEk2AniD+t7C@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJLtGijD0UZWJ13xlHlsEDo6gwNFQqhlkxk6kRYhuVGa2w4rx0
-	JGH2zPLgiMr00EvQm+UxPi+Smk45lAiJtJTcozjVSvKZgnwnFttuk0Xa
-X-Gm-Gg: AZFdTZfDc9kv2me58dpJM31pWpwOg+F0RnfrH4ZT7Ct1YBmI3jvaUiyEhHXwk5eUUBn
-	fdXGlvacjow2j1MmVSKw+T+6YADwBmd04eHrbPWkVMGHwJD+KINeUNN+NUwVxuQEu5uqgLerMZP
-	I/RuCRjI+340Zt1m//Rk10PWuJy5ExOGBoCTAjZunvO/0SfdZA3+Q6kDdv19I8E9QywQc99yM5s
-	R5BdosotV9JJuG/DAcyVyl7Mo90882Lp4GR7VbUx6Yy5BgSJPUHpEb3mtnzLHXxc9gB/V+AKRu4
-	8sFkj3RlFB/suZsF6vt8820/72C7vafQZICC4Z7g7f3h3XkbAdDq2yajaNSPn9dWQsKydH/bPnq
-	qPbidATWTZWXZciUWzsy/quUOZS6LJtBNvSBYdp/Ta260MmLT7vboN69v8/Z9DHr6mPw/dB9l9K
-	1arAdqZaHC61Eppz5dWmVP7UR124XzQV7gJNIiPOedS7ddnMjqj3zPPpukLETuBIHUys9OoEYfO
-	EBy+uvVnJuqyxn8j/atOanIGT5qUmhFB6Y2PUHAwZVJFGXiMPz/9+7NRaFD5v54I16Z1EAA6+vC
-	94iJYJUGi6sF0ifwN4zzAaqFK01GOrVb6ikPKZfPzZvzCbu3C2VqMYvtB4raYQps/l8cwya/0Lp
-	aeTzfjQ==
-X-Received: by 2002:a05:6000:26cd:b0:4f1:4e8c:495b with SMTP id ffacd0b85a97d-4f14e8c4b20mr16772563f8f.14.1798405153232;
-        Sun, 27 Dec 2026 12:59:13 -0800 (PST)
-Received: from ?IPV6:2606:4700:110:818f:16d5:f46f:e7b5:5e2a? ([2a09:bac5:58b5:2682::3d6:69])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm51857584f8f.21.2026.12.27.12.59.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 12:59:13 -0800 (PST)
-Message-ID: <5756ea09-3924-4473-b662-aae745e13aa9@gmail.com>
-Date: Sun, 27 Dec 2026 23:59:06 +0300
+	dkim=pass (2048-bit key, unprotected) header.d=ljones.dev header.i=@ljones.dev header.a=rsa-sha256 header.s=sig1 header.b=zPRcpz84
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-60-percent-3 (Postfix) with ESMTPS id 909051800166;
+	Sun, 27 Dec 2026 21:47:13 +0000 (UTC)
+X-ICL-RepId: 01a2b978-d4cd-79a2-bafd-b2d0f58995e7
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ljones.dev; s=sig1; t=1798408035; x=1829944035; bh=vKbf+pxCyACkidPwRRAORYjwsAlGZPTpqO+97ci8RqI=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=zPRcpz84KB1IC+Usgr2SbUIVqnKGjS3K8KEMmFbuAwZV0eWnV8GaxKDb87Vsi+eXzyKD+teWQBR50Qlfw95cC4PcmQFUPgSXfTC4GOdWPB9Si85LWHWMpFxtCQLJ+XI3KdN4/7ShP3qRBRDwhi4eM2aFwneLuhtIBe938Ik+CBqzfgPJCST752h/AeOOh01eTw4mOcYMN7TpsDL91oRUSCm8rp59ohXgnzFyTGnZLon3hSUGhpIUelrPpo2uOqgWDcJAzpbcu5g/ohjmb5vtw+SdglpXT+dDhtRF97r8q4FzqogaJImqMdJUhRgVajF52+3S62DEzvwfbTp13P3pnQ==
+mail-alias-created-date: 1566896761000
+Received: from localhost.localdomain (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-60-percent-3 (Postfix) with ESMTPSA id A07DC18000E0;
+	Sun, 27 Dec 2026 21:47:10 +0000 (UTC)
+From: luke@ljones.dev
+To: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: corentin.chary@gmail.com,
+	denis.benato@linux.dev,
+	yaseen@ghoul.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Luke D. Jones" <luke@ljones.dev>
+Subject: [PATCH] MAINTAINERS: Remove myself from ASUS notebook drivers
+Date: Mon, 28 Dec 2026 10:46:56 +1300
+Message-ID: <20261227214655.72641-2-luke@ljones.dev>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -93,101 +66,65 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/x86: asus-nb-wmi: Ignore spurious 0xe5 events on
- GU605MY
-To: Denis Benato <denis.benato@linux.dev>,
- Evgeny Volferts <eugene.wolferz@gmail.com>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D . Jones" <luke@ljones.dev>
-Cc: Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261015163029.107250-1-eugene.wolferz@gmail.com>
- <d27c2b12-8968-4eec-b925-d5345ba1821e@linux.dev>
-Content-Language: en-US
-From: Bartu Alev <bartualev@gmail.com>
-In-Reply-To: <d27c2b12-8968-4eec-b925-d5345ba1821e@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: 6KQxD_LHkyQeh_oZFDYZIYcWDoRCPJDb
+X-Proofpoint-GUID: 6KQxD_LHkyQeh_oZFDYZIYcWDoRCPJDb
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA4NiBTYWx0ZWRfX1LaxMLeXlEjA
+ KEGFrm9BaiygNxcIIe1y/kFhnpw/E2vJ2L/3IwS/yJM9G4wd/zD43p5OgYbXD6vfu29L3jrn0xa
+ uAPjQ0XrVzYZKF+SjAlEkC4Kc1GWc3A=
+X-Authority-Info-Out: v=2.4 cv=WdqZ+EhX c=1 sm=1 tr=0 ts=6b318762
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=kibvr5HLtuNvmma_iept:22 a=EmTZQha9bAnfYDchpHGQ:22 a=pGLkceISAAAA:8
+ a=VwQbUJbxAAAA:8 a=GR4XkFwWI2QjcPidWfcA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA4NiBTYWx0ZWRfX62HPAZD2wE8A
+ o9VKBdXge8VOhpnU7XGicd3bKocpiGJxkGVVmHlqhldla2fBHRwF6N51WIPEdjaxnYVN1G2/mr6
+ QlA/G2lMNrwZfTdHDuVtaMisol2PCTP3YxPBqqnM6LW+P03lBuQu3DFqPcaqRItgbWYE1BGVcEH
+ a0Z0XmFKlftXxRDzwomf+xom5Ye4J69DX1qnjMJb4Zjj+1JE78guVUJwbNRAMA8eV+7zkU0pmIg
+ sP/UOLz9DFiSxSv7VQ+r7SmvyS4NiUALkjXamL9GPeQ7vdL6Cph6jCvzhdiB/n+vWbVFa28IaFV
+ vp7ieM1DyPk3/olrCD6l5TjnJxQ71OsT1sKj2YGlscUqkjAEV2OdPibkIrxbVA=
+X-JNJ: AAAAAAAByOFaBGDGahp6kvhRjWQwbfOWbQNMQR9Jvg2xDEqOOoG7VFNax/gkUQ1AOGfok1
+ mJdR9i7uJkEClX2v3qM2l0EL/dz4mbuaema4Eca6PVL0LTeMF0fxeNrwDOfED6RqWWc5oO
+ /dosZ+xHy6gERDmBrytAX0A0aoGDuF4fhn27x/pAAHoR1WhcT2w8MLLBfnI+sRvSGfg+Gp
+ 9Fzpeq20X1nukt1NmSvd0wRitUXVeguHWI5mccvLgDbICD6fQG4CQaWa9FaGPyDEtHUTmW
+ 1Vbf1CbVvEIwJFDY6HAdD7rrW3QGqcS7bwROK/Tuk0fhRyx91HtRTPxpXC5LM0pk7fLtaf
+ SGwuZ/oH25K74Nc6hOlSem1bQBIK7F4u2wf/ncM4ueOA840de8WNYEtFrXaXJoHUpOc5lE
+ Lfzo5ySd0REHAZYwOoiRI8ZAQlApkhmtPBMOdcCi1U+qb+KzsKGq4m2oKQvRQO8YT3BTSH
+ Qblh6qjzg7rT5FEMGgkrwmWQR2XlD+4HCNm3k0DxI8IFAGFeYAAmp2cacYR0D/D8TIzlVw
+ H1N74DlrvlQ31e7y47IRCgNiQijAnx8/2gipCrs278Tq8ZrofYFa60hE3p5wIkZv//muvy
+ YBRmWqy0XNF2vAmjTIpoY8OH3FEUtsK+Ubq/CaRx2xazvExFCS31YHDFW7AH6N1F/BK9Tf
+ G6KkzOzGczzzPwbTz1geIaQNIFqRKQJXTCfnAh/VUrPxUPLxyc2r+vSCYEC5pe26JGXzMR
+ HSyZCKSsHxfnYpn/OWiK+AAtSId9QBpMpjdKtf0FD4YwouWIZGTVK5rSLApwllphVCOh3x
+ SCUxgb7iHOADHQsj3aXi2IIqoSr+9w1A2sNC3L8vXpDatpio+2mZpz+FS5cU55XyLEtjBf
+ zQ3s6+lYr5ktfd6sVOttVR+BFF0IeVB1ZAgpkAA70ZvSVIosFm+7f5v6dS/XBKwTQ+LrP0
+ JSgM4KZ6oXzkf7QqDdFmb5i3Dm+aPk9GvgHkjSsBPJq6lsihfdzcbSUXg6UxMQ40Kkat/B
+ MT5OVTBmWrJRZ/tU1szVY0ttcsfeBcBOFVQC3iM6y0QKJbMBotYMJhTv+krKG+GMCrd90F
+ ckaCIo2nCiL+4YGVGmJIn3TmM7M4C2fLKA5BldfzPG/BdXa7DOsY9b6owB8STrVRt7nQmA
+ aoPr+sYkwh2Zom/Ak4glKPwYFXb/Ug8OWEQTjmUaWmUP+LgmPyX5qatV3MyG+W2UMpxyX7
+ vHV1KAQH+S29gGTu4PtRrn5N6WGAqWg=
 
+From: "Luke D. Jones" <luke@ljones.dev>
 
+I have not worked on these drivers for a long time and have handed
+the role over. Remove my entry.
 
-On 10/20/26 1:12 AM, Denis Benato wrote:
-> 
-> Hi Evgeny,
-> 
-> Thank you for your work!
-> 
-> I am thinking that a quirk with e5 in the name is a bit overly specific...
-> 
-> That code has never been handled and is just the EC repeating some settings.
-> 
-> I am thinking that perhaps the best thing to do is just create a case 0xE5 that
-> simply does the ignore with no quirks check and a nice comment outlining
-> why it is done.
-> 
-> I don't see asus repurposing that for something else honestly so it should
-> be future-proof enough and will potentially avoid this to other models as
-> well.
-> 
-> On the other end it would be cool to know what that really is telling us...
+Signed-off-by: Luke D. Jones <luke@ljones.dev>
+---
+ MAINTAINERS | 1 -
+ 1 file changed, 1 deletion(-)
 
-Hi Denis, Ilpo, Evgeny, and Seyed,
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f5e41ccacbdb..0153f367af3f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4261,7 +4261,6 @@ F:	drivers/hwmon/asus-ec-sensors.c
+ 
+ ASUS NOTEBOOKS AND EEEPC ACPI/WMI EXTRAS DRIVERS
+ M:	Corentin Chary <corentin.chary@gmail.com>
+-M:	Luke D. Jones <luke@ljones.dev>
+ M:	Denis Benato <denis.benato@linux.dev>
+ M:	Ahmed Yaseen <yaseen@ghoul.dev>
+ L:	platform-driver-x86@vger.kernel.org
+-- 
+2.54.0 (Apple Git-157)
 
-0xE5 is the Battery Health Charging notification trigger. It is backed
-by DSTS(0x00120057) (ASUS_WMI_DEVID_RSOC).
-
-Two conditions trigger 0xE5 on FA507NV:
-
-  1. Long-term AC / 100% charge reminder:
-     After long periods on AC, the EC repeats 0xE5 every ~10 EC ticks.
-     It stops when AC is unplugged or 0x00120057 is read/written.
-     Linux never reads 0x00120057 after boot, so the loop continues.
-
-  2. One-time 24h full-charge expiry:
-     A single 0xE5 fires when 24h full charge ends and the limit
-     returns.
-
-When 0xE5 arrives, DSTS(0x00120057) reports these bits:
-
-  Status bits (live on 0xE5):
-    - Bit 9  (0x00000200): Long-term 100% AC reminder active.
-      If the limit is 100 (and >= 30 days since setup), Windows
-      shows a full-charge warning prompt.
-    - Bit 11 (0x00000800): 24h DeferredLimit active.
-      On 1 -> 0 while the limit is not 100, Windows syncs the limit
-      and shows a "one-time full charge finished" prompt.
-    - Bit 13 (0x00002000): Smart Charging prompt flag (models where the
-      top byte of DSTS(0x00120057) is > 4; inactive on FA507NV).
-
-  Capability / state bits (boot DSTS(0x00120057)):
-    - Bit 16 (0x00010000): Battery Health Charging supported
-    - Bit 19 (0x00080000): Long-term full-charge prompt supported
-    - Bit 20 (0x00100000): Forced 80% prompt/timer supported
-    - Bit 23 (0x00800000): 24h DeferredLimit supported (started via
-                           DEVS(0x00120057, 0x80), or 0x180 with Smart
-                           Charging active)
-    - Bit 24 (0x01000000): Newer DeferredLimit version flag
-    - Bit 25 (0x02000000): Current charge limit readable in bits [7:0]
-                           (60..100)
-    - Top byte > 4:        Smart Charging supported
-
-On FA507NV, DSTS(0x00120057) returns 0x00890200 when bit 9 is active
-(bits 23 | 19 | 16 | 9). Bit 25 is 0, so [7:0] is unused here.
-Reading DSTS(0x00120057) clears bit 9 without changing the limit.
-DEVS(0x00120057, 100) also clears it on Windows.
-
-I came across these findings while trying to figure out the charge
-limit; I hope they help clear some things up.
-
-Best regards,
-Bartu Alev
-
-> 
-> If you don't come up with an answer I would defer to Ilpo whether preferring
-> reducing quirks or keeping the symmetry within that key_filter function.
-> 
-> I am fine either way.
-> 
-> Best regards,
-> Denis Benato
