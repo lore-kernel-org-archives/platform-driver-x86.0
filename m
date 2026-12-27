@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798378720;
-	b=pHDyUJXpyMOP/K/NEWA6MidTlSP3FS+BDeAOACAOCy0WbBaFs6fhJFCGfMZXDgAEesFh
-	 41kqotlRe+lMSShWroAUe2K6MxFqiu+cWxzqn5n3vaLifY2BlbRsUy4Dhs92XuKFJxCWy
-	 MDbWA5hOkWRt+F15khbQLc1/dQIYh1Jgkx4s3rM6By1RGGGctVd+LtYrV3puoDvkLcSXx
-	 /Ts/gRT+aX95gQgC76TPwnuzv9SuhANunY5+3ghCu4Qd/uricDtUbqoaMfLSF9EYwO8aO
-	 d7weDnSWRZgRTbMl3eURrw1q9d2PgvvXKdmYBBMrZ9bWAq7SAM5AZOLvzfJa4vGNnMw==
+	t=1798378732;
+	b=hwjzmcmQPf55vm9XJpRDfTxt1yuh/kNA1ahtzsPiOBV/Ig4u6GGViDSs6YtZYT7DY4oh
+	 eJ45l/FvkIx9dH1hK9d/G3YS4t7vZ50huWElmHWdatDbFjv6uX5V99h24VtTVHZZXFRfM
+	 4x+6toJ2eSrc/BJmcZfl97sfyhnuURret5zcIJoQJcAlhAaUjleE/w2ZS+9mvRxnELTST
+	 89HrHNIRL1mhXp/ikSfsV8BhaBhLqjpqNw58/2rDXQFSt8SJ9eIOD9++BfKRM4IS6dbZ7
+	 /UxSxuETSTwBuHPbm8BQ13W9F06rzcQLYiZDaUC9tkks5Nw6QkI2fwc/0Osh7WuURpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798378720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798378732;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=a3LXMvPjMbrzrtFnltPuJXnhOCSEWur23fJDoxDyvdU=;
-	b=cTd5w6ahoSvyXL1dgtTmB9zeZGhd7iTpp0qhL92jgMaXvO3Hti9kGZXWO7swJvcXLEFw
-	 ZfHNq0sTnoX0fRnIqR2GyBTkuJmbdOjTFO1i2uWqOoaMeRqI437+SGeBjRZKCYh7G7IFx
-	 jQM0us+OfCBMtsrV1xKsI5pAApKqZeyBxdRipjShLHa3rZrRNXdwcF6dcw30Fg+gG3lBq
-	 5oQv9rF+XfBKHPUA5vQVHK0B6Je7dpFTdlrL6n+z4nyOWH3f8HUW1J85SEFd1nCI4Zy/f
-	 ulZm5CPf/aB73KkACpeQUMKPpBQLiAX06TEDuo495No9Mn29w+iLuUxIhyP+CrIQQfQ==
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=xKTvwwmTFEVl6+DhgjXGhr+k5YuPZCTWG9mfUr4ALMw=;
+	b=VWe4DW5K6Q/Xmdjh/Kmbdi79kMhI00SUgHQl3t8JxFztNnm591Qy0C2OLdtgDOThQ9t5
+	 sywr/xT+pY0HkmYxPRjInHdLGS8aARPcgwLW6Tgn3h4yr53+ntjcnq4zylYSnuS/h6TXw
+	 W3LxonAfZ6TLvkb+RHwHZnr00PkAR09akMn+w0GL4MlMHA2jaIV87XejZQKCCvTVjyF1v
+	 BykSpnek+5hzp9ybZEO727SN0iOCgLjhkW90JoVBo3tk+AXKFiEcJLEVeJzD+JnYp4PzE
+	 SZijWDFakf/T6OkMUSbRAqq0rSQWJpSMMg7OGmyUK8LtOzOFLSTYQDoIV+8aJE7XQpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ghoul.dev;
 	spf=pass smtp.mailfrom=ghoul.dev;
-	dkim=pass header.d=ghoul.dev header.i=@ghoul.dev header.a=rsa-sha256 header.s=protonmail2 header.b="K5+PNj/o";
-	arc=none smtp.remote-ip=109.224.244.21
-Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
+	dkim=pass header.d=ghoul.dev header.i=@ghoul.dev header.a=rsa-sha256 header.s=protonmail2 header.b="L/hE+xpj";
+	arc=none smtp.remote-ip=185.70.43.20
+Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4DE606A31A;
-	Sun, 27 Dec 2026 13:38:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E4DE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5D3606A31A
+	for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 13:38:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D5D3606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ghoul.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ghoul.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ghoul.dev header.i=@ghoul.dev header.a=rsa-sha256 header.s=protonmail2 header.b=K5+PNj/o
+	dkim=pass (2048-bit key, unprotected) header.d=ghoul.dev header.i=@ghoul.dev header.a=rsa-sha256 header.s=protonmail2 header.b=L/hE+xpj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ghoul.dev;
-	s=protonmail2; t=1798378716; x=1798637916;
-	bh=a3LXMvPjMbrzrtFnltPuJXnhOCSEWur23fJDoxDyvdU=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=K5+PNj/oiwEqP/gHVCrlhX7HDPiak612hc/8mXRmgWit3X85L8XvUkPuvOYnXqV47
-	 OUTHHr+aawUFLDPUPkf9juwOOoOfquZ7wcv7xYa64Pnn5mA79DZLgVIQyTcprlprAa
-	 dl0YaT+HWl1jbUPgz+OWntS05rocQQKn2009l5JKt6ll43vqhgwh+wZnZ/xVGvVAJF
-	 QVw5YdUucKPygh1pgzviMYiWkqjDRnRzUzAb9c6Dhlm20y7o0O6lqOqtsl2HdTPjyS
-	 VbQYap49rR91pgIrPGlwujpSJ+rxxmPCoB+qvsGdCg8PGbSUTe3c0bsuHg+7nsmT7C
-	 aCx7h7lSrgIuA==
-Date: Sun, 27 Dec 2026 13:38:31 +0000
+	s=protonmail2; t=1798378730; x=1798637930;
+	bh=xKTvwwmTFEVl6+DhgjXGhr+k5YuPZCTWG9mfUr4ALMw=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=L/hE+xpjCXU4JK+Hdab1f2eeCesoxMiqyhzNPZEB0twu4Cv4Yw2VxBqXs9AayEhFW
+	 9sO2XP6pMzhbpqz6cWygXWEdPhBI8+waGx3Q7Eds5gS+TV5NWouqeAWls/1Mk30Yzc
+	 mue0wcsdNwUgip97BrtVTQthppaNksHnKZuV7/ylaX03GFXuX2gXUM3CkSnlyigKIo
+	 wWaqjRB9Nnbn8rX9pgjA4HEUcOApl2PhrRmquURG5d0Fsy3b+jXgOwZOw9A+x49Dl2
+	 rWL2CpHhCnYEfxfLPEXmiQeBvmEJbpmUTLL1Shi3AWj3OW80HzkIV9/lgMikZWv49w
+	 hoTD6SkA8CGjw==
+Date: Sun, 27 Dec 2026 13:38:40 +0000
 To: Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 From: Ahmed Yaseen <yaseen@ghoul.dev>
 Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, kernel@lists.opengamingcollective.org, asusctl@lists.opengamingcollective.org, Ahmed Yaseen <yaseen@ghoul.dev>
-Subject: [PATCH 0/2] platform/asus: asus-armoury: add power limits for FX608JMI and GU405AP
-Message-ID: <20261227-asus-armoury-gu405ap-fx608jmi-v1-0-606b320b946f@ghoul.dev>
+Subject: [PATCH 1/2] platform/asus: asus-armoury: add power limits quirk for FX608JMI
+Message-ID: <20261227-asus-armoury-gu405ap-fx608jmi-v1-1-606b320b946f@ghoul.dev>
+In-Reply-To: <20261227-asus-armoury-gu405ap-fx608jmi-v1-0-606b320b946f@ghoul.dev>
+References: <20261227-asus-armoury-gu405ap-fx608jmi-v1-0-606b320b946f@ghoul.dev>
 Feedback-ID: 177610485:user:proton
-X-Pm-Message-ID: 114d8bddc549f1f398b283f00e9804695d28c20d
+X-Pm-Message-ID: b402a540a31be93dac3fbd2c245e1f9555a142dc
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -64,24 +67,55 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Add power limits quirks for two more models, taken from their
-ThrottleGear XMLs submitted in the asusctl data collection thread.
+Add power limits for the ASUS TUF Gaming F16 (2025) FX608JMI. The limits
+are taken from the device's ThrottleGear XML.
 
+Link: https://github.com/OpenGamingCollective/asusctl/issues/124
 Signed-off-by: Ahmed Yaseen <yaseen@ghoul.dev>
 ---
-Ahmed Yaseen (2):
-      platform/asus: asus-armoury: add power limits quirk for FX608JMI
-      platform/asus: asus-armoury: add power limits quirk for GU405AP
+ drivers/platform/asus/asus-armoury.h | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
- drivers/platform/asus/asus-armoury.h | 50 ++++++++++++++++++++++++++++++++=
-++++
- 1 file changed, 50 insertions(+)
----
-base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
-change-id: 20261227-asus-armoury-gu405ap-fx608jmi-dad36dbf52a3
+diff --git a/drivers/platform/asus/asus-armoury.h b/drivers/platform/asus/a=
+sus-armoury.h
+index 723cbec85915..3bf0e4910216 100644
+--- a/drivers/platform/asus/asus-armoury.h
++++ b/drivers/platform/asus/asus-armoury.h
+@@ -1201,6 +1201,31 @@ static const struct dmi_system_id power_limits[] =3D=
+ {
+ =09=09=09.requires_fan_curve =3D true,
+ =09=09},
+ =09},
++=09{
++=09=09.matches =3D {
++=09=09=09DMI_MATCH(DMI_BOARD_NAME, "FX608JMI"),
++=09=09},
++=09=09.driver_data =3D &(struct power_data) {
++=09=09=09.ac_data =3D &(struct power_limits) {
++=09=09=09=09.ppt_pl1_spl_min =3D 28,
++=09=09=09=09.ppt_pl1_spl_max =3D 70,
++=09=09=09=09.ppt_pl2_sppt_min =3D 32,
++=09=09=09=09.ppt_pl2_sppt_max =3D 90,
++=09=09=09=09.nv_dynamic_boost_min =3D 10,
++=09=09=09=09.nv_dynamic_boost_max =3D 15,
++=09=09=09=09.nv_temp_target_min =3D 75,
++=09=09=09=09.nv_temp_target_max =3D 87,
++=09=09=09},
++=09=09=09.dc_data =3D &(struct power_limits) {
++=09=09=09=09.ppt_pl1_spl_min =3D 25,
++=09=09=09=09.ppt_pl1_spl_max =3D 53,
++=09=09=09=09.ppt_pl2_sppt_min =3D 25,
++=09=09=09=09.ppt_pl2_sppt_max =3D 60,
++=09=09=09=09.nv_temp_target_min =3D 75,
++=09=09=09=09.nv_temp_target_max =3D 87,
++=09=09=09},
++=09=09},
++=09},
+ =09{
+ =09=09.matches =3D {
+ =09=09=09DMI_MATCH(DMI_BOARD_NAME, "FX608JPR"),
 
-Best regards,
--- =20
-Ahmed Yaseen <yaseen@ghoul.dev>
+--=20
+2.56.1
 
 
