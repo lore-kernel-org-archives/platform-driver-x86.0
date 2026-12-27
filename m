@@ -1,86 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798386638;
-	b=XgwHry/LoztHJyUUr4B8FGe1xO3JdLGH9yJ1fzjGs+W0XwWtOFSub4JS5quA/TVh92LK
-	 1H+wk0LmCr4GUvNXYJxiJihMnq4AAlOj8bGOhN6Xoq8xZyym3qD14XC7CmUGk7Chsncsi
-	 qybbVeog7b8slEAs+hPeRuOaREaGpAM/+RTSTFgTJR9HDnGsP7mQO1deLO6KcawI+s5hB
-	 /JGDZLpJ2s188gnRmPm/G4yBbYowxWyN361xWWD5EetYlcEdvQ9pNgTd/6SsJtgCLdQmT
-	 DhMJ3+G/66NQvzzOggg/o3Ysx76aJW4b9d7RtM7dc4qrlDztjiSipZQLfJJt5as42BQ==
+	t=1798388342;
+	b=0Qnu3MTWnrQXIsves4HmKEqQHfC6k/5YjSnU6fA8OpupqMpZQj8DXB53KM7iOG0kJp6F
+	 huzzINgX8K2yLgoaRZ47GqMJNKyIZhXsC4PmolnRQQof+ni3Us63PEfrDUPwMbPCHvJVo
+	 XHHZbuE3/pmMlwCpD9IxJGSkuu/jk3/vkbM0B2pr3PNXOAdh/DQ/Sv8jbYxeVPIOoSUz7
+	 LhN8UKrIWBKZALPkoeHG7UFIqE3z65c4tTMLH0Bzj1ZmidhxgvpZgaxy2Uew8Q9M018VO
+	 7LiCoP5nk2n3wKoEzt++rhYDsu1AwLMaAy5DgKIB+sKBFHWjh9l/ooXGmw1rZNbJJuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798386638;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=FOFy55rFkUn++IEN1he0s/cfQ6mFXIaTnizw6mNgoIM=;
-	b=eXyd/ah+xpkcyFBk7nM94FFpyTxuwolGaGs5M1HbnDLRatZ4VPOXdzjG2lwPvAmoTxzI
-	 I8CNybNEljM4TJsbTOoDsxN0MNBxcENrSSalUUViqfsq65mF3VzG63otuvKiWCZBXFK3O
-	 MH3W1aE1wvH4Wy2CMnZ+E+LcJmBM/j/aozFJ9TdnEaOGg0Q/28G89MGwNhpbmPlg4ljez
-	 NbuU/TvAoRYImKS6cmwBUnCeQNy12C1rpqdhsXvLm9vvP0I2sisFsGnue17WJz99R46PS
-	 KJq8sNASz8GboIUW984QROdWKaZlMvrRvaakQV40UZ8nwmJg1s0emEWFFjZZ6D6dI9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798388342;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=EGc0VB4uJQC4TWMjstUjzKtH+qA77PS14Fcc+BmdK9c=;
+	b=4HyuDpM0JyRHADjMbgRzAL+kbPDuM7VvvL2ZHxaWlmh+sD+Tt80Wj4dofXrwds1kAsvc
+	 eZQMlSRTyfwsRrwL/H9IbsR7CPPN7O1FBokl08Oo9izKK2PTO4Z6777igrq7eo62ixSTP
+	 6PPepMJtTeQ24r+LBUT1iWBVWMkzcaX/GwD/7k42Vj6uDtjILsGSV5AGeFQrJjq06Wa6F
+	 O8LHAJa3LDhDlPcJ83iJ0Wes5qlJRkqrMA/mTReQB1TOGiflr+8KGB8H/qAvaafg9wNAj
+	 rOkgRupHry4nyv6W4DzK2D56tJ5/pKgKTlRGRN9aYCHAnLncI4lPaM+PlQOfUMqea9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=none header.from=joshuagrisham.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qXgdsVCO;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB77606A31A
-	for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 15:50:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB77606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E082C606A31A
+	for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 16:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E082C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshuagrisham.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qXgdsVCO
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so28215645e9.2
-        for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 07:50:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798386636; x=1798991436; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=FOFy55rFkUn++IEN1he0s/cfQ6mFXIaTnizw6mNgoIM=;
-        b=qXgdsVCOnQKC8ejL4/jh2GtceficFzksK5pDEn63Pjn3xjdiNQebf2+yQjsTYKe/1s
-         H4/bP+ZCLbRUVt6ISVsPo3P8D7E4pY9uTB2W95aFLtKqvFDGG+Ud9gbsI/EnAU0qvB2p
-         5OJDKfPdf5Sqsw97mtACywMrI02sg04iiioElDmjIxJZfBi6cIjxXkloscmdr38O7URu
-         9RlpT47N2ORPY4IukWUTdFAaSmURuDiUI0jJfsA3Z8s0ES3mkoATkzrglogNTdXkpxHF
-         3LP0TOFu3Ed05HVpYio1iraVTtDoN/T1y9sK2rQLfwJvSPWctYj6e888rMqcB9AgWbTJ
-         RScg==
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-55fc7e8596fso52302461cf.0
+        for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 08:19:01 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798386636; x=1798991436;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=FOFy55rFkUn++IEN1he0s/cfQ6mFXIaTnizw6mNgoIM=;
-        b=mwLyPc+7dphTP5bblz8rsWc4NWWgVQiAPyDqtWnaVhfTxQ/N56Qp2RCEgqgJET59ur
-         D4j+iKGOSTABNTpCprX1OG1Q6w7SITbgjmVuZV3TItqhrpOGuEznUXD04jh+uIjGEMUJ
-         Wqwz9ee7IJIpEreXdwVqBT1DUM3+AjEV3tmmryuUprhg8XjQgHxKArudRWI5v1mlYnGn
-         o1VbEoGcrsyEjiix3hWx1lDj+TTfaHU65qzVrdGFaBFYC24q4mrI6STE4eqMLWbbGwr9
-         /B+wcbwJ+TvRWvGPY1NH+0QoZoXMxMesuVwgPK9uNerWMsUD0ZvRkF7sINxWiAQMy6Tm
-         0qeQ==
-X-Gm-Message-State: AB4q+uH5hYjgGOQeLXz6Ij1tvlhiuV5shMr37fWwJF6O8pDS2Ejg9VOM
-	8ATdU47GGtyrx/UHgrhEnzTwXh8iLv4bIBg7Tgh0gX8YDHNInoW6TAH6
-X-Gm-Gg: AZFdTZfS7qO4zoYDXhqQokRW/B0yK6kA1imfJhxsaCJvpM6Ui52E8ajLtKkzXZ97kpl
-	78jALVoGDofHazuPcob7TwD6dzHl2KHZfDq501K05l5BKhUwsy9UmO2Yz8IbON2dqmY4WkwetJW
-	iLmgNxWjAm5Co2IObpWi1JkIWZ+VLsNn+7FeNGutwuCHW745A/GYBDYiV8/aMSGBTnj2QSGR3q4
-	FkpWMurAgT2QY+NyLMaphAERwSy04rTKYrLX2ME86uuyhfbSnFXPGZtav2KBmVk9Do+dY1KwB2x
-	NgVnCZa4EP0CrT3nBB8ztxcZq2Cke7se3pjxLEyOw8SBHLGrcZ71gM2fjbjsYxnIDGCWqAMl4+/
-	SK7+h7oGx7BZVihyz+Ciz22altuZBYCQ07BkCH/3of9XHB9Ooof5Aqu3X0zxEVFCV8rTvcxPKUy
-	G61RulIW6uLXLdsmpt7twr/Fra8yUeJCEgfqtAyRTbSnn3YpBIzjWmEqYIOb/2t2eIIWX2My5pq
-	YJL+wmL/ETicxEN9GRUYWFpA+FMLFMr0KDyHffddPOdNiB7lCO1ijqzvbfs+dBp2WHRM57+gQZv
-	A/F34okUA3xNy9kvAsPkM5Hv5ABqpxbtt3OKbdeNY5z7e1Cq6DQ=
-X-Received: by 2002:a05:600c:310e:b0:4bc:3ac7:ad24 with SMTP id 5b1f17b1804b1-4bdcf8cc5f5mr300355335e9.19.1798386635712;
-        Sun, 27 Dec 2026 07:50:35 -0800 (PST)
-Received: from [127.0.1.1] ([85.105.252.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm643546935e9.4.2026.12.27.07.50.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 07:50:35 -0800 (PST)
-From: Bartu Alev <bartualev@gmail.com>
-Date: Sun, 27 Dec 2026 18:50:20 +0300
-Subject: [PATCH] platform/asus: asus-nb-wmi: Map 0x38 to KEY_PROG1 to match
- hid-asus
+        d=1e100.net; s=20260707; t=1798388341; x=1798993141;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EGc0VB4uJQC4TWMjstUjzKtH+qA77PS14Fcc+BmdK9c=;
+        b=nIXlmxvphCGpCiRRzCKrsjyQCg9vqM4sWin/mdMjXwFQnEdDaE16w8J1VhQ9Zrep0K
+         MS6yz57AhihgwTBGUQzpFif6lygL7qDHG5fRs8EOhzf6hAWtcTXLByjZZvU8+dNynNIt
+         IXQSo0RJEcsAZKs4obeUG5zcgRQ+jhpPwrIXhPehLBqxolvRZ5/Rk9CbQr5laUXoa8pF
+         dWqpgsWKqN9HgyRo3m/s7ZTO0b7CTDS0zxLPcJt7hRPd5aMGcHdTJzQHpERpRE6MWNCb
+         M05yhehheUQKLukzTK9HmtVUppusXMCUtYP2lwrW14q8AmAcm00ooqSyVsJMoW2jO6mz
+         27GQ==
+X-Forwarded-Encrypted: i=1; AL+hErEYsRD8rGDNUO0sxZbm6IM2AVCaXapVC3om2ZipwNhGaf3NzRWBPqkSPslU+WxH1ff159d9I1FjbGQw11+vP4WrzmEU@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/ft9jskUjXcVPD+c0ew77YGZw3kxG7PF3iNq2M1bejM7eOOHU
+	QGa7dzU+9ihjPehC73q+vd6QaoAW+9Y9gf6ZQAY85SRcGwA5VRdppKr2bC5D+4A7zSI=
+X-Gm-Gg: AZFdTZcQakYxXUQj8KZMh7ZjrGLdLTR24AjHyYrWX7roVo9lrhL28U6MmqCdDjdrL9C
+	XKuFr63AA3F6TOwzLgz/Zj8R8ZPVosmbr/Wvcm2VMuOQoU3Kea6ABJb23q4I6uszkAQ81+WGw+t
+	I/dK7fEJ+iZISwYOdAzi1I3KfeD++QXE+NFeXCoWaQVPx3/bEsP4maEx3FLlgzx/N2gWjVNPOHw
+	06V7w+zWusYYsfGreGgtAvQcfWYCo+twMnQME7AODJBNwIWnEUMz2Ae6SmrPY1LqEZdiccWLC3e
+	Q2BeWkoqVsudA7wGZr969Fn9xKeNmw36X7Zz7sOPR+ZA+g3DbuUH/uOs0brXBZOW/iyjWvjbMqS
+	ZGTnFb1dou/4055uhG7lhYQqXiiG5HIpPu4zqjZl67ABrvHykUG7W/7VBwA+e3/ew1zivzItt/h
+	awQDXsMXcPiITEF7Vh0EEg95F8FmzRZ0YZLdZoaxewuYnRx17RWhNsXCpvRJi2/9ugsLYx+gXqM
+	JNVbh2QuTtxvPRd7PJKcr7Zo6ftpsN2LuhkLA9K4h7g8Fz+CojiZ0Yta8BNugjd285nOE1K5D6R
+	eWvWcvjma+/GVqqZnO2vcirlrbVytxVfIHos76KZc8A4QIJUpWAZ39I3F52IAuX630reSeR/oGN
+	snZptC0MDJIbfYuk/b5E=
+X-Received: by 2002:a05:622a:4c9:b0:560:7d75:70c7 with SMTP id d75a77b69052e-5608f501e4bmr307690491cf.54.1798388340783;
+        Sun, 27 Dec 2026 08:19:00 -0800 (PST)
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com. [209.85.222.181])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607c73cae7sm182121721cf.20.2026.12.27.08.19.00
+        for <platform-driver-x86@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Dec 2026 08:19:00 -0800 (PST)
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-952863b7614so728260385a.2
+        for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 08:19:00 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGZL8hiL5xmRyircfntp4VR5VsyFHatqDmDoT0f4Jbv8BLKwR9pvqJNetgVywOvFClCuqC5gHh1Q3r1ZfAcila6Fyjl@vger.kernel.org
+X-Received: by 2002:a05:622a:38a:b0:560:6b03:ea89 with SMTP id
+ d75a77b69052e-5608f4c3d19mr323423281cf.19.1798388340124; Sun, 27 Dec 2026
+ 08:19:00 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -90,59 +82,248 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-asus-prog-key-fix-v1-1-530f5ff57fa8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDQAyF4VeRrA04ofXSV5EuxjFqLKhMnFIR3
- 72jLr8D599B2QsrvJIdPH9FZZ4iTJqAG+zUM0obDZRRbogKtBoUFz/3+OENO/lhVlZFZx7uaam
- C+Fs8x/lq1u/bGpqR3XqG4Dj+KpUyQXUAAAA=
-X-Change-ID: 20261227-asus-prog-key-fix-0897f14c5a29
-To: Corentin Chary <corentin.chary@gmail.com>, 
- "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
- Ahmed Yaseen <yaseen@ghoul.dev>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Misaka19465 <misaka19465@olddoctor.net>
-Cc: platform-driver-x86@vger.kernel.org, Bartu Alev <bartualev@gmail.com>
-X-Mailer: b4 0.15.2
+References: <20261026-galaxybook-perfmode-set-v1-1-9524f21a08d1@gmail.com>
+In-Reply-To: <20261026-galaxybook-perfmode-set-v1-1-9524f21a08d1@gmail.com>
+From: Joshua Grisham <josh@joshuagrisham.com>
+Date: Sun, 27 Dec 2026 17:18:49 +0100
+X-Gmail-Original-Message-ID: <CAMF+KebOv2j-vEO7haUVwVFWOuXkgXoQnCHHRwOg5AT8NNor+Q@mail.gmail.com>
+X-Gm-Features: Aa3M54qpYGf3wP_AMc4eP23P8_Zjq9sZiNDoZp_qdY6EQRh9Pu3mMVovuwtJ7R0
+Message-ID: <CAMF+KebOv2j-vEO7haUVwVFWOuXkgXoQnCHHRwOg5AT8NNor+Q@mail.gmail.com>
+Subject: Re: [PATCH] platform/x86: samsung-galaxybook: Accept performance mode
+ set without success code
+To: nicola084@gmail.com
+Cc: Joshua Grisham <josh@joshuagrisham.com>, Hans de Goede <hansg@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-hid-asus maps the ROG / Armoury Crate key (0x38) to KEY_PROG1, while
-asus-nb-wmi maps 0x38 to KEY_PROG3. Map 0x38 to KEY_PROG1 in
-asus-nb-wmi so both drivers emit the same keycode for this key.
+Hi Nicola,
 
-Fixes: f56e676a7f1c ("platform/x86: asus-wmi: Add key mappings")
-Signed-off-by: Bartu Alev <bartualev@gmail.com>
----
-hi all,
+Thank you for the patch, and sorry for the slow reply!
 
-although they use the same 0x38(ROG/Armoury key) code, different key
-assignments have been made. this patch fixes this issue.
+I compared it with a DSDT from another NP750XDA owner, and it shows the
+same thing: CSXI presets RFLG to 0xff, and the SET path never writes
+0xaa. So reading the mode back looks like the right approach to me.
+https://github.com/joshuagrisham/samsung-galaxybook-extras/issues/89
 
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=1caccc2565a83b79dd6e4af15bea35995487a379
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f56e676a7f1ca7de9002526df3d2ee0e47dfd8ce
-https://github.com/OpenGamingCollective/asusctl/pull/518
----
- drivers/platform/asus/asus-nb-wmi.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I have also tested it on a Galaxy Book2 Pro (SAM0429), and all
+performance modes still work, also after suspend (in a build with a few
+other patches). The firmware there does return the success code, so this
+only shows that there are no regressions; it does not test the new
+read-back.
 
-diff --git a/drivers/platform/asus/asus-nb-wmi.c b/drivers/platform/asus/asus-nb-wmi.c
-index 756e3ab23d3a5..2217fb176f58c 100644
---- a/drivers/platform/asus/asus-nb-wmi.c
-+++ b/drivers/platform/asus/asus-nb-wmi.c
-@@ -660,7 +660,7 @@ static const struct key_entry asus_nb_wmi_keymap[] = {
- 	{ KE_KEY, 0x32, { KEY_MUTE } },
- 	{ KE_KEY, 0x33, { KEY_SCREENLOCK } },
- 	{ KE_KEY, 0x35, { KEY_SCREENLOCK } },
--	{ KE_KEY, 0x38, { KEY_PROG3 } }, /* Armoury Crate */
-+	{ KE_KEY, 0x38, { KEY_PROG1 } }, /* Armoury Crate */
- 	{ KE_KEY, 0x40, { KEY_PREVIOUSSONG } },
- 	{ KE_KEY, 0x41, { KEY_NEXTSONG } },
- 	{ KE_KEY, 0x43, { KEY_STOPCD } }, /* Stop/Eject */
-
----
-base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
-change-id: 20261227-asus-prog-key-fix-0897f14c5a29
+Reviewed-by: Joshua Grisham <josh@joshuagrisham.com>
+Tested-by: Joshua Grisham <josh@joshuagrisham.com>
 
 Best regards,
---  
-Bartu Alev <bartualev@gmail.com>
+Joshua
 
+
+Den m=C3=A5n 26 okt. 2026 kl 20:40 skrev Nicola Nicodemo via B4 Relay
+<devnull+nicola084.gmail.com@kernel.org>:
+>
+> From: Nicola Nicodemo <nicola084@gmail.com>
+>
+> On the Galaxy Book (NP750XDA, SAM0428) the performance mode SET call
+> applies the new mode, but the firmware never writes the 0xaa success
+> code to RFLG in its response. The relevant part of the DSDT
+> (\_SB.SCAI.CSXI -> HIPF) is:
+>
+>     Case (0x02)     /* GET */
+>     {
+>         IOB0 =3D BEST
+>         RFLG =3D 0xAA
+>     }
+>     Case (0x03)     /* SET */
+>     {
+>         PRVM =3D BEST
+>         BEST =3D IOB0
+>         Switch (BEST)
+>         {
+>             ... /* update EC and DPTF state, no RFLG */
+>         }
+>     }
+>
+> The platform profile probe ends by setting the balanced mode, so the
+> missing success code makes the probe fail, platform profile
+> registration fails and, as that error is fatal, the whole driver fails
+> to probe:
+>
+>     acpi SAM0428:00: failed to execute CSXI; device did not respond with =
+success code 0xaa
+>     samsung-galaxybook SAM0428:00: platform_profile probe failed
+>     samsung-galaxybook SAM0428:00: error -ENXIO: failed to initialize pla=
+tform profile
+>
+> This also takes down the features that work fine on this device: the
+> battery charge control end threshold and the power_on_lid_open and
+> block_recording firmware attributes.
+>
+> When the SET response has no success code, read the mode back with GET
+> and treat the SET as successful if the mode was applied. To do this
+> without logging an error on every mode change, split the evaluation of
+> the ACPI method out of galaxybook_acpi_method() into
+> galaxybook_acpi_evaluate(), which does not check the response codes.
+>
+> With this change the driver probes on the NP750XDA, the low-power,
+> quiet, balanced and performance profiles can be selected and read back,
+> and the battery threshold and firmware attributes work.
+>
+> Fixes: 56f529ce4370 ("platform/x86: samsung-galaxybook: Add samsung-galax=
+ybook driver")
+> Signed-off-by: Nicola Nicodemo <nicola084@gmail.com>
+> ---
+> Tested on a Galaxy Book NP750XDA (BIOS P22CFD.047.240905.HQ, 09/05/2024).
+> ---
+>  drivers/platform/x86/samsung-galaxybook.c | 75 +++++++++++++++++++++++--=
+------
+>  1 file changed, 57 insertions(+), 18 deletions(-)
+>
+> diff --git a/drivers/platform/x86/samsung-galaxybook.c b/drivers/platform=
+/x86/samsung-galaxybook.c
+> index 99f72b204..8134fcfc6 100644
+> --- a/drivers/platform/x86/samsung-galaxybook.c
+> +++ b/drivers/platform/x86/samsung-galaxybook.c
+> @@ -220,8 +220,12 @@ static const guid_t performance_mode_guid =3D
+>   * ACPI method handling
+>   */
+>
+> -static int galaxybook_acpi_method(struct samsung_galaxybook *galaxybook,=
+ acpi_string method,
+> -                                 struct sawb *buf, size_t len)
+> +/*
+> + * Evaluate the method and copy its response into buf without checking t=
+he
+> + * response codes; most callers want galaxybook_acpi_method() instead.
+> + */
+> +static int galaxybook_acpi_evaluate(struct samsung_galaxybook *galaxyboo=
+k, acpi_string method,
+> +                                   struct sawb *buf, size_t len)
+>  {
+>         struct acpi_buffer output =3D {ACPI_ALLOCATE_BUFFER, NULL};
+>         union acpi_object in_obj, *out_obj;
+> @@ -254,20 +258,6 @@ static int galaxybook_acpi_method(struct samsung_gal=
+axybook *galaxybook, acpi_st
+>                 err =3D -EPROTO;
+>                 goto out_free;
+>         }
+> -       if (out_obj->buffer.pointer[GB_SAWB_RFLG_POS] !=3D GB_RFLG_SUCCES=
+S) {
+> -               dev_err(&galaxybook->acpi->dev,
+> -                       "failed to execute %s; device did not respond wit=
+h success code 0x%x\n",
+> -                       method, GB_RFLG_SUCCESS);
+> -               err =3D -ENXIO;
+> -               goto out_free;
+> -       }
+> -       if (out_obj->buffer.pointer[GB_SAWB_GB_GUNM_POS] =3D=3D GB_GUNM_F=
+AIL) {
+> -               dev_err(&galaxybook->acpi->dev,
+> -                       "failed to execute %s; device responded with fail=
+ure code 0x%x\n",
+> -                       method, GB_GUNM_FAIL);
+> -               err =3D -ENXIO;
+> -               goto out_free;
+> -       }
+>
+>         memcpy(buf, out_obj->buffer.pointer, len);
+>         err =3D 0;
+> @@ -277,6 +267,31 @@ out_free:
+>         return err;
+>  }
+>
+> +static int galaxybook_acpi_method(struct samsung_galaxybook *galaxybook,=
+ acpi_string method,
+> +                                 struct sawb *buf, size_t len)
+> +{
+> +       int err;
+> +
+> +       err =3D galaxybook_acpi_evaluate(galaxybook, method, buf, len);
+> +       if (err)
+> +               return err;
+> +
+> +       if (buf->rflg !=3D GB_RFLG_SUCCESS) {
+> +               dev_err(&galaxybook->acpi->dev,
+> +                       "failed to execute %s; device did not respond wit=
+h success code 0x%x\n",
+> +                       method, GB_RFLG_SUCCESS);
+> +               return -ENXIO;
+> +       }
+> +       if (buf->gunm =3D=3D GB_GUNM_FAIL) {
+> +               dev_err(&galaxybook->acpi->dev,
+> +                       "failed to execute %s; device responded with fail=
+ure code 0x%x\n",
+> +                       method, GB_GUNM_FAIL);
+> +               return -ENXIO;
+> +       }
+> +
+> +       return 0;
+> +}
+> +
+>  static int galaxybook_enable_acpi_feature(struct samsung_galaxybook *gal=
+axybook, const u16 sasb)
+>  {
+>         struct sawb buf =3D {};
+> @@ -581,6 +596,8 @@ static int performance_mode_acpi_set(struct samsung_g=
+alaxybook *galaxybook,
+>                                      const u8 performance_mode)
+>  {
+>         struct sawb buf =3D {};
+> +       u8 current_mode;
+> +       int err;
+>
+>         buf.safn =3D GB_SAFN;
+>         buf.sasb =3D GB_SASB_PERFORMANCE_MODE;
+> @@ -589,8 +606,30 @@ static int performance_mode_acpi_set(struct samsung_=
+galaxybook *galaxybook,
+>         buf.subn =3D GB_SUBN_PERFORMANCE_MODE_SET;
+>         buf.iob0 =3D performance_mode;
+>
+> -       return galaxybook_acpi_method(galaxybook, GB_ACPI_METHOD_PERFORMA=
+NCE_MODE,
+> -                                     &buf, GB_SAWB_LEN_PERFORMANCE_MODE)=
+;
+> +       err =3D galaxybook_acpi_evaluate(galaxybook, GB_ACPI_METHOD_PERFO=
+RMANCE_MODE,
+> +                                      &buf, GB_SAWB_LEN_PERFORMANCE_MODE=
+);
+> +       if (err)
+> +               return err;
+> +
+> +       if (buf.rflg =3D=3D GB_RFLG_SUCCESS)
+> +               return 0;
+> +
+> +       /*
+> +        * Some devices (e.g. Galaxy Book 750XDA) apply the new performan=
+ce mode
+> +        * but never set the success code in their response, so read the =
+mode
+> +        * back to check whether it was applied.
+> +        */
+> +       err =3D performance_mode_acpi_get(galaxybook, &current_mode);
+> +       if (err)
+> +               return err;
+> +
+> +       if (current_mode !=3D performance_mode) {
+> +               dev_err(&galaxybook->platform->dev,
+> +                       "failed to set performance mode 0x%x\n", performa=
+nce_mode);
+> +               return -ENXIO;
+> +       }
+> +
+> +       return 0;
+>  }
+>
+>  static int get_performance_mode_profile(struct samsung_galaxybook *galax=
+ybook,
+>
+> ---
+> base-commit: 9d3475065167197742b0882aff21cf8e78393277
+> change-id: 20261026-galaxybook-perfmode-set-cb1b40c7025f
+>
+> Best regards,
+> --
+> Nicola Nicodemo <nicola084@gmail.com>
+>
+>
