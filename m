@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798409046;
-	b=TWGLmFTT4Ukj0vpgMRP+G99xvdJTxU54X5vA2VCwNcKSVeEOusivuxRwbQDgwLzmsUHV
-	 +0SB0siq8B0bTX+RphP5t32QyiJYi4hNak1pg4kc36UHzgSDKgKtIhCgG3FZ1A1isaoQs
-	 wklvQanaWVvTVkClkK6R8GVmHMOUuEf8XNv5COnKHJacXnkKkYg0FXekYL9/jQeD2Pwgy
-	 XZQHkgtD8R4iWvmyTvhbV0m5/1P8XAdZ+raqBXiWlVy5emedkSnmBGxfZsL358lqkR3M1
-	 YnSF+1bYiZ4MR4o33X0I32+QNSkpuP9mO8YwsfYYlwmOsAoE8R6dXZSAge7YKOfTa/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798409046;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uOpXgLnefoXl7r5H++0lM6RlIZe582b/4JMS/vy5oM4=;
-	b=C6ggX4FFLLrd1KrF3+aK+jmLuFqfVey+hO738wHtRWdlwHzcGPzr2+sTnPNpxPFjducS
-	 FrV7qIGPh6BrvLnTaP/YIFh2BtcY3gxVACLSjTtR/cWA9UxT/+QxGMwnkPA6lSm6G96ZF
-	 XNwE0Qu8btUlYnnXgvyPXaVwxiS1ottaXlBPiYa1+w2u6PMdpaa/1I+CvYM1dDcgQtBdr
-	 cBu8R/3xgR3yE9zq4+9NMhCwHYXGgpki3kCKQceGgu12CXMO1LQP3JCGbQcomWoc0wZ9j
-	 IkxShpQtg5CPEz93fTGPKjFP625NT6Fy+kpMTrC2NH+5M95p7miQt936kouUvSna8AQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjcbiIWb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A958606A331
-	for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 22:04:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjcbiIWb
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798409046;
-	b=SSWaTh4TNwGDpedXSqlRID5e+WjflY8x6wPqKMiYbJazISe1oFoYeY/cXwuzMT4ewz/G
-	 V88dSctLOzkFCgJZFduUv9ohNxzxALM3RIRolsTjz4+AWiwCkGgw9aJzRjpRbtt3rwHjt
-	 TG+F444zZKMl6morH49gcnHq2VJKIttuvuDVBqNuSNCen9AKBsrbIEzlHtjTvQU0CnSGh
-	 f8h57RC1DQplqE5wJ3oeQCKkpRUkd29tNerXjLcpOujEj0amHHVLVgK6Vp1lS4cKBwY9r
-	 TGGEluLz2YgPIByv9YGhtaB5BAVuQ2uVFhOk29RyNG5wyTCSZzyIQpYe/JN/wRZSfiA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798409046;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uOpXgLnefoXl7r5H++0lM6RlIZe582b/4JMS/vy5oM4=;
-	b=p2EPgm69ypHSKO/c1UMOxg+VW0LSoakLtLp8zfvpGrGLANrD0tQMmHJKSyeOv9LrQ7dq
-	 7EnUbF28BASSwiLqJfFbGUN08pxC9+SOmUkU192jf69xWA2Dl4gFrgxt2lWrOt4XZCMp0
-	 WGwbe5n+ARcOWntRFetwhT7uIwJZOF/d43Pt/StLmJ4DFVXBWnrKTf2n6Oxjup8lGCKfG
-	 KtW3rpsFRVzjyl88hmuHkrhMJoBVjNgumVd3/3ys31NGjgmwKG/lznHPu/nowbR1h3K8u
-	 da8j6e2kThmbLzieELLVXs6dnEQ/EvsdG3xWaZ7UbfXu+63zzKl0JgE0BeDmzjae63g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798411445;
+	b=MZSaA7oJJdcoK+mkncMsqA/efI5l5FkhESTJwk1fVzSoPKsmmPbG+HNMb58WQPcOa1b8
+	 kKb0Z7ukNdTbPfLbhwk48KzHA+Nb1gEEFz30U2lfjZewAjzTl1FIqWbRp1ep/iVCvn5pb
+	 JyjuB+GEr7chmcGe3Axp6uSQ8genvOTuKhys9we6o2k4xyPAc8EA6Z1CmgkzdN4AE1Dys
+	 72zaEyN2hVKOjj4FspxDpIT59EtAoDUg3MnI17DfjWXRN1w8CQnX/s/LodiGY6Znv6Bzp
+	 wXx18jNi88VTuHXL9g8YizHkJ7dFheOzSMCWiqOClktPSX2tfJjRqz+US3hr8PwN8pQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798411445;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=g3dii6GKlnCXbQVwiSeOwBfiKXTZvWL/IVz22C2wV6Y=;
+	b=NIfFMXRktDFA4O7r4oKxZNiQpyme5N08Txy3uypiaEjcyhgtKd96+D2sFpk9JrCqPWvz
+	 IgPN7J9vot/BOfWOu/7VbF8YyJed0mpww6odfnNKFS8RpY5WYcV29TiO65eZ7Ph2/pAXo
+	 QHZWEemj1z5ZpGx/axCDUL3nBa81RoVRJ31970YA26/R3P+qCfv22HrNCM3rRfO1xbFG9
+	 9TLeDC2+7tU9bNSRk1QceBHCYLNQM7g7pK7bXnRUzCXJbhtWHKCFooFtrFhI5FKziln98
+	 4AiQxiiNFHkedcLfQi+ryflTGgmEZFbGfSqOYJ762yinE7+mHrjFMpzmyDoPNqNAzNA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UX7yjOVL;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 272E21F000DE;
-	Sun, 27 Dec 2026 22:04:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798409045;
-	bh=uOpXgLnefoXl7r5H++0lM6RlIZe582b/4JMS/vy5oM4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HjcbiIWbjTtPLES5u/5P2UZlGrs1muZv9I0Mur/DcynbMK2eTUKU2lD8SHFg2p/4b
-	 KQJin5Lgnbo57iTVwQDR2ZJ//6IHbzi31PINqqOkXjfp6rgx3PFlJ6IFC5OAhR+iJc
-	 6O8XT/URD5BN8uWKXR3ETIuYstSbwN21/ub7ShyZ5lGxiE8nzrCPGexy02ApiK32bu
-	 LY7Sd9LarL7VBeQOXeIGzipAF+VnP/ZdBqFNvVBFJYaRdyrai9NGJ999/q18A2eryj
-	 m2lv7y1OVZkgyu1ABxAIVQHLmEW1JDBm69LtYhNCLDdab8v0b8DCQdKb4cTSj8g7l5
-	 +atGT6fbCM5mQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A88FB581F6;
-	Sun, 27 Dec 2026 22:04:04 +0000 (UTC)
-From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
-Date: Sun, 27 Dec 2026 22:04:06 +0000
-Subject: [PATCH 4/4] platform/asus: asus-armoury: Notify when the XG Mobile
- connector changes
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C05606A31F
+	for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 22:44:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36C05606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UX7yjOVL
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c56c646b924so645258966b.3
+        for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 14:44:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798411443; x=1799016243; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g3dii6GKlnCXbQVwiSeOwBfiKXTZvWL/IVz22C2wV6Y=;
+        b=UX7yjOVLFCYYUfpsDNGGXh6kstdmiF7PmzERyMDHOcwgHKDpMniUQ9mVTJ92/g2qvS
+         Y3vOsay84Cg1yyZzlD6u7UISMeyGobZy1ZJ2SBl/gwPaoiin7gHhvAF9rEW1Zw8+m4HV
+         rykBhf3VzrlUO1Jl3aJ19AijekKMPIqAaPEPtgFecD8CKQRpBFaFF4LdfikFXxRUBUAV
+         diuCPh1R+8WV9OzKgy0ZTL9uxkDtClGd0RlZ4CX6KcoEHj6B79Vfw7cEgrqommPx1NiO
+         8s8GSlz4L0/GNGur9KtPifJcWYpk3iMZ9lVXeqNw6M+P+3lXEgJlYrrxX3r/6Usbj9//
+         F9dA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798411443; x=1799016243;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g3dii6GKlnCXbQVwiSeOwBfiKXTZvWL/IVz22C2wV6Y=;
+        b=BUSuiPUMZ/wozLFzHTAfD4JUbXLR5HMxURmt0RDYauXy7ExMZZUY0RjmGNJ3wnvPWs
+         tmSwoq0vgOudM4TG+3T5AMZlqCwE20sw0EKp1x6yKYPzDbfLlk6GKWaXq2P15RNrhuGN
+         lVYqSts14yRBqjYb+AHa+geGCgBpnLgDZQnk+tZhJZBZQOqiEtk2Nu78Vuch2rY8ZWgb
+         5dUMJ0bdaqjUC+oS8KsfEsBT6/GhoaOH4X2P/wQJNfmK92vHZ4fVgVZiS90HOhXdKLzq
+         NSORwlFY4pBRReTetv4Kgd1bJD2Kz3gUCC8d35jFrvIycRp8MLGKVzeHgzFPMYyQLu8/
+         KY5w==
+X-Gm-Message-State: AB4q+uGbUmxdbmMfL6WaNE4H7eDCxNA8amzY/NRCn6zQSDe65ehrNRL+
+	6DjtJh3W0bUpKxbSWHOvj7bbNfaepIsDVYZU45nWrDM7VYFSpbi2r5a/kO/sTz9gl8ZI6Q==
+X-Gm-Gg: AZFdTZfueSsQGFEhbQvkNmVwrFIiVsYuntIVb5E4wE2cmYX12CrCYUb6IIKcYyDE8Ts
+	i+UyB0aJueo02jdXwibxLK/QytJ4HXdFtvlDs8hNIe95DVj2g/9MWBsvWF2XiEO6QU1KZIKKfzE
+	tqzyWGrn4FJTbCS8QrUbSMdN9cfjUPl+/uQ+uohxaJzxChaGzvU8wpEeZPF7p2S6Agcs+TBagzh
+	U/fHvgaDH9OBvaF+f/1AlxAJAt2yCnbOHl5f7oh84DKX+sbWtWJ/GHgEPiBilIHRi2HpWKAbHR+
+	vLVtFrij7OdlGpGC19TPW4jD9U8hBsVlE1GsB+v5QPeUQZhS3tFoYm+xT1DrwnXvVZPrIrH+Bge
+	crvbRFny+jQ5ehop2ysZmAK4RFqS1NiURPsx34oSZEv/caslY2KOwYczIiemQu5rd9WokjdcDHP
+	1Lt76yPIx59V9xV1nRQB7rlBTPceDHJSVp7HAYWQxlCe46qZq+9EuIb8ybW0wUZ5bRoX5bVbgqs
+	4Mlq6IAj6b+cgYFHi/W9eltObsitWtSPlDvHCeeagpu/7toFaP2dep8A+W4SEY96AUNCfrpCHOW
+	Z+r2YCLhGHCXSg/a0Gjg/iB3dng=
+X-Received: by 2002:a17:906:c141:b0:c52:55ed:709f with SMTP id a640c23a62f3a-c59ea5fd546mr1041437966b.5.1798411443267;
+        Sun, 27 Dec 2026 14:44:03 -0800 (PST)
+Received: from aomiki ([2a0c:16c2:500:16f::38b6])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a44039dsm739958366b.10.2026.12.27.14.44.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 14:44:02 -0800 (PST)
+From: Alexander Afanasenko <aomiki.iki@gmail.com>
+To: platform-driver-x86@vger.kernel.org
+Cc: 7z0423arsenova@proton.me,
+	Alexander Afanasenko <aomiki.iki@gmail.com>,
+	Mingyou Chen <qby140326@gmail.com>,
+	Ilya Gladyshev <ilya.gladyshev@linux.dev>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH] platform/x86: bitland-mifs-wmi: Support Full Speed Mode on TM2135
+Date: Mon, 28 Dec 2026 02:43:39 +0400
+Message-ID: <20261227224340.412940-1-aomiki.iki@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,324 +96,124 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-asus-wmi-egpu-notify-v1-4-9ff6ad3a6f91@hsal.es>
-References: <20261227-asus-wmi-egpu-notify-v1-0-9ff6ad3a6f91@hsal.es>
-In-Reply-To: <20261227-asus-wmi-egpu-notify-v1-0-9ff6ad3a6f91@hsal.es>
-To: Corentin Chary <corentin.chary@gmail.com>, 
- "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
- Ahmed Yaseen <yaseen@ghoul.dev>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, Hugo Sales <hugo@hsal.es>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9920; i=hugo@hsal.es;
- h=from:subject:message-id;
- bh=c4PCvpE8u7/3vFRbYtqChontA7GKa+vfE5sp3iqy2j4=;
- b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsg27g6dLWUR+OH6BkedVpVze4SNHnQufmfEWMfd4c
- Ez8cKKoNrGjlIVBjItBVkyRRfeGJwPLxMkzc4qeL4GZw8oEMoSBi1MAJvKil+F/6kGtyuYZp/Kq
- 3P1r1JclFXfsqr526ZvLN8msd8dSHKW4GBn601/PXL5zyxrBtiVd9RJLbM7Yx+sx/Pifv/allv2
- N7ptcAMBiSo0=
-X-Developer-Key: i=hugo@hsal.es; a=openpgp;
- fpr=193D095149CF7E8737B39064D912B0DB205A91C1
-X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
-X-Original-From: Hugo Sales <hugo@hsal.es>
-Reply-To: hugo@hsal.es
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Hugo Sales <hugo@hsal.es>
+Commit 003dccb94a84 ("platform/x86: bitland-mifs-wmi: Add Redmi G
+2022 (TM2135) quirk") introduced a three-profile mapping for TM2135.
 
-egpu_connected shows whether an XG Mobile is connected, but userspace isn't
-told when it changes and has to poll it, and reading the attribute can race
-the firmware's view of the state. The firmware sends an event when the
-state differs from the one it saved, but reading egpu_connected or
-egpu_enable updates the saved state too. If the read comes first, the
-firmware sees no difference and sends nothing
+However, some variants of this board support a fourth profile, called
+Full Speed Mode in the BIOS. Selecting this profile using Fn+K causes
+reading platform_profile to fail with -EINVAL, as the firmware returns
+an unmapped SystemPerMode value of 0x04.
 
-On the connector events, read the state and call sysfs_notify() on
-egpu_connected/current_value if it changed
+Inspection of the ACPI tables on my Redmi G Pro 2022 Intel edition
+(BIOS RMGAD6T0P1313) shows that the firmware distinguishes between
+hardware variants using the GPUT ACPI object.
 
-Also check after resume, because the state may have changed while
-suspended, or when asus-nb-wmi starts to receive events
+Both the Fn+K handler (_Q0D) and the WMI method (WMAA) implement
+Full Speed Mode for GPUT values 1 and 3 when the firmware reports an
+AC adapter rated at least 330 W. My laptop has GPUT=3 and comes with
+a 330 W AC adapter.
 
-The deprecated asus-wmi egpu_connected attribute does not notify
+Read GPUT at probe time and select a four-profile mapping for these
+variants. Retain the existing three-profile mapping for other GPUT values
+or if evaluating GPUT fails.
 
-Signed-off-by: Hugo Sales <hugo@hsal.es>
+On battery, the firmware silently ignores requests to enter Full
+Speed Mode while reporting success. Mark max-power as ac_only on
+TM2135 to reject such requests. Applying this restriction to
+max-power unconditionally would also affect the Xiaomi Redmi Book
+Pro 16 2024 (TM2309).
+
+Signed-off-by: Alexander Afanasenko <aomiki.iki@gmail.com>
 ---
- drivers/platform/asus/asus-armoury.c | 123 +++++++++++++++++++++++++++++++++--
- drivers/platform/asus/asus-wmi.c     |  26 +++++++-
- 2 files changed, 143 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/platform/asus/asus-armoury.c b/drivers/platform/asus/asus-armoury.c
-index 4bb19dcfe71b9..96f49652a4144 100644
---- a/drivers/platform/asus/asus-armoury.c
-+++ b/drivers/platform/asus/asus-armoury.c
-@@ -29,10 +29,12 @@
- #include <linux/kstrtox.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/notifier.h>
- #include <linux/pci.h>
- #include <linux/platform_data/x86/asus-wmi.h>
- #include <linux/printk.h>
- #include <linux/power_supply.h>
-+#include <linux/suspend.h>
- #include <linux/sysfs.h>
- 
- #include "asus-armoury.h"
-@@ -89,6 +91,10 @@ struct asus_armoury_priv {
- 	 */
- 	struct mutex egpu_mutex;
- 
-+	/* Protects last_egpu_connected, which is U32_MAX if unknown */
-+	struct mutex last_egpu_connected_mutex;
-+	u32 last_egpu_connected;
-+
- 	/* Index 0 for DC, 1 for AC */
- 	struct rog_tunables *rog_tunables[2];
- 
-@@ -101,6 +107,8 @@ struct asus_armoury_priv {
- 
- static struct asus_armoury_priv asus_armoury = {
- 	.egpu_mutex = __MUTEX_INITIALIZER(asus_armoury.egpu_mutex),
-+	.last_egpu_connected_mutex = __MUTEX_INITIALIZER(asus_armoury.last_egpu_connected_mutex),
-+	.last_egpu_connected = U32_MAX,
+The driver object was built against pdx86/for-next with W=1
+without compiler warnings.
+
+Runtime testing was performed on Linux 7.3.11 (with minor compatibility adjustments):
+
+- Fn+K cycles through all four profiles.
+- Selecting Full Speed generates WMI event 0x16 with value 0x04.
+- All four profiles can be selected and read back through sysfs.
+- Selecting max-power on battery or USB-C returns -EOPNOTSUPP.
+- nvtop shows dGPU power limit changing on different profiles.
+
+Codex (Astra GPT-6.3) helped a lot with analyzing ACPI tables,
+understanding the codebase, its history and conventions,
+brainstorming ideas and drafting the commit message.
+
+I made the implementation decisions and tested everything manually
+on my laptop.
+
+ drivers/platform/x86/bitland-mifs-wmi.c | 31 ++++++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+index e0f7911faadd..ba7845b73926 100644
+--- a/drivers/platform/x86/bitland-mifs-wmi.c
++++ b/drivers/platform/x86/bitland-mifs-wmi.c
+@@ -92,6 +92,7 @@ struct bitland_profile_entry {
+ 	u8 wmi_val;
+ 	bool no_set;
+ 	bool battery;	/* Set in place of the AC entry while on battery */
++	bool ac_only;
  };
  
- struct fw_attrs_group {
-@@ -566,6 +574,41 @@ static bool dgpu_disable_group_visible(struct kobject *kobj)
- ASUS_WMI_SHOW_INT(dgpu_disable_current_value, asus_armoury.dgpu_disable_dev_id);
- ASUS_ATTR_GROUP_BOOL(dgpu_disable, "dgpu_disable", "Disable the dGPU");
- 
-+/*
-+ * Read the state and notify userspace if it changed. Use this for every read,
-+ * because reading the state can make the firmware skip its event
-+ */
-+static int armoury_refresh_egpu_connected(u32 *connected)
-+{
-+	int err;
-+
-+	guard(mutex)(&asus_armoury.last_egpu_connected_mutex);
-+
-+	err = armoury_get_devstate(NULL, connected, ASUS_WMI_DEVID_EGPU_CONNECTED);
-+	if (err)
-+		return err;
-+
-+	if (asus_armoury.last_egpu_connected != *connected)
-+		sysfs_notify(&asus_armoury.fw_attr_kset->kobj, "egpu_connected", "current_value");
-+
-+	asus_armoury.last_egpu_connected = *connected;
-+
-+	return 0;
-+}
-+
-+static ssize_t egpu_connected_current_value_show(struct kobject *kobj,
-+						 struct kobj_attribute *attr, char *buf)
-+{
-+	u32 connected;
-+	int err;
-+
-+	err = armoury_refresh_egpu_connected(&connected);
-+	if (err)
-+		return err;
-+
-+	return sysfs_emit(buf, "%u\n", connected);
-+}
-+
- /* Values map for eGPU activation requests. */
- static u32 egpu_status_map[] = {
- 	[0] = 0x00000000U,
-@@ -613,7 +656,7 @@ static ssize_t egpu_enable_current_value_store(struct kobject *kobj, struct kobj
- 	scoped_guard(mutex, &asus_armoury.egpu_mutex) {
- 		/* Ensure the eGPU is connected before attempting to activate it. */
- 		if (enable) {
--			err = armoury_get_devstate(NULL, &result, ASUS_WMI_DEVID_EGPU_CONNECTED);
-+			err = armoury_refresh_egpu_connected(&result);
- 			if (err) {
- 				pr_warn("Failed to get eGPU connection status: %d\n", err);
- 				return err;
-@@ -862,8 +905,9 @@ ASUS_ATTR_GROUP_BOOL_RW(panel_hd_mode, "panel_hd_mode", ASUS_WMI_DEVID_PANEL_HD,
- ASUS_ATTR_GROUP_BOOL_RW(screen_auto_brightness, "screen_auto_brightness",
- 			ASUS_WMI_DEVID_SCREEN_AUTO_BRIGHTNESS,
- 			"Set the panel brightness to Off<0> or On<1>");
--ASUS_ATTR_GROUP_BOOL_RO(egpu_connected, "egpu_connected", ASUS_WMI_DEVID_EGPU_CONNECTED,
--			"Show the eGPU connection status");
-+ASUS_ATTR_GROUP_BOOL_RO_CUSTOM_SHOW(egpu_connected, "egpu_connected",
-+				    ASUS_WMI_DEVID_EGPU_CONNECTED,
-+				    "Show the eGPU connection status");
- ASUS_ATTR_GROUP_BOOL_RO(dgpu_power_state, "dgpu_power_state", ASUS_WMI_DEVID_DGPU_POWER_STATE,
- 			"Show the dGPU power state (0: D3 cold, 1: D0 active)");
- ASUS_ATTR_GROUP_ROG_TUNABLE(ppt_pl1_spl, ATTR_PPT_PL1_SPL, ASUS_WMI_DEVID_PPT_PL1_SPL,
-@@ -913,8 +957,59 @@ static const struct attribute_group *armoury_attr_groups[] = {
- 	NULL
+ struct bitland_mifs_quirks {
+@@ -139,6 +140,30 @@ static const struct bitland_mifs_quirks tm2135_quirks = {
+ 	.skip_ac_type_check = true,
  };
  
-+/*
-+ * The firmware sends 0xba when egpu_connected changes, but can miss a change
-+ * if something else reads the state first. 0xb9 and 0xbb are also about the
-+ * connector, so check on those too
-+ */
-+static int armoury_wmi_event(struct notifier_block *nb, unsigned long code, void *data)
++static bool tm2135_has_max_power(void)
 +{
-+	u32 connected;
++	unsigned long long gput;
++	acpi_status status;
 +
-+	switch (code) {
-+	case 0xb9:
-+	case 0xba:
-+	case 0xbb:
-+		armoury_refresh_egpu_connected(&connected);
-+		return NOTIFY_OK;
-+	default:
-+		return NOTIFY_DONE;
-+	}
++	/* Firmware exposes Full Speed Mode only for GPUT values 1 and 3. */
++	status = acpi_evaluate_integer(NULL, "\\GPUT", NULL, &gput);
++
++	return ACPI_SUCCESS(status) && (gput == 1 || gput == 3);
 +}
 +
-+static struct notifier_block armoury_wmi_event_nb = {
-+	.notifier_call = armoury_wmi_event,
++static const struct bitland_profile_entry tm2135_max_power_profile_entries[] = {
++	{ PLATFORM_PROFILE_LOW_POWER,		0x02 },
++	{ PLATFORM_PROFILE_BALANCED,		0x01 },
++	{ PLATFORM_PROFILE_PERFORMANCE,		0x03 },
++	{ PLATFORM_PROFILE_MAX_POWER,		0x04, .ac_only = true },
 +};
 +
-+/* The state may have changed while suspended, without an event */
-+static int armoury_pm_event(struct notifier_block *nb, unsigned long action, void *data)
-+{
-+	u32 connected;
-+
-+	switch (action) {
-+	case PM_POST_SUSPEND:
-+	case PM_POST_HIBERNATION:
-+	case PM_POST_RESTORE:
-+		armoury_refresh_egpu_connected(&connected);
-+		return NOTIFY_OK;
-+	default:
-+		return NOTIFY_DONE;
-+	}
-+}
-+
-+static struct notifier_block armoury_pm_nb = {
-+	.notifier_call = armoury_pm_event,
++static const struct bitland_mifs_quirks tm2135_max_power_quirks = {
++	.profile_entries = tm2135_max_power_profile_entries,
++	.num_profile_entries = ARRAY_SIZE(tm2135_max_power_profile_entries),
++	.skip_ac_type_check = true,
 +};
 +
-+static void armoury_unregister_notifiers(void)
-+{
-+	unregister_pm_notifier(&armoury_pm_nb);
-+	asus_wmi_unregister_event_notifier(&armoury_wmi_event_nb);
-+}
+ /* Xiaomi Redmi Book Pro 16 2024 (TM2309) */
+ static const struct bitland_profile_entry tm2309_profile_entries[] = {
+ 	{ PLATFORM_PROFILE_LOW_POWER, 2 },
+@@ -458,7 +483,8 @@ static int bitland_profile_set(struct bitland_mifs_wmi_data *data,
+ 
+ 	if (!entry->battery &&
+ 	    (profile == PLATFORM_PROFILE_PERFORMANCE ||
+-	     profile == PLATFORM_PROFILE_BALANCED_PERFORMANCE)) {
++	     profile == PLATFORM_PROFILE_BALANCED_PERFORMANCE ||
++	     entry->ac_only)) {
+ 		ret = bitland_pp_check_capability(data);
+ 		if (ret)
+ 			return ret;
+@@ -976,6 +1002,9 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+ 	if (dmi_id)
+ 		drv_data->quirks = dmi_id->driver_data;
+ 
++	if (drv_data->quirks == &tm2135_quirks && tm2135_has_max_power())
++		drv_data->quirks = &tm2135_max_power_quirks;
 +
- static int asus_fw_attr_add(void)
- {
-+	u32 connected;
- 	int err;
- 
- 	asus_armoury.fw_attr_dev = device_create(&firmware_attributes_class, NULL, MKDEV(0, 0),
-@@ -955,15 +1050,33 @@ static int asus_fw_attr_add(void)
- 	else if (armoury_has_devstate(ASUS_WMI_DEVID_GPU_MODE))
- 		asus_armoury.dgpu_disable_dev_id = ASUS_WMI_DEVID_GPU_MODE;
- 
-+	if (armoury_has_devstate(ASUS_WMI_DEVID_EGPU_CONNECTED)) {
-+		err = asus_wmi_register_event_notifier(&armoury_wmi_event_nb);
-+		if (err)
-+			goto err_remove_file;
-+
-+		err = register_pm_notifier(&armoury_pm_nb);
-+		if (err)
-+			goto err_unregister_notifiers;
-+
-+		/*
-+		 * Save the initial state before the file exists. If this
-+		 * fails, the first read that works notifies
-+		 */
-+		armoury_refresh_egpu_connected(&connected);
-+	}
-+
- 	err = sysfs_create_groups(&asus_armoury.fw_attr_kset->kobj,
- 				  armoury_attr_groups);
- 	if (err) {
- 		pr_err("Failed to create firmware attributes groups\n");
--		goto err_remove_file;
-+		goto err_unregister_notifiers;
- 	}
- 
- 	return 0;
- 
-+err_unregister_notifiers:
-+	armoury_unregister_notifiers();
- err_remove_file:
- 	sysfs_remove_file(&asus_armoury.fw_attr_kset->kobj, &pending_reboot.attr);
- err_destroy_kset:
-@@ -1134,6 +1247,8 @@ static int __init asus_fw_init(void)
- 
- static void __exit asus_fw_exit(void)
- {
-+	armoury_unregister_notifiers();
-+
- 	sysfs_remove_groups(&asus_armoury.fw_attr_kset->kobj,
- 			    armoury_attr_groups);
- 
-diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-index 9fbadbedbffc5..c1811d58426bd 100644
---- a/drivers/platform/asus/asus-wmi.c
-+++ b/drivers/platform/asus/asus-wmi.c
-@@ -75,6 +75,7 @@ module_param(fnlock_default, bool, 0444);
- #define NOTIFY_LID_FLIP			0xfa
- #define NOTIFY_LID_FLIP_ROG		0xbd
- #define NOTIFY_KEYSTONE			0xb4
-+#define NOTIFY_EGPU_CONNECTED		0xba
- 
- #define ASUS_WMI_FNLOCK_BIOS_DISABLED	BIT(0)
- 
-@@ -913,6 +914,24 @@ static DEVICE_ATTR_RW(dgpu_disable);
- 
- /* eGPU ********************************************************************/
- #if IS_ENABLED(CONFIG_ASUS_WMI_DEPRECATED_ATTRS)
-+static int asus_wmi_get_egpu_connected_and_send_event(struct asus_wmi *asus)
-+{
-+	int result;
-+
-+	result = asus_wmi_get_devstate_simple(asus, ASUS_WMI_DEVID_EGPU_CONNECTED);
-+
-+	/*
-+	 * This read can make the firmware skip its event, so send it to the
-+	 * listeners ourselves. They read the state again, since this result
-+	 * may be outdated by then
-+	 */
-+	if (result >= 0)
-+		blocking_notifier_call_chain(&asus_wmi_event_chain,
-+					     NOTIFY_EGPU_CONNECTED, NULL);
-+
-+	return result;
-+}
-+
- static ssize_t egpu_enable_show(struct device *dev,
- 				   struct device_attribute *attr, char *buf)
- {
-@@ -945,7 +964,7 @@ static ssize_t egpu_enable_store(struct device *dev,
- 	if (enable > 1)
- 		return -EINVAL;
- 
--	err = asus_wmi_get_devstate_simple(asus, ASUS_WMI_DEVID_EGPU_CONNECTED);
-+	err = asus_wmi_get_egpu_connected_and_send_event(asus);
- 	if (err < 0) {
- 		pr_warn("Failed to get egpu connection status: %d\n", err);
- 		return err;
-@@ -991,7 +1010,7 @@ static ssize_t egpu_connected_show(struct device *dev,
- 	struct asus_wmi *asus = dev_get_drvdata(dev);
- 	int result;
- 
--	result = asus_wmi_get_devstate_simple(asus, ASUS_WMI_DEVID_EGPU_CONNECTED);
-+	result = asus_wmi_get_egpu_connected_and_send_event(asus);
- 	if (result < 0)
- 		return result;
- 
-@@ -5376,6 +5395,9 @@ static int asus_wmi_add(struct platform_device *pdev)
- 		goto fail_wmi_handler;
- 	}
- 
-+	/* The state may have changed before we could receive events */
-+	blocking_notifier_call_chain(&asus_wmi_event_chain, NOTIFY_EGPU_CONNECTED, NULL);
-+
- 	if (asus->driver->i8042_filter) {
- 		err = i8042_install_filter(asus->driver->i8042_filter, NULL);
- 		if (err)
+ 	if (dev_type == BITLAND_WMI_EVENT) {
+ 		/* Register input device for hotkeys */
+ 		drv_data->input_dev = devm_input_allocate_device(&wdev->dev);
 
+base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
 -- 
-2.56.1
-
+2.98.0
 
