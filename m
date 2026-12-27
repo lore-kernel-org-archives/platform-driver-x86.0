@@ -1,63 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.120
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798397638;
-	b=PuDqauZ1Yqq9H2QAB2cnsksgmvectUYfhD0b8wktowLCFzfyTi0jmWPRUxkp8o2aCclw
-	 2xeeI5QL+QERWrzgTWA01AOj5b1IvPJ6g4ZfuyIH2xmHnDjg24jpx5JTP+RIpSXCxwZgG
-	 ntjiub1tDjj5RVMUrNIKVFQ+sjxX/l0nWEzZsOsauRwpqDeWyxmbhTPvXBdhZNSW6FNbj
-	 imltVK1kcjkx8RRHpuxI//II0MCuO0azGjOalsNpJeDkU4BNInjoOcYL9I92ch60q5xSE
-	 jwvGSy9u5/80alqb3VFNXIOvq29FYQucSSLWdnhOx3icKTaZbaOm0r4xIG7jVv2Uifg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798397638;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=cs3RjDJKMQMIr1Rr5IrbZp0v5PbVYgN6bRg0yBcHMU0=;
-	b=Qbz00sfVs9msDly2Qs7ybRK4PeinguJfS9E/UgcpCEaXIG3zjrMqfFpezi8fx1bkbZq0
-	 Y1UaK/UiCHoSjY5d3iGmR5YkXowKUXACkVPJ6lGkcI6jVZNPWwGS83MDC+Su+4PaFoETd
-	 QvqOaQ/kKx/bI3LbPg+fgvJP3c1HpSa2DTxHzGXsbcLS6M3it7tUNZEqQCmUCXDggXJfC
-	 gvQScZEa1PwW1GcYU3wC7fDpbu+OCuVy/OVu0aHcjPTx3mmgKKW2EOUL7ZTqNSsubnYcv
-	 iU0j2XrzshtC4IgImBk8t3ucUDpTzRsBX1WAX8GG20dDn2TWTOHE2s+Lux4MEFDyChA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kemmerling.me;
-	spf=pass smtp.mailfrom=kemmerling.me;
-	dkim=pass header.d=kemmerling.me header.i=@kemmerling.me header.a=rsa-sha256 header.s=zoho header.b=uJBdCNL8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.120
-Received: from sender5-pp-g120.zoho.com (sender5-pp-g120.zoho.com [165.173.182.120])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.239.196.34
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798402202;
+	b=vfDNGsjuGt3PrZLCBCW7KkfERn70XCROgRHma6DPzouIYRi8ypvudyuiYwamkFzfKjvw
+	 3//ZIvgppu1yUaa+eyhAKmKSacgRv2+hWYC7cI7+GCASv+GBDqtJoXuy0wd3ckvB9taGd
+	 JgwWcTGRKUZq601RmHomDoPfdhIOUQMps2PhGq3ENSOGlHd8Clc55C9P1yJFeTvK/cwMX
+	 Jdiwsyn0V+S2tsohni+CGe+ZGCV2KND4QLB6dvXYd2QHXcqRETObZwpcCxEpWhQuTQcl+
+	 QSuTR52Wye/hC1S4p7aM5S2ErZxla7xk9CCYCibtGrHjBTKO0ZaS7MWJp2PJhjvEqQA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798402202;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:Cc:References:Content-Language:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Spam-Score:X-Spam-Report;
+	bh=KuzmUgF6Woz+OHIU5uwsJQjk0duxPXIEfxA2f6wO89c=;
+	b=0Co9qaIV2H83nkt6LMHpcDv/ACLq5D+vvyMA04RhbeNJRJfq70obYNwGfn69YytWGPOf
+	 UVrCS/oE14dp5LxaGXdXZmaRKeARXpbT7/PuOU2iOq73GDemLaCaEKfuDIcf+hR8jPg+U
+	 9bnk/319k6IHpzzqKmUHcj+7FfH4EKX3P1lOc00wGiLjfsWOSeEXmCmire0fh0C5MdRy/
+	 SjKCDuOuNVpeKu9Wp9qw80F3nILnmHgdJ6hySGcycL10TYiJ/bqTNlCXQr9FrEAVLNQgw
+	 Dq3gequJ5/LGiRo8c4GOZrtJW8cDfElx57l2c6TVlGj446Rsmx45FeJaCkAZ8yxL1LQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=how.dk;
+	spf=pass smtp.mailfrom=how.dk;
+	dkim=pass header.d=how.dk header.i=@how.dk header.a=rsa-sha256 header.s=s2026 header.b=Jo6CKz8H;
+	arc=none smtp.remote-ip=89.239.196.34
+Received: from mail1.how.dk (mail1.how.dk [89.239.196.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25BC606A31A;
-	Sun, 27 Dec 2026 18:53:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C25BC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kemmerling.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemmerling.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 902A4606A339;
+	Sun, 27 Dec 2026 20:10:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 902A4606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=how.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=how.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=kemmerling.me header.i=@kemmerling.me header.a=rsa-sha256 header.s=zoho header.b=uJBdCNL8
-ARC-Seal: i=1; a=rsa-sha256; t=1798397576; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=bQwPltOZtlXoP4qihOnGZLWqhn36/hvDkJU8sY+nVlwFbLXrlW/h5Cck7PHot73MVWzjwrhyOdZosTILf0gtOHZQseBVxGc0mX56I9j53XAw2j9jBXqO3WaPmL1WbioxwSBXRMKqg/GWsloN/RIQodGGHitXsG/cVyPj+9T2HSg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798397576; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=cs3RjDJKMQMIr1Rr5IrbZp0v5PbVYgN6bRg0yBcHMU0=; 
-	b=XVsIifb94y34woedcULaTZybSlnsIYvAZ3lapSuVpyLacMopaPIib0hAKa1nDDE2PyrwerXShdaoUtBEUG+WYeqrDZzZPuC/IUFh66yBNLMpydYwFpH868BBVGWRASYqmxOqalMr+5iaDeMLiHC8jEeziN1w4jsPChRnThgqfPM=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=kemmerling.me;
-	spf=pass  smtp.mailfrom=accounts@kemmerling.me;
-	dmarc=pass header.from=<accounts@kemmerling.me>
-DKIM-Signature: a=rsa-sha256; b=uJBdCNL89vNkfalZAWUZPGzt1mmrv+hn9f0xH855yVPovag/qLRc5bvBG94CpcFmeccoJIkbUJQoX5/0xt4//SjSNw759B25x8+E1KnmTbxV7+xmO/jLzJ1CzAJ3Wbq4rphNeugd0zof/uFbRN3HBMtjWgKNl8XJ7pd7/7cU5R4=; c=relaxed/relaxed; s=zoho; d=kemmerling.me; v=1; bh=cs3RjDJKMQMIr1Rr5IrbZp0v5PbVYgN6bRg0yBcHMU0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798397573933274.7009793879488;
-	Sun, 27 Dec 2026 10:52:53 -0800 (PST)
-From: Marco Kemmerling <accounts@kemmerling.me>
-To: Jonathan Woithe <jwoithe@just42.net>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Marco Kemmerling <accounts@kemmerling.me>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] platform/x86: fujitsu-laptop: Fix check for missing charge control
-Date: Sun, 27 Dec 2026 19:52:38 +0100
-Message-ID: <20261227185242.24151-1-accounts@kemmerling.me>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key, unprotected) header.d=how.dk header.i=@how.dk header.a=rsa-sha256 header.s=s2026 header.b=Jo6CKz8H
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=how.dk;
+	s=s2026; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:
+	To:Subject:From:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=KuzmUgF6Woz+OHIU5uwsJQjk0duxPXIEfxA2f6wO89c=; b=Jo6CKz8HqVpFAv5TdXk9b4AhSd
+	bWu9q5ITvCW5q1cRjQ4jyJfcf5uq7PTuPCsjCLSk/M57ROVRAO0pT7IvI85udci1DRXu3/YsAH4Hy
+	arBCfSi9JcBl1BWZWOCPQ4dLQupy9acXBLOsE98NV7QkSFKBwWzvA0npMpQSf3gtzumC+QMNYS9C1
+	16iUR2MinENrckUeIR7tkF3Yb6QGlfor9gkBifdD2n5RgFQTaMICYGS+TYu4KVaYeooExVZ3BdjG1
+	s04KZz2qBh6sPY9LxVFJ1RAS/TqGzgJFw93MItgnXoBHxVOP+xW4Kk+PUYOSaSW4mC7jqTYpGUksS
+	RkLYWK6Q==;
+Received: from 89.239.196.35.static.fibianet.dk ([89.239.196.35] helo=[192.168.20.10])
+	by mail1.how.dk with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.98.2)
+	(envelope-from <linux@how.dk>)
+	id 1xhuYo-00000000NlK-0vSH;
+	Sun, 27 Dec 2026 21:09:42 +0100
+Message-ID: <3c9351c7-e1e7-499b-a668-fd3132090d02@how.dk>
+Date: Sun, 27 Dec 2026 21:09:45 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -67,59 +63,72 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
-
-fujitsu_battery_charge_control_add() probes for charge control support and
-compares the result with UNSUPPORTED_CMD (0x80000000). The result is stored
-in an int, where that value is negative, so the preceding "< 0" check
-returns it to the caller as if it were an errno and the UNSUPPORTED_CMD
-check is never reached.
-
-Machines that have the FUJ02E3 device but no battery charge control, such
-as the ESPRIMO Q958 desktop, therefore log this on every boot:
-
-  fujitsu_laptop: Unable to register battery charge control: -2147483648
-
-Check for UNSUPPORTED_CMD first. Return 0 in that case, because missing
-charge control is not an error and does not deserve a warning.
-charge_control_supported stays false, so the battery hook is still not
-registered. Real errors are still returned and logged.
-
-The bug was found, and the fix and this changelog were written, with the
-help of Claude Code, an AI coding assistant.
-
-Fixes: 14c8a1451810 ("platform/x86/fujitsu-laptop: Add battery charge control support")
-Signed-off-by: Marco Kemmerling <accounts@kemmerling.me>
----
-Testing: the same change on v6.12.122, built without warnings (W=1) and loaded on an ESPRIMO Q958: the driver loads as
-before and the message is gone. Not tested on a machine that supports charge control. On current mainline
-(a79543c10b20) the file compiles without warnings (W=1), not run there.
-
- drivers/platform/x86/fujitsu-laptop.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/platform/x86/fujitsu-laptop.c b/drivers/platform/x86/fujitsu-laptop.c
-index f435371..88252e3 100644
---- a/drivers/platform/x86/fujitsu-laptop.c
-+++ b/drivers/platform/x86/fujitsu-laptop.c
-@@ -261,10 +261,14 @@ static int fujitsu_battery_charge_control_add(struct device *dev)
- 	 */
- 	s006_cc_return = call_fext_func(fext, FUNC_S006_METHOD,
- 					CHARGE_CONTROL_RW, 0x21, 0x0);
-+	/*
-+	 * UNSUPPORTED_CMD is negative when stored in an int, so check for it
-+	 * before checking for errors. Lacking charge control is not an error.
-+	 */
-+	if (s006_cc_return == UNSUPPORTED_CMD)
-+		return 0;
- 	if (s006_cc_return < 0)
- 		return s006_cc_return;
--	if (s006_cc_return == UNSUPPORTED_CMD)
--		return -ENODEV;
+User-Agent: Mozilla Thunderbird
+From: Peter Favrholdt <linux@how.dk>
+Subject: Re: [PATCH 0/6] platform/lenovo: Enable ARM64 builds and Lenovo Yoga
+ Pro 9 15N1X11 (83SR)
+To: Rong Zhang <i@rong.moe>, linux@how.dk,
+ Sergio Melas <sergiomelas@gmail.com>, Guenter Roeck <linux@roeck-us.net>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Mark Pearson <mpearson-lenovo@squebb.ca>,
+ "Derek J. Clark" <derekjohn.clark@gmail.com>,
+ Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Ike Panhc <ikepanhc@gmail.com>, Henrique de Moraes Holschuh
+ <hmh@hmh.eng.br>, Jackie Dong <xy-jackie@139.com>,
+ Dave Carey <carvsdriver@gmail.com>
+Cc: David Cemin <dcemin@nvidia.com>,
+ Vladyslav Karpenko <karpenkovladyslav227@gmail.com>,
+ linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+ ibm-acpi-devel@lists.sourceforge.net
+References: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
+ <d4750cdb7bb18ab4b03266fc48e4f723a6c1fb79.camel@rong.moe>
+Content-Language: da
+Organization: HOW - do IT right
+In-Reply-To: <d4750cdb7bb18ab4b03266fc48e4f723a6c1fb79.camel@rong.moe>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam-Score: -1.0 (-)
+X-Spam-Report: Spam detection software, running on the system "mail1.how.dk",
+ has NOT identified this incoming email as spam.  The original
+ message has been attached to this so you can view it or label
+ similar future email.  If you have any questions, see
+ the administrator of that system for details.
  
- 	priv->charge_control_supported = true;
- 	acpi_battery_hook_register(&battery_hook);
--- 
-2.47.3
+ Content preview:  Hi Rong, On Sun, 27 Dec 2026 23:37:56 +0800, Rong Zhang wrote:
+    > Given the mid-air collisions, it's hard for the maintainers to track too
+    > many correlated series. I'd suggest you wait until the mentioned seri [...]
+    
+ 
+ Content analysis details:   (-1.0 points, 5.0 required)
+ 
+  pts rule name              description
+ ---- ---------------------- --------------------------------------------------
+ -1.0 ALL_TRUSTED            Passed through trusted hosts only via SMTP
+  0.0 TVD_RCVD_IP            Message was received from an IP address
+
+Hi Rong,
+
+On Sun, 27 Dec 2026 23:37:56 +0800, Rong Zhang wrote:
+ > Given the mid-air collisions, it's hard for the maintainers to track too
+ > many correlated series. I'd suggest you wait until the mentioned series
+ > enter Ilpo's tree and rebase your series then.
+
+Thanks for the pointers and the quick review!
+
+That makes complete sense - your fan reporting series already covers the
+read-only fan RPM case nicely, and rebasing on top of David's
+drivers/platform/lenovo series once both land in Ilpo's tree will avoid
+the conflict.
+
+I will hold off on this series until those two land and then send a
+smaller rebased v2 covering the remaining pieces (moving ideapad-laptop
+for IDEA4003 battery conservation mode + battery hook deconfliction, the
+83SR wmi-gamezone thermal profile quirk, and keyboard backlight OSD
+reporting).
+
+Best regards,
+Peter
 
