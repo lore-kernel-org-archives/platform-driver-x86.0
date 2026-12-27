@@ -1,62 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.191
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798408037;
-	b=wlcUqnq+hfRuQZYfRyvgchx3sAaKe6MWYhGk7tVfsdxFNEbjXK5/8NFXtmEgyt8Ztg+2
-	 iVvxeKa9Hlcwf6lvNTGYAbWeb4lThibu/ewMN4QpLI32SR2+yLckQlpf5HlY6GuR86ghs
-	 wFrkPSdmSTJfxQOZe7nf6NTHMatyEdXCZAS1RFb6b8CEUiaQLcSau2L7kbMyp38n2YYwz
-	 NGtkGXO58ZLCOgG8i6Bmw2HProtZwfjFfT4dUjspgcF3/tgWL39i1mf45fbi/DLxAFzYo
-	 W8FU4k9VEwwepBYXGeHlyYkWWBh8u9yog7pCktRDew1QSRcCFuCQWgyOuptTfytXo2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798408037;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=vKbf+pxCyACkidPwRRAORYjwsAlGZPTpqO+97ci8RqI=;
-	b=2ouJFI0p7i7GUbW3WzqM+4Q4rmSszCIxsY8Qncmt3m3XxoMrjZZZ0lU3EtLM9BNjVCrm
-	 TX2vHwWh27pI5xgO0aZynaqhXDTbeDk/w7/2vwf3Ha+bmg+oDe7d7nIcXtj634QitS81X
-	 E/EPr2cXXk6ShIqdRhgz/ZlQy8oHqk/pnQkXAIhsc3DITuiNg6OzQ+aQrfrWEyXmkfyUl
-	 8l0i64vaUIb6691egtFQ/CTJsheOjee5hoit4zwKMAjaC80Eq5fFzuj0mdtTYT4rocTzc
-	 DUH/D7Sn46/79YAe805uRpUIc8X5h5OyQE/XXh51zQr6zEMHf16j8VHvEj43hG5gZJw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ljones.dev;
-	spf=pass smtp.mailfrom=ljones.dev;
-	dkim=pass header.d=ljones.dev header.i=@ljones.dev header.a=rsa-sha256 header.s=sig1 header.b=zPRcpz84;
-	arc=none smtp.remote-ip=57.103.89.191
-Received: from outbound.ci.icloud.com (ci-2005f-snip4-11.eps.apple.com [57.103.89.191])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798409045;
+	b=aFDgaOOrHRnMEqX11KCl3mmJLnguY8mJ1DOk+0SeN4PNSh77kJWcs9O1/e4Le5KZ2OgY
+	 GqE5PIjYDtGNpteDGT4wMVohrqLqc2D3OaxunIqGBSRsVm0ho4r4I49RPVTXgM+SAGh2V
+	 kL7MyZIzMPxqIXRAY34MHtLkqTlqd1hTtemTgrLLvLmlJEV7+2Nf5Hf3MgwliyjNdnGGF
+	 h3Gold+t3swfRySkIhpI/tN/hTDkPvEByvpNWT5aHOtLOqUyYyuPOwZd8wEYy9SBDCjjh
+	 A1lj6/y0sgvXMF+23oeLH52mUrH8LRO2F/Yls9/z2LDkb+yBGt4zYN94YcmEgjDtW3w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798409045;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=doLZiSsDF86+E6518vnXp/YyweKQ++R7xJ5f6OLtSkY=;
+	b=JZkz0lscYjxZ79z/uhArwuYSjVUhiWj8WycTR/gbjpxeZ15We2j49J0qq39ULE1UpHhr
+	 eT/ajq4hUVEKb2irIYKkoy58Od5vlLQkdgx8Q3Mhy2h9jdvCPkVGWWFxB4ITkF3FRg348
+	 O/MUVvQu+XO9CUz3JN9YxVbWS2GJ4oU9u67L2UQFYH8lT+DJf4Spit2DE7wu+ptNJAEbO
+	 qnGdIXoovSiRbJMJI1HyoMk27E8qgnoscq7fAEfxYodFE6JcOvnZAgGQ60HDumCdhS0VE
+	 PI840r/yRGpI03MEGXVP4aMh9a2buO62QKStGv0L1d6QKvzVlDA1pC7pTk3PIgovJhw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JW2m1+Wa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18003606A31F
+	for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 22:04:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JW2m1+Wa
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798409044;
+	b=cCvYHFLAUwIOVZzI1aDwAstLSO8iNzTsIiSX2HbBObOuUDG+YrZ/ZrED1uA6qbakj3XA
+	 +t9BGuhJMuRjJkBJPysz2ho63XoXuZE3N+PQCZY6zAeKhgtpQ1SZWa1RTcjcsA/6sh/8W
+	 PTChQd7jjlITZOkz292CYGwLHdE3gD7h3VZVkPHVMKRjGLrCMrMWDICNMsX4ipl0Xf43N
+	 loXBE/2a7X+eLxtGwewAL4b6MlMyJWpFfCzn05iNOQXCiIvsA0YlpSqiMYl/GqhMFti8i
+	 otdeuPgBxFdwdjvzDrsXooQb2r9h53W8VyxxKM7Yg8ur+fL+ffOy3xwaJ4psYIoQ+kw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798409044;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=doLZiSsDF86+E6518vnXp/YyweKQ++R7xJ5f6OLtSkY=;
+	b=D+MtcytakiePWOP6Nsi394dsu17rWfDE5+i44rzibn8Vj16qcGxWx2h/0FriIaXH+oGi
+	 w4qXA2XoRREXjYvP76ucetBUohB3ahd8jqJ+Y7EeKq5vXpC8cnLWtMsq9QFb7gcpG7tSI
+	 PSvHDRnO5lVnZMCNxqRyaSjWgqnOwNxhBc+L06CB+np5QkKK9ekYYyQ9ooQWBze3uVKZT
+	 FF49/3BClrKQ/SbcrNayUFPGefMGfJeoLhe8cacLZDH8mhEDVeaxTJt6BKWCpi75SmPc2
+	 J27Uc98H4uIG5Y6yz4Z0G65Beb2+qCbDnToFoUNe4NUIQ5KW5qG5F0UyEjfvyyTMBQw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88744606A32A
-	for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 21:47:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88744606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ljones.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ljones.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ljones.dev header.i=@ljones.dev header.a=rsa-sha256 header.s=sig1 header.b=zPRcpz84
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-3 (Postfix) with ESMTPS id 909051800166;
-	Sun, 27 Dec 2026 21:47:13 +0000 (UTC)
-X-ICL-RepId: 01a2b978-d4cd-79a2-bafd-b2d0f58995e7
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ljones.dev; s=sig1; t=1798408035; x=1829944035; bh=vKbf+pxCyACkidPwRRAORYjwsAlGZPTpqO+97ci8RqI=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=zPRcpz84KB1IC+Usgr2SbUIVqnKGjS3K8KEMmFbuAwZV0eWnV8GaxKDb87Vsi+eXzyKD+teWQBR50Qlfw95cC4PcmQFUPgSXfTC4GOdWPB9Si85LWHWMpFxtCQLJ+XI3KdN4/7ShP3qRBRDwhi4eM2aFwneLuhtIBe938Ik+CBqzfgPJCST752h/AeOOh01eTw4mOcYMN7TpsDL91oRUSCm8rp59ohXgnzFyTGnZLon3hSUGhpIUelrPpo2uOqgWDcJAzpbcu5g/ohjmb5vtw+SdglpXT+dDhtRF97r8q4FzqogaJImqMdJUhRgVajF52+3S62DEzvwfbTp13P3pnQ==
-mail-alias-created-date: 1566896761000
-Received: from localhost.localdomain (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-3 (Postfix) with ESMTPSA id A07DC18000E0;
-	Sun, 27 Dec 2026 21:47:10 +0000 (UTC)
-From: luke@ljones.dev
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: corentin.chary@gmail.com,
-	denis.benato@linux.dev,
-	yaseen@ghoul.dev,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	"Luke D. Jones" <luke@ljones.dev>
-Subject: [PATCH] MAINTAINERS: Remove myself from ASUS notebook drivers
-Date: Mon, 28 Dec 2026 10:46:56 +1300
-Message-ID: <20261227214655.72641-2-luke@ljones.dev>
-X-Mailer: git-send-email 2.54.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 1B5AD1F000D9;
+	Sun, 27 Dec 2026 22:04:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798409044;
+	bh=doLZiSsDF86+E6518vnXp/YyweKQ++R7xJ5f6OLtSkY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JW2m1+Wam5lBt4WzXIskNK6q9f6MnbmEyz5OG1efK1UvcUkxmV+Ue1tT8MeFQ86tx
+	 962vm/x1Bqd5K7NfHFSQ7fyUDyyCZ+UzmVvKqbxFbEoH6syW3BWIUpky3S81XBvVgI
+	 pxcaUYpDP4m8ueJRKUUtIj6ULvY17TemiEWFTs9WsXs/RJT59OnUXD2gJrXdbaAM7g
+	 2apmVnrbof0eNA0f4oWTNWumOq16rIB3uEVpNZjsxF0/ujHXkvwt8Io+BANLbDYNC7
+	 0nDueqdaGxkIzy9EwFjvzsyXApVC4VMsHheJofJc3YamGjZhpZMYfswFSahDGeKpvV
+	 u79cvpz9+uERw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9B62C581E0;
+	Sun, 27 Dec 2026 22:04:03 +0000 (UTC)
+From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
+Subject: [PATCH 0/4] platform/asus: Notify userspace when the XG Mobile
+ connector changes
+Date: Sun, 27 Dec 2026 22:04:02 +0000
+Message-Id: <20261227-asus-wmi-egpu-notify-v1-0-9ff6ad3a6f91@hsal.es>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -66,65 +84,63 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: 6KQxD_LHkyQeh_oZFDYZIYcWDoRCPJDb
-X-Proofpoint-GUID: 6KQxD_LHkyQeh_oZFDYZIYcWDoRCPJDb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA4NiBTYWx0ZWRfX1LaxMLeXlEjA
- KEGFrm9BaiygNxcIIe1y/kFhnpw/E2vJ2L/3IwS/yJM9G4wd/zD43p5OgYbXD6vfu29L3jrn0xa
- uAPjQ0XrVzYZKF+SjAlEkC4Kc1GWc3A=
-X-Authority-Info-Out: v=2.4 cv=WdqZ+EhX c=1 sm=1 tr=0 ts=6b318762
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=kibvr5HLtuNvmma_iept:22 a=EmTZQha9bAnfYDchpHGQ:22 a=pGLkceISAAAA:8
- a=VwQbUJbxAAAA:8 a=GR4XkFwWI2QjcPidWfcA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA4NiBTYWx0ZWRfX62HPAZD2wE8A
- o9VKBdXge8VOhpnU7XGicd3bKocpiGJxkGVVmHlqhldla2fBHRwF6N51WIPEdjaxnYVN1G2/mr6
- QlA/G2lMNrwZfTdHDuVtaMisol2PCTP3YxPBqqnM6LW+P03lBuQu3DFqPcaqRItgbWYE1BGVcEH
- a0Z0XmFKlftXxRDzwomf+xom5Ye4J69DX1qnjMJb4Zjj+1JE78guVUJwbNRAMA8eV+7zkU0pmIg
- sP/UOLz9DFiSxSv7VQ+r7SmvyS4NiUALkjXamL9GPeQ7vdL6Cph6jCvzhdiB/n+vWbVFa28IaFV
- vp7ieM1DyPk3/olrCD6l5TjnJxQ71OsT1sKj2YGlscUqkjAEV2OdPibkIrxbVA=
-X-JNJ: AAAAAAAByOFaBGDGahp6kvhRjWQwbfOWbQNMQR9Jvg2xDEqOOoG7VFNax/gkUQ1AOGfok1
- mJdR9i7uJkEClX2v3qM2l0EL/dz4mbuaema4Eca6PVL0LTeMF0fxeNrwDOfED6RqWWc5oO
- /dosZ+xHy6gERDmBrytAX0A0aoGDuF4fhn27x/pAAHoR1WhcT2w8MLLBfnI+sRvSGfg+Gp
- 9Fzpeq20X1nukt1NmSvd0wRitUXVeguHWI5mccvLgDbICD6fQG4CQaWa9FaGPyDEtHUTmW
- 1Vbf1CbVvEIwJFDY6HAdD7rrW3QGqcS7bwROK/Tuk0fhRyx91HtRTPxpXC5LM0pk7fLtaf
- SGwuZ/oH25K74Nc6hOlSem1bQBIK7F4u2wf/ncM4ueOA840de8WNYEtFrXaXJoHUpOc5lE
- Lfzo5ySd0REHAZYwOoiRI8ZAQlApkhmtPBMOdcCi1U+qb+KzsKGq4m2oKQvRQO8YT3BTSH
- Qblh6qjzg7rT5FEMGgkrwmWQR2XlD+4HCNm3k0DxI8IFAGFeYAAmp2cacYR0D/D8TIzlVw
- H1N74DlrvlQ31e7y47IRCgNiQijAnx8/2gipCrs278Tq8ZrofYFa60hE3p5wIkZv//muvy
- YBRmWqy0XNF2vAmjTIpoY8OH3FEUtsK+Ubq/CaRx2xazvExFCS31YHDFW7AH6N1F/BK9Tf
- G6KkzOzGczzzPwbTz1geIaQNIFqRKQJXTCfnAh/VUrPxUPLxyc2r+vSCYEC5pe26JGXzMR
- HSyZCKSsHxfnYpn/OWiK+AAtSId9QBpMpjdKtf0FD4YwouWIZGTVK5rSLApwllphVCOh3x
- SCUxgb7iHOADHQsj3aXi2IIqoSr+9w1A2sNC3L8vXpDatpio+2mZpz+FS5cU55XyLEtjBf
- zQ3s6+lYr5ktfd6sVOttVR+BFF0IeVB1ZAgpkAA70ZvSVIosFm+7f5v6dS/XBKwTQ+LrP0
- JSgM4KZ6oXzkf7QqDdFmb5i3Dm+aPk9GvgHkjSsBPJq6lsihfdzcbSUXg6UxMQ40Kkat/B
- MT5OVTBmWrJRZ/tU1szVY0ttcsfeBcBOFVQC3iM6y0QKJbMBotYMJhTv+krKG+GMCrd90F
- ckaCIo2nCiL+4YGVGmJIn3TmM7M4C2fLKA5BldfzPG/BdXa7DOsY9b6owB8STrVRt7nQmA
- aoPr+sYkwh2Zom/Ak4glKPwYFXb/Ug8OWEQTjmUaWmUP+LgmPyX5qatV3MyG+W2UMpxyX7
- vHV1KAQH+S29gGTu4PtRrn5N6WGAqWg=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1g1oLAq9SukinWY0QkeZONYi3
+ r1jXb7F/xuYRBWDW7FBlEVNx5BRXQpwPYdOUF/ZQCU1FVGLbMnw81aUbkoYxln9F1shR56pZr5
+ CTqcoXtf/9v44bek5iJuPF+z7D9erYGd4AAAA
+X-Change-ID: 20261227-asus-wmi-egpu-notify-7e2c2fa23aa4
+To: Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
+ Ahmed Yaseen <yaseen@ghoul.dev>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org, Hugo Sales <hugo@hsal.es>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1455; i=hugo@hsal.es;
+ h=from:subject:message-id;
+ bh=pLiPbgns1zmUi655PPmlH7CqFmIYAzDiRJ6E4CxtbJg=;
+ b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsg27g1mE3H928dzifVbjN1fI04b9KkMD97SavwV9C
+ ycfM1kVfqejlIVBjItBVkyRRfeGJwPLxMkzc4qeL4GZw8oEMoSBi1MAJrKKmeG//8W81hNSHyXE
+ bgmsW7/Am+3Ypv4LNxaqHzypuErkl1XtKYZ/Bi5BFopBDW9uZDqXSp/dxHH3Utzkz+6JM5SmfBT
+ /oBzIAgAmL0ig
+X-Developer-Key: i=hugo@hsal.es; a=openpgp;
+ fpr=193D095149CF7E8737B39064D912B0DB205A91C1
+X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
+X-Original-From: Hugo Sales <hugo@hsal.es>
+Reply-To: hugo@hsal.es
 
-From: "Luke D. Jones" <luke@ljones.dev>
+I have a ROG Flow X13 GV301QH with an XG Mobile, and I want userspace to
+react when it is plugged in or unplugged. The firmware sends WMI events for
+this, but asus-wmi only logs them as unknown keys and doesn't tell userspace
+the egpu_connected attribute changed
 
-I have not worked on these drivers for a long time and have handed
-the role over. Remove my entry.
+Patch 1 ignores the events in the asus-nb-wmi keymap. Patches 2 and 3 are
+preparation. Patch 4 makes asus-armoury check the connector on those events
+and call sysfs_notify() if its state changed
 
-Signed-off-by: Luke D. Jones <luke@ljones.dev>
+I interpreted the event codes from this laptop's DSDT, but I don't know if
+it varies for other models
+
+Signed-off-by: Hugo Sales <hugo@hsal.es>
 ---
- MAINTAINERS | 1 -
- 1 file changed, 1 deletion(-)
+Hugo Sales (4):
+      platform/asus: asus-nb-wmi: Ignore XG Mobile events
+      platform/asus: asus-wmi: Let other drivers listen for WMI events
+      platform/asus: asus-armoury: Support custom show for read-only groups
+      platform/asus: asus-armoury: Notify when the XG Mobile connector changes
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index f5e41ccacbdb..0153f367af3f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4261,7 +4261,6 @@ F:	drivers/hwmon/asus-ec-sensors.c
- 
- ASUS NOTEBOOKS AND EEEPC ACPI/WMI EXTRAS DRIVERS
- M:	Corentin Chary <corentin.chary@gmail.com>
--M:	Luke D. Jones <luke@ljones.dev>
- M:	Denis Benato <denis.benato@linux.dev>
- M:	Ahmed Yaseen <yaseen@ghoul.dev>
- L:	platform-driver-x86@vger.kernel.org
--- 
-2.54.0 (Apple Git-157)
+ drivers/platform/asus/asus-armoury.c       | 123 ++++++++++++++++++++++++++++-
+ drivers/platform/asus/asus-armoury.h       |  11 ++-
+ drivers/platform/asus/asus-nb-wmi.c        |   6 ++
+ drivers/platform/asus/asus-wmi.c           |  46 ++++++++++-
+ include/linux/platform_data/x86/asus-wmi.h |  12 +++
+ 5 files changed, 190 insertions(+), 8 deletions(-)
+---
+base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
+change-id: 20261227-asus-wmi-egpu-notify-7e2c2fa23aa4
+
+Best regards,
+--  
+Hugo Sales <hugo@hsal.es>
+
 
