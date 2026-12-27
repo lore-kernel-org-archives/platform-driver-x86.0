@@ -1,52 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798384010;
-	b=AWvcJZX+0f9fFmxw3Pm9qHLVm4+raSu4N51A1Xy0EnPV4JmngPQb9pzywoeQHYKzm2nN
-	 pJEIDnbDXaJR8bqzovfAqv+gonzBQ8nO+9AA9mA80by4jdR6p4Wn9RnJdRyLuloBhoWBs
-	 FaHDfGsFJGx8h8XUxImuAvUfm7LhOVD2sGZScfzZxQbMrRe8b4EoYDrT5t3q0Jr3WFtv3
-	 NymJAAZwQYFv1OVAc8BSoNB3nKfH0qg8svktt5FH4umioI0W9+WOpUaxzUsJjgWnxGdYd
-	 +h+8FEezI0p5SgRNsIoVQVQDeY9GGvXsAQGiz2vBnAffFgPnZJwDY1802K05wXqPEfw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798384010;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
-	bh=qk+IQyh4l8eUnoQLp49fon71mFopQyYAmT4FBWSjqsQ=;
-	b=CKA06d94tYAhA4eZ0Y+PRyqnkWYacYEhUkpEjVWgR8JcRIN9Za0Xh6c3IZw22ww/4n1S
-	 N5MakR+PnOttoM1DEq6h7r9Eq2ZT57S0daPseR/cGs72WuzQ28dyaMmqETeCc9YMFA37V
-	 iVvdfZQx6oz4qaywIeI76ZaZg7W2ulGfj+qu7pjH7cafmYhGnuM/uxgoXeLCKTkPa+q2B
-	 bGffTpXD2A8aqpdd47DdaFMbcEyoodnyRtxHtmmz+g4UBsNwMw/aHcjJF709CtF8NuAMg
-	 H2OVvh8gFMcG6bFSnKTKIzeVggsCpxOT14Ecdhw6Zr5atERUZCi5AruQhJ++sZp8bjg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=hLyhauAZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798384252;
+	b=n/82ts4H1f3ar6uHoxjlSjIEz+52WqO7mtC7+zSRMXBqfdcZtQOH6TAinb7TB7v4Da64
+	 0EnloY9tFelXK1AiNr/0DBiHiIHmmsnrhwn7iKxdCG3DvzIpsPRSWD+GSeJsnVQR4uAmW
+	 FTvh1bXXJ3WUSvOxDm8XL18E2Jam0tgAcqxlktpCmOWkA8TPOldjabwNLZYZZ5vo8tXrR
+	 p0nL3RFDa6PH2HtfwPxRb1xKTV5IZJ2hMHUA1il+AvKwfnOwWgqQoeJt/L/ndAKVKn4ZU
+	 qj0EbZL4nycBfIqp9QsCmr8gggwsaroK0WT9J+kvKwVThqB5XF5jhMH0o6Z8ZE6uk6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798384252;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=R+yNN+OnFenG/sOk3yTrXLY4wjN3o6wbRKwiu5MicIY=;
+	b=jgLFhJv+LdM14xSg1auCNTE7utIYiJboV1zxtU61gs4oGx0wLfib8dQbmBxRftcL5SXG
+	 mdVo4x45kC39CmWP8C8B8z3sXQEnSJF1tjlFiVNTtpKuCpEVwcQtU/4Sg/mjNSJzgT9Bk
+	 AQsVja0OAYx558dkycgz2z4Q3dnz9btH5oHqR7sK/puNgMGnj2Ib8AlidSavvuBHBP4hg
+	 ejqnEFF07Gr/e2DjdJ4LVDmYAdljnYIPibRhgQzlPQwlPTpp+ZW9adLdGnoovDNaZ6PMg
+	 7VBAU4RXEvsl/19XcrmlEFv4MqR+HwFprjBzAQXDxMh76U180eoVZwRcyDYK5eV6kDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinsec.com.cn;
+	spf=pass smtp.mailfrom=kylinsec.com.cn;
+	arc=none smtp.remote-ip=54.206.34.216
+Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 366D5606A31A
-	for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 15:06:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 366D5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=hLyhauAZ
-ARC-Seal: i=1; a=rsa-sha256; t=1798383994; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=kLqt+7hbf3FAeraH4PqWr+mVjAOa5v1GEEEenQ6Nwmj+C1e4NmtsOfijlo170t7XLcywHHDXelf1S7VlhP2aXNEwsgaQCD/FDQzrn2DbCW7LCXo4c33PVydtJtyqgVHwrVJPUvgY95eftGxfQUTJupQX/9lVUCBTWcGfq8/q3i8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798383994; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=qk+IQyh4l8eUnoQLp49fon71mFopQyYAmT4FBWSjqsQ=; 
-	b=Mxnz4F6XrBJ6lMTGs6N196QIK+AeBdbq6jS9+pGgO4PtWLclPp8DNxLjr/eAuCVXQjl0kSWMylBA9YzDKbEiqBmk+sJDAfQdnzpFcY+kqzLcpdNqz2AZJ8MLBj02v9rN9AL47Lfc/5w7eIawecomcXjFDzX4uV2ZSpRhjPYOXnE=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=hLyhauAZv71fn5PlUBP28laRSqw+r2fLu6lrnlH33/9GSm0/fSzgH+VrvgQP7XkfnbV2N60qkFn7PvHQk2TfGLrYgdqzEy9gnPrney0zkUMih5Cz8KBBaTjuhmn2gJ1ct9Vpd5YZaFcthtkPIfGxl9qxtC/TFqE2GB4v5ypP0LrLJleJagFZ950PwMlVb7ZMxYKa+ObvAKH8g1UTYnXuVM81zWQAfIwEnNm34mIcPMs9ypVW9e+NRo708V29B1i9KmL8dTufWzPXppq8c3/xFoKhK7+ANgt7ClAOgrNK7g4o/C3Pi1AwCU+iIrJZGcStHV4LO0i36Ql3T4ExWlrDig==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=qk+IQyh4l8eUnoQLp49fon71mFopQyYAmT4FBWSjqsQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798383988800858.6412684899967;
-	Sun, 27 Dec 2026 07:06:28 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B4C606A31A;
+	Sun, 27 Dec 2026 15:10:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1B4C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
+X-QQ-mid: zesmtpgz7t1798384197t0b76fe2d
+X-QQ-Originating-IP: q3AAzyxkhGE3szffzk3PVWdaQM48+Yv4o3iRvkCm/34=
+Received: from localhost ( [113.246.118.164])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sun, 27 Dec 2026 23:09:55 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 3895087512421342748
+EX-QQ-RecipientCnt: 9
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -55,47 +48,73 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] platform/x86: ideapad-laptop: Drop unused SERIO_I8042
- dependency
-From: Rong Zhang <i@rong.moe>
-To: Peter Favrholdt <linux@how.dk>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Ike Panhc <ikepanhc@gmail.com>, platform-driver-x86@vger.kernel.org
-In-Reply-To: <20261227-ideapad-drop-serio-i8042-v1-1-b8424207e52c@how.dk>
-References: <20261227-ideapad-drop-serio-i8042-v1-1-b8424207e52c@how.dk>
-Date: Sun, 27 Dec 2026 23:06:20 +0800
-Message-Id: <179838398063.55900.10000390318737965436.b4-review@b4>
-X-Mailer: b4 0.17-dev-106ec
-X-ZohoMailClient: External
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 27 Dec 2026 23:10:18 +0800
+Message-Id: <DNVM00LZ5G9H.2P0IFXLXHLB1W@kylinsec.com.cn>
+From: "Luo Qiu" <luoqiu@kylinsec.com.cn>
+To: "Rong Zhang" <i@rong.moe>, "luoqiu" <luoqiu@kylinsec.com.cn>
+Cc: "ilpo.jarvinen" <ilpo.jarvinen@linux.intel.com>, "ikepanhc"
+ <ikepanhc@gmail.com>, "mpearson-lenovo" <mpearson-lenovo@squebb.ca>,
+ "derekjohn.clark" <derekjohn.clark@gmail.com>, "hansg" <hansg@kernel.org>,
+ "platform-driver-x86" <platform-driver-x86@vger.kernel.org>, "linux-kernel"
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] platform/x86: ideapad-laptop: Fix rfkill use-after-free
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <C715C8240FC0D76B+20261226140252.21931-1-luoqiu@kylinsec.com.cn>
+ <179831309289.25444.16107490104447298046.b4-review@b4>
+In-Reply-To: <179831309289.25444.16107490104447298046.b4-review@b4>
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: Ncu1oMVBQDrnrY3e0drFkZwlX94p8zIKB4uNR3B+jdoY7KHXzpoFxNmf
+	h5zfoaZsGFRy+N1yUQZhsKqQfewHap5AdfRGOutRKg3YYbeYZTL7DJuKc7Ayi915Hko6NEr
+	kBaxwgtckmRmlUYqOZbZmWEskSYOT+mebXYSh20czhL0n6fNNK8VThotXgFGWwXV4nsZfxp
+	Kb96g8lKVl82bU0RA15FKCuDbzcrBEcXlqX6OhiqUVgvLEsZgU+3R0WECTYYP1KgFnJmdAh
+	yXiSQDY4PYnJeyVA9LAkAWGN/nKikj0r5rr26iY8ZWyO83RcN8V320YNyvGFlrSJlkHdYTL
+	tV8IZ7VjgxMCrj7vefJY6BgHCBXYhD6kKBQsy3RcavulTJ1OuOFSc+E+rmGlu4uGLIAJhX6
+	PEZ67g0fVdESMj5qU55xIaH7FGHWHGhDjPKwZlqi/GUuyozKM9dwKh051h5uudTlaUElTTR
+	hhJIhKF+4+LDwoaZwZJyVHpG83uRj3l/VoYOfRonrVViXecropf1oy7jliBE82DCasBSVuy
+	KYqMEEU/dGxCDFwOO2K3USrGXPU8u/P1Te5jasF4wH6TJK2H/Z2D3gwYrke2Y/yZJaBUOEX
+	rkODG+x4Ezpqb0hhI1W+46VQmoqKP6g2/mx1W2wRdpSBOGs3moQumD+kJ6gTlfa5JSN7kHv
+	1G8CutL7szIV/KhYwXXhlNeAwtmYWqG7M+wf5rZi7XW2a7sBobdcOS33aQv6komyceiBUe/
+	6/GCZEDzTZl02jqMCrg0xNzouZsaQn0+KzaXueNYIsjp7NxPEnqlTnS7fQs1wRKCF391qPs
+	vKKjl0m4l5Q5Tz1/xjW9I7jVuw1HCvil3j0PgTQAabXDd3dqQs/723IVxFwot81SBgCxHj5
+	UlhaD5OMDkNMoLya4VJbsD5PP/WkGyDp8H3/CNrABTSYpTtAH15wWjZzP8psF0uvQcVV8yW
+	g4VV+nnLxYj4CwOzbQEUEDMe8XOpNxQlQbPd7stlb2n/mP0xHb2hMum2tiw+Ovw3fe/otAA
+	3vNXw1eWKnG6ZC3fm8qt2nraBEVVMXprlHwxmD0rP+rSea2w3cVeAvH6PNKZxFbFmT9HWGl
+	r78b+obFkKfAM2cSjJq9MM=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 
-Hi Peter,
+On Sun Dec 27, 2026 at 3:24 AM CST, Rong Zhang wrote:
+> Hi Luo,
+>
+> Thanks for working on this.
+>
+> On Sat, 26 Dec 2026 22:02:52 +0800, Luo Qiu wrote:
+>> ideapad_register_rfkill() destroys the rfkill object when
+>> rfkill_register() fails, but leaves priv->rfk[dev] pointing to the freed
+>> memory. The caller ignores the error and ideapad_sync_rfk_state() can
+>> then pass the dangling pointer to rfkill_set_hw_state(). Probe cleanup
+>> or driver removal can later pass the same pointer to rfkill_unregister()
+>> and call rfkill_destroy() a second time.
+>>=20
+>> Clear priv->rfk[dev] after rfkill_destroy() in the registration failure
+>> path, and also clear it in ideapad_unregister_rfkill() so the unregister
+>> helper is idempotent.
+>>=20
+>> Fixes: 58ac7aa0c308 ("Add Lenovo ideapad driver")
+>
+> CC stable.
+>
+> With it fixed:
+>
+> Reviewed-by: Rong Zhang <i@rong.moe>
 
-Thanks for working on this.
+Hi Rong,
+Thanks for the review. I've added Cc: stable@vger.kernel.org and carried
+your Reviewed-by tag in v2.
 
-On Sun, 27 Dec 2026 15:56:06 +0100, Peter Favrholdt wrote:
-> Since ideapad-laptop switched PS/2 touchpad toggling from i8042_command()
-> to an input handler (ideapad_tpswitch), it no longer calls any i8042 APIs.
-> 
-> Remove the unused <linux/i8042.h> include and SERIO_I8042 Kconfig
-> dependency so the driver can be built without CONFIG_SERIO_I8042.
-> 
-
-Please add a Fixes: tag and (optionally, depends on whether this will
-enter this cycle or the next one) a Cc: stable tag.
-
-> Signed-off-by: Peter Favrholdt <linux@how.dk>
-
-With tags added:
-
-Reviewed-by: Rong Zhang <i@rong.moe>
-
--- 
-Thanks,
-Rong
-
+v2: https://lore.kernel.org/all/9DB430A30105CB5F+20261227145520.10141-1-luo=
+qiu@kylinsec.com.cn/
