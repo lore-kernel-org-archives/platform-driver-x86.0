@@ -1,92 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798417316;
-	b=35MJD0icHgj+zYVIpu5upCjMh7bfJkusOR2/xMpg3+hTP7aEeQREawJwSsRaspAb/MkI
-	 Wf3jZM9c8KnQmX9feL09Qen06SsQqJUcDEFR0EsecrrM78YMoSfJ4qoFxuHVAFBTYNGbW
-	 lC9mf2+VtYEnrRFepm3UPiUJbnTWt2lbNmfUJ/G2ln/cJ/9/TSNZHPTwfMwFjS1id5kh6
-	 NshzS6va8A1aSXhxsDN9uvP6sy8sf+AQxVM0S7WMUSUSyBRwFd4fKqAPnvV2lGSvPDNvl
-	 wf9IX2SbaJa74dUpFgV56zQhOr4AIZccQiQneoXCKo5gtLpRQyh4qzTYh+b3GlzNLJg==
+	t=1798425502;
+	b=ldTMAS83YyND0AFaWrD6Gn3q0b/MSYewXcQlLFECqXwAK8YG304jPW3codwDrhANfrvP
+	 IlzmPwmK7kVBPb9SnZBUbk30M5OiP1P9W+39aTjna2lZ0DmCoVkZl5O46TglGr+OIXOKA
+	 4ZGZnS8iqI9m/favElS/WvgTp9L/rgbl4A4bSg98OamMCjjeNyeRbS/DpuQNWoxghOCxT
+	 t1UA+HObZJnnMGYgqo5MLOcdwfm1ZBjjJJZS0sFJ2z3U9jtrw31/xkBv/puEQqFikoLw1
+	 o8nbSrvAJSpXob7kTomM94j8oer4xYt0wOlN65WCj8OkYf0w0JWAxMVzfD7tf7ULtyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798417316;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=FvnLOqT+nADUiLSuGOHAF2ZXcO1PAkonpYZCpo6iaRk=;
-	b=1yNBwhfcIpbpPVYcl0OzoXTNLe5kOmMgMgf11zQ82fnikINi67LulpwHWi12CbkWgeKr
-	 uy/DJjSz6TSCOUqVjxBWlGfgEgj0K4xZPjF87Tlw1YxhlgSlDF28+kwiTQ3I4j0UZdF/z
-	 V0489JHQExiNAGHFxxE04S3MzDeiS9n0rVb3hmxrEXvlH4TlEJ4MMMdLF1/rezPSBIc4L
-	 KOrlJCDGEG4DcIvMUGvMag3msNS2Yy1hDOiCbkTmVZfAFYU14WvcndFwOgeDuragibcFV
-	 s9MV/vV1Z28lIkgHH/JuRj3XVMb22FUzBZfk30P4vNcVDnrnRoYC3CryrxI/t8/EvtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798425502;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:
+	 Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=wv5ImnZDkG/2mdf3OfeFa6/HqhI5oA0jyjBI99rmz1U=;
+	b=HEaa3LefOHWGtpgEaHAtM9mIgeIwM310cmeNOn0cWFLaOTrcdbx6Sa39FGMmXi/IrcMI
+	 h84j0wF1/POHOFCZ2G6P6unMa1zrnAVPC14fLiNYdgw3WmA5Nswirle6473RxtXfiEb3h
+	 sxbR3Fl634kY7cG7Cj+sKu7XXTiFLYHQJtrM/RTKCj38Pl7Gh1WwcLOinQjSWBp+2iBbu
+	 1klwCG+Z/eok2giluGK4RwfqSUGQ+Su2rOCc38/5g+auRuriDTC+JChf9ZSzy09uOJFoM
+	 ZUjZ45LdXde1N7yJX/SaYzctvOIiSiIPU4xIT+02I9SRusfdGZTqpb/tgAVSQQSd4JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bGsb3n5p;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=kylinsec.com.cn;
+	spf=pass smtp.mailfrom=kylinsec.com.cn;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777DA606A31F
-	for <platform-driver-x86@vger.kernel.org>; Mon, 28 Dec 2026 00:21:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 777DA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bGsb3n5p
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so43398455e9.1
-        for <platform-driver-x86@vger.kernel.org>; Sun, 27 Dec 2026 16:21:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798417314; x=1799022114; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FvnLOqT+nADUiLSuGOHAF2ZXcO1PAkonpYZCpo6iaRk=;
-        b=bGsb3n5pzlzkZRbeKAqlaXUPHHlFKVevdrg+uN9SoPs/2NpcRXhDPcckn1v+931SqR
-         UdFXopjPpB/OsIGOHUu53/GFRnJYW+0laQSy6psW9ZwnTJlM7KwYQzr0AFDquci9lhq9
-         3oA7ND20Bz5AyAsJto6K7YK9+NZN9u1+qlTV43Ztd2j5MuVlcI3oeA+4ZMWrDLkqgBOj
-         4+f8MJOiIYoUlwibUMBFVHOoLLTiO3Y+oR8wISKDVJPZUcd8W68Xe2kZ/i6JuII7gzoh
-         KDlU5gJZJhwsuVPtTQNMDv8oefaAw62vewzbO4GHQy7QmZvjd16LKTyP1uTTHywAXu7N
-         p5kA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798417314; x=1799022114;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FvnLOqT+nADUiLSuGOHAF2ZXcO1PAkonpYZCpo6iaRk=;
-        b=bxzMyWjfYuOBVKxFRiUxtVnm0aZcqk1tXh1aTlyN5I2gOpYbEOqZs2to3NvJK/9Gvu
-         Q0Sm5F2PJAt68AcDEFVRtwnNSBSjHh9Qy/XJtkxHtjhZpnVVmHz3KwYvg7GJC4ZKY8NM
-         x2aT/JHMqgE3+GtELd87IlkLNnjxDezk/pbFlCpP9M4CKxTZ/F4OUShGcpP4wxi0/Wjk
-         BrT64oZOZSpwf1hvR5ZtsrHRPzBHmJWlSfhEVhTKhqVB40BuMAZUeudZG3wcBBv+8Thk
-         VACz6Cn9HNV+/ofXMWzQKQOvyFVMdpaaqeFpkHo6xLlPQ6rx+rDC97IwwjimPGK/Fi7X
-         0FNQ==
-X-Gm-Message-State: AB4q+uFeDiAH+yj4xFw/sAQu+IjsgskxzDlkooQzjlmx66UZrjPVM90f
-	gewMq0y4It0qmCHMKvLKY7/9ltg5M2BKcFyCsx0PSgq9fn/FPqI1Ad0W
-X-Gm-Gg: AZFdTZckFEsLoJfDKSg6iEVXqvx7od0nOhULoLQel/qS+1uLNmF/oE6dwtZihbbMTxt
-	vvcDrfxwdoTkxhy0tVHMiBkiftfbyoZtdqwDj5b05n07sj38Kr9TKdGT6bmZ9/UnJEf7Q1pI8z/
-	8I1n8nywT6fm5vYSP65AHf/Xml9eYrJ6PC5lNTH86Dvc5pBbzdrk5C72bq0qDtBN7Sf42+ffMdQ
-	urGIcErhWhE+2oRAlH8OqKZNyiciHzIY3NTzgDAhc9wiVa0fYuzV/ErjB5/5QhOVUfkjHXS/0SH
-	YZ+yaAZ8BIVaMqr6DdjHXj86ckS0VdBCtDWBlbmj7eeSwUbvbr1cOYvZCutRxykHfPWwKABZtm5
-	S+ViGMIYbdKSkj5dE5XVWrdY/2XK5VvYIDKxYCLGM68zOmOwHZSpiEutl/wSJjRBU5O9ivGkkA4
-	I7ThNscTPx0HMXzbzgwAAUd0buP6VQ8cL/HmZbturb2LB7GHXsRdzkzkE7t4xDKyB5d/hxC7pgg
-	mwlN95f54Y0PEKQVqhPnAhPNM9Uig1LdcXC8GWm8nZQEwq2OFniFzMevOLRfC2zWp8CEsDnshS1
-	mjEBRayxnnqXfVolN7VMnRmE1PFWlNX9Bb/WTGiAM0iIYxuBLWFiSEcH8hxBO1OQ/OLS2XqHjiB
-	Hxxa0WPrSudvrlO71qetgtE9RwEur7Pn8lt+ZdTGC5OoN2ppWNnrtjLdALJoj5HzlVAIV/DBu3V
-	PWygAnebK9nJuN/HCZnuz/MvrXWrTk7mrAsXEsu6piKXG3VY1l1T4s
-X-Received: by 2002:a05:6000:220e:b0:4ef:f933:e492 with SMTP id ffacd0b85a97d-4f00e1d5c7cmr30769465f8f.48.1798417313634;
-        Sun, 27 Dec 2026 16:21:53 -0800 (PST)
-Received: from localhost (host-79-0-11-79.business.telecomitalia.it. [79.0.11.79])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm49067640f8f.6.2026.12.27.16.21.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 16:21:53 -0800 (PST)
-From: Luis Di Vittorio <divittorioluis@gmail.com>
-To: jlee@suse.com,
-	hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEC8606A31F;
+	Mon, 28 Dec 2026 02:38:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AEC8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
+X-QQ-mid: zesmtpsz8t1798425354tcf2b6d07
+X-QQ-Originating-IP: JVjzf6txyR5Lw8rPRlU+5xrRHlScnrNli19HvZmzWSg=
+Received: from arch ( [175.0.188.152])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 28 Dec 2026 10:35:51 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 5086568084028710745
+From: Luo Qiu <luoqiu@kylinsec.com.cn>
+To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Ike Panhc <ikepanhc@gmail.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Rong Zhang <i@rong.moe>,
+	Hans de Goede <hansg@kernel.org>
 Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] platform/x86: acer-wmi: fix rfkill use-after-free after probe failure
-Date: Mon, 28 Dec 2026 01:21:52 +0100
-Message-ID: <20261228002152.150536-1-divittorioluis@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] platform/x86: ideapad-laptop: Fix DYTC profile use-after-free
+Date: Mon, 28 Dec 2026 10:35:08 +0800
+Message-ID: <F06BA9926C942537+20261228023508.182979-1-luoqiu@kylinsec.com.cn>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -96,157 +61,192 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: Nw9C1WBu09hPvr+h7yjUrmwwDXcFSMBbwwin2LlV2GLixN9a1mzT/1+G
+	3bUUWid5qWfic1YZC77IXEk6fKiFM2/oeiQ1BoSu/xjrw7bdyZCuocZQVtqgXCi/8DNzfJq
+	S59CEFEfKYWa3eKl27FbGuriVRkjlWjUqFflxKDN3C8Q7al3cUqhmdaLXLTSVXsE5ou4UDR
+	Cy5jbdcyvjmBQZO2Zdig/k5woMuR3/0lW+A6tGzJwPsAT12FeNsv1dAUjIz08ZMVgoYldjK
+	ohU4ZPaGH1yeWTsUk0J2RR/8v23D2LiV0YCzd0CPQohg53njoRMYLMs0pJsxwvVjmKix10l
+	e2z3LGvQD41Y9kdAuKtgq91obSzaSxy/r+ToQQBwiE2IQd+Iu5vnR2IIQ0ysrrWrY/8zOJt
+	jDvrxTX7/NZgPNctlDTzkhxlKgoLdtN4gyjKznGVYEMt9hxSI7RXULa/Y2VX/ULM9j5FrSs
+	VdriY6LweshZq+atnnOzMgi92Pq7bNNhy4ExAU1urVOw8WpXHVyG5v7fsj9m71wX5feLKFA
+	8tRyZUMPhMnpQmHKEUP9+RmZt9EIbe0B7zENRZfLGDWdbhMgoWHuDs9MSdvoHkJUnLj66Xd
+	yn9Zvcn8ioO25nHcJZTZMIRM1RrvAorA6Vgu+VXTytQDSe43BsJ3WlMmqPiZ4jwtLV2kgKO
+	S9tIVXojs2QEaLExer5jc6NXn9YyT6nXdu5AfYTq5G3DMh/IiyDKzvWwum7deYyHudJGoit
+	l5Er4r9Gd526Y2nYlg36luI1ixne/aJ9jK+e0vK58BPFMpGFj93cIQEnnMwUmsvio/diiPy
+	1MVXte1l2vEKBUVgamXzkOHQCzV6rq6khALJbFQv+IwCsgBS3OsZShWafO2kF9wkoIEb0qM
+	Y9tofGzPZxQdfIXkj9avhBJl3xfWJe4VuEe/SVenfmEM8PT9KbD+DWPnhzJYKJQ537W2im2
+	XlluHvWnQEDtsFUZwQpDq4cdhne2pfrTLP15asG5tMx7Y1gKkCEgzcpv6xcdMKCxvGCiRwo
+	clCgUYYQ==
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 
-acer_platform_probe() calls acer_rfkill_exit() when initialization fails
-after acer_rfkill_init(), for example when hwmon registration fails.
-acer_rfkill_exit() destroys the rfkill devices without clearing the global
-pointers, while the WMI hotkey notifier installed by acer_wmi_init() stays
-active. A later WMI hotkey event passes the stale pointer to
-rfkill_set_sw_state(). The same stale pointer is reachable after unbinding
-the platform device.
+ideapad_dytc_profile_exit() is called from both
+ideapad_acpi_remove() and the probe failure path. It destroys
+priv->dytc->mutex and frees priv->dytc, but the platform profile
+device is registered with devm_platform_profile_register().
 
-Clear the rfkill pointers after destroying them in the teardown and
-partial-initialization error paths, and check them in acer_wmi_notify()
-before calling rfkill_set_sw_state(). Protect the pointers with a mutex so
-the notifier cannot race with teardown or initialization.
+Devres cleanup runs after the driver remove callback, so the profile
+device remains registered after its drvdata has been freed. A concurrent
+read of its profile sysfs attribute then calls into the driver with the
+stale pointer:
 
-The probe-failure path reproduced here was introduced in v6.8 by
-6bb5153dfbaf; the unbind and partial-initialization cleanup paths are older
-(verified unchanged in v5.15, v6.1, and v6.6; the earliest affected release
-was not bisected).
+  BUG: KASAN: slab-use-after-free in dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
 
-Fixes: 6bb5153dfbaf ("platform/x86: acer-wmi: Add platform profile and mode key support for Predator PHN16-71")
-Assisted-by: LLM
-Signed-off-by: Luis Di Vittorio <divittorioluis@gmail.com>
+  Call Trace:
+    dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
+    profile_show+0xe4/0x1d0
+    dev_attr_show+0x4a/0x90
+    sysfs_kf_seq_show+0x29e/0x4a0
+
+  Allocated by task 411:
+    ideapad_acpi_add+0xd1f/0x2420 [ideapad_laptop]
+
+  Freed by task 7150:
+    kfree+0x1c7/0x500
+    ideapad_acpi_remove+0x148/0x3d0 [ideapad_laptop]
+    device_release_driver_internal+0x35c/0x560
+    unbind_store+0xde/0x100
+
+Subsequent reads through the stale drvdata also observe corrupted
+values. They trigger WARN_ON(val >= PLATFORM_PROFILE_LAST) in
+get_class_profile() and fail with -EINVAL.
+
+Keep the DYTC allocation and mutex lifetime under devres with
+devm_kzalloc_obj() and devm_mutex_init(). Register the platform profile
+last so reverse-order devres cleanup unregisters it before destroying the
+mutex and freeing dytc.
+
+The caller continues probing when DYTC setup fails. Wrap the optional
+setup in a devres group and release the group on error so partially
+initialized resources are cleaned up without a custom devres callback.
+
+Fixes: 0d882fae334b ("platform/x86: ideapad-laptop: Use devm_platform_profile_register()")
+Cc: stable@vger.kernel.org
+Suggested-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Link: https://lore.kernel.org/4130b5c2-34e8-8a3f-562a-a39f64a314b7@linux.intel.com
+Signed-off-by: Luo Qiu <luoqiu@kylinsec.com.cn>
 ---
- drivers/platform/x86/acer-wmi.c | 29 +++++++++++++++++++++++------
- 1 file changed, 23 insertions(+), 6 deletions(-)
+Changes in v3:
+- Use devm_kzalloc_obj() and devm_mutex_init() and remove the custom
+  devres release callback.
+- Wrap the optional DYTC setup in a devres group, release the group on
+  failure, and remove it on success because ideapad_acpi_add() logs the
+  error and continues probing.
+- Add a Link tag for Ilpo's suggestion and links to v1/v2.
+- Note that the v1 Reviewed-by tags were dropped because the
+  implementation changed substantially.
 
-diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
-index 59badc0..c351058 100644
---- a/drivers/platform/x86/acer-wmi.c
-+++ b/drivers/platform/x86/acer-wmi.c
-@@ -36,6 +36,7 @@
- #include <linux/unaligned.h>
- #include <linux/bitfield.h>
- #include <linux/bitmap.h>
-+#include <linux/mutex.h>
+v2: https://lore.kernel.org/DA72EC727754554D+20261225162842.4041-1-luoqiu@kylinsec.com.cn
+v1: https://lore.kernel.org/E3DE35B39E153ADC+20261122133456.48054-1-luoqiu@kylinsec.com.cn
+
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 54 +++++++++-----------
+ 1 file changed, 25 insertions(+), 29 deletions(-)
+
+diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
+index 692408886933..8e1c0132e8c9 100644
+--- a/drivers/platform/x86/lenovo/ideapad-laptop.c
++++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
+@@ -1145,6 +1145,9 @@ static const struct platform_profile_ops dytc_profile_ops = {
  
- MODULE_AUTHOR("Carlos Corbacho");
- MODULE_DESCRIPTION("Acer Laptop WMI Extras Driver");
-@@ -370,6 +371,7 @@ static struct rfkill *wireless_rfkill;
- static struct rfkill *bluetooth_rfkill;
- static struct rfkill *threeg_rfkill;
- static bool rfkill_inited;
-+static DEFINE_MUTEX(acer_rfkill_lock);
- 
- /* Each low-level interface must define at least some of the following */
- struct wmi_interface {
-@@ -2503,11 +2505,13 @@ static int acer_rfkill_init(struct device *dev)
+ static int ideapad_dytc_profile_init(struct ideapad_private *priv)
  {
- 	int err;
++	struct device *dev = &priv->platform_device->dev;
++	struct ideapad_dytc_priv *dytc;
++	void *devres_group;
+ 	int err, dytc_version;
+ 	unsigned long output;
  
-+	mutex_lock(&acer_rfkill_lock);
- 	if (has_cap(ACER_CAP_WIRELESS)) {
- 		wireless_rfkill = acer_rfkill_register(dev, RFKILL_TYPE_WLAN,
- 			"acer-wireless", ACER_CAP_WIRELESS);
- 		if (IS_ERR(wireless_rfkill)) {
- 			err = PTR_ERR(wireless_rfkill);
-+			wireless_rfkill = NULL;
- 			goto error_wireless;
- 		}
+@@ -1176,47 +1179,43 @@ static int ideapad_dytc_profile_init(struct ideapad_private *priv)
+ 		return -ENODEV;
  	}
-@@ -2518,6 +2522,7 @@ static int acer_rfkill_init(struct device *dev)
- 			ACER_CAP_BLUETOOTH);
- 		if (IS_ERR(bluetooth_rfkill)) {
- 			err = PTR_ERR(bluetooth_rfkill);
-+			bluetooth_rfkill = NULL;
- 			goto error_bluetooth;
- 		}
- 	}
-@@ -2528,6 +2533,7 @@ static int acer_rfkill_init(struct device *dev)
- 			ACER_CAP_THREEG);
- 		if (IS_ERR(threeg_rfkill)) {
- 			err = PTR_ERR(threeg_rfkill);
-+			threeg_rfkill = NULL;
- 			goto error_threeg;
- 		}
- 	}
-@@ -2539,19 +2545,23 @@ static int acer_rfkill_init(struct device *dev)
- 		schedule_delayed_work(&acer_rfkill_work,
- 			round_jiffies_relative(HZ));
  
-+	mutex_unlock(&acer_rfkill_lock);
+-	priv->dytc = kzalloc_obj(*priv->dytc);
+-	if (!priv->dytc)
++	devres_group = devres_open_group(dev, NULL, GFP_KERNEL);
++	if (!devres_group)
+ 		return -ENOMEM;
+ 
+-	mutex_init(&priv->dytc->mutex);
++	dytc = devm_kzalloc_obj(dev, *dytc);
++	if (!dytc) {
++		err = -ENOMEM;
++		goto err_release;
++	}
++
++	err = devm_mutex_init(dev, &dytc->mutex);
++	if (err)
++		goto err_release;
+ 
+-	priv->dytc->priv = priv;
++	dytc->priv = priv;
+ 
+ 	/* Create platform_profile structure and register */
+-	priv->dytc->ppdev = devm_platform_profile_register(&priv->platform_device->dev,
+-							   "ideapad-laptop", priv->dytc,
+-							   &dytc_profile_ops);
+-	if (IS_ERR(priv->dytc->ppdev)) {
+-		err = PTR_ERR(priv->dytc->ppdev);
+-		goto pp_reg_failed;
++	dytc->ppdev = devm_platform_profile_register(dev, "ideapad-laptop",
++						     dytc, &dytc_profile_ops);
++	if (IS_ERR(dytc->ppdev)) {
++		err = PTR_ERR(dytc->ppdev);
++		goto err_release;
+ 	}
+ 
++	devres_remove_group(dev, devres_group);
++	priv->dytc = dytc;
++
+ 	/* Ensure initial values are correct */
+ 	dytc_profile_refresh(priv);
+ 
  	return 0;
  
- error_threeg:
- 	if (has_cap(ACER_CAP_BLUETOOTH)) {
- 		rfkill_unregister(bluetooth_rfkill);
- 		rfkill_destroy(bluetooth_rfkill);
-+		bluetooth_rfkill = NULL;
- 	}
- error_bluetooth:
- 	if (has_cap(ACER_CAP_WIRELESS)) {
- 		rfkill_unregister(wireless_rfkill);
- 		rfkill_destroy(wireless_rfkill);
-+		wireless_rfkill = NULL;
- 	}
- error_wireless:
-+	mutex_unlock(&acer_rfkill_lock);
+-pp_reg_failed:
+-	mutex_destroy(&priv->dytc->mutex);
+-	kfree(priv->dytc);
+-	priv->dytc = NULL;
+-
++err_release:
++	devres_release_group(dev, devres_group);
  	return err;
  }
  
-@@ -2561,20 +2571,25 @@ static void acer_rfkill_exit(void)
- 	    has_cap(ACER_CAP_WIRELESS | ACER_CAP_BLUETOOTH | ACER_CAP_THREEG))
- 		cancel_delayed_work_sync(&acer_rfkill_work);
+-static void ideapad_dytc_profile_exit(struct ideapad_private *priv)
+-{
+-	if (!priv->dytc)
+-		return;
+-
+-	mutex_destroy(&priv->dytc->mutex);
+-	kfree(priv->dytc);
+-
+-	priv->dytc = NULL;
+-}
+-
+ /*
+  * Rfkill
+  */
+@@ -2491,8 +2490,6 @@ static int ideapad_acpi_add(struct platform_device *pdev)
+ 	ideapad_backlight_exit(priv);
  
--	if (has_cap(ACER_CAP_WIRELESS)) {
-+	mutex_lock(&acer_rfkill_lock);
-+	if (has_cap(ACER_CAP_WIRELESS) && wireless_rfkill) {
- 		rfkill_unregister(wireless_rfkill);
- 		rfkill_destroy(wireless_rfkill);
-+		wireless_rfkill = NULL;
- 	}
+ backlight_failed:
+-	ideapad_dytc_profile_exit(priv);
+-
+ 	for (i = 0; i < IDEAPAD_RFKILL_DEV_NUM; i++)
+ 		ideapad_unregister_rfkill(priv, i);
  
--	if (has_cap(ACER_CAP_BLUETOOTH)) {
-+	if (has_cap(ACER_CAP_BLUETOOTH) && bluetooth_rfkill) {
- 		rfkill_unregister(bluetooth_rfkill);
- 		rfkill_destroy(bluetooth_rfkill);
-+		bluetooth_rfkill = NULL;
- 	}
+@@ -2520,7 +2517,6 @@ static void ideapad_acpi_remove(struct platform_device *pdev)
+ 				   ideapad_acpi_notify);
  
--	if (has_cap(ACER_CAP_THREEG)) {
-+	if (has_cap(ACER_CAP_THREEG) && threeg_rfkill) {
- 		rfkill_unregister(threeg_rfkill);
- 		rfkill_destroy(threeg_rfkill);
-+		threeg_rfkill = NULL;
- 	}
-+	mutex_unlock(&acer_rfkill_lock);
- }
+ 	ideapad_backlight_exit(priv);
+-	ideapad_dytc_profile_exit(priv);
  
- static void acer_wmi_notify(union acpi_object *obj, void *context)
-@@ -2612,15 +2627,17 @@ static void acer_wmi_notify(union acpi_object *obj, void *context)
- 			switch (key->keycode) {
- 			case KEY_WLAN:
- 			case KEY_BLUETOOTH:
--				if (has_cap(ACER_CAP_WIRELESS))
-+				mutex_lock(&acer_rfkill_lock);
-+				if (has_cap(ACER_CAP_WIRELESS) && wireless_rfkill)
- 					rfkill_set_sw_state(wireless_rfkill,
- 						!(device_state & ACER_WMID3_GDS_WIRELESS));
--				if (has_cap(ACER_CAP_THREEG))
-+				if (has_cap(ACER_CAP_THREEG) && threeg_rfkill)
- 					rfkill_set_sw_state(threeg_rfkill,
- 						!(device_state & ACER_WMID3_GDS_THREEG));
--				if (has_cap(ACER_CAP_BLUETOOTH))
-+				if (has_cap(ACER_CAP_BLUETOOTH) && bluetooth_rfkill)
- 					rfkill_set_sw_state(bluetooth_rfkill,
- 						!(device_state & ACER_WMID3_GDS_BLUETOOTH));
-+				mutex_unlock(&acer_rfkill_lock);
- 				break;
- 			case KEY_TOUCHPAD_TOGGLE:
- 				scancode = (device_state & ACER_WMID3_GDS_TOUCHPAD) ?
+ 	for (i = 0; i < IDEAPAD_RFKILL_DEV_NUM; i++)
+ 		ideapad_unregister_rfkill(priv, i);
 -- 
-2.56.1
+2.98.0
 
