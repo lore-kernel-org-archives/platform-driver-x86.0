@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798486191;
-	b=2GBbk259vK6SM4klQ379tqD9+l52qV1Vzw2ecaONhYK+YIredfklQ/tWaMpI7lfGA2pq
-	 DSFFTsW80s34o93jFpUkhn7FSG5iodKu7HLndu7iaBj4HcSQb3XqDRwDWZb8MV52cy2JW
-	 krmHI5l5jBF+nFyF5ntz/lMc1fIa7VspqEntY9vHgu2Bd11qrnOCcSp1tmWX+5hHfmppy
-	 DUlVF+SLsotLp+qnh9fPeykwN/CbQQlrHbLcdygmq+OeXkrCcCrwAwLU0lcjn7S6kc4gB
-	 e2TaoSh906MXknMrmWHS9kC5vE2UNSWhtdfFi0/Ah6ggGz2yN8SbUY3Ba7/teLNeMXg==
+	t=1798486345;
+	b=zxKT2zLpKO51uGqBaE+Jx+EF3r07rmme0U/6z0/t46FSN4cBNEeQnqGjsFcBWBMpj8S3
+	 TQQ4hM7vOXVG/i0QlK0fWQ52CPlJ8pBgdaLXSaK/jDg5HsHAhtRms3/cloz48fdOcc34k
+	 wb9EpUk5lAtuQ9KYYiAItfZrhr+Ugsg6l79Y8BD6mGqB708e/BJtF7nOfbg3XoY0LqIYJ
+	 8Ydi10wxA8zVpJdAE8KVJwIzpFnyrmhjQh+1sm9HmhBXaNapwbHjSrg8NBg3XUsyvpgsy
+	 93uZGG0yPJnXQuy8geDBc3mjwkdtdv3iDuXSjB5qXTUPJjn4BbCI5B6eyxsobJYoZTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798486191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798486345;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=mqGUwIfyc9qCD5VmZ138R9ZHHiXWMinU8219PP+Xsio=;
-	b=YKKNFCXBWTv+HT1MFaZqdYejooJoQspeXVow/9fjekb/YgxLLzp0K88SbjGSym7/uA0/
-	 IiuCUw3jzsccAIrSwPOgvQ3xZKLDHtA2F89vONEiyvvzxwL/W/4oGxItD2/Uh31dOw8Vg
-	 zP5gBUNkhDAR2DOTSh6BrLhDKEtb9o72gl1efAOsY43Dj/w137JAIL7k5UqX/DW62jaki
-	 GIHWXWVQRTvm0JVdmhxuV61yMsLlO8tTmhCnKe3YJIJLt8O6Lo75326PgT3tlPIvr0K6o
-	 B91rtmtC8d+wkkMD0T068Fg0NaunmhN0HXPiOLpfyXouESRS/NXejqmg8hVpNMjZ12Q==
+	bh=7Zw/FBLz6OtpuKUrRNFbCt2u1qGBHQG1m4DR8TEczh8=;
+	b=S60S3SrTZWeeA2htqygk3pPQbQfHy+nn1fWIbbBAC8CaYVPZ5e2XlpNibBOMeY2jGXNA
+	 UYsPBcMYOApKMIeFwIHvjAg0C0gn7a669lRFSkrJ6xUxwbVTCoeUYMnpyA70+9ZulJ1eb
+	 6QjTR3kKTILsB+CyTWL1mT8Uq7i+L5Sr/ie+6IBCBbngF4l4/KUvChMtOuL5lM4JrVb0+
+	 L8xqpMqb1RDIEY6/xVbD1V/5F0ZopBX8zIq4Ci+0zyl6vsCMI67sPpvXorXfTu+DJvdil
+	 T+XZ+84ihKWGLGwZb9QvbUOfL990XldvYsXNw5Q/7mHrWbbwHdSpVThelxsluP4Abkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epQs7swh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+bbgdWA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70715606A31F;
-	Mon, 28 Dec 2026 19:29:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC29606A68A;
+	Mon, 28 Dec 2026 19:32:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epQs7swh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A2181F000D9;
-	Mon, 28 Dec 2026 19:29:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+bbgdWA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4A5A1F000D9;
+	Mon, 28 Dec 2026 19:32:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798486191;
-	bh=mqGUwIfyc9qCD5VmZ138R9ZHHiXWMinU8219PP+Xsio=;
+	s=k20260515; t=1798486344;
+	bh=7Zw/FBLz6OtpuKUrRNFbCt2u1qGBHQG1m4DR8TEczh8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=epQs7swhVvJg9jNmgJl+2E+ML4vP7rlY5OprUtPge8dMofq3vHVKcH2Ae8EiKSmeO
-	 aW+1TZFcF9eyJ7Nn0R3jQ8esQB73K+MGmWJBqT7UxXYPDewx8pekXit3IfNkT4By4U
-	 /yBP8oLoVncTGU5W6HH1YGchfOQonLxn/qgFtDU/kRPFFxi18eUqy3dConVXJ6+fnh
-	 R7nvnP9na5S8d3kc+R0g48MxyYHZ0ULDSfr3SGcbnI5neyxbd/GGbSxyIoSbAODSwC
-	 1pGSrhYZWn3jByBD/Lqu2CTnPZ174TwCn9sdfoJWvBxvgfD9PqMqm/EMyCoV2iCPfe
-	 B1w3N19zeZH3Q==
-Message-ID: <778d53eb-9adb-4fbd-9e9e-b78db39bacbe@kernel.org>
-Date: Mon, 28 Dec 2026 20:29:47 +0100
+	b=c+bbgdWARmaSmEfK5C0WQBc3Jh829Rgc+sz94jCCR8WTuDoL/xaE05CxwKqSzU6PS
+	 bFROaQvVAUHV34pOEN1kZ17l07w3Q7/uhMR1LsUhRuOir+RZg1RjJz+CxwEvvwCo1E
+	 FliLwO9UoL1Uo/YchE7boDK3/4ZD7ZYG/Go8rQHAThMSZsY60P8NqdevXSArL/p52o
+	 sOeL2gFUYTkQepMI6dKi5sfkagIfwolTRtyWk5O8/LMIaMQ2fMb3/UlY+TsuXlP77b
+	 daMNGqk5vI0MYeQswBoaC51NcVTzGBmRqSVBuNpN8PBhUnaWP/tLhU2lLPXrNi6vCq
+	 adkHwM7Dpta5A==
+Message-ID: <00da05fb-ee7f-4a7f-9034-2b7e25ab8ea8@kernel.org>
+Date: Mon, 28 Dec 2026 20:32:21 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -52,137 +52,135 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 1/3] platform/x86: x86-android-tablets: Isolate
- optional GPIO IRQ clients
+Subject: Re: [PATCH v7 2/3] platform/x86: x86-android-tablets: Add Yoga Book
+ TS3A227E
 To: Maurizio Casciano <mauriziocasciano7@gmail.com>
 Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com, i@rong.moe,
  linux-input@vger.kernel.org, ilpo.jarvinen@linux.intel.com,
  dmitry.torokhov@gmail.com, platform-driver-x86@vger.kernel.org,
  linux-kernel@vger.kernel.org
 References: <20261224232935.572695-1-mauriziocasciano7@gmail.com>
- <20261224232935.572695-2-mauriziocasciano7@gmail.com>
+ <20261224232935.572695-3-mauriziocasciano7@gmail.com>
 From: Hans de Goede <hansg@kernel.org>
 Content-Language: en-US, nl
-In-Reply-To: <20261224232935.572695-2-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261224232935.572695-3-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi,
+Hi Maurizio,
 
 On 25-Dec-26 00:29, Maurizio Casciano wrote:
-> A failure to instantiate an additional peripheral currently tears
-> down working clients as well. This one-shot platform probe cannot
-> retry deferred GPIO dependencies. Let boards mark a GPIO interrupt
-> client as optional if its driver sets the IRQ trigger on request.
-> Release its GPIO on failure, including failure to map the IRQ,
-> and clear the failed slot. Avoid changing the trigger before the
-> client is registered.
+> The Yoga Book YB1-X91F/L firmware describes the TS3A227E headset
+> detector as a secondary resource of the RT5677 codec rather than as an
+> independent I2C device. No client is therefore created for it.
 > 
-> The Yoga Book needs this for its headset detector, which depends
-> on a GPIO controller unrelated to its existing fuel gauge.
+> Instantiate the device on I2C1 at address 0x3b. Let its driver
+> request the active-low level interrupt. Match the button reference
+> to the nominal 2.7 V output of RT5677 MICBIAS1. With the Android
+> kernel's 2.8 V reference, a Blukar headset produced spurious
+> volume-down events on resume. This setting changes only the
+> detector reference.
 > 
-> Sashiko highlighted the failure path. OpenAI Codex assisted
-> with implementation, testing and the commit message.
+> Allow one second for the plug to seat before impedance detection.
+> At the default 90 ms the switch sometimes classified a JBL headset
+> as headphones. Repeating detection without touching the plug then
+> found the microphone. At 150 ms we also observed an incorrect button
+> event. One second is the next available setting and adds 910 ms
+> to the nominal insertion delay.
 > 
+> Request pinctrl-cherryview before the one-shot probe looks up the
+> interrupt GPIO. The client driver supplies the trigger flags.
+> Make the detector optional to keep the BQ27542 client registered
+> when its interrupt provider is missing. The sound card still needs
+> the detector for safe jack routing. A failed setup leaves audio
+> unavailable until the tablet driver is loaded again.
+> 
+> OpenAI Codex assisted with trace analysis, code, testing and the
+> commit message.
+> 
+> Link: https://www.ti.com/lit/ds/symlink/ts3a227e.pdf
 > Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-As also pointed out by others, this is much to ugly.
+Thanks overall this looks good to me, but please drop
+the "optional_gpio_irq" and "lenovo_yb1_x91_modules"
+as discussed the cherryview pinctrl driver should
+simply be always builtin.
 
-But it also is unnecessary. The pins come directly from
-drivers/pinctrl/intel/pinctrl-cherryview.c which always should
-be builtin. I see that unlike PINCTRL_BAYTRAIL, PINCTRL_CHERRYVIEW
-is a tristate, AFAIK all distros already use 'y' for this, since
-the ACPI tables on these devices do not handle the pinctrl driver
-being a module well.
+With that fixed:
 
-To really make sure this is never a module you could submit
-a patch to make PINCTRL_CHERRYVIEW a bool option.
-
-Likewise X86_ANDROID_TABLETS should always be 'm' and with that
-combination the problem this tries to fix simply does not exist.
-
-Note IIRC there is a trick to force a tristate option to be
-either 'n' or 'm' so you may also want to submit a patch to do
-that.
-
-As for this patch: NACK.
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
 Regards,
 
 Hans
 
+p.s.
+
+Do you have a matching alsa ucm config somewhere?  I would love
+to give this a try on my own yogabook.
+
 
 
 > ---
->  .../platform/x86/x86-android-tablets/core.c   | 32 +++++++++++++++++--
->  .../x86-android-tablets/x86-android-tablets.h |  1 +
->  2 files changed, 30 insertions(+), 3 deletions(-)
+>  .../platform/x86/x86-android-tablets/lenovo.c | 36 ++++++++++++++++++-
+>  1 file changed, 35 insertions(+), 1 deletion(-)
 > 
-> diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
-> index 5cd200489ee2f..9f7dc08de5bed 100644
-> --- a/drivers/platform/x86/x86-android-tablets/core.c
-> +++ b/drivers/platform/x86/x86-android-tablets/core.c
-> @@ -203,13 +203,29 @@ get_i2c_adap_by_pci_parent(const struct x86_i2c_client_info *client_info)
->  }
->  
->  static __init int x86_instantiate_i2c_client(const struct x86_dev_info *dev_info,
-> -					     int idx)
-> +					     int idx, struct gpio_desc **gpio)
->  {
->  	const struct x86_i2c_client_info *client_info = &dev_info->i2c_client_info[idx];
->  	struct i2c_board_info board_info = client_info->board_info;
->  	struct i2c_adapter *adap;
->  
-> -	board_info.irq = x86_acpi_irq_helper_get(&client_info->irq_data);
-> +	if (client_info->optional_gpio_irq) {
-> +		const struct x86_acpi_irq_data *irq = &client_info->irq_data;
-> +		int ret;
-> +
-> +		if (irq->type != X86_ACPI_IRQ_TYPE_GPIOINT)
-> +			return -EINVAL;
-> +
-> +		/* Leave trigger configuration to the requesting driver. */
-> +		ret = x86_android_tablet_get_gpiod(irq->chip, irq->index, irq->con_id,
-> +						   false, GPIOD_ASIS, gpio);
-> +		if (ret)
-> +			return ret;
-> +
-> +		board_info.irq = gpiod_to_irq(*gpio);
-> +	} else {
-> +		board_info.irq = x86_acpi_irq_helper_get(&client_info->irq_data);
-> +	}
->  	if (board_info.irq < 0)
->  		return board_info.irq;
->  
-> @@ -543,7 +559,17 @@ static __init int x86_android_tablet_probe(struct platform_device *pdev)
->  
->  	i2c_client_count = dev_info->i2c_client_count;
->  	for (i = 0; i < i2c_client_count; i++) {
-> -		ret = x86_instantiate_i2c_client(dev_info, i);
-> +		struct gpio_desc *gpio = NULL;
-> +
-> +		ret = x86_instantiate_i2c_client(dev_info, i, &gpio);
-> +		if (ret < 0 && dev_info->i2c_client_info[i].optional_gpio_irq) {
-> +			dev_warn(&pdev->dev, "skipping optional I2C client %s: %pe\n",
-> +				 dev_info->i2c_client_info[i].board_info.type, ERR_PTR(ret));
-> +			if (gpio)
-> +				devm_gpiod_put(&pdev->dev, gpio);
-> +			i2c_clients[i] = NULL;
-> +			continue;
-> +		}
->  		if (ret < 0) {
->  			x86_android_tablet_remove(pdev);
->  			return ret;
-> diff --git a/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h b/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
-> index 6e6534f8fa6cb..489ba68da88fa 100644
-> --- a/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
-> +++ b/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
-> @@ -53,6 +53,7 @@ struct x86_i2c_client_info {
->  	struct i2c_board_info board_info;
->  	char *adapter_path;
->  	struct x86_acpi_irq_data irq_data;
-> +	bool optional_gpio_irq; /* Client driver sets the IRQ trigger. */
+> diff --git a/drivers/platform/x86/x86-android-tablets/lenovo.c b/drivers/platform/x86/x86-android-tablets/lenovo.c
+> index e45188094f030..eed9860adf54f 100644
+> --- a/drivers/platform/x86/x86-android-tablets/lenovo.c
+> +++ b/drivers/platform/x86/x86-android-tablets/lenovo.c
+> @@ -262,7 +262,19 @@ const struct x86_dev_info lenovo_yogabook_x90_info __initconst = {
+>  	.init = lenovo_yb1_x90_init,
 >  };
 >  
->  struct x86_spi_dev_info {
+> -/* Lenovo Yoga Book X91F/L Windows tablet needs manual instantiation of the fuel-gauge client */
+> +static const struct property_entry lenovo_yb1_ts3a227e_props[] = {
+> +	/* Match the nominal 2.7 V output of RT5677 MICBIAS1. */
+> +	PROPERTY_ENTRY_U32("ti,micbias", 6),
+> +	/* Allow the plug to seat before measuring its impedance. */
+> +	PROPERTY_ENTRY_U32("ti,debounce-insertion-ms", 1000),
+> +	{ }
+> +};
+> +
+> +static const struct software_node lenovo_yb1_ts3a227e_node = {
+> +	.properties = lenovo_yb1_ts3a227e_props,
+> +};
+> +
+> +/* Lenovo Yoga Book X91F/L Windows tablet needs extra platform descriptions. */
+>  static const struct x86_i2c_client_info lenovo_yogabook_x91_i2c_clients[] __initconst = {
+>  	{
+>  		/* BQ27542 fuel-gauge */
+> @@ -273,10 +285,32 @@ static const struct x86_i2c_client_info lenovo_yogabook_x91_i2c_clients[] __init
+>  			.swnode = &fg_bq25890_supply_node,
+>  		},
+>  		.adapter_path = "\\_SB_.PCI0.I2C1",
+> +	}, {
+> +		/* The jack-detection IC is described as a secondary RT5677 resource. */
+> +		.board_info = {
+> +			.type = "ts3a227e",
+> +			.addr = 0x3b,
+> +			.dev_name = "ts3a227e",
+> +			.swnode = &lenovo_yb1_ts3a227e_node,
+> +		},
+> +		.adapter_path = "\\_SB_.PCI0.I2C1",
+> +		.irq_data = {
+> +			.type = X86_ACPI_IRQ_TYPE_GPIOINT,
+> +			.chip = "INT33FF:00",
+> +			.index = 77,
+> +			.con_id = "ts3a227e_irq",
+> +		},
+> +		.optional_gpio_irq = true,
+>  	},
+>  };
+>  
+> +static const char * const lenovo_yb1_x91_modules[] __initconst = {
+> +	"pinctrl-cherryview",
+> +	NULL
+> +};
+> +
+>  const struct x86_dev_info lenovo_yogabook_x91_info __initconst = {
+> +	.modules = lenovo_yb1_x91_modules,
+>  	.i2c_client_info = lenovo_yogabook_x91_i2c_clients,
+>  	.i2c_client_count = ARRAY_SIZE(lenovo_yogabook_x91_i2c_clients),
+>  };
 
