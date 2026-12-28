@@ -1,52 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798469152;
-	b=2LIOaAEdXE8py4ZJQOA0LSeTJrRykXUI4UX7HAeZAL8QMJVEsjJA9TJWnIeBlsk7Edtd
-	 vauAyinSNanTnDgvpVwYm1GlRIjZd4d3ErTZVrfkbE8cDllbaI0b1ShdOeU2CxdnsIg0v
-	 ahQKQYmNVwYJao8uvKlcDRi4JJulQ1pygmP16erGO1ZMyKvtPst6p0r/sRuK4ga98bVLZ
-	 TG4sFKAX7ETX/tUnvYqcU67BWBkoguUTEp87sGTp0AQc4A/0eEhFxMyX9RxIoDrV7RyhJ
-	 a3F24G7bN676EGHU7N3a4asBmpimfiXkjI37B3nfdOqUM3cJ7lWpsWYuZP47qXKHIFw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469152;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
-	bh=Odbf1fHj73fEgzFJg/KwC3NXkfuL+ntIyuqTd8DmNlM=;
-	b=C9q6YDJYRVUeZ8SMLxc0XdnSm4nGciktA4i9/5XD71aPQW5GNoqgVwLyxertRFWqbCqB
-	 WWdJ4DvzZNiQdOU2EFCASUwEJ8rP01F6gwSzErDiDlIlielCyl1XlxpvXCel7nWh2oiUT
-	 pGQ1cvyYCKruJYTm5xebWoN4BACFyV28SG0N/msRx3TvG10pF4KhKgVcfXQEGN7gbzZ4q
-	 ZqzxRM9jnm6TFk25oud731feZAoTlFCMMyW2+rX7V0c7LVo/YChJA7GRkDH8lY03/JJWk
-	 Mg//F8FsHHliMjlfttLSYg2q14+hYwxN6QhLmwF5hg/srP4m35Yjh1n9H7AzySCVMaw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fKZm1y+P;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798470720;
+	b=mX6BcBtbOWXlaHmExWHyx13xz8F4k6YEeV2SmZhD3lNWKHzm7eBdPWwr11WsTAVKOhRa
+	 36hfsK1GJd7NX6WSHcP4ujgzNXv963ap+5Prv74hA3mb26SOvhv5nENyEcsYY9BXQXqKK
+	 f8MpnQV0JFY7wA+1r0LVxC8eOkiHvP6aDV3TyUBHAdQLZbpFfqxyDdIzdXnGQiCcMldTE
+	 4pvmiXzjsizb7Lk6m6qFIgoqukp92CH1EAkl2QZeV2oh30ktoPu68WAAIUKII/4OOKuTN
+	 fpbsYuuXEsZxsvy4K9WfLacYg3hO2OO0ZI9Xp28SvM6vpSn16ISgPzNYhqJcPl74ojg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470720;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=b1yeyYC4zxhKGe5b/dcdwIKg5p5rTviLFrIzaDNdrZY=;
+	b=FXUMSe7mpFYIWupNDrj9unOearnWvwnLftVcOiberDl1hBfxZ/GJHNr/lPSjkKkCLX5M
+	 dXe3fdtOBQVgcg+R+G4GOuvH0k7JG6ryAWUK2jRq8DlNUMhgL8nIU9oGHdXIq8tBU/JHw
+	 TUZtcbOPOEXRNmQc0ZWWou9MQ4fD8S69aH/TJydJSpYqOfGZ2UvqAftmvB4ZnK6inl2Mu
+	 34tM3tmL9rsIgKIHHpx0/J3gOrw8y65fiTpf2rNi/FY55ifzq0soU2682uoOXoIFXKiox
+	 O5/SYIyDDWhnawfH147E68cMBzrE4e4Io11+OF25PcLl/9yjSAEbNoqDKXUWvilOWlA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=tuxedocomputers.com;
+	spf=pass smtp.mailfrom=tuxedocomputers.com;
+	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=eqi70bo3;
+	arc=none smtp.remote-ip=157.90.84.7
+Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8560606A31F;
-	Mon, 28 Dec 2026 14:45:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8560606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 387E5606A31F
+	for <platform-driver-x86@vger.kernel.org>; Mon, 28 Dec 2026 15:11:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 387E5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fKZm1y+P
-ARC-Seal: i=1; a=rsa-sha256; t=1798469143; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=KhdCDvn4VAuFQ57HaTiqiaR1x0HAPQ+vPo49fvxUOzqAOVPNUV8QatX/tU9ZJIu+J1r/aNlbtXVo1wDS/LVTVs8OEo7/8j57P7KHGcoTuliBeuObwAj5ZQFQRCTxtAiptNK70mp46rr1t6pu3Bgfs5pYBZo7v5SgW+CaI0vVTNs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798469143; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Odbf1fHj73fEgzFJg/KwC3NXkfuL+ntIyuqTd8DmNlM=; 
-	b=TsjJwu5dupfH625uYZaBXkJBuH6KE5GiAbCnioSlZ0HcU3fMyfBZ/uQxLWjxLNrYtH8SYHqul7vpcTx2ITJGhJjJH326tzA+r55lz13gNqQyg9G2MOZjaJp6dhMgJ+XJD03DgjHWYEPYitroJ6NAr+RR8WHOGEPxNLs5FrhglJQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=fKZm1y+P5LmnDiyIxlWocgUJLGCPHWhL2XxS/Yu9klWHqDX3ChnZK8HYsm8uBNL8h93kHhZrRvjqPhndtnd6lTtHsJL6jJOfoc+nCcfR9EjXnEaQMDQB24ZaUjE4MsBGGmq0vsgMeGczpb7yIpQppsJoSXiBQVBwbmM8lOVF9F68GtstgxTha4Np6STp1QsRe2UK5ZXLf329C2h6dq7WmW9n67rfGgi2CsnQybxDqTtCRUkE7pQkNSfihBNksOv2ExwtWNiXWOY6IJHm96U6qHUcpONWa0qEHj77WxBGT6AtOOnPN/Zvy9MSiZYLAaYzb1QENKuaQ9UEdlGQuFGL4g==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=Odbf1fHj73fEgzFJg/KwC3NXkfuL+ntIyuqTd8DmNlM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798469140597971.6336006537899;
-	Mon, 28 Dec 2026 06:45:40 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=eqi70bo3
+Received: from [127.0.1.1] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
+	(Authenticated sender: a.erhardt@tuxedocomputers.com)
+	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id CD39F2FC0049;
+	Mon, 28 Dec 2026 16:11:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
+	s=default; t=1798470711;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=b1yeyYC4zxhKGe5b/dcdwIKg5p5rTviLFrIzaDNdrZY=;
+	b=eqi70bo3gJQh3gQzxPoCjUTKZxEzZosMiHNmbJX3L3DjvBbOrimPlp0siQFuDrEPLyUGyl
+	MyTqFEiBVbQ7cktpzaaPJ/CstdDHvcmdXWT6Ss0tppbGCcY5T+UWSYJaLBm71CEP7ZqqTV
+	gkroRmWc1biJRgm2IgjHh7FziLPEk+M=
+Authentication-Results: mail.tuxedocomputers.com;
+	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
+From: Aaron Erhardt <aer@tuxedocomputers.com>
+Subject: [PATCH v2 0/4] platform/x86/tuxedo: Misc fixes and improvements
+Date: Mon, 28 Dec 2026 16:10:40 +0100
+Message-Id: <20261228-nb04-fix-uninit-v2-0-c409c8105449@tuxedocomputers.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -57,48 +62,63 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] platform/x86: lenovo-wmi-gamezone: Init lock before
- profile registration
-From: Rong Zhang <i@rong.moe>
-To: Hans de Goede <hansg@kernel.org>, 
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAPB7MmsC/3WPy27DIBBFf8ViXSrzMsar/kcVRTzGNa2CU8BWq
+ ij/3iFedNUdV8ycM/dOCuQIhUzdnWTYY4lrwsBfOuIXmz6AxoCZ8J4PjHNOk+slneONbimmWCk
+ oEwJYH0bOCW5dM+Dvk/h+OnLZ3Cf42jBtYomlrvnnqdxZm/ufvjPKqOhFb/WoYQjmrW43CKtfL
+ 9etQi6v+CKnxyHK8L1hg3rY/wpgn0PAaLFliV/ruYnOTaSFZXoMQup5nvAcJDlbgCL3EuvUWW2
+ UFJ71DhncORicV0pb6flspJqFM8qAATzi8QuspTX9TgEAAA==
+X-Change-ID: 20261222-nb04-fix-uninit-e59ddeacd822
+To: Werner Sembach <wse@tuxedocomputers.com>, 
+ Hans de Goede <hansg@kernel.org>, 
  =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, 
- Punnay Sharma <punnaysharma805@gmail.com>, stable@vger.kernel.org
-In-Reply-To: <20261228105659.17254-1-punnaysharma805@gmail.com>
-References: <20261228105659.17254-1-punnaysharma805@gmail.com>
-Date: Mon, 28 Dec 2026 22:45:30 +0800
-Message-Id: <179846913056.172467.10461239765721516021.b4-review@b4>
-X-Mailer: b4 0.17-dev-106ec
-X-ZohoMailClient: External
+Cc: platform-driver-x86@vger.kernel.org, 
+ Aaron Erhardt <aer@tuxedocomputers.com>, 
+ sashiko-bot <sashiko-bot@kernel.org>
+X-Mailer: b4 0.16.0
 
-Hi Punnay,
+The main concern addressed by this series is a null-pointer dereference
+of driver_data that might be triggered by attaching a bpf program early.
 
-Thanks for working on this.
+On top of that, add locking around tux_ll_raw_request() to avoid data
+races.
 
-On Mon, 28 Dec 2026 16:26:59 +0530, Punnay Sharma wrote:
-> lwmi_gz_probe() registers the platform profile first and only then sets
-> up gz_mode_lock. But once the profile is registered, a program can
-> already read it, and lwmi_gz_profile_get() takes that lock. So if the
-> read comes too early, lockdep prints this and turns itself off:
-> 
->   INFO: trying to register non-static key.
-> 
-> After that it cannot find any other locking bug until the next reboot.
-> Without lock debugging I have not seen any harm from it, because the
-> lock is in zeroed memory, and zero already means unlocked.
-> 
-> Move spin_lock_init() before the registration, so the lock is ready
-> when somebody reads the profile.
-> 
-> Fixes: 22024ac5366f ("platform/x86: Add Lenovo Gamezone WMI Driver")
+The final two patches do some minor code clean ups and replace
+deprecated wmi methods.
 
-Cc: stable@vger.kernel.org
-Reviewed-by: Rong Zhang <i@rong.moe>
+Signed-off-by: Aaron Erhardt <aer@tuxedocomputers.com>
+---
+Changes in v2:
+- Send correct patch (fixing null-pointer dereference)
+- Add locking around raw_request
+- Clean up names and minor inconsistancies
+- Replace deprecated wmi methods
+- Link to v1: https://patch.msgid.link/20261222-nb04-fix-uninit-v1-1-3030a787e6d9@tuxedocomputers.com
 
--- 
-Thanks,
-Rong
+To: Werner Sembach <wse@tuxedocomputers.com>
+To: Aaron Erhardt <aer@tuxedocomputers.com>
+To: Hans de Goede <hansg@kernel.org>
+To: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org
+
+---
+Aaron Erhardt (4):
+      platform/x86/tuxedo: Fix null-pointer dereference of driver_data
+      platform/x86/tuxedo: Add locking around raw_request
+      platform/x86/tuxedo: Minor non-functional improvements
+      platform/x86/tuxedo: Upgrade deprecated wmi methods
+
+ drivers/platform/x86/tuxedo/nb04/wmi_ab.c   | 276 +++++++++++++++-------------
+ drivers/platform/x86/tuxedo/nb04/wmi_util.c |  77 +++-----
+ drivers/platform/x86/tuxedo/nb04/wmi_util.h |  32 ++--
+ 3 files changed, 185 insertions(+), 200 deletions(-)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261222-nb04-fix-uninit-e59ddeacd822
+prerequisite-change-id: 20261221-sashiko_nb04_fix-73a178d347ff:v1
+prerequisite-patch-id: ef110cfe7f70ce1a5029f1bd6c376852e4096dcd
+
+Best regards,
+--  
+Aaron Erhardt <aer@tuxedocomputers.com>
 
