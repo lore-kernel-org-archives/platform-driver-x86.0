@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798485337;
-	b=5SPcMF4BUCyljmS8FlVZfBrNTc9lY2XO6c0R87RUZM1G39jeUb1jkTcLHNNVZ+mWhS3v
-	 5fZAFC4AWZm+XElxDWBjcmpEuUQFT+pUw042Asl7mx0I6lj4QN512n1ck6WJyoDg+MTKj
-	 YcTQPc4fGCtYEN7J9jcGyQ9wjvaDSo8/rH2jg8jgWaIsgHVkD+gBc89Sg71wG6K6Xutju
-	 Ze5PHJ2IOp86B93CEqsa8KAUkGEfsIo1cF0uml9ctW/Qv4yUms7x1UwydsDsCi03fnSKe
-	 WcjnBxTsVTvNE1SdMHRFo2kiFcLkQgq9DVVIP3gsqfCLnecT/UIyHdxm6+0yPqb6HRA==
+	t=1798486191;
+	b=2GBbk259vK6SM4klQ379tqD9+l52qV1Vzw2ecaONhYK+YIredfklQ/tWaMpI7lfGA2pq
+	 DSFFTsW80s34o93jFpUkhn7FSG5iodKu7HLndu7iaBj4HcSQb3XqDRwDWZb8MV52cy2JW
+	 krmHI5l5jBF+nFyF5ntz/lMc1fIa7VspqEntY9vHgu2Bd11qrnOCcSp1tmWX+5hHfmppy
+	 DUlVF+SLsotLp+qnh9fPeykwN/CbQQlrHbLcdygmq+OeXkrCcCrwAwLU0lcjn7S6kc4gB
+	 e2TaoSh906MXknMrmWHS9kC5vE2UNSWhtdfFi0/Ah6ggGz2yN8SbUY3Ba7/teLNeMXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798485337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798486191;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=ZCKBPYHIrDH3RQ29HxfxhbmqFS52nrAtNrT//DUEiyw=;
-	b=zU8UrfJILj/dUJEzv8EvpquFG335wG66dNp0ZklYwoWvKaUKJerqYqInQmXInSrKOMgB
-	 z3dNZMcIE/W254OCCQPoUszS0eSXenkUmiwaoRjOOLFGzEl7nxWeLz589BotG6DjAdXR+
-	 ONrhqon83Ub7B4QdpmdDIerKyd2hj4KWzA2Js6pt3kWxsV1f7OaWyk+gk/WomuUhimSB0
-	 6uYsYi/g2cRHvDDKPJwY/VrD8inuQs4sEIoyiIuq2z8awru8ZITAQVcI+NJ5V31r1nRCT
-	 1+4cMSDCVqcDqu+GJHme4aQykXZ54eUCpSLGmIshMwPTu5bEwcRph0Pnof0Bp5nBKIw==
+	bh=mqGUwIfyc9qCD5VmZ138R9ZHHiXWMinU8219PP+Xsio=;
+	b=YKKNFCXBWTv+HT1MFaZqdYejooJoQspeXVow/9fjekb/YgxLLzp0K88SbjGSym7/uA0/
+	 IiuCUw3jzsccAIrSwPOgvQ3xZKLDHtA2F89vONEiyvvzxwL/W/4oGxItD2/Uh31dOw8Vg
+	 zP5gBUNkhDAR2DOTSh6BrLhDKEtb9o72gl1efAOsY43Dj/w137JAIL7k5UqX/DW62jaki
+	 GIHWXWVQRTvm0JVdmhxuV61yMsLlO8tTmhCnKe3YJIJLt8O6Lo75326PgT3tlPIvr0K6o
+	 B91rtmtC8d+wkkMD0T068Fg0NaunmhN0HXPiOLpfyXouESRS/NXejqmg8hVpNMjZ12Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nLF/XUVm";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epQs7swh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0D7606A31F
-	for <platform-driver-x86@vger.kernel.org>; Mon, 28 Dec 2026 19:15:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70715606A31F;
+	Mon, 28 Dec 2026 19:29:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLF/XUVm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BAE81F000D9;
-	Mon, 28 Dec 2026 19:15:35 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epQs7swh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A2181F000D9;
+	Mon, 28 Dec 2026 19:29:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798485336;
-	bh=ZCKBPYHIrDH3RQ29HxfxhbmqFS52nrAtNrT//DUEiyw=;
+	s=k20260515; t=1798486191;
+	bh=mqGUwIfyc9qCD5VmZ138R9ZHHiXWMinU8219PP+Xsio=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=nLF/XUVmRfQLg01URh1n1DHkQfKjZ7mt8DDOb7Uxrl8sx6qP/zesFC/I+iz9/CmNF
-	 IHREY1lCh9cqRMMVsfyffFzTNtazLxL1pU71X2uZUDHLqYArkPjlcHGK9IdDr4FsBs
-	 gaUb5Heb7jLkd2J3litHS8+vn/KcjS6KqMxX8Eo2TxU2vy8M/l4yVHaX+xdAz3Zp7r
-	 okNBN7wrevMW+BYzZTWvFVcKdISHHNCzMAXy2+EVKiuhvNIhyTv2ZSUAKnH8LxMFU8
-	 gxb23BByCtoupEbARzgJ5m5AaEYy99ML2xrxkazgGde0bpkpWXVe02iTSIkDeq6Gtu
-	 hW3JmwcJXH2rw==
-Message-ID: <b4efe583-d734-4bef-b162-06c3382c926e@kernel.org>
-Date: Mon, 28 Dec 2026 20:15:33 +0100
+	b=epQs7swhVvJg9jNmgJl+2E+ML4vP7rlY5OprUtPge8dMofq3vHVKcH2Ae8EiKSmeO
+	 aW+1TZFcF9eyJ7Nn0R3jQ8esQB73K+MGmWJBqT7UxXYPDewx8pekXit3IfNkT4By4U
+	 /yBP8oLoVncTGU5W6HH1YGchfOQonLxn/qgFtDU/kRPFFxi18eUqy3dConVXJ6+fnh
+	 R7nvnP9na5S8d3kc+R0g48MxyYHZ0ULDSfr3SGcbnI5neyxbd/GGbSxyIoSbAODSwC
+	 1pGSrhYZWn3jByBD/Lqu2CTnPZ174TwCn9sdfoJWvBxvgfD9PqMqm/EMyCoV2iCPfe
+	 B1w3N19zeZH3Q==
+Message-ID: <778d53eb-9adb-4fbd-9e9e-b78db39bacbe@kernel.org>
+Date: Mon, 28 Dec 2026 20:29:47 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -52,200 +52,137 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/surface: surfacepro3_button: Report a power
- press that woke the system
-To: Mateus Seiboth <mateusseiboth@gmail.com>, Chen Yu <yu.c.chen@intel.com>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Maximilian Luz <luzmaximilian@gmail.com>,
- platform-driver-x86@vger.kernel.org
-References: <20261228124906.2840826-1-mateusseiboth@gmail.com>
+Subject: Re: [PATCH v7 1/3] platform/x86: x86-android-tablets: Isolate
+ optional GPIO IRQ clients
+To: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com, i@rong.moe,
+ linux-input@vger.kernel.org, ilpo.jarvinen@linux.intel.com,
+ dmitry.torokhov@gmail.com, platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261224232935.572695-1-mauriziocasciano7@gmail.com>
+ <20261224232935.572695-2-mauriziocasciano7@gmail.com>
 From: Hans de Goede <hansg@kernel.org>
 Content-Language: en-US, nl
-In-Reply-To: <20261228124906.2840826-1-mateusseiboth@gmail.com>
+In-Reply-To: <20261224232935.572695-2-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Mateus,
+Hi,
 
-On 28-Dec-26 13:49, Mateus Seiboth wrote:
-> On a Surface Pro 3 (MSHW0028), one press of the power button after the
-> screen timed out often leaves the screen dark, and it takes several
-> presses to turn it on. While the driver is suspended,
-> surface_button_notify() signals the PM core on a press and reports no
-> key, and resume only clears the flag. The press wakes the system, or
-> aborts a suspend still in progress ("Abort: Last active Wakeup Source:
-> MSHW0028:00"), but userspace never sees a key, counts no user activity
-> and suspends again about 200 ms later.
+On 25-Dec-26 00:29, Maurizio Casciano wrote:
+> A failure to instantiate an additional peripheral currently tears
+> down working clients as well. This one-shot platform probe cannot
+> retry deferred GPIO dependencies. Let boards mark a GPIO interrupt
+> client as optional if its driver sets the IRQ trigger on request.
+> Release its GPIO on failure, including failure to map the IRQ,
+> and clear the failed slot. Avoid changing the trigger before the
+> client is registered.
 > 
-> Remember a power press that came while suspended and report it on
-> resume as one KEY_WAKEUP press and release, as the ACPI button driver
-> does for the power button in acpi_button_resume(). Volume and Home
-> presses still only wake the system.
+> The Yoga Book needs this for its headset detector, which depends
+> on a GPIO controller unrelated to its existing fuel gauge.
 > 
-> Signed-off-by: Mateus Seiboth <mateusseiboth@gmail.com>
+> Sashiko highlighted the failure path. OpenAI Codex assisted
+> with implementation, testing and the commit message.
+> 
+> Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
+As also pointed out by others, this is much to ugly.
 
-Thank you for your patch.
+But it also is unnecessary. The pins come directly from
+drivers/pinctrl/intel/pinctrl-cherryview.c which always should
+be builtin. I see that unlike PINCTRL_BAYTRAIL, PINCTRL_CHERRYVIEW
+is a tristate, AFAIK all distros already use 'y' for this, since
+the ACPI tables on these devices do not handle the pinctrl driver
+being a module well.
 
-Based on some other patches from you I see that you are working
-on Android on x86:
+To really make sure this is never a module you could submit
+a patch to make PINCTRL_CHERRYVIEW a bool option.
 
-https://github.com/mateusseiboth/android_device_pc_x86_64
+Likewise X86_ANDROID_TABLETS should always be 'm' and with that
+combination the problem this tries to fix simply does not exist.
 
-First of all: great to see this happen!
+Note IIRC there is a trick to force a tristate option to be
+either 'n' or 'm' so you may also want to submit a patch to do
+that.
 
-I already suspected this was about Android because the behavior
-of *userspace* immediately going back to suspend when there is
-no wakeup or power-button press is Android specific.
-
-Actually we (kernel-devs) have had discussions about the opposite
-problem for regular Linux distros with e.g. GNOME immediately
-suspending again when woken up through a GPIO power-button press
-because most power-button drivers on x86 do NOT report a key
-event when the power-button press woke up the system.
-
-Back then Dmitry nacked adding a kernel work-around for this and
-said that userspace just had to deal with this. So now GNOME
-ignores KEY_POWER button events for the first second after resume,
-to avoid immediately re-suspending which is GNOME's default
-power button press behavior.
-
-I'm tempted to say that the same goes for Android on x86_64 and
-it should also find some way to deal with this in userspace.
-But also see below for an option to simplify this patch instead.
-
-Wakeups which should immediately re-suspend basically should
-never happen on x86_64 (Linux does not really support connected
-standby or something like that ATM).
-
-My big question is what about the ACPI power button handling,
-but I see that that already sends a KEY_WAKEUP on every
-resume. Independent of a power-button press actually having
-happend which is kinda bad.
-
-I also see at:
-
-https://github.com/mateusseiboth/android_device_pc_x86_64/tree/lineage-24.0/kernel/patches
-
-That you've a bunch of patches to deal with this.
-
-Getting off-topic, but I think your acpi power button patches
-are too complicated for upstream and need to be re-engineered
-to just only report a key WAKEUP when a power-button press
-was the actual PC wakeup cause, more or less like you are doing
-in this patch.
-
-Anyways this is a long-standing problem so I'm curious to see
-you tackle this and hopefully you will be able to fix this.
+As for this patch: NACK.
 
 Regards,
 
 Hans
-
 
 
 
 > ---
+>  .../platform/x86/x86-android-tablets/core.c   | 32 +++++++++++++++++--
+>  .../x86-android-tablets/x86-android-tablets.h |  1 +
+>  2 files changed, 30 insertions(+), 3 deletions(-)
 > 
-> Notes:
->     Tested on a Surface Pro 3 by a user of a downstream 7.2.15 based kernel
->     that carries this change: "Surface Pro 3/4 Buttons" now advertises
->     KEY_WAKEUP, and after an s2idle cycle one short power button press
->     turns the screen on, with no new suspend right after it. Volume
->     presses during sleep still do not turn the screen on.
->     
->     On linux-next itself the change was only compile checked.
-> 
->  drivers/platform/surface/surfacepro3_button.c | 19 ++++++++++++++++++-
->  1 file changed, 18 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/platform/surface/surfacepro3_button.c b/drivers/platform/surface/surfacepro3_button.c
-> index b38aa0100..3ce2061b0 100644
-> --- a/drivers/platform/surface/surfacepro3_button.c
-> +++ b/drivers/platform/surface/surfacepro3_button.c
-> @@ -70,6 +70,8 @@ struct surface_button {
->  	char phys[32];			/* for input device */
->  	unsigned long pushed;
->  	bool suspended;
-> +	/* a power press woke the system, or aborted its suspend */
-> +	bool wake_press;
+> diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
+> index 5cd200489ee2f..9f7dc08de5bed 100644
+> --- a/drivers/platform/x86/x86-android-tablets/core.c
+> +++ b/drivers/platform/x86/x86-android-tablets/core.c
+> @@ -203,13 +203,29 @@ get_i2c_adap_by_pci_parent(const struct x86_i2c_client_info *client_info)
+>  }
+>  
+>  static __init int x86_instantiate_i2c_client(const struct x86_dev_info *dev_info,
+> -					     int idx)
+> +					     int idx, struct gpio_desc **gpio)
+>  {
+>  	const struct x86_i2c_client_info *client_info = &dev_info->i2c_client_info[idx];
+>  	struct i2c_board_info board_info = client_info->board_info;
+>  	struct i2c_adapter *adap;
+>  
+> -	board_info.irq = x86_acpi_irq_helper_get(&client_info->irq_data);
+> +	if (client_info->optional_gpio_irq) {
+> +		const struct x86_acpi_irq_data *irq = &client_info->irq_data;
+> +		int ret;
+> +
+> +		if (irq->type != X86_ACPI_IRQ_TYPE_GPIOINT)
+> +			return -EINVAL;
+> +
+> +		/* Leave trigger configuration to the requesting driver. */
+> +		ret = x86_android_tablet_get_gpiod(irq->chip, irq->index, irq->con_id,
+> +						   false, GPIOD_ASIS, gpio);
+> +		if (ret)
+> +			return ret;
+> +
+> +		board_info.irq = gpiod_to_irq(*gpio);
+> +	} else {
+> +		board_info.irq = x86_acpi_irq_helper_get(&client_info->irq_data);
+> +	}
+>  	if (board_info.irq < 0)
+>  		return board_info.irq;
+>  
+> @@ -543,7 +559,17 @@ static __init int x86_android_tablet_probe(struct platform_device *pdev)
+>  
+>  	i2c_client_count = dev_info->i2c_client_count;
+>  	for (i = 0; i < i2c_client_count; i++) {
+> -		ret = x86_instantiate_i2c_client(dev_info, i);
+> +		struct gpio_desc *gpio = NULL;
+> +
+> +		ret = x86_instantiate_i2c_client(dev_info, i, &gpio);
+> +		if (ret < 0 && dev_info->i2c_client_info[i].optional_gpio_irq) {
+> +			dev_warn(&pdev->dev, "skipping optional I2C client %s: %pe\n",
+> +				 dev_info->i2c_client_info[i].board_info.type, ERR_PTR(ret));
+> +			if (gpio)
+> +				devm_gpiod_put(&pdev->dev, gpio);
+> +			i2c_clients[i] = NULL;
+> +			continue;
+> +		}
+>  		if (ret < 0) {
+>  			x86_android_tablet_remove(pdev);
+>  			return ret;
+> diff --git a/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h b/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
+> index 6e6534f8fa6cb..489ba68da88fa 100644
+> --- a/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
+> +++ b/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
+> @@ -53,6 +53,7 @@ struct x86_i2c_client_info {
+>  	struct i2c_board_info board_info;
+>  	char *adapter_path;
+>  	struct x86_acpi_irq_data irq_data;
+> +	bool optional_gpio_irq; /* Client driver sets the IRQ trigger. */
 >  };
 >  
->  static void surface_button_notify(acpi_handle handle, u32 event, void *data)
-> @@ -121,8 +123,16 @@ static void surface_button_notify(acpi_handle handle, u32 event, void *data)
->  		return;
->  	if (pressed)
->  		pm_wakeup_dev_event(dev, 0, button->suspended);
-> -	if (button->suspended)
-> +	if (button->suspended) {
-> +		/*
-> +		 * The press is not reported while suspended, so userspace
-> +		 * would not know the power button woke the system and puts
-> +		 * it back to sleep: resume reports it as KEY_WAKEUP.
-> +		 */
-> +		if (pressed && key_code == KEY_POWER)
-> +			WRITE_ONCE(button->wake_press, true);
-
-I believe that Android accepts KEY_POWER as wakeup event too,
-right ?
-
-So I think instead of all the extra code this adds you can just
-remove the:
-
-	if (button->suspended)
-		return;
-
-here, that was likely added to avoid reporting power-button
-presses which woke-up the system to avoid the GNOME immediately
-re-suspending problem mentioned above.
-
-But that is handled in userspace now, so it should be fine to
-just drop these 2 lines as a much simpler solution.
-
-Alternatively I think just directly doing the:
-
-		input_report_key(button->input, KEY_WAKEUP, 1);
-		input_sync(button->input);
-		input_report_key(button->input, KEY_WAKEUP, 0);
-		input_sync(button->input);
-
-here should also work.
-
-Regards,
-
-Hans
-
-
-
-
-
-
-
->  		return;
-> +	}
->  	input_report_key(input, key_code, pressed?1:0);
->  	input_sync(input);
->  }
-> @@ -141,6 +151,12 @@ static int surface_button_resume(struct device *dev)
->  	struct surface_button *button = dev_get_drvdata(dev);
->  
->  	button->suspended = false;
-> +	if (xchg(&button->wake_press, false)) {
-> +		input_report_key(button->input, KEY_WAKEUP, 1);
-> +		input_sync(button->input);
-> +		input_report_key(button->input, KEY_WAKEUP, 0);
-> +		input_sync(button->input);
-> +	}
->  	return 0;
->  }
->  #endif
-> @@ -219,6 +235,7 @@ static int surface_button_probe(struct platform_device *pdev)
->  	input->id.bustype = BUS_HOST;
->  	input->dev.parent = &pdev->dev;
->  	input_set_capability(input, EV_KEY, KEY_POWER);
-> +	input_set_capability(input, EV_KEY, KEY_WAKEUP);
->  	input_set_capability(input, EV_KEY, KEY_LEFTMETA);
->  	input_set_capability(input, EV_KEY, KEY_VOLUMEUP);
->  	input_set_capability(input, EV_KEY, KEY_VOLUMEDOWN);
+>  struct x86_spi_dev_info {
 
