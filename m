@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454471;
-	b=uA5+ibFDuV3eXx5tpydgy6Hj1cGyOYifxzAPLFENq8nOG5WII6pQOQ8AFPJzd60NcB4Y
-	 PWpJiJJ/naVpUTi6VFF0aOH66SEw5mJP80ACjyelseToDCTZLk/Okb6H5IjYueNgeL1oY
-	 oxd7dNSlJPEsXZoB14staw7BMMOy3C+7IJvareQd8ih7fuTTAGJHB3RMH6q9LYCyby/aN
-	 xQepYXkAMqf6ENZKOX2+MIZXE4Lc4BU7HBV068/Np2Zr8YOI2ZDrOgGVZSlV4XRx051da
-	 0xIJ/UB+j5TADYm1Hs4eB443ryk7f1MfACBLsgNDbeR2DTnnPvZSy9TLIjgdfE8LBaQ==
+	t=1798455437;
+	b=MepK3CmxbrQJBBz8QhYd/zFGe63BGDI7EhZqWKUfZYXjyCwNbxyRGqZHTBv8cKN/+EBR
+	 z5bsW7vr+sD24AoxYfAP0B4ug6+LrxVz3iBMJLGvcCEE1HLb32MC6Jw1GlvUuu4kkv1uP
+	 P1XX7s4YPoGqFgMwopPa9zU4PHhWGa8m96gFYXQll+r8ycQsAuIHuJRmDmYIOL+jVs49G
+	 JGsVkLq2TEPYyQorgoUu4ukD4ISjXxaWqJU4k/q0HzUEC+dOwTmJKc+YdFbubNTGiNhqj
+	 o2HEKVkCwBXhqrkbJh/GP83amagCF+rfyxNdcRTctgRKvZ1/+ZwO/L2dZH0uxhOqJJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455437;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gn2h8jRlu5VHKVCsf/pFRG31+oLZ4UfuvQEhbqHb4WM=;
-	b=YyA433n1fEiEFo+sgfxtXWGlpds9MA2fJ3Z1NJ9i/rDHpWlIk3a1MVJ7AVVGihFADoHl
-	 lqHaAhFHHf4jHwk2Vwr1kuaOu1Q6shYFRcTf8NUPxz2+8v92/pwVzhC6qMDsaDsDnqhrr
-	 ok1dN6s4zXp5PChXts/xKCwNvg9PgftMo5UqQorqDjEgWMmY2bf6tSt2Tx79bbdVmsfkV
-	 zHi8VO6EX4eKbdPkmA9FA8Mg6I+rZJQtQtx2EuQhZ9xynd2kw+BA2/INdiI57rG2XBOmd
-	 iMSMqPS/cX6H2liptyQGie4iMsVwAPfjuFBsMBTwbx9+dMT0jrgBfx6qNHjbcR8e/RA==
+	bh=sO3Mu1jGYgxvjYQMzE3azGzG6abdV9mC2I7j5dMBxPI=;
+	b=tB0eFc72h3Xl/1mdsK2b5h0aVVvVmgxQHGXj2ZBQ8XDnrvkT6E0pVFa877FqAfsIdd6L
+	 PQU6EdQdZC21Y52XGx5mIcaMrVPfeF0F6farjvVPJ5OZOzU9jV0V9kNfLd3BoDuUeR4x6
+	 +rDS91vtxxeBLCm9NwiYzwOE2SNqwCBMZlszW+truPTevBZX36AJzBWFpqxslft3k64Ev
+	 cqqoVDOugmMByoAxPyzKWTn13PGtNbY8TzYJwEDMgSZwvDZTXQoWI4+Djok6+LNbDQ1Ku
+	 HL4YTXKwvJ7meih4wBpmNDg7mTBW7JQ4Wz2jMGFdF4kwl1iX7Nxd8xwyvDIqubgJSkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uXgbp09F;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DxGTA6CZ;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107F8606A68F
-	for <platform-driver-x86@vger.kernel.org>; Mon, 28 Dec 2026 10:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 107F8606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A6E606A69E
+	for <platform-driver-x86@vger.kernel.org>; Mon, 28 Dec 2026 10:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08A6E606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uXgbp09F
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3bca557f9adso92129a91.1
-        for <platform-driver-x86@vger.kernel.org>; Mon, 28 Dec 2026 02:41:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DxGTA6CZ
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bbfd658606so2822064a91.0
+        for <platform-driver-x86@vger.kernel.org>; Mon, 28 Dec 2026 02:57:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798454470; x=1799059270; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798455436; x=1799060236; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gn2h8jRlu5VHKVCsf/pFRG31+oLZ4UfuvQEhbqHb4WM=;
-        b=uXgbp09FjwhmOVIInEMSfrpNmHsGvaBwPS4VJI6p4RXCcELVUDpL8b9BGQPfXqSklc
-         qEg8UkgwuykDmWklLkm3m8QXZ9KXNI7BA/Qi9nEMWHaP6bt0kRagJDItlk+DM9TpYZXw
-         dmqRHIOJtQpYxvjNYRXqAAh40JSjFDWvxHJcAldoSxa3Yv5tHtD++bo3YM26mluRPEaj
-         uD6i9yXcjTMZ3XA0fBjuXY2HDY2XmZewrmximWElgKwDz72m/Y550237QXg1dDccvmRt
-         APvJaH3rNhcYuaQiwUTFnUQjb6wujAfBHPEKiDiEYov7LsgFoxs/N3/XfhmNfVx4wHBG
-         MtEw==
+        bh=sO3Mu1jGYgxvjYQMzE3azGzG6abdV9mC2I7j5dMBxPI=;
+        b=DxGTA6CZRCF7vQ+8ojrnww3TgMUwmpuExDsY9ucd+2d7dPnPyKJITX1dAcFr39tBun
+         9LZdjhWB2tThlKGcC/NsawhcGVLyxucuBSb4PcqOrxYidkDZvepA+JkCwLnZvA4Ug1o5
+         9wliWJjGP5lLbFf0L1bXZ23vmIJp3GDSNCaxegLIFoQ6tY1hfTSoZLcvsYbEBG+AsHw9
+         Zh73POXdY3R/exjS8av/TQW1dnK/OtSonrc2wiGiCg7yw0B0vA0CICNuAuMjl+LCQyJI
+         gOrYDvcxvjJ07wP+o0AHGvwkCW6PouSQj6W5z3aFbbk/7NzijBa4X5o5SJ0LkDMagoGt
+         yW9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798454470; x=1799059270;
+        d=1e100.net; s=20260707; t=1798455436; x=1799060236;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gn2h8jRlu5VHKVCsf/pFRG31+oLZ4UfuvQEhbqHb4WM=;
-        b=iETFkuZlGV8yT8gqiTLUTMenricnJw4IZfcT+sZIApjpTnyZlMBz6K1UjDlTigXVZ/
-         Zz8aUMa8iIFljJrprhvackyrJGV7GSQEK0pKQKMf9aRxPdXtU+BUUmyKBCq4WkiIhNuo
-         dlKV4fxZL7rcNVlpN/bGoewt3HO34EUmwuT9KkvnYMEG33e/Fobki6A3jhHog20uxse7
-         W71MCs08URexCLi1r2q82N8m+9HpJkRI6YnqXhnYCkEXM/kk1jnMpGHhozcgcG8i0Ld9
-         dlfurp7MrNjXqX6nxTYt3yH/2rmk6VrlOoqaSGPTnKFq/g6kWeo23bRGsESOm3DjX5Hl
-         ZP8g==
-X-Forwarded-Encrypted: i=1; AL+hErGxce3Li8eFKgCj1+0JddzQeytSQPpxQF2XzQxAS6Nar28hdCl+jmrHKv8AKJWSCVlRyZ5Y7LjDrwDjeH8y0xTMipmm@vger.kernel.org
-X-Gm-Message-State: AB4q+uElLJvAb/OQjBqcfLgxS3P4Ma3P9gB24iUC/12KuQ9llnUJxmFX
-	EHVSJF1TbcF58xVA+Kt4BZK3m0UJZWSdRrpyaoxbJm1Mi8RmvjP0epp0y6kiRw==
-X-Gm-Gg: AZFdTZdhzVGEga1GCXCIymJckcmNp6Ip1v+UfSUAxi+a4kDlmH4uUyZkPC20SQhQItP
-	Ph7TaWGMkytmAjQrPcwQfpLg8MS3diYbeVz1VagXEOZdMKos4bSd6AIgo//GjebaJ9848fcUB7q
-	/JiY+J9iA2BfnXNOEK8PErnVCcHo51ISX3DwRMmXt0zOett2XOIdJ5nzuNEPQUz6LzQSa7wKPae
-	/+3dT0w3iaNg4hU4eE+q2WUeF4taQNcs7eKnM/D/fH7Cc6HybNshHrjTkFW1+QckeLiKKINEubg
-	GwLz/0DqvlRYOBtonAtGPbmn1fXsGGJGBwQ0COTcImKET6dATls1e0B7zTa9hpDA5qxONh3ZbW9
-	83QuPfN1mDahuveOKPB4D6dXMhsaanudDULrttZWXUxhJz9ioVdeUU6NSB90IqvgUM/bXbUHMHE
-	KSJzhoZidoIAPZiXWQHEvs2WZCk6+5M175awxmnE3/NGS3Vjifhha4UIo35jRds1JZxytNfWHGY
-	P/fcFOBOiK4K4b049y0VkVmvaPT4uJ8eOK6So3CIp1qpnu5DkMsWFxgcQLW7uVGpIGb1a32WZTm
-	qx1HsCjhcfvtbPCGhHv6EchIH+IcPanqiD+vbo7GYKuw
-X-Received: by 2002:a17:90b:3f8f:b0:3b3:af45:6a6b with SMTP id 98e67ed59e1d1-3bbbaeb6a03mr15547442a91.3.1798454470247;
-        Mon, 28 Dec 2026 02:41:10 -0800 (PST)
-Received: from fedora ([103.157.48.126])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc659bf16fsm5262722a91.4.2026.12.28.02.41.07
+        bh=sO3Mu1jGYgxvjYQMzE3azGzG6abdV9mC2I7j5dMBxPI=;
+        b=goS+AlCOcFtxDZOvBi5tw28RQ/ecCMn8FYfthCdN7A6uzYYaCb9y+FTvyS86paEkj4
+         P+7NkaXiWM8LVohOj49uOujPojDLeNNu+txYrvLgasCsJbCsZsrzWTwif/7K3bN6k2bw
+         xbOWRT93tqSVw/R6TlADYP6jHh6xKX4anguXY0jdv++3TnJY1W1PMtFZ6dImxZirtvYq
+         iMcC9rVaDA9JV64vgl8xlTQsfaEskbjN5fQjnpjTIGJ8KLVHWrfetPy7Fq6a4V6o3h0g
+         TFUErO+Egx4EIGAz6dqdC7y7DVEcv0EfNBySLf60Mnc+AjYLtQndQmZLlk8bHlcYMpT9
+         GD3A==
+X-Forwarded-Encrypted: i=1; AL+hErHXYakXh8atlINf6Jn4Tr/WAqwKizP20DxWg0DhOoOoTT0bDmjSVaKHk3NWUdwIRNekOnKJ4fmsKcOBYMZI5TWCO+PI@vger.kernel.org
+X-Gm-Message-State: AB4q+uHzpYmzUjheXDX6wnc+cqNea+qj3uuBTFMy+fkg8Tqq0UaANLFK
+	/iRIqlIhpFrg1Xes9Q3klyzdsFs3qOGM43jNH2LkHlueTQYj7eMSKgsL
+X-Gm-Gg: AZFdTZd+aQcfKhM4fgYQ21DwqyBYIcV4a1cn9VE5WqRTqpZyDjntGjF59kF5p5L3YY2
+	rnbBj70Of02p6F02iJpIjKAu7PWqMgovNmrkUt7P6FkZsXU71D2979FMVu/+U0tee+QzqtMUUB+
+	/PBrCueZ9ta6CbRW1XFi8rc5qC7xzjuAi/tJ8PYon7C0pikfvzOeghkcm9tZyXGAmU+aL6Qn4uN
+	Smz2tBOuzSf/6/1TllPI2BZ3PVvLf51D5z89/3o40cDioAyxqch2KERiC/azcv3ZJKHMLns54mB
+	3rxuM+rWlOFFekyDJr3+0tbudKZm2F9EjzdhVoZJ6FTQyWogkatjJXaKNVY2B6i3GgpHITd6Zgb
+	VjD8SmZhdcqVkawk861fbWWzmF7f1KLc43GAAg74fy2D1cS6gip/1c2O5STeZWTTg0I70exVjpl
+	ddO4oKHxM03YV2oes4rsQaUty4R3o4vD9O62SlEq8HXdzbY6SFJQLFdVr9aKrgFEk5gV0E3furp
+	E1Ru47qHEQiCJAvTTzXDKsMloRJsPbrr9QbxKpTwtm4I/Pfdb1lu1hsW0mEtNlJUZt7E4mvskNu
+	8c2lyge38wbTJiU6gosthdA1zlIhX81fdxD1jbOi0RSoBL81zjGDuoBMWIhGCdiAOrN+8TAzR1S
+	9Pbigwq99GWL1KzCZfdMhj/KLR1u1vxEtUxP6Rn0=
+X-Received: by 2002:a17:90b:55c6:b0:3bc:5228:73d8 with SMTP id 98e67ed59e1d1-3bc52287482mr4999045a91.23.1798455436201;
+        Mon, 28 Dec 2026 02:57:16 -0800 (PST)
+Received: from localhost ([2401:4900:1c71:7340:2ae8:8339:45e5:3eef])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc3cbbeca6sm16352158a91.0.2026.12.28.02.57.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:41:09 -0800 (PST)
-From: Mulky Fauzan <qapkyy3@gmail.com>
+        Mon, 28 Dec 2026 02:57:15 -0800 (PST)
+From: Punnay Sharma <punnaysharma805@gmail.com>
 To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>
-Cc: Armin Wolf <W_Armin@gmx.de>,
-	Jelle van der Waa <jelle@vdwaa.nl>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Rong Zhang <i@rong.moe>,
+	Armin Wolf <W_Armin@gmx.de>,
 	platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	Mulky Fauzan <qapkyy3@gmail.com>
-Subject: [PATCH v3] platform/x86: acer-wmi-battery: Add battery calibration and ANV16-71 support
-Date: Mon, 28 Dec 2026 17:40:39 +0700
-Message-ID: <20261228104039.47556-1-qapkyy3@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	Punnay Sharma <punnaysharma805@gmail.com>
+Subject: [PATCH] platform/x86: lenovo-wmi-gamezone: Init lock before profile registration
+Date: Mon, 28 Dec 2026 16:26:59 +0530
+Message-ID: <20261228105659.17254-1-punnaysharma805@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -101,397 +102,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Expose POWER_SUPPLY_PROP_CALIBRATE on health mode devices whose firmware
-reports calibration support, and document it in sysfs-class-power.
+lwmi_gz_probe() registers the platform profile first and only then sets
+up gz_mode_lock. But once the profile is registered, a program can
+already read it, and lwmi_gz_profile_get() takes that lock. So if the
+read comes too early, lockdep prints this and turns itself off:
 
-Calibration needs a full charge, so Long_Life is turned off when it
-starts and cannot be selected while it is active. External power is
-required.
+  INFO: trying to register non-static key.
 
-Revision typo (typing mistake) issue from v1 commit message:
-From POWER_SUPPLY_CHARGE_FULL_DESIGN=15400000 to
-POWER_SUPPLY_CHARGE_FULL_DESIGN=3815000
+After that it cannot find any other locking bug until the next reboot.
+Without lock debugging I have not seen any harm from it, because the
+lock is in zeroed memory, and zero already means unlocked.
 
-Thanks,
-Mulky Fauzan
+Move spin_lock_init() before the registration, so the lock is ready
+when somebody reads the profile.
 
-Signed-off-by: Mulky Fauzan <qapkyy3@gmail.com>
-
+Fixes: 22024ac5366f ("platform/x86: Add Lenovo Gamezone WMI Driver")
+Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
 ---
-Changes in v2, fixing problems found in v1:
+I found this while I was testing a debug kernel for another patch.
 
-- v1 queried WMI method 20 on every laptop. Now only health mode
-  devices are queried, as not all laptops implement it.
-- The calibration_supported module parameter could be forced on at load
-  time. It is now per-device state.
-- A failed calibration start left Long_Life off. It is now restored.
-- Long_Life could be enabled during calibration, and concurrent writes
-  could enable both modes. This now returns -EBUSY and is serialized
-  by a mutex.
-- Any non-zero value started calibration. Only 0 and 1 are accepted.
-- The battery status check did not prove that AC was connected.
-- Reading charge_types returns -EINVAL again if health mode is missing
-  from function_list.
-- Add ABI documentation for calibrate.
+I tested it in QEMU with a small fake GameZone firmware, and on a Lenovo
+LOQ 15IRX10 with v7.4. Programs read the profile while the driver is
+unbound and bound again. Without the patch, the message came on both
+within the first few rounds. On the LOQ I slowed the bind down with a busy
+program to hit the race more easily. One boot in text mode, with the power
+profile services off, did not show it.
 
-Compatibility: devices without health mode keep temperature reporting
-only. Note that sc27xx_fuel_gauge interprets "calibrate" differently;
-the ABI text mentions this.
+With the patch there is no message in 3000 rounds on the LOQ and 1000 in
+QEMU, and switching the profiles still works. Without lock debugging I
+tested only in QEMU.
 
-v1: https://lore.kernel.org/all/20261222182506.56790-1-qapkyy3@gmail.com/
+ drivers/platform/x86/lenovo/wmi-gamezone.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Tested v2 on Acer Nitro ANV16-71 (BIOS V1.09):
- - calibrate=1 without AC returns -EBUSY
- - calibrate=2 returns -EINVAL
- - selecting Long_Life during calibration returns -EBUSY
- - Long_Life can be selected again after calibrate=0
----
- Documentation/ABI/testing/sysfs-class-power |  19 +++
- drivers/platform/x86/acer-wmi-battery.c     | 170 ++++++++++++++++++--
- 2 files changed, 175 insertions(+), 14 deletions(-)
-
-diff --git a/Documentation/ABI/testing/sysfs-class-power b/Documentation/ABI/testing/sysfs-class-power
-index fdc6cd543c22..2470806bd755 100644
---- a/Documentation/ABI/testing/sysfs-class-power
-+++ b/Documentation/ABI/testing/sysfs-class-power
-@@ -376,6 +376,25 @@ Description:
+diff --git a/drivers/platform/x86/lenovo/wmi-gamezone.c b/drivers/platform/x86/lenovo/wmi-gamezone.c
+index 94a57b0160cb..c2d64f5265d8 100644
+--- a/drivers/platform/x86/lenovo/wmi-gamezone.c
++++ b/drivers/platform/x86/lenovo/wmi-gamezone.c
+@@ -363,14 +363,13 @@ static int lwmi_gz_probe(struct wmi_device *wdev, const void *context)
  
- 		Valid values: 0 - 100 (percent)
+ 	priv->wdev = wdev;
+ 	dev_set_drvdata(&wdev->dev, priv);
++	spin_lock_init(&priv->gz_mode_lock);
  
-+What:		/sys/class/power_supply/<supply_name>/calibrate
-+Date:		December 2026
-+Contact:	platform-driver-x86@vger.kernel.org
-+Description:
-+		Start or cancel a firmware battery calibration cycle. Writing
-+		1 starts calibration and 0 cancels it. Reading returns whether
-+		calibration is active. This describes acer-wmi-battery; other
-+		drivers (e.g. sc27xx_fuel_gauge) interpret this attribute
-+		differently.
-+
-+		On acer-wmi-battery, starting calibration requires external
-+		power and turns off the "Long Life" charge type, which is not
-+		restored automatically. Selecting "Long Life" while calibration
-+		is active fails with EBUSY.
-+
-+		Access: Read, Write
-+
-+		Valid values: 0, 1
-+
- What:		/sys/class/power_supply/<supply_name>/charge_type
- Date:		July 2009
- Contact:	linux-pm@vger.kernel.org
-diff --git a/drivers/platform/x86/acer-wmi-battery.c b/drivers/platform/x86/acer-wmi-battery.c
-index ecdd7a347203..fbc2dd5a21b0 100644
---- a/drivers/platform/x86/acer-wmi-battery.c
-+++ b/drivers/platform/x86/acer-wmi-battery.c
-@@ -1,10 +1,11 @@
- // SPDX-License-Identifier: GPL-2.0-or-later
- /*
-- * acer-wmi-battery.c: Acer battery health control driver
-+ * acer-wmi-battery.c: Acer battery calibration and health control driver
-  *
-  * This is a driver for the WMI battery health control interface found
-  * on some Acer laptops.  This interface allows to enable/disable a
-- * battery charge limit ("health mode") and exposes the battery temperature.
-+ * battery charge limit ("health mode"), exposes the battery temperature and
-+ * battery calibration mode.
-  *
-  * Based on acer-wmi-battery https://github.com/frederik-h/acer-wmi-battery/
-  *
-@@ -17,11 +18,13 @@
- #include <linux/byteorder/generic.h>
- #include <linux/cleanup.h>
- #include <linux/compiler_attributes.h>
-+#include <linux/device.h>
- #include <linux/dmi.h>
- #include <linux/init.h>
- #include <linux/kernel.h>
- #include <linux/limits.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/power_supply.h>
- #include <linux/slab.h>
- #include <linux/types.h>
-@@ -45,7 +48,7 @@
+ 	priv->ppdev = devm_platform_profile_register(&wdev->dev, "lenovo-wmi-gamezone",
+ 						     priv, &lwmi_gz_platform_profile_ops);
+ 	if (IS_ERR(priv->ppdev))
+ 		return -ENODEV;
  
- static bool force;
- module_param_unsafe(force, bool, 0);
--MODULE_PARM_DESC(force, "Enable health mode control without checking for supported devices");
-+MODULE_PARM_DESC(force, "Enable health mode control without checking for supported devices\n");
- 
- struct get_battery_health_control_status_input {
- 	u8 battery_no;
-@@ -80,6 +83,9 @@ struct acer_wmi_battery_data {
- 	struct acpi_battery_hook hook;
- 	struct wmi_device *wdev;
- 	const struct power_supply_ext *battery_ext;
-+	/* Serializes health and calibration mode changes */
-+	struct mutex lock;
-+	bool calibration_supported;
- };
- 
- static bool health_mode __ro_after_init;
-@@ -103,8 +109,8 @@ static int acer_wmi_battery_get_information(struct acer_wmi_battery_data *data,
- 	return 0;
- }
- 
--static int acer_wmi_battery_get_health_control_status(struct acer_wmi_battery_data *data,
--						      bool *health_mode)
-+static int acer_wmi_battery_get_health_control(struct acer_wmi_battery_data *data,
-+				    struct get_battery_health_control_status_output *status)
- {
- 	/*
- 	 * Acer Care Center seems to always call the WMI method
-@@ -129,10 +135,25 @@ static int acer_wmi_battery_get_health_control_status(struct acer_wmi_battery_da
- 
- 	struct get_battery_health_control_status_output *status_output __free(kfree) = output.data;
- 
--	if (!(status_output->function_list & HEALTH_MODE))
-+	*status = *status_output;
-+
-+	return 0;
-+}
-+
-+static int acer_wmi_battery_get_health_control_status(struct acer_wmi_battery_data *data,
-+						      bool *state, u8 mode)
-+{
-+	struct get_battery_health_control_status_output status;
-+	int ret;
-+
-+	ret = acer_wmi_battery_get_health_control(data, &status);
-+	if (ret)
-+		return ret;
-+
-+	if (!(status.function_list & mode))
- 		return -EINVAL;
- 
--	*health_mode = status_output->function_status[0] > 0;
-+	*state = status.function_status[mode - 1] > 0;
- 
- 	return 0;
- }
-@@ -156,12 +177,79 @@ static int acer_wmi_battery_set_health_control(struct acer_wmi_battery_data *dat
+-	spin_lock_init(&priv->gz_mode_lock);
+-
+ 	ret = lwmi_gz_thermal_mode_get(wdev, &priv->current_mode);
+ 	if (ret)
  		return ret;
- 
- 	struct set_battery_health_control_output *status_output __free(kfree) = output.data;
-+
- 	if (le16_to_cpu(status_output->ret) != 0)
- 		return -EIO;
- 
- 	return 0;
- }
- 
-+static int acer_wmi_battery_set_calibration(struct power_supply *psy,
-+					    struct acer_wmi_battery_data *data,
-+					    bool enable)
-+{
-+	struct get_battery_health_control_status_output status;
-+	bool disable_health;
-+	bool tmp;
-+	int ret;
-+
-+	if (enable && power_supply_is_system_supplied() <= 0)
-+		return -EBUSY;
-+
-+	guard(mutex)(&data->lock);
-+
-+	ret = acer_wmi_battery_get_health_control(data, &status);
-+	if (ret)
-+		return ret;
-+
-+	/* The charge limit would keep the battery from reaching 100% */
-+	disable_health = enable && (status.function_list & HEALTH_MODE) &&
-+			 status.function_status[HEALTH_MODE - 1] > 0;
-+
-+	if (disable_health) {
-+		ret = acer_wmi_battery_set_health_control(data, HEALTH_MODE, false);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = acer_wmi_battery_set_health_control(data, CALIBRATION_MODE, enable);
-+	tmp = ret && disable_health;
-+	if (tmp && acer_wmi_battery_set_health_control(data, HEALTH_MODE, true))
-+		dev_warn(&data->wdev->dev, "Failed to restore health mode\n");
-+
-+	power_supply_changed(psy);
-+
-+	return ret;
-+}
-+
-+static int acer_wmi_battery_set_health_mode(struct power_supply *psy,
-+					    struct acer_wmi_battery_data *data,
-+					    bool enable)
-+{
-+	bool calibrating;
-+	int ret;
-+
-+	guard(mutex)(&data->lock);
-+
-+	if (enable && data->calibration_supported) {
-+		ret = acer_wmi_battery_get_health_control_status(data, &calibrating,
-+								 CALIBRATION_MODE);
-+		if (ret)
-+			return ret;
-+
-+		if (calibrating)
-+			return -EBUSY;
-+	}
-+
-+	ret = acer_wmi_battery_set_health_control(data, HEALTH_MODE, enable);
-+	if (ret)
-+		return ret;
-+
-+	power_supply_changed(psy);
-+
-+	return 0;
-+}
-+
- static int acer_battery_ext_property_get(struct power_supply *psy,
- 					 const struct power_supply_ext *ext,
- 					 void *ext_data,
-@@ -169,18 +257,19 @@ static int acer_battery_ext_property_get(struct power_supply *psy,
- 					 union power_supply_propval *val)
- {
- 	struct acer_wmi_battery_data *data = ext_data;
--	bool health_mode;
-+	bool state_condition;
- 	u32 value;
- 	int ret;
- 
- 	switch (psp) {
- 	case POWER_SUPPLY_PROP_CHARGE_TYPES:
--		ret = acer_wmi_battery_get_health_control_status(data, &health_mode);
-+		ret = acer_wmi_battery_get_health_control_status(data, &state_condition,
-+								 HEALTH_MODE);
- 		if (ret)
- 			return ret;
- 
--		val->intval = health_mode ? POWER_SUPPLY_CHARGE_TYPE_LONGLIFE
--					  : POWER_SUPPLY_CHARGE_TYPE_STANDARD;
-+		val->intval = state_condition ? POWER_SUPPLY_CHARGE_TYPE_LONGLIFE
-+						: POWER_SUPPLY_CHARGE_TYPE_STANDARD;
- 		break;
- 	case POWER_SUPPLY_PROP_TEMP:
- 		ret = acer_wmi_battery_get_information(data, 0x8, ACER_BATTERY_INDEX, &value);
-@@ -192,6 +281,14 @@ static int acer_battery_ext_property_get(struct power_supply *psy,
- 
- 		val->intval = value + ABSOLUTE_ZERO_MILLICELSIUS / MILLIDEGREE_PER_DECIDEGREE;
- 		break;
-+	case POWER_SUPPLY_PROP_CALIBRATE:
-+		ret = acer_wmi_battery_get_health_control_status(data, &state_condition,
-+								 CALIBRATION_MODE);
-+		if (ret)
-+			return ret;
-+
-+		val->intval = state_condition;
-+		break;
- 	default:
- 		return -EINVAL;
- 	}
-@@ -209,8 +306,13 @@ static int acer_battery_ext_property_set(struct power_supply *psy,
- 
- 	switch (psp) {
- 	case POWER_SUPPLY_PROP_CHARGE_TYPES:
--		return acer_wmi_battery_set_health_control(data, HEALTH_MODE,
-+		return acer_wmi_battery_set_health_mode(psy, data,
- 				val->intval == POWER_SUPPLY_CHARGE_TYPE_LONGLIFE);
-+	case POWER_SUPPLY_PROP_CALIBRATE:
-+		if (val->intval != 0 && val->intval != 1)
-+			return -EINVAL;
-+
-+		return acer_wmi_battery_set_calibration(psy, data, val->intval);
- 	default:
- 		return -EINVAL;
- 	}
-@@ -222,6 +324,8 @@ static int acer_battery_ext_property_is_writeable(struct power_supply *psy,
- 						  enum power_supply_property psp)
- {
- 	switch (psp) {
-+	case POWER_SUPPLY_PROP_CALIBRATE:
-+		return true;
- 	case POWER_SUPPLY_PROP_CHARGE_TYPES:
- 		return true;
- 	default:
-@@ -238,6 +342,12 @@ static const enum power_supply_property acer_battery_properties_v2[] = {
- 	POWER_SUPPLY_PROP_CHARGE_TYPES,
- };
- 
-+static const enum power_supply_property acer_battery_properties_v3[] = {
-+	POWER_SUPPLY_PROP_TEMP,
-+	POWER_SUPPLY_PROP_CHARGE_TYPES,
-+	POWER_SUPPLY_PROP_CALIBRATE,
-+};
-+
- static const struct power_supply_ext acer_wmi_battery_extension_v1 = {
- 	.name			= DRIVER_NAME,
- 	.properties		= acer_battery_properties_v1,
-@@ -256,6 +366,17 @@ static const struct power_supply_ext acer_wmi_battery_extension_v2 = {
- 	.property_is_writeable	= acer_battery_ext_property_is_writeable,
- };
- 
-+static const struct power_supply_ext acer_wmi_battery_extension_v3 = {
-+	.name			= DRIVER_NAME,
-+	.properties		= acer_battery_properties_v3,
-+	.num_properties		= ARRAY_SIZE(acer_battery_properties_v3),
-+	.charge_types		= BIT(POWER_SUPPLY_CHARGE_TYPE_STANDARD) |
-+				  BIT(POWER_SUPPLY_CHARGE_TYPE_LONGLIFE),
-+	.get_property		= acer_battery_ext_property_get,
-+	.set_property		= acer_battery_ext_property_set,
-+	.property_is_writeable	= acer_battery_ext_property_is_writeable,
-+};
-+
- static int acer_battery_add(struct power_supply *battery, struct acpi_battery_hook *hook)
- {
- 	struct acer_wmi_battery_data *data = container_of(hook, struct acer_wmi_battery_data, hook);
-@@ -276,6 +397,8 @@ static int acer_battery_remove(struct power_supply *battery, struct acpi_battery
- static int acer_wmi_battery_probe(struct wmi_device *wdev, const void *context)
- {
- 	struct acer_wmi_battery_data *data;
-+	struct get_battery_health_control_status_output status;
-+	int ret;
- 
- 	data = devm_kzalloc_obj(&wdev->dev, *data);
- 	if (!data)
-@@ -283,8 +406,21 @@ static int acer_wmi_battery_probe(struct wmi_device *wdev, const void *context)
- 
- 	dev_set_drvdata(&wdev->dev, data);
- 	data->wdev = wdev;
--	data->battery_ext = health_mode ? &acer_wmi_battery_extension_v2
--					: &acer_wmi_battery_extension_v1;
-+
-+	ret = devm_mutex_init(&wdev->dev, &data->lock);
-+	if (ret)
-+		return ret;
-+
-+	if (health_mode && !acer_wmi_battery_get_health_control(data, &status))
-+		data->calibration_supported = status.function_list & CALIBRATION_MODE;
-+
-+	if (data->calibration_supported)
-+		data->battery_ext = &acer_wmi_battery_extension_v3;
-+	else if (health_mode)
-+		data->battery_ext = &acer_wmi_battery_extension_v2;
-+	else
-+		data->battery_ext = &acer_wmi_battery_extension_v1;
-+
- 	data->hook.name = "Acer Battery Extension";
- 	data->hook.add_battery = acer_battery_add;
- 	data->hook.remove_battery = acer_battery_remove;
-@@ -375,6 +511,12 @@ static const struct dmi_system_id acer_wmi_battery_health_mode_table[] __initcon
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro ANV15-51"),
- 		},
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro ANV16-71"),
-+		},
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
 -- 
-2.98.0
+2.56.1
 
