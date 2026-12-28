@@ -1,113 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798468506;
-	b=ltqJey85+gbGngTSyHkzv78xx2iEfbS5iYEW0sqJgAxKXBj3J3AnsvKRhI/+QO3mk+l5
-	 QR9KnhI+qdDdx6E9hSUfwfeW/Vi/bav1s8NctkXuDs+NYEcx1BVbseQUQSCvM7VP7PW0N
-	 zV+F1+i11SySMzYy+z53EYxPy1adRFybJjOiJaIAB8MVh6YyimmwOou4efyv3upZ6nl5y
-	 JW/C3U1acVl7J4pBw68OZtLMtoU/BL7In8zC26z/yZR9NPaK0+wIOjOsHHVrcP8vrfBxX
-	 ncGe7wUQ25661xcoOy7/4GyKgq/83P3XlsOZd+cY1FXZHgBZSxE/CDvLb5gg963V6og==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798468506;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uT4jv8F1+/cihP7x9N/uMfUbfi3C5TUIwFGjbrF9FuQ=;
-	b=LtemtRtnUwuvw6ge9cQcR6KodGGEYXPIX0mbfkKrsqlYYq6ZlGjxB78DGbyfqsPqz/Dy
-	 nbrn92n51HXhkuXyul+Q0mC55HOuni/zZHqzRADAxANsx4U+ihlL+X3jeazixsHzHPrNP
-	 xOg4u31QvbLOXZDDLZ54Pcf+xuFgU21v0LyYcyP8W3kgVdIJMHMMFsqpGLdUdi6DkkzH3
-	 mXr3KGZ61H4o8pHg+Op3AxudEhSX1gSELNTWvdggMPNzos/xK6SHvTQE9g2+eqfA5sf+h
-	 lKdZMuqGMi5Srwqf3uWi04aWc3VlgqiRVEz9TT6F2SLdippRm1G1ykmPnT+gco9AxRw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNMZhk13;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798469152;
+	b=2LIOaAEdXE8py4ZJQOA0LSeTJrRykXUI4UX7HAeZAL8QMJVEsjJA9TJWnIeBlsk7Edtd
+	 vauAyinSNanTnDgvpVwYm1GlRIjZd4d3ErTZVrfkbE8cDllbaI0b1ShdOeU2CxdnsIg0v
+	 ahQKQYmNVwYJao8uvKlcDRi4JJulQ1pygmP16erGO1ZMyKvtPst6p0r/sRuK4ga98bVLZ
+	 TG4sFKAX7ETX/tUnvYqcU67BWBkoguUTEp87sGTp0AQc4A/0eEhFxMyX9RxIoDrV7RyhJ
+	 a3F24G7bN676EGHU7N3a4asBmpimfiXkjI37B3nfdOqUM3cJ7lWpsWYuZP47qXKHIFw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469152;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
+	bh=Odbf1fHj73fEgzFJg/KwC3NXkfuL+ntIyuqTd8DmNlM=;
+	b=C9q6YDJYRVUeZ8SMLxc0XdnSm4nGciktA4i9/5XD71aPQW5GNoqgVwLyxertRFWqbCqB
+	 WWdJ4DvzZNiQdOU2EFCASUwEJ8rP01F6gwSzErDiDlIlielCyl1XlxpvXCel7nWh2oiUT
+	 pGQ1cvyYCKruJYTm5xebWoN4BACFyV28SG0N/msRx3TvG10pF4KhKgVcfXQEGN7gbzZ4q
+	 ZqzxRM9jnm6TFk25oud731feZAoTlFCMMyW2+rX7V0c7LVo/YChJA7GRkDH8lY03/JJWk
+	 Mg//F8FsHHliMjlfttLSYg2q14+hYwxN6QhLmwF5hg/srP4m35Yjh1n9H7AzySCVMaw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fKZm1y+P;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ABF5606A31F
-	for <platform-driver-x86@vger.kernel.org>; Mon, 28 Dec 2026 14:35:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ABF5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8560606A31F;
+	Mon, 28 Dec 2026 14:45:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8560606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNMZhk13
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so37520075e9.2
-        for <platform-driver-x86@vger.kernel.org>; Mon, 28 Dec 2026 06:35:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798468505; x=1799073305; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uT4jv8F1+/cihP7x9N/uMfUbfi3C5TUIwFGjbrF9FuQ=;
-        b=GNMZhk13txI2t4l3JXBXMQitT2Ofo2k7/v2kuyKXZ9fXQEj3RM0GxhAIj7EU3sseDQ
-         jZBnKk2MfnGZuXjY26dWj6ej78obeaeLrL7rKQyVGfh4zHU57hX6t6SmpUJg3upcvANE
-         rF38jujCtm52HVXCRm3C35eqCwDwHNGygHpsnbSyY58vfToVLOH9vHSu3bbS16WV3/WK
-         fnHB64aA2IqyQ6a7vRwhpia4TCoVGs67lFv0dD/zXsidm03p0SvULvrNHloaA8DcatSV
-         CuN5L/8HansxCYpH5J8v1ezPKckKE9S/h5QMSE+2Q1Rh7Vsx1yXDVcL0BzwWF5TVd9ZN
-         aRrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798468505; x=1799073305;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uT4jv8F1+/cihP7x9N/uMfUbfi3C5TUIwFGjbrF9FuQ=;
-        b=BFkUUgPjkDtQ5QegxqR1rQfF51E7wPf75vJlGpN0CxwQ+hEKUdKJTNSdX2AtR+hfMW
-         XlPWoXT5TzpZWRWBr/M356ntET+gPrNXAsk9cSp71wge/0Tq/SNznQ3qjuf4hxz37hCP
-         COUIG0Z+DjoqNZuhNzV5rmzr5rVNTwQSwbxcrA4HLE8xdvEC55W7dbCkA20GYeZDgThI
-         bL5IWyfk2StghG3PoY0Nk4ymzGLRFcJzF8Hc82Y9AZiCpfuGbgywLkc/EVzXoA9d+h/c
-         idic8MjhDxY+Yx+8NJfAR4zP67MthQfBKgZmdtwjzu8Aii+u6+NjsbaoyuvZdI8vHBOT
-         lqAg==
-X-Forwarded-Encrypted: i=1; AL+hErGnKJSr+GLg8gmYjewR6J71zaOsT9PiJvKjIEaLTVsg3xES5ZEICYhabWp9NqF1jKkiOxsyHGJ7IqQT+5Y3XvPdtVZY@vger.kernel.org
-X-Gm-Message-State: AB4q+uFiruavCQhdZAvRZERxtlfDoIwJ0b9gYgU5tsOaxWX1SrkUmLE8
-	yfXQ0z0wOUj3wX5DHUWcFbQjgLVRYSi7J5prnSjP9Rv44YsuSyXPAXnZ
-X-Gm-Gg: AZFdTZfVbrt7MKGdgrytKgpBx8sHtrV2QDJbO6lO1grUtY8J/ZgCn9rMAgRp53kW94P
-	TDD71u1Xa56BbiF8xGcngBqaumPRY3rmgzTiBBIZBmOaDAHLIogO9DNXyR1Bi+q0GYBUzsBrazZ
-	5Z1SebaPI2CiXfcKoANXrw/AR3TZUaqwXs9YoIZWDUYSDGa1STxlDVURF2KjvO/V3mmpFX0GCfC
-	7bT+ndqfJT40oq2UYGXN97QsMClRyW7PbZkbsqLjxJdETkfT8pdJsZu4kojXvwVtHA7xL+YIx/z
-	tLroziKsNB9I5BL2ZMAXhvhkRJhYtESNoF68J+uetBJx1Q7mfR9kkenYutm8KQXO41HaYk9E7/X
-	ENMc3oKWbY/iZRhBMBpQ6IH4vrD8nW7xqtbke7ZNHyPouSkzbguA7fo88y7DDq2SDjfMS96Rcpe
-	UK1yZRVOdRYeyAeSv1cwnpGZ8HtbTAPRGgiBYwrzmOddG7Cptzg/bYf5hvVyRD/Dl64dL5QXJso
-	/AlrjP0VyOgNXE5Z6dd9FQuIyj2m5Fe5oWUPY7wxPqiOJSD7SY/MLxq2rX0iQJrfqeuMyP9/BZi
-	bpUPBepp3eyj3wqabNIPjhF7czYGr6Yme6yY83eSCj0lRTDaizz4jpNs/CJNpDQBjoxCjA2koiL
-	giOIFYam8uNjNMRxtSA+UZUGFnsBhy3WlVDRzpt0WBwW7ge3k5BYPYtOAMJmrpzus7TYhgUTsFx
-	Q2G0NA3qQ3/RbDoylFPzilsGhjYqRj+E/J03U21jfFg50fLlfMhBBg+DgZzRz1gShclaClkYgnp
-	9A=
-X-Received: by 2002:a05:600d:81af:b0:4bc:1a45:73ed with SMTP id 5b1f17b1804b1-4bdcf8c0e83mr290047885e9.35.1798468504748;
-        Mon, 28 Dec 2026 06:35:04 -0800 (PST)
-Received: from sergio-82n7 ([134.255.160.181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm663236195e9.15.2026.12.28.06.35.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:35:04 -0800 (PST)
-From: Sergio Melas <sergiomelas@gmail.com>
-To: linux@how.dk
-Cc: carvsdriver@gmail.com,
-	corbet@lwn.net,
-	derekjohn.clark@gmail.com,
-	hansg@kernel.org,
-	hmh@hmh.eng.br,
-	i@rong.moe,
-	ibm-acpi-devel@lists.sourceforge.net,
-	ikepanhc@gmail.com,
-	ilpo.jarvinen@linux.intel.com,
-	linux-doc@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	mpearson-lenovo@squebb.ca,
-	platform-driver-x86@vger.kernel.org,
-	rdunlap@infradead.org,
-	skhan@linuxfoundation.org,
-	xy-jackie@139.com,
-	Sergio Melas <sergiomelas@gmail.com>
-Subject: Re: [PATCH 1/6] platform/lenovo: Move Lenovo platform drivers out of drivers/platform/x86
-Date: Mon, 28 Dec 2026 15:34:49 +0100
-Message-ID: <20261228143449.1543042-1-sergiomelas@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261227-lenovo-arm64-83sr-v1-1-8e873b6646fc@how.dk>
-References: <20261227-lenovo-arm64-83sr-v1-1-8e873b6646fc@how.dk>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fKZm1y+P
+ARC-Seal: i=1; a=rsa-sha256; t=1798469143; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=KhdCDvn4VAuFQ57HaTiqiaR1x0HAPQ+vPo49fvxUOzqAOVPNUV8QatX/tU9ZJIu+J1r/aNlbtXVo1wDS/LVTVs8OEo7/8j57P7KHGcoTuliBeuObwAj5ZQFQRCTxtAiptNK70mp46rr1t6pu3Bgfs5pYBZo7v5SgW+CaI0vVTNs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798469143; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Odbf1fHj73fEgzFJg/KwC3NXkfuL+ntIyuqTd8DmNlM=; 
+	b=TsjJwu5dupfH625uYZaBXkJBuH6KE5GiAbCnioSlZ0HcU3fMyfBZ/uQxLWjxLNrYtH8SYHqul7vpcTx2ITJGhJjJH326tzA+r55lz13gNqQyg9G2MOZjaJp6dhMgJ+XJD03DgjHWYEPYitroJ6NAr+RR8WHOGEPxNLs5FrhglJQ=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=fKZm1y+P5LmnDiyIxlWocgUJLGCPHWhL2XxS/Yu9klWHqDX3ChnZK8HYsm8uBNL8h93kHhZrRvjqPhndtnd6lTtHsJL6jJOfoc+nCcfR9EjXnEaQMDQB24ZaUjE4MsBGGmq0vsgMeGczpb7yIpQppsJoSXiBQVBwbmM8lOVF9F68GtstgxTha4Np6STp1QsRe2UK5ZXLf329C2h6dq7WmW9n67rfGgi2CsnQybxDqTtCRUkE7pQkNSfihBNksOv2ExwtWNiXWOY6IJHm96U6qHUcpONWa0qEHj77WxBGT6AtOOnPN/Zvy9MSiZYLAaYzb1QENKuaQ9UEdlGQuFGL4g==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=Odbf1fHj73fEgzFJg/KwC3NXkfuL+ntIyuqTd8DmNlM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798469140597971.6336006537899;
+	Mon, 28 Dec 2026 06:45:40 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -117,13 +56,49 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] platform/x86: lenovo-wmi-gamezone: Init lock before
+ profile registration
+From: Rong Zhang <i@rong.moe>
+To: Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, 
+ Punnay Sharma <punnaysharma805@gmail.com>, stable@vger.kernel.org
+In-Reply-To: <20261228105659.17254-1-punnaysharma805@gmail.com>
+References: <20261228105659.17254-1-punnaysharma805@gmail.com>
+Date: Mon, 28 Dec 2026 22:45:30 +0800
+Message-Id: <179846913056.172467.10461239765721516021.b4-review@b4>
+X-Mailer: b4 0.17-dev-106ec
+X-ZohoMailClient: External
 
-Hi Peter,
+Hi Punnay,
 
-For the Documentation/hwmon/yogafan.rst change:
+Thanks for working on this.
 
-Acked-by: Sergio Melas <sergiomelas@gmail.com>
+On Mon, 28 Dec 2026 16:26:59 +0530, Punnay Sharma wrote:
+> lwmi_gz_probe() registers the platform profile first and only then sets
+> up gz_mode_lock. But once the profile is registered, a program can
+> already read it, and lwmi_gz_profile_get() takes that lock. So if the
+> read comes too early, lockdep prints this and turns itself off:
+> 
+>   INFO: trying to register non-static key.
+> 
+> After that it cannot find any other locking bug until the next reboot.
+> Without lock debugging I have not seen any harm from it, because the
+> lock is in zeroed memory, and zero already means unlocked.
+> 
+> Move spin_lock_init() before the registration, so the lock is ready
+> when somebody reads the profile.
+> 
+> Fixes: 22024ac5366f ("platform/x86: Add Lenovo Gamezone WMI Driver")
 
+Cc: stable@vger.kernel.org
+Reviewed-by: Rong Zhang <i@rong.moe>
+
+-- 
 Thanks,
-Sergio
+Rong
+
