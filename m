@@ -1,91 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544383;
-	b=1vf8NdNbbvE7CngMBRUZgp5XJr2M2cz9NAlOqhFohCTqESNZ8CaavsbCKIEVhTBt8pxL
-	 AddR3yyOftdasUF6Wo7qV4J0Hv8YZ019iy+jrsuUNj8xIj8kJf8EZon0xLxdX6DHuIx0C
-	 YntwOgkQOvBH7zfxH6W/HPXqvKl/9f4s6FJmIQMRpPwmZhWNVw0BkK+67VQ6MYw3yL0JQ
-	 EqrwHW2csCpJSONUO2pgtqGoQHgZKtNtIkPOuuKKakU3X2ag/0mdG1LYceL/Flejjh30r
-	 3oxS9kOEm5vbTS367qJnC+2dYlnfQe+WWHCcupjFNX8CWmOuLAsD/81tMOm3aNQJgJw==
+	t=1798545354;
+	b=LUPmjuazAQB046CJhlj/Jpvrm2ZhX5Xm1/qsLw0xU1R1gvWGoAXFmMGqFC8CB02RonHU
+	 aaKNEUdTMBv1HKDCPPOCbrugV1JG4pRZT7//CWQKq8gTga8MFODISgGshsYK7NLPGBPug
+	 QAS6X+2uZGo24QPVFNn/ZzEC1IKD/PgNAIlxKyNGDGf3d5g4C6gl66Bq48rMoZKEiJBpk
+	 di7IVUOfmO0y8sZNhuu5GbShtRyPZf/9eqRdYkB1vadyhz07/gG12lT9dF6OwkzbH7W9d
+	 lDL9e5iaG2n/usfWPqAZ+D+p3jSGOhfj8fqhqM3THrhJvyaVNSviL0/lOxl6SoU9tKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544383;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+pIy/8yiORHvvQl3xJF246oyeJzDMEujHFoz2h4qRgA=;
-	b=pBsu679dUbEbmR2JZfSoucOLcWEO3cYpzcT/M/q4pgIap1X92Q6UITMTMDatjDkcPnfG
-	 YS30eZmQlKxNcBDE8A4aZKAwr7PcX6oPY+ANmqfjcWzCUNa/zLgzh2OwcoZlTfS4YjUPJ
-	 GNcTfTde9sVaYNJbx0jCMOXwQ3O15vtfluHQNSbpZ+7wpk3U3oHvtzFCkD/jGWeNdZOty
-	 +UzcKIT+aXyTA77BtJzwQXWwWtmn9HbzX9UrcehAUYrtje+bf27Ru3a4gHA5P69bfD0qO
-	 /8Rn/O+0Z0uLWfCsMaK6ywu/WX8hFaPvRzFn9Ffz2MEZoTo9BHyxGoh4hGP6qjr3V5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798545354;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=PEb7+gPw4ZT/sNPYg3vXxyDHosOsGdHqLG56vlT7QTM=;
+	b=NudZtUqUVPaewBJXhjXk4sRWt/POEQ7wmDMfggCOk90qLqJTJ/wVEyVOqIFWDdLLlrcR
+	 cXjAMpcrZme60dXLpwrHgrNNKAjdpUcm7bMaDGRR4xZk4a+fMyaNRqnLLCUe7yGVK4OvT
+	 3iRAPd4hWXq3fyjEBN8LSIVzyz3Lq5gceTc3Tm6xlaMaP2X7a8nuFKKYE+Xuebj///Pxb
+	 JeduNmy2gErzOfUVoB9Wuu/Anl+rt4Rrls5HiO5X6m7P6BoYeALcc8tBvHwL6D42YXlHR
+	 ceGSeH3bYdZf9BzhZNeUp994mAr3ME8q4rNofHJa/2xPQpVS0TBN0/TS5iknyqdaPQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xH7GuUpy;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SFkM3LCk;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E069606A31F
-	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 11:39:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E069606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD643606A31F;
+	Tue, 29 Dec 2026 11:55:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD643606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xH7GuUpy
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f1506ad89cso1865215f8f.1
-        for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 03:39:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SFkM3LCk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798544382; x=1799149182; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+pIy/8yiORHvvQl3xJF246oyeJzDMEujHFoz2h4qRgA=;
-        b=xH7GuUpy+NZwnQ2UOg8W9uqWbjFgNpg6Cy/JSyiYM+78GPUg0KQCcFwI6u4tgvTodc
-         9OfM+znv7lENB4VE21nEWYpcQisNV3mbG83H/EFiYtZuVzvavV1SnUsUOHgsyivzUF6v
-         d/pUSNpVhcxu04L1kv+4vET2eFDEtpk1nuTsJRuX5acLloGB8bNjeLOWF+5tgNzL2hcP
-         9f5bTb3rUZLJdiiiY6UJUD03Mb2m4yrLdsnTPxcqYrJBFDnD8iZtqi+wF+4tN7iazAgq
-         WX7QYOlqrZNA9gsoG4b5JYEw1bJG1FJrvDafhOsejEBW3YgMthJeLijGuhs8gvVPGUj4
-         uUYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798544382; x=1799149182;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+pIy/8yiORHvvQl3xJF246oyeJzDMEujHFoz2h4qRgA=;
-        b=tBvZh+R1Bcs+I42fL6iRNP8Ynn5QOOzn9eBG80ueiXoLH/txC+41xkHCEXrXi/FMCo
-         lDpG7/ZL4+DFl+nh0LhHT8XcV+U70RZIe0u+TfOEiC/X6HHmSutp+7YEunZWBWjQSmo+
-         wFwCKMCuuRxINfugg8d9Hg4zwdVwMSBToiFalqL36vccyEoab+TFmHnfDHT+z2wPdEhA
-         BYGhtFdawtECAv68650gY0Z8cvA3K2Orz7yy+rl7e702/y0LoPDWlusj/Ejiz0rZazh4
-         aNRW4MdCnFuRicZNwnBrcRe3ENtR4mekbOEmVOMV4YOt6wXd5Vbdu9lNml59kh12c3dA
-         uEuw==
-X-Gm-Message-State: AB4q+uHRH9dE2z/1tk40Vj8FaeB320yPR9b6Rh6Sn8JHCRcyxoPluwWA
-	ZR1h/jzvYkxgZn07xrM4brQAdfY2A+bJXdgAhBIOHWfB+LkUwCqGLvFq
-X-Gm-Gg: AZFdTZcqfAesgVQuiEi4deCIijqsLHd1+jRjfoEEwi4wVnylWANPtaEBGqE1tdiSBrv
-	5Qc1tywdchh3khfm6cmjTjlqkvgOV4i1pqAV7jJ6a77pF6U9zq/3rzIYlhILW6udiE30CC4bRgJ
-	IpREZu9TxRAsbWQoN9hhY3AwVdqc6LBwP+sj5EG6CDw2EVOjNsqCUEG9dpI6LlOKBiTsC/dSPqP
-	nHh7uIVXNrH/8HKp5l3FJqy6RMgo8oKgYEKgPw0IeMs/SNNPDEAfHpr0zMDBQFxeSAONckOxlhc
-	Pmg1uZgbHmyYR9KbbY8Isk05Vqmc/JcgDu/qcBuXiepQ1+kpMangiP1CqO4/qZ/fXaICIBd+287
-	wbm3eZ+Xraf5XIYPHutyhrEhn+dlzVXHUj/oIyMRmclyUjEITIONWn4COYOFuMuXQGlDDWRo564
-	lyECDSNnEV4E/O4Y30SMYqT80oDSJZc3N7KP5c6oKxQKSA0WTz+Exaoo+7NXa8QepbLYWbMw9Qv
-	Yr0ha9m3skccDDpetGlFBXe1KF+KkbDcZm/sQsjiCk9qBg1EQ4vEGQwJQheI0k7buMKARiQw9eP
-	bWNy4S5SS94gU9V35jNRahBVP+L1Fl6jidZUw5yM+dd40Ss7S0rQ9crIMe+MVABwY0m71Upxj6P
-	tx2jCMBUuTC0BofR5sIhSwjFYxb5T9w==
-X-Received: by 2002:a5d:618c:0:b0:4ed:b752:f36e with SMTP id ffacd0b85a97d-4f00def1e92mr31750354f8f.40.1798544381701;
-        Tue, 29 Dec 2026 03:39:41 -0800 (PST)
-Received: from msi ([90.156.193.203])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm63797581f8f.58.2026.12.29.03.39.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:39:41 -0800 (PST)
-From: Jahongir Qurbonov <qurbonovjahongir17@gmail.com>
-To: Nikita Kravets <teackot@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] platform/x86: msi-ec: Add MSI GP66 Leopard 11UG EC firmware
-Date: Tue, 29 Dec 2026 16:39:35 +0500
-Message-ID: <20261229113935.664553-1-qurbonovjahongir17@gmail.com>
-X-Mailer: git-send-email 2.53.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798545353; x=1830081353;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=PEb7+gPw4ZT/sNPYg3vXxyDHosOsGdHqLG56vlT7QTM=;
+  b=SFkM3LCkC40sjZZSsYTNFc/NUglNyIwhZIMz0gBiSTdAw+JNHb6WZVvg
+   WxytNIY68SIuejNNrm4tVIg2SBpJIOjz4zkScNQwYcRLDdhIVi6b3dvlD
+   5eQrClQFoUUsBAWaRGHW74vsvCIsifWiWEGXsr2y0TI+OxievNzRbyClT
+   L/PnSfiu2fqNs1P1DujnKDma/QMgKyj7zHc59QviznHP0yShTOHLiS6WD
+   6wrRIRmMYs21zI+KqHf/K3EXPD/46q7+xfZWDCydJllFIJMW5eRBP3+XD
+   1Is0iR5rRkCuYA786wkjdws/dI3JKwKNxHM+LjPyHrDLm2y+k9D7mpnEi
+   Q==;
+X-CSE-ConnectionGUID: OnW6ZLi4RI65l1jqrCxsVA==
+X-CSE-MsgGUID: a9radXyPR52Ng6tDrEddFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7537401"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7537401"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 03:55:52 -0800
+X-CSE-ConnectionGUID: BIdot2dZQHW22njqG5QqdQ==
+X-CSE-MsgGUID: w8V3sy99RmKucDo2Wxt9PQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="21143974"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 03:55:50 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 29 Dec 2026 13:55:47 +0200 (EET)
+To: Alireza Ahani <alirezaahani1386@gmail.com>
+cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] platform/x86: hp-wmi: Add HP OmniBook X Flip 14-fm0xxx
+ and use SBCO mode 0x04 for auto
+In-Reply-To: <20261225204646.762103-1-alirezaahani1386@gmail.com>
+Message-ID: <e60cc9df-8cdd-435e-68f7-ede511a8b728@linux.intel.com>
+References: <20261225204646.762103-1-alirezaahani1386@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -95,50 +79,74 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-Add EC firmware version 1543EMS1.115 (MSI GP66 Leopard 11UG, board
-MS-1543) to the list of firmwares handled by CONF14. The driver
-currently refuses to load on this laptop:
+On Sat, 26 Dec 2026, Alireza Ahani wrote:
 
-  msi_ec: Firmware version is not supported: '1543EMS1.115'
+> On the HP OmniBook X Flip 14-fm0xxx (board vendor "HP", board name
+> "8D9F", BIOS F.20), the firmware implements HP WMI 0x2B (\GBCO / \SBCO)
+> with:
+> 
+>   - mode 0x05 (inhibit-charge): writes EC OCMD 0x51 = 0x81,
+>     OCMD 0x58 = 0x80, BCCO = 1
+>   - mode 0x00 (current HPWMI_CHARGE_MODE_AUTO): writes EC OCMD 0x51 = 0x81,
+>     OCMD 0x50 = 0x81, BCCO = 0 (does NOT reset OCMD 0x58)
+>   - mode 0x04: writes EC OCMD 0x51 = 0x81, OCMD 0x50 = 0x81,
+>     OCMD 0x58 = 0x81, BCCO = 0
+> 
+> Because mode 0x00 does not clear OCMD 0x58, writing "auto" after
+> "inhibit-charge" (0x05) leaves the battery stuck in "Not charging"
+> (power_now = 0 uW) on board 8D9F. Mode 0x04 is a strict superset of mode
+> 0x00 that also clears OCMD 0x58 and cleanly resumes charging without
+> reconnecting AC.
+> 
+> Switch HPWMI_CHARGE_MODE_AUTO to 0x04 and add board 8D9F to
+> hp_wmi_charge_control_quirks.
+> 
+> Tested on HP OmniBook X Flip Laptop 14t-fm000 (board 8D9F, BIOS F.20):
+>   - GBCO initial read returned 0x00
+>   - inhibit-charge (0x05) -> BAT0/status = "Not charging", power_now = 0 uW
+>   - auto (0x00) -> remained "Not charging", power_now = 0 uW
+>   - auto (0x04) -> cleanly resumed "Charging" (~27 W) without replugging AC
+>   - force-discharge (0x02) -> BAT0/status = "Discharging"
+> 
+> Signed-off-by: Alireza Ahani <alirezaahani1386@gmail.com>
+> ---
+>  drivers/platform/x86/hp/hp-wmi.c | 9 ++++++++-
+>  1 file changed, 8 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+> index 111111111111..222222222222 100644
+> --- a/drivers/platform/x86/hp/hp-wmi.c
+> +++ b/drivers/platform/x86/hp/hp-wmi.c
+> @@ -593,7 +593,7 @@
+>   * GBCO returns literal status values in bits 7:0.
+>   */
+>  #define HPWMI_CHARGE_MODE_MASK			GENMASK(15, 8)
+> -#define HPWMI_CHARGE_MODE_AUTO			0x00
+> +#define HPWMI_CHARGE_MODE_AUTO			0x04
 
-The out-of-tree msi-ec driver supports the 1543EMS1.1xx firmware family
-in CONF_G2_2. The charge control, webcam, cooler boost, shift mode, fan
-mode and super battery addresses there match CONF14. The fan speed and
-LED addresses and the fn_win_swap polarity differ, but this driver only
-uses the charge control settings.
+Can we just change it like this?? Won't it break things for some other 
+device?
 
-Tested on a GP66 Leopard 11UG with EC firmware 1543EMS1.115 and BIOS
-E1543IMS.323, with this driver built against 7.0: the module loads, and
-with an end threshold of 60 the battery does not charge at 85% with AC
-connected. Charging starts after the threshold is set back to 100.
+--
+ i.
 
-Assisted-by: LLM
-Signed-off-by: Jahongir Qurbonov <qurbonovjahongir17@gmail.com>
----
-An LLM (Claude Code) found the unsupported firmware message in the
-kernel log, wrote the one-line change, the changelog and the test script.
-I ran the script on my laptop; the LLM read the battery state from sysfs.
-
-For the 7.0 build, the test copy used the older battery hook function
-names and <linux/mod_devicetable.h>.
-
- drivers/platform/x86/msi-ec.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/platform/x86/msi-ec.c b/drivers/platform/x86/msi-ec.c
-index aad2fbd..9fb520c 100644
---- a/drivers/platform/x86/msi-ec.c
-+++ b/drivers/platform/x86/msi-ec.c
-@@ -1140,6 +1140,7 @@ static const char * const ALLOWED_FW_14[] __initconst = {
- 	"182LIMS1.108", // Vector A18 HX A9WHG
- 	"182LIMS1.111", // MSI Raider A18 HX A9WJG / Vector A18 HX A9WHG
- 	"182KIMS1.113", // Raider A18 HX A7VIG
-+	"1543EMS1.115", // MSI GP66 Leopard 11UG
- 	NULL
- };
- 
--- 
-2.53.0
-
+>  #define HPWMI_CHARGE_MODE_FORCE_DISCHARGE	0x02
+>  #define HPWMI_CHARGE_MODE_INHIBIT		0x05
+>  
+> @@ -715,6 +715,13 @@ static const struct dmi_system_id hp_wmi_charge_control_quirks[] __initconst = {
+>  			DMI_MATCH(DMI_BOARD_NAME, "8E3B"),
+>  		},
+>  	},
+> +	{
+> +		/* HP OmniBook X Flip 14-fm0xxx */
+> +		.matches = {
+> +			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
+> +			DMI_MATCH(DMI_BOARD_NAME, "8D9F"),
+> +		},
+> +	},
+>  	{}
+>  };
+>  #endif
+> 
