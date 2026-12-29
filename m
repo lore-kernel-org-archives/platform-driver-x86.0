@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.172.139.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798523852;
-	b=Q+eqBkbwX+34lDPsvDJrcbI93oMuVr2tx4IXXabyI8TxX/7EtseMfJnrGBapv6b4aWLs
-	 eJG7YKSf5sg/ld+iqOhD9aJ48TK62e0m1czxIEYzWeGW+C47ETxQZe3LCf4wMS3b/UgyE
-	 qoIb8PGYWxMmtNOcHDr0jg3dQz1LzlfhpYbt2kut0qqNt5euty10AlvRSsD+cAzWLDOev
-	 ksz0o9bVM8KLnsY8uuMXSWC6dYwp6vUu9JiRtDvpKuIpdj/8sUXIvwz7LRb13EqRCN/EO
-	 dgnTiloJux0H4z07e3KiwbT2BZva0vIW21HXQEVHM5uJ/fhjCXmTfRDh1XFYhvpiqtw==
+	t=1798526326;
+	b=aBQWYrVw7Npp4UWlCgIEoIRb97iibJfwBEpRv7p9FLaH7ix1MoIoLxBGfcmzfQ1CDl7x
+	 EI1e3s6ts/ee2z+T1/dPFL/tLwr+TRn12op3wvsQnx1cyjkgmILWCDqVv7yypTDqj/GqO
+	 VMTQfwVtpsatBSGDDCz7H3/2eSajo7ipYMiL/+b0ttN6QMkqPEr7fSoz60w1FDbLmpKOI
+	 istGzzoX7kvEFOxdzJa6Xx6RYZuprCEHq8kAX/5rdHNAL6Fv7qWJ4vipoFqdawVX1hYRh
+	 +GiZY0kmWGQvvu4lj9R+Q9jn1AQfaXPLr4IH93EUcqQ+9IpgCXPZEMd362qB5pRlufg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798523852;
-	h=DMARC-Filter:Received:X-Originating-IP:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=TGk84+ZeGbFiZ31dY94QlWOVBadHbwghcLtrXbZeA3I=;
-	b=MdGMhavTNFGZni5EwS8iVPMpLn2VD+LRk57Qot5vlSXaBrkf2uOaKQs4ARNz/ZyW01nv
-	 QbFsityIFMwV31Kfuf5qD3j34nVtjiD9Ho4hcdLa67J43EsZOUpA+fpbjLmhnV8Okx4kb
-	 07nu7yl3ktmUABWr1pRFHu/DnCdLif3Ph1yY5VMfbhM1qJ5FfPUV8zKs7tPOhJVBUjzxh
-	 J6Cm2nUsoW4HVzKZKDUvipLyBHVezMVXVlyf69mfK2sl4yC+HuSEBvaKsZ2WTw3Ff+aCG
-	 54zObh2TVR5yjTvEiojNCw1ZDeMHWK0qhAznwnUALobcseljnZKl2ndB+es8XOvbOFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526326;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=Ehu1OVe4Uea9KFoTh1jfIaNhEwpeGjqzm59PZre4VyE=;
+	b=BDt6batsYdAkJIgdR9aB5x2K3MGmf5sOmg4hm5i6jbg0vLZ4UsKFLLtaY+MdbgXRB+Dr
+	 BwZPeybOv6gzaqsGj8ylByIxdwjbVgsHFX3vkzS4dauFLgCllWsWcE8Bc4HT1tPPEn+iJ
+	 DhpfVleo5OFFwn48N/Wunk66NUqWDgfpSDcm3b+/FrusUWrPffGP3+DkrBf9IKevhfCsv
+	 tjBZgB8lOkiYI6v/GPXINNlYbDMYQ4IoDU6ojsKtFfpMJCleJ7Vxw3zgzjoQ2W17g9Ylq
+	 IvdAPosVgug4BNvtPx8JVxDE6hTQim4xf7B+UH+D4RyKEAx1+itf6lRM0mkc5vj85yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hana.im;
-	spf=pass smtp.mailfrom=hana.im;
-	dkim=pass header.d=hana.im header.i=@hana.im header.a=rsa-sha256 header.s=fb8DECAB367D45E8C header.b=K700mTts;
-	arc=none smtp.remote-ip=23.172.139.232
-Received: from mail-139-mta232.mxyeet.net (mail-139-mta232.mxyeet.net [23.172.139.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CgufTgb9;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F3D606A31F
-	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 05:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08F3D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hana.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hana.im
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ECC10606A685
+	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 06:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECC10606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hana.im header.i=@hana.im header.a=rsa-sha256 header.s=fb8DECAB367D45E8C header.b=K700mTts
-Received: from eu1.workspace.org ([193.108.130.81] eu1.workspace.org)
- (Authenticated sender: smartermail.eu1@mxyeet.net)
- by mail-139-mta232.mxyeet.net (MailFilter Outbound) with ESMTPSA id 1a2c05fd4d1000dd64.01b
- for <platform-driver-x86@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Tue, 29 Dec 2026 05:57:20 +0000
-DKIM-Signature: v=1; a=rsa-sha256; d=hana.im; s=fb8DECAB367D45E8C;
-	c=relaxed/relaxed; t=1798523835;
-	h=from:to:subject:mime-version:date:message-id;
-	bh=TGk84+ZeGbFiZ31dY94QlWOVBadHbwghcLtrXbZeA3I=;
-	b=K700mTts7OcxhhM6cEj7cxeSwOSlMIlV/yBjfHyMfn8tWYjrC9Nz6gKkEuFX3+QKe42cyMkYfUj
-	ieoOJDpRFvUkSL8hGQZGphF8sFBPdTWggv/ul5fptl5C6BXSjEwMqEz8tftZIIhfNpOAoZJ+4F2Ak
-	Xx0TXWeYFAsY6A/8M7hFhre194OaygH9db4r6RvBg0LHu/wsMcogNpJBqYlg4tbNs+MqDHt4aGglu
-	RzzC+HJV4DJXbtXLvOUAIJ50Opbi7lBMtmO3nsYBN6RLJS21kd1xdZBxhYdjec6/EM0vRJqoBFc9l
-	w746QPZxTn5aEzOKZ3To08zRpUCzRzlH9blw==
-Message-ID: <17b71cd0-a553-4e66-bd55-fe4d2a4b31be@hana.im>
-Date: Tue, 29 Dec 2026 13:54:33 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CgufTgb9
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38ab58f2d41so14204112eec.0
+        for <platform-driver-x86@vger.kernel.org>; Mon, 28 Dec 2026 22:38:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798526325; x=1799131125; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ehu1OVe4Uea9KFoTh1jfIaNhEwpeGjqzm59PZre4VyE=;
+        b=CgufTgb9ARtYkxN2Yv0sTPm5AVJDkQthebiXP1/knc1FKGNXWQ0Y9HxOK7875Ghbmg
+         3ixYS57cQcS4f8ZERlhUzBN181GnHqX0H2a4x03Ly1LOPQNBQJabsk5Dz5RX4dHKhOfA
+         nwgEELS062oXmSLqfbkJ1Cild62NlKK0NcmZgrJTgRCLW7ShTZo0N7z/fUbofffvRKWM
+         qASnZI0EZoHbSOtPcUQrUd8qp8qPDqRWTszul65QVWkB1Z2wVGz/BkOwkuW99YWJ1/VJ
+         trxegu1STalDjsRQ7FQssw0rPjM2zsth54bwHDmfe2O4atg3wc3sxQROqxSSpnzhXF3k
+         1Ibw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798526325; x=1799131125;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Ehu1OVe4Uea9KFoTh1jfIaNhEwpeGjqzm59PZre4VyE=;
+        b=CxlBKYftF/+nE5MVw/qHpN7jraXdYs78w6hiialmOsWvXgEexjE827WqnB6gjwy6qS
+         rDD+ks5GhZPIbptKp/uUsgmlr/SoQH8kZhHmB4XDIYYwA5+qQr8ORKuDQegvP3qeU09Z
+         XA7X+UTCOA2Onr6xvrmO3Bybyl6bS5zgH1Qq+W/B9hTtfdNf8jvHsTbTNdqhF49A+5gm
+         CGK6sfSBcf9e5J4hqhQ9aDs9IQVo9fkWwgUuBzuhWeDAVayjORSQYVeKu1i/uqOlUUvi
+         ck3tci4dJOYJx4HMG6DYZ712qaq7OnK1NkonwbNwqmpANJWXG3VupH8VVczhr6IR2Fi0
+         BHfQ==
+X-Forwarded-Encrypted: i=1; AL+hErG//UaeWw8P/Y9cPXYmEOM3rNjXjUA5JbUCqt+r8G60/C5d5HRQtazvuOcRN4CMVW/almkANkqP83BPnLwJz2NMzcu2@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfioZQXRa9fjzQhIH0is3TgEg9Sr6EfstlZYICYPinUjZI+b5k
+	wkfpHR/Ij9nmEAnxt8BgLVzlYJvz2iDJ271Eztl20qp3GdyfiCpqWApd
+X-Gm-Gg: AZFdTZftDrJBCEwDWC3lCME5Sd/W2akZFcoJzvHEA33U9akIMGCK+Lf33Ru3NWRDuJQ
+	hI6g8EjU+ToYw9h3/3UM9YfHQYrdD1XBhMDCq5jlf61JA9NhwJI8e5UQJfO/OJ2/RCd2mxXnDjX
+	vF4XsRT8FSqr2BJE8Fp9aKnHjaYz6L0+tE34n5YHVNohMyUcYJFLgcWnzDcya/1Ny4hz6g4fcAq
+	dRXm6Ne7TzvLAJDPiC8i7F2sXRGY4hyiGtXpxGIYlyroNYsUK1YvqUxggqX23Dn/3m5NFt2TK+b
+	qT+WTFiDgDrnC92QJYDKRyLxaa8E4n4l91xrDt+mlUEd9C/vSKYAJp6xK6qx/vmZ7Jlcj1+V7C9
+	CAzUigWE8vC+SlRsnb4x+T2dZPODCkO2WU+IRAzFAUGEri6cV5C7Gz8XjEFZ78fXu90JGkS1WaE
+	JN8edrxgQMueInXhsXOiDjHa6iEKBHdSTKMfU+T248qofSOn5L+WwF3gDlPH2geE0ZMuJjlHW/m
+	hiOqLt+V/m8ApyNYwlG/Nj301zZya1LrWXYuf7lRcqrjoUaOf9FCkxvFXpHDOLO/Qm+iNNtOnOG
+	6d1AsZjviUadX5HoCh26ATisUDmks4rQJF0olUZDWn3kdQKeynWFXo+jKo0XUUDxiGe7V05dy5E
+	PweHlepdDs+M+DSQ=
+X-Received: by 2002:a05:7300:434b:b0:38a:d694:e9b1 with SMTP id 5a478bee46e88-38b27905224mr30509857eec.18.1798526324673;
+        Mon, 28 Dec 2026 22:38:44 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:6960:a960:f197:a848])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d4f4535c9sm17864861eec.5.2026.12.28.22.38.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 22:38:44 -0800 (PST)
+Date: Mon, 28 Dec 2026 22:38:43 -0800
+Message-ID: <5e63089a117ac3a86df6aca335fa93a2@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Hans de Goede <hansg@kernel.org>
+Cc: Mateus Seiboth <mateusseiboth@gmail.com>,
+	Chen Yu <yu.c.chen@intel.com>,
+	Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>,
+	Maximilian Luz <luzmaximilian@gmail.com>,
+	platform-driver-x86@vger.kernel.org
+Subject: Re: [PATCH] platform/surface: surfacepro3_button: Report a power press that woke the system
+In-Reply-To: <b4efe583-d734-4bef-b162-06c3382c926e@kernel.org>
+References: <20261228124906.2840826-1-mateusseiboth@gmail.com> <b4efe583-d734-4bef-b162-06c3382c926e@kernel.org>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -59,122 +102,108 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: bitland-mifs-wmi: battery charge limit (command 0x10) on Xiaomi
- models
-To: Anton Karasev <uselessfire@gmail.com>, qby140326@gmail.com,
- ilpo.jarvinen@linux.intel.com, hansg@kernel.org
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-pm@vger.kernel.org, sre@kernel.org, W_Armin@gmx.de, chris@miget.com,
- matias.civadda2342001@gmail.com, kento@kekto.ru, ilya.gladyshev@linux.dev,
- ericted8810@gmail.com, btx342@gmail.com, wleizc7319@gmail.com,
- wolf109909@outlook.com, vlku.milos.fun@gmail.com, i@rsplwe.com,
- bozhenpeng93@gmail.com, martiya.ar@gmail.com, aleksejirlik@gmail.com,
- zsanya322@gmail.com, nika@nikableh.moe, atomicus.xyz@gmail.com,
- 1836949523@qq.com, jaojame6@gmail.com
-References: <20261008-xiaomi-charge-limit-0x10-uselessfire@gmail.com>
-From: LTSlw <ltslw@hana.im>
-In-Reply-To: <20261008-xiaomi-charge-limit-0x10-uselessfire@gmail.com>
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Hi Anton,
+Hi Hans,
 
-On Thu, Oct 08, 2026, Anton Karasev wrote:
+On Mon, Dec 28, 2026 at 08:15:33PM +0100, Hans de Goede wrote:
+> Hi Mateus,
+>
+> On 28-Dec-26 13:49, Mateus Seiboth wrote:
+> > On a Surface Pro 3 (MSHW0028), one press of the power button after the
+> > screen timed out often leaves the screen dark, and it takes several
+> > presses to turn it on. While the driver is suspended,
+> > surface_button_notify() signals the PM core on a press and reports no
+> > key, and resume only clears the flag. The press wakes the system, or
+> > aborts a suspend still in progress ("Abort: Last active Wakeup Source:
+> > MSHW0028:00"), but userspace never sees a key, counts no user activity
+> > and suspends again about 200 ms later.
+...
+> I'm tempted to say that the same goes for Android on x86_64 and
+> it should also find some way to deal with this in userspace.
+> But also see below for an option to simplify this patch instead.
+>
+> Wakeups which should immediately re-suspend basically should
+> never happen on x86_64 (Linux does not really support connected
+> standby or something like that ATM).
+>
+> My big question is what about the ACPI power button handling,
+> but I see that that already sends a KEY_WAKEUP on every
+> resume. Independent of a power-button press actually having
+> happend which is kinda bad.
 
- > From anyone else, the part of WMAA that handles 0x10, or just
- > the model and BIOS version, would help [...]
+Agreed, acpi_button_resume() unconditionally sending KEY_WAKEUP on every
+resume is bad and not something other drivers should copy. Non-user
+wakeups like RTC or charger events do happen on x86 laptops and need to
+stay in dark resume instead of turning on the screen.
 
-On my REDMI Book Pro 16 2026 (TM2425), command 0x10/2 supports
-charge thresholds from 40% to 90% in 10% increments. Code 4 writes
-0x5A (90%) to EC offset 0xA7.
+On x86 Googlebooks, userspace handles this using kernel PM wakeup
+counters instead of kernel KEY_WAKEUP hacks, and Android can follow the
+same approach. AOSP's InputFlinger already reads each input device's
+sysfs wakeup event_count via EventHub::getKernelWakeupEventCount() and
+exposes it through InputManagerInternal.getKernelWakeupEventCount().
+Userspace snapshots the counts before suspend and diffs them on resume;
+if an allowed input device's event_count went up, it calls
+PowerManager.wakeUp() to turn on the screen, while non-input wakeups go
+right back to sleep. That covers atkbd, USB HID, and button drivers that
+wake the kernel without delivering an EV_KEY. Googlebooks also exclude
+the ACPI "Power Button" input device in userspace and rely on
+cros_ec_buttons or the built-in keyboard for real KEY_POWER events, so
+acpi_button_resume()'s unconditional KEY_WAKEUP does not break dark
+resume.
 
-     DMI:     XIAOMI / REDMI Book Pro 16 2026
-     Board:   TM2425 (V24D1)
-     BIOS:    RMAPT6B0P0909 (05/22/2026)
-     CPU:     Intel Core Ultra X7 358H
-     Kernel:  7.3.11-zen1-2-zen
+...
+> > +	if (button->suspended) {
+> > +		/*
+> > +		 * The press is not reported while suspended, so userspace
+> > +		 * would not know the power button woke the system and puts
+> > +		 * it back to sleep: resume reports it as KEY_WAKEUP.
+> > +		 */
+> > +		if (pressed && key_code == KEY_POWER)
+> > +			WRITE_ONCE(button->wake_press, true);
+>
+> I believe that Android accepts KEY_POWER as wakeup event too,
+> right ?
+>
+> So I think instead of all the extra code this adds you can just
+> remove the:
+>
+> 	if (button->suspended)
+> 		return;
+>
+> here, that was likely added to avoid reporting power-button
+> presses which woke-up the system to avoid the GNOME immediately
+> re-suspending problem mentioned above.
+>
+> But that is handled in userspace now, so it should be fine to
+> just drop these 2 lines as a much simpler solution.
+>
+> Alternatively I think just directly doing the:
+>
+> 		input_report_key(button->input, KEY_WAKEUP, 1);
+> 		input_sync(button->input);
+> 		input_report_key(button->input, KEY_WAKEUP, 0);
+> 		input_sync(button->input);
+>
+> here should also work.
 
-ACPI implementation
--------------------
+I'd rather not add KEY_WAKEUP mangling to surfacepro3_button. Drivers
+should report the actual hardware event or signal PM wakeup, not
+fabricate KEY_WAKEUP press/release pairs that lose press duration.
 
-The relevant method is \_SB.PC00.WMID.WMAA in SSDT25. The EC fields
-are defined in the DSDT under \_SB.PC00.LPCB.Q_EC:
+surface_button_notify() already calls pm_wakeup_dev_event() on press, so
+userspace can handle this via getKernelWakeupEventCount() without kernel
+changes. One catch is that surface_button_notify() currently calls
+pm_wakeup_dev_event() for Volume and Home as well as Power, so if Volume
+should not wake the screen, the driver can either restrict wakeup
+signaling or drop the suspended check and report real KEY_POWER instead.
+Reporting real KEY_POWER would match gpio_keys and cros_ec_keyb, though
+changing surfacepro3_button's behavior after all these years might
+surprise non-GNOME Linux users running systemd-logind.
 
-     OperationRegion (ERAM, SystemMemory, 0xFE0B0300, 0x0100)
+Thanks.
 
-SET 0x10/2 sets bit 0 of LONL (0xA4) and writes the threshold in
-percent to HBDA (0xA7). Code 0 clears bit 0 and writes 100 to HBDA.
-
-GET 0x10/2 returns 0 if bit 0 of LONL is clear. Otherwise, it maps
-HBDA back to the corresponding level code.
-
-     Code    Limit       HBDA
-     0       disabled    0x64 (100)
-     1       80%         0x50
-     4       90%         0x5A
-     5       70%         0x46
-     6       60%         0x3C
-     7       50%         0x32
-     8       40%         0x28
-
-According to the AML, unsupported codes leave both fields unchanged
-and return an all-zero buffer. I did not test these on the hardware.
-
-Hardware testing
-----------------
-
-I used acpi_call to invoke WMAA and read the EC fields directly.
-With AC connected and the battery at 80%, I successfully set and
-read back all seven settings in the following order:
-
-     80% -> 90% -> 70% -> 60% -> 50% -> 40% -> disabled -> 80%
-
-As on your TM2309, every SET reply contained only the return code
-(00 80), with the remaining 30 bytes zero.
-
-HBDA and the GET reply reflected the new setting immediately after
-SET returned. On every transition, AFBC (0xA5) still held the
-previous value at the first sample and matched HBDA by the next
-sample, about 250 ms later.
-
-I found no explicit writes to AFBC in the ACPI tables.
-
-WMAA only modifies bit 0 of LONL, but bits 4 and 5 appear to be
-updated asynchronously by the EC:
-
-     Transition       Before    After SET    ~250 ms later
-     80% -> 90%        0x31        0x31          0x21
-     90% -> 70%        0x21        0x21          0x31
-     40% -> disabled   0x31        0x30          0x00
-     disabled -> 80%   0x00        0x01          0x31
-
-LONL remained at 0x31 when lowering the threshold from 70% to 40%.
-
-Raising the limit to 90% resumed charging, and lowering it to 70%
-stopped charging. In both cases, BAT0/status changed between the
-500 ms and 1 s samples.
-
-The charge limit did not survive a reboot on my machine. I suspect
-Xiaomi's PC Manager may reapply the setting on Windows, but I have
-not verified this.
-
-Other GET subcommands
----------------------
-
-     0x10/1  returns SOH1
-     0x10/3  returns 1 if ADPW < 100, otherwise 0
-     0x10/4  reads SCOB
-     0x10/5  maps OFBI values 0, 1, 2 to 2, 0, 1 respectively
-     0x10/6  returns ADPW directly
-
-I used ChatGPT to help analyze the ACPI tables, write the test
-script and prepare this report. I ran all hardware tests myself.
-
-I can provide the full ACPI dump and test logs off-list if useful.
-I'd also be happy to test patches for this model.
-
-Best regards,
-LTSlw
-
+-- 
+Dmitry
