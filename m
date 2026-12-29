@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798572963;
-	b=KB7hnJgNSkQt6aCSdot7hWkve+nvTnuJ+vSrn7HJsSnIQl7bLuUjkwoYf+rAJNnamGpK
-	 S7kOCcowfEhaGHA+bNk+/diG6CRggsmwIy/r19B/GOx1fMdki2YFiCfjkCRtgF+Uv8Vjh
-	 5kJwmbZvQC2Ur9RJQwDJvCHbgQ4Uq6MTdWYaTbs7ax7jMcXPurSnGOMazc57ajnDiTLsP
-	 ASXG4hgf+qLbhNNRiajziwc+7ljrxq0WwaXcg1QyT60XeNVTJbm+3gihchcuW53lDlCsI
-	 jqb2KkZ+poWl29tG2j66QmqHRURQj3Gt3y8VevVmPZXAlgf7dExkyvA6sKsE9Qa9tmg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798572963;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798573077;
+	b=CTaTyuh0LFmcBfg7qudAgzyWGVSRrOnBS4YzWUGdxaFbNY8erG8O0yND9K4eihqBjp8x
+	 4+AYm7KxdbLnRbw1ROiYj9HX5D146WE8a0fCz+Cr2wEz7RInPrbEkHk7mKahGRfWIdyJT
+	 cKy4qyYywbVVupA8YDdxEue/2TNZklNBtxuvY9Tc1KdGP0uZczh20fU3/MsI2tu1+gysW
+	 jTyzsrzNZBKDwZWawHpatLWMwxjS69mKhIVyNm04LJ+x58mSzgieECN8gZdj+n1LHta74
+	 COJZDuiQLRwhr5T5Mq2qo9tcHko4pBl4FkjlL0QikY/pJWIRz0ig+O5L7iVGGXva3/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798573077;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UOndtIeZdN+uWF2SfJNDxmMuylTwiQQgEvw9Tg+30lc=;
-	b=rmx4sJaPEbJyESBKmuDBV2zFQT74B7+T4mpKmDFUVRmsn9Bn4HBVuDewFu4DUkzikBLe
-	 /H77nerYXGe73namBZAB84rwEJSAgh1qoqeimxzVQgtGekIsbFF9OKq5hrziJU4PHGXy5
-	 qpGnS3XCAuJzE4tmATjNXjAqcmYW50HKwIHUbSRzPtdc9guKoSDf8o+D9gEhjJ8jlVFRT
-	 SHYoyqwEiMACZseHoCaKBQMH/YfOiJPpoekt0+QTfeSICwQ9QqVzmqGybfLH7FH6UN8Yp
-	 QQt5vzKGQEUeIY9I/nIqN59lz632OGOAvKwE2taQ7Dm3ZKGaf7cDToKn41Dwy0PxHEg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7+5AOpPx/HcGIZms4xLoRN6bnZS9wj069BM39EPxXGs=;
+	b=1p1bjeZEhQIv9xRrA7bYmZX5wKrDXFsTdDHixaagj5wiUxbR35MEP8Wv/VSoXI4+ngOO
+	 AbGRUojTDZryP8mW/L+lWe+oj/2eU9aUEMXfTChmdc941eze1B2pFzQV0Fruso/DlXTmN
+	 CsdlzjIhMd6uQ5zr8JrpViIvNXytc3Ejng3NiQ4BWFPFYOkhaD73myNMF+vOqNWWn1+qr
+	 bWuLujsZnygag4N4L7559KAHVyb+qYmoAGUeo5YXs4sTITnIHwc3UINgFHjX4RZI+QXEs
+	 jNpUmPsdmJ/+XisEwUl/4WBPnRj/lmuxjWWk0aaffdiRQzUfhH6G8C2WzfVqoHv0iSQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJCMoU4I;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CfqD7/PH";
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FB9606A31F
-	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 19:36:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32FB9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B40606A31F
+	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 19:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94B40606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJCMoU4I
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5603e0fe3bcso74711911cf.1
-        for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 11:36:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798572962; cv=none;
-        d=google.com; s=arc-20260327;
-        b=N9lzH7Ji2Q5PojrQZzLnCFouUUiLRMaLpq8MlrXHfMIVNdXU1ERvSAtOxAAIRA35VM
-         0kDA2PExJ1H02GbXgYCZYXZb137PnlzRllfPzTwcyLJmaG84b4ROKZn1nmM2gQnmr1Gb
-         VGTjk3JxBDbVDaxvRPFo9EJfhu9oAHELF+lv7qFDiZHI/DkbGPRqP/FLO3uH0El19u0h
-         T72B0dKdXPIPB1B3tbVHxze5DDIBotkNie0IppHwDharIcnI1Aor/r+c19IwLVEkaB5E
-         NHCgKG2if4KkkxzSYijCtBbpJ5VaG9dJffNtYyfdL1Y5aulokUf+VH7CwTvZ2AuAfpF4
-         yTYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=UOndtIeZdN+uWF2SfJNDxmMuylTwiQQgEvw9Tg+30lc=;
-        fh=K0tBYzcrShPrwzWx77u6GhZWoMgxReJxLshjYa9xgMM=;
-        b=lv9rRpfwB1TJnhp5aBWROWiGNUzBuqTyR51144Q6vSyhiCij6OeMXILyvkVL15HZv6
-         P6tYM3q7r51ZF4ad8ETSpSWD+6WPVLviyjSZ1QAo9PG2Bq7yE/yO0sC8cJ1PcvrDW5xz
-         NQ2HRMJVZhGP9Q1wjbmoZ+eobsUIATNu58/e9jsXBL9bU4PIAnRr1+JmX8M6+xhyG2KE
-         P8lymmokJszcqHUNx4VCPb3wMBFN9xJv08H7XBwam0yapW4+u467fxM1QpAos+kJR6pR
-         KXXHdiBHi8gQbUs0Bbds+TCcTKLNNxfYdUbY28Z5f77khzZiQkEWNO0sbTIBLVpiUgXr
-         zRlQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CfqD7/PH
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so7963891a12.3
+        for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 11:37:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798572962; x=1799177762; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UOndtIeZdN+uWF2SfJNDxmMuylTwiQQgEvw9Tg+30lc=;
-        b=gJCMoU4IdC4CZo+fCpSv46KJlKH7QhfJmr2Vy30H4KeelzT3dPgKdWtIFXm63FncDu
-         AsDXMhzlksM2ol3HRtFBbxicbuW781RxY2dEelQKxLwjwTZxCVpiuBBZBGx49oEYYhSb
-         9KNuwumC9C68ZgR5sPp0dGh4Z55BajgUkfJj0enAUyp0hZD8xwImKTTNjpErfvuXDIs3
-         scsXec10G03IDedDRZYr16vA+7wY0YIn423gfFZL+7EQcSLpcNZP0e52J408dV7PksS5
-         HpacuSxZ4hQC9OhS2a2TIA0LbAk7bXdr66DEJXF70UIi4w9LYH6zNidCrUuhNDbTHfBQ
-         irRg==
+        d=gmail.com; s=20260707; t=1798573075; x=1799177875; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7+5AOpPx/HcGIZms4xLoRN6bnZS9wj069BM39EPxXGs=;
+        b=CfqD7/PH/qL0uMJc/NjNrw8ldCSHe+KoImRh8oqLRBnw+9pocaPPOPnncj76KY1cin
+         AMN7pWA4gWG47FPBHZOUEU3lw0GSEPy9Z3QOItoKAqeJEPZLkeig5PYG772UYWkHjwsY
+         BS2JePoeCUqk47X7hqH1zRxFVm1/N7waI2PfPVcd/1Fvfb9Mdky9XS1L3qTxclLNe/pI
+         RzGn/AnTZNlDbQfe5Jp1qtoJcfYFb/vpFHLcsrdmpdQysYachuPt+SlXbIa7DaqqrmRP
+         FPcKYKBd27Ed9H1VkwVKRejdX60/MDQvP4E2dk8jsfkdXYNQTFJSeIxf6W7+YxjtEBql
+         1eCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798572962; x=1799177762;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UOndtIeZdN+uWF2SfJNDxmMuylTwiQQgEvw9Tg+30lc=;
-        b=ZVb1e+HUfhYzBCIeTl98V49Ko5LJ8S/Kg6ySlEmPG+mB0/xyxKsKllsfxjLg2idC1l
-         zaHsxNskJLNtNfIlhkobTsb1RMXHRR1eJf1HAC3cDYV+j+VEzddhSvCteytDdKpljDYb
-         ZJRv5Ug3A21qW7h5E1ljixt91twnsKlZpLuCzzQTahLFKpX3OIHy8icEqr5iDHO6yBZt
-         q5544I13zPcDYuUMxo4P8KUDcYjcEqxmdDOc4BoGBt70pV2svC6y0idhVapazirEfk8y
-         4juuwIweDaMy8N77dmrwXnFs4zjNB1dbXrYItGdxnvfIZSAgytxO17hPJvl2YbkqN/Lz
-         gm5g==
-X-Gm-Message-State: AB4q+uFG6wBu6Ya+p0jBuYyZQqfdHXHMO++3SodkHoiHkFllvCcIfNBs
-	oZP2LpLqBDtRycZOxxejsPT3pB9YiOSOY0V6ub69PL/K38RTzxorZc3/Y1O12VjA+z93ZKysWu1
-	18c7zV5JkH2q261iPn4bun4t7TtFkEMk=
-X-Gm-Gg: AZFdTZe74c8/pv/5P2G/yMKpKeEotUw8usx1bLXYvGfOYA2gWgblVANjkbjrQkDBDIz
-	wcoTWlF1xuta29pfXS51HcGA4gR/4dasl1UIJjV64rwc7lckAc+iNcxr3U6DVeZJobCO082O2oL
-	Y6CwZ8Aecgml6IF7ERTGGxmUq8g5wzhzEiOQlOi//ONGphzqmExcNU75c2p4BqoeA4TuqEsvm2J
-	mxzJj1nJPVf2J40eVRbk4NsKopvH50ZqxULwAvNiuOlggqr+MPdtHmNyVbYhzR09r4d4qR7zTA4
-	YkcFeEU5Hjnq2gleeNbgzGxh/+NOjOYMFiJZusV8Qn/VAJRFnmNb691Y/+iwOEp4jIYj1fiCu4I
-	jVHLzm+UC/HWyXAgDGlpjKeaUI5HdqjoS5eOAJ0oAfizTFRNwBypz/Us/GT9z+yi1MPnEY2A=
-X-Received: by 2002:a05:6214:248d:b0:924:9319:dda9 with SMTP id
- 6a1803df08f44-9249fd7edfamr425720166d6.21.1798572962009; Tue, 29 Dec 2026
- 11:36:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798573075; x=1799177875;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7+5AOpPx/HcGIZms4xLoRN6bnZS9wj069BM39EPxXGs=;
+        b=OyQUZTcVYIfNPDSNrt5IdSvCg0gPnWE40MUYn2F3luYolCC+izncdnu23unzFwGBmX
+         ytybGgRx/RhZLgWE+Nwlz9S8qlPviRYzON5A+GOQgh4ry8APcAqGP1eZh7o2AyTK5wkB
+         xD/4rkcoLFvD3RbQWPIhqBkkvnzy+Kmw+Prryva87KT2IZPqsnhsazi1on8hT46PITRh
+         E440Hx58Kiu1iEzwlbWWR0w3fSu6zxJIFUY3bJrzbAsbuRYPGV+nn0kOJyzY6tjuHe8Z
+         5+NDpC22rdlcLjuMJqMYAXcp8YoErfAFJ1uHieFtBBh2yS/c0TPK+10XYbV7PUEQBVLr
+         SqfQ==
+X-Gm-Message-State: AB4q+uHiNAras+Kz6Oga2lAKx5mEHkiXcXM+5vTdGnWcprFc4WWElHfS
+	RCfD4v2lHwvZm/j/bkMy9bnkrv2rdlOnlfv5QYyUBBqfIebOWepcApNNAsV+stz7Q0jOUA==
+X-Gm-Gg: AZFdTZcFqzE4vZaaykBfavcLMENUNh6YpMwSGg7PormW7qfZiIxLS+Bx18VJYkhfOOP
+	fYTnnM2qCdHVyRhy1rrFz/O/0jgDeL7jg4bttK8/DFtm2a+xGlPU3CB4QXYP1I8CRckXqEgFZ4l
+	aEt/U5nKuQbUf9rYml0Qw+uvrGj3xxz9IJ+w/tZ66Xqwlml9ghr5+O1iMtY/6kyQKA/DSCs4QNw
+	1YsEmR22/2gkIR5BwXo1ZM441oksNAlhzYX8/c0aJlllUK+kkyy9oKwzLwhnxboCPu2j9Jl4e7X
+	6mm3v3V82iOafc0G+qtWS9HIsanzupRNAQ66xTgcwEpOTCkRJQG5pXQVw9StUUCQuWTEgnemzyJ
+	46DiDtOrDHS63wEMSVT5+nNFaqpsUx01dWGLGauK0eOKEjfcsROhmSg+z41ZkQgh0r7J5tZhxNp
+	DzVYGa95q3uLL7H/996+mDbkz2+dmea67yFUAHQkzJuARglWkRrJpG5Lb+vlmHGu84DFQBW/ptW
+	G5RagkUq0ekc+4x90hBbITrzCmBfet5xqY1TlCG+SuWkG2RF+cCQfBdRipNS1mTFc5+bBv5as91
+	b8rNG9hFYWRJJypoUyasRoGCrQ==
+X-Received: by 2002:a05:6402:280d:b0:6bd:78a:2fdc with SMTP id 4fb4d7f45d1cf-6d2fcc61975mr12390804a12.5.1798573074536;
+        Tue, 29 Dec 2026 11:37:54 -0800 (PST)
+Received: from aomiki ([2a0c:16c2:500:16f::38b6])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cf01f800ddsm8493126a12.37.2026.12.29.11.37.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 11:37:54 -0800 (PST)
+From: Alexander Afanasenko <aomiki.iki@gmail.com>
+To: platform-driver-x86@vger.kernel.org
+Cc: 7z0423arsenova@proton.me,
+	Alexander Afanasenko <aomiki.iki@gmail.com>,
+	Mingyou Chen <qby140326@gmail.com>,
+	Ilya Gladyshev <ilya.gladyshev@linux.dev>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v2] platform/x86: bitland-mifs-wmi: Support Full Speed Mode on TM2135
+Date: Tue, 29 Dec 2026 23:36:53 +0400
+Message-ID: <20261229193653.618288-1-aomiki.iki@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261227224340.412940-1-aomiki.iki@gmail.com>
+References: <20261227224340.412940-1-aomiki.iki@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -103,47 +100,253 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227224340.412940-1-aomiki.iki@gmail.com> <azHS3UC6yy3ir-fc@qby-laptop>
-In-Reply-To: <azHS3UC6yy3ir-fc@qby-laptop>
-From: Alexander Afanasenko <aomiki.iki@gmail.com>
-Date: Tue, 29 Dec 2026 23:35:50 +0400
-X-Gm-Features: Aa3M54pi39dMIH64mOs8ScNldjHME5mo4UfEu8nPTnvi3BUSs3S2z21ZrTrSW9o
-Message-ID: <CAEriyu1WVUCvRy=gz7Z+QbeVFHhoLJKyBrkAgr+Dq_QeJD+bvw@mail.gmail.com>
-Subject: Re: [PATCH] platform/x86: bitland-mifs-wmi: Support Full Speed Mode
- on TM2135
-To: Mingyou Chen <qby140326@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org, 7z0423arsenova@proton.me, 
-	Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi, thanks for your time!
+Commit 003dccb94a84 ("platform/x86: bitland-mifs-wmi: Add Redmi G
+2022 (TM2135) quirk") introduced a three-profile mapping for TM2135.
 
-On Mon, Dec 28, 2026 at 7:13=E2=80=AFAM Mingyou Chen <qby140326@gmail.com> =
-wrote:
-> This is equivalent to `.battery =3D false`.
+However, some variants of this board support a fourth profile, called
+Full Speed Mode in the BIOS. Selecting this profile using Fn+K causes
+reading platform_profile to fail with -EINVAL, as the firmware returns
+an unmapped SystemPerMode value of 0x04.
 
-Dug deeper into this. In v2, I added a battery-specific MAX_POWER
-entry for TM2309 instead.
-This profile was implicitly allowed on battery because MAX_POWER
-wasn't checked for AC.
+Inspection of the ACPI tables on my Redmi G Pro 2022 Intel edition
+(BIOS RMGAD6T0P1313) shows that the firmware distinguishes between
+hardware variants using the GPUT ACPI object.
 
-> For example, we add the is_visible attribute to bitland_profile_entry.
+Both the Fn+K handler (_Q0D) and the WMI method (WMAA) implement
+Full Speed Mode for GPUT values 1 and 3 when the firmware reports an
+AC adapter rated at least 330 W. My laptop has GPUT=3 and comes with
+a 330 W AC adapter.
 
-Since visibility depends on GPUT, is_visible would have to be
-a callback rather than a static attribute. The callback would have
-to be evaluated on every lookup.
+Add a get_caps() quirk callback to detect static hardware capabilities
+at probe time and a caps_required field to bitland_profile_entry to
+specify the capabilities required by each profile entry.
 
-I assumed that GPUT stands for GPU Type. And from my testing and
-earlier discussion
-on TM2135, GPUT appears to stay constant.
+Skip profile entries whose capability requirements are not met when
+registering, reading or setting platform profiles, and when checking
+for battery-specific entries.
 
-So I decided to evaluate it once at probe time and store the
-result in a capability bitmask. This allows checking profile
-availability throughout the driver without repeated ACPI calls.
+On TM2135, evaluate GPUT and enable the Full Speed Mode capability
+for values 1 and 3. Retain the existing three profiles for other
+values or if evaluating GPUT fails.
 
-I'll send v2 shortly.
+On battery, the firmware silently ignores requests to enter Full
+Speed Mode while reporting success. Extend the existing AC power
+check to max-power to reject such requests.
 
-Thanks,
-Alexander
+Add a battery-specific max-power entry for TM2309, which supports
+this mode on battery, preserving its existing battery behavior.
+
+Link: https://lore.kernel.org/all/OT2JfRLDi6yHShYvywRZoFBYdW-TUgdKqKtahRM5b0cZxNo6eGZHnO5dKf4oYFaEtZhEsqU-Q-2OFe0D-qToJMVUrS5_d2aa2Q5LD50ISIc=@proton.me/
+Link: https://lore.kernel.org/all/20260930015058.3076905-1-uselessfire@gmail.com/
+Signed-off-by: Alexander Afanasenko <aomiki.iki@gmail.com>
+---
+
+Changes in v2:
+- Remove the separate TM2135 max-power quirks and profile table.
+- Add a capability mask to record hardware capabilities at probe time.
+- Extend the existing AC power check to max-power.
+- Add a battery-specific max-power entry for TM2309 to preserve
+  its existing behavior.
+
+v1: https://lore.kernel.org/r/20261227224340.412940-1-aomiki.iki@gmail.com
+
+Built against pdx86/for-next with W=1 without compiler warnings.
+
+Tested on the same hardware as v1.
+
+Codex assisted with implementation design, review and testing.
+
+ drivers/platform/x86/bitland-mifs-wmi.c | 65 +++++++++++++++++++++----
+ 1 file changed, 55 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+index e0f7911faadd..7a25f9cfc4ae 100644
+--- a/drivers/platform/x86/bitland-mifs-wmi.c
++++ b/drivers/platform/x86/bitland-mifs-wmi.c
+@@ -85,6 +85,8 @@ enum bitland_mifs_power_profile {
+ 	WMI_PP_FULL_SPEED	= 3,
+ };
+ 
++#define BITLAND_CAP_FULL_SPEED BIT(0)
++
+ struct bitland_mifs_wmi_data;
+ 
+ struct bitland_profile_entry {
+@@ -92,12 +94,15 @@ struct bitland_profile_entry {
+ 	u8 wmi_val;
+ 	bool no_set;
+ 	bool battery;	/* Set in place of the AC entry while on battery */
++	unsigned long caps_required;
+ };
+ 
+ struct bitland_mifs_quirks {
+ 	const struct bitland_profile_entry *profile_entries;
+ 	size_t num_profile_entries;
+ 
++	unsigned long (*get_caps)(void);
++
+ 	bool return_code_at_end;
+ 	bool skip_ac_type_check;
+ };
+@@ -127,16 +132,34 @@ static const struct bitland_mifs_quirks tm2107_quirks = {
+ 	.skip_ac_type_check = true,
+ };
+ 
++static unsigned long tm2135_get_caps(void)
++{
++	unsigned long caps = 0;
++	unsigned long long gput;
++	acpi_status status;
++
++	/* Firmware exposes Full Speed Mode only for GPUT values 1 and 3. */
++	status = acpi_evaluate_integer(NULL, "\\GPUT", NULL, &gput);
++
++	if (ACPI_SUCCESS(status) && (gput == 1 || gput == 3))
++		caps |= BITLAND_CAP_FULL_SPEED;
++
++	return caps;
++}
++
+ static const struct bitland_profile_entry tm2135_profile_entries[] = {
+ 	{ PLATFORM_PROFILE_LOW_POWER,		0x02 },
+ 	{ PLATFORM_PROFILE_BALANCED,		0x01 },
+ 	{ PLATFORM_PROFILE_PERFORMANCE,		0x03 },
++	{ PLATFORM_PROFILE_MAX_POWER,		0x04,
++		.caps_required = BITLAND_CAP_FULL_SPEED },
+ };
+ 
+ static const struct bitland_mifs_quirks tm2135_quirks = {
+ 	.profile_entries = tm2135_profile_entries,
+ 	.num_profile_entries = ARRAY_SIZE(tm2135_profile_entries),
+ 	.skip_ac_type_check = true,
++	.get_caps = tm2135_get_caps,
+ };
+ 
+ /* Xiaomi Redmi Book Pro 16 2024 (TM2309) */
+@@ -147,6 +170,7 @@ static const struct bitland_profile_entry tm2309_profile_entries[] = {
+ 	{ PLATFORM_PROFILE_PERFORMANCE, 3 },
+ 	{ PLATFORM_PROFILE_PERFORMANCE, 3, .battery = true },
+ 	{ PLATFORM_PROFILE_MAX_POWER, 4 },
++	{ PLATFORM_PROFILE_MAX_POWER, 4, .battery = true },
+ };
+ 
+ static const struct bitland_mifs_quirks tm2309_quirks = {
+@@ -301,6 +325,7 @@ struct bitland_mifs_wmi_data {
+ 	struct device *hwmon_dev;
+ 	struct device *pp_dev;
+ 	const struct bitland_mifs_quirks *quirks;
++	unsigned long caps;	/* Static hardware capabilities detected at probe */
+ 	enum platform_profile_option saved_profile;
+ 	bool profile_saved;
+ };
+@@ -379,8 +404,13 @@ static int laptop_profile_get(struct device *dev,
+ 		return ret;
+ 
+ 	for (i = 0; i < quirks->num_profile_entries; i++) {
+-		if (quirks->profile_entries[i].wmi_val == result.data[0]) {
+-			*profile = quirks->profile_entries[i].profile;
++		const struct bitland_profile_entry *e = &quirks->profile_entries[i];
++
++		if (e->caps_required & ~data->caps)
++			continue;
++
++		if (e->wmi_val == result.data[0]) {
++			*profile = e->profile;
+ 			return 0;
+ 		}
+ 	}
+@@ -420,7 +450,9 @@ static int bitland_pp_check_capability(struct bitland_mifs_wmi_data *data)
+ 
+ static const struct bitland_profile_entry *
+ bitland_profile_set_entry(const struct bitland_mifs_quirks *quirks,
+-			  enum platform_profile_option profile, bool on_battery)
++			  enum platform_profile_option profile,
++			  bool on_battery,
++			  unsigned long caps)
+ {
+ 	const struct bitland_profile_entry *entry = NULL;
+ 	size_t i;
+@@ -428,7 +460,7 @@ bitland_profile_set_entry(const struct bitland_mifs_quirks *quirks,
+ 	for (i = 0; i < quirks->num_profile_entries; i++) {
+ 		const struct bitland_profile_entry *e = &quirks->profile_entries[i];
+ 
+-		if (e->profile != profile || e->no_set)
++		if (e->profile != profile || e->no_set || e->caps_required & ~caps)
+ 			continue;
+ 
+ 		if (e->battery && on_battery)
+@@ -452,13 +484,14 @@ static int bitland_profile_set(struct bitland_mifs_wmi_data *data,
+ 	const struct bitland_profile_entry *entry;
+ 	int ret;
+ 
+-	entry = bitland_profile_set_entry(data->quirks, profile, on_battery);
++	entry = bitland_profile_set_entry(data->quirks, profile, on_battery, data->caps);
+ 	if (!entry)
+ 		return -EOPNOTSUPP;
+ 
+ 	if (!entry->battery &&
+ 	    (profile == PLATFORM_PROFILE_PERFORMANCE ||
+-	     profile == PLATFORM_PROFILE_BALANCED_PERFORMANCE)) {
++	     profile == PLATFORM_PROFILE_BALANCED_PERFORMANCE ||
++	     profile == PLATFORM_PROFILE_MAX_POWER)) {
+ 		ret = bitland_pp_check_capability(data);
+ 		if (ret)
+ 			return ret;
+@@ -510,11 +543,15 @@ static void bitland_ac_notifier_unregister(void *data)
+ 	unregister_acpi_notifier(data);
+ }
+ 
+-static bool bitland_has_battery_entries(const struct bitland_mifs_quirks *quirks)
++static bool bitland_has_battery_entries(const struct bitland_mifs_quirks *quirks,
++					unsigned long caps)
+ {
+ 	size_t i;
+ 
+ 	for (i = 0; i < quirks->num_profile_entries; i++) {
++		if (quirks->profile_entries[i].caps_required & ~caps)
++			continue;
++
+ 		if (quirks->profile_entries[i].battery)
+ 			return true;
+ 	}
+@@ -529,8 +566,13 @@ static int platform_profile_probe(void *drvdata, unsigned long *choices)
+ 	size_t i;
+ 
+ 	for (i = 0; i < quirks->num_profile_entries; i++) {
+-		if (!quirks->profile_entries[i].no_set)
+-			set_bit(quirks->profile_entries[i].profile, choices);
++		const struct bitland_profile_entry *e = &quirks->profile_entries[i];
++
++		if (e->caps_required & ~data->caps)
++			continue;
++
++		if (!e->no_set)
++			set_bit(e->profile, choices);
+ 	}
+ 
+ 	return 0;
+@@ -995,13 +1037,16 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+ 		return input_register_device(drv_data->input_dev);
+ 	}
+ 
++	if (drv_data->quirks->get_caps)
++		drv_data->caps = drv_data->quirks->get_caps();
++
+ 	/* Register platform profile */
+ 	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
+ 							  &laptop_profile_ops);
+ 	if (IS_ERR(drv_data->pp_dev))
+ 		return PTR_ERR(drv_data->pp_dev);
+ 
+-	if (bitland_has_battery_entries(drv_data->quirks)) {
++	if (bitland_has_battery_entries(drv_data->quirks, drv_data->caps)) {
+ 		drv_data->ac_notifier.notifier_call = bitland_ac_notify;
+ 		ret = register_acpi_notifier(&drv_data->ac_notifier);
+ 		if (ret)
+
+base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
+-- 
+2.98.0
+
