@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798526326;
-	b=aBQWYrVw7Npp4UWlCgIEoIRb97iibJfwBEpRv7p9FLaH7ix1MoIoLxBGfcmzfQ1CDl7x
-	 EI1e3s6ts/ee2z+T1/dPFL/tLwr+TRn12op3wvsQnx1cyjkgmILWCDqVv7yypTDqj/GqO
-	 VMTQfwVtpsatBSGDDCz7H3/2eSajo7ipYMiL/+b0ttN6QMkqPEr7fSoz60w1FDbLmpKOI
-	 istGzzoX7kvEFOxdzJa6Xx6RYZuprCEHq8kAX/5rdHNAL6Fv7qWJ4vipoFqdawVX1hYRh
-	 +GiZY0kmWGQvvu4lj9R+Q9jn1AQfaXPLr4IH93EUcqQ+9IpgCXPZEMd362qB5pRlufg==
+	t=1798526356;
+	b=KEkQnkiWG5sKBdmh/WiGyPArsIhHjzonW1gKCmvRirpIkC5HylIYT4z4Wf1gCyhxL0tM
+	 ybL6bKhghd/Y+mSbRLDV9JdhSVTB/pRplALZU11qqKJZHBSntLF2ghDC1mbp5bWY091b0
+	 dPQV2JPJRg1cNfZKrIJIWIka4y9zdqYlQgr6WMLbo7QAmyBcEegBTI1TOcPs9x+dwa4ru
+	 h09QcWrYip1pQHEeRmLYwN9sVU/uiApQB3j4CcVCLuyOIRKwLZc5HrnUU4sG7U9ww3UH8
+	 IgBxc3H/lEyF1LgTPmjp5dM3FMCXruOYiZIVdNLSm4ybv6Y2h9+m+GGqT6UHi6XCuBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798526326;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=Ehu1OVe4Uea9KFoTh1jfIaNhEwpeGjqzm59PZre4VyE=;
-	b=BDt6batsYdAkJIgdR9aB5x2K3MGmf5sOmg4hm5i6jbg0vLZ4UsKFLLtaY+MdbgXRB+Dr
-	 BwZPeybOv6gzaqsGj8ylByIxdwjbVgsHFX3vkzS4dauFLgCllWsWcE8Bc4HT1tPPEn+iJ
-	 DhpfVleo5OFFwn48N/Wunk66NUqWDgfpSDcm3b+/FrusUWrPffGP3+DkrBf9IKevhfCsv
-	 tjBZgB8lOkiYI6v/GPXINNlYbDMYQ4IoDU6ojsKtFfpMJCleJ7Vxw3zgzjoQ2W17g9Ylq
-	 IvdAPosVgug4BNvtPx8JVxDE6hTQim4xf7B+UH+D4RyKEAx1+itf6lRM0mkc5vj85yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526356;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:X-Bugzilla-URL:
+	 Auto-Submitted:MIME-Version;
+	bh=VI1GwJWeyXf4YCTexg38pfRGbAbQUkiwGpWpB89NYao=;
+	b=aD5RbYSciA45vmC09pEDG62nTMytzTfFC22+NLjbJH4FTpla2XcLK7gb0lg/uTiCIHO8
+	 1Bo3DaDsGeKpFZ1NuohxTdrLSlQeJkK1yaxrhlnJz/4TxXbt7DXP8v3sv6GJcaXy4JRxw
+	 GCpd5nEZxWjVLtbszlHaKTaTKZY69sRUt82hJm7JAr5thKCL78bUqP/wsmFTQkUj5EuuW
+	 O70g3KnBUpVrgWVqwIN80WjdRtHO93W4jSksCTBNBm/45fCEzhD5RJ8SY8Zn6k0i1ta+v
+	 Hoht4PHlcil9Uz7MuK3u8jxdKdKCOTAWR6oUxhl7FVffC0Tnu9X4GxQWaCRkEXWK3ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CgufTgb9;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I6Es/PVT";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ECC10606A685
-	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 06:38:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECC10606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A2F606A31F
+	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 06:39:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CgufTgb9
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38ab58f2d41so14204112eec.0
-        for <platform-driver-x86@vger.kernel.org>; Mon, 28 Dec 2026 22:38:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798526325; x=1799131125; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ehu1OVe4Uea9KFoTh1jfIaNhEwpeGjqzm59PZre4VyE=;
-        b=CgufTgb9ARtYkxN2Yv0sTPm5AVJDkQthebiXP1/knc1FKGNXWQ0Y9HxOK7875Ghbmg
-         3ixYS57cQcS4f8ZERlhUzBN181GnHqX0H2a4x03Ly1LOPQNBQJabsk5Dz5RX4dHKhOfA
-         nwgEELS062oXmSLqfbkJ1Cild62NlKK0NcmZgrJTgRCLW7ShTZo0N7z/fUbofffvRKWM
-         qASnZI0EZoHbSOtPcUQrUd8qp8qPDqRWTszul65QVWkB1Z2wVGz/BkOwkuW99YWJ1/VJ
-         trxegu1STalDjsRQ7FQssw0rPjM2zsth54bwHDmfe2O4atg3wc3sxQROqxSSpnzhXF3k
-         1Ibw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798526325; x=1799131125;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Ehu1OVe4Uea9KFoTh1jfIaNhEwpeGjqzm59PZre4VyE=;
-        b=CxlBKYftF/+nE5MVw/qHpN7jraXdYs78w6hiialmOsWvXgEexjE827WqnB6gjwy6qS
-         rDD+ks5GhZPIbptKp/uUsgmlr/SoQH8kZhHmB4XDIYYwA5+qQr8ORKuDQegvP3qeU09Z
-         XA7X+UTCOA2Onr6xvrmO3Bybyl6bS5zgH1Qq+W/B9hTtfdNf8jvHsTbTNdqhF49A+5gm
-         CGK6sfSBcf9e5J4hqhQ9aDs9IQVo9fkWwgUuBzuhWeDAVayjORSQYVeKu1i/uqOlUUvi
-         ck3tci4dJOYJx4HMG6DYZ712qaq7OnK1NkonwbNwqmpANJWXG3VupH8VVczhr6IR2Fi0
-         BHfQ==
-X-Forwarded-Encrypted: i=1; AL+hErG//UaeWw8P/Y9cPXYmEOM3rNjXjUA5JbUCqt+r8G60/C5d5HRQtazvuOcRN4CMVW/almkANkqP83BPnLwJz2NMzcu2@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfioZQXRa9fjzQhIH0is3TgEg9Sr6EfstlZYICYPinUjZI+b5k
-	wkfpHR/Ij9nmEAnxt8BgLVzlYJvz2iDJ271Eztl20qp3GdyfiCpqWApd
-X-Gm-Gg: AZFdTZftDrJBCEwDWC3lCME5Sd/W2akZFcoJzvHEA33U9akIMGCK+Lf33Ru3NWRDuJQ
-	hI6g8EjU+ToYw9h3/3UM9YfHQYrdD1XBhMDCq5jlf61JA9NhwJI8e5UQJfO/OJ2/RCd2mxXnDjX
-	vF4XsRT8FSqr2BJE8Fp9aKnHjaYz6L0+tE34n5YHVNohMyUcYJFLgcWnzDcya/1Ny4hz6g4fcAq
-	dRXm6Ne7TzvLAJDPiC8i7F2sXRGY4hyiGtXpxGIYlyroNYsUK1YvqUxggqX23Dn/3m5NFt2TK+b
-	qT+WTFiDgDrnC92QJYDKRyLxaa8E4n4l91xrDt+mlUEd9C/vSKYAJp6xK6qx/vmZ7Jlcj1+V7C9
-	CAzUigWE8vC+SlRsnb4x+T2dZPODCkO2WU+IRAzFAUGEri6cV5C7Gz8XjEFZ78fXu90JGkS1WaE
-	JN8edrxgQMueInXhsXOiDjHa6iEKBHdSTKMfU+T248qofSOn5L+WwF3gDlPH2geE0ZMuJjlHW/m
-	hiOqLt+V/m8ApyNYwlG/Nj301zZya1LrWXYuf7lRcqrjoUaOf9FCkxvFXpHDOLO/Qm+iNNtOnOG
-	6d1AsZjviUadX5HoCh26ATisUDmks4rQJF0olUZDWn3kdQKeynWFXo+jKo0XUUDxiGe7V05dy5E
-	PweHlepdDs+M+DSQ=
-X-Received: by 2002:a05:7300:434b:b0:38a:d694:e9b1 with SMTP id 5a478bee46e88-38b27905224mr30509857eec.18.1798526324673;
-        Mon, 28 Dec 2026 22:38:44 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:6960:a960:f197:a848])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d4f4535c9sm17864861eec.5.2026.12.28.22.38.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 22:38:44 -0800 (PST)
-Date: Mon, 28 Dec 2026 22:38:43 -0800
-Message-ID: <5e63089a117ac3a86df6aca335fa93a2@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Hans de Goede <hansg@kernel.org>
-Cc: Mateus Seiboth <mateusseiboth@gmail.com>,
-	Chen Yu <yu.c.chen@intel.com>,
-	Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>,
-	Maximilian Luz <luzmaximilian@gmail.com>,
-	platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH] platform/surface: surfacepro3_button: Report a power press that woke the system
-In-Reply-To: <b4efe583-d734-4bef-b162-06c3382c926e@kernel.org>
-References: <20261228124906.2840826-1-mateusseiboth@gmail.com> <b4efe583-d734-4bef-b162-06c3382c926e@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6Es/PVT
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 5E67D1F000DA
+	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 06:39:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798526356;
+	bh=VI1GwJWeyXf4YCTexg38pfRGbAbQUkiwGpWpB89NYao=;
+	h=From:To:Subject:Date;
+	b=I6Es/PVTjcAPUNTKnsGk6v+Cbalcif7NuSqbiOwQqPKA/t3IhB4R9LDYzAar9b8gl
+	 w/WyQUdjmU+OpGARDE5WdhvCcbIfBodg5h5T2fuzqCEr4NQXZVtpxjHLVw670RIG4v
+	 HgU1NMJzNjw8jCMTb/VfMvreN3Pol9+phIX7dmMB4W33mSV9+NuorgnBN3vwTMp1JP
+	 iDqx2k6HHr0R1UQavbnzNwmXUVYgX1ErA83Eh/uSMecP5QCmnH6giZxMvfuKKYhdAc
+	 PYS9kkNeFwWQh4TSSIW7UmycKKTU7P9zLQBQdwRjVLXTzWlWrKX7e9+q/NgL4nG6cG
+	 FhJRxd4Y3LxNA==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id 5551024006A0; Tue, 29 Dec 2026 06:39:16 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: platform-driver-x86@vger.kernel.org
+Subject: [Bug 222498] New: amd_pmc: hard hang entering s2idle on ThinkPad
+ P14s Gen 6 AMD (21QL / Ryzen AI 7 PRO 350)
+Date: Tue, 29 Dec 2026 06:39:16 +0000
+X-Bugzilla-Reason: None
+X-Bugzilla-Type: new
+X-Bugzilla-Watch-Reason: AssignedTo drivers_platform_x86@kernel-bugs.osdl.org
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: Platform_x86
+X-Bugzilla-Version: 2.5
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: cryptoquick@gmail.com
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: drivers_platform_x86@kernel-bugs.osdl.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: bug_id short_desc product version rep_platform
+ op_sys bug_status bug_severity priority component assigned_to reporter
+ cf_regression
+Message-ID: <bug-222498-215701@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -102,108 +83,88 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-Hi Hans,
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222498
 
-On Mon, Dec 28, 2026 at 08:15:33PM +0100, Hans de Goede wrote:
-> Hi Mateus,
->
-> On 28-Dec-26 13:49, Mateus Seiboth wrote:
-> > On a Surface Pro 3 (MSHW0028), one press of the power button after the
-> > screen timed out often leaves the screen dark, and it takes several
-> > presses to turn it on. While the driver is suspended,
-> > surface_button_notify() signals the PM core on a press and reports no
-> > key, and resume only clears the flag. The press wakes the system, or
-> > aborts a suspend still in progress ("Abort: Last active Wakeup Source:
-> > MSHW0028:00"), but userspace never sees a key, counts no user activity
-> > and suspends again about 200 ms later.
-...
-> I'm tempted to say that the same goes for Android on x86_64 and
-> it should also find some way to deal with this in userspace.
-> But also see below for an option to simplify this patch instead.
->
-> Wakeups which should immediately re-suspend basically should
-> never happen on x86_64 (Linux does not really support connected
-> standby or something like that ATM).
->
-> My big question is what about the ACPI power button handling,
-> but I see that that already sends a KEY_WAKEUP on every
-> resume. Independent of a power-button press actually having
-> happend which is kinda bad.
+            Bug ID: 222498
+           Summary: amd_pmc: hard hang entering s2idle on ThinkPad P14s
+                    Gen 6 AMD (21QL / Ryzen AI 7 PRO 350)
+           Product: Drivers
+           Version: 2.5
+          Hardware: AMD
+                OS: Linux
+            Status: NEW
+          Severity: normal
+          Priority: P3
+         Component: Platform_x86
+          Assignee: drivers_platform_x86@kernel-bugs.osdl.org
+          Reporter: cryptoquick@gmail.com
+        Regression: No
 
-Agreed, acpi_button_resume() unconditionally sending KEY_WAKEUP on every
-resume is bad and not something other drivers should copy. Non-user
-wakeups like RTC or charger events do happen on x86 laptops and need to
-stay in dark resume instead of turning on the screen.
+Hard hang entering s2idle on a Lenovo ThinkPad P14s Gen 6 AMD (21QLCTO1WW,
+Ryzen AI 7 PRO 350), matching the exact signature and A/B/A amd_pmc
+reproduction reported on the 21RV (Ryzen AI 9 HX PRO 370) SKU in Ubuntu
+Launchpad #2167115:
+https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2167115
 
-On x86 Googlebooks, userspace handles this using kernel PM wakeup
-counters instead of kernel KEY_WAKEUP hacks, and Android can follow the
-same approach. AOSP's InputFlinger already reads each input device's
-sysfs wakeup event_count via EventHub::getKernelWakeupEventCount() and
-exposes it through InputManagerInternal.getKernelWakeupEventCount().
-Userspace snapshots the counts before suspend and diffs them on resume;
-if an allowed input device's event_count went up, it calls
-PowerManager.wakeUp() to turn on the screen, while non-input wakeups go
-right back to sleep. That covers atkbd, USB HID, and button drivers that
-wake the kernel without delivering an EV_KEY. Googlebooks also exclude
-the ACPI "Power Button" input device in userspace and rely on
-cros_ec_buttons or the built-in keyboard for real KEY_POWER events, so
-acpi_button_resume()'s unconditional KEY_WAKEUP does not break dark
-resume.
+System:
+- Model: Lenovo ThinkPad P14s Gen 6 AMD (21QLCTO1WW)
+- CPU: AMD Ryzen AI 7 PRO 350 w/ Radeon 860M (family 26, model 96, stepping=
+ 0)
+- BIOS / EC: R2XET43W (1.23), 2026-10-01 / EC 1.13
+- Distro / Kernel: Garuda Linux (Arch), 7.3.11-zen1-2-zen
+(linux-firmware-amdgpu / amd-ucode 20261224-1)
+- Desktop: GNOME Shell 51.2 / Mutter 51.2 (Wayland)
+- Sleep: /sys/power/mem_sleep =3D [s2idle], /sys/power/state =3D freeze mem=
+ disk
+- Driver / SMU: amd_pmc bound to AMDI000A:00 (smu_fw_version 101.28.0,
+smu_program 11)
+- Kernel lockdown: [none]
 
-...
-> > +	if (button->suspended) {
-> > +		/*
-> > +		 * The press is not reported while suspended, so userspace
-> > +		 * would not know the power button woke the system and puts
-> > +		 * it back to sleep: resume reports it as KEY_WAKEUP.
-> > +		 */
-> > +		if (pressed && key_code == KEY_POWER)
-> > +			WRITE_ONCE(button->wake_press, true);
->
-> I believe that Android accepts KEY_POWER as wakeup event too,
-> right ?
->
-> So I think instead of all the extra code this adds you can just
-> remove the:
->
-> 	if (button->suspended)
-> 		return;
->
-> here, that was likely added to avoid reporting power-button
-> presses which woke-up the system to avoid the GNOME immediately
-> re-suspending problem mentioned above.
->
-> But that is handled in userspace now, so it should be fine to
-> just drop these 2 lines as a much simpler solution.
->
-> Alternatively I think just directly doing the:
->
-> 		input_report_key(button->input, KEY_WAKEUP, 1);
-> 		input_sync(button->input);
-> 		input_report_key(button->input, KEY_WAKEUP, 0);
-> 		input_sync(button->input);
->
-> here should also work.
+Symptom:
+On an idle battery suspend triggered by gsd-power, the display froze at the=
+ GDM
+lock screen and required a hard power-off. Nothing was flushed to the journ=
+al
+after PM: suspend entry (s2idle) / Filesystems sync, and systemd-journald
+reported unclean journal shutdown on the next boot:
 
-I'd rather not add KEY_WAKEUP mangling to surfacepro3_button. Drivers
-should report the actual hardware event or signal PM wakeup, not
-fabricate KEY_WAKEUP press/release pairs that lose press duration.
+    systemd-sleep: Successfully froze unit 'user.slice'.
+    systemd-sleep: Performing sleep operation 'suspend'...
+    kernel: PM: suspend entry (s2idle)
+    kernel: Filesystems sync: 0.045 seconds
 
-surface_button_notify() already calls pm_wakeup_dev_event() on press, so
-userspace can handle this via getKernelWakeupEventCount() without kernel
-changes. One catch is that surface_button_notify() currently calls
-pm_wakeup_dev_event() for Volume and Home as well as Power, so if Volume
-should not wake the screen, the driver can either restrict wakeup
-signaling or drop the suspended check and report real KEY_POWER instead.
-Reporting real KEY_POWER would match gpio_keys and cros_ec_keyb, though
-changing surfacepro3_button's behavior after all these years might
-surprise non-GNOME Linux users running systemd-logind.
+/sys/kernel/debug/amd_pmc/ (captured on a fresh boot before any suspend
+attempt):
 
-Thanks.
+    smu_fw_version: 101.28.0
+    smu_program: 11
 
--- 
-Dmitry
+    =3D=3D=3D amd_pmc_idlemask =3D=3D=3D
+    SMU idlemask : 0xffce1a5d
+
+    =3D=3D=3D s0ix_stats =3D=3D=3D
+    S0ix Entry Time: 0
+    S0ix Exit Time: 0
+    Residency Time: 0
+
+    =3D=3D=3D smu_fw_info =3D=3D=3D
+    Table Version: 0
+    Hint Count: 0
+    Last S0i3 Status: Unknown/Fail
+    Time (in us) to S0i3: 0
+    Time (in us) in S0i3: 0
+    Time (in us) to resume from S0i3: 0
+    Active time (in us): DISPLAY=3D0, VDD=3D0, VCN=3D0, USB3_0=3D0, USB3_1=
+=3D0, USB3_3=3D0,
+USB3_4=3D0, USB4_0=3D0, USB4_1=3D0, MPM=3D0, JPEG=3D0, IPU=3D0, UMSCH=3D0, =
+VPE=3D0
+
+Workaround:
+Blacklisting amd_pmc (/etc/modprobe.d/blacklist-amd-pmc.conf). Happy to att=
+ach
+acpidump, dmesg, or test patches/quirks.
+
+--=20
+You are receiving this mail because:
+You are watching the assignee of the bug.=
