@@ -1,98 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.254.4.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798574416;
-	b=Jwi8g8S+OdTX6hgst68rn/vqjFTGpSTl8DQ3ypTMH4EnLTJcRfGIlVdNTG209BLSbemE
-	 QI2QEuG2JRvpRynrE6sMm3aKBp2x169LrNj5Wo+brg2WyorWqdA4yMw4W+xjcU/bD3a5j
-	 10MIju5DWWDmGvQ7yyBhocfBNwmgsqi5pq24KrQxr6g3JdsJTxNRXuFasgxdP2adRfpFP
-	 fe1k334Z9RnMiEnAmasn9WfBJNgVquxYmpO9++iNujSInAyczwEkQobZcy1r4XH0fazwz
-	 L7kD4X5XU2m4ogSbC7DTtCr0QbTXGw2pKJy3X5u1Cn9z4B6w8oyHhRnvXA/fZjxTFWQ==
+	t=1798575193;
+	b=j9ibLiDvdtupl654dsaAFe77o/DRx+3DtMklgkky3/mI5gFY1D5hyCL0rR9tsPbsPyR6
+	 j+q6mRVqFTwQmm+jA3TDX0wQpCTsKZ8sRx8XKrQrEueQzS5pwaB8qlTvClICmKLhTERUT
+	 KZiqhmlhxg3UP/x8RAjUozcRR/V+keTd0Y9WTDSmsIsGtJb9WzynB0KMAFfTWXtnJOeTc
+	 TWYXCD+vwrfpP5I8zk0Yev1rW8nhoZtmHVQcTdjKJBvLNk3BvqMh0drO2HHmVa6WlI85D
+	 pV1N6ZXhJL3mA65h0uX95XazLTaDnVI0nyzPHGtY6chs7EP2j+TPuHaQMJJrRnZxKPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798574416;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qrVeirFV3R6f/80520Pfevn0kZxThQ8Aeakj1tiG8vM=;
-	b=UK70rGa4NZs9mUPLWC7ArbJnxbhuE032m7RFyFpyCQ4KGN7mGxGYH6uLac7KIYGOLejl
-	 z3t/J97mhC2gcdwvhZKfMXu4UEU2Zu3ygg+Bjt8yRzm1T0rj9T6JqbzjlLfPLoWqTg25v
-	 SN60ieiu5MlT998Htv6CuIp1pDvMDPLjCq+L3E7yGExNQ2hszTEWY6gU7RZZ+YyQd+6xb
-	 WWNKgbjAAnZVV6+gIwpRh5/fbWJ2VaqR5feFFXuSA2N/9AEl+bwD2KYU8yjImd1dDWbgM
-	 w0LxeXYvG8RgGIDQqBn6QMcncv3wmlrb7KU0ZpCHcCU/ULA7XB36VvNlKmwjoU/vs4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575193;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:To:Cc:Subject:Content-Language:From:Content-Type:
+	 Content-Transfer-Encoding:X-Con-Id:X-Con-U:X-Originating-IP;
+	bh=bfVXJDRB+y/VRfOjpmMfUOCGSvph8edW4JubgHERis4=;
+	b=seqFLRAD0tPxUsf4MZVZSa50duIjSKAeF5DqLwowWKKOhSEJ7JcwsK4rULwh8zKLf/2r
+	 7wqqTihrOLcyua+SfMcDxBFVRk7zeKA83VhWiau4J8Wa4FumZSr5O2yBKpW/gceY+H1Vk
+	 gRlFcyzKorYD3BkfJZqrhfGT7PvfvB6yw9tSVc0wEiNZ3T1jF3OFH553ENpXrYrvUi6dl
+	 ls6y/5PTJoebweXK/VDLc59hCFEepBkYDJX0vw4HKhzK9y1SxI9pxK40TlVRvTM0PkCG3
+	 kWsFUQEI4hqjYa24J5tGxwoH4qgpcE5KEhOuZOJikVkr3Y1rjdi9p6rtwIM9Uy14hfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H96Oy2Yh;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=thunderberry.de;
+	spf=pass smtp.mailfrom=thunderberry.de;
+	dkim=pass header.d=thunderberry.de header.i=@thunderberry.de header.a=rsa-sha256 header.s=blu0621590 header.b=nw8i07Cs;
+	arc=none smtp.remote-ip=178.254.4.101
+Received: from ms-10.1blu.de (ms-10.1blu.de [178.254.4.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFDD606A683
-	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 20:00:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EFDD606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B245606A31F
+	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 20:13:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B245606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thunderberry.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thunderberry.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H96Oy2Yh
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f776e574d7so62945255ad.2
-        for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 12:00:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798574415; x=1799179215; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qrVeirFV3R6f/80520Pfevn0kZxThQ8Aeakj1tiG8vM=;
-        b=H96Oy2YhwznsfMOAQnLGAYkDL+j3el4cTMU5euGZgaRTKoDRGsvISeaVbwpICSLzSV
-         /ADcoBghUt/qH99QooJnZNpzeq5VZWM0eeIQLF4n9dtWsAHZfo/U9K4HoJy7IHTnr3Xp
-         jBnJRkj3k+B5A0fP06gjA4OMH+2H/ilyd0xp/02LZsVzkvUgxMWxdFEGpr6cS2nLbXX6
-         fr/PN0lxUS6L0JmXICIhoz1Ms1k+AGNRh0ykPL2rbFCtRborZf6GFW3wB2mjlxJ07q+9
-         H3BDW3OZSB0z8gI6H4ki2f043eJkZZxK+enWA+lN4clHVGyUfk7tgDNd9nS2kTo8p3rb
-         I5xw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798574415; x=1799179215;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qrVeirFV3R6f/80520Pfevn0kZxThQ8Aeakj1tiG8vM=;
-        b=dRmWFFcswdxNeDMtj9jaPrhG6ZVSR8b/thsbX8OHfuLQPOYHOz5WvlGpnz1Hn4Sz2C
-         rCoUxs6T11RumO0+bs3dIEfwlO+DHyOXOgbfTrDOLjLbag7Xnfa4K4izLEKz3DthgltE
-         hPkUd2HYPyHUBkNAfKWe7Uzgs+E419y/Alxwq4ZbIOmcTE/s1U5TLwYV4XkuIxJWLF/d
-         Cna+cjmbyl61z/3If77JQ8W/6DTNoGQDm55O5nt/+jwgUxaVuQD4Af/KKwdtyW6Oluwr
-         3eRqXNwfYkToWmHPVgQKCswrw6NweVo+ZFX1QZj6ANYv26JR7/PKXPjOqrysE0TrW+6h
-         9jrQ==
-X-Forwarded-Encrypted: i=1; AL+hErFkGpw8Wcawx19BTfJ8FDE/CwDOyIvdzNGgO9fidHEehQVQQHbaq2NgloT7CFoZ4St9SOdgwmjQ7gRzHdIPv21047Ux@vger.kernel.org
-X-Gm-Message-State: AB4q+uFa5K3NPos15/yFqdg2VSQXXMEgTKtI8a4nX+EN5Kd407pyH+OY
-	I8AZ1MQAp0jXp0Q5mK65kiTWZo78Mpy63n+TYO9T/ChnXUT9DvP0dt7zeOad+Pqs
-X-Gm-Gg: AZFdTZeOsg5OFMsi9+Ad4ruFHsel+6NTSaDGe6TYsvbMa0l4K3Y+/4VLfZhvvDaN5mS
-	qPJsiLJck9joGpkFGRpeyvgztpd+21ZoPGoibDlHgxEOKUjvaWnDSWR9jq9dR54pTQJ3QNEngKu
-	ZeM2N/EZP/Zvcjy2lNBb+AA+OZHpZh79RJ4wqRMNm805liXZtZ3ToLZizmYQuJgowvssWOoCqNE
-	6sNYYjk1vdlRSu6AP6aUMHcUmXVYJ0x+G4Jd1BlsrVrOSggEGlh0xEiUR7Hu0nMtqhLuhTfkt5e
-	/uWyUaUlOs/sMWQ3aW7Sokwc8TBU412sTxMQ+BFwx5F7I/vN/K7qxG5a1Kw6Dn0T4jZlB9MX61V
-	Zx5cACg3/uLfv8Zh6Igy3dHX+gr3B1LzelwdqgqGtAQIpeRmgsEFAR8IypM1Z3BeyI5dv9Z4XDN
-	AYRNkNgWBYcUERgMyTFGh5Dnh8Swo5ahB42ZaKwqYz9rAIzPHBoMoyFiTny0yzQq7d1JZkgNVrY
-	5UTXH3GUVc8absXKLqyJNMnh6M0VcpId0ujp23rB//KOQ40SqKvdRP+YRjCyjE1RnHEC1hH7v8g
-	nEEeTp+8KvIB8OnMUP1ZeUxEZ9rjVMuGGZRQC/T1lXkyvEhCr3+IV/Z/7phViuwHm+phSdkSk4R
-	29sD0gl27SRHrUaWO
-X-Received: by 2002:a17:902:f70d:b0:2f7:67dd:b533 with SMTP id d9443c01a7336-2f77215fcb9mr187224935ad.47.1798574414632;
-        Tue, 29 Dec 2026 12:00:14 -0800 (PST)
-Received: from localhost ([2401:4900:1c70:74bf:43cd:5a20:384d:3b08])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21246asm212121815ad.21.2026.12.29.12.00.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 12:00:14 -0800 (PST)
-From: Punnay Sharma <punnaysharma805@gmail.com>
-To: hansg@kernel.org,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ike Panhc <ikepanhc@gmail.com>
-Cc: Punnay Sharma <punnaysharma805@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Artem <temmi556@mail.ru>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] platform/x86: ideapad-laptop: Do not warn about KBLC type 0
-Date: Wed, 30 Dec 2026 01:29:39 +0530
-Message-ID: <20261229195939.14109-1-punnaysharma805@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key, unprotected) header.d=thunderberry.de header.i=@thunderberry.de header.a=rsa-sha256 header.s=blu0621590 header.b=nw8i07Cs
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=thunderberry.de; s=blu0621590; h=Content-Transfer-Encoding:Content-Type:
+	From:Subject:Cc:To:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=bfVXJDRB+y/VRfOjpmMfUOCGSvph8edW4JubgHERis4=; b=nw8i07CsuQcdJ2b3br8nyq4u5k
+	rSgBj9UIGQTeN3ADEYZ7FhhbEk36JrObNGJar40nSryXn5ED5ZUpdk8XVIL6s9evFKm+dwLxpYI0P
+	aPgT4EnnG+iQGvk3nn0/M48zRuC87/cdbGBrs6kHHm/BdyY5aO1Qo+6oAxD21pzMFAFS0snyhWZcR
+	RwkZnTV4Aqet3peJFV2uF6SwQd3C2IOc2l9gEGhqztxmxpDid59XidJmOb113RG7ptOCMpvdP+4+p
+	VQzcXk8m9eRBULSep8sH/d3R+GM0dNdS0rkGy1puEhkd0GKkDvVvm29movd067r3ErNNxWA+BBeFG
+	QpMGNorw==;
+Received: from [89.183.127.51] (helo=[192.168.178.72])
+	by ms-10.1blu.de with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <jan@thunderberry.de>)
+	id 1xidZ9-00BNRG-HY;
+	Tue, 29 Dec 2026 21:13:03 +0100
+Message-ID: <0a6d99c5-282c-491b-b8d3-d58c3039bdce@thunderberry.de>
+Date: Tue, 29 Dec 2026 21:13:02 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -102,72 +60,129 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+To: Shyam-sundar.S-k@amd.com
+Cc: platform-driver-x86@vger.kernel.org
+Subject: platform/x86/amd/pmc: Lenovo Yoga Slim 7 14ARE05 (82A2) needs s2idle
+ NVMe SMI quirk (11 s resume delay)
+Content-Language: en-US
+From: Jan Hartwig <jan@thunderberry.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Con-Id: 250147
+X-Con-U: 0-jh
 
-At probe the driver asks KBLC for the keyboard backlight type, and warns
-if the answer is not type 2 or 3. But some laptops answer with type 0, so
-they log this on every boot, for example the LOQ 15IRX10:
+Hi,
 
-  ideapad_acpi VPC2004:00: Unknown keyboard type: 0
+the Lenovo Yoga Slim 7 14ARE05 (82A2, Renoir) takes about 11 seconds to
+resume from s2idle. The time is spent in the ACPI _ON method of the NVMe
+power resource. This looks like the firmware problem that
+amd_pmc_skip_nvme_smi_handler() already works around on other Lenovo
+machines, but 82A2 is not in fwbug_list.
 
-This is a normal answer. The LOQ 15IRX10 firmware picks type 2 or 0 from
-a bit in the EC, and in the firmware of the LOQ 15ARP10E and Legion 5
-15AHP11 it is always type 0. Type 0 means there is no backlight to
-control through KBLC.
+System
+------
+   DMI board vendor:    LENOVO
+   DMI product name:    82A2
+   DMI product version: Yoga Slim 7 14ARE05
+   BIOS:                DMCN44WW, 03/17/2023 (EC 1.29)
+   CPU:                 AMD Ryzen 7 4700U (family 23, model 96)
+   NVMe:                Samsung MZVLB1T0HBLR-000L2 [144d:a808], fw 3L1QEXF7
+   mem_sleep:           [s2idle] (the only mode offered)
 
-So treat type 0 like a stubbed KBLC and do not warn. Other unknown types
-still warn.
+Resume times
+------------
+Time between "ACPI: EC: interrupt unblocked" and the first amdgpu resume
+message, from the kernel log:
 
-Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
----
-Rong suggested to also add a quirk for the ThinkBook 16 G6+ IMH [1], but
-I don't think it needs one. In all eight BIOS packages I checked, its
-KBLC returns type 3 if the EC bit KLEX is set and type 0 if not. The logs
-of two real units [2][3] have neither this warning nor "Keyboard
-backlight control not available", so it looks like they already get the
-backlight LED.
+   kernel             IOMMU default domain   resumes   delay
+   7.3.9-1-cachyos    translated             4         10.92 - 11.02 s
+   7.4.0-3-cachyos    translated             24        10.81 - 11.07 s
+   7.4.0-6-cachyos    passthrough            1         0.03 s
 
-The unit from bug 221198 [4] returns type 0. It probably has a backlight
-too, and I don't know why its EC bit is 0. It has no LED with or without
-this patch, only the warning goes away there. I don't have this laptop.
+The last row was booted with iommu=pt. The kernel package was updated in
+the same reboot, so I have not isolated the two changes from each other,
+and there is only one resume measured with iommu=pt so far.
+These are distribution kernels; I have not tested a mainline build.
 
-Tested on my LOQ 15IRX10 with v7.4 plus the pdx86 changes for 7.5
-(platform-drivers-x86-v7.5-1): the warning is gone. Also tested in QEMU
-with a fake VPC2004: types 1 and 4 still warn, types 2 and 3 still get
-the LED.
+Trace
+-----
+7.4.0-3-cachyos, translated IOMMU domain, kprobes on
+acpi_ps_execute_method(), shortened:
 
-This replaces my patch from November [5].
+   10207.571431: suspend_resume: dpm_resume_noirq[16] begin
+   10207.583214: method:     \_SB.PCI0.GPP5.P5NV._ON
+   10218.491192: method_end: ret=0x4001
+   10218.491205: method:     \_SB.PCI0.GPP5.NVME._PS0
+   10218.493410: suspend_resume: dpm_resume_noirq[16] end
 
-[1] https://lore.kernel.org/all/00a57def60bd172cb2f3a90ade1b1a34bacb95c5.camel@rong.moe/
-[2] https://linux-hardware.org/?probe=c80dde07d0&log=dmesg
-[3] https://linux-hardware.org/?probe=cd74e6b753&log=dmesg
-[4] https://bugzilla.kernel.org/show_bug.cgi?id=221198
-[5] https://lore.kernel.org/all/20261107140700.16036-1-punnaysharma805@gmail.com/
+So P5NV._ON alone takes 10.9 s. A probe on acpi_os_sleep() did not fire
+while it was running.
 
- drivers/platform/x86/lenovo/ideapad-laptop.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Firmware
+--------
+ From the DSDT:
 
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index 882d0e83dd6c..7afedad30544 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -2724,10 +2724,11 @@ static int ideapad_check_features(struct ideapad_private *priv)
- 		/* KBLC does not define KBD_BL_STANDARD. */
- 		default:
- 			/*
--			 * Stubbed method. The device either has no keyboard
--			 * backlight or exposes it via a non-ACPI interface.
-+			 * Stubbed method or type 0. The device either has no
-+			 * keyboard backlight or exposes it via a non-ACPI
-+			 * interface.
- 			 */
--			if (ret < 0)
-+			if (ret <= 0)
- 				break;
- 
- 			dev_warn(&priv->platform_device->dev, "Unknown keyboard type: %d\n", ret);
+   OperationRegion (PM80, SystemMemory, 0xFED80380, 0x10)
+   Field (PM80, AnyAcc, NoLock, Preserve)
+   {
+       SI3R,   1
+   }
 
-base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
--- 
-2.98.0
+   Method (_ON, 0, NotSerialized)  // _ON_: Power On
+   {
+       TPST (0x65D0)
+       If (SI3R)
+       {
+           TPST (0x65E0)
+           M020 (NBR5, Zero, Zero, 0x04, (NCM5 | 0x06))
+           M020 (NBR5, Zero, Zero, 0x10, NBA5)
+           If ((NBR6 != Zero))
+           {
+               M020 (NBR6, Zero, Zero, 0x04, (NCM6 | 0x06))
+               M020 (NBR6, Zero, Zero, 0x10, NBA6)
+           }
 
+           APMC = 0xE3
+           SI3R = Zero
+           TPST (0x65E1)
+       }
+
+       D5NV = One
+   }
+
+APMC is I/O port 0xB0. My reading is that the write to it triggers the
+SMI, and that clearing SI3R (bit 0 at 0xFED80380) beforehand would skip
+it, which is what the existing quirk does. I inferred this from the
+DSDT and the timing; I did not trace the SMI itself.
+
+Suggested entry (not compiled or tested)
+----------------------------------------
+	{
+		.ident = "Lenovo Yoga Slim 7 14ARE05",
+		.driver_data = &quirk_s2idle_spurious_8042,
+		.matches = {
+			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
+			DMI_MATCH(DMI_PRODUCT_NAME, "82A2"),
+		}
+	},
+
+I suggest quirk_s2idle_spurious_8042 rather than quirk_s2idle_bug
+because this machine currently gets the IRQ1 wakeup workaround through
+its CPU ID ("atkbd serio0: Disabling IRQ1 wakeup source to avoid
+platform firmware bug"). As far as I can see, amd_pmc_quirks_init()
+overwrites disable_8042_wakeup with the value from the matching quirk,
+so quirk_s2idle_bug would turn that workaround off.
+
+A similar delay on the same model and BIOS version was reported in 2023,
+without a cause being found:
+https://discussion.fedoraproject.org/t/lenovo-yoga-slim-7-gpu-error-amd-renoir-waking-up-from-supend-delay-up-to-30sec/82654
+
+I can provide the full trace and the ACPI tables, and I am happy to test
+a patch.
+
+The measurements were taken on my own machine. An AI assistant (Claude)
+helped with the analysis and with writing this report.
+
+Thanks,
+Jan
