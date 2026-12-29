@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.172.139.244
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798529902;
-	b=cj8+vgrBYaZOvTmIYLLN2RGMo1UMptGMscW5u6XZX84EdofQ8I32qBTHKCJa+Wiw726x
-	 fIprcAsYH7AUKdk/tOAbwD2y6znJjT7xq1eRt7qHuA/YCbd5aFP0WITBALcfs6KwV6uBO
-	 iDL/9aFWOfLW0lqSybPgy2WGEw+fYBSGee/EUg4KZXc8vBcDmEWW42BoUDInIp093fyo0
-	 rXutPt8jBZs1fu363vp3VyjHnIFHBw6w+hHFYcFXCfVuv/gG9pcd28oqAoH68IQ2k2PQi
-	 t3nRqetQfbLGO1g9tT4YDAa1vRwtjSxip3CtzQBsuOF+RASBNQU6bQkz/ZIOHOlIV8w==
+	t=1798532882;
+	b=GLgCpuo+S/oCDbeN/jCl78szfo5UJnQch8ObP0M9bxF0NnmRPwZZGgFXUDbsm+ADOyb2
+	 +knixfEcl/HicN6DkU1EHwPRXpNlkPsp9lZXXEw1do1cCxrV9a7zKVZLeMrNHsl0kIvBO
+	 BppR5qj3K8hYmPxTtBCd9mTRf863KAYWTWTmnxAhCvpBgo7NM5WWDr3peisFgjd8REhee
+	 HeXJiWMOVvzj6cm1K0hNMxzWHnoNUzPBsSJBwfKVmDArVKvljnhpa1Ofhk9zhVw0QtS3g
+	 7oMl7Uh1AVylcBNe1JJuVbNylDuxYmm4mwiHjU73sVBROsDl8Ecvmtfy4mwcnUrlLQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798529902;
-	h=DMARC-Filter:Received:X-Originating-IP:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=LNL2lNQX0N/qBP8I4e2aALlF2ZGqI+mQXLm1/cWuaOg=;
-	b=SSF07VlAoTfFHLBCcYHuSIJVjp+tvjXRISt64S4HJIivQImGxWhMOiYM3rkVPNln00Px
-	 YBn+pPUDuO/ZLRZk58EV/8ENFcuU3RptJrkflVIQUP8sqrKFfxzl3ANCcP1mVKFXM5MIp
-	 imcJD0FXtdt0vQAHSw/AQ/t2aHz/cebhEhHVdsSY233RjbrUDZHH4IekhWhEhuQiJ7tNA
-	 vbNtR2HpblAOWuFUA2Ub+YUGVBC+4ueDmSvbKXnjxR8c+J4LCAbWim0Ol2ka1yFNSlSMY
-	 +RmbNm9gBQhT/ag7pFl1GS5ofYLQZf7HfSgzqfrCpdienfT9+TaGy/Sn5pCxpkINKrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532882;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=qlbcxNt56KNi/bQe0QtjV3pZCGp+7IXEKemhjthPC6s=;
+	b=xONsEKyUSeLflDf17c/HFVBfA1xYDOL21UYaxTNNwJrMR2CBXVkUp7NGY7aPC2Brh1Xo
+	 a1RTi5ArtWKHOp4VT9jjoFFxIrDP/RmStW45YG2nu+sHKi0XNa5T4wAmNZIq+FmgQiiU4
+	 oW1dO7NAFwhViVnBkhmy0yIp3/nJWKMYYqldXnG3aOInHK13nYvyp6XaRNJY3nvCHoK2m
+	 L69d4VVqTS8PLGMayYqlyh5Kj9PGorCmfPQq+weniGFwRy2/3FGzu1xpFtoF+uVdYCKf2
+	 rG3kdbv8U5sS1psPpbI0C87QI8QEpI+F/6/wgh4IqZKD3eYIfs+nMFiiUr+D42f0XkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hana.im;
-	spf=pass smtp.mailfrom=hana.im;
-	dkim=pass header.d=hana.im header.i=@hana.im header.a=rsa-sha256 header.s=fb8DECAB367D45E8C header.b=rYbTUwod;
-	arc=none smtp.remote-ip=23.172.139.244
-Received: from mail-139-mta244.mxyeet.net (mail-139-mta244.mxyeet.net [23.172.139.244])
+	dmarc=pass header.from=tuxedocomputers.com;
+	spf=pass smtp.mailfrom=tuxedocomputers.com;
+	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=YAtnpSgy;
+	arc=none smtp.remote-ip=157.90.84.7
+Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76112606A31F
-	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 07:38:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76112606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hana.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hana.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA301606A683
+	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 08:28:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA301606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hana.im header.i=@hana.im header.a=rsa-sha256 header.s=fb8DECAB367D45E8C header.b=rYbTUwod
-Received: from eu1.workspace.org ([193.108.130.81] eu1.workspace.org)
- (Authenticated sender: smartermail.eu1@mxyeet.net)
- by mail-139-mta244.mxyeet.net (MailFilter Outbound) with ESMTPSA id 1a2c0bc2f7a000dd64.006
- for <platform-driver-x86@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Tue, 29 Dec 2026 07:38:09 +0000
-DKIM-Signature: v=1; a=rsa-sha256; d=hana.im; s=fb8DECAB367D45E8C;
-	c=relaxed/relaxed; t=1798529888;
-	h=from:to:subject:mime-version:date:message-id;
-	bh=LNL2lNQX0N/qBP8I4e2aALlF2ZGqI+mQXLm1/cWuaOg=;
-	b=rYbTUwod0Jgn6v4DfpJXJinRw3PauABhRpFz7KuLm14yNofY1TzsqbOBzQLqVXQAsUqNJvh4Zl+
-	umSiq803HdJ+UB26EKIvzl4TbRuoh8vrtHiHc17oL8fW1nXD4LnsjvGKFAE/obJaZCZq7oGuixXXg
-	/kl7Awtu5TDVJkXrKzgP7ZKfiMCGy+xB7O4A0eR1OO+lA66oSlF4oclSUb9sLz9u+0uT90GIQP8U2
-	S1a8rzMkqHornEuR12UPAKTbyP5ylQtwbvs3X5g7Gq0DLJZbnxIcK59VR/2/CpBtDJbbzzlaLh/o+
-	0x3nrgbfs4djFQCKBaBO/ofDgOgt/S5ZD2Ow==
-Message-ID: <9b55a3f8-9ec2-454d-b1d5-6ff0d0c8cfe9@hana.im>
-Date: Tue, 29 Dec 2026 15:35:38 +0800
+	dkim=pass (1024-bit key) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=YAtnpSgy
+Received: from [127.0.1.1] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
+	(Authenticated sender: a.erhardt@tuxedocomputers.com)
+	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id 652032FC019B;
+	Tue, 29 Dec 2026 09:27:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
+	s=default; t=1798532879;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qlbcxNt56KNi/bQe0QtjV3pZCGp+7IXEKemhjthPC6s=;
+	b=YAtnpSgyXsslNlTb7DCg5ywHFlErUtc9SQ61iUaPiGGljAru2Tpf9rP10kmUlOfkny2nUi
+	+cxQ4qkOhCqUXghywLDAFZAOkXYq2IcxoZtZPZl2lofqnk4cXjG5SGecY2/gTua4KBYer2
+	OF0LAAHwJRgdABe0feRGRJuSwOfpl1w=
+Authentication-Results: mail.tuxedocomputers.com;
+	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
+From: Aaron Erhardt <aer@tuxedocomputers.com>
+Date: Tue, 29 Dec 2026 09:27:25 +0100
+Subject: [PATCH v3 4/4] platform/x86/tuxedo: Upgrade deprecated wmi methods
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -59,42 +61,112 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/3] platform/x86: bitland-mifs-wmi: Support battery
- charge end threshold
-To: Qianyou Wu <qianywu@gmail.com>, Hans de Goede <hansg@kernel.org>,
- Ilpo =?utf-8?b?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
- platform-driver-x86@vger.kernel.org
-Cc: Mingyou Chen <qby140326@gmail.com>, Chris <chris@miget.com>
-References: <20261228-b4-bitland-mifs-tm2424-v3-0-84f407de38f5@gmail.com>
-	<20261228-b4-bitland-mifs-tm2424-v3-2-84f407de38f5@gmail.com>
-From: LTSlw <ltslw@hana.im>
-In-Reply-To: <20261228-b4-bitland-mifs-tm2424-v3-2-84f407de38f5@gmail.com>
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-nb04-fix-uninit-v3-4-9ab3027b368a@tuxedocomputers.com>
+References: <20261229-nb04-fix-uninit-v3-0-9ab3027b368a@tuxedocomputers.com>
+In-Reply-To: <20261229-nb04-fix-uninit-v3-0-9ab3027b368a@tuxedocomputers.com>
+To: Werner Sembach <wse@tuxedocomputers.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org, 
+ Aaron Erhardt <aer@tuxedocomputers.com>
+X-Mailer: b4 0.16.0
 
-Hi Qianyou,
+Use wmidev_invoke_method() instead of the deprecated
+wmidev_evaluate_method() and simplify the code around it.
 
->  +	/* Reset to 100% (0x00) first so Q_EC.LONL latches when switching thre=
-sholds */
+Signed-off-by: Aaron Erhardt <aer@tuxedocomputers.com>
+---
+ drivers/platform/x86/tuxedo/nb04/wmi_util.c | 67 ++++++++---------------------
+ 1 file changed, 17 insertions(+), 50 deletions(-)
 
-On my Redmi Book Pro 16 2026 (TM2425, BIOS RMAPT6B0P0909), all seven
-thresholds use the same WMI codes as in your patch.
+diff --git a/drivers/platform/x86/tuxedo/nb04/wmi_util.c b/drivers/platform/x86/tuxedo/nb04/wmi_util.c
+index 79b404eb0d24..acd59cb345bf 100644
+--- a/drivers/platform/x86/tuxedo/nb04/wmi_util.c
++++ b/drivers/platform/x86/tuxedo/nb04/wmi_util.c
+@@ -13,63 +13,30 @@
+ 
+ #include "wmi_util.h"
+ 
+-static int __wmi_method_acpi_object_out(struct wmi_device *wdev,
+-					u32 wmi_method_id,
+-					u8 *in,
+-					acpi_size in_len,
+-					union acpi_object **out)
+-{
+-	struct acpi_buffer acpi_buffer_in = { in_len, in };
+-	struct acpi_buffer acpi_buffer_out = { ACPI_ALLOCATE_BUFFER, NULL };
+-
+-	dev_dbg(&wdev->dev, "Evaluate WMI method: %u in:\n", wmi_method_id);
+-	print_hex_dump_bytes("", DUMP_PREFIX_OFFSET, in, in_len);
+-
+-	acpi_status status = wmidev_evaluate_method(wdev, 0, wmi_method_id,
+-						    &acpi_buffer_in,
+-						    &acpi_buffer_out);
+-	if (ACPI_FAILURE(status)) {
+-		dev_err(&wdev->dev, "Failed to evaluate WMI method.\n");
+-		return -EIO;
+-	}
+-	if (!acpi_buffer_out.pointer) {
+-		dev_err(&wdev->dev, "Unexpected empty out buffer.\n");
+-		return -ENODATA;
+-	}
+-
+-	*out = acpi_buffer_out.pointer;
+-
+-	return 0;
+-}
+-
+ static int __wmi_method_buffer_out(struct wmi_device *wdev,
+-				   u32 wmi_method_id,
+-				   u8 *in,
+-				   acpi_size in_len,
+-				   u8 *out,
+-				   acpi_size out_len)
++				   u32 method_id,
++				   u8 *in_data,
++				   u32 in_size,
++				   u8 *ret_data,
++				   size_t out_len)
+ {
++	struct wmi_buffer in_buf = {
++		.data = in_data,
++		.length = in_size,
++	};
++	struct wmi_buffer out_buf;
+ 	int ret;
+ 
+-	union acpi_object *acpi_object_out __free(kfree) = NULL;
+-
+-	ret = __wmi_method_acpi_object_out(wdev, wmi_method_id,
+-					   in, in_len,
+-					   &acpi_object_out);
+-	if (ret)
++	ret = wmidev_invoke_method(wdev, 0, method_id, &in_buf, &out_buf, out_len);
++	if (ret) {
++		dev_err(&wdev->dev, "WMI method %u failed: %d.\n", method_id, ret);
+ 		return ret;
+-
+-	if (acpi_object_out->type != ACPI_TYPE_BUFFER) {
+-		dev_err(&wdev->dev, "Unexpected out buffer type. Expected: %u Got: %u\n",
+-			ACPI_TYPE_BUFFER, acpi_object_out->type);
+-		return -EIO;
+-	}
+-	if (acpi_object_out->buffer.length < out_len) {
+-		dev_err(&wdev->dev, "Unexpected out buffer length.\n");
+-		return -EIO;
+ 	}
+ 
+-	memcpy(out, acpi_object_out->buffer.pointer, out_len);
++	u8 *out_buf_data __free(kfree) = out_buf.data;
++
++	/* wmidev_invoke_method makes sure out_buf is at least out_len long. */
++	memcpy(ret_data, out_buf_data, out_len);
+ 
+ 	return 0;
+ }
 
-I was able to switch directly between thresholds without resetting
-to 100%. With the battery at 80%, raising the limit to 90% resumed
-charging, and lowering it to 70% stopped charging again.
-
-What happens on TM2424 if you skip the reset?
-
-I've posted my ACPI analysis and test results here:
-
-https://lore.kernel.org/all/17b71cd0-a553-4e66-bd55-fe4d2a4b31be@hana.im/
-
-Would you be interested in adding TM2425 support to this series?
-I'd be happy to test it on my machine.
-
-Best regards,
-LTSlw
+-- 
+2.43.0
 
