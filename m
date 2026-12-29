@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798533110;
-	b=HRBuY5Z49TOFfy1kCZl2ksLdvdPeRvDd/6EazT5CjRiyCa6iZwSMDbvtzZkpt2+7XPCN
-	 yScAjpgfyMK6+Sw+xPAzYk0kWBXjb+tcHBI2AMyBUZ5SWNoIVDGc1uNeOL0RNlKCO3YpI
-	 fzJ7VaC1QxoDUynS20ZiFNZQHZa8IwxyMm4idJq+AtdoY9D4VnqgEqh2Y70zpw5ayD1Mr
-	 4USWmDuymBROsiaEWj7RePCD4cMPzw1sRUMuPO1mS/LHQkG4vuoJnW8PWYivU+DpLHrvi
-	 o4Xmf3z4dJSvGEkU176d/fhTmdlCO14bHYLERjyyUP6erFnihrbsC/mkI0oltCK6bNw==
+	t=1798539996;
+	b=hRqvboCmYYw+SryR6WY6HsTvqfJn4EDAQLbJBwolMjje1DK9utNMEQHPsI8PK5+FY+zY
+	 R2lOtn5fYPRsui0B28a8/cCVCrx3+OlVqraQkOYdvDsfMzMoRSIHyC5tuoS++JqnuK301
+	 KnJ9rkPbmMTMx+bPWc5bLHKgdBzFZl40Q5moE7a/ectEOe+NjvTAIFhCcVYCFF23sEak8
+	 aKXnL0MtHyx0z9JM97kDzZeOvhLB0HsM0GJteU7G7RZvyjIdwG0sgZjHKZ3T0aHnZTXkH
+	 dx5eTgUWccpBOX5xqMq8kXR2qitCCdir968J/GD+Pje4gOnt5KIqWbBGx2HdZayjpLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533110;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VECtbUKe7So1JUJ0XKdjfZzbVp7mviai8ezuNoirdFI=;
-	b=pL9bVgs+IuXOGVgkFEPgPwegnCgNfIcOwXIH5tMyLfaS8w8Jebz7yfViMHbhHnsngFuV
-	 8YWZVqBGCc1G1ihw2LkPhBez+xA7GephPO3pZfU5NWC3OfpL311QR+TP48dhE+/MjgCQk
-	 qkQM1f2gMqjUi+a8YnWgQbOkVeNUUURcTjkaopEG0n/jwZXjAWp4N+X1iGalJixWSdfD5
-	 Ven6R5WbxMJPqahKbQLGyL5ldXJ+Buy/c1sZA//fhesTCcd0zsQYE/o8czEDNI4kTdmp7
-	 RqjlPIcbqz3DXnWip6EMP91/DKdDCj+zEgNSayE8PdyEBXQ7MzXJbDtH6gTrU0GroEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798539996;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=6YUrJid8f09bZR23P33GWoA59IsjrKbmrLTiqAgEBes=;
+	b=1jX1umNObva7AbMCDm483V44+/czcwNM4EYqEGiHNstCGjZVDkkgqH/0QvFhxlduJ0ow
+	 xZ31apy7+mfJ+Yeu9RIigh/46bNzg87+2AWIm0ZBxrmoFeTHBuWAMBVBfSDakNAxxSwEL
+	 REG3Beh06Ie+x/NppVtw4IzftxA0/nWH0IW7/L4PjzMg+w52N9MIZ2rPS4Iwc56lK0lsd
+	 rRkRg3I+NrH8VARCY9cxsHP/PeygGzIUyExZ9Fij68P1L9VQo8/s8kHHsgLeKWT4NSoI1
+	 WhflpD/agS90/9PuRh8rsr4YGIcea5IcqEbN5z99Wd8oC/nbxuodZFkcp+BLcKQT9Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tuxedocomputers.com;
-	spf=pass smtp.mailfrom=tuxedocomputers.com;
-	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=AaIgVTRh;
-	arc=none smtp.remote-ip=157.90.84.7
-Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pe6GjCgO;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 371E0606A686
-	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 08:31:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 371E0606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B84D606A31F;
+	Tue, 29 Dec 2026 10:26:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B84D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=AaIgVTRh
-Received: from [10.10.11.130] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
-	(Authenticated sender: a.erhardt@tuxedocomputers.com)
-	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id B60562FC0049;
-	Tue, 29 Dec 2026 09:31:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
-	s=default; t=1798533106;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VECtbUKe7So1JUJ0XKdjfZzbVp7mviai8ezuNoirdFI=;
-	b=AaIgVTRhLVOzYaIryl+PhuZ1Vpk66oL7nieJOwtFRzW9afKWeR5peaL2abDTVnonNb8bZr
-	85+DMLKLIaQTuWpEQJ1zCdubvPhr76uboeKQDK8vOihCkP8mtCT908tUqTMlDL0QDpyE+q
-	sMOcaOcWgrF8HFHwpbHrtEb3naW3Uoo=
-Authentication-Results: mail.tuxedocomputers.com;
-	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
-Message-ID: <02438275-acef-4b41-83cc-bc08eb7d8e3e@tuxedocomputers.com>
-Date: Tue, 29 Dec 2026 09:31:46 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pe6GjCgO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=6Y
+	UrJid8f09bZR23P33GWoA59IsjrKbmrLTiqAgEBes=; b=Pe6GjCgOXqlFoQnwrw
+	MSKb/N9ebFGYOUSFPvGkOOiQF2J0/GOXErBe369nJOZ/O5KXAXB9UFPM/42fYPzS
+	Z5plCTFZchPjK1bdYughaCPn5eWDVFw1UUUMIEFbLnw/o/1nR4xUbzRfs8n4Wtrd
+	0EneiFz+QIloG/DdOPOrI6u7g=
+Received: from jbd-ThinkPad-X1-Carbon-Gen-14 (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3f92UijNrJK0oRg--.37428S2;
+	Tue, 29 Dec 2026 18:25:26 +0800 (CST)
+From: Slark Xiao <slark_xiao@163.com>
+To: mpearson-lenovo@squebb.ca,
+	derekjohn.clark@gmail.com,
+	i@rong.moe,
+	hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Slark Xiao <slark_xiao@163.com>,
+	Claude Code <noreply@anthropic.com>
+Subject: [PATCH] platform/x86: lenovo-wmi-capdata: fix objtool fall-through in lwmi_cd_stub()
+Date: Tue, 29 Dec 2026 18:25:22 +0800
+Message-ID: <20261229102522.15160-1-slark_xiao@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -60,132 +65,60 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] platform/x86/tuxedo: Upgrade deprecated wmi
- methods
-To: Armin Wolf <W_Armin@gmx.de>, Werner Sembach <wse@tuxedocomputers.com>,
- Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org
-References: <20261228-nb04-fix-uninit-v2-0-c409c8105449@tuxedocomputers.com>
- <20261228-nb04-fix-uninit-v2-4-c409c8105449@tuxedocomputers.com>
- <96ba3681-e5ba-4cd7-b410-e716dcfbdfec@gmx.de>
-Content-Language: en-US
-From: Aaron Erhardt <aer@tuxedocomputers.com>
-In-Reply-To: <96ba3681-e5ba-4cd7-b410-e716dcfbdfec@gmx.de>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3f92UijNrJK0oRg--.37428S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFWxAw13ZFy7CFWrWrWxJFb_yoW8Zr4DpF
+	W8G3ykAr4ktF43KF4UJ3W09a4fAwsrG3y5Zw4rW34UZ3ZaqFn8Ar4Yv3WFvF4Utr1Utw4Y
+	vF95K390gFsxZwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRi0e9UUUUU=
+X-CM-SenderInfo: xvod2y5b0lt0i6rwjhhfrp/xtbC6BZv02szipY0dQAA3H
 
-Am 28.12.26 um 21:58 schrieb Armin Wolf:
-> Am 28.12.26 um 16:10 schrieb Aaron Erhardt:
-> 
->> Use wmi_invoke_method() instead of the deprecated wmi_evaluate_method()
->> and simplify the code around it.
->>
->> Also, require the message size to be exactly what is expected and return
->> -EIO on mismatches.
->>
->> Signed-off-by: Aaron Erhardt <aer@tuxedocomputers.com>
->> ---
->>   drivers/platform/x86/tuxedo/nb04/wmi_util.c | 69 +++++++++--------------------
->>   1 file changed, 21 insertions(+), 48 deletions(-)
->>
->> diff --git a/drivers/platform/x86/tuxedo/nb04/wmi_util.c b/drivers/platform/x86/tuxedo/nb04/wmi_util.c
->> index 79b404eb0d24..02d196cccb55 100644
->> --- a/drivers/platform/x86/tuxedo/nb04/wmi_util.c
->> +++ b/drivers/platform/x86/tuxedo/nb04/wmi_util.c
->> @@ -13,63 +13,36 @@
->>     #include "wmi_util.h"
->>   -static int __wmi_method_acpi_object_out(struct wmi_device *wdev,
->> -                    u32 wmi_method_id,
->> -                    u8 *in,
->> -                    acpi_size in_len,
->> -                    union acpi_object **out)
->> -{
->> -    struct acpi_buffer acpi_buffer_in = { in_len, in };
->> -    struct acpi_buffer acpi_buffer_out = { ACPI_ALLOCATE_BUFFER, NULL };
->> -
->> -    dev_dbg(&wdev->dev, "Evaluate WMI method: %u in:\n", wmi_method_id);
->> -    print_hex_dump_bytes("", DUMP_PREFIX_OFFSET, in, in_len);
->> -
->> -    acpi_status status = wmidev_evaluate_method(wdev, 0, wmi_method_id,
->> -                            &acpi_buffer_in,
->> -                            &acpi_buffer_out);
->> -    if (ACPI_FAILURE(status)) {
->> -        dev_err(&wdev->dev, "Failed to evaluate WMI method.\n");
->> -        return -EIO;
->> -    }
->> -    if (!acpi_buffer_out.pointer) {
->> -        dev_err(&wdev->dev, "Unexpected empty out buffer.\n");
->> -        return -ENODATA;
->> -    }
->> -
->> -    *out = acpi_buffer_out.pointer;
->> -
->> -    return 0;
->> -}
->> -
->>   static int __wmi_method_buffer_out(struct wmi_device *wdev,
->> -                   u32 wmi_method_id,
->> -                   u8 *in,
->> -                   acpi_size in_len,
->> -                   u8 *out,
->> -                   acpi_size out_len)
->> +                   u32 method_id,
->> +                   u8 *in_data,
->> +                   u32 in_size,
->> +                   u8 *ret_data,
->> +                   size_t out_len)
->>   {
->> +    struct wmi_buffer in_buf = {
->> +        .data = in_data,
->> +        .length = in_size,
->> +    };
->> +    struct wmi_buffer out_buf;
->>       int ret;
->> +    u8 *out_buf_data __free(kfree) = NULL;
->>   -    union acpi_object *acpi_object_out __free(kfree) = NULL;
->> -
->> -    ret = __wmi_method_acpi_object_out(wdev, wmi_method_id,
->> -                       in, in_len,
->> -                       &acpi_object_out);
->> -    if (ret)
->> +    ret = wmidev_invoke_method(wdev, 0, method_id, &in_buf, &out_buf, out_len);
->> +    if (ret) {
->> +        dev_err(&wdev->dev, "Failed to evaluate WMI method.\n");
->>           return ret;
->> -
->> -    if (acpi_object_out->type != ACPI_TYPE_BUFFER) {
->> -        dev_err(&wdev->dev, "Unexpected out buffer type. Expected: %u Got: %u\n",
->> -            ACPI_TYPE_BUFFER, acpi_object_out->type);
->> -        return -EIO;
->>       }
->> -    if (acpi_object_out->buffer.length < out_len) {
->> -        dev_err(&wdev->dev, "Unexpected out buffer length.\n");
->> +
->> +    out_buf_data = out_buf.data;
->> +
->> +    if (out_buf.length != out_len) {
->> +        dev_err(&wdev->dev, "Unexpected out buffer length (%zu != %zu).\n",
->> +            out_buf.length, out_len);
->>           return -EIO;
->>       }
-> 
-> Please keep accepting oversized WMI buffers in order to mimic the behavior of Windows.
+In my local environment, Ubuntu 24.04.4, GCC 13.3.0, I got a build
+error with default configuration by command "make menuconfig":
 
-Thanks for the review! I fixed it in v3:
-https://lore.kernel.org/all/20261229-nb04-fix-uninit-v3-0-9ab3027b368a@tuxedocomputers.com
+......
+drivers/platform/x86/lenovo/lenovo-wmi-capdata.0: error: objtool:
+  lwmi_cd_stub() falls through to next function __lwmi_cd_cache()
+......
 
-I just realized that I probably should have applied the review tag there...
-Anyway, too late now.
+lwmi_cd_stub() terminates its LENOVO_CAPABILITY_DATA_01 branch with a
+default: unreachable(). That path is not provably dead to the compiler:
+priv->info->type is a runtime value and the function accepts any
+capdata type. On GCC, unreachable() only emits an empty asm volatile,
+since CONFIG_UBSAN_UNREACHABLE is disabled when objtool is enabled, so
+no terminal instruction is generated and control falls through into the
+next function:
 
-> 
-> With this being fixed:
-> Reviewed-by: Armin Wolf <W_Armin@gmx.de>
-> 
->>   -    memcpy(out, acpi_object_out->buffer.pointer, out_len);
->> +    memcpy(ret_data, out_buf_data, out_len);
->>         return 0;
->>   }
->>
+  lwmi_cd_stub() falls through to next function __lwmi_cd_cache()
+
+The build then fails with CONFIG_OBJTOOL.
+
+Replace unreachable() with WARN_ON_ONCE() and propagate @err as before,
+keeping the stubbing path non-fatal. If a runtime cache refresh is ever
+added for another capdata type, this degrades to a warning and the
+original error instead of executing undefined control flow.
+
+Fixes: 952f7fcb161a ("platform/x86: lenovo-wmi-capdata: Register component even on WMI error")
+Signed-off-by: Slark Xiao <slark_xiao@163.com>
+Assisted-by: Claude Code <noreply@anthropic.com>
+---
+ drivers/platform/x86/lenovo/wmi-capdata.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/platform/x86/lenovo/wmi-capdata.c b/drivers/platform/x86/lenovo/wmi-capdata.c
+index 1d44ff83e157..b703535d0ca8 100644
+--- a/drivers/platform/x86/lenovo/wmi-capdata.c
++++ b/drivers/platform/x86/lenovo/wmi-capdata.c
+@@ -706,7 +706,8 @@ static int lwmi_cd_stub(struct lwmi_cd_priv *priv, int err)
+ 		       flex_array_size(priv->list, cd01, priv->list->count));
+ 		break;
+ 	default:
+-		unreachable();
++		WARN_ON_ONCE(1);
++		break;
+ 	}
+ 
+ 	return err;
+-- 
+2.53.0
 
