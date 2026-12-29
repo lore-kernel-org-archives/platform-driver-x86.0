@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798586260;
-	b=F+4cwDncMnVuNoc4kgl6fWb1pkgMdb3HUw5FtDdvTlkePPa/s/TVBbDRV+BcPoqtC13Y
-	 Lhcs9EMInQlzaSXrZAyXqBPEGncqwtyaDrlVphwNJcmCnGBbpOeLHYu7zQAPyXYymLDNo
-	 vRqz/Q1MZCYgwK/sDJLqMDgCKxOZlWxErk9Unljii1qz0+fubYc7lobCv20IFmw5OCilU
-	 3d3uinPD1qREv9jq0OfUcUapXvYSgVSwinPUuuz7RWqVkmmp1EYr1zpVp5vk14mWRHCmx
-	 SpRSJzYstfYADoSlvnaRH7EnjwliIgDditVOddeYyJYeI5MvT7jImuzFNnUAOJEtCfQ==
+	t=1798586262;
+	b=Ramkli5WzMnM8AG5xJqbFQbw/czdAGeMauS7vZy0TmE7a09KeWdFNWWFmWCIjj8HjxK0
+	 o+t/Rcelb7UrHL2vbjrkDtOjrDtIGeVU/0wehUPbkpG36e3lWRKI21nUxm9mDmavf0ZVv
+	 kHAcgYmsbfkMHkkTQB0R+GAtkJE+60DC0N9LRxfcup/NvCiuH1gqeOI4Wucn0fa917IAX
+	 GNeQbH1IbODqc20IlESW9rG5XqN9ky7VCPLwhwZ5AqnQvfiZQrFuAFi7BqG70tXY+B8bD
+	 JXTpCJbOCrQXqUV8A57a34rC1a7QkQyIaRhfBj2SDVcwKTS+ed7W3rGNOnnoBT2MVfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798586260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798586262;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rqWYErzfz8TMFwOWQvW9cfBmklVCdB08dKGhvWpUGL4=;
-	b=hDkywS2y5g1/+hXjehLGKzan9J3hxvwvP2weMdlPbr61sHT1Peqytbl0fm4FDw0rHWMy
-	 Ru/j29VdwCp6t5EeiAgNaU+/gVU5bpEFm50UHUxu3tW5oufHOWmTm/oZEOARhrQdsTiMK
-	 /Yui+Imn5uxxDuPz3hiBIUC+ITgqyTpAHcQKmzgbNIB70MdtQmzwG8O0Ux2aYFvrfTY60
-	 UTcEETxHLPh/VRX4v/WYGRyn7M5g4e+9P6jdV6abDagnLaW35UhDJJsQSX//5+PARRTzM
-	 +RpXNK9Qj179wVhKurdweLPPOHT0ZN2MiqZW7n+RemnuYaZ4LeA2PWVDXwer0lcET/Q==
+	bh=i14kkJj/p7NdSJYTPKHw+NURtqWU1LamJhMp1vcpiMI=;
+	b=kNH8yOVDDO2CJG6ZQNMTQ/3SnJ8hipWU90kwUpOGMzv333ZT1e5AEmX8VaIqItSWSsOe
+	 3wXXe+PO3wTK9jX+awokURC4mJcXvUHjTK3zb/bmZIOeXLW6eJkOhqClnYiClCPiywvA7
+	 jR1CiF9I+SotQFkE7LC/fGjllclQNi2yL62Gn2rcYK3YeBeQRQtzQYNP4V94gLFoB91ZV
+	 3AhYbOSTS5PHUxE5wV4ZRk0Bu9XLOO7PJDRXF2MkmbCvnlIyAu81DWhrN+4ijMee86JH1
+	 UQozhx+KrCGp48xkZiHrIqZ67iqWe9pFPje/45V2bolrx7KcMwHIpruC+4DtJdXpDEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CCYGFSZL;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UU53cJPe;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF47606A685
-	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 23:17:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEF47606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE150606A335
+	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 23:17:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE150606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CCYGFSZL
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so39588785e9.3
-        for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 15:17:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UU53cJPe
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso58338675e9.3
+        for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 15:17:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798586258; x=1799191058; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798586260; x=1799191060; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rqWYErzfz8TMFwOWQvW9cfBmklVCdB08dKGhvWpUGL4=;
-        b=CCYGFSZL4RM1pDTww8jUvbWsWbhuyevny0Sj0Gt67clhTVWFEq3ayvt9rjrETE2F6V
-         ECxi7EkVXOOkUAeW38NUG65X2Xc1WuOmpnXv8tRgr3e64xWD3tiQb5qb3cUtdbXhaoX7
-         tQRsCzFKtMUePS/12k1PxRxTlp9fX1ExuONBR0oheumM7YWNce+ERboW7k80EiraBFXV
-         6yE0tBKM1oXDa1xl64C4FuLNd6Um+09FvsmG7ENk0sRUS/bp0nspLjyEPSwW6lHaJG+Y
-         v0Q+MShPVyYaurT2/T8b0IfNX2tsZm1hifypvj3LzcMllDDe8+34M27GNkjbNSJ+foUO
-         8Nfg==
+        bh=i14kkJj/p7NdSJYTPKHw+NURtqWU1LamJhMp1vcpiMI=;
+        b=UU53cJPetdWP6mUEgkKF0yJkqwiYP2vL4vYOXXcOopk6owPVtBZm2eSsW2UT5K5zKr
+         W4K1xiQIWCtCodUkQrbFhPKupGIRqeOObTLq0/gxB8iJFrJJOymxUru34qy5D/MEbzv/
+         AsvGxVuRGv87m+Yqy0XGyMqvotR5afQI9Sr97ayHXGdihyp8mrVGptQpcNXntl590Hcj
+         FqdXIZcumxH0kR+b6vdHiE0liu9Eize9xHmHuwzf6wL0dJBCmMgJKaUHP0O6rkhPHIo6
+         Mvdp/OVJrcWikr7595wfD6jQ1iiwvy7ogM/UPWvTBCio6Nbjl1tWHMaqV9PthMM8+sEi
+         VfDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798586258; x=1799191058;
+        d=1e100.net; s=20260707; t=1798586260; x=1799191060;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rqWYErzfz8TMFwOWQvW9cfBmklVCdB08dKGhvWpUGL4=;
-        b=CmLegc95r0cCzWs/fWTM7CgCRgp9cfmw2mfcm+eQywNc8MpIYuXTRZdF+t/9NlKKD3
-         jOcBnXBark1HuUlfWuH2mWkVZZt3mshkOZDdxOiqp2K90S/pCiJOjdSs0y9WONfKC4kJ
-         hsWqOsooH++nYPb/70O24f16Gfo6w+aGVLwjI9+ZW3f07rWFSnD24hBo9Ast9zyHMgnn
-         yD8FC5hC3s6KALf6Z9K8VolUR1vu9c/NLixX4grI36wF8sGyWNNJOIoVvx/4kE/sWs9/
-         UdhR8o9l3O3jbeLjnmO72tRcM9HonAiLOx2JAHO4wxCmsaLWev6/1vKSreULqYVm1+u3
-         i5jg==
-X-Forwarded-Encrypted: i=1; AL+hErHKulBONQxcaxr6fZueZx7AcQL0GbDZBBrwEsvf9nkzgfcmRQ3fMCbiG5zYXjbEYwsfKbO6T+5qTzTPONEuOY955W0j@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcPMOeXl+eNQOGu48ti+E94XnVatcGxPUxTLUq1F/ae0i7dj6c
-	L0za3Yb7Un7M2JgZk8EOhwfRkqCBxU2zNemEjWQRtjeq2Ad1DySqC+CP
-X-Gm-Gg: AZFdTZeUdyQpM9pWIKXgyXEhcdgG9GGeDi4al9McEsqhzzVltNU5s+A6TH2Qe4auX3d
-	dIRybFHNjeADna79PnWhvd2CqMxwZ7C97vggYVw9cz552+3IMIVFvMDIzRVsYFoutvF+O38E2+q
-	lkTU7u4hzKRXyS2FVIz3AGYEuaWyD6RqfFSPpuz6HTUmnc0jVM/S4lJdOvZysatJVZ/SreO5WCw
-	tuoPWfhdFtjtyIoRgtbls3I9jk1INgAkytoVKNDraYvAxWu1pybxGujg/9YmmQ7GDAaDRCkpP7Q
-	Hu9ehmXC0uLsKyhJ3/kqz9vnehlFXJURKaD6b9v4oAo/sExZOO8GeuZvkdkIbOek0Ff2rn71muB
-	tvMJxP/9IQbWjjphOTgGjR9206ddjMhi683LWnRQUlLOhQ19CojG73HmRraxCDDcYOw3YY2YOuY
-	Ow0LYXG5WV92tc3pCQ+sxs93aDV7ucSeQ5s56Qh5Y2WRwLmdSpAtzNDF8bz2J44JKMKW9XQA+q0
-	77YsCzPZQDh6vSObhZd2bD6F44UM7N/G7+8yyT48c6CT4RAbocL5cB7qynPcQWLWbc4LCay36oG
-	AjhzBglJZ8rELLLjQTroG/KVB8C1sacc1A+eKdas4M9DXNtbYeI+cOpieLyGEG1yBNL1PDafmsR
-	k9Z6kEI96TccLL2KHxz5aoMbI1CzjN7EBdpw=
-X-Received: by 2002:a05:600c:638e:b0:4bd:8006:aefb with SMTP id 5b1f17b1804b1-4bdcf8e49b7mr393673805e9.28.1798586258057;
-        Tue, 29 Dec 2026 15:17:38 -0800 (PST)
+        bh=i14kkJj/p7NdSJYTPKHw+NURtqWU1LamJhMp1vcpiMI=;
+        b=EhBHOzFmNj8ZYVFR6Hkud7SkVWmzHc/QXe0uyEYGhGAPaNp1Upk0uA+I07HNHwdwvA
+         a3nWFj315zRr+Swxzsj7sny8q/LOPDYp+tZ0DsJF1iiHK8S8d86bQL2Q5vFjdS5/wftH
+         /GZ1KrxIwEdJFDyD2HdJCwnXYLHmU7+4f59TqaWlpcXY8W75hWDKIAGf4nG5p+uzLYw6
+         6VtWzhqAWsqTU/Ea2HFFeQoEDcSSWpaAa8zipQTcKkRlkBLD5VwtU5MBEJTzP7gavTRF
+         JhTN8hfEur2gyKvPaOvCvJgJv+TkfF3/yjxuzePCfSL4VtHg15Mp+1ub6w+hbLjd2r/8
+         iVhQ==
+X-Forwarded-Encrypted: i=1; AL+hErH79+v2Ai0HGYbbfysbozpv69oyrK8UcFq57h9g94FWJsiLjxOV62L54w+RwLysYegW6lcQavmllJhuT3YEPmDB34TE@vger.kernel.org
+X-Gm-Message-State: AB4q+uHt4qZvzGkUua5g187ou7loai2ND5mOEWhn1C6pr4/ISWXvJIoI
+	LYn2fOJ/+MC7U3Nai44+5hTcAmCQa1Sq2igPM9lTDBE4gpVaR2YBK46x
+X-Gm-Gg: AZFdTZcyPdGVyVczHF/s/O3N0e0mx+Er0eXuRYpKKwLAae1IbhDq9sEyuKW3vxVnRL1
+	xzzSaH60gEIcDxugMozQUufP0W+UUxRVLn4GxVUB8J7EbW/uVdKDWLOY074MiFe7YBZH6H+Rca7
+	Abd9iKM0aWs3CwwSGItAdQYK/6t+KRQeNfdt+ybe2qbOhYUHR0RyqhyR6tFYw/pVWLoP3GpzyHi
+	pygZE867HejRhMdvuU7blMU/yPfwAxeHRBWIwmRg9k6rxmXaf0kIg/ixdoxS9j2NnFjkpsbHJnZ
+	fgg1MRkhtMwjeN3NpgBSgo9DjSYKBfH9diYrZxaLBKIgAKlyVCexJxwWJ2PFv0T9h1LL6Y7MO1Q
+	rywTiRmKSYDgDBjLJzxrMnsvirs1Pw3VrRpS2poIzLVO4Yu6Bmp2f64DKAOcX0N8HUIkZ0xnWnN
+	e4XtM0HbkrgUbPIcYQCL7jk9tiYSz9p8W6G760onFjjAuYC2fMBGz8vLNNsWgd4x/PIu+jtIvcv
+	X1d7XF36x17pu1XN+5DoXVC/DYTViXFfGANFVqpqyBW7AXm3hV5NTTc7KLll9NKr/IFO3Kfr2ll
+	P61AZ5PxIZdMxppQcDf0Z1dze7IEWIWcvHV+F+cpzRPNad548RIcd9J2VLPj7KCZ41PHgbY0oXJ
+	OkJeZN3Z/13T0eRttl7XQezKXHhgpmlEwrfw=
+X-Received: by 2002:a05:600c:3b05:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bdcf8bd559mr411728845e9.6.1798586260138;
+        Tue, 29 Dec 2026 15:17:40 -0800 (PST)
 Received: from 1Z10 ([2a02:b123:8010:3806:90af:2475:93d7:991b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm1044406265e9.8.2026.12.29.15.17.36
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm1044406265e9.8.2026.12.29.15.17.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 15:17:37 -0800 (PST)
+        Tue, 29 Dec 2026 15:17:39 -0800 (PST)
 From: Maurizio Casciano <mauriziocasciano7@gmail.com>
 To: hansg@kernel.org,
 	ilpo.jarvinen@linux.intel.com,
@@ -92,9 +92,9 @@ Cc: linux-acpi@vger.kernel.org,
 	andriy.shevchenko@linux.intel.com,
 	bartosz.golaszewski@oss.qualcomm.com,
 	dakr@kernel.org
-Subject: [PATCH v9 1/3] platform/x86: x86-android-tablets: Associate GPIO nodes with suppliers
-Date: Wed, 30 Dec 2026 00:17:30 +0100
-Message-ID: <20261229231729.1593026-6-mauriziocasciano7@gmail.com>
+Subject: [PATCH v9 2/3] ACPI: x86: Skip DRV2604 enumeration on Lenovo Yoga Book X91
+Date: Wed, 30 Dec 2026 00:17:31 +0100
+Message-ID: <20261229231729.1593026-7-mauriziocasciano7@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261229231729.1593026-5-mauriziocasciano7@gmail.com>
 References: <20261229231729.1593026-5-mauriziocasciano7@gmail.com>
@@ -109,58 +109,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-GPIO controllers are already registered when the tablet driver
-attaches secondary software nodes. Setting the secondary pointer
-alone skips software_node_notify(), so fw_devlink cannot resolve
-the supplier device for GPIO references to those nodes.
+The two keyboard actuators on the Yoga Book YB1-X91F/L lack the
+properties needed by drv260x. The driver fails to probe the ACPI
+clients because the mode is missing.
 
-On a Yoga Book X91L with the two actuator clients described by
-software nodes, both probes remain deferred waiting for INT33FF:00
-and INT33FF:01 even though both controllers are bound.
+Leave the I2C addresses free for x86-android-tablets to register
+clients with the board properties. Skip only DRV2604 I2C enumeration
+on these two models when tablet support is enabled. The X91L firmware
+has empty _PS0 and _PS3 methods and no actuator power resources.
 
-Use device_add_software_node() to notify the software node core and
-pair it with device_remove_software_node() in the existing cleanup
-action. Keep the node group registered until all nodes are detached.
-
-Fixes: 37e586675993 ("software node: add fw_devlink support")
-Cc: stable@vger.kernel.org
-Reviewed-by: Rong Zhang <i@rong.moe>
+Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Link: https://lore.kernel.org/r/aae33d9b86ed44c6147cc178167e2459@gmail.com/
 Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
 ---
-The two proposed DRV2604L clients reproduce the problem on an X91L
-and in KVM. With this fix both bind under normal fw_devlink policy.
-I also checked a simulated Cyberbook T116 GPIO keys path before and
-after this change. I have not tested other physical tablets.
 
 I asked OpenAI Codex to simplify the board changes following review,
 verify firmware assumptions and test in KVM and on an X91L. It
 helped write the code, tests and descriptions and analyze traces.
 
- drivers/platform/x86/x86-android-tablets/core.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/acpi/x86/utils.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
-index 5cd200489ee2f..54b75bdc60ff5 100644
---- a/drivers/platform/x86/x86-android-tablets/core.c
-+++ b/drivers/platform/x86/x86-android-tablets/core.c
-@@ -378,7 +378,7 @@ static void gpio_secondary_unset(void *data)
- {
- 	struct device *dev = data;
+diff --git a/drivers/acpi/x86/utils.c b/drivers/acpi/x86/utils.c
+index b6ef5dfb662a6..183028a657851 100644
+--- a/drivers/acpi/x86/utils.c
++++ b/drivers/acpi/x86/utils.c
+@@ -478,6 +478,12 @@ bool acpi_quirk_skip_i2c_client_enumeration(struct acpi_device *adev)
+ 	const struct dmi_system_id *dmi_id;
+ 	long quirks;
  
--	set_secondary_fwnode(dev, NULL);
-+	device_remove_software_node(dev);
- 	put_device(dev);
- }
- 
-@@ -428,7 +428,9 @@ static int gpio_secondary_fwnode_init(struct device *parent,
- 					     "No physical device for ACPI GPIO dev: %pfwP\n",
- 					     fwnode);
- 
--		set_secondary_fwnode(phys_dev, fwnode);
-+		ret = device_add_software_node(phys_dev, *swnode);
-+		if (ret)
-+			return ret;
- 
- 		ret = devm_add_action_or_reset(parent, gpio_secondary_unset, get_device(phys_dev));
- 		if (ret)
-
++	/* x86-android-tablets supplies the missing actuator properties. */
++	if (acpi_dev_hid_match(adev, "DRV2604") &&
++	    (dmi_match(DMI_PRODUCT_NAME, "Lenovo YB1-X91F") ||
++	     dmi_match(DMI_PRODUCT_NAME, "Lenovo YB1-X91L")))
++		return true;
++
+ 	dmi_id = dmi_first_match(acpi_quirk_skip_dmi_ids);
+ 	if (!dmi_id)
+ 		return false;
