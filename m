@@ -1,93 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798554212;
-	b=cg+ZUGFw9N6onK4r2FuH+uRWMJzcX29euka7rfDyC3/LSL3AU/OYcT0qjOngde19PxbP
-	 NSE5OyQ43nENCMZIlGuqjGqu2Ul7OB9HdZGo1lrWoP8sj4oLSDrjOh7J7en53uG9myIQH
-	 qcpCWJKMaP02X0xQXNqmXElu8Cv0XHSgy14aX+Bfm+xQjdcD1aK6sJB/FK8G7oTbwFi+N
-	 h/AxTduPQ0Pxp9J8XopdwUacXpz+bPQMiHcdZtRrF/zXCCKfhBorWrvYRBz+IVw0xE6GT
-	 VQsiyF+DwC8PCAv9nBxcI2ehxMiQGbwqwQGdkCy+Ub2K1LbnguvBoV2UiQ2zFYBUc4Q==
+	t=1798556239;
+	b=3VQgzx+iQBEyfW4lBM+Em6vP9oG11gTBm1i3mbF/ZYWIhOjUTDOQhHyxwQriOA87cSUn
+	 jUq7+s2no4ECzNpOf0E3oZY+Y2CxMB4l7rXzSrWUrFrph8YRz+xd1GpMaTWcnw1HEyafp
+	 v4dRv51ToKt7gKoJzyc/9Dna0FlnihlPR/Z9YL4ToebPSh631/P3wINFuEZK962HDpCfN
+	 dV7EmPIxyyNTJzDZi7ZGHlToxofb6iQiItx8X0tTSsduIXMU7Ylp+udS+lZVpdmj9tent
+	 XZ+i+oC3Wfc5RZ1ayUAFoM+cXFCOpFasnK0B7f441ZSMHGNJ2xRRC5I0qbPsq7vhkwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798554212;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=d46fqvTOmxeUNySO50jaaAgG9YCqrQSaK+EqPvCL46U=;
-	b=VAANQPmFuwHdfHG+uyCarNYwN0aKcUDkCgg/nxOlQmqmjnm23dCA7ydQWn/IFqQ8ZGjc
-	 0GUAvQRg8dvLqff8pBH5/oG7R2nIPIdOH5k7g+FCHUe+l+WaxA25fI7U+N2RurAeyFuP0
-	 OltdDgsA40nZh/C+WaFeRigkH0lku+sXyQRrSPJN4LU/X9nsZNpNdb23OT00/OX0jxbDW
-	 I/q+k672zE5htH2EHt/VjroZP0Ik0BbRxABwN4lSXaI2QVZV2mRKgfK3oJX4vxOPtSGq3
-	 g+ywQ6e76gGKbzPA0U6a551wLQUVI2izTKSUlgSKoRm0pmvCyX3F/yitXY1ZvnrI3tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798556239;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GN5mdUxoQscSiUxUx1drneHPpWrXajUdqyS3tA0KdBs=;
+	b=veZTlJE+cNcVXq6+iucx+PUE3C2TrE3HmecJn9rCWBT3+XC+YNEI96trrKt4rjGwKhpJ
+	 qi3I4ULBob2YLPdVWlJZjl1DYlFDw0CWl39Oa0AVrV3B4xMPDcV0wkFHVdD4ifQcV5Qhj
+	 SYOoMG1dEGjmT6LEATVp5UF2PPkER0hlyrX9eFOTtKbUuU8lxGUA8nOo3bvxTktz2nloj
+	 X293rgiobFJz8FhIJ5JV8ZFQUTFqYiE9n6uispQjkG4EyfYpiQqivhkfmPyhDFoyfPOll
+	 sJUS6mRn0K8Xbzj5McVfo8CQ4Owo3iIjB0H/IPM+EN9Rz0ajCHooT1sA/58G3MhyFig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sebastien-wald.fr;
-	spf=pass smtp.mailfrom=sebastien-wald.fr;
-	dkim=pass header.d=sebastien-wald-fr.20260707.gappssmtp.com header.i=@sebastien-wald-fr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qp+CazsB;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=none header.from=joshuagrisham.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E8F8606A31F
-	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 14:23:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E8F8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sebastien-wald.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastien-wald.fr
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sebastien-wald-fr.20260707.gappssmtp.com header.i=@sebastien-wald-fr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qp+CazsB
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f15bc78cabso2127827f8f.2
-        for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 06:23:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sebastien-wald-fr.20260707.gappssmtp.com; s=20260707; t=1798554210; x=1799159010; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d46fqvTOmxeUNySO50jaaAgG9YCqrQSaK+EqPvCL46U=;
-        b=qp+CazsBq4/b2/7GcCgupQYyRKswbLblcf9EIU9uHLkAIE7w84OTuP+WgCqNPVyDwG
-         2fCoRaYfnDOqpex5Pgol/2XLHMa5z5gkltp/GgmcKqrSnJxlRokCCASAvVc6pP01s9Oe
-         r8FvvdLKIBj7xGEvoIalcYR4Lo70O+H6SVxGOdf5WcFtuZvmYnp4Ck7FM3MNjg02Dszf
-         WxoqYvLFNt/kGsvJUxYpYB8NPveNlq1iGmg64GkMj69GD9YZV+4TDeQmiyy32gp/WtmP
-         GXUHxQWNBCua9zTUQcEwEvCc0Iywk+U5uN1MRQveE7kGZKjW4Gw83oNc7e7t6yfZF0Gu
-         pLKQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2AB606A31F
+	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 14:57:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA2AB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshuagrisham.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55ca0025c1so982310966b.0
+        for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 06:57:18 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798554210; x=1799159010;
+        d=1e100.net; s=20260707; t=1798556237; x=1799161037;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d46fqvTOmxeUNySO50jaaAgG9YCqrQSaK+EqPvCL46U=;
-        b=jI3O5GMkYVCiBL9dw3ZaI6K2paPvbu2gH9HSjiO4tnV1GGbATEedKGzCOk3stxujnv
-         iehE/oBy/WBOJyDVs0yLg3v1xm54fKbwUjuobdS/qkl9aBTor0okuYvb8FBKrVcxn5DK
-         1WBapW8mE7CfU//0lJx63U1lFnBwur1jM+Rt4y9x4cwaKexAMpIeI2zrkzzeoPBQSP/W
-         3OT7VuGHOWhccy05ScVZbTCQTGx2Djp1kKjo2cO7ZYratfL6/N8223pKErbetyuvPw+Z
-         YRviR5WDhHjUOYpM8lrs2rPiXDgDQ1ZNBVZAlJJxYH1Ux3SXwL7jqmFrE2jxCMtxyYln
-         r1pg==
-X-Forwarded-Encrypted: i=1; AL+hErFC/X7rPfZhiPaRfgf6K9IBghPTuLbr+D2hM7veWvMHe16pt/UDtaqtu3/U906d9sP4pjP010uILSRp8OwKa6UOccfa@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7lI8wOo9k7Q2CNKRvJQ4ebV2ToT7QpbgbEf8WXpOYHc6TlL7F
-	b9G4BvxA+XowIVWp8k37om7MQEeLUrr6kt54NFHxfSOre5p+3ro5fEO+B25Turztozn/
-X-Gm-Gg: AZFdTZdfhqrguF/sId6SgCvIFayEzC+ggeAPZw0HpMtzVWRWU+Xg8Baw8n5Lzgai4gc
-	eZt8ZUggvaIhsZJRERg7aQT69Cr5RZ1EFx+EYmSwCFGxIc7Hca7U+L2TRzgGWdPIL6ARYwXG39z
-	hI+Z+a98292iQSNzaf3TSA/WtZtzodLfaC3HnHwfNrbrSWII/TiUkIwk2eOntAOLFpdTvHDekP1
-	jV1Ktyn7+YYIck+pWrAkDSWtqhEC5g1eb5kwBrX0mOadc62PTTIYEEeNYgOTFp9t8wyXXhByu0q
-	SgkCMpB0FqGbZRtCLzzOAjYs+lwMbuYpx4z3/rhx0L292q+Bykiu7Ohi6B9xI+8TO0tTeMJHgjG
-	HDiuhus2gb51KwWwvx6nmJkkQOprhYGJrcoCrAOGt+5Ywm22W/cAunP7UHBraZDOiJTB8yk5p+U
-	CnnVLWKcWe0Qk1K+8Iqlk4DDmo+v7j0O7qFRPdJve5CNtBA6HLjEDlsJaXLz9UDuMZhchQgnDaO
-	fNB5lxMS9lF02vepJozZEJH/VuQHXl08JO+rMFM0FyxfpnjpvNnzMwUzuwKLPZQ4NOr6/NNQSXd
-	rHAib78hdbMiUgbGBzpsUXCQOUQ054XMhfBt2Vv4vfT4usmoys0VkRECMhYhZW4ZxaACdr+Ufky
-	YvsviMjBMJ/rv8+nBBnsYL8GSa/4JbvAZLVYP1IDWd2g65Fsi5fko9TeLocEAa32ypSs+n6c2VP
-	mg16YifwqbyAKfs2x3AvNRoQdN8bqN/tBCdD8rtHdll9lh/6JmQx2E
-X-Received: by 2002:a05:6000:2409:b0:4f1:5075:9725 with SMTP id ffacd0b85a97d-4f1507599c4mr23074836f8f.29.1798554209885;
-        Tue, 29 Dec 2026 06:23:29 -0800 (PST)
-Received: from omarchy ([2001:861:39d1:56e0:72f0:5499:af72:41c5])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm61524812f8f.21.2026.12.29.06.23.29
+        bh=GN5mdUxoQscSiUxUx1drneHPpWrXajUdqyS3tA0KdBs=;
+        b=jDum/tRX53xcoVahzcW6DEotbPg47qtFZEgZhXYvPkYamoF2756oQnTc8qGPbk+iD7
+         flgoRl17UjTEJHhUiBzg4ofaYxwGWb9jbAK884Xog77bRautz0/euPz0xyiSC8ZIZKEK
+         NHCxlmOIUCeuqbGjU1TPdZdU8diJyM8IMAccmkn5WAJuWPMgocYEUMnOoLBwejj2zLa7
+         ZpXgBTkWozV9w52/LWJXW0pBif0q8x41oN4/bnFuIE91rcE4DJynoEO6rJUmKgvBFVCG
+         aAbYo1MqG8/1yRUAcd+7bmLQeX4QSV2YY5o5k64EUpXo2vxm0eAnrAZ0OqqGkqcnjJxF
+         5Ccw==
+X-Gm-Message-State: AB4q+uEcrUv7GMTc2lqBVzcE+0nljCgv3gpiW58rilMWrFbH2QeJAk7l
+	IQ9HCeCCJZbrmuPLduHlWvy6LfFB13ns1TMW103saw8gfZ0VSE663naa8/RkoA==
+X-Gm-Gg: AZFdTZdcw/+3oKCiReJbG8CZL/VjBOssxNauKC784Kzg6IVS779f4yYwdnqPYl5Q2Sr
+	ZyYOkUax7akprIg/LLOLsQusq5fBWDS2CccH0xRD3y1SyB9G5kG6pgp9E6n3H+gy5bC7TdBe+xC
+	1TkCwpzGL0HHRqkaNVRfzn2rIsg16ZtzKJQptqScluVH+6zadBUZmIsqdX7opNKY9wie4c8ZSvq
+	DOsDTSNkpfJCg5CpW2zWQy9E2S2s/MblPDuNyrMfQwrNLcmIoTJ29mw7ofVTq5ZgxZiIL0Rwz89
+	JoiaVqv5KPbyIIclrzWfNH7UfqzJBGiiD3KaUdHY3m1Z1ZIuCj0MlS8D/Tg6msRuyraRet0MU1f
+	U5OwdYx0SYfxEPK/E1yBIQ6OU5UlNi8XHJltfokqu+v+Vh6pXiwEuIU0goKmj/zI4MT+mV3zQlk
+	5XCV5sILrY7ye+MyhLyVBQIB6W8tAZmZj1DzBSrsQDLBrw9j4z8Q1vnaIw2pNyo9YbLtZnCslI/
+	UiYkgZq5OKiLNLLG6eF5KFl8S0fiRScUEGmXWD1xuHbRD3kTfympHkyLlnzanjflA1dgI/qDLiF
+	6lvgQk/kuNp/4LuODPlFBUPRxuwo37oHLzjlTtUv112OXZlzF4b6134r0QrmXB11VY0s9GObkRI
+	qVA==
+X-Received: by 2002:a17:907:1611:b0:c35:babe:ab44 with SMTP id a640c23a62f3a-c59ea4a0363mr1392769966b.0.1798556237100;
+        Tue, 29 Dec 2026 06:57:17 -0800 (PST)
+Received: from fedora (82-183-24-76.customers.ownit.se. [82.183.24.76])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5999fa7f9esm858138166b.0.2026.12.29.06.57.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:23:29 -0800 (PST)
-From: Sebastien WALD <contact@sebastien-wald.fr>
-To: Nikita Kravets <teackot@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Subject: [PATCH] platform/x86: msi-ec: Add MSI GS76 Stealth 11UH EC firmware
-Date: Tue, 29 Dec 2026 15:23:25 +0100
-Message-ID: <20261229142325.96796-1-contact@sebastien-wald.fr>
-X-Mailer: git-send-email 2.98.0
+        Tue, 29 Dec 2026 06:57:16 -0800 (PST)
+From: Joshua Grisham <josh@joshuagrisham.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org
+Subject: [PATCH] platform/x86: samsung-galaxybook: Skip unchanged charge end threshold
+Date: Tue, 29 Dec 2026 15:57:07 +0100
+Message-ID: <20261229145707.368069-1-josh@joshuagrisham.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -99,42 +81,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add EC firmware version 17M1EMS1.113 (MSI GS76 Stealth 11UH) to the
-list of firmwares handled by CONF14. This enables the battery charge
-thresholds on this laptop.
+Writing the same value to charge_control_end_threshold over and over, for
+example from a udev rule that runs on battery events, causes the battery
+to discharge even though the charger is plugged in. This has been seen on
+Galaxy Book3 Ultra (NP960XFH) and Galaxy Book2 Pro (NP950XED).
 
-The out-of-tree msi-ec driver already handles this firmware, in
-CONF_G2_2, with the same charge control register (0xd7) and the same
-shift mode, fan mode, super battery, webcam and cooler boost registers
-as CONF14.
+To avoid this, check the current value first and only write the new value
+if it is different.
 
-Tested on a GS76 Stealth 11UH with BIOS E17M1IMS.119, with this driver
-built against 7.4 (using the battery hook function names of that
-release): the module loads and reads the thresholds already set (70/80).
-On AC power with the battery at 78% and not charging, writing 100 to
-charge_control_end_threshold reads back 100 and charging starts.
-Writing 80 reads back 80.
+Tested on a Galaxy Book2 Pro (NP950XED), where the battery now stays at
+the threshold with such a udev rule in place.
 
-Assisted-by: LLM
-Signed-off-by: Sebastien WALD <contact@sebastien-wald.fr>
+Reported-by: willmcginnis <40506393+willmcginnis@users.noreply.github.com>
+Closes: https://github.com/joshuagrisham/samsung-galaxybook-extras/issues/121
+Suggested-by: willmcginnis <40506393+willmcginnis@users.noreply.github.com>
+Signed-off-by: Joshua Grisham <josh@joshuagrisham.com>
 ---
- drivers/platform/x86/msi-ec.c | 1 +
- 1 file changed, 1 insertion(+)
+This patch was written with the help of an LLM (Claude). I have reviewed
+it and tested it on my own laptop.
 
-diff --git a/drivers/platform/x86/msi-ec.c b/drivers/platform/x86/msi-ec.c
-index aad2fbdda..fea362803 100644
---- a/drivers/platform/x86/msi-ec.c
-+++ b/drivers/platform/x86/msi-ec.c
-@@ -1140,6 +1140,7 @@ static const char * const ALLOWED_FW_14[] __initconst = {
- 	"182LIMS1.108", // Vector A18 HX A9WHG
- 	"182LIMS1.111", // MSI Raider A18 HX A9WJG / Vector A18 HX A9WHG
- 	"182KIMS1.113", // Raider A18 HX A7VIG
-+	"17M1EMS1.113", // MSI GS76 Stealth 11UH
- 	NULL
- };
+ drivers/platform/x86/samsung-galaxybook.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/platform/x86/samsung-galaxybook.c b/drivers/platform/x86/samsung-galaxybook.c
+index 9e4f5de0f339..4ef58118790e 100644
+--- a/drivers/platform/x86/samsung-galaxybook.c
++++ b/drivers/platform/x86/samsung-galaxybook.c
+@@ -476,7 +476,9 @@ static int galaxybook_battery_ext_property_set(struct power_supply *psy,
+ 					       const union power_supply_propval *val)
+ {
+ 	struct samsung_galaxybook *galaxybook = ext_data;
++	u8 current_value;
+ 	u8 value;
++	int err;
+ 
+ 	if (psp != POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD)
+ 		return -EINVAL;
+@@ -493,6 +495,14 @@ static int galaxybook_battery_ext_property_set(struct power_supply *psy,
+ 	if (value == 100)
+ 		value = 0;
+ 
++	/*
++	 * rewriting the same value repeatedly can drain the battery on AC power;
++	 * only write the value if it is different from the current one
++	 */
++	err = charge_control_end_threshold_acpi_get(galaxybook, &current_value);
++	if (!err && current_value == value)
++		return 0;
++
+ 	return charge_control_end_threshold_acpi_set(galaxybook, value);
+ }
  
 
 base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
 -- 
-2.98.0
+2.56.1
 
