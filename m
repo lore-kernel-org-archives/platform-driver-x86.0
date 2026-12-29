@@ -1,96 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573077;
-	b=CTaTyuh0LFmcBfg7qudAgzyWGVSRrOnBS4YzWUGdxaFbNY8erG8O0yND9K4eihqBjp8x
-	 4+AYm7KxdbLnRbw1ROiYj9HX5D146WE8a0fCz+Cr2wEz7RInPrbEkHk7mKahGRfWIdyJT
-	 cKy4qyYywbVVupA8YDdxEue/2TNZklNBtxuvY9Tc1KdGP0uZczh20fU3/MsI2tu1+gysW
-	 jTyzsrzNZBKDwZWawHpatLWMwxjS69mKhIVyNm04LJ+x58mSzgieECN8gZdj+n1LHta74
-	 COJZDuiQLRwhr5T5Mq2qo9tcHko4pBl4FkjlL0QikY/pJWIRz0ig+O5L7iVGGXva3/g==
+	t=1798574416;
+	b=Jwi8g8S+OdTX6hgst68rn/vqjFTGpSTl8DQ3ypTMH4EnLTJcRfGIlVdNTG209BLSbemE
+	 QI2QEuG2JRvpRynrE6sMm3aKBp2x169LrNj5Wo+brg2WyorWqdA4yMw4W+xjcU/bD3a5j
+	 10MIju5DWWDmGvQ7yyBhocfBNwmgsqi5pq24KrQxr6g3JdsJTxNRXuFasgxdP2adRfpFP
+	 fe1k334Z9RnMiEnAmasn9WfBJNgVquxYmpO9++iNujSInAyczwEkQobZcy1r4XH0fazwz
+	 L7kD4X5XU2m4ogSbC7DTtCr0QbTXGw2pKJy3X5u1Cn9z4B6w8oyHhRnvXA/fZjxTFWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798574416;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7+5AOpPx/HcGIZms4xLoRN6bnZS9wj069BM39EPxXGs=;
-	b=1p1bjeZEhQIv9xRrA7bYmZX5wKrDXFsTdDHixaagj5wiUxbR35MEP8Wv/VSoXI4+ngOO
-	 AbGRUojTDZryP8mW/L+lWe+oj/2eU9aUEMXfTChmdc941eze1B2pFzQV0Fruso/DlXTmN
-	 CsdlzjIhMd6uQ5zr8JrpViIvNXytc3Ejng3NiQ4BWFPFYOkhaD73myNMF+vOqNWWn1+qr
-	 bWuLujsZnygag4N4L7559KAHVyb+qYmoAGUeo5YXs4sTITnIHwc3UINgFHjX4RZI+QXEs
-	 jNpUmPsdmJ/+XisEwUl/4WBPnRj/lmuxjWWk0aaffdiRQzUfhH6G8C2WzfVqoHv0iSQ==
+	bh=qrVeirFV3R6f/80520Pfevn0kZxThQ8Aeakj1tiG8vM=;
+	b=UK70rGa4NZs9mUPLWC7ArbJnxbhuE032m7RFyFpyCQ4KGN7mGxGYH6uLac7KIYGOLejl
+	 z3t/J97mhC2gcdwvhZKfMXu4UEU2Zu3ygg+Bjt8yRzm1T0rj9T6JqbzjlLfPLoWqTg25v
+	 SN60ieiu5MlT998Htv6CuIp1pDvMDPLjCq+L3E7yGExNQ2hszTEWY6gU7RZZ+YyQd+6xb
+	 WWNKgbjAAnZVV6+gIwpRh5/fbWJ2VaqR5feFFXuSA2N/9AEl+bwD2KYU8yjImd1dDWbgM
+	 w0LxeXYvG8RgGIDQqBn6QMcncv3wmlrb7KU0ZpCHcCU/ULA7XB36VvNlKmwjoU/vs4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CfqD7/PH";
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H96Oy2Yh;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B40606A31F
-	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 19:37:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94B40606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFDD606A683
+	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 20:00:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EFDD606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CfqD7/PH
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so7963891a12.3
-        for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 11:37:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H96Oy2Yh
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f776e574d7so62945255ad.2
+        for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 12:00:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798573075; x=1799177875; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7+5AOpPx/HcGIZms4xLoRN6bnZS9wj069BM39EPxXGs=;
-        b=CfqD7/PH/qL0uMJc/NjNrw8ldCSHe+KoImRh8oqLRBnw+9pocaPPOPnncj76KY1cin
-         AMN7pWA4gWG47FPBHZOUEU3lw0GSEPy9Z3QOItoKAqeJEPZLkeig5PYG772UYWkHjwsY
-         BS2JePoeCUqk47X7hqH1zRxFVm1/N7waI2PfPVcd/1Fvfb9Mdky9XS1L3qTxclLNe/pI
-         RzGn/AnTZNlDbQfe5Jp1qtoJcfYFb/vpFHLcsrdmpdQysYachuPt+SlXbIa7DaqqrmRP
-         FPcKYKBd27Ed9H1VkwVKRejdX60/MDQvP4E2dk8jsfkdXYNQTFJSeIxf6W7+YxjtEBql
-         1eCg==
+        d=gmail.com; s=20260707; t=1798574415; x=1799179215; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qrVeirFV3R6f/80520Pfevn0kZxThQ8Aeakj1tiG8vM=;
+        b=H96Oy2YhwznsfMOAQnLGAYkDL+j3el4cTMU5euGZgaRTKoDRGsvISeaVbwpICSLzSV
+         /ADcoBghUt/qH99QooJnZNpzeq5VZWM0eeIQLF4n9dtWsAHZfo/U9K4HoJy7IHTnr3Xp
+         jBnJRkj3k+B5A0fP06gjA4OMH+2H/ilyd0xp/02LZsVzkvUgxMWxdFEGpr6cS2nLbXX6
+         fr/PN0lxUS6L0JmXICIhoz1Ms1k+AGNRh0ykPL2rbFCtRborZf6GFW3wB2mjlxJ07q+9
+         H3BDW3OZSB0z8gI6H4ki2f043eJkZZxK+enWA+lN4clHVGyUfk7tgDNd9nS2kTo8p3rb
+         I5xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798573075; x=1799177875;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7+5AOpPx/HcGIZms4xLoRN6bnZS9wj069BM39EPxXGs=;
-        b=OyQUZTcVYIfNPDSNrt5IdSvCg0gPnWE40MUYn2F3luYolCC+izncdnu23unzFwGBmX
-         ytybGgRx/RhZLgWE+Nwlz9S8qlPviRYzON5A+GOQgh4ry8APcAqGP1eZh7o2AyTK5wkB
-         xD/4rkcoLFvD3RbQWPIhqBkkvnzy+Kmw+Prryva87KT2IZPqsnhsazi1on8hT46PITRh
-         E440Hx58Kiu1iEzwlbWWR0w3fSu6zxJIFUY3bJrzbAsbuRYPGV+nn0kOJyzY6tjuHe8Z
-         5+NDpC22rdlcLjuMJqMYAXcp8YoErfAFJ1uHieFtBBh2yS/c0TPK+10XYbV7PUEQBVLr
-         SqfQ==
-X-Gm-Message-State: AB4q+uHiNAras+Kz6Oga2lAKx5mEHkiXcXM+5vTdGnWcprFc4WWElHfS
-	RCfD4v2lHwvZm/j/bkMy9bnkrv2rdlOnlfv5QYyUBBqfIebOWepcApNNAsV+stz7Q0jOUA==
-X-Gm-Gg: AZFdTZcFqzE4vZaaykBfavcLMENUNh6YpMwSGg7PormW7qfZiIxLS+Bx18VJYkhfOOP
-	fYTnnM2qCdHVyRhy1rrFz/O/0jgDeL7jg4bttK8/DFtm2a+xGlPU3CB4QXYP1I8CRckXqEgFZ4l
-	aEt/U5nKuQbUf9rYml0Qw+uvrGj3xxz9IJ+w/tZ66Xqwlml9ghr5+O1iMtY/6kyQKA/DSCs4QNw
-	1YsEmR22/2gkIR5BwXo1ZM441oksNAlhzYX8/c0aJlllUK+kkyy9oKwzLwhnxboCPu2j9Jl4e7X
-	6mm3v3V82iOafc0G+qtWS9HIsanzupRNAQ66xTgcwEpOTCkRJQG5pXQVw9StUUCQuWTEgnemzyJ
-	46DiDtOrDHS63wEMSVT5+nNFaqpsUx01dWGLGauK0eOKEjfcsROhmSg+z41ZkQgh0r7J5tZhxNp
-	DzVYGa95q3uLL7H/996+mDbkz2+dmea67yFUAHQkzJuARglWkRrJpG5Lb+vlmHGu84DFQBW/ptW
-	G5RagkUq0ekc+4x90hBbITrzCmBfet5xqY1TlCG+SuWkG2RF+cCQfBdRipNS1mTFc5+bBv5as91
-	b8rNG9hFYWRJJypoUyasRoGCrQ==
-X-Received: by 2002:a05:6402:280d:b0:6bd:78a:2fdc with SMTP id 4fb4d7f45d1cf-6d2fcc61975mr12390804a12.5.1798573074536;
-        Tue, 29 Dec 2026 11:37:54 -0800 (PST)
-Received: from aomiki ([2a0c:16c2:500:16f::38b6])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cf01f800ddsm8493126a12.37.2026.12.29.11.37.53
+        d=1e100.net; s=20260707; t=1798574415; x=1799179215;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qrVeirFV3R6f/80520Pfevn0kZxThQ8Aeakj1tiG8vM=;
+        b=dRmWFFcswdxNeDMtj9jaPrhG6ZVSR8b/thsbX8OHfuLQPOYHOz5WvlGpnz1Hn4Sz2C
+         rCoUxs6T11RumO0+bs3dIEfwlO+DHyOXOgbfTrDOLjLbag7Xnfa4K4izLEKz3DthgltE
+         hPkUd2HYPyHUBkNAfKWe7Uzgs+E419y/Alxwq4ZbIOmcTE/s1U5TLwYV4XkuIxJWLF/d
+         Cna+cjmbyl61z/3If77JQ8W/6DTNoGQDm55O5nt/+jwgUxaVuQD4Af/KKwdtyW6Oluwr
+         3eRqXNwfYkToWmHPVgQKCswrw6NweVo+ZFX1QZj6ANYv26JR7/PKXPjOqrysE0TrW+6h
+         9jrQ==
+X-Forwarded-Encrypted: i=1; AL+hErFkGpw8Wcawx19BTfJ8FDE/CwDOyIvdzNGgO9fidHEehQVQQHbaq2NgloT7CFoZ4St9SOdgwmjQ7gRzHdIPv21047Ux@vger.kernel.org
+X-Gm-Message-State: AB4q+uFa5K3NPos15/yFqdg2VSQXXMEgTKtI8a4nX+EN5Kd407pyH+OY
+	I8AZ1MQAp0jXp0Q5mK65kiTWZo78Mpy63n+TYO9T/ChnXUT9DvP0dt7zeOad+Pqs
+X-Gm-Gg: AZFdTZeOsg5OFMsi9+Ad4ruFHsel+6NTSaDGe6TYsvbMa0l4K3Y+/4VLfZhvvDaN5mS
+	qPJsiLJck9joGpkFGRpeyvgztpd+21ZoPGoibDlHgxEOKUjvaWnDSWR9jq9dR54pTQJ3QNEngKu
+	ZeM2N/EZP/Zvcjy2lNBb+AA+OZHpZh79RJ4wqRMNm805liXZtZ3ToLZizmYQuJgowvssWOoCqNE
+	6sNYYjk1vdlRSu6AP6aUMHcUmXVYJ0x+G4Jd1BlsrVrOSggEGlh0xEiUR7Hu0nMtqhLuhTfkt5e
+	/uWyUaUlOs/sMWQ3aW7Sokwc8TBU412sTxMQ+BFwx5F7I/vN/K7qxG5a1Kw6Dn0T4jZlB9MX61V
+	Zx5cACg3/uLfv8Zh6Igy3dHX+gr3B1LzelwdqgqGtAQIpeRmgsEFAR8IypM1Z3BeyI5dv9Z4XDN
+	AYRNkNgWBYcUERgMyTFGh5Dnh8Swo5ahB42ZaKwqYz9rAIzPHBoMoyFiTny0yzQq7d1JZkgNVrY
+	5UTXH3GUVc8absXKLqyJNMnh6M0VcpId0ujp23rB//KOQ40SqKvdRP+YRjCyjE1RnHEC1hH7v8g
+	nEEeTp+8KvIB8OnMUP1ZeUxEZ9rjVMuGGZRQC/T1lXkyvEhCr3+IV/Z/7phViuwHm+phSdkSk4R
+	29sD0gl27SRHrUaWO
+X-Received: by 2002:a17:902:f70d:b0:2f7:67dd:b533 with SMTP id d9443c01a7336-2f77215fcb9mr187224935ad.47.1798574414632;
+        Tue, 29 Dec 2026 12:00:14 -0800 (PST)
+Received: from localhost ([2401:4900:1c70:74bf:43cd:5a20:384d:3b08])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21246asm212121815ad.21.2026.12.29.12.00.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:37:54 -0800 (PST)
-From: Alexander Afanasenko <aomiki.iki@gmail.com>
-To: platform-driver-x86@vger.kernel.org
-Cc: 7z0423arsenova@proton.me,
-	Alexander Afanasenko <aomiki.iki@gmail.com>,
-	Mingyou Chen <qby140326@gmail.com>,
-	Ilya Gladyshev <ilya.gladyshev@linux.dev>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v2] platform/x86: bitland-mifs-wmi: Support Full Speed Mode on TM2135
-Date: Tue, 29 Dec 2026 23:36:53 +0400
-Message-ID: <20261229193653.618288-1-aomiki.iki@gmail.com>
+        Tue, 29 Dec 2026 12:00:14 -0800 (PST)
+From: Punnay Sharma <punnaysharma805@gmail.com>
+To: hansg@kernel.org,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Ike Panhc <ikepanhc@gmail.com>
+Cc: Punnay Sharma <punnaysharma805@gmail.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Rong Zhang <i@rong.moe>,
+	Artem <temmi556@mail.ru>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] platform/x86: ideapad-laptop: Do not warn about KBLC type 0
+Date: Wed, 30 Dec 2026 01:29:39 +0530
+Message-ID: <20261229195939.14109-1-punnaysharma805@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261227224340.412940-1-aomiki.iki@gmail.com>
-References: <20261227224340.412940-1-aomiki.iki@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -102,249 +104,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 003dccb94a84 ("platform/x86: bitland-mifs-wmi: Add Redmi G
-2022 (TM2135) quirk") introduced a three-profile mapping for TM2135.
+At probe the driver asks KBLC for the keyboard backlight type, and warns
+if the answer is not type 2 or 3. But some laptops answer with type 0, so
+they log this on every boot, for example the LOQ 15IRX10:
 
-However, some variants of this board support a fourth profile, called
-Full Speed Mode in the BIOS. Selecting this profile using Fn+K causes
-reading platform_profile to fail with -EINVAL, as the firmware returns
-an unmapped SystemPerMode value of 0x04.
+  ideapad_acpi VPC2004:00: Unknown keyboard type: 0
 
-Inspection of the ACPI tables on my Redmi G Pro 2022 Intel edition
-(BIOS RMGAD6T0P1313) shows that the firmware distinguishes between
-hardware variants using the GPUT ACPI object.
+This is a normal answer. The LOQ 15IRX10 firmware picks type 2 or 0 from
+a bit in the EC, and in the firmware of the LOQ 15ARP10E and Legion 5
+15AHP11 it is always type 0. Type 0 means there is no backlight to
+control through KBLC.
 
-Both the Fn+K handler (_Q0D) and the WMI method (WMAA) implement
-Full Speed Mode for GPUT values 1 and 3 when the firmware reports an
-AC adapter rated at least 330 W. My laptop has GPUT=3 and comes with
-a 330 W AC adapter.
+So treat type 0 like a stubbed KBLC and do not warn. Other unknown types
+still warn.
 
-Add a get_caps() quirk callback to detect static hardware capabilities
-at probe time and a caps_required field to bitland_profile_entry to
-specify the capabilities required by each profile entry.
-
-Skip profile entries whose capability requirements are not met when
-registering, reading or setting platform profiles, and when checking
-for battery-specific entries.
-
-On TM2135, evaluate GPUT and enable the Full Speed Mode capability
-for values 1 and 3. Retain the existing three profiles for other
-values or if evaluating GPUT fails.
-
-On battery, the firmware silently ignores requests to enter Full
-Speed Mode while reporting success. Extend the existing AC power
-check to max-power to reject such requests.
-
-Add a battery-specific max-power entry for TM2309, which supports
-this mode on battery, preserving its existing battery behavior.
-
-Link: https://lore.kernel.org/all/OT2JfRLDi6yHShYvywRZoFBYdW-TUgdKqKtahRM5b0cZxNo6eGZHnO5dKf4oYFaEtZhEsqU-Q-2OFe0D-qToJMVUrS5_d2aa2Q5LD50ISIc=@proton.me/
-Link: https://lore.kernel.org/all/20260930015058.3076905-1-uselessfire@gmail.com/
-Signed-off-by: Alexander Afanasenko <aomiki.iki@gmail.com>
+Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
 ---
+Rong suggested to also add a quirk for the ThinkBook 16 G6+ IMH [1], but
+I don't think it needs one. In all eight BIOS packages I checked, its
+KBLC returns type 3 if the EC bit KLEX is set and type 0 if not. The logs
+of two real units [2][3] have neither this warning nor "Keyboard
+backlight control not available", so it looks like they already get the
+backlight LED.
 
-Changes in v2:
-- Remove the separate TM2135 max-power quirks and profile table.
-- Add a capability mask to record hardware capabilities at probe time.
-- Extend the existing AC power check to max-power.
-- Add a battery-specific max-power entry for TM2309 to preserve
-  its existing behavior.
+The unit from bug 221198 [4] returns type 0. It probably has a backlight
+too, and I don't know why its EC bit is 0. It has no LED with or without
+this patch, only the warning goes away there. I don't have this laptop.
 
-v1: https://lore.kernel.org/r/20261227224340.412940-1-aomiki.iki@gmail.com
+Tested on my LOQ 15IRX10 with v7.4 plus the pdx86 changes for 7.5
+(platform-drivers-x86-v7.5-1): the warning is gone. Also tested in QEMU
+with a fake VPC2004: types 1 and 4 still warn, types 2 and 3 still get
+the LED.
 
-Built against pdx86/for-next with W=1 without compiler warnings.
+This replaces my patch from November [5].
 
-Tested on the same hardware as v1.
+[1] https://lore.kernel.org/all/00a57def60bd172cb2f3a90ade1b1a34bacb95c5.camel@rong.moe/
+[2] https://linux-hardware.org/?probe=c80dde07d0&log=dmesg
+[3] https://linux-hardware.org/?probe=cd74e6b753&log=dmesg
+[4] https://bugzilla.kernel.org/show_bug.cgi?id=221198
+[5] https://lore.kernel.org/all/20261107140700.16036-1-punnaysharma805@gmail.com/
 
-Codex assisted with implementation design, review and testing.
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
- drivers/platform/x86/bitland-mifs-wmi.c | 65 +++++++++++++++++++++----
- 1 file changed, 55 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-index e0f7911faadd..7a25f9cfc4ae 100644
---- a/drivers/platform/x86/bitland-mifs-wmi.c
-+++ b/drivers/platform/x86/bitland-mifs-wmi.c
-@@ -85,6 +85,8 @@ enum bitland_mifs_power_profile {
- 	WMI_PP_FULL_SPEED	= 3,
- };
+diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
+index 882d0e83dd6c..7afedad30544 100644
+--- a/drivers/platform/x86/lenovo/ideapad-laptop.c
++++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
+@@ -2724,10 +2724,11 @@ static int ideapad_check_features(struct ideapad_private *priv)
+ 		/* KBLC does not define KBD_BL_STANDARD. */
+ 		default:
+ 			/*
+-			 * Stubbed method. The device either has no keyboard
+-			 * backlight or exposes it via a non-ACPI interface.
++			 * Stubbed method or type 0. The device either has no
++			 * keyboard backlight or exposes it via a non-ACPI
++			 * interface.
+ 			 */
+-			if (ret < 0)
++			if (ret <= 0)
+ 				break;
  
-+#define BITLAND_CAP_FULL_SPEED BIT(0)
-+
- struct bitland_mifs_wmi_data;
- 
- struct bitland_profile_entry {
-@@ -92,12 +94,15 @@ struct bitland_profile_entry {
- 	u8 wmi_val;
- 	bool no_set;
- 	bool battery;	/* Set in place of the AC entry while on battery */
-+	unsigned long caps_required;
- };
- 
- struct bitland_mifs_quirks {
- 	const struct bitland_profile_entry *profile_entries;
- 	size_t num_profile_entries;
- 
-+	unsigned long (*get_caps)(void);
-+
- 	bool return_code_at_end;
- 	bool skip_ac_type_check;
- };
-@@ -127,16 +132,34 @@ static const struct bitland_mifs_quirks tm2107_quirks = {
- 	.skip_ac_type_check = true,
- };
- 
-+static unsigned long tm2135_get_caps(void)
-+{
-+	unsigned long caps = 0;
-+	unsigned long long gput;
-+	acpi_status status;
-+
-+	/* Firmware exposes Full Speed Mode only for GPUT values 1 and 3. */
-+	status = acpi_evaluate_integer(NULL, "\\GPUT", NULL, &gput);
-+
-+	if (ACPI_SUCCESS(status) && (gput == 1 || gput == 3))
-+		caps |= BITLAND_CAP_FULL_SPEED;
-+
-+	return caps;
-+}
-+
- static const struct bitland_profile_entry tm2135_profile_entries[] = {
- 	{ PLATFORM_PROFILE_LOW_POWER,		0x02 },
- 	{ PLATFORM_PROFILE_BALANCED,		0x01 },
- 	{ PLATFORM_PROFILE_PERFORMANCE,		0x03 },
-+	{ PLATFORM_PROFILE_MAX_POWER,		0x04,
-+		.caps_required = BITLAND_CAP_FULL_SPEED },
- };
- 
- static const struct bitland_mifs_quirks tm2135_quirks = {
- 	.profile_entries = tm2135_profile_entries,
- 	.num_profile_entries = ARRAY_SIZE(tm2135_profile_entries),
- 	.skip_ac_type_check = true,
-+	.get_caps = tm2135_get_caps,
- };
- 
- /* Xiaomi Redmi Book Pro 16 2024 (TM2309) */
-@@ -147,6 +170,7 @@ static const struct bitland_profile_entry tm2309_profile_entries[] = {
- 	{ PLATFORM_PROFILE_PERFORMANCE, 3 },
- 	{ PLATFORM_PROFILE_PERFORMANCE, 3, .battery = true },
- 	{ PLATFORM_PROFILE_MAX_POWER, 4 },
-+	{ PLATFORM_PROFILE_MAX_POWER, 4, .battery = true },
- };
- 
- static const struct bitland_mifs_quirks tm2309_quirks = {
-@@ -301,6 +325,7 @@ struct bitland_mifs_wmi_data {
- 	struct device *hwmon_dev;
- 	struct device *pp_dev;
- 	const struct bitland_mifs_quirks *quirks;
-+	unsigned long caps;	/* Static hardware capabilities detected at probe */
- 	enum platform_profile_option saved_profile;
- 	bool profile_saved;
- };
-@@ -379,8 +404,13 @@ static int laptop_profile_get(struct device *dev,
- 		return ret;
- 
- 	for (i = 0; i < quirks->num_profile_entries; i++) {
--		if (quirks->profile_entries[i].wmi_val == result.data[0]) {
--			*profile = quirks->profile_entries[i].profile;
-+		const struct bitland_profile_entry *e = &quirks->profile_entries[i];
-+
-+		if (e->caps_required & ~data->caps)
-+			continue;
-+
-+		if (e->wmi_val == result.data[0]) {
-+			*profile = e->profile;
- 			return 0;
- 		}
- 	}
-@@ -420,7 +450,9 @@ static int bitland_pp_check_capability(struct bitland_mifs_wmi_data *data)
- 
- static const struct bitland_profile_entry *
- bitland_profile_set_entry(const struct bitland_mifs_quirks *quirks,
--			  enum platform_profile_option profile, bool on_battery)
-+			  enum platform_profile_option profile,
-+			  bool on_battery,
-+			  unsigned long caps)
- {
- 	const struct bitland_profile_entry *entry = NULL;
- 	size_t i;
-@@ -428,7 +460,7 @@ bitland_profile_set_entry(const struct bitland_mifs_quirks *quirks,
- 	for (i = 0; i < quirks->num_profile_entries; i++) {
- 		const struct bitland_profile_entry *e = &quirks->profile_entries[i];
- 
--		if (e->profile != profile || e->no_set)
-+		if (e->profile != profile || e->no_set || e->caps_required & ~caps)
- 			continue;
- 
- 		if (e->battery && on_battery)
-@@ -452,13 +484,14 @@ static int bitland_profile_set(struct bitland_mifs_wmi_data *data,
- 	const struct bitland_profile_entry *entry;
- 	int ret;
- 
--	entry = bitland_profile_set_entry(data->quirks, profile, on_battery);
-+	entry = bitland_profile_set_entry(data->quirks, profile, on_battery, data->caps);
- 	if (!entry)
- 		return -EOPNOTSUPP;
- 
- 	if (!entry->battery &&
- 	    (profile == PLATFORM_PROFILE_PERFORMANCE ||
--	     profile == PLATFORM_PROFILE_BALANCED_PERFORMANCE)) {
-+	     profile == PLATFORM_PROFILE_BALANCED_PERFORMANCE ||
-+	     profile == PLATFORM_PROFILE_MAX_POWER)) {
- 		ret = bitland_pp_check_capability(data);
- 		if (ret)
- 			return ret;
-@@ -510,11 +543,15 @@ static void bitland_ac_notifier_unregister(void *data)
- 	unregister_acpi_notifier(data);
- }
- 
--static bool bitland_has_battery_entries(const struct bitland_mifs_quirks *quirks)
-+static bool bitland_has_battery_entries(const struct bitland_mifs_quirks *quirks,
-+					unsigned long caps)
- {
- 	size_t i;
- 
- 	for (i = 0; i < quirks->num_profile_entries; i++) {
-+		if (quirks->profile_entries[i].caps_required & ~caps)
-+			continue;
-+
- 		if (quirks->profile_entries[i].battery)
- 			return true;
- 	}
-@@ -529,8 +566,13 @@ static int platform_profile_probe(void *drvdata, unsigned long *choices)
- 	size_t i;
- 
- 	for (i = 0; i < quirks->num_profile_entries; i++) {
--		if (!quirks->profile_entries[i].no_set)
--			set_bit(quirks->profile_entries[i].profile, choices);
-+		const struct bitland_profile_entry *e = &quirks->profile_entries[i];
-+
-+		if (e->caps_required & ~data->caps)
-+			continue;
-+
-+		if (!e->no_set)
-+			set_bit(e->profile, choices);
- 	}
- 
- 	return 0;
-@@ -995,13 +1037,16 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
- 		return input_register_device(drv_data->input_dev);
- 	}
- 
-+	if (drv_data->quirks->get_caps)
-+		drv_data->caps = drv_data->quirks->get_caps();
-+
- 	/* Register platform profile */
- 	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
- 							  &laptop_profile_ops);
- 	if (IS_ERR(drv_data->pp_dev))
- 		return PTR_ERR(drv_data->pp_dev);
- 
--	if (bitland_has_battery_entries(drv_data->quirks)) {
-+	if (bitland_has_battery_entries(drv_data->quirks, drv_data->caps)) {
- 		drv_data->ac_notifier.notifier_call = bitland_ac_notify;
- 		ret = register_acpi_notifier(&drv_data->ac_notifier);
- 		if (ret)
+ 			dev_warn(&priv->platform_device->dev, "Unknown keyboard type: %d\n", ret);
 
 base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
 -- 
