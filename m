@@ -1,99 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798545567;
-	b=eYfOovyR3C2Sh0GpqcZ2ALHcdHwtLcz48BTSQZy+Eftvh3iG86X+SH9wFGbYoFlFW3ND
-	 wzBQ//y8mwhV+tnNSPOGsYEEm2+tcAY6RVRbsSyAe3wu6cN6VBqzX0OIzCIu8Cqo0gSjL
-	 1PsAaQ/pmzofjx+H1iQ1aLLPQi/ihkHfuOg3zCeJ7+96nirRN9yCoTjdsIZ0qHga9E5A+
-	 GXlrf8GWPKijFyPIsfkuGGYTAlsIu4dQ9xBktHMMSbctgK8Y+AgF1ADOHCkaU8PzmEVU0
-	 O30mSboyhRGqABuOc36AVwvz4cWOEgVAtl9nednhbet4EBqT6SPPtYqZ+Ly4NWPGNnQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798545567;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=T9RNyo5Esvi30tKSGOmezMPbuVuMH3ak/JWLaKZFx/I=;
-	b=tNXguCVAAOtry/pEEe8Z/xMTNieGm55Yq9jMvQCJNTQQT/ELSAJxdd8R1QwWNe5Fx/Lt
-	 Wll9g6vcH01HBTpLUqdpGF1dtgVs/jCkPUn45/RFSJ8Ls4YWZkHLcYUkVShmacwsbiCdL
-	 akoq+VrmnrE5fzBDjfCjZu4fAV6XiKhO/hrQkxmy+IsBmCMfco8E2y0100OQZCV0DV3A0
-	 w+2m6cDGAiK73eCbron4ulSC/Nzmo51eceTPYvX+toNoaDyFNAweLt3qI+c9OFEy1EHhx
-	 aj3DpNgiWbBezmY2k10Rs0YIe78zuOvL+7InxBmWSaIRrYueTmatEMFm7NKDgMUOvAg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="EDnhic/l";
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798548409;
+	b=KvqfMonqM5JowY7LRcMfSuGF09r4r1pFYNIyR10v+pucYtDIGpPF2R8dq826jYgLADK4
+	 tyai6lb1GcXjd8+lg0xgt9y5+I8o23MuGe4IU0X7aVrHxasx056K6FiH02Ratv5PkvhM5
+	 l4jAxc2vIBv/6TyR9id0QrWts2B7KjkUw+BSBL+uvdvsMg6gqVgbop8dbt6BnZPoWHVOW
+	 JWB+do5FjxNjOa3+pAUPcQ+VGBO4pgi1x9XV3vROdHWcSWscIMxcHeOG0lBUQ3w4pFBW/
+	 UxhBscqaRGkKusXSLENVoLD7NlIDOKX12Vg7ROjT2pYRpWlN/8fSII2DOaDjD/4qzBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548409;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
+	bh=L5MMZHDnUwSMZ1Mfq9uZSY7H+tzPy09mA5alpKopVHA=;
+	b=r4gj/qfKy8V78BSxc+T/zoaFzQE9Xtz0j05rc7HbjVrPdn0xePjGSmqIlMLNu+U636lc
+	 Uy2EAUriB0LS+lOWac5ZJnVwG2fmk1XEZfS5nbAlY1bYBH7kiKJfFpScuMgc4cheH67Tp
+	 anfcItCj223INdXLjtJLo2OeLIwrhWO7FY9Deb4jhEeMpo5uLiaVIaUSuY0o+CiU0ksN+
+	 LwEkTqzd6Lfbtfc2m15es2morQ31S1gmj1RhsuIFvsevvE34kZw1OkORY+VYA/WR/hKZA
+	 Pf5PRb3+STQ5Vfh3I7+0DVuMfCDkPiTcqv6Lo4LOxq7MICngR8b6AHZDS0NaylDlJMg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=IIhnYrg3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49BA6606A685
-	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 11:59:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49BA6606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6A78606A31F;
+	Tue, 29 Dec 2026 12:46:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6A78606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EDnhic/l
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f16b07fb09so1193211f8f.3
-        for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 03:59:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798545566; x=1799150366; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T9RNyo5Esvi30tKSGOmezMPbuVuMH3ak/JWLaKZFx/I=;
-        b=EDnhic/lqsFvXtrKzqcBoifnQVofEteAIsBi/FeDt+3ZCJ9RgvwexARonj4S4Wx5EW
-         umCzEsvNDHGw7+kyrxWUnRXGdlJ2F4sRXCpkqv8arLfgEuY83G0iKxYIZH/khHgm8xAc
-         T831zV496vIdZ/Xx2Mackp/BsCP5bPozVPue4NQgsO6dVRi/ARpFeeJrTfsv6/Eh518Y
-         ApjOo7WFBhIOLwFc6wj9CykJLv8rFIqIN/dSN/5/uN6UkM6qrOOSGEoMA35I+GPiOI60
-         b7swP3LCApjf5fveDUChVlDebunyCi60DPhtRIRPKWl0tTOJhZu6HNr43wGhTH9ps1dZ
-         5uZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798545566; x=1799150366;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T9RNyo5Esvi30tKSGOmezMPbuVuMH3ak/JWLaKZFx/I=;
-        b=fTbegFiwLmVAnx1i446jlKz0i0XvH0AShMfSpSb5+ZFiLDYTHWe7io6LuwMNJzUYqX
-         Jqp2+plz5Y7LfORZK+soOkezkmPJWSlq4DL+jMgBrjz749IoFCFi3FfyKlBmPFoLHMhq
-         jafUA13ZRbKJPuN4GEVLqVzEFrgy6xkiWTuiBzai21LjjZdml/FciLzDQZ/SDJsLeCz1
-         ReQsvdBKnz7ZZBNJDq222DsXE2o2yR8T6VNRzINtjWMZlpnENpyaDD4H+FtvWklp1iFY
-         LxCB6yBKfrHv/EjneNPD1DHmPQb12RsLRjXZlTszz93hw7pllshSGSGZVEfVLL8JMGI/
-         0qdg==
-X-Gm-Message-State: AB4q+uH79Ob7BgimqLsRRZpTK+Zwc0UfCVC6rFheEC/SABoeU3OxF0dm
-	KwYfbOOgKfofLwO98n+8sDYBn7Jx4eEDvsuV3CasRMZk82QF6nxZB9tb2jEsew==
-X-Gm-Gg: AZFdTZdbzjqTmx0EOyLELWOKJuKlsrLvMVZf7+ji8pKcXW1X+qJx2HUY35ocWVkO0G7
-	ng7PAUbrlKgb06jx6SRm3rgmm5BbgU7r4e5dtpwhGaJa0ACmEf6+RdYwMyxvhl8AEjdnVOmr7Tb
-	mwrAZAmDiTQ6Q4IIeyDT5EA54qiDedBrqMOKmRPH67hSsbtWB/cJFPNKtsf7wx+LECU1n8Ep26x
-	LsCSrfcgev22mGohBAydWd11tgg02+hMV5WcXs7A8MHPlCQ1m9PlaIgzn1s8tLCDhmeIkKN3yHJ
-	n3/lqIkJf1Ye7EXdgv9u947miv2AJDDRDdIM9dZtNIDGbQKUv4WxovRZGxgD8GWr1Jls+dcNmbQ
-	pKB/mQbVgEz8xTNxkpPfr4DfyVEUqHvWxwi8fe04rvI8xxvfA2RQLF9zPa80s2eZTiGQUs33cfL
-	ak+U8WNNIxZIgiRNWF/Ou1xv/BroVfoVScuYfHxNz79Sx1pEkIiS9NGF8Z3jOsOHzWB+r/c+3oZ
-	g0hi7JYSIwDs0sSAMXeXke4CUhlRQeYqnY1dlfA33TztsCkqdSL4XTLn6AWCpci6RsuluCnFU36
-	s05d1yFpGPC8/7xBzYsKfw7TdC713Z5GjjKtCfxL3tWKz8JjANYx0awROimqbZNXKLDTgO0rwg+
-	cT/0EfnqiVH0UD1qPvB0SgKasfEEw1ysrBN8=
-X-Received: by 2002:a05:6000:186f:b0:4f1:5b9e:9270 with SMTP id ffacd0b85a97d-4f15b9e9a49mr20496247f8f.13.1798545565662;
-        Tue, 29 Dec 2026 03:59:25 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8010:c32a:b9be:3c1b:5ce4:5220])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm63870006f8f.23.2026.12.29.03.59.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:59:25 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	i@rong.moe,
-	dmitry.torokhov@gmail.com,
-	jekhor@gmail.com,
-	rafael@kernel.org,
-	lenb@kernel.org,
-	linux-acpi@vger.kernel.org
-Subject: [PATCH v8 2/2] platform/x86: x86-android-tablets: Add Yoga Book haptics
-Date: Tue, 29 Dec 2026 12:58:16 +0100
-Message-ID: <20261229115813.791807-6-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229115813.791807-4-mauriziocasciano7@gmail.com>
-References: <20261229115813.791807-4-mauriziocasciano7@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=IIhnYrg3
+ARC-Seal: i=1; a=rsa-sha256; t=1798548392; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=WQYVYew6651ufjOkw5Fj5R7uAbPElxiLOSwr8GQ5CNuwgwyCkQE4GVnWFrMYI+Ke6khKxjm75Uu8jadBOxpbGLFbkc3dy3WhZr6+PFRXhzYiyY9o1b2ttZhMkLSb9Uc/0HSylDm+N87Z8GRhvrepzFyYqqUU4bTrPojcKztzubU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798548392; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=L5MMZHDnUwSMZ1Mfq9uZSY7H+tzPy09mA5alpKopVHA=; 
+	b=Jo4I8Mfh9AqImMb6NYfpqgQNeq98e3gXgBBtcsBrRL1bPXsdsXHR43QYi4oFQamVicB1pWn9Se5IC47BKE49nGibnyHi2sV69+2n7Oagc2xsoN15fUGA9gHD3cUnLMiK+e3d/KYfBfdYRfqGqFFv+rz4JVez01hkMF1ODPfT4o4=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=IIhnYrg3jKaMLfc8Z4cqMt+tuDkUXox+8dwrqElfrwflzyoJZO8aWc0T8jmavAg8bQoZFPFgo2J8fFSm3FCNFTPk+UwGAjCvGnRSWs5l8qNiAsAFOvAwzmRDgNXdIzMWg/7su8NDo6gsFntwjh1iah1fUqoC2DN8BHs/nXBKgj+gceR9shVeGdIR0UAqzQCOt/wUJCw/KiSeGGw5d1MVRQBydVAO+ESDdgysuL9V4aRzRKbeU4QtwyAoTtsC+quybFsFfwjLL91Y7jYOAP6c6b81QJU6DS7osa5PcUtnbpDdUoGLvRgtbQpvqVXE/657G4omTTbCoqs+zR3QN49oGQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=L5MMZHDnUwSMZ1Mfq9uZSY7H+tzPy09mA5alpKopVHA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798548390125868.0619710516727;
+	Tue, 29 Dec 2026 04:46:30 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -103,131 +56,78 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] platform/x86: lenovo-wmi-capdata: fix objtool
+ fall-through in lwmi_cd_stub()
+From: Rong Zhang <i@rong.moe>
+To: Slark Xiao <slark_xiao@163.com>
+Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com, i@rong.moe, 
+ hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Claude Code <noreply@anthropic.com>
+In-Reply-To: <20261229102522.15160-1-slark_xiao@163.com>
+References: <20261229102522.15160-1-slark_xiao@163.com>
+Date: Tue, 29 Dec 2026 20:46:23 +0800
+Message-Id: <179854838319.638923.15778182688425929939.b4-review@b4>
+X-Mailer: b4 0.17-dev-106ec
+X-ZohoMailClient: External
 
-Describe the two DRV2604L controllers under the Halo keyboard as
-I2C clients with their enable GPIOs, LRA calibration mode and rated
-voltage. This supplies the missing properties before drv260x probes.
+Hi Slark,
 
-Match the X91F and X91L product names exactly as in the ACPI quirk.
-A substring match can also select a machine where ACPI still owns
-the addresses, making client registration fail and rolling back
-the fuel gauge.
+Thanks for working on this.
 
-Yauhen Kharuzhy previously described the actuator wiring and client
-names for the Yoga Book. Use the 1800 mV setting tested on the X91L
-and leave the overdrive clamp at the driver default.
+On Tue, 29 Dec 2026 18:25:22 +0800, Slark Xiao wrote:
+> In my local environment, Ubuntu 24.04.4, GCC 13.3.0, I got a build
+> error with default configuration by command "make menuconfig":
+> 
+> ......
+> drivers/platform/x86/lenovo/lenovo-wmi-capdata.0: error: objtool:
+>   lwmi_cd_stub() falls through to next function __lwmi_cd_cache()
+> ......
 
-Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Link: https://lore.kernel.org/r/20260611-x86-tablets-yogabook-v3-1-de407672e4df@gmail.com/
-Link: https://lore.kernel.org/r/b92b6bf7-a4ad-4c72-82ba-d96a84f2b38a@kernel.org/
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
----
-This change belongs to the two-patch X91 actuator series.
+Weird formatting. Ellipses are needless in the context.
 
-I asked OpenAI Codex to simplify the board changes following review,
-verify firmware assumptions and test in KVM and on an X91L. It
-helped write the code, tests and descriptions and analyze traces.
+Remove the ellipses and indent the block like you did in the later
+paragraph.
 
- .../platform/x86/x86-android-tablets/dmi.c    | 12 ++++--
- .../platform/x86/x86-android-tablets/lenovo.c | 43 +++++++++++++++++++
- 2 files changed, 52 insertions(+), 3 deletions(-)
+> 
+> lwmi_cd_stub() terminates its LENOVO_CAPABILITY_DATA_01 branch with a
+> default: unreachable(). That path is not provably dead to the compiler:
+> priv->info->type is a runtime value and the function accepts any
+> capdata type. On GCC, unreachable() only emits an empty asm volatile,
+> since CONFIG_UBSAN_UNREACHABLE is disabled when objtool is enabled, so
+> no terminal instruction is generated and control falls through into the
+> next function:
+> 
+>   lwmi_cd_stub() falls through to next function __lwmi_cd_cache()
+> 
+> The build then fails with CONFIG_OBJTOOL.
+> 
+> Replace unreachable() with WARN_ON_ONCE() and propagate @err as before,
 
-diff --git a/drivers/platform/x86/x86-android-tablets/dmi.c b/drivers/platform/x86/x86-android-tablets/dmi.c
-index 2ab53030e5a40..d4c241937f34c 100644
---- a/drivers/platform/x86/x86-android-tablets/dmi.c
-+++ b/drivers/platform/x86/x86-android-tablets/dmi.c
-@@ -106,10 +106,16 @@ const struct dmi_system_id x86_android_tablet_ids[] __initconst = {
- 		.driver_data = (void *)&lenovo_yogabook_x90_info,
- 	},
- 	{
--		/* Lenovo Yoga Book X91F / X91L */
-+		/* Lenovo Yoga Book X91F */
- 		.matches = {
--			/* Inexact match to match F + L versions */
--			DMI_MATCH(DMI_PRODUCT_NAME, "Lenovo YB1-X91"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Lenovo YB1-X91F"),
-+		},
-+		.driver_data = (void *)&lenovo_yogabook_x91_info,
-+	},
-+	{
-+		/* Lenovo Yoga Book X91L */
-+		.matches = {
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Lenovo YB1-X91L"),
- 		},
- 		.driver_data = (void *)&lenovo_yogabook_x91_info,
- 	},
-diff --git a/drivers/platform/x86/x86-android-tablets/lenovo.c b/drivers/platform/x86/x86-android-tablets/lenovo.c
-index e45188094f030..ec33c4cc4e6b1 100644
---- a/drivers/platform/x86/x86-android-tablets/lenovo.c
-+++ b/drivers/platform/x86/x86-android-tablets/lenovo.c
-@@ -26,6 +26,8 @@
- #include <linux/rmi.h>
- #include <linux/spi/spi.h>
- 
-+#include <dt-bindings/input/ti-drv260x.h>
-+
- #include "shared-psy-info.h"
- #include "x86-android-tablets.h"
- 
-@@ -107,6 +109,30 @@ static const struct software_node lenovo_yb1_x90_hideep_ts_node = {
- 	.properties = lenovo_yb1_x90_hideep_ts_props,
- };
- 
-+static const struct property_entry lenovo_yb1_right_vibrator_props[] = {
-+	PROPERTY_ENTRY_U32("mode", DRV260X_LRA_MODE),
-+	PROPERTY_ENTRY_U32("library-sel", DRV260X_LIB_EMPTY),
-+	PROPERTY_ENTRY_U32("vib-rated-mv", 1800),
-+	PROPERTY_ENTRY_GPIO("enable-gpios", &cherryview_gpiochip_nodes[0], 79, GPIO_ACTIVE_HIGH),
-+	{ }
-+};
-+
-+static const struct software_node lenovo_yb1_right_vibrator_node = {
-+	.properties = lenovo_yb1_right_vibrator_props,
-+};
-+
-+static const struct property_entry lenovo_yb1_left_vibrator_props[] = {
-+	PROPERTY_ENTRY_U32("mode", DRV260X_LRA_MODE),
-+	PROPERTY_ENTRY_U32("library-sel", DRV260X_LIB_EMPTY),
-+	PROPERTY_ENTRY_U32("vib-rated-mv", 1800),
-+	PROPERTY_ENTRY_GPIO("enable-gpios", &cherryview_gpiochip_nodes[1], 47, GPIO_ACTIVE_HIGH),
-+	{ }
-+};
-+
-+static const struct software_node lenovo_yb1_left_vibrator_node = {
-+	.properties = lenovo_yb1_left_vibrator_props,
-+};
-+
- static const struct x86_i2c_client_info lenovo_yb1_x90_i2c_clients[] __initconst = {
- 	{
- 		/* BQ27542 fuel-gauge */
-@@ -273,12 +299,29 @@ static const struct x86_i2c_client_info lenovo_yogabook_x91_i2c_clients[] __init
- 			.swnode = &fg_bq25890_supply_node,
- 		},
- 		.adapter_path = "\\_SB_.PCI0.I2C1",
-+	}, {
-+		.board_info = {
-+			.type = "drv2604l",
-+			.addr = 0x5a,
-+			.dev_name = "drv2604l.0",
-+			.swnode = &lenovo_yb1_right_vibrator_node,
-+		},
-+		.adapter_path = "\\_SB_.PCI0.I2C1",
-+	}, {
-+		.board_info = {
-+			.type = "drv2604l",
-+			.addr = 0x5a,
-+			.dev_name = "drv2604l.1",
-+			.swnode = &lenovo_yb1_left_vibrator_node,
-+		},
-+		.adapter_path = "\\_SB_.PCI0.I2C4",
- 	},
- };
- 
- const struct x86_dev_info lenovo_yogabook_x91_info __initconst = {
- 	.i2c_client_info = lenovo_yogabook_x91_i2c_clients,
- 	.i2c_client_count = ARRAY_SIZE(lenovo_yogabook_x91_i2c_clients),
-+	.gpiochip_type = X86_GPIOCHIP_CHERRYVIEW,
- };
- 
- /* Lenovo Yoga Tablet 2 1050F/L's Android factory image has everything hardcoded */
+Is it meaningful to use the _ONCE variant? Usually it's needless to use
+it unless the function is proven hot.
+
+> keeping the stubbing path non-fatal. If a runtime cache refresh is ever
+> added for another capdata type, this degrades to a warning and the
+> original error instead of executing undefined control flow.
+> 
+> Fixes: 952f7fcb161a ("platform/x86: lenovo-wmi-capdata: Register component even on WMI error")
+> Signed-off-by: Slark Xiao <slark_xiao@163.com>
+> Assisted-by: Claude Code <noreply@anthropic.com>
+
+Could you (or your agent) read the documentation carefully? In the past,
+when we still required it, its format was not like this. Now we don't
+require it anymore. Did you ever run scripts/checkpatch.pl?
+
+Please drop it.
+
+With them fixed:
+
+Reviewed-by: Rong Zhang <i@rong.moe>
+
+-- 
+Thanks,
+Rong
+
