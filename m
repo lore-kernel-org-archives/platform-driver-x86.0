@@ -1,52 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798568996;
-	b=KCw6Z2gpwbYbfj9gCQ25kPNdoDmKhp78aRKWhPGnxMd5vMvjqDUHqyfEp922+QfwVJNw
-	 U6Q1JPNdDa7l9AevY+aClMdwkR2TfRWcP6bdonoRmzzpYNzWX8c4TuUSvsELYg5xLJ5Dl
-	 xnhIaCXHt6koxb6tZb5CQvH7kEVkrr/tITuMgnn5rMbjjufam2TTVYg1K28lhLyrf40Ni
-	 uHZ75aoeas6NQT8lTy+p6IYhTCDwwNF8yi5ib+rArMqc3adCYqk5R03dIxIAXvZeiywWH
-	 Dpzs0oOtYM7YNPlljGm31fYMbprBdPJycGg4R0GqBbX36hoaKD8/55LaDyCOO4lltAw==
+	t=1798570583;
+	b=SLreEZ+QydHQD6IcJ/GujfnlNJ+w9iYZN8ySCbD4V+X4IpOxYCcyuO/kdGE2y7VPCCrb
+	 sEgzaZcQARt2P43C0X+MSO9W8sUx3qnlCIvIeWFr5XEuGNw2p3N2EfHX99SsnoeUTbUsR
+	 /Sv+P1caI6jhMGHFPUAe1f0Hw2mK6dY4/MLS4WPuC/N5IKa0P+CyuaaYJDtngC3d9oTmA
+	 S0TOOfpLCHpGdQtQxwyTm0J7yMNz80YTer4jQjJFzF3loujlddQlJxePgi9NuEM2KTwQl
+	 Ba9Iyc0jXRieOLj2RqMF08S+GVQxayik2oDA543q+8eKoiybkL3Bss9qwtCdQLpJqgw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798568996;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
-	bh=Agc+wrXKsrrF+cHt65IQNV9D4YpC1DoPoWFnmVBiHkA=;
-	b=Gy4cKp/7OSkA7FJF9k8Nss7QHIBSMIPiUnFcYSplhOdHQNRXqjKd9DLWRhRQmEGGELM1
-	 u3955wTb5rGHmTRIjjIj6sbqOj2/QlCBxNr33QeANt2gDpuw/JHpcKARbExvkQksmICwX
-	 8AJHJYxiQBckg7mr7+ccJWMzpsKh9Q7k50shTklYmOWZNHkbCGOvXB+ynaPnxg/jpRyCf
-	 dgx1O20MzGfsN0xClm8Yi92cmWXawL//Bsddwcz1oQ2FLWXvcdR3SH1NgtzImfxkP0Tvo
-	 ToHnh938DOAiW6/0JhXN+S6A7IVIhZ7dUVJx6puchuP1HWmzbQPxCnw+75uodiw2d+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798570583;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=9/yHC1pXJ21pAzi5p0a0VTOIuci1dU7XoH2gDCJ+QTM=;
+	b=ZBAFVXDC2msqMwvg3IDRlCIs1CWVmz0Ew2xAiwGV6BtRN8GUjfXjx31mI5IrR4n3TEOK
+	 2nTeeF85g/Y2svG1Sn4JFZfz/2amU7RO+i3bPVo4AFaUoT6QaIbCqz3autFY4RIGty+T4
+	 osr6PtOtz1qrDT9x5r0SnggRMM3cABw3dDy5v6iGViF9rNIc2zwtLlilkD+/HzOyxdvRs
+	 dVIrnQuB15VR+NoKl6RbDfIOWiGct3Rl/4tONgJE0mwDnkfOAkqtxpWAUh/WZJh00Jw53
+	 J91HbfNMl2GWrowTgREsoYvgJwjAPjaMUMgK1/yPMNYO/7W5J9Ch3eRI5OoWJF1D0jA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VVGk8DYZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PXJ6N9v0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.10
+Received: from sender5-op-o10.zoho.com (sender5-op-o10.zoho.com [165.173.182.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3225C606A31F;
-	Tue, 29 Dec 2026 18:29:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3225C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B160D606A31F;
+	Tue, 29 Dec 2026 18:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B160D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VVGk8DYZ
-ARC-Seal: i=1; a=rsa-sha256; t=1798568980; cv=none; 
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PXJ6N9v0
+ARC-Seal: i=1; a=rsa-sha256; t=1798570559; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=LhLkIQtPE+vTmxi7I02hFE4BO1g+8URjlq3d+PS/jT4hO8Ishb3BwiB+9g3zCuN7ADJM6RswSOCw+nXL8qG3Lw5GLViS2bht2yAMhABIOdgi7aFXUk0GwR9w8hstkaDKWDPlER7uLOATu3VvfPPy2Ksb5ItF7TwskHUEG8m+tSY=
+	b=kG+q/UZB05pZv1ZMyAHJhHXBBCYYo+OvhpAknLP+8gmW91O+dUmKlIggnxb2e2QVg8hDPky11ui6pTgJ13DWh72DuqXnplgXcizI3pnvN7mu5pQL9J2NM6DYU3gNK3bAY1k5b6K9YL/1KpSQJ6XmrYFZEy4LJpEjRpEA/kj+Mig=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798568980; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Agc+wrXKsrrF+cHt65IQNV9D4YpC1DoPoWFnmVBiHkA=; 
-	b=JV/SQNKNdt+7WLAl+HEU7IRupGc8Jtp+qPa9+jx4zuOyO6cBhPIKo1E+nRR7mfmMIIfuHHMwB7wk4suE7nAN19JX7+icT1XJcFPFGUruBU49qoMuIvbIS45XNsJKNpkirevFK1z685e8o2gygGnmALDnB2Wv1TZkTex6h26yZ3w=
+	t=1798570559; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=9/yHC1pXJ21pAzi5p0a0VTOIuci1dU7XoH2gDCJ+QTM=; 
+	b=MIFXgyXZu0w8nr0b4dDB8cRMrulux9/DB+iR6rsQRHSjeTPgSbSG1lzkca7NQv2Ih0pmOaCMvKVgy/w3fN0TWSdlc9UhzbstwRw8VesovWNfO22Me6ktWxCuW1/U8wQX2H3YXHYN1/zU/CuxLl/jIZNmFsi3usIN37tBybvu45Y=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=VVGk8DYZ7v6oXg5P8PdZ5m2ATV5dTbbPPBNtFZB6dZfPIArG6B0Y65SDP2gP93WxcpLXDWDRsFY4DlbmDzl6NQXqabX5D5lIpnyS/R55boUpLVNEuSEaFk5oNCTLaXOe+IPlkrpWQpK3fuRk8X74gE6WL5NfGuQBdV8HDu1T0Er+I6EYwG/w7Ev/FVYWAuT40rhUVulFuJ063ZcZM2I5vIZK3T9ELlzHw6ccYwOU54sTYC6AcuPcw6ES8AH1gN6LGiiy36/8o8gD+GLBlqE8S3ioM8BfX+KOE/5yEJ+U3Y8HVtLq28cvNPXzsZYX3peS2T5Rb+21ubokFwCQYkvFZg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=Agc+wrXKsrrF+cHt65IQNV9D4YpC1DoPoWFnmVBiHkA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179856897724081.84829957838099;
-	Tue, 29 Dec 2026 10:29:37 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=PXJ6N9v0S87Td1cBxsnCRWtjNaqZ+bLeDXvHd/M/UAKqfuLwNofp0mlL6M306ez/PWuj2w6bzTjtMgnsBQjlcWD292cChnQsHiO4c3Fwe/rUson0WuZzoy1vb5Tvbksd23Ypo7SgJHSeheiFwKxIoIWYGUmcYyUtwU9HWfcmVxJuoJVLDZGE/rFWEGQ8GqnqDgFk6SDuVgH7mjNogbxpPAf5BIki9JZRvzrB0ZYsvHcbAhnhzLSpmY9njbvdDLRSzdt94Rb2H0acNleEESeosymwp0RGjmXtnySWnQNVWF1KEc+iz5dB+NlPATnvTK0h+HywdSMlt9gzpYI3tlSjWA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=9/yHC1pXJ21pAzi5p0a0VTOIuci1dU7XoH2gDCJ+QTM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179857055763849.75980350107113;
+	Tue, 29 Dec 2026 10:55:57 -0800 (PST)
+Message-ID: <82c5aba7e9013aa66f2fee3bf8be34bcc68405ad.camel@rong.moe>
+Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan
+ curve support
+From: Rong Zhang <i@rong.moe>
+To: Punnay Sharma <punnaysharma805@gmail.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark"	
+ <derekjohn.clark@gmail.com>, Vladyslav Karpenko
+ <karpenkovladyslav227@gmail.com>,  Hans de Goede <hansg@kernel.org>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	platform-driver-x86@vger.kernel.org, Jia Ston <ston.jia@outlook.com>,
+ Aditya Dash <mradityadash@gmail.com>, Guenter Roeck <linux@roeck-us.net>, 
+	linux-hwmon@vger.kernel.org
+In-Reply-To: <20261227202939.20557-1-punnaysharma805@gmail.com>
+References: <83eea112546b652876fd338b3c7a45b6a7a12202.camel@rong.moe>
+	 <20261227202939.20557-1-punnaysharma805@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 30 Dec 2026 02:50:52 +0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -56,159 +74,121 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v3] platform/x86: ideapad-laptop: Fix DYTC profile
- use-after-free
-From: Rong Zhang <i@rong.moe>
-To: Luo Qiu <luoqiu@kylinsec.com.cn>
-Cc: =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Ike Panhc <ikepanhc@gmail.com>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <F06BA9926C942537+20261228023508.182979-1-luoqiu@kylinsec.com.cn>
-References: <F06BA9926C942537+20261228023508.182979-1-luoqiu@kylinsec.com.cn>
-Date: Wed, 30 Dec 2026 02:29:31 +0800
-Message-Id: <179856897108.738135.6184790180406564112.b4-review@b4>
-X-Mailer: b4 0.17-dev-106ec
+User-Agent: Evolution 3.62.2-1 
 X-ZohoMailClient: External
 
-Hi Luo,
+Hi Punnay,
 
-Thanks for working on this.
+On Mon, 2026-12-28 at 01:59 +0530, Punnay Sharma wrote:
+> Hi Rong,
+>=20
+> On Thu, 2026-12-24 at 21:21 +0800, Rong Zhang wrote:
+> > Did you mean the read-only driver will not expose pwmX_auto_pointY_temp
+> > for the time being?
+>=20
+> I only meant pwmX_auto_channels_temp. Also, I am skeptical about
+> read-only pwmX_auto_pointY_pwm without the temperatures. For now, I
+> prefer returning -EBUSY while the firmware runs another thermal mode,
+> as it doesn't use the stored curve then.
+>=20
+> I have come up with 3 choices which I think are appropriate:
+>=20
+> 1. Only pwmX_auto_pointY_pwm, and the temperatures later.
+> 2. Also pwmX_auto_pointY_temp, with the temperatures of one sensor.
+> 3. Also pwmX_auto_channels_temp, to choose the sensor.
+>=20
+> Based on my research, Legion Toolkit and LenovoLegionLinux both call
+> sensor 4 the CPU and sensor 5 the GPU, but they don't agree on sensor 1.
+> We need to know what sensor 1 is, and if the EC uses all sensors of a
+> fan or only one.
 
-On Mon, 28 Dec 2026 10:35:08 +0800, Luo Qiu wrote:
-> ideapad_dytc_profile_exit() is called from both
-> ideapad_acpi_remove() and the probe failure path. It destroys
-> priv->dytc->mutex and frees priv->dytc, but the platform profile
-> device is registered with devm_platform_profile_register().
-> 
-> Devres cleanup runs after the driver remove callback, so the profile
-> device remains registered after its drvdata has been freed. A concurrent
-> read of its profile sysfs attribute then calls into the driver with the
-> stale pointer:
-> 
->   BUG: KASAN: slab-use-after-free in dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
-> 
->   Call Trace:
->     dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
->     profile_show+0xe4/0x1d0
->     dev_attr_show+0x4a/0x90
->     sysfs_kf_seq_show+0x29e/0x4a0
-> 
->   Allocated by task 411:
->     ideapad_acpi_add+0xd1f/0x2420 [ideapad_laptop]
-> 
->   Freed by task 7150:
->     kfree+0x1c7/0x500
->     ideapad_acpi_remove+0x148/0x3d0 [ideapad_laptop]
->     device_release_driver_internal+0x35c/0x560
->     unbind_store+0xde/0x100
-> 
-> Subsequent reads through the stale drvdata also observe corrupted
-> values. They trigger WARN_ON(val >= PLATFORM_PROFILE_LAST) in
-> get_class_profile() and fail with -EINVAL.
-> 
-> Keep the DYTC allocation and mutex lifetime under devres with
-> devm_kzalloc_obj() and devm_mutex_init(). Register the platform profile
-> last so reverse-order devres cleanup unregisters it before destroying the
-> mutex and freeing dytc.
-> 
-> The caller continues probing when DYTC setup fails. Wrap the optional
-> setup in a devres group and release the group on error so partially
-> initialized resources are cleaned up without a custom devres callback.
-> 
-> Fixes: 0d882fae334b ("platform/x86: ideapad-laptop: Use devm_platform_profile_register()")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-> Link: https://lore.kernel.org/4130b5c2-34e8-8a3f-562a-a39f64a314b7@linux.intel.com
-> Signed-off-by: Luo Qiu <luoqiu@kylinsec.com.cn>
-> ---
-> Changes in v3:
-> - Use devm_kzalloc_obj() and devm_mutex_init() and remove the custom
->   devres release callback.
-> - Wrap the optional DYTC setup in a devres group, release the group on
->   failure, and remove it on success because ideapad_acpi_add() logs the
->   error and continues probing.
+For the time being (i.e., before write support lands), I am OK with
+option 2. If we take this approach, I slightly prefer to sensor 4.
 
-I am not in favor of the extra gotos.
+>=20
+> Mark, Derek, could you clarify this? Is there any documentation?
 
-Could you try (on top of your patch, untested, feel free to add my
-Co-developed-by and Signed-off-by):
+Alternatively, we can choose option 3 so that the answer to this doesn't
+block anything.
 
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index 9c1bcb1b4405..510bc1186619 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -1203,11 +1203,13 @@ static const struct platform_profile_ops dytc_profile_ops = {
- 	.profile_set = dytc_profile_set,
- };
- 
-+DEFINE_FREE(ideapad_release_dr_group, struct ideapad_private *,
-+	    if (_T) devres_release_group(&_T->platform_device->dev, _T));
-+
- static int ideapad_dytc_profile_init(struct ideapad_private *priv)
- {
- 	struct device *dev = &priv->platform_device->dev;
- 	struct ideapad_dytc_priv *dytc;
--	void *devres_group;
- 	int err, dytc_version;
- 	unsigned long output;
- 
-@@ -1239,41 +1241,35 @@ static int ideapad_dytc_profile_init(struct ideapad_private *priv)
- 		return -ENODEV;
- 	}
- 
--	devres_group = devres_open_group(dev, NULL, GFP_KERNEL);
-+	void *devres_group __free(ideapad_release_dr_group) =
-+		devres_open_group(dev, priv, GFP_KERNEL);
-+
- 	if (!devres_group)
- 		return -ENOMEM;
- 
- 	dytc = devm_kzalloc_obj(dev, *dytc);
--	if (!dytc) {
--		err = -ENOMEM;
--		goto err_release;
--	}
-+	if (!dytc)
-+		return -ENOMEM;
- 
- 	err = devm_mutex_init(dev, &dytc->mutex);
- 	if (err)
--		goto err_release;
-+		return err;
- 
- 	dytc->priv = priv;
- 
- 	/* Create platform_profile structure and register */
- 	dytc->ppdev = devm_platform_profile_register(dev, "ideapad-laptop",
- 						     dytc, &dytc_profile_ops);
--	if (IS_ERR(dytc->ppdev)) {
--		err = PTR_ERR(dytc->ppdev);
--		goto err_release;
--	}
-+	if (IS_ERR(dytc->ppdev))
-+		return PTR_ERR(dytc->ppdev);
- 
--	devres_remove_group(dev, devres_group);
-+	devres_remove_group(dev, no_free_ptr(devres_group));
- 	priv->dytc = dytc;
- 
- 	/* Ensure initial values are correct */
- 	dytc_profile_refresh(priv);
- 
- 	return 0;
--
--err_release:
--	devres_release_group(dev, devres_group);
--	return err;
- }
- 
- /*
+>=20
+> > Adding a new component binding should anyway take up a dedicated commit
+> > :-)
+>=20
+> Done, binding lenovo-wmi-fan is its own patch now ;-)
+>=20
+> > > - 16 of the 32 dumps with Fan Method have no Fan Test Data, but
+> > >   Capability Data 00 says that the speed can be set. [...]
+> > >   So I'd show fanX_min and fanX_max for these fans, but no
+> > >   fanX_target and no pwmX.
+> >=20
+> > Ack.
+>=20
+> I found one more machine during the research where the new range is
+> wrong: the Legion Go (83E1). It has no Fan Test Data, so the driver
+> would take fanX_min and fanX_max from its Fan Table Data. But that
+> table is the same as the one of a LOQ 15APH8 (LYCN50WW), so the
+> Legion Go would show the fan range of a LOQ, 0-5200 RPM.
+>=20
+> I looked at 10 dumps of the Legion Go (all dumps are on my page [1]):
+>=20
+> - On 9 of them, the driver can detect that the Fan Table Data is wrong,
+>   because Fan_Get_Table returns 10, 20, 30, ..., 100 in SensorTable
+>   there. Then it doesn't show fanX_min, fanX_max and the auto points.
+> - On the oldest BIOS (N3CN26WW), the driver can't detect it, because
+>   Fan_Get_Table returns levels there, like on a LOQ. So the driver still
+>   shows 0-5200 RPM. Reading pwmX_auto_pointY_pwm only gives -ENODATA,
+>   because GetThermalMode doesn't return anything on this BIOS.
+>=20
+> Is it OK for you if this one old BIOS shows the wrong range?=C2=A0A fix n=
+ow
+> means one more commit in the series for you guys to review. If it's not
+> OK, I'll add the quirk table from your other mail now. Otherwise I'll
+> add it together with write support.
 
--- 
+I am OK with both options. It's just harmless -ENODATA noise, which
+really doesn't matter.
+
+>=20
+> Two more things about the range:
+>=20
+> - The Legion 5 15AHP10 (RGCN27WW) has two maximums in Fan Test Data,
+>   5400 and 4383 RPM, and the firmware picks one of them. But its Fan
+>   Table Data goes up to 4600 or 5400 RPM. As we take the higher maximum,
+>   a laptop with 4383 RPM will show 4600 or 5400 RPM in fanX_max, and
+>   users can also set that speed. I forgot this case while typing my
+>   last mail.
+
+IMO it's harmless to request a higher RPM.
+
+> - On my LOQ, 0-255 in pwmX means 1900-5400 RPM with your v2, but
+>   0-5400 RPM with my patch, because Fan Table Data starts at 0. So
+>   pwm1 =3D 128 changes from 3600 to 2700 RPM. I think both series should
+>   go into the same release, so that users don't see this change.
+
+Now that my series is unlikely to enter v7.5 anyway, I am OK with
+integrating yours into mine. I'd still suggest you send it on-list first
+(with proper prerequisites metadata), so that we can check the reviews
+from others as well as Sashiko before the final integration.
+
+>=20
+> > Ack. Our driver(s) are just shims between hwmon and WMI. If the WMI
+> > methods do not provide an approach to verify the data's validity, we
+> > simply trust whatever the firmware reports.
+>=20
+> Personally, sometimes I feel like our driver(s) are just a combination
+> of quirk entries xD, but it is fun.
+
+Yeah, that's the situation of any platform-specific code. X86 ACPI/WMI
+platform drivers are the least quirky ones among them.
+
+It turns out we live in a quirky world!
+
 Thanks,
 Rong
 
+>=20
+> [1] https://punnay299.github.io/lenovo-fans/
+>=20
+> Thanks,
+> Punnay
