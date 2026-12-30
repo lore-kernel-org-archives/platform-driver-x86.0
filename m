@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648982;
-	b=X9f2pE7xphNOyZg+Z6t03EYeY+F48XlvsaIxVRzPy+JIzTedVzOr7a0u51bco7ley78l
-	 8vd006naW/AuwQzcck9idfdBtn8AuUnWplTInJzw7aAbKFNdgCLpSUJRHL55A+wDU2AQB
-	 U/GmkGXFxOUDKdXzux9KKfi9I6OuX+jjiltbSt6MeUMnPYExgG3Y5AdBUWSQu+dA355As
-	 5+8H4xcs6t7x92L57UF9HXeZT30rGCHvHBhLSw0LnSEHWxKrKg8ImGZbeuYPJsK/qKeqk
-	 LBjxmQHoN8tW4r64ZubFFYY0wptlUfgQaSoPkYWC/xkSmDZ1bjGiuIIjEpfcIKgE+Jw==
+	t=1798648987;
+	b=GxIa6LfWnekZlnCBlrXMvLMJF5aPrvAWPkipxvBbi2f93afhb0zKupzBhBcAXYgpfEGX
+	 r4tdUVGqcQ0rBz7uzeNOuEJsXRSnVDxmC6P/WYwNM7Vc6+1243IAF5qgU3JMX9EupvSBP
+	 jAgPP0CdXxMZa7oZI9Ud93TZsV6+n2JliXCSEV1l7viuLZoLlIQdLZJJAj3p/pKFtRtZV
+	 1u2wGyl3pEpHRyd0EZje/UqjJOFiNms3mLZx1CP6Bq3eSccap8gGxo7YDdinZQhQyenna
+	 SfTMuS1uhAPDzT+JvjcvZE79CwD9yzUlKO151xg1duS7GAzJ4XIlO6+vNAJyVzRCNqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648987;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
 	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:X-JNJ;
-	bh=CoWnzgo19oeWlCIKc4DmE+PJ/fKf8HRY8SJeGNPX/qk=;
-	b=r7ETleZlgXtewSbd08csIwlvFrGOthiOnGk3B6BdHtel5N/F0y8aY7KIUjOfqsXKF4i8
-	 DR0oonUKq6tF8nZcY7INdVKbdg617+a+CpK4lPn3z5cupY4EWhCo17/FsuEOAqHIZnTkg
-	 a1LVCXSdMswDY/d/8z51N6b/cLjNXmyXFx+H0xl5wOWEf6bwUY27+Qa3IJ1oTX6XXxavd
-	 S0OPhHRLXftk4MVKq2QsrnbkanLnZ665fq3AUwyfpITAbrw+8IyUlErM2YA0Oduv9WIwn
-	 LP26Lhxpm42TeM3WoVgQaQeyQuerA79jvvMn3vCKFjz/418kwWSnhttfD/DdC47RXrw==
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Info:X-JNJ;
+	bh=cxqU4NMAbq4yoH0V7xGcvuLxILLgUPj+JOjeClsAfMo=;
+	b=D/Lg1u0tEGXCpiERzMZBtRanLUs4soskPkvBvbi/d6S8WS3MC6VjzzYwNb97taG3+Ao3
+	 UaJ+nVf48mBEhYoMGM7dBPY7Fr+Gz4mPUx98dIMYbPnvfqBodvaM8mxCmeTfDzUSa49XE
+	 WAja6XQfCD3eCuvu2V/3nKTxnVl/HE21bgtnLcfFwjWXrHwOl71JZ1hopyfEBLm8FWDdj
+	 9TSvRyoxbVRfc57ezoxPLfe7V+yno0LBnmEoUwbB+b+eCpzKBgUKIzG+u60Q+CUauITx8
+	 sdTOOWRcK23ZEgJsgbtyoOmq9Tw/e+p/wIt16m7k+6pDv3a1HGwLd1OifUmgCtr8asw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ciderboi.xyz;
 	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=YndbUrse;
-	arc=none smtp.remote-ip=57.103.88.194
-Received: from outbound.ci.icloud.com (ci-2002g-snip4-3.eps.apple.com [57.103.88.194])
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=acuSwVF6;
+	arc=none smtp.remote-ip=57.103.88.221
+Received: from outbound.ci.icloud.com (ci-2002i-snip4-11.eps.apple.com [57.103.88.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830F5606A68E
-	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 16:43:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 830F5606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E4B606A31F
+	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 16:43:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06E4B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=YndbUrse
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=acuSwVF6
 Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPS id 9202F1800167;
-	Wed, 30 Dec 2026 16:43:00 +0000 (UTC)
-X-ICL-RepId: 01a2c7d5-6435-79b6-9fc8-2683ac4d3387
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798648981; x=1830184981; bh=CoWnzgo19oeWlCIKc4DmE+PJ/fKf8HRY8SJeGNPX/qk=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=YndbUrse6av62o9/SP4LBIz2FuoDQkknSSKI3Oe5rGxoAuEU17h5dOP/VCJwIKFBcpzkn9bKC3tGGDL3InsaYUu0/PQIcfd0LcqaBdCLlWFW3HX1anlTFglCYedXMeOeUNL/wVSWNG8EsJ2hA4C/cgSvZkVzoQLKj566UyILYn8YjxRCsEnA8jAvgexjZ5l11K8ZMuKYkkey2tVDmIqXc64LXYu3mTd7MMfSE++qKjj5t3Sheg9dzQV1BNodvFI93WKkW+7JsojMcZY2JNTYj8dwe+jiqDoLjht3NvvlLYCkyiCBaZjaHy84Zih5jIRw5z/aS5yA5EIo4v3rPJAwAg==
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPS id E139C180046F;
+	Wed, 30 Dec 2026 16:43:03 +0000 (UTC)
+X-ICL-RepId: 01a2c7d5-7104-7e5b-a680-c4a35887c910
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798648986; x=1830184986; bh=cxqU4NMAbq4yoH0V7xGcvuLxILLgUPj+JOjeClsAfMo=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=acuSwVF6CKzMhiyxK0J0jsZD9YlfCv2g/Y7C4UKjephm5VUeFvcgJsGBqfh6Pk/CUDK4ri3zRtmwfSXqiVaKSkWMV4DutMTJ1+urjHAfvr7YtfvM7CfMh4jJTLgw3BfueOxiTR4rWoMFGo5jmEJa6ztmIEq1m2H7/ab4tLNdsB8XiYh42gk3kGdJ7brXQFG3b8sMffGmNxel/XoX3OgbLMvIG2pOf/ENvTC1SqGxjXWPeaxeVnlzuX/OKZlNJUeiC9B2X1HolGm95J5Oo7gb/2kq/YxuM/uBUo3E/uJX5yCBl0gT8piB7b0fys7l5zE//GLTlAzlEyojvRtAxhnP2w==
 mail-alias-created-date: 1729973774170
 Received: from omnibook.tail82b8b.ts.net (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPSA id 9F70F18001E5;
-	Wed, 30 Dec 2026 16:42:57 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPSA id AD62418001B8;
+	Wed, 30 Dec 2026 16:43:00 +0000 (UTC)
 From: Nitya Naman <me@ciderboi.xyz>
 To: Jorge Lopez <jorge.lopez2@hp.com>
 Cc: Muhammad Bilal <meatuni001@gmail.com>,
@@ -52,9 +52,9 @@ Cc: Muhammad Bilal <meatuni001@gmail.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 3/5] platform/x86: hp-bioscfg: Check element types in multi-element string fields
-Date: Wed, 30 Dec 2026 22:12:34 +0530
-Message-ID: <20261230164236.4832-4-me@ciderboi.xyz>
+Subject: [PATCH v7 4/5] platform/x86: hp-bioscfg: Fix integer VALUE string leak
+Date: Wed, 30 Dec 2026 22:12:35 +0530
+Message-ID: <20261230164236.4832-5-me@ciderboi.xyz>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230164236.4832-1-me@ciderboi.xyz>
 References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
@@ -69,120 +69,60 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: xCLV70q6nZaNHFy1EVrYWK49HYQrsArn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfX6aCmkbzeiHIL
- cfZKBoXfmXKMI0dfgEAzDRIcLZFY9LMPrEVdaxL/kBG7WLqfEjYhrbcmfLmjtlFnqGgQeG//WMl
- T2YrsfTjozUvpEYlI20qamksMKcrkCI=
-X-Proofpoint-GUID: xCLV70q6nZaNHFy1EVrYWK49HYQrsArn
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfXxiaJFt6LtfDJ
- WMnlS4GM4PI0A40vvT8Efr5zzDdOYoyYxgZMq0ZjL3ogpFiKl0tQTziaHqff0lDCM3z7Q70noJh
- FDsXgANIKsSxKnpXJA6y/GCbA0m2nQxj9cuD4QmypKKCIFhxX7kCjNMRC48Z0I9hqDfb9PRU703
- c7YLQQ0cxOKWNRN3DWaGdOpaMooqlfySl8NuoGNdcxNrNKabOFvzk1y22dAet6fS41r7CWgNmdt
- e0yFj+6AE04T4/xowAbS6DMBycVyCw+lsOgj1TKHEtFb4xyICLS27hzM9n1dyyb6ZcvcCDkSfNV
- trwonPbjkSTMDdoIXfaBLCV5M3CNQJQpGRkJ3Fo1yQAJlC4S7dTIRCSxxzoPBg=
-X-Authority-Info-Out: v=2.4 cv=R52WitRX c=1 sm=1 tr=0 ts=6b353495
+X-Proofpoint-GUID: KvS8sIU0chS0ofVxkP3Pdmq8EYpZXlIR
+X-Proofpoint-ORIG-GUID: KvS8sIU0chS0ofVxkP3Pdmq8EYpZXlIR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfX4L6iRSKP3/37
+ 0vlVkowv/Zu+FG4TLE7T5SerT/GDIEozRK6lw3o1Szo1efAQtv3+PmY7Eq49GYPPsfCU++saaKb
+ g91Un7dCPZAGYRijQoxyVbRZBDbPFuhIKnz9dgVoJPueg/bR78e0qsYqRWrM5jR9WBNN7Bw5M//
+ IpKVCXz3L9AS+kLIxGWrYszvjBte+0KSxonCeJg87i6bKqYOg5fQcfkGVb/CTmWQpBKrQQz2cES
+ Iu63CsDdOl5mXUgyejYqyim7+TedhIMBUff0S/xwSqfqy8dzTAfVscdexG2fpc2hN/xfv+vVMAu
+ aui8U2bG35FJ9sJBq9VN6IYQkhKXBwtsr7+wLZbgyvaIevjj6LWlctX27KjfjA=
+X-Authority-Info-Out: v=2.4 cv=Pb9qFShd c=1 sm=1 tr=0 ts=6b353498
  cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
  a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=4Xuvw5ty44FKcjjuTMQI:22
- a=QOASFx3vMJ8LQt1gGM8n:22 a=SUtkaYZUAAAA:8 a=N-eupk-E-nDgF2M9nR8A:9
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=EYaFdmsEC1CjpenOt5ir:22
+ a=6laR_-oMeDcjUe7MFTkt:22 a=SUtkaYZUAAAA:8 a=edt6ojxBeeAiXWenwPUA:9
  a=h1_--Z1uHpqHRtDfDhuu:22
-X-JNJ: AAAAAAABXFzCPfjcQEIgdHhTZ9s9ghkq4qao16ErpPxiXb4YnT6frnOM1fG8cYI5vB270e
- mIlg+oFpMVHQX1A2cMIOoH+Ykz77XDBeldutBfzAmEbSmdKednyF94vBDtsjDtf2oL6dKH
- 8+IcQ0tHBDnHxAPzDF+/f28CW51QVAIge+RBLWjcEjqm8jtKnqct8vNcYBSjcKg+AamTzb
- Kgs1qZS1elN3digEb4jgBHfg+JNEe9rD7Gc8TWAe/2DRmRSzYDatnc55Iad+zN8wB4ZuT5
- MGtg7N7CG9+6/eRKAKXhp7Kth9wmX6E2Rl4lGMmpSaHzRNzaKJu2hOkFpb5J0FUXJUhKzc
- Nq935kqHIjhChyQBRA7FpH6+S3Yxu6mIp2fDgCm0Ivqxohn5Ojlk6d4w+CUSiod+STV2qV
- fyCqNx/liVHu/nvVWsC6G+oH4UbCETIKAh4SQHOHa2Ar2qpMFPrw+OBeXY+T9MHWOMhm7S
- UGBTP1hSuoUwGxDAKTZR47CyhZMSYClkzDiIaN/kcYX0dxKFj426QbGBhZ2YXgAcIExekk
- Hr7k1Xwrcd2R492eU3/Rv5+vDch8TkfYjCxQ+ZUoAszwTCtHOjUOkF/e2l3FFrv2OfNHAQ
- ditzgKR+9IuI4CmugVkTTutctZn4OEES6482ag8AdPO5ui1totMdLvl7L4QmPBisP+FBga
- VX7FCp00pW0PiMQDnlGfNN5HpJ54ymyVLy6jC4/aY7RqWZWRAfYReBx9logN/XvGWgjMo1
- yR2v0Hybse3y5Or7G2x5nYy5KVtTB0PgFL9UfeedKf93rHnSpzYaQrYQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfX2FkyTrhNz87s
+ 83AU2HKVaM4Kl1jA13ax+F+TzyD9dkWiXwDOhQnf3BGhjBnlQaNnrwF/BLnafrDahuGqwCdhT46
+ iEZd4GWcVDzFwnX8tNmNUkIxF46d+JE=
+X-JNJ: AAAAAAABr7HVtNJ1F2rMNgyGEaYvGSoQBCLpXVAfSU5ArmZjqPqrLmvcuzGuu2qb0QgR0e
+ Z4KGwba1rBtz0jrcKJE02GlxpgBJyeVZ6ZMI8oBA/9MxrFQ0mTin4N5vNRaPTAEGl+Pyko
+ Qu7GZ/CmpSpDI9ExFLcUNybscgcV1W3DrKUyMnEgHebsalx4urik3m5Jp9+eq52r3M+1ck
+ q+jlmkMjHZGjjYMQDqgOL+jtmzhRZFEEIIKKRvsWlP7yqsdGQ0TshucnzA74GRVfOkwvX+
+ i5aFma051WviOTwE1FFKN8jSlAia6LYnC2yCJ5/YaEzm55dm7OuHtLiCuON2yWBVtiRlPP
+ O+yqYlIorFnz8sf/VJ91KyNFFsIbGIeQ+abhLldyUJllUo6GIGJZ7xIMIX03RDvl59bRwd
+ 3BoKoqkdnRKR2zEsVf7P+8dbvEqHRdNDLFbNXlSlDJgLOhAB9F2d6JroyjUfb4DN0JvOzZ
+ nQSeiT+l9fUKGzSNabQ6IsAqrZcUFT0oCEfpwFbU+k92CsJUUzhGYiaRGK0H4KVcKJ1UQ3
+ oxhvEqFyEwUIMfHa5C4U7lZVltidJ3A8SZCMR+ZQTkZtBJ99P4HhdnratlYK0JYAmM6gsY
+ fpoHvxmQn/kFUI1OJygMwk0884+3pu9tw4ciaURfiGyhuyLu6kwjwIv/Ohiiv/w0c5DBj7
+ FQ0ZpcITXOfPMbsZkuT3E+4Gnmpgzk+JOd6h60oPsxcnL0BVtt+zEfHVpxmmXOBZn7VNLF
+ 7WM2f8lMWVDj8cxDW2Q2/E1yV/L3CTZUZFRszy
 
-The prerequisite, enumeration possible-values and password-encoding
-loops treat every package element as an ACPI string and read
-union acpi_object string fields. A malformed package with a non-string
-entry can make the driver interpret an integer as a string pointer.
+When kstrtoint() rejects the decoded VALUE string in
+hp_populate_integer_elements_from_package(), continue skips the loop's
+cleanup and leaks str_value. Break out of the switch so the shared
+kfree() runs.
 
-Skip non-string elements before reading string fields.
-
-Fixes: a34fc329b189 ("platform/x86: hp-bioscfg: bioscfg")
-Fixes: 6b2770bfd6f9 ("platform/x86: hp-bioscfg: enum-attributes")
-Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
+Fixes: 6f2c06d5a467 ("platform/x86: hp-bioscfg: int-attributes")
 Signed-off-by: Nitya Naman <me@ciderboi.xyz>
 ---
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.c           |  3 +++
- drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c   | 10 ++++++++--
- .../platform/x86/hp/hp-bioscfg/passwdobj-attributes.c  | 10 ++++++++--
- 3 files changed, 19 insertions(+), 4 deletions(-)
+ drivers/platform/x86/hp/hp-bioscfg/int-attributes.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-index b945e14..e71eb05 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-@@ -531,6 +531,9 @@ int hp_get_common_data_from_package(union acpi_object *obj, int obj_count,
- 				return -EINVAL;
- 			}
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
+index 9ce5320..15a940c 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
+@@ -185,7 +185,7 @@ static int hp_populate_integer_elements_from_package(union acpi_object *integer_
+ 		case VALUE:
+ 			ret = kstrtoint(str_value, 10, &int_value);
+ 			if (ret)
+-				continue;
++				break;
  
-+			if (obj[*elem + reqs].type != ACPI_TYPE_STRING)
-+				continue;
-+
- 			if (hp_convert_hexstr_to_str(obj[*elem + reqs].string.pointer,
- 						     obj[*elem + reqs].string.length,
- 						     str_value, &value_len))
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-index 8e0cd2d..fb93bdc 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-@@ -219,14 +219,20 @@ static int hp_populate_enumeration_elements_from_package(union acpi_object *enum
- 
- 			for (pos_values = 0; pos_values < size && pos_values < MAX_VALUES_SIZE;
- 			     pos_values++) {
-+				union acpi_object *value_obj;
-+
- 				if (elem + pos_values >= enum_obj_count) {
- 					pr_err("Error enum-objects package is too small\n");
- 					enum_data->possible_values_size = out_values;
- 					return -EINVAL;
- 				}
- 
--				ret = hp_convert_hexstr_to_str(enum_obj[elem + pos_values].string.pointer,
--							       enum_obj[elem + pos_values].string.length,
-+				value_obj = &enum_obj[elem + pos_values];
-+				if (value_obj->type != ACPI_TYPE_STRING)
-+					continue;
-+
-+				ret = hp_convert_hexstr_to_str(value_obj->string.pointer,
-+							       value_obj->string.length,
- 							       &str_value, &value_len);
- 				if (ret) {
- 					kfree(str_value);
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-index 4875bbc..b6047f0 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-@@ -312,13 +312,19 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
- 		case PSWD_ENCODINGS:
- 			size = min_t(u32, password_data->encodings_size, MAX_ENCODINGS_SIZE);
- 			for (pos_values = 0; pos_values < size; pos_values++) {
-+				union acpi_object *str_obj;
-+
- 				if (elem + pos_values >= password_obj_count) {
- 					pr_err("Error elem-objects package is too small\n");
- 					return -EINVAL;
- 				}
- 
--				ret = hp_convert_hexstr_to_str(password_obj[elem + pos_values].string.pointer,
--							       password_obj[elem + pos_values].string.length,
-+				str_obj = &password_obj[elem + pos_values];
-+				if (str_obj->type != ACPI_TYPE_STRING)
-+					break;
-+
-+				ret = hp_convert_hexstr_to_str(str_obj->string.pointer,
-+							       str_obj->string.length,
- 							       &str_value, &value_len);
- 				if (ret)
- 					break;
+ 			integer_data->current_value = int_value;
+ 			break;
 -- 
 2.56.1
 
