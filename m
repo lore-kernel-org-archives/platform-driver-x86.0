@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653264;
-	b=ZwwsMfrlM31k2jDWj/48YYEsOj/tUGUDG+LHEHJk9Pfmr//KHf+n34vVzqKnootJ2XMp
-	 +6sszrkV2gl4x8V76HB5nqBdt9gdfWe69Ez4KBG25sneU8x9oCWH7d9jfglVRCeYc9wMW
-	 p1c/M9fM9adJ221q7vy+NSHljQv29LAbSF8LHTCLg4Rn6VGsgrJSCndHXDSEL8689Nfkn
-	 +7Ni4tUIoInQ8DfUuvXY0wT6EH1yW+4S3h2nwFlCl+KDHS4ZSRq8eRNqFuyaEiZSABDXD
-	 ubnDENvCM1Ib3IPl45Q7sW3B2yA1OFAI946+SuHU97LK4FY2WOQhH2qDMRLzEe60Vsw==
+	t=1798653267;
+	b=Xviju2HPgH+ANaaLb59xOsBLuoiJh1aeWtcjqbThWBrC3Ptt9gbA4Uijz6JlJNnTKzjm
+	 PVfZwNJsdZtUHvGSc6l2ujPrsp9XRuvKk0Bo2od3Xeg/NDFzazH4M+fMrwX+Z2KfG5vlC
+	 9E0tPkE6+kOiMjbLF4eGCUTswrYfGqKgEvKAm81EA5tlUWpuDXl9Ij3yq7jURAWjGSCFx
+	 AsZWmrVBpSMNZLGHpIAIHG6kF6dZFKw+hh5pEw0Cyp18qXWJrwC2+RgbnUAv/Tzm1bhIV
+	 hI7eUl/ZmFTh3JXSrveXbA9BbLwQFVfXQdJemjnm85QqUV6z+a/Io1Uagq4shqu49jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653267;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
 	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=U2VDiWH4trOkouojs5dd3f/xU/e9griLhjwFjZ2bIPs=;
-	b=Xr9uvEgFtB4gHZzdzkS9WswBVC5yKcadIKwdqFxdcZLNhBTPwjn1ypqt69kEzjpEGQPr
-	 uPkl0ON3hMOEqeElHdvscmShLL6HfgQoc84KmKUM2/iEXu7qz+OdhuYn77gH476Fhrs9t
-	 YbZpufPk9XYhE8nDMl83t3BmMvo49TOMa5O3l5t8RVMic84TrB/Mq2jxjh+5rTEoHNlyC
-	 TnwXzSLZmL37FLfoxX1oKRHAXczMNPQy4Ies0pi8d3qzKD2UAR0arcKFLhMXdkIa3XH3+
-	 xbrOT7THCbmKir30p4LrPdOKmDH/CnUcwkXQijp9yfTjm7fjNgtI7lflkZnwZwEREWA==
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Info-Out:X-JNJ;
+	bh=R7fbFVPfNUoG4NYYfXWZFrMpUt4K+ZEHBEc6rE3sAPg=;
+	b=UZDhi6Qy2ROswLbCfejlqzkbTzzkabBxfMS980nwHbRir03yFUueeH4aiV3tZ0WaRyyj
+	 92R+BRM19HHcTb9iitFdsN3/TG9YkOI1KRkf/cnwomR74ffSHKd1WavBQUiAWG1RwADnx
+	 hTrlbCvnE6zj0kW8x0xns1OZDoYrfLl1+TFsfFLgO2R4TUvXJlr2kuCtWJ/Mtc97SWl32
+	 KIa10QxkKQLbXG2MzdX1KMmtVtc9ptZ0NPLT/jQ6DlMF2ue0yY5ois2qqnGBfrvA3xiKZ
+	 TIYSrfbjX8EhssQLymB+T3OUBXvQCaD+Pbdwft9ntx3QShGQ7T5yDZsqTfOC9VPftsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ciderboi.xyz;
 	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=nGDI4YZ+;
-	arc=none smtp.remote-ip=57.103.89.201
-Received: from outbound.ci.icloud.com (ci-2005g-snip4-11.eps.apple.com [57.103.89.201])
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=Wzngxaim;
+	arc=none smtp.remote-ip=57.103.89.150
+Received: from outbound.ci.icloud.com (ci-2005b-snip4-10.eps.apple.com [57.103.89.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DA8606A697
-	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 17:54:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42DA8606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D60606A696
+	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 17:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44D60606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=nGDI4YZ+
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=Wzngxaim
 Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-20-percent-2 (Postfix) with ESMTPS id 31E86180076E;
-	Wed, 30 Dec 2026 17:54:21 +0000 (UTC)
-X-ICL-RepId: 01a2c816-b53b-73fc-a894-3a564874103a
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798653263; x=1830189263; bh=U2VDiWH4trOkouojs5dd3f/xU/e9griLhjwFjZ2bIPs=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=nGDI4YZ+aP+s+zblM8e0Nda4D11bOIG2aBVAZqqnqcb8gkT6R3t0V1gna21fFGoc/RK91TnYyVtWGuFQ1FeixIrxuTm09rhez4LGddCeif+K8KnKhT6QN/utVHW4P3mm7A9heZdIsYJhvcJ07QSgQsfjpdPaSMT8Px1P12whZvX/nlFjoBvYrpc2ewSa2D7rgDAU+Eam3lxs/M/s+pHjnPVCsXAAm6gCIzMSFmDxyBMj02ExVlHifafYsHkCLF2TTGyEiT02HR0Y7keVFctDgNvCyTrZPW9wBta6ASeg/ncgltM6pjilR+rlSDSt49zfDOdO9KREiZbkuqcZ8AXr9Q==
+	by p00-icloudmta-asmtp-us-central-1k-20-percent-2 (Postfix) with ESMTPS id 44897180074D;
+	Wed, 30 Dec 2026 17:54:24 +0000 (UTC)
+X-ICL-RepId: 01a2c816-c148-7561-b430-60758a799692
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798653266; x=1830189266; bh=R7fbFVPfNUoG4NYYfXWZFrMpUt4K+ZEHBEc6rE3sAPg=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=Wzngxaim+s+ccSpACX7vIy8irOlB6J/LAx/5BgDZEEGSAUTCWsOYFtrr8qLeCgxXcX85GfR4hf4DfWj1rHFAjFGUub0uar/7HxJ9QzEXYZmnwwu/bKQoStXoRQcQ3TR3QRLZPU3wONhnSqRpXd8o/hBTdA0SvXSmXYv/blFOSj7X3DepWSwJz0VLxNRmVdNQkozdoPQbJZU77pGzGCDBzurpuRLAf5YVzopVOIkNRaJ+dLsgj1KcDKzHjaG7HMFNS21S4u9pb8T86sGaKM0yJHTVLdgaecFGvX3rw6j8+oVHxswSjT4IlRoNBR0Zyk0DavLg3eC3/WQSb8osSlFEXA==
 mail-alias-created-date: 1729973774170
 Received: from omnibook.tail82b8b.ts.net (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-20-percent-2 (Postfix) with ESMTPSA id 27DB218000B8;
-	Wed, 30 Dec 2026 17:54:17 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-central-1k-20-percent-2 (Postfix) with ESMTPSA id 3971F1800773;
+	Wed, 30 Dec 2026 17:54:20 +0000 (UTC)
 From: Nitya Naman <me@ciderboi.xyz>
 To: Jorge Lopez <jorge.lopez2@hp.com>
 Cc: Muhammad Bilal <meatuni001@gmail.com>,
@@ -52,9 +52,9 @@ Cc: Muhammad Bilal <meatuni001@gmail.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v10 6/7] platform/x86: hp-bioscfg: Tolerate string in password size element
-Date: Wed, 30 Dec 2026 23:23:46 +0530
-Message-ID: <20261230175347.19935-7-me@ciderboi.xyz>
+Subject: [PATCH v10 7/7] platform/x86: hp-bioscfg: Propagate package attribute parsing errors
+Date: Wed, 30 Dec 2026 23:23:47 +0530
+Message-ID: <20261230175347.19935-8-me@ciderboi.xyz>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230175347.19935-1-me@ciderboi.xyz>
 References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
@@ -69,106 +69,365 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2OSBTYWx0ZWRfX1MEs/PqhvkwG
- puu1w+TC2e4rWxzMGUeKGLPhlg4JgAPf68zISx5klmS5qCAny0IGEnG5BhhygAqZ1OjAB0U4eCu
- 4ElSoSDBUuk2wHyiYSsOmEMRY5RgwqcSTl61S9C/vkgaMG/VoCj76klcSvS9Br/l2rnGGZUczl4
- RtX7QV+onmuQcn4hj4OtQzmvqATNffqigr6HvRVIh280grY61QcSUSQ6X6OaxLBacas4WpTyuFo
- 6nRt2hP66WhoGp7g+W8S7RhbnYegapjcSTD0AaqQIwTaPUyFjCCjVcG1ZDfWK2mNRv8jnXpJCRA
- RJobK3xYJWxOA7Osx0KTds1WGil+s3Bd5CevvvDYAoz1MwC/joeLcvcz09BCO8=
-X-Proofpoint-GUID: z4wSa8n1z1bBtf4b5tA_h6X6vkUnJr8t
-X-Authority-Info-Out: v=2.4 cv=RYMFmFtv c=1 sm=1 tr=0 ts=6b35454d
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2OSBTYWx0ZWRfX6BgTPKfxMli7
+ RgRvpCP3d7mdbBIAHDU56WVv0v5StALqnZ5MnyqWtdQjnmuZmYkJHltPDDYpCw1+xZPPfHe3cU2
+ PfftLEjwskrd2SJuVYLXzabDOmgDqhWE7h/dL9g7CvdPI8TzwehGXhV+TVV4Y3uOOFXDthBK/7w
+ PxeWXbJPP6iQ0c5fgRAxkvGO+PBTjuFVh9t0ISYTkLe+V7kmgKH+r4T9Jv9lxEXnqKkz00OWpSo
+ qBQhHGkUzGCXTpTaUJaX8BOijoCLaV/0pWH+khhSlgUpbkOtzLPHDQK2Yz0QtGUsPBENOichsGP
+ TB9lYaY4dYfBca9hSiBooC0KuubJoyTHebnrudcLq08vvO7aYwI+fHuTX6opWw=
+X-Proofpoint-ORIG-GUID: 9KhpTBGE7ctGcjo6iV3uikMagnMQVg-2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2OSBTYWx0ZWRfX0gUDR2NdfEev
+ fOsA71ZRSmLLoMhn2XZDhr+CLHpWKZMNUAeY1Pt46QtVt6HztXejIIYsY4oG8y/OTVM7VaGVJNu
+ fszx4mI2K6uavUnlftcNNHBReBbpae0=
+X-Proofpoint-GUID: 9KhpTBGE7ctGcjo6iV3uikMagnMQVg-2
+X-Authority-Info-Out: v=2.4 cv=Nu9E4MdJ c=1 sm=1 tr=0 ts=6b354550
  cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
  a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22
- a=ip1r3hEevcMRvXd7E94j:22 a=SUtkaYZUAAAA:8 a=4EeXJz06pTGG7FXzFy4A:9
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22
+ a=LARLWQ_3gZdgqLtsqUzo:22 a=SUtkaYZUAAAA:8 a=DUPfwwQL60fT5dTBnLEA:9
  a=h1_--Z1uHpqHRtDfDhuu:22
-X-Proofpoint-ORIG-GUID: z4wSa8n1z1bBtf4b5tA_h6X6vkUnJr8t
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2OSBTYWx0ZWRfX5Gq1FLSWs2AN
- IuL+QvvI90RZcmpzlIeE048IBTNDcvnhq+v55oHQ1kUb2OBuG2pJfunT9J17SZ2YXiek2UI0Hzh
- D/zwouLbVcfRLKTWHAemHmlwca9a/Mg=
-X-JNJ: AAAAAAABRHuH2pgbx6xc+i3nKgVEQQJHIN3SsnJL6l/RZtg/TSyOhjy7aeMr+tD7VVpEv3
- /cX53ZlJJNkSsP3DugHh2/W35LKDWyp7g//YZY9ZMulITg6mImdGVnRHsMUafb+24Ec5nd
- wpj5BMF+/ih8fqww1XIpCE2exeoTbv/V40vtvWGSy428liHwLhjHJHDalvESYRFQvYhADF
- o41dCgWC9zMuKzqodg4JyhZ1q0FDarbNdPDhm6Dlyl/ymyh4gp9F58Xu3tDof7uOcd44U+
- +g2fGcgkSrPuU+5GoZOLfkgGjhK2afNBO/LJD9IifKmL/2W1ZMS9CQ9ho87ZjtNyZblK5c
- mjZ8Z4Rx+9XLSDPXOK4eJyOOfp3OCBQQpd8STsb7nP9IS8W9ORDEISEpHsnm4F1seYj3cC
- sw3L1yf61Pwl9IvJk3C95QruBrcFW/JltfBz79UYkTwxQt8nh3Xir9hB49ag6Ef1HIuNUj
- InqdcnSCV9LPHOpVZXe8lcV+jw8M2qddsuMH+LMNOHB1oAdjo+jy3Cwl7Rj17TbcwR336O
- LEIxs+ECSYoa3uabAcD1rrDVgfvwWKDmJZL76fqmdgyOAafF3QeRFknrHB59iJ9N+meIi5
- M1OrvZMJxxF2+y7bbHKEIvr62bvh9gFEfSgySZMS/yVkXNMNBqPA3oeQ8+I8kgpBKkpLqM
- GuxNdVWO2OzkQwbuqXd44+gO+nskrS3bVlcvBypfz98b7y4xzWY3RFIXWNQMezEalOXeNF
- GjuNO92bm0wg7RSderJjdxfR2AEvYgIxxU+G/G2RO54NDcEZj6WYSFPIobmaY9BG5XC/yo
- 7cHT4YhBzT0rrkIWz4dOBLP5dw==
+X-JNJ: AAAAAAABUyyqOc6jgAhGDSzm0OVYzmHvggRdgfcx4bLVLTyMnlE9pkkjvw5zyfscNT76jy
+ xTWyIGO+Iq53Iuq2LIcy9zrssuenAC4tD4AA3GewiGBoZufXK4mq9ye+ckhnDPYSQojaUX
+ XF4Jela9lwRabcpINrWvyB1hks8hg5/0H2jU4ZDIhAc45M3zzDTaheBKTbwSMnBrIGmn8y
+ Z0AY03x85fQn4DTiZbkU9HUafdUbcpFXviZWqyQNBif2OydiK+NZoOUnWloHGXiWjxUoB4
+ iCDqdo79DCy/RCQdJ8+ymk/H7oK0YAeY5Dn+hsp5k5yj1db5NlLMyxP78Rhbp44n/mBKT5
+ 0XIdrprlaIKGr/R3EKcOobeyD7CoR3rR5Bpon68end1ita7u4NkFVRdHELU7vv/zhV5zxI
+ ZKbwcq8cXlQOFuXSCQ9gJSODyLAU5fjtBS6kC8qEFPY2Nw0T9nbqycngfl31CL360GDgNI
+ Xox1fkN6/yeO8uxe0C0HOntz9MFR6NzU3JSZJRCTEfdqIvxW4I44r1YpzaBnotrNwAvfGZ
+ TYEVUdvoUkcEf+Ft5d/MLONiUVf4zwFhGZ5lloyrprCQiZFD62O9CsES6zsMUdP1moeWS4
+ nu4tgZ6SF/FsOM4Vsm3zEH/rhnvmy/svzso2re+0BBWTaL1Z4gra/OmRoOtV0cavDM//TT
+ M2pnipp96SvdublVM5bwRR4YhPpq2KmE0Z0xx/ZmCf2KUYQ7LZrkHxTspeYSxsggtMZirQ
+ aDXphUEgKMXvq0i2dSCbNOEpGw7deJ12VTwwFHdzahKhrPH6cmdrs7rAq17JABqasGjuQa
+ x3MhU5jSQw==
 
-HP firmware can put an encoding name string such as "utf-16" in the
-PSWD_SIZE slot where the password parser expects an integer. The F.30
-OmniBook X Flip 14-fm0 WQBF package uses that layout, still provides an
-empty PSWD_ENCODINGS string after it, and keeps PSWD_IS_SET at the
-following element.
+All five package data helpers discard the return value of their element
+parsers. Parser failures (-EINVAL on truncated packages, -EIO on
+unexpected element types, and the -ENOMEM returns added for string
+conversion in enumeration and password parsing) were dropped and
+partially parsed attributes were still registered in sysfs.
 
-Treat a string in PSWD_SIZE as an empty encoding list instead of
-aborting password parsing. Leave encodings_size zero and advance eloc
-past PSWD_ENCODINGS only when the next package element is not a string,
-so a firmware that omits encodings for the zero size still reads
-PSWD_IS_SET while firmware that includes an empty encodings string
-consumes it normally. This keeps the Setup Password attribute populated
-and parses is_enabled from PSWD_IS_SET.
+Check the parser return values in every package data helper. When
+attribute population fails after kobject_init_and_add(), remove the
+attribute kobject and clear its instance data so no partially populated
+attribute stays in sysfs and the next attribute can reuse the instance
+slot. Apply the same cleanup to the buffer attribute path, which already
+propagated parser errors but left the kobject behind.
 
+Propagate -ENOMEM from the remaining hp_convert_acpi_string() callers
+in integer, string, ordered-list, password and prerequisite parsing
+instead of treating allocation failures as malformed strings.
+
+Fixes: 6b2770bfd6f9 ("platform/x86: hp-bioscfg: enum-attributes")
+Fixes: 6f2c06d5a467 ("platform/x86: hp-bioscfg: int-attributes")
+Fixes: e6c7b3e15559 ("platform/x86: hp-bioscfg: string-attributes")
+Fixes: 4b2672ec71a3 ("platform/x86: hp-bioscfg: order-list-attributes")
 Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
+Fixes: a34fc329b189 ("platform/x86: hp-bioscfg: bioscfg")
 Signed-off-by: Nitya Naman <me@ciderboi.xyz>
 ---
- .../x86/hp/hp-bioscfg/passwdobj-attributes.c  | 30 +++++++++++++++++--
- 1 file changed, 28 insertions(+), 2 deletions(-)
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  | 65 ++++++++++++++++++-
+ .../x86/hp/hp-bioscfg/enum-attributes.c       |  9 ++-
+ .../x86/hp/hp-bioscfg/int-attributes.c        | 13 +++-
+ .../x86/hp/hp-bioscfg/order-list-attributes.c | 20 ++++--
+ .../x86/hp/hp-bioscfg/passwdobj-attributes.c  | 13 ++--
+ .../x86/hp/hp-bioscfg/string-attributes.c     | 13 ++--
+ 6 files changed, 111 insertions(+), 22 deletions(-)
 
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
+index 3497ce1..a7dec46 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
+@@ -563,8 +563,8 @@ char *hp_convert_acpi_string(const char *input, u32 input_len)
+  * attribute package uses the same layout for these elements (see
+  * struct common_data).
+  *
+- * Return: 0 on success, or -EINVAL if @obj is too small for the
+- * declared PREREQUISITES_SIZE.
++ * Return: 0 on success, -EINVAL if @obj is too small for the declared
++ * PREREQUISITES_SIZE, or -ENOMEM if prerequisite conversion fails.
+  */
+ int hp_get_common_data_from_package(union acpi_object *obj, int obj_count,
+ 				    int *elem, int *eloc, u32 int_value,
+@@ -621,8 +621,11 @@ int hp_get_common_data_from_package(union acpi_object *obj, int obj_count,
+ 
+ 			prereq = hp_convert_acpi_string(obj[*elem + reqs].string.pointer,
+ 							obj[*elem + reqs].string.length);
+-			if (IS_ERR(prereq))
++			if (IS_ERR(prereq)) {
++				if (PTR_ERR(prereq) == -ENOMEM)
++					return -ENOMEM;
+ 				continue;
++			}
+ 
+ 			strscpy(common->prerequisites[reqs], prereq);
+ 			kfree(prereq);
+@@ -803,6 +806,54 @@ unlock_drv_mutex:
+ 	return ret;
+ }
+ 
++static void hp_cleanup_attribute_kobj(enum hp_wmi_data_type attr_type,
++				      int instance_id,
++				      struct kobject *attr_name_kobj)
++{
++	switch (attr_type) {
++	case HPWMI_STRING_TYPE:
++		if (bioscfg_drv.string_data[instance_id].attr_name_kobj !=
++		    attr_name_kobj)
++			break;
++		memset(&bioscfg_drv.string_data[instance_id], 0,
++		       sizeof(bioscfg_drv.string_data[instance_id]));
++		break;
++	case HPWMI_INTEGER_TYPE:
++		if (bioscfg_drv.integer_data[instance_id].attr_name_kobj !=
++		    attr_name_kobj)
++			break;
++		memset(&bioscfg_drv.integer_data[instance_id], 0,
++		       sizeof(bioscfg_drv.integer_data[instance_id]));
++		break;
++	case HPWMI_ENUMERATION_TYPE:
++		if (bioscfg_drv.enumeration_data[instance_id].attr_name_kobj !=
++		    attr_name_kobj)
++			break;
++		memset(&bioscfg_drv.enumeration_data[instance_id], 0,
++		       sizeof(bioscfg_drv.enumeration_data[instance_id]));
++		break;
++	case HPWMI_ORDERED_LIST_TYPE:
++		if (bioscfg_drv.ordered_list_data[instance_id].attr_name_kobj !=
++		    attr_name_kobj)
++			break;
++		memset(&bioscfg_drv.ordered_list_data[instance_id], 0,
++		       sizeof(bioscfg_drv.ordered_list_data[instance_id]));
++		break;
++	case HPWMI_PASSWORD_TYPE:
++		if (bioscfg_drv.password_data[instance_id].attr_name_kobj !=
++		    attr_name_kobj)
++			break;
++		memset(&bioscfg_drv.password_data[instance_id], 0,
++		       sizeof(bioscfg_drv.password_data[instance_id]));
++		break;
++	default:
++		break;
++	}
++
++	kobject_del(attr_name_kobj);
++	kobject_put(attr_name_kobj);
++}
++
+ static int hp_init_bios_package_attribute(enum hp_wmi_data_type attr_type,
+ 					  union acpi_object *obj,
+ 					  const char *guid, int min_elements,
+@@ -923,6 +974,10 @@ static int hp_init_bios_package_attribute(enum hp_wmi_data_type attr_type,
+ 		break;
+ 	}
+ 
++	if (ret)
++		hp_cleanup_attribute_kobj(attr_type, instance_id,
++					  attr_name_kobj);
++
+ pack_attr_exit:
+ 	kfree(str_value);
+ 	return ret;
+@@ -1030,6 +1085,10 @@ static int hp_init_bios_buffer_attribute(enum hp_wmi_data_type attr_type,
+ 		break;
+ 	}
+ 
++	if (ret)
++		hp_cleanup_attribute_kobj(attr_type, instance_id,
++					  attr_name_kobj);
++
+ buff_attr_exit:
+ 	kfree(str_value);
+ 	return ret;
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
+index 5020af3..720a68d 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
+@@ -285,12 +285,15 @@ int hp_populate_enumeration_package_data(union acpi_object *enum_obj,
+ 					 struct kobject *attr_name_kobj)
+ {
+ 	struct enumeration_data *enum_data = &bioscfg_drv.enumeration_data[instance_id];
++	int ret;
+ 
+ 	enum_data->attr_name_kobj = attr_name_kobj;
++	ret = hp_populate_enumeration_elements_from_package(enum_obj,
++							    enum_obj_count,
++							    instance_id);
++	if (ret)
++		return ret;
+ 
+-	hp_populate_enumeration_elements_from_package(enum_obj,
+-						      enum_obj_count,
+-						      instance_id);
+ 	hp_update_attribute_permissions(enum_data->common.is_readonly,
+ 					&enumeration_current_val);
+ 	/*
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
+index b95376a..a96cffb 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
+@@ -161,7 +161,10 @@ static int hp_populate_integer_elements_from_package(union acpi_object *integer_
+ 				str_value = hp_convert_acpi_string(integer_obj[elem].string.pointer,
+ 								   integer_obj[elem].string.length);
+ 				if (IS_ERR(str_value)) {
++					ret = PTR_ERR(str_value);
+ 					str_value = NULL;
++					if (ret == -ENOMEM)
++						return ret;
+ 					continue;
+ 				}
+ 			}
+@@ -240,11 +243,15 @@ int hp_populate_integer_package_data(union acpi_object *integer_obj,
+ 				     struct kobject *attr_name_kobj)
+ {
+ 	struct integer_data *integer_data = &bioscfg_drv.integer_data[instance_id];
++	int ret;
+ 
+ 	integer_data->attr_name_kobj = attr_name_kobj;
+-	hp_populate_integer_elements_from_package(integer_obj,
+-						  integer_obj_count,
+-						  instance_id);
++	ret = hp_populate_integer_elements_from_package(integer_obj,
++							integer_obj_count,
++							instance_id);
++	if (ret)
++		return ret;
++
+ 	hp_update_attribute_permissions(integer_data->common.is_readonly,
+ 					&integer_current_val);
+ 	hp_friendly_user_name_update(integer_data->common.path,
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
+index f855f2f..2038ef4 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
+@@ -133,7 +133,7 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
+ 							  int instance_id)
+ {
+ 	char *str_value = NULL;
+-	int ret;
++	int ret = 0;
+ 	u32 int_value = 0;
+ 	int elem;
+ 	int olist_elem;
+@@ -154,7 +154,11 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
+ 				str_value = hp_convert_acpi_string(order_obj[elem].string.pointer,
+ 								   order_obj[elem].string.length);
+ 				if (IS_ERR(str_value)) {
++					ret = PTR_ERR(str_value);
+ 					str_value = NULL;
++					if (ret == -ENOMEM)
++						return ret;
++					ret = 0;
+ 					continue;
+ 				}
+ 			}
+@@ -222,8 +226,11 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
+ 			tmpstr = hp_convert_acpi_string(order_obj[elem].string.pointer,
+ 							order_obj[elem].string.length);
+ 			if (IS_ERR(tmpstr)) {
++				ret = PTR_ERR(tmpstr);
+ 				tmpstr = NULL;
+ 				ordered_list_data->elements_size = 0;
++				if (ret != -ENOMEM)
++					ret = 0;
+ 				goto exit_list;
+ 			}
+ 			if (!tmpstr[0]) {
+@@ -256,7 +263,7 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
+ exit_list:
+ 	kfree(tmpstr);
+ 	kfree(str_value);
+-	return 0;
++	return ret;
+ }
+ 
+ /**
+@@ -273,12 +280,15 @@ int hp_populate_ordered_list_package_data(union acpi_object *order_obj, int orde
+ 					  struct kobject *attr_name_kobj)
+ {
+ 	struct ordered_list_data *ordered_list_data = &bioscfg_drv.ordered_list_data[instance_id];
++	int ret;
+ 
+ 	ordered_list_data->attr_name_kobj = attr_name_kobj;
++	ret = hp_populate_ordered_list_elements_from_package(order_obj,
++							     order_obj_count,
++							     instance_id);
++	if (ret)
++		return ret;
+ 
+-	hp_populate_ordered_list_elements_from_package(order_obj,
+-						       order_obj_count,
+-						       instance_id);
+ 	hp_update_attribute_permissions(ordered_list_data->common.is_readonly,
+ 					&ordered_list_current_val);
+ 	hp_friendly_user_name_update(ordered_list_data->common.path,
 diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-index 9520fcb..167f16a 100644
+index 167f16a..5b5ebfd 100644
 --- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
 +++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-@@ -244,7 +244,13 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
- 
- 		switch (password_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
--			if (PREREQUISITES != eloc && PSWD_ENCODINGS != eloc) {
-+			/*
-+			 * PREREQUISITES and PSWD_ENCODINGS have their own
-+			 * parsers; a string in PSWD_SIZE is handled by the
-+			 * expected type check below.
-+			 */
-+			if (eloc != PREREQUISITES && eloc != PSWD_ENCODINGS &&
-+			    eloc != PSWD_SIZE) {
- 				union acpi_object *str_obj = &password_obj[elem];
- 
+@@ -256,7 +256,10 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
  				str_value = hp_convert_acpi_string(str_obj->string.pointer,
-@@ -263,8 +269,28 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
- 			continue;
- 		}
+ 								   str_obj->string.length);
+ 				if (IS_ERR(str_value)) {
++					ret = PTR_ERR(str_value);
+ 					str_value = NULL;
++					if (ret == -ENOMEM)
++						return ret;
+ 					continue;
+ 				}
+ 			}
+@@ -409,12 +412,14 @@ int hp_populate_password_package_data(union acpi_object *password_obj, int passw
+ 				      struct kobject *attr_name_kobj)
+ {
+ 	struct password_data *password_data = &bioscfg_drv.password_data[instance_id];
++	int ret;
  
--		/* Check that both expected and read object type match */
-+		/*
-+		 * Check that both expected and read object type match. HP
-+		 * firmware may put an encoding name string (for example
-+		 * "utf-16") in the PSWD_SIZE slot. Treat that as an empty
-+		 * encoding list and keep PSWD_IS_SET aligned: the following
-+		 * PSWD_ENCODINGS element is only skipped when firmware
-+		 * omitted it for the zero encoding count.
-+		 */
- 		if (expected_password_types[eloc] != password_obj[elem].type) {
-+			if (eloc == PSWD_SIZE &&
-+			    password_obj[elem].type == ACPI_TYPE_STRING) {
-+				pr_warn("Unexpected string in PSWD_SIZE at elem %d, using zero encodings\n",
-+					elem);
-+				kfree(str_value);
-+				str_value = NULL;
-+				password_data->encodings_size = 0;
-+				if (elem + 1 < password_obj_count &&
-+				    password_obj[elem + 1].type != ACPI_TYPE_STRING)
-+					eloc++;
-+				continue;
-+			}
-+
- 			pr_err("Error expected type %d for elem %d, but got type %d instead\n",
- 			       expected_password_types[eloc], elem, password_obj[elem].type);
- 			kfree(str_value);
+ 	password_data->attr_name_kobj = attr_name_kobj;
+-
+-	hp_populate_password_elements_from_package(password_obj,
+-						   password_obj_count,
+-						   instance_id);
++	ret = hp_populate_password_elements_from_package(password_obj,
++							 password_obj_count,
++							 instance_id);
++	if (ret)
++		return ret;
+ 
+ 	hp_friendly_user_name_update(password_data->common.path,
+ 				     attr_name_kobj->name,
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
+index 346d711..5e3dbcc 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
+@@ -156,7 +156,10 @@ static int hp_populate_string_elements_from_package(union acpi_object *string_ob
+ 				str_value = hp_convert_acpi_string(string_obj[elem].string.pointer,
+ 								   string_obj[elem].string.length);
+ 				if (IS_ERR(str_value)) {
++					ret = PTR_ERR(str_value);
+ 					str_value = NULL;
++					if (ret == -ENOMEM)
++						return ret;
+ 					continue;
+ 				}
+ 			}
+@@ -231,12 +234,14 @@ int hp_populate_string_package_data(union acpi_object *string_obj,
+ 				    struct kobject *attr_name_kobj)
+ {
+ 	struct string_data *string_data = &bioscfg_drv.string_data[instance_id];
++	int ret;
+ 
+ 	string_data->attr_name_kobj = attr_name_kobj;
+-
+-	hp_populate_string_elements_from_package(string_obj,
+-						 string_obj_count,
+-						 instance_id);
++	ret = hp_populate_string_elements_from_package(string_obj,
++						       string_obj_count,
++						       instance_id);
++	if (ret)
++		return ret;
+ 
+ 	hp_update_attribute_permissions(string_data->common.is_readonly,
+ 					&string_current_val);
 -- 
 2.56.1
 
