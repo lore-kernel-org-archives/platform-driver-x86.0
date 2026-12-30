@@ -1,103 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798586264;
-	b=Za4WroSAURLgrptVoXJOOkRMtkqFQu4c5o0Zl/HHYz9FiiXk1Uksxh/uLZHovt0ypVh7
-	 EnpRAPbF9L4ozKXEHPMrhepLxjQtB3DRGBVXsQ7duQmt7jpW74KUUuzoTyrDQ7Kpq0D6D
-	 hUgwPR/N9Ge4bz0wtXdZWLlL9A2K0gG9ZrQE2htZtP4tHs5Slbz1MJnTPfN7gtlg7dhNv
-	 GEA1OckF6RFrv1lN2E5Iaxn4uYqh9vbO5teDXnHlqomb5X4XxiB1VCHAJ0bfc+OqfZRKW
-	 UeJXPIT1S1WO0fuKWfbVlxIT2IrmilQlD7CRrQABZcFk7CReRfguqbebjITRNVA8FGQ==
+	t=1798595175;
+	b=Y0b9Mfk1ZKKlubg4GfTcJRkI3SGdEmXHEUUp21atY8TwZ3oadxn7CG1AQtDaQHqdzHX8
+	 Ay1vSQVBizPOe0HHoFtCHeI9zyL/w2Jgf5j0t/N91em6QewQWukZFatFrOIMolZxtSD0f
+	 t4reopdTcHh5Lg1ir02DzlkTDhaijg8p469WDpWamDRRCFjnyDMQaLAmJQgnn+oj6D1Si
+	 8OJCtUPSB5x1vaxm9/U2SnMYdmHJ9+KwXoGzE3kkyPhwdnmLcatwEL4PvzF9Ru0Gm0CNl
+	 1MmOCIjfYrPTofN6gEaAil2+/G8toFmyHFefWgpVipcWSII12Dums7i6Mf42GLJgkMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798586264;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FzxgTtoUhM1mh3m7lntNuEGsRxedbiSWXRGlQqyw6l4=;
-	b=bJYa3m5ZHjnJUk72xEGzcBjIuyfMFHMCAHOxcCEcggHX5pCIV33REwLizB60UODwabg2
-	 FpJZI5dwuEY0DdvUVtMsxMhZUkKdIvhbgSGUNKhJHA7jn74AS8KguwfHUpJTpBFeCmbKX
-	 dijJWIN5mw1HLor0n9tnVBlcxLLJBNdjoTC9cPVpXipQRIn0LCVPrSH1xtqoXVvmLq6JW
-	 trkxvnuWBgeDVMmqvBJ3gwx3R1CfBX0I1SAX21v/d21kwabOh8Z2ABxEuc6IgqzU+Sv+r
-	 zRjz6PeFs/aJ3+sTy0SFAqvTyDwGfIIgaHLN0dX+L1quw4JUpzHm2F9MNhfpv5SF+qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798595175;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:From:To:
+	 Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:X-NTES-SC:
+	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=DpTS+a2KvrCaWEjG2qbMKVmEwBNaXDCfr79iFWxX4ZA=;
+	b=0IixNCYP2vq8i7eVF4uo65Xf/92sQQf2xxF8uPJFKbpueZDmazSkrRQBhgnjDESqRAu3
+	 P6TmawOf0MPT3uPtx3cqx+q4dsunAo29G1QmQHNhbpzd5r8y9SAadqgfLE0wfMv0L7V4m
+	 uMenQRiuE2aV//E3LfZkaC7xFJ6KvhVIxPUULAXNOLp/MwacYil66MUasg8ej0JTsJuuO
+	 9FSt5wBLaDzwH51LI8+ETU/RLzcuT/DkN2d0Bkt8P74aiRYKiZ+KFNb0OyqTS9Dn7pLue
+	 S5MVa9rawX1DiwFareTnV8p4Hs36gJBt3R4kt3JcOH2fCvhAnP7s/goHkggGyZS9dpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IObfTgVW;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ExVBHGnU;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6CF3606A687
-	for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 23:17:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6CF3606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D11606A31F;
+	Wed, 30 Dec 2026 01:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90D11606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IObfTgVW
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so46152565e9.0
-        for <platform-driver-x86@vger.kernel.org>; Tue, 29 Dec 2026 15:17:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798586262; x=1799191062; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FzxgTtoUhM1mh3m7lntNuEGsRxedbiSWXRGlQqyw6l4=;
-        b=IObfTgVWCfRlWjq5z0CaXhhGpsCQgrM3TA5BW4wtZywxEGD0H3SFKFEiAu+uQm10SM
-         jvWnAzlmO3Pvvjt8J1PJZeqfo94DcmTHR12eBF/9VBpKaeVJhApJzGkcFP87Irk15bZT
-         l3qRw4mY1pFreth78xTiRBV9PEqF63HhzTO8g0QkVSdfQQwcz3buFUils5FhZcixQnRA
-         I+5Yp2YcpLTrMhBfcMIKqgm+j1M39m1aBvF3s/ECW4KHZotG4ioSxoCiQH5WZtVmUa4I
-         bt3eL0O4sETmD7NayzqY2cAvlFwMkUwOFMPLG3CzY4uuNLTDL1iCnRKoqaUNeELVO/O8
-         P+1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798586262; x=1799191062;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FzxgTtoUhM1mh3m7lntNuEGsRxedbiSWXRGlQqyw6l4=;
-        b=x/GXW+gLWeAKA1v7PIYVSd5Wtla7vhKq6FiMDuLPV8uArDHQrWXKey1hAFBUNNgNvB
-         AdfR73wau2oqZLUQktl6p9j+SBd4Gt2fgJ3iDz2JwqFO4w5fzZLIJ+JPsvyswSjhz5+c
-         jKfBph9j8QAdyBStbQzN4gfOxrbAi6Y4knmPo3Fj/dJddJP0OzHP2GYNmpqQusyMezkO
-         E4iwaEzmMTw3tQY3r7Md+wXerWL8nDdrEleR2r16gjzdZzFSCklGl10rba8qT2u1VCG2
-         BbA3MIM1Nu902RLUXSrTzJRJQYPMbwQCr4Dv3eZgbEbF0s0XCsSpR4YasCImKy7uMXac
-         DNAQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYZPNzOsWDNZpUuyg8vBgYzWHaeJW3XyylaBcuDzN5SmwIsRIg1C0ckS8MwnLSDPvY/tZwb6thnfrRExWoveXYUO7P@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6IZkY89QNsSMolzOtoXE/RD8dfc3HFg/CZls1sOH4sU9YDr6a
-	9I9qLJP9N2Xgltt1l6j5AKztBahIhYOy3keI385mWdShfxeV908tIZHB
-X-Gm-Gg: AZFdTZfN7YTLvBKIw+rbtNzKLaixsURFOzB7aeQ1E+p8WCm/j+FwSn2s5tCOcK+TBy1
-	gvFqkpeh6U0XnjqPKsPQfLfC0vtwRHF+n60U9K3RrdA+7op47OrxjfOvgV4um4czAyGDwa2bWnZ
-	d8UmtbhsOaDHsqviO7DB3cr2Yr1FQdwG5A90/JeKW94QK4ir4hk41CkqMi7dvSYccDZ/u3qp6Sn
-	LJCkYdkKU5y2/vL23lg7ymkhMj5XoQihycf9ALVCIQ3DacNITVH9eyqqOzA3AqrJ1bOj/shA3nR
-	taKW4TL0hbry9pMXCVJVHLlBJbnA+f4o41pRUhr/c5JNS3wsm+HS7EhLGyT07bccqnPWRWd9WoG
-	vItdSsNIEkIXbx/KiUUHBia3ePFcPhLJJSoGQNvuGEYQeUApVgkE1e0wUhOwm2DjRefMT69LQDA
-	pwvTIoCaArKjh6I324L4awH1zlwj/bpUeWeHAOnxILNg6HImc58m7glfjtZrQaT2GSI5XUhU9UX
-	3HMX0rurGYTfl/T8ebw5c/BiAmtCCKpBkYbtUHygtrVhPIuhhzS8eXkyQgnwnlX3XSSLCptIvUE
-	CogdN5PO/cBOfxzyVBCr3i1mIdh+oHsmQB/OKh6xmSFKSRtFD32/qHAPwYe2YWiYZ5bjSZRUmgI
-	WS/MRNtKVU8t9JLRQi7UTnqI87sZoH5gQQsPCxWPcb+8xrkMP9c+FiAEC
-X-Received: by 2002:a05:600d:82e4:b0:4bd:a1a5:ec5e with SMTP id 5b1f17b1804b1-4bdcf8de21cmr389412155e9.29.1798586261967;
-        Tue, 29 Dec 2026 15:17:41 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8010:3806:90af:2475:93d7:991b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm1044406265e9.8.2026.12.29.15.17.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 15:17:41 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	rafael@kernel.org
-Cc: linux-acpi@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	lenb@kernel.org,
-	i@rong.moe,
-	dmitry.torokhov@gmail.com,
-	jekhor@gmail.com,
-	andriy.shevchenko@linux.intel.com,
-	bartosz.golaszewski@oss.qualcomm.com,
-	dakr@kernel.org
-Subject: [PATCH v9 3/3] platform/x86: x86-android-tablets: Add Yoga Book haptics
-Date: Wed, 30 Dec 2026 00:17:32 +0100
-Message-ID: <20261229231729.1593026-8-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229231729.1593026-5-mauriziocasciano7@gmail.com>
-References: <20261229231729.1593026-5-mauriziocasciano7@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ExVBHGnU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=DpTS+a2KvrCaWEjG2qbMKVmEwBNaXDCfr79iFWxX4ZA=; b=E
+	xVBHGnUqCxv8QOkBqSmk77+J7/BVy2L+w7ogeLN1fwusTG3yNps7XUijOp7R/ItT
+	w/OG17+qa3Up19fU3VHps7okydtwkdQhLHCaRlb9reL9GKzGZ4nqt1wQO8y7Gptv
+	l5DF2TVB0QMUURf0eWmn4I9rigIuAhkuSUkpcyi2CA=
+Received: from slark_xiao$163.com ( [2408:8459:3870:2029:f1b8:8fa:b529:4c78]
+ ) by ajax-webmail-wmsvr-40-144 (Coremail) ; Wed, 30 Dec 2026 09:45:34 +0800
+ (CST)
+Date: Wed, 30 Dec 2026 09:45:34 +0800 (CST)
+From: "Slark Xiao" <slark_xiao@163.com>
+To: "Rong Zhang" <i@rong.moe>
+Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com, hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com, platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org, "Claude Code" <noreply@anthropic.com>
+Subject: Re:Re: [PATCH] platform/x86: lenovo-wmi-capdata: fix objtool
+ fall-through in lwmi_cd_stub()
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
+In-Reply-To: <179854838319.638923.15778182688425929939.b4-review@b4>
+References: <20261229102522.15160-1-slark_xiao@163.com>
+ <179854838319.638923.15778182688425929939.b4-review@b4>
+X-NTES-SC: AL_Qu2SCvmSukko4imcZekckk4WhuY7WcOyuPkg2YZSc+wGqQP/2yYQcENiNFzx2+e9KjKevyCZexFzzdVib4B5pEiyntwtby3FTXcMtK0ykw==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=GBK
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -107,289 +69,57 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <57788edc.13a9.1a2c49fc5e3.Coremail.slark_xiao@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:kCgvCgD3n7Q_YjRr5FaNAA--.22763W
+X-CM-SenderInfo: xvod2y5b0lt0i6rwjhhfrp/xtbC5x+P82s0Yj8aVQAA3J
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
-Describe the two DRV2604L controllers under the Halo keyboard as
-I2C clients with their enable GPIOs, LRA calibration mode and rated
-voltage. This supplies the missing properties before drv260x probes.
-
-Match the X91F and X91L product names exactly as in the ACPI quirk
-to avoid claiming addresses still owned by firmware on other models.
-
-Register each actuator and its GPIO supplier in the board init hook.
-Requiring every Cherryview controller or both I2C adapters would
-prevent the fuel gauge on I2C1 from registering if one were missing.
-Check the firmware UID because ACPI instance numbers can shift.
-Serialize motor registration and removal with the DesignWare
-controller driver. Take its device lock before looking up the
-adapter or client so controller unbind cannot remove the same
-client concurrently.
-
-Yauhen Kharuzhy previously described the actuator wiring and client
-names for the Yoga Book. Use the 1800 mV setting tested on the X91L
-and leave the overdrive clamp at the driver default.
-
-Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Link: https://lore.kernel.org/r/20260611-x86-tablets-yogabook-v3-1-de407672e4df@gmail.com/
-Link: https://lore.kernel.org/r/b92b6bf7-a4ad-4c72-82ba-d96a84f2b38a@kernel.org/
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
----
-I asked OpenAI Codex to simplify the board changes following review,
-verify firmware assumptions and test in KVM and on an X91L. It
-helped write the code, tests and descriptions and analyze traces.
-
- .../platform/x86/x86-android-tablets/core.c   |   8 +-
- .../platform/x86/x86-android-tablets/dmi.c    |  12 +-
- .../platform/x86/x86-android-tablets/lenovo.c | 142 ++++++++++++++++++
- .../x86-android-tablets/x86-android-tablets.h |   2 +
- 4 files changed, 157 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
-index 54b75bdc60ff5..600a1b340d44b 100644
---- a/drivers/platform/x86/x86-android-tablets/core.c
-+++ b/drivers/platform/x86/x86-android-tablets/core.c
-@@ -389,8 +389,8 @@ static void gpio_secondary_unregister_node_group(void *data)
- 	software_node_unregister_node_group(nodes);
- }
- 
--static int gpio_secondary_fwnode_init(struct device *parent,
--				      const struct software_node * const *node_group)
-+int x86_gpio_secondary_fwnode_init(struct device *parent,
-+				   const struct software_node * const *node_group)
- {
- 	const struct software_node *const *swnode;
- 	struct fwnode_handle *fwnode;
-@@ -507,14 +507,14 @@ static __init int x86_android_tablet_probe(struct platform_device *pdev)
- 		break;
- 	}
- 
--	ret = gpio_secondary_fwnode_init(&pdev->dev, gpiochip_node_group);
-+	ret = x86_gpio_secondary_fwnode_init(&pdev->dev, gpiochip_node_group);
- 	if (ret) {
- 		x86_android_tablet_remove(pdev);
- 		return ret;
- 	}
- 
- 	if (dev_info->has_crystalcove) {
--		ret = gpio_secondary_fwnode_init(&pdev->dev, crystalcove_gpiochip_node_group);
-+		ret = x86_gpio_secondary_fwnode_init(&pdev->dev, crystalcove_gpiochip_node_group);
- 		if (ret) {
- 			x86_android_tablet_remove(pdev);
- 			return ret;
-diff --git a/drivers/platform/x86/x86-android-tablets/dmi.c b/drivers/platform/x86/x86-android-tablets/dmi.c
-index 2ab53030e5a40..d4c241937f34c 100644
---- a/drivers/platform/x86/x86-android-tablets/dmi.c
-+++ b/drivers/platform/x86/x86-android-tablets/dmi.c
-@@ -106,10 +106,16 @@ const struct dmi_system_id x86_android_tablet_ids[] __initconst = {
- 		.driver_data = (void *)&lenovo_yogabook_x90_info,
- 	},
- 	{
--		/* Lenovo Yoga Book X91F / X91L */
-+		/* Lenovo Yoga Book X91F */
- 		.matches = {
--			/* Inexact match to match F + L versions */
--			DMI_MATCH(DMI_PRODUCT_NAME, "Lenovo YB1-X91"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Lenovo YB1-X91F"),
-+		},
-+		.driver_data = (void *)&lenovo_yogabook_x91_info,
-+	},
-+	{
-+		/* Lenovo Yoga Book X91L */
-+		.matches = {
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Lenovo YB1-X91L"),
- 		},
- 		.driver_data = (void *)&lenovo_yogabook_x91_info,
- 	},
-diff --git a/drivers/platform/x86/x86-android-tablets/lenovo.c b/drivers/platform/x86/x86-android-tablets/lenovo.c
-index e45188094f030..3dfa6307d196d 100644
---- a/drivers/platform/x86/x86-android-tablets/lenovo.c
-+++ b/drivers/platform/x86/x86-android-tablets/lenovo.c
-@@ -10,9 +10,11 @@
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
-+#include <linux/acpi.h>
- #include <linux/efi.h>
- #include <linux/gpio/machine.h>
- #include <linux/gpio/property.h>
-+#include <linux/i2c.h>
- #include <linux/input-event-codes.h>
- #include <linux/mfd/arizona/pdata.h>
- #include <linux/mfd/arizona/registers.h>
-@@ -26,6 +28,8 @@
- #include <linux/rmi.h>
- #include <linux/spi/spi.h>
- 
-+#include <dt-bindings/input/ti-drv260x.h>
-+
- #include "shared-psy-info.h"
- #include "x86-android-tablets.h"
- 
-@@ -107,6 +111,30 @@ static const struct software_node lenovo_yb1_x90_hideep_ts_node = {
- 	.properties = lenovo_yb1_x90_hideep_ts_props,
- };
- 
-+static const struct property_entry lenovo_yb1_right_vibrator_props[] = {
-+	PROPERTY_ENTRY_U32("mode", DRV260X_LRA_MODE),
-+	PROPERTY_ENTRY_U32("library-sel", DRV260X_LIB_EMPTY),
-+	PROPERTY_ENTRY_U32("vib-rated-mv", 1800),
-+	PROPERTY_ENTRY_GPIO("enable-gpios", &cherryview_gpiochip_nodes[0], 79, GPIO_ACTIVE_HIGH),
-+	{ }
-+};
-+
-+static const struct software_node lenovo_yb1_right_vibrator_node = {
-+	.properties = lenovo_yb1_right_vibrator_props,
-+};
-+
-+static const struct property_entry lenovo_yb1_left_vibrator_props[] = {
-+	PROPERTY_ENTRY_U32("mode", DRV260X_LRA_MODE),
-+	PROPERTY_ENTRY_U32("library-sel", DRV260X_LIB_EMPTY),
-+	PROPERTY_ENTRY_U32("vib-rated-mv", 1800),
-+	PROPERTY_ENTRY_GPIO("enable-gpios", &cherryview_gpiochip_nodes[1], 47, GPIO_ACTIVE_HIGH),
-+	{ }
-+};
-+
-+static const struct software_node lenovo_yb1_left_vibrator_node = {
-+	.properties = lenovo_yb1_left_vibrator_props,
-+};
-+
- static const struct x86_i2c_client_info lenovo_yb1_x90_i2c_clients[] __initconst = {
- 	{
- 		/* BQ27542 fuel-gauge */
-@@ -276,9 +304,123 @@ static const struct x86_i2c_client_info lenovo_yogabook_x91_i2c_clients[] __init
- 	},
- };
- 
-+/* Keep each motor independent of the other GPIO controllers. */
-+static const struct software_node * const lenovo_yb1_vibrator_gpios[][2] = {
-+	{ &cherryview_gpiochip_nodes[0], NULL },
-+	{ &cherryview_gpiochip_nodes[1], NULL },
-+};
-+
-+static const struct x86_i2c_client_info lenovo_yb1_vibrators[] = {
-+	{
-+		.board_info = {
-+			.type = "drv2604l",
-+			.addr = 0x5a,
-+			.dev_name = "drv2604l.0",
-+			.swnode = &lenovo_yb1_right_vibrator_node,
-+		},
-+		.adapter_path = "\\_SB_.PCI0.I2C1",
-+	}, {
-+		.board_info = {
-+			.type = "drv2604l",
-+			.addr = 0x5a,
-+			.dev_name = "drv2604l.1",
-+			.swnode = &lenovo_yb1_left_vibrator_node,
-+		},
-+		.adapter_path = "\\_SB_.PCI0.I2C4",
-+	},
-+};
-+
-+static struct device *lenovo_yb1_controllers[ARRAY_SIZE(lenovo_yb1_vibrators)];
-+
-+/* A missing actuator adapter must not roll back the fuel gauge on I2C1. */
-+static int __init lenovo_yb1_x91_init(struct device *dev)
-+{
-+	const struct x86_i2c_client_info *info;
-+	struct i2c_adapter *adap;
-+	struct i2c_client *client;
-+	acpi_handle handle;
-+	int i, ret;
-+
-+	for (i = 0; i < ARRAY_SIZE(lenovo_yb1_vibrators); i++) {
-+		info = &lenovo_yb1_vibrators[i];
-+		if (ACPI_FAILURE(acpi_get_handle(NULL, info->adapter_path, &handle)))
-+			continue;
-+
-+		/* A missing controller can shift the INT33FF instance numbers. */
-+		struct device *gpio __free(put_device) =
-+			acpi_bus_find_device_by_name(lenovo_yb1_vibrator_gpios[i][0]->name);
-+		if (!gpio || !acpi_dev_uid_match(to_acpi_device(gpio), i + 1))
-+			continue;
-+
-+		ret = x86_gpio_secondary_fwnode_init(dev, lenovo_yb1_vibrator_gpios[i]);
-+		if (ret) {
-+			dev_warn(dev, "No enable GPIO for %s: %d\n",
-+				 info->board_info.dev_name, ret);
-+			continue;
-+		}
-+
-+		struct device *controller __free(put_device) =
-+			bus_find_device(&platform_bus_type, NULL, handle, device_match_acpi_handle);
-+		if (!controller)
-+			continue;
-+
-+		/* Controller removal waits for outstanding adapter references. */
-+		guard(device)(controller);
-+		adap = i2c_acpi_find_adapter_by_handle(handle);
-+		if (!adap) {
-+			dev_warn(dev, "No adapter for %s\n", info->board_info.dev_name);
-+			continue;
-+		}
-+
-+		if (adap->dev.parent != controller) {
-+			put_device(&adap->dev);
-+			continue;
-+		}
-+
-+		client = i2c_new_client_device(adap, &info->board_info);
-+		put_device(&adap->dev);
-+		if (IS_ERR(client)) {
-+			dev_warn(dev, "Failed to register %s: %pe\n",
-+				 info->board_info.dev_name, client);
-+			continue;
-+		}
-+
-+		lenovo_yb1_controllers[i] = no_free_ptr(controller);
-+	}
-+
-+	return 0;
-+}
-+
-+static void lenovo_yb1_x91_exit(void)
-+{
-+	const struct software_node *node;
-+	struct i2c_client *client;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(lenovo_yb1_vibrators); i++) {
-+		struct device *controller __free(put_device) = lenovo_yb1_controllers[i];
-+
-+		if (!controller)
-+			continue;
-+
-+		lenovo_yb1_controllers[i] = NULL;
-+
-+		/* The controller may already have unregistered its clients. */
-+		guard(device)(controller);
-+		node = lenovo_yb1_vibrators[i].board_info.swnode;
-+		client = i2c_find_device_by_fwnode(software_node_fwnode(node));
-+		if (client) {
-+			i2c_unregister_device(client);
-+			put_device(&client->dev);
-+		}
-+	}
-+}
-+
- const struct x86_dev_info lenovo_yogabook_x91_info __initconst = {
- 	.i2c_client_info = lenovo_yogabook_x91_i2c_clients,
- 	.i2c_client_count = ARRAY_SIZE(lenovo_yogabook_x91_i2c_clients),
-+	.init = lenovo_yb1_x91_init,
-+	.exit = lenovo_yb1_x91_exit,
- };
- 
- /* Lenovo Yoga Tablet 2 1050F/L's Android factory image has everything hardcoded */
-diff --git a/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h b/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
-index 6e6534f8fa6cb..3e8143a321955 100644
---- a/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
-+++ b/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
-@@ -104,6 +104,8 @@ int x86_android_tablet_get_gpiod(const char *chip, int pin, const char *con_id,
- 				 bool active_low, enum gpiod_flags dflags,
- 				 struct gpio_desc **desc);
- int x86_acpi_irq_helper_get(const struct x86_acpi_irq_data *data);
-+int x86_gpio_secondary_fwnode_init(struct device *parent,
-+				   const struct software_node * const *node_group);
- 
- /* Software nodes representing GPIO chips used by various tablets */
- extern const struct software_node baytrail_gpiochip_nodes[];
+CkF0IDIwMjYtMTItMjkgMjA6NDY6MjMsICJSb25nIFpoYW5nIiA8aUByb25nLm1vZT4gd3JvdGU6
+Cj5IaSBTbGFyaywKPgo+VGhhbmtzIGZvciB3b3JraW5nIG9uIHRoaXMuCj4KPk9uIFR1ZSwgMjkg
+RGVjIDIwMjYgMTg6MjU6MjIgKzA4MDAsIFNsYXJrIFhpYW8gd3JvdGU6Cj4+IEluIG15IGxvY2Fs
+IGVudmlyb25tZW50LCBVYnVudHUgMjQuMDQuNCwgR0NDIDEzLjMuMCwgSSBnb3QgYSBidWlsZAo+
+PiBlcnJvciB3aXRoIGRlZmF1bHQgY29uZmlndXJhdGlvbiBieSBjb21tYW5kICJtYWtlIG1lbnVj
+b25maWciOgo+PiAKPj4gLi4uLi4uCj4+IGRyaXZlcnMvcGxhdGZvcm0veDg2L2xlbm92by9sZW5v
+dm8td21pLWNhcGRhdGEuMDogZXJyb3I6IG9ianRvb2w6Cj4+ICAgbHdtaV9jZF9zdHViKCkgZmFs
+bHMgdGhyb3VnaCB0byBuZXh0IGZ1bmN0aW9uIF9fbHdtaV9jZF9jYWNoZSgpCj4+IC4uLi4uLgo+
+Cj5XZWlyZCBmb3JtYXR0aW5nLiBFbGxpcHNlcyBhcmUgbmVlZGxlc3MgaW4gdGhlIGNvbnRleHQu
+Cj4KPlJlbW92ZSB0aGUgZWxsaXBzZXMgYW5kIGluZGVudCB0aGUgYmxvY2sgbGlrZSB5b3UgZGlk
+IGluIHRoZSBsYXRlcgo+cGFyYWdyYXBoLgo+ClN1cmUuIFdpbGwgZG8gaXQgaW4gdjIgdmVyc2lv
+bi4KCj4+IAo+PiBsd21pX2NkX3N0dWIoKSB0ZXJtaW5hdGVzIGl0cyBMRU5PVk9fQ0FQQUJJTElU
+WV9EQVRBXzAxIGJyYW5jaCB3aXRoIGEKPj4gZGVmYXVsdDogdW5yZWFjaGFibGUoKS4gVGhhdCBw
+YXRoIGlzIG5vdCBwcm92YWJseSBkZWFkIHRvIHRoZSBjb21waWxlcjoKPj4gcHJpdi0+aW5mby0+
+dHlwZSBpcyBhIHJ1bnRpbWUgdmFsdWUgYW5kIHRoZSBmdW5jdGlvbiBhY2NlcHRzIGFueQo+PiBj
+YXBkYXRhIHR5cGUuIE9uIEdDQywgdW5yZWFjaGFibGUoKSBvbmx5IGVtaXRzIGFuIGVtcHR5IGFz
+bSB2b2xhdGlsZSwKPj4gc2luY2UgQ09ORklHX1VCU0FOX1VOUkVBQ0hBQkxFIGlzIGRpc2FibGVk
+IHdoZW4gb2JqdG9vbCBpcyBlbmFibGVkLCBzbwo+PiBubyB0ZXJtaW5hbCBpbnN0cnVjdGlvbiBp
+cyBnZW5lcmF0ZWQgYW5kIGNvbnRyb2wgZmFsbHMgdGhyb3VnaCBpbnRvIHRoZQo+PiBuZXh0IGZ1
+bmN0aW9uOgo+PiAKPj4gICBsd21pX2NkX3N0dWIoKSBmYWxscyB0aHJvdWdoIHRvIG5leHQgZnVu
+Y3Rpb24gX19sd21pX2NkX2NhY2hlKCkKPj4gCj4+IFRoZSBidWlsZCB0aGVuIGZhaWxzIHdpdGgg
+Q09ORklHX09CSlRPT0wuCj4+IAo+PiBSZXBsYWNlIHVucmVhY2hhYmxlKCkgd2l0aCBXQVJOX09O
+X09OQ0UoKSBhbmQgcHJvcGFnYXRlIEBlcnIgYXMgYmVmb3JlLAo+Cj5JcyBpdCBtZWFuaW5nZnVs
+IHRvIHVzZSB0aGUgX09OQ0UgdmFyaWFudD8gVXN1YWxseSBpdCdzIG5lZWRsZXNzIHRvIHVzZQo+
+aXQgdW5sZXNzIHRoZSBmdW5jdGlvbiBpcyBwcm92ZW4gaG90LgoKVGhpcyBmaXggc29sdXRpb24g
+aXMgcmVjb21tZW5kZWQgYnkgbXVsdGlwbGUgQUkgbW9kZWwuIEFuZCBpdCBjYW4gaW5kZWVkCnJl
+c29sdmUgbXkgY3VycmVudCBjb21waWxhdGlvbiBpc3N1ZS4gSWYgeW91IGhhdmUgYW55IGJldHRl
+ciBmaXggc29sdXRpb24sCkkgYW0gYWxzbyBoYXBweSB0byBiZSBhIHJlcG9ydGVyLgo+Cj4+IGtl
+ZXBpbmcgdGhlIHN0dWJiaW5nIHBhdGggbm9uLWZhdGFsLiBJZiBhIHJ1bnRpbWUgY2FjaGUgcmVm
+cmVzaCBpcyBldmVyCj4+IGFkZGVkIGZvciBhbm90aGVyIGNhcGRhdGEgdHlwZSwgdGhpcyBkZWdy
+YWRlcyB0byBhIHdhcm5pbmcgYW5kIHRoZQo+PiBvcmlnaW5hbCBlcnJvciBpbnN0ZWFkIG9mIGV4
+ZWN1dGluZyB1bmRlZmluZWQgY29udHJvbCBmbG93Lgo+PiAKPj4gRml4ZXM6IDk1MmY3ZmNiMTYx
+YSAoInBsYXRmb3JtL3g4NjogbGVub3ZvLXdtaS1jYXBkYXRhOiBSZWdpc3RlciBjb21wb25lbnQg
+ZXZlbiBvbiBXTUkgZXJyb3IiKQo+PiBTaWduZWQtb2ZmLWJ5OiBTbGFyayBYaWFvIDxzbGFya194
+aWFvQDE2My5jb20+Cj4+IEFzc2lzdGVkLWJ5OiBDbGF1ZGUgQ29kZSA8bm9yZXBseUBhbnRocm9w
+aWMuY29tPgo+Cj5Db3VsZCB5b3UgKG9yIHlvdXIgYWdlbnQpIHJlYWQgdGhlIGRvY3VtZW50YXRp
+b24gY2FyZWZ1bGx5PyBJbiB0aGUgcGFzdCwKPndoZW4gd2Ugc3RpbGwgcmVxdWlyZWQgaXQsIGl0
+cyBmb3JtYXQgd2FzIG5vdCBsaWtlIHRoaXMuIE5vdyB3ZSBkb24ndAo+cmVxdWlyZSBpdCBhbnlt
+b3JlLiBEaWQgeW91IGV2ZXIgcnVuIHNjcmlwdHMvY2hlY2twYXRjaC5wbD8KPgo+UGxlYXNlIGRy
+b3AgaXQuCj4KClllYWgsIEkgZGlkIGEgY2hlY2sgc2NyaXB0IGJlZm9yZSBsYXVuY2ggdGhpcyBj
+b21taXQuIEl0IGRpZCByZXBvcnQgYSAKd2FybmluZy4gU29tZSBjb250ZW50cyB3ZXJlIGVkaXRl
+ZCBieSB0aGUgQUkgYWdlbnQuIApJIHNlYXJjaGVkIHRocm91Z2ggdGhlIGtlcm5lbCdzIGNvbW1p
+dCBoaXN0b3J5IGFuZCBmb3VuZCB0aGF0IEknbQpub3QgdGhlIG9ubHkgb25lIHVzaW5nIHRoaXMg
+IkFzc2lzdGVkLWJ5IiB0YWcuIEF0IHRoYXQgdGltZSwgSSBiZWxpZXZlZAppdCB3YXMgYXBwcm9w
+cmlhdGUgZm9yIHRoZSBjdXJyZW50IGNvbnRleHQoSSBkb24ndCBkZW55IHRoYXQgc29tZQpvZiB0
+aGUgd29yayBpcyBkb25lIGJ5IEFJKS4gSG93ZXZlciwgSSB3aWxsIHJlbW92ZSBpdCBsYXRlci4K
+Cj5XaXRoIHRoZW0gZml4ZWQ6Cj4KPlJldmlld2VkLWJ5OiBSb25nIFpoYW5nIDxpQHJvbmcubW9l
+Pgo+Cj4tLSAKPlRoYW5rcywKPlJvbmcK
