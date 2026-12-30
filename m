@@ -1,79 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630218;
-	b=NjOTs+qunOM72tT5Yy2URu9afQHfjFF1x/FDFhoxoXv8hwOTAtUB3G/AK4sVrXijRXiW
-	 Jy5W59vl07YJeal3L2zEWi8V2vplBdBa6cg0WmU60xuGiWu7CVET7pTCC3sbNCbd30TDC
-	 7rU/sYAbwmDWUNhPZWV35ezWhOBxfcfvuUUAg0P0qfTZdJ9swtUFHph4pUSKYy7izRSeB
-	 pYfNAJTcoDthL788ngskALMY+qtDEgXrA7u/0DVK9eMOIJ7ioX242xhGrX/SaJJV75NiF
-	 UW4sie7hXykQGzHkbR3ICTdugKt/WGei47J67Pz6bdvXv/j1Hm3MfXM9oZYRrShGm3A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630218;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=bv95mbGF7ZrpTGyK48/mr6sDICt3JSfVYn2hQKEdRpA=;
-	b=m3q6PzW5zqIZf8MXJF3eJZzZEQ272Pxm3+z0UT1QPWJk0b1mD31lgEA7jxgITJ/B1o0o
-	 57p9occXk4oLNRXEzw8inX5244UI3nWFJ+s1Et+0W246uFSRK6+WtfLobhvogKRcyfGs3
-	 oZRu716k4CXTUPQSagzfeYqNZ7zBDkJhoMtXkH0/tIHMPNGnaA+Gg1Rk8zUEX8GlE7x5z
-	 WljZcS8PkLTISAraSyTj/qpM7tbzbqi4rsVp6Yvz/0PmsPtQlnKrFXv+S7rbotUK5rC1/
-	 f64sXnwT/Lu0ruDXnZ2CQ/+VKT/z7HDujkJI7GoU4fST8aavLocWvYYrhq3efqICLoQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Uq74L8hb;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798630904;
+	b=zN41drXUDThqFbGtwMQ0yWKcSgwE1dCxTi1ZazjpySMP7KwSSrIBYDUdWKQUw0lXnw0+
+	 QC6Cdtpr8UvJAu93kWHl+QGfExhga4aG26vMaBLl2h7G3wpO9B4cJyYhQcVYY6c5GxVge
+	 vqRB9zvhsroU4yL7D9CHxjChdRrx+NUV9koocRTCrjhrtCJv8a29MwWIbBFSxlF3ZxFs2
+	 Ou3pA2S7pqirrEA+X4GYfB9nc7FG3uq77+mQofFPvpgkEZrbRus6p4PMFm4u0Hb+DEQvf
+	 eK7I4/f4r4Del9Y1+w8LnB9eWuskQcKZXuCM6UI1CKagyzxFqR6LXSGenFjjRZSAJww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630904;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=7zyE0NT+cVr5WX+7HCXZsvoQoANDYVu2X/Dr8/94iTg=;
+	b=rWLzxFIEoVhEhU0QM0zay+f1Byo9k56bOFn2/T9CrjgpTIUro02mNHqS/b5zNTSkVlHE
+	 hv4LdFIpa/7XkCb9Q8ONuvHauZWsr21vk+dLjQcH8qzeJH+CPcq8nisXC679HTputI41z
+	 R12yL1G4ZimNn638zeTGiwJxlNPefoe4kz6nOzIx2zuQRKTUdxU2tgsuMDnT7P6q2417+
+	 N3dIlSVWsmhYnbD3M29JCu42vBJfvywCoKMqJjszw6fblPnFmb8Az5cDfwFaks4OqFWbq
+	 7Bmnbl2oEH2mqHurqjJNPelO3+MA/nA3A1wHc/RiGlzdPJ/q+ugTz2zhbSfr65S/Mdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AkRRCqgR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.44
+Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4E3606A31F;
-	Wed, 30 Dec 2026 11:30:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E4E3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F48E606A335
+	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 11:41:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F48E606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Uq74L8hb
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AkRRCqgR
+Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-9a3aee48916so2655878241.3
+        for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 03:41:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798630903; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Bwpmblxs3DWkqjUcOcq5ufrM/zOxqHvZvSsOYcdwqlwlrbe/Wnhg1x+12E48Wn96Ts
+         UmNY4omcd5qt/lU0IhaR4EWaWSbZJ0mclRXylYuSY0Tx0zmWIVn4K+BkzdjWECGRZMmc
+         yba/tOfSA4BPpRZvhpgRassBM1krXqxBa19gStnQpvY9xnDjlmd0+Q9DOSoKaFL3VNAo
+         gsvvz+hH2rerQPXTEsF6ugo4cpDfinCvg38mgT+k8DisQyLANTwfGeJqWxsTqRXO0i4M
+         YXMF/8lombHW5i7k+zWiCDH+zFRjymemm0Vby3eV3by5dsa6heNA3ysyyHs30oa8qAzV
+         s+Jg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:references
+         :in-reply-to:from:mime-version:dkim-signature;
+        bh=7zyE0NT+cVr5WX+7HCXZsvoQoANDYVu2X/Dr8/94iTg=;
+        fh=pcBtimiqtJF+tWfHhtg4Tx0tv7wCOGnGXlt/Ea0qVBM=;
+        b=d68T1VKn031mLetcBgaYLPfaDrKEpz/GNXNvU+0pts8H4tA5jTrb4F0H1ssXgqBDlL
+         BRSomE+fXPthA1+1X1GsFn1BuY7iYpfa0fv+q8Hcspym/VjgdsM2C05/cRYKUVK0dACp
+         MOGnccXlcuWoltTrz1Pt6YOQoTpmq2FVQNyRPqLL3VmP9cCMeV9pb49sU9g0MhjLrQAZ
+         ++cVilFh9x8x0k9PJT+jYRKHSUA964lx3AFUkfYcu19qN0V619WQ676BDnLBFTS7E45/
+         b66lUQPHwnJupUJe952RiNduAj1yQQRrmyUdCqCEIN4b89Wn35xQr9UiODE6EgHx41sF
+         PUdA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798630218; x=1830166218;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=bv95mbGF7ZrpTGyK48/mr6sDICt3JSfVYn2hQKEdRpA=;
-  b=Uq74L8hbtsKBQH44RC+c75xj76S1thWAwVb3v7DSDlGk/Xl0uUFzHYSb
-   heN7zVBNXDyPLplXn9V20AIQJurQDl7YYWdUQnnGmCZbi7o59cBZ6Jx+D
-   rns3LFNVuHoqD1kPlJbb/YAZ30QBTbOnZ4NhcrzE6umStZm2oo/52nfoj
-   KMJ7aD/s5zms1x5VNnuQ8fYK6MSs4rqsmLMwXk+wtcVAyLfw3QcHn14Ts
-   TKclHqcc4arljnVMXAQxxQVSrbou0JRgo1pX0GuonX7pUlHeXehSo6qRn
-   izRPuCeCR8FBEbz0QopLlUxLZl58mtuRTg70w9D8D2o3WTX0fI4At68rd
-   g==;
-X-CSE-ConnectionGUID: swvA2aV/TqOsPKVRaOSSaw==
-X-CSE-MsgGUID: Kw/5zXPDRv6Zcp8rgPyAQQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7517309"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7517309"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 03:30:16 -0800
-X-CSE-ConnectionGUID: 8VOj8g75RHCKf0yKGy0soQ==
-X-CSE-MsgGUID: kPL+1tkkSqa6AtQ7TmLi/Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="21190920"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.90])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 03:30:12 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 30 Dec 2026 13:30:09 +0200 (EET)
-To: Luo Qiu <luoqiu@kylinsec.com.cn>
-cc: Rong Zhang <i@rong.moe>, ikepanhc <ikepanhc@gmail.com>, 
-    mpearson-lenovo <mpearson-lenovo@squebb.ca>, 
-    "derekjohn.clark" <derekjohn.clark@gmail.com>, hansg <hansg@kernel.org>, 
-    platform-driver-x86 <platform-driver-x86@vger.kernel.org>, 
-    linux-kernel <linux-kernel@vger.kernel.org>, 
-    stable <stable@vger.kernel.org>
-Subject: Re: [PATCH v3] platform/x86: ideapad-laptop: Fix DYTC profile
- use-after-free
-In-Reply-To: <DNXTXMTEPTB2.2HYVEJLN8PW65@kylinsec.com.cn>
-Message-ID: <8d1a62a1-db53-0545-4d6d-cf4f88a76fc0@linux.intel.com>
-References: <F06BA9926C942537+20261228023508.182979-1-luoqiu@kylinsec.com.cn> <179856897108.738135.6184790180406564112.b4-review@b4> <DNXTXMTEPTB2.2HYVEJLN8PW65@kylinsec.com.cn>
+        d=gmail.com; s=20260707; t=1798630903; x=1799235703; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:references:in-reply-to:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7zyE0NT+cVr5WX+7HCXZsvoQoANDYVu2X/Dr8/94iTg=;
+        b=AkRRCqgRpVOyKA8tN5AOyjEvXh8XVQWSFvk9F08D1qED3zIF3ebkVgAu+utXKKXAlz
+         EqiHZNrXV2hKWodJolyuj8nQgyiFnY31lBOgxTIgHQd2pQX2zsGwsigexSzQLeiDbixS
+         p6109mk8uKlkUNjPWEt/1Ee+T6mkempXEGFhVYFHZSTH/MMLL4tPWp4Z6j1I7mbjVuCe
+         0/VPefM6ykR1+j2tGuiqajh3ZmUFCI4XrhomRfFEDMesMRv8OEN2H/JeyPydLr2XSu7O
+         +RCPlLV4/8LBXC6n+cB75q2JIitIXNGj5Xyg/zcMIeqr0LEtinS7J8KqHkDQuEoaNgU2
+         4qsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798630903; x=1799235703;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:references:in-reply-to:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7zyE0NT+cVr5WX+7HCXZsvoQoANDYVu2X/Dr8/94iTg=;
+        b=0+3PsG2c/R6GyViwzPPO5PtTquiChf9dE+3VmQz7JR/EGJK4KDKX4ZRZKOQtI5mHv5
+         4695jauAbSX/wt7l0zEvXsBQvRoB1D42TdAcoiwZVGyp3B8IemANMgJQ/4bzAQR+2K6l
+         En8WUYH4eA/vqqO0jmAsvJNf6NFJMSUTHKHXKnbvPKkxJ/nBZH4lOvDFYI/Y27i5tq7S
+         seOJ/vKii0kXTtOE43EjFLrXjYRdJsobNmCG4dYpq59OZPqWW7nIxS1TS793M6uT6lwA
+         ezYzfYeUhgkEWQGVkjW8PMu6F75d4mocDPb2k5cHSYJ9VNKLx54ycoGXhAItEiA/L83i
+         xUbA==
+X-Forwarded-Encrypted: i=1; AL+hErEGnS64C3NBgLmbRztibhxAIM6EXxEmgzn/tq/IecDfROOQkiHzYnxAL9Kfk/KlAXpkQTYZSHBVWIBZGcBX1Zq2qBQ+@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGT2xrujbUqs4kWStr9c9Zkbx168NXj+CJZ5hxR76XpxpkDDg6
+	Ebda+s6b7vTEVvdaA4V1Cys/qMbvuyA/Ayeim29Ep9oc/dvggchL+4s0MtjLm8wyEhQ0YPPTph9
+	cp5rks7LCTBkaz4oTPQt8bWp/tJpsEvI=
+X-Gm-Gg: AZFdTZeGgQM60IOz+WmFXvebCljcJJ+KF1XRmD7ljCjf2s4E0qO1OUqRL8rAr69mORl
+	uoh45g6m/Sx4ZDRcN6e2HnwfV/XnN50/PsFevraimb1vLSr0aHC4kR+TEhmPbbYFqrzJn0bqv9A
+	S25wUclk3uS5FaAcSFSw0FYpCSbTQfj6M6QggSml/SHBDT8f/8smZKJ87mzo+U4tihwWQvrYgMc
+	oqz1D+wCzX7BRGBV76nN7hOB+NSxy/Vp98nEHkikLuDJhy9lRr6IH8RaDPWZ33mPECJDzxvHHdi
+	XFCP5UF7NlBqwHiY2kxR6PqgQmSBKcuj0gAqFXHcn6qCj37swtou1Kam91apeT6cXWQjF+A0GtY
+	2/Dx7YmANOYUN1bRoq7B7sPJhNp/RLypXovP647MJu+yrPHBUZ6Hmzs61xHFfYFywO9FHCzjAby
+	7Gu5HV1NLnokJjwDEu7GQ8GfH6ufO4DwS7sIcaJgPnCcmlV5XI9krxdH1cCw==
+X-Received: by 2002:a05:6102:6444:b0:7db:1e51:2732 with SMTP id
+ ada2fe7eead31-7ddc00a9852mr8066312137.27.1798630903181; Wed, 30 Dec 2026
+ 03:41:43 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 30 Dec 2026 03:41:42 -0800
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,207 +107,88 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-780719046-1798630209=:1073"
+From: Maurizio Casciano <mauriziocasciano7@gmail.com>
+In-Reply-To: <a1cefdbb-e569-8a53-59d6-033046a884f6@linux.intel.com>
+References: <20261229231729.1593026-5-mauriziocasciano7@gmail.com>
+ <20261229231729.1593026-7-mauriziocasciano7@gmail.com> <a1cefdbb-e569-8a53-59d6-033046a884f6@linux.intel.com>
+Date: Wed, 30 Dec 2026 03:41:42 -0800
+X-Gm-Features: Aa3M54orNHBmDZwb3o4k55QVspKorn-pzY0iPqFmlp5cH9vkB33Tub6cJLGeLt0
+Message-ID: <CAO7O_xiCNcSV_2xtG=SLiEp8a-wWjs=oMcX7=9_yDPruGdaiew@mail.gmail.com>
+Subject: Re: [PATCH v9 2/3] ACPI: x86: Skip DRV2604 enumeration on Lenovo Yoga
+ Book X91
+To: ilpo.jarvinen@linux.intel.com
+Cc: Hans de Goede <hansg@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, linux-acpi@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, lenb@kernel.org, i@rong.moe, 
+	dmitry.torokhov@gmail.com, jekhor@gmail.com, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, bartosz.golaszewski@oss.qualcomm.com, 
+	dakr@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Hi Ilpo,
 
---8323328-780719046-1798630209=:1073
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+> Hardcoding these into an if condition doesn't seem the greatest idea.
 
-On Wed, 30 Dec 2026, Luo Qiu wrote:
+Agreed. I propose using a dedicated DMI table with exact matches for
+the X91F and X91L, storing the HID to skip in driver_data.
 
-> On Wed Dec 30, 2026 at 2:29 AM CST, Rong Zhang wrote:
-> > Hi Luo,
+That would keep the model names and HID out of the helper and skip
+only DRV2604 on those two models, leaving all other ACPI I2C clients
+alone.
+
+Would that address your concern?
+
+With Best Regards,
+Maurizio Casciano
+
+On Wed, 30 Dec 2026 13:24:37 +0200, Ilpo J=C3=A4rvinen
+<ilpo.jarvinen@linux.intel.com> wrote:
+> On Wed, 30 Dec 2026, Maurizio Casciano wrote:
+>
+> > The two keyboard actuators on the Yoga Book YB1-X91F/L lack the
+> > properties needed by drv260x. The driver fails to probe the ACPI
+> > clients because the mode is missing.
 > >
-> > Thanks for working on this.
+> > Leave the I2C addresses free for x86-android-tablets to register
+> > clients with the board properties. Skip only DRV2604 I2C enumeration
+> > on these two models when tablet support is enabled. The X91L firmware
+> > has empty _PS0 and _PS3 methods and no actuator power resources.
 > >
-> > On Mon, 28 Dec 2026 10:35:08 +0800, Luo Qiu wrote:
-> >> ideapad_dytc_profile_exit() is called from both
-> >> ideapad_acpi_remove() and the probe failure path. It destroys
-> >> priv->dytc->mutex and frees priv->dytc, but the platform profile
-> >> device is registered with devm_platform_profile_register().
-> >>=20
-> >> Devres cleanup runs after the driver remove callback, so the profile
-> >> device remains registered after its drvdata has been freed. A concurre=
-nt
-> >> read of its profile sysfs attribute then calls into the driver with th=
-e
-> >> stale pointer:
-> >>=20
-> >>   BUG: KASAN: slab-use-after-free in dytc_profile_get+0xb1/0xe0 [ideap=
-ad_laptop]
-> >>=20
-> >>   Call Trace:
-> >>     dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
-> >>     profile_show+0xe4/0x1d0
-> >>     dev_attr_show+0x4a/0x90
-> >>     sysfs_kf_seq_show+0x29e/0x4a0
-> >>=20
-> >>   Allocated by task 411:
-> >>     ideapad_acpi_add+0xd1f/0x2420 [ideapad_laptop]
-> >>=20
-> >>   Freed by task 7150:
-> >>     kfree+0x1c7/0x500
-> >>     ideapad_acpi_remove+0x148/0x3d0 [ideapad_laptop]
-> >>     device_release_driver_internal+0x35c/0x560
-> >>     unbind_store+0xde/0x100
-> >>=20
-> >> Subsequent reads through the stale drvdata also observe corrupted
-> >> values. They trigger WARN_ON(val >=3D PLATFORM_PROFILE_LAST) in
-> >> get_class_profile() and fail with -EINVAL.
-> >>=20
-> >> Keep the DYTC allocation and mutex lifetime under devres with
-> >> devm_kzalloc_obj() and devm_mutex_init(). Register the platform profil=
-e
-> >> last so reverse-order devres cleanup unregisters it before destroying =
-the
-> >> mutex and freeing dytc.
-> >>=20
-> >> The caller continues probing when DYTC setup fails. Wrap the optional
-> >> setup in a devres group and release the group on error so partially
-> >> initialized resources are cleaned up without a custom devres callback.
-> >>=20
-> >> Fixes: 0d882fae334b ("platform/x86: ideapad-laptop: Use devm_platform_=
-profile_register()")
-> >> Cc: stable@vger.kernel.org
-> >> Suggested-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
-> >> Link: https://lore.kernel.org/4130b5c2-34e8-8a3f-562a-a39f64a314b7@lin=
-ux.intel.com
-> >> Signed-off-by: Luo Qiu <luoqiu@kylinsec.com.cn>
-> >> ---
-> >> Changes in v3:
-> >> - Use devm_kzalloc_obj() and devm_mutex_init() and remove the custom
-> >>   devres release callback.
-> >> - Wrap the optional DYTC setup in a devres group, release the group on
-> >>   failure, and remove it on success because ideapad_acpi_add() logs th=
-e
-> >>   error and continues probing.
+> > Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+> > Link: https://lore.kernel.org/r/aae33d9b86ed44c6147cc178167e2459@gmail.=
+com/
+> > Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
+> > ---
 > >
-> > I am not in favor of the extra gotos.
+> > I asked OpenAI Codex to simplify the board changes following review,
+> > verify firmware assumptions and test in KVM and on an X91L. It
+> > helped write the code, tests and descriptions and analyze traces.
 > >
-> > Could you try (on top of your patch, untested, feel free to add my
-> > Co-developed-by and Signed-off-by):
+> >  drivers/acpi/x86/utils.c | 6 ++++++
+> >  1 file changed, 6 insertions(+)
 > >
-> > diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/pla=
-tform/x86/lenovo/ideapad-laptop.c
-> > index 9c1bcb1b4405..510bc1186619 100644
-> > --- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-> > +++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-> > @@ -1203,11 +1203,13 @@ static const struct platform_profile_ops dytc_p=
-rofile_ops =3D {
-> >  =09.profile_set =3D dytc_profile_set,
-> >  };
-> > =20
-> > +DEFINE_FREE(ideapad_release_dr_group, struct ideapad_private *,
-> > +=09    if (_T) devres_release_group(&_T->platform_device->dev, _T));
+> > diff --git a/drivers/acpi/x86/utils.c b/drivers/acpi/x86/utils.c
+> > index b6ef5dfb662a6..183028a657851 100644
+> > --- a/drivers/acpi/x86/utils.c
+> > +++ b/drivers/acpi/x86/utils.c
+> > @@ -478,6 +478,12 @@ bool acpi_quirk_skip_i2c_client_enumeration(struct=
+ acpi_device *adev)
+> >  	const struct dmi_system_id *dmi_id;
+> >  	long quirks;
+> >
+> > +	/* x86-android-tablets supplies the missing actuator properties. */
+> > +	if (acpi_dev_hid_match(adev, "DRV2604") &&
+> > +	    (dmi_match(DMI_PRODUCT_NAME, "Lenovo YB1-X91F") ||
+> > +	     dmi_match(DMI_PRODUCT_NAME, "Lenovo YB1-X91L")))
+> > +		return true;
 > > +
-> Hi Rong,
->=20
-> Thanks for the DEFINE_FREE()/__free() suggestion. I am preparing v4 and
-> have a formatting question about the cleanup expression.
->=20
-> The concise form is:
->=20
->   DEFINE_FREE(ideapad_release_dr_group, struct ideapad_private *,
->               if (_T) devres_release_group(&_T->platform_device->dev, _T)=
-)
->=20
-> This matches existing usage in files such as include/linux/tsm.h and
-> include/linux/i3c/master.h, but checkpatch --strict reports:
->=20
->   WARNING: Statements should start on a tabstop
->   ERROR: trailing statements should be on next line
->=20
-> Splitting the if statement onto two lines reduces this to only:
->=20
->   CHECK: Alignment should match open parenthesis
->=20
-> Using a small helper function makes checkpatch --strict completely clean,
-> but adds a five-line helper for a single if statement.
-
-Checkpatch isn't always correct.
-
-It's still a useful tool but sometimes its relatively simple heuristics=20
-just don't get everything right, so use your own judgement.
-
-To me the above two-liner looks fine and there is no problem in=20
-understanding what it tries to do.
-
---=20
- i.
-
-> Which form would you prefer for v4? I would prefer to keep the code conci=
-se
-> unless checkpatch cleanliness is required.
->=20
-> Thanks
-> >  static int ideapad_dytc_profile_init(struct ideapad_private *priv)
-> >  {
-> >  =09struct device *dev =3D &priv->platform_device->dev;
-> >  =09struct ideapad_dytc_priv *dytc;
-> > -=09void *devres_group;
-> >  =09int err, dytc_version;
-> >  =09unsigned long output;
-> > =20
-> > @@ -1239,41 +1241,35 @@ static int ideapad_dytc_profile_init(struct ide=
-apad_private *priv)
-> >  =09=09return -ENODEV;
-> >  =09}
-> > =20
-> > -=09devres_group =3D devres_open_group(dev, NULL, GFP_KERNEL);
-> > +=09void *devres_group __free(ideapad_release_dr_group) =3D
-> > +=09=09devres_open_group(dev, priv, GFP_KERNEL);
-> > +
-> >  =09if (!devres_group)
-> >  =09=09return -ENOMEM;
-> > =20
-> >  =09dytc =3D devm_kzalloc_obj(dev, *dytc);
-> > -=09if (!dytc) {
-> > -=09=09err =3D -ENOMEM;
-> > -=09=09goto err_release;
-> > -=09}
-> > +=09if (!dytc)
-> > +=09=09return -ENOMEM;
-> > =20
-> >  =09err =3D devm_mutex_init(dev, &dytc->mutex);
-> >  =09if (err)
-> > -=09=09goto err_release;
-> > +=09=09return err;
-> > =20
-> >  =09dytc->priv =3D priv;
-> > =20
-> >  =09/* Create platform_profile structure and register */
-> >  =09dytc->ppdev =3D devm_platform_profile_register(dev, "ideapad-laptop=
-",
-> >  =09=09=09=09=09=09     dytc, &dytc_profile_ops);
-> > -=09if (IS_ERR(dytc->ppdev)) {
-> > -=09=09err =3D PTR_ERR(dytc->ppdev);
-> > -=09=09goto err_release;
-> > -=09}
-> > +=09if (IS_ERR(dytc->ppdev))
-> > +=09=09return PTR_ERR(dytc->ppdev);
-> > =20
-> > -=09devres_remove_group(dev, devres_group);
-> > +=09devres_remove_group(dev, no_free_ptr(devres_group));
-> >  =09priv->dytc =3D dytc;
-> > =20
-> >  =09/* Ensure initial values are correct */
-> >  =09dytc_profile_refresh(priv);
-> > =20
-> >  =09return 0;
-> > -
-> > -err_release:
-> > -=09devres_release_group(dev, devres_group);
-> > -=09return err;
-> >  }
-> > =20
-> >  /*
->=20
->=20
-
---=20
- i.
-
---8323328-780719046-1798630209=:1073--
+>
+> Hardcoding these into an if condition doesn't seem the greatest idea.
+>
+> >  	dmi_id =3D dmi_first_match(acpi_quirk_skip_dmi_ids);
+> >  	if (!dmi_id)
+> >  		return false;
+> >
+>
+> --
+>  i.
