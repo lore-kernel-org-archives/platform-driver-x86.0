@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798648513;
-	b=a6xERn4RY3d547b1xAUHzK1yrJrvYy/6z10XwRK1t4niCyTnD1e15G9/uSOjd51SIKC+
-	 D/WpC737fB9e5dC5GSyic7yiVH3qMWgh/Wq+A402lVrpLGzx0rzdPlfnglKC6A2NQl1vm
-	 tS1fRg4/wb2/xAR+tjDeEESHpjx7S7wNvTivGBQrnqCpJYRIoDvbHfQLkMMP3tqAZO2nI
-	 BEzix4koXgCGz8Lx4iJ5sAa4ZEMbKRhujbbeFQz3K+1vYQBwFcwiVF8HySw9QBzBkKSTK
-	 rnLRI7mXwEEELzntktigokCS9Z75ij9Zx/JXZcAhcxv9fK4EJbwZFudfarTs9sfE/nw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648513;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=kcfmsMR4v8HGD7F/kKrMZ9808NFrmVl60VEKBBpDCe4=;
-	b=trSBRG2WLUPu9EJ2xYHOAPuwAlFTigjed26a/tyHP/NTperFdlui/7FGai9M2naAbkxl
-	 gP6BNtlq1EJ0xDjVPFyYUgUZdrHPLSsQJHgxvA0WiWiACr32xHwSmp9Q7N0QEaud04xxH
-	 a4UQffSMwoQ9cn5LTfjhc3OfBCzQBD/0NFnQGMXcJLJCoNb4J745J4lpw5b++iI9nAb8q
-	 fVKP16BHPItYbFW7Ru2K5MZKpWzuv+ghZyi6Ry7WlVhlhjX/4R4A+dXDVHsMMT4YS7Td3
-	 ljgihOS/sSVsIJRkwCEi9cKGn+nuJydDOptDZ4Ce0fwwB2ImYfDba6h59et9NWyalvA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C6p+sKYp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.231
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798648973;
+	b=KK8ipzuUMe/IySZzhL3xXV+nel8FANMuaBLJzNq3fWER2tWhS0X2VPG27u+5IujBap61
+	 TCqGzQsOmdNE5gIQRRRyrefZZcu1uy7ey183EguyalIgYgD61dY1nRtfaLAMXtXD7KYSv
+	 mGzjsqbMNgEQabIL9L/96liOyW4/bW1vN85SXWyeEdRyFxOyHW+aKtbFa5DhtVkzS7pUV
+	 HcD/ptSgo8AtI560Bg1Xfpei7FbNpT8YUTLCSXhhqaC1tXGgU3FcEUBfDtI5RXHL2Vzmq
+	 DTk9Cd8ptdDYpKNjAE3kRQQnwHJaN5KD/alMSjQE0Oiz7kCqwaLwQqjfcqh6V4CmwkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648973;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Info-Out:X-JNJ;
+	bh=GHpCY5XpkxO8bpfzjscK5I1Tud8RVX3SwpFetTs0IG4=;
+	b=hWWDAIaVcI9sBSAouP1KPsL+ufIL2IgEIGSj3mDcvz2EihdE/LZT0/jWA2H5KRFO+Ubo
+	 sa5Jy1grmD45WHy5mUYD3JmbhdaFGMvyIGkSoSpIXAvMPMRqcgFpPwosKUTH9EhwUqPW1
+	 DlcseKBYoPCWlh2qSUajf0lN9kAMIjLE7SJWhvSe5sY6KYXK0kGTtPPzoZ3vL5v14U/Cf
+	 jRgDSR0BwAsUr0yxNfkbfP07LbFVgh9KPi/hgO9EoknW59vUr5Akk9aT0u4EiNJXZhGP2
+	 BSSp9/nJzIj+mH2zrSa6kzavR3+GXc+Rp01zk4jmJ5b0wy0BidQgER3Ep/bi76d8jMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ciderboi.xyz;
+	spf=pass smtp.mailfrom=ciderboi.xyz;
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=gsm8Z75a;
+	arc=none smtp.remote-ip=57.103.89.231
+Received: from outbound.ci.icloud.com (ci-2005j-snip4-11.eps.apple.com [57.103.89.231])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 798FF606A31F
-	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 16:35:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 798FF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED11606A31F
+	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 16:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED11606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C6p+sKYp
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6cf0c1da5adso8262075a12.3
-        for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 08:35:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798648512; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rHYsxBhfoOLjD6Zl1CfYghzHojeOgNYt5cpXU4qrW8JKxkcXqM2U32v5OJVLTpV99i
-         4HBOWkEodppWyRuVf45qDqbjKkV8SpftBhhX+joHYzfyT+CuVtuZ8aLoV/Z4iQH/Pv20
-         sGpJFZbEONB2lwN6BTS8QoAd98hH0U8VaKm9F8W0YCm+b24u+813fcM+FLhbzj69Yp4B
-         I9iwsOJYGY5/pYTq+FbINoOSa1U9byxy5Rd7F5LSWD1HOLVDJ0ugr5P8RFYg0VATx4Iu
-         2NB/rGsn8OWmrupzulRQw0zOpEy9M5AptlVY34KxZSAtewLVkYNlDBdMu7Wj4frnl6mS
-         T0xw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=kcfmsMR4v8HGD7F/kKrMZ9808NFrmVl60VEKBBpDCe4=;
-        fh=IqSwYhr0aLm8y43Wug2gUVwhIaFGlLTqDOzqFCogFGE=;
-        b=P7RQTFJlSUzFBczp4LnBQf2jO1XY1A4ARhIIZ1r9bFiUS0NuRYL/+9/8v5yeTWse68
-         eEXW2otvkPr5YzW+gSTscPnG+nacVR4Sk/r3bh7eQJ7z5dwt5dzflQojN9doZ8xG682j
-         K5ad7HiISCb8xl/XNZi0LpJSY+r9iY1ma7ejfO5wJJGOcuuo9K/V5LWeoDJtm+nvNWIL
-         dWPCQqykxmfU+6L2PBtBgEL8XB++E+oPN1AEWOPxvR4rPwcYEA/ZqGby2LGFgNqku1tU
-         vpF72r02XV5NzOZ1sa6utgaZbjIo/slxphQl0Sl5qDzwjmzTBvOxjLHRwAayfbqb1vJ4
-         ZTaw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798648512; x=1799253312; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kcfmsMR4v8HGD7F/kKrMZ9808NFrmVl60VEKBBpDCe4=;
-        b=C6p+sKYpydJRY8/tHew0coeBRQJs1YxbRhbkbPYcZmR0qhoyhfxxUp3/ZcxWT5N8l9
-         MHCWpy7DHWv/kTTCK5T/1xE/pBMpYNOqb1FgeAHEkNCtNJ0AH89MjX1OXQC/GD7Ohu6z
-         Ra63j9NJ9ESppVZlGnrW69y39tbF6EUqEjf+vZCIlVVV9iT9HqupwEOmpfcduq6TeKQf
-         HSkoh02JYEZsezPlZmUAW9w0DYo80rwQQE65VJ48qM6wCmb6oHMzNJ3lkYBsOz6gns1D
-         dfUL0Ffcy4bReC8Dk9b0NDnVzqbbpJji3eplBDtXhEXBouPKd2GJx/rJes2kahS1Gd2T
-         ChxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798648512; x=1799253312;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kcfmsMR4v8HGD7F/kKrMZ9808NFrmVl60VEKBBpDCe4=;
-        b=QqomRqnIwbOKiRhlzqRNyDSNRZ+WcxonYH+XuKk+IviUhip5cfeQ3GBp0n/goHEFlm
-         QJzDy5Qr8DRVG5EFevcrQOqIUCbwSJMzoo4NzXxJQ2ViVF/nYwfCSBHo4P5q3ChI7B/8
-         /0FvG0/YO+jJ69udpYa8cxo4VJfZaPC9B4wsZYiKZfLpwqUxCNj6IKr2b2eUeaizvVYL
-         BnzUkn1XfDKy2IUiJFsR9rSjHRV9PRLtcd8ZqpYBmBJMMUID7UwFAdfZ9z58mOGMsT0X
-         9ph6bLmvGp8ob8zsf8UMxCWWC1/vhSTWiJ52sTPTPeDDTzzBN4Q4jvSCHQVXyhNo6dq4
-         qd2Q==
-X-Forwarded-Encrypted: i=1; AL+hErHnt569G1S71lBjw4uFiniv0QLBveyUiKH5pne7B7cCnCWO7aHwQGyRfQrWjzl+8isAwGdVi8t3H8JReVpeUauB6mnv@vger.kernel.org
-X-Gm-Message-State: AB4q+uEb8f8fBYSNUnmu3GdGZ40xHP25OxRi7Jx0L/HBccJnOtjMyflm
-	RX65NXNebqiGbeAO4uav1APIl1TcP7f1xZi5h0edPbR62nvRwfxrUEUiQMjV6Nyc3FF4ncpLLy6
-	bx46vvH25qXQosAC3PXka6mg2WmIamFI=
-X-Gm-Gg: AZFdTZfVT6pQ9qdTLGveA+PyTnXPq5NSY88Ndo/hKpTvS0fNOxnAC6mOb+dzJEoqgGK
-	r4MqFqyS257ro6izR5FPpqCgtdqd+CrIL1W25EKK2bU6NWwp90B5ZnOGb8IqYmCLG5jPEKa2XMj
-	FStS/Jo4andDpo0eHFZP3kJDmxBwDTwGAAOX8rGOWJ/muYV4S4DTjoYxrFQYlFKvQ7XxKCsIXg4
-	1XxEzO7CfnOkR/wVlId160wJsDvXnuUcq3gN6/D8+zKRIg3Ygdwudnz0xGAlZKyh3JDi/crnP3M
-	oXwI5VoybAqhXcrEp9yW5gJoVeeEsJO4yB2XirSzJowNcvmFuAfPi9KNTXccu44BW8gPlcPncNN
-	0occcyszHsp903k0HO1PGSd7X1/CbHrDTODaUnRagIgDXdpAas8S6/hphZmVA8ZfC0HjHOrlQWM
-	fAkJfZce0y7L/XN4zJAhjwVdHdoBMhyi1yXXGePCzy8Uv8ZQ==
-X-Received: by 2002:a05:6402:c506:10b0:6cf:237:3a4a with SMTP id
- 4fb4d7f45d1cf-6d30045f027mr8551406a12.36.1798648511783; Wed, 30 Dec 2026
- 08:35:11 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=gsm8Z75a
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPS id 5AB511800443;
+	Wed, 30 Dec 2026 16:42:51 +0000 (UTC)
+X-ICL-RepId: 01a2c7d5-4024-7327-95b4-187ebd3a6887
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798648972; x=1830184972; bh=GHpCY5XpkxO8bpfzjscK5I1Tud8RVX3SwpFetTs0IG4=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=gsm8Z75adkLnodAX0G9t8XBWq48iS+LAm/A69i7F4c5mEEcy/p8mOI5A7MQ5SXc6lzyPC+fS+jjydIEXxma9d5rzUdWkrpiOSiUCnVNl2Vt7Bz6L8OU+NvIea68+WOzJlYXVUEzlNykuQRKYsUbCJhJRXZFAYeOyxDl/pRoryyl/ps9MqJ8TXFGAjNDgRzYXUq7eDo47AI/+cqkADUEi/fPIp97FhZnA44PrycjRec1nHKVg6WH64sP+gmB2solflwhNEBjsUUJaV2+ekA4K1oEZDJMpNZINjPdwqjPBEhdQ5Ga+HUzdKJt2GWmlcEhhRL6gxsioyKEvC7AM8ZWqRQ==
+mail-alias-created-date: 1729973774170
+Received: from omnibook.tail82b8b.ts.net (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPSA id 8FC07180015E;
+	Wed, 30 Dec 2026 16:42:48 +0000 (UTC)
+From: Nitya Naman <me@ciderboi.xyz>
+To: Jorge Lopez <jorge.lopez2@hp.com>
+Cc: Muhammad Bilal <meatuni001@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 0/5] platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
+Date: Wed, 30 Dec 2026 22:12:31 +0530
+Message-ID: <20261230164236.4832-1-me@ciderboi.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
+References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -104,31 +67,71 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
- <20261230151106.6320-1-me@ciderboi.xyz> <20261230151106.6320-3-me@ciderboi.xyz>
-In-Reply-To: <20261230151106.6320-3-me@ciderboi.xyz>
-From: Muhammad Bilal <meatuni001@gmail.com>
-Date: Thu, 31 Dec 2026 02:03:42 +0500
-X-Gm-Features: Aa3M54oTehvyj0fBNaudO8zSC9i6lrgr7pxF1tAZL7eNZOP0pTLN9fxyOZIqzH0
-Message-ID: <CADqcGBktyEiY1mE=6P8tRcSYo1eBFfQu3mwwmrVrNASiuMfFFw@mail.gmail.com>
-Subject: Re: [PATCH v6 2/2] platform/x86: hp-bioscfg: Handle plain ACPI
- strings in BIOS packages
-To: Nitya Naman <me@ciderboi.xyz>
-Cc: Jorge Lopez <jorge.lopez2@hp.com>, Hans de Goede <hansg@kernel.org>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: ZcG_hpRl6buG9cae70DlCVfM62UQJ6Lw
+X-Proofpoint-ORIG-GUID: ZcG_hpRl6buG9cae70DlCVfM62UQJ6Lw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfX3M7wbg5560cn
+ cljRhyWGfg5yz6mC2ohsdKQ9VGcqx20S/a8QRJcwDih1ZQRGM51fnZyQJqv/psXKl7CzCPOd6fV
+ IbStW8jrkTN7OurstzTH5vZAqDcoVzU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfX2abLvIs1Tfj3
+ XOzK7DFk76R8DWKSUMN2i/xTHJFM920ZeI2XBftMxSCXjoh+gfIrAm48PamCkoYREzfdfeKbCyQ
+ y4xN1GrdvolXA5lZm1Pkike99kSgCOKHSU8z2L4EgLy6nRd+kLLl+F/5d89m+TOYzBJP6GAfSKB
+ hoEzDa0uOqZUL1Y4g2ddamB0UWUonaJHruuLv3UDcxc3q8OFbhEfA2aF7+f7LKZZXDO+c5Y5dTF
+ OgmwGgypJ3gdwTDf2pRdEw4wnKEotoMOoBoBcU85gY2/qxcoFW7M15l/pitkElh8S9mNo3UlXxp
+ UGd7yFJj/ZXECMdHeqh4bAA0HzFQRbuTOBlr0NkpXD28Xvms3BJ6rmHceVBeQ0=
+X-Authority-Info-Out: v=2.4 cv=U4UHnuru c=1 sm=1 tr=0 ts=6b35348b
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=4Xuvw5ty44FKcjjuTMQI:22
+ a=oWYcVIGqaGDoh1jIfkx-:22 a=8N_obB7BCdlyIKhzMTsA:9
+X-JNJ: AAAAAAABydcM9gaRpH30SmGPzyFw5dIlU5jmrXl0TgzQoGDw7/NOS4IA0NAdHCP/QfGRJN
+ PedUbGpn4IxJeX0Hv+7w8dhZm4CjRl+PVWneqpMOaMR3cvL1w9bZSDY1Pw+He0kAaat1uP
+ hDpbwVLuCp+rW4/AKLMYE3NyidWA9UzwKADJxnjp/sHEYJyVw+m4WBaz75T51pOSwbRD4k
+ NCpB9pH3dwv1RKJdhCkbH8Rena6cQDs4D2mpvWq707D2byvXGA3y4EKqu4jNoSTbgYhlXt
+ jR878WDUF31sWpttdaj0KzIe9hV4Ms5bJ1uj729/UTycPJUwShyhn2HAeHMamO9KshgWQG
+ YPtWyJFSEwY/INRWmLfyW8RjDPcfraXRuRfQCyOdLja0yP4TckqAUWojKrJIDrwKvHek2E
+ FMhcIYJw4r9izk4U3IbOtw9o/+r2qF5KKNLoXxNXsGWpbwQ3fa9Bktg+CZC4HFI/LDk9Mu
+ b4pjdvBk7qmEdjabrBUoHcDoWdcgNEbnxqdHiHHzUqHDBNsZN2Cf7JqdSLbOpOVhbMJkuG
+ Q6g6Z6FKs55iQTgaBW3ZsIk37AgzVP3sfVG0atBIMd5jbO0Ol0adUE3TwHCTJccuxokhoN
+ eCW7CxEtTmcYSyKCoX8HJdQkcQu9nIqqDkuHzRWxx7JCWD2XjtfmZtAfzzUTKuK8O5HJKl
+ 2OzHHEKdhR/B9s0Rn2l9VYnwmZSCNcMvURnIxFW8xuOxqbFhSNgYOA2brUPfGIYKM1gPY8
+ vlGyydUj+25jVy5j+mpy2Xm99M/buUs+CaJsD2B453muk9Smqu9auAUAlzKwr/hIb+BWu/
+ ClXjBwMB2z+XA4y16pny9qiJknCKJ5Ctf+BfqxSmuCK4+tI0UZPVxiNCxHFEOQA7xB0VdU
+ cpYINpRCfRpUKZdBGZ8l4zctSXr93HPtDsOuz/LRmzaDrsHH4nUis5ednbcGQotYSq1t7/
+ uck/wm9hzs8Cy9kqn4gLyIe2EZgGXh6BkD61wy4jcVDMiAyHL8ei6ud601C5WPZ1s9US7i
+ qcp0PXoe9nCGnmivNvwDTSl25hfsgJ2Jxp3XHSarmC7ABkKIlieI/xoNZ2z3MgJDZv4UBz
+ E1YK6qWKHUnDfjvCuYViA3x23imCnQ5rZSyvN25RSdeBUIkTPABOFzWtgEKAeYYXb0pZFg
+ HgFXv0dcTmjrgd1Sl3a1M+oSigu7YqUMlqbrUsBn5jbHdR7hBIszZh14Q1wNXQz7GpD9Jm
+ kH7BZUP2d61DeDjZU/N8kxtMWaDhZIH5JBg=
 
-> Use the wrapper for all package string fields
+v7: split patch 2 as requested by Muhammad Bilal; patch 1 is unchanged
+from v6 with the Reviewed-by kept.
 
-Too much in one patch. Split out the kstrtoint() leak fix, the
-elem -> eloc guards and the ACPI_TYPE_STRING checks, each with its
-own Fixes tag.
+- 2/5 compares eloc in the integer/string/ordered-list/password string
+  guards.
+- 3/5 checks ACPI_TYPE_STRING in the multi-element string loops.
+- 4/5 fixes the integer VALUE string leak on kstrtoint() failure.
+- 5/5 adds the validated plain-ACPI-string wrapper and converts all
+  package string fields; an empty ordered-list elements string goes to
+  exit_list as it did before.
 
-> + tmpstr = hp_convert_acpi_string(order_obj[elem].string.pointer,
-> + order_obj[elem].string.length);
+Nitya Naman (5):
+  platform/x86: hp-bioscfg: Skip unparseable enumeration elements
+  platform/x86: hp-bioscfg: Compare eloc in package string guards
+  platform/x86: hp-bioscfg: Check element types in multi-element string
+    fields
+  platform/x86: hp-bioscfg: Fix integer VALUE string leak
+  platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
 
-An empty string no longer fails here, so elements_size becomes 1 with
-an empty element. Before, it went to exit_list. Keep the old behavior.
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  | 125 +++++++++++++++---
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |   4 +-
+ .../x86/hp/hp-bioscfg/enum-attributes.c       |  47 ++++---
+ .../x86/hp/hp-bioscfg/int-attributes.c        |  16 +--
+ .../x86/hp/hp-bioscfg/order-list-attributes.c |  26 ++--
+ .../x86/hp/hp-bioscfg/passwdobj-attributes.c  |  31 +++--
+ .../x86/hp/hp-bioscfg/string-attributes.c     |  15 +--
+ 7 files changed, 184 insertions(+), 80 deletions(-)
 
-Muhammad
+-- 
+2.56.1
+
