@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645393;
-	b=lWzSsIALyX45S1YFqazryWE4ml+5kpJmDO1L0IgdQ/DNCeNXjR2J3kInjyPGgzFf1OMj
-	 Z1NvKTzAH5RbOJf7Lle/FfDV0k95KjwcyrpqfTKs8IXSZhkRFrPMcQUK5pF7mIAjnqSFT
-	 laRmNAYULAKpkp7A2YEY++ZfL6L47RvnonGjn4Dxc9zQuk5rFuWHKpZPNHFZ/4sl6ov3W
-	 InmofRHj9i7s44TA2PWp4kBRDHlga1na1J8tbW5RSwUfxvticNNe9tP0qQD4WNctSfH7r
-	 rf91XaGtKtGxfDqugCgFMZ50/HaM0LtHaHva2yKzfOZqVr+uys2Uy+R+6dkyIHAjWoA==
+	t=1798645398;
+	b=w55pV2vtLoG4CRGkb+g//4fVuRavUgIFFJEufYakewpIErZc8QybOBNhMfyoXNAIRhd0
+	 Vw9ceg0RJMIDHe/SS7NNMqGLy4aDh1/agP6WivuZvyzcvXVAaxWCKmpsGaT5sBrwza5wj
+	 NhgE0pQ1D7eQkRE2Sv9ip+xZRObFx6xHGlyp4g8GsZUNCtlaRt3HTACYjVCzpEb97u6pA
+	 vOZH8u3RxBASdaTM9HNRr6j/c1g5uFL/YAEnmzMVvIVX6nRd5Lyx2ESuETI74NJjbvXcB
+	 sHYRUpu5t+FAgoj/xHC2mttPLuKfuKqzkNeSORUknl8t9ESThypuGgGB/YIrO1OjF2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645398;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Change-ID:Content-Transfer-Encoding;
-	bh=w9C194BlKif0fhh8dyTxmzk4BjcL7s6FM4A13lz7Hxk=;
-	b=lt44QBK477Uh+iQG4pZLR+xg7wPu6GBCgPeAwwpe3THaEtexNRtUP3Z1dcyn8dlgMSww
-	 Q0Ojor8l3TQDnP3aI8f4BBq/QKforA2M0BZ4yFmGpIzbjk6gueeWO0eJWhtg4pHZEYMFR
-	 cl1sHPlPnWJCMQI1DLA0wrx9MxQeRcqUExDk9Ny5UVnFBfANoztbg7d6A/d9DjNrBWQ3S
-	 Hv9H1juPTJMA3CmAe9iafhy8BBrbpt/y2B6d2l4+zT38uOYPQp+ijEXf8NESUpqrDUXu5
-	 Z2aJdrDTVn5l8XROw+6aXomSvrl1Q9DeabIvgrwfVGcHv/0Kl8LzJWDwUMFCgZVe1+w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=XGzXbBpdP6/ZsIOJ+Z2+PPRA5QZ86I6UpCrjnQw94DI=;
+	b=cVNXR4ytXC2Am2VBGSbSsVbfYxXyBNc2CT6972LEO/CPhFdollZ8nFDpVuFxrDUGLZBi
+	 QR1L7bSwt85Jj8QTmq6fejlIw1Y6g0UW+u4fb5/PPh7IGr5lWVR0qWLxWZCSu1roSX/xj
+	 V59nF9IKD7lYa96BTcMImMhcxxBQVZvITNUurQThwKTtDARm9Vb37dDx3WqtqOys/YIsx
+	 LHc+ivovAZhLIt+ed0ioNNPrvLYAvag6qwMIiAr675q8mZdQRRvoFKV3Xk0ZfrT4pwzjQ
+	 lTxhH/mj4e1VTf0y5nxYl80nLf15FEexN0VgfKWkGEO1r11Y3yb8KMkFZgvTKL9fgOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j99rLNum;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gEQjbrQN;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C466606A683
-	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 15:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C466606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD4B606A31F
+	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 15:43:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD4B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j99rLNum
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bbeab7f0c3so3047258a91.1
-        for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 07:43:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gEQjbrQN
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so3594529b3a.3
+        for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 07:43:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798645392; x=1799250192; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w9C194BlKif0fhh8dyTxmzk4BjcL7s6FM4A13lz7Hxk=;
-        b=j99rLNumeLN09hXYrj37WJxGSRd5LnvvWhHMqgGQRofjM/7sl5DTynsmm75MXvRgz1
-         e4NciPFqL0/louVRWmUd8bDOeNhQbmzS17K5/Yl3zsWADYXWdJHXXy86oTI0y2Yjgojm
-         sPkkyFeyf8iAV02whhLK9+KI1MyAIDK+HCFIEFd1SgSUgRFVOwPRNpiqJZ9D8TeZduok
-         Z+/ZvM194KcJGwtZQCQlncrZVMiv7pvBVmnblca9Fz7+nDGAUDD7dInk5lXmr0JMriXI
-         HEsVPOs5csqOobUzwoGbiox3cabzt8sZ1zjWz7CayQ63cQVTq88eLhdjO+evi4uN2jF2
-         mhSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798645392; x=1799250192;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798645397; x=1799250197; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=w9C194BlKif0fhh8dyTxmzk4BjcL7s6FM4A13lz7Hxk=;
-        b=o9vIyg1KFfmPa2/kus8TrlTVD2u1Tg5EvURfyK57Ox6NH/vOPJ4BgY3TH9NwmHyGkQ
-         c7ZjhlMzYfloGpP+ynFCSnm4QoWJMjYgSAmuE6JkaXNrUZkcwBDHKKGTl+wRZtlf3XRb
-         Uad0Tz3RuupjfpqoYNlBFU6BViX6iTO6itNyUeG3xmpnhh8PQKbUIIsgJc2Oi3T9BeeK
-         wQSTrX0zW9qfEe2nROl8YTtS4XeMSH1mk0bKlM2393AAl8ZCKWcZJThts+u+UEuo7VPE
-         J/Ln+t8eyVwP8vtM+HvQA4soPIZHWb3Z5Hwsdmo78YRm0zGDxxrtSR4pdQgX3Q4EmUzK
-         Z3lQ==
-X-Forwarded-Encrypted: i=1; AL+hErGRj+r0W9HYoA53vcdDU1C4IdMlUz1944PLOJFC8Pn56+Lqpo+Q32oLSAj0LFSA+nVQ+fkm2aCtzDuubiZMiIMlxp1I@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwoqwYKKXsds82gBj6TFD5IkqXpjGijwELOZSk8m4bJgM48pny
-	GHpqn3joK+KjkQyE3R5Xw0WXL3f72VT2nXjBJAJQ/1MFGTgQl/eMzCaO
-X-Gm-Gg: AZFdTZedNOBml1XvkrGQqYTHSoolpe1mHotdEiuSus0sRoEi64ezyRziJ6mQhYTWYgI
-	Q66p/8G3BZsF876p4W4VP7AAXpWJ3c6pAFfKLBp05t7jM8zyA2FZ7sPlQOraQ7EqCdvVFptxtAT
-	Pu1ppBRFpmgx+hfO+SH5MUNFBS91MSj8k0EfAmH9F6K/9hLY8XWiv+4A59wHcW1IN+quYdPbO3+
-	WBrA2tUfV6ouqHqws2AkdCncHffyiLr9XYqGKiOFpoI9aIE1oL9xiePVAIkhRQohh0/9egnm656
-	cbIvK+4/9Sr7Jd1sET232YEd7ip58wEgPD2HAPEK6wqfimoF1HKhwqY6E2P5xmMybBYW/RFk3DF
-	jt3LjrEEU3mg4UMT1buzAM9AJVEcO63ke0ZJxy/DisCs3STIAc9dvKKNGA4/T5tXebCwf9cruN3
-	ouhiEPnGC7G+FLYPugh6geo7kf1cgvRzmCzdi6QrOGndE208xvBSU+C5kmb0AjRMH4fAmoPqssD
-	3YdnmuY0X2nUUqd9NJ8BqZb+2HyJc8fzUFKMRv+IYMovRaZIJeoCZDib/pQA7m+wmOpzBjrRvW0
-	dxWI+6RwHOCg7qb52GraU4+OVc1NfnogCeMIX8IReihdVAZXEveCID8Z0WM+VzTTmkPfUB7TXB/
-	drK8tAnc0HTUvGCcFH/rVUvc2HLTGQwIV3sDh+w==
-X-Received: by 2002:a17:90b:4a90:b0:3ac:860e:1af9 with SMTP id 98e67ed59e1d1-3bbbb8db03amr16194875a91.41.1798645392322;
-        Wed, 30 Dec 2026 07:43:12 -0800 (PST)
+        bh=XGzXbBpdP6/ZsIOJ+Z2+PPRA5QZ86I6UpCrjnQw94DI=;
+        b=gEQjbrQNMY74y7zhVDXJiudE8odNKtpkDSaUpOVUQjryEvJ5SHrm8D5NfhqQG11bLs
+         udq1QbHNaf2svRIpMDFxs7WPS6jam8wPH46dmgZa/m7O7T+3gPP1F0JEEbr93hl2nxV6
+         3f6gMcxdze9zy5mleMRgDIqmAXXnClrG+HAhT3B2dJlhgQR71UALAeZK4XQI3jHq3XgJ
+         zf5PSngUMcxfu+PoVvBiG1eRs4qQztSmT7GuUiKcRXTbYSdkM6a9XL9zFZQd1L0LXiSU
+         W9Ms7H4eE97B+psrazckV8m4W/UDTJudwz9isemlsIc0xsdEkOnXk6ibvCDy+2wOv2o6
+         BLdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798645397; x=1799250197;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XGzXbBpdP6/ZsIOJ+Z2+PPRA5QZ86I6UpCrjnQw94DI=;
+        b=0ZJif9jZ24W6/aq1/JaYOUHKcUhDZZJpS/vBvqwe7Jt+iclX9KxyFEoibAinuEKAVd
+         EbX7sC9YOF+AwnkqxmW0oarNCMUJWiSg1nDAD0YejWKm4Os7i5knoX/OEzS6PLKz+Ejr
+         LJRZioUe5bLKfSPVOzSGvSr03ebmoueiBM9KTr8UJeuo57LLqbTjmXKmv9l2W0RLTIul
+         uAW+9EmNAa2jC7oq9P8Ioigv4aTVVnw8g/CQcmHAYtkkV0VTL11eBcCnALecYGwLvL2T
+         u2JvcuWVmWUBJZBdGqqVIqjpaAWhbDgGXa5vTKSk5qM7G1p2gCBItJiC/pV6NRwteOUn
+         zOOw==
+X-Forwarded-Encrypted: i=1; AL+hErHBJdR84mBkTlnWtR15pJYNtq7XSCZZM8Nxht7yeOx9yW61/bToJumahGqPh829hlUxvlpM9Ws5D5ACy06f92x+/gqv@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2VRcwqt1W1E0AWaRmEOwvqrkI3dzEogaoo97GRhK+TxsT28R4
+	YYNDqZ+g2fMKci5MZBBeso9Jrnp9igw2tumZ4umEF64DSxLpm7ep1lY3
+X-Gm-Gg: AZFdTZdLtXl1iVOSjUPQFrFyUPRIZhzYPv4kvwMadybVX3WfLep4uETmmViTOdxLQ05
+	gNUlCQn2O8olGRgb4BcgeFkSy1k0fQoZcJ1NgB+EH6uH/Cs51Cl/6+ncJ41daaH8d54pAUj4tMu
+	Qp34E3IhZOebUiAwtIdgdl28Afa9Q8xATRVkjelWHcRDXc9l9XH9NRhDBdd7g4OZAcFOLVJk0NW
+	r43zMDhkwL8uw3/8dJyGq5dfx0g1jlp5hZIkDq1p641JopgovmfOEMw7ZBql+jDzxgRa17/GGE1
+	fmduR2dox5bMMDbZgPrz9dwPe2ymb2Y86SreeUPim9hxiAQF/qHnDM6KYx73Te/AiOnzjyC1yjP
+	B/1Jdz/dcf+NsxPYKeJO9cNFO+ILhI0QVzKk0/4xbIr0wcOa/oMRj5Zwnki5WtDGzEPZgNiIZzp
+	ASe423ZKAgykl06+2rgWFEE2z5TcglqyyKenUpaP+ydbLV6rVNsMIBvVCIVnHeYw1UQ88ttJ1U/
+	jAQRxKQyRRnIWx1Vyq7NsxkR50Z7us7hu4EEKN6F8WjWIwaYB1gfd64YoU3cNuohnvm3sgqW8Qw
+	WDo6MVNXkOwBiRctnItHe0IJIfHZqMO/tzE/eEp3BA+pR68WzInwSbdfElSWfSDha64IWSluBxd
+	In4b0txah0DsFSzG/
+X-Received: by 2002:a17:90a:741:b0:3b9:c8da:d017 with SMTP id 98e67ed59e1d1-3bceeef754bmr1049564a91.24.1798645396825;
+        Wed, 30 Dec 2026 07:43:16 -0800 (PST)
 Received: from localhost ([2401:4900:1c70:74bf:43cd:5a20:384d:3b08])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc08e62bd5sm35366255a91.9.2026.12.30.07.43.08
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc08e62bd5sm35366255a91.9.2026.12.30.07.43.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 07:43:11 -0800 (PST)
+        Wed, 30 Dec 2026 07:43:16 -0800 (PST)
 From: Punnay Sharma <punnaysharma805@gmail.com>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
@@ -88,11 +89,14 @@ Cc: Mark Pearson <mpearson-lenovo@squebb.ca>,
 	Armin Wolf <W_Armin@gmx.de>,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Punnay Sharma <punnaysharma805@gmail.com>
-Subject: [PATCH 0/2] platform/x86: lenovo-wmi-gamezone: Fix the saved thermal mode
-Date: Wed, 30 Dec 2026 21:12:55 +0530
-Message-ID: <20261230-lwmi-gz-selected-mode-v1-0-e51df87e7bf9@gmail.com>
+	Punnay Sharma <punnaysharma805@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] platform/x86: lenovo-wmi-gamezone: Keep the selected mode on events
+Date: Wed, 30 Dec 2026 21:12:56 +0530
+Message-ID: <20261230-lwmi-gz-selected-mode-v1-1-e51df87e7bf9@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261230-lwmi-gz-selected-mode-v1-0-e51df87e7bf9@gmail.com>
+References: <20261230-lwmi-gz-selected-mode-v1-0-e51df87e7bf9@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -103,43 +107,107 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261230-lwmi-gz-selected-mode-23a24bcf85de
 Content-Transfer-Encoding: 8bit
 
-When I select custom on my LOQ 15IRX10 and unplug the charger, I can't
-write the power limits anymore, I just get -EBUSY. tuned-ppd and
-power-profiles-daemon usually hide this, so I had tuned off for the test.
-Patch 1 fixes the -EBUSY. It's a small fix for a real bug and can go in
-alone, so I tagged it for stable.
+A thermal mode event has the mode that the firmware is running, and that
+is not always the selected one. On my LOQ 15IRX10 with custom selected, it
+runs balanced on battery. So after I unplug the charger, the driver saves
+balanced, and every write to a power limit gives -EBUSY until something
+reads the platform profile. tuned-ppd and power-profiles-daemon do that
+after an event, so they usually hide it. Selecting custom on battery has
+the same problem.
 
-Patch 2 fixes a race I found on the way. I could only hit it in QEMU with
-a fake firmware and an added delay, never on real hardware, so no stable
-tag there. It needs my lock fix [1], so I added that as a dependency with
-b4. Patch 1 doesn't need it.
+Don't save the mode from the event, read the selected one instead.
 
-I tested both on the LOQ (83JE, BIOS R3CN44WW) with v7.4 and lockdep. I
-wrote "x" to a limit, so nothing reaches the firmware: I got -EBUSY before
-and -EINVAL now, so it gets past the mode check. I also pressed Fn+Q a lot
-and reloaded the module 138 times, no lockdep warnings :)
-
-I don't have any other Lenovo laptop, so for those I only read the ACPI
-dumps, the links are in the patches.
-
-[1] https://lore.kernel.org/all/20261228105659.17254-1-punnaysharma805@gmail.com/
-
+Fixes: 22024ac5366f ("platform/x86: Add Lenovo Gamezone WMI Driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
 ---
-Punnay Sharma (2):
-      platform/x86: lenovo-wmi-gamezone: Keep the selected mode on events
-      platform/x86: lenovo-wmi-gamezone: Serialize thermal mode updates
+If the read fails, the old mode stays and the error is logged.
 
- drivers/platform/x86/lenovo/wmi-gamezone.c | 36 +++++++++++++++++++++---------
- 1 file changed, 26 insertions(+), 10 deletions(-)
----
-base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
-change-id: 20261230-lwmi-gz-selected-mode-23a24bcf85de
-prerequisite-message-id: <20261228105659.17254-1-punnaysharma805@gmail.com>
-prerequisite-patch-id: 2a531b0c0be08368fe2b1655eba511d6b13db498
+This is one more read per event, also when tuned-ppd or
+power-profiles-daemon already reads the profile. I think that's fine, but
+on the LOQ 15APH8 (82XT) every read also notifies the NVIDIA GPU [1], and
+maybe on the Legion Slim 7 16APH8 [2] too.
 
-Best regards,
+Limit reads use the saved mode too, so with custom selected on battery
+they now ask for the custom value. On my laptop the numbers were the same.
+
+On battery my firmware probably uses a new CPU limit right away, I didn't
+try that. The Legion Slim 7 16APH8 [2] just ignores it there. And the
+Legion Pro 7 16IRX8H [3] sends custom in the event when extreme is
+selected, so limit writes in extreme now give -EBUSY, which is right
+anyway.
+
+[1] https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1549#issuecomment-7183994592
+[2] https://github.com/hhd-dev/hwinfo/tree/master/devices/Legion_Slim_7_16APH8
+[3] https://github.com/linuxhw/ACPI/blob/master/Notebook/Lenovo/Legion/Legion%20Pro%207%2016IRX8H%2082WQ/AD748CA8B13D
+
+ drivers/platform/x86/lenovo/wmi-gamezone.c | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/platform/x86/lenovo/wmi-gamezone.c b/drivers/platform/x86/lenovo/wmi-gamezone.c
+index c2d64f5265d8..644410ce279a 100644
+--- a/drivers/platform/x86/lenovo/wmi-gamezone.c
++++ b/drivers/platform/x86/lenovo/wmi-gamezone.c
+@@ -47,6 +47,9 @@ static struct quirk_entry quirk_no_extreme_bug = {
+ 	.extreme_supported = false,
+ };
+ 
++static int lwmi_gz_profile_get(struct device *dev,
++			       enum platform_profile_option *profile);
++
+ /**
+  * lwmi_gz_mode_call() - Call method for lenovo-wmi-other driver notifier.
+  *
+@@ -82,28 +85,29 @@ static int lwmi_gz_mode_call(struct notifier_block *nb, unsigned long cmd,
+  * block call chain.
+  * @nb: The notifier_block registered to lenovo-wmi-events driver.
+  * @cmd: The event type.
+- * @data: The data to be updated by the event.
++ * @data: The event data, not used.
+  *
+- * For LWMI_EVENT_THERMAL_MODE, set current_mode and notify platform_profile
+- * of a change.
++ * For LWMI_EVENT_THERMAL_MODE, read the selected thermal mode into current_mode
++ * and notify platform_profile of a change. The event has the mode the firmware
++ * is running, which can differ from the selected one.
+  *
+  * Return: notifier_block status.
+  */
+ static int lwmi_gz_event_call(struct notifier_block *nb, unsigned long cmd,
+ 			      void *data)
+ {
+-	enum thermal_mode *mode = data;
++	enum platform_profile_option profile;
+ 	struct lwmi_gz_priv *priv;
++	int ret;
+ 
+ 	priv = container_of(nb, struct lwmi_gz_priv, event_nb);
+ 
+ 	switch (cmd) {
+ 	case LWMI_EVENT_THERMAL_MODE:
+-		scoped_guard(spinlock, &priv->gz_mode_lock) {
+-			priv->current_mode = *mode;
+-		}
++		/* Called only to update current_mode. */
++		ret = lwmi_gz_profile_get(priv->ppdev, &profile);
+ 		platform_profile_notify(priv->ppdev);
+-		return NOTIFY_STOP;
++		return ret ? NOTIFY_BAD : NOTIFY_STOP;
+ 	default:
+ 		return NOTIFY_DONE;
+ 	}
+@@ -144,7 +148,8 @@ static int lwmi_gz_thermal_mode_get(struct wmi_device *wdev,
+  * @profile: Pointer to provide the current platform profile with.
+  *
+  * Call lwmi_gz_thermal_mode_get and convert the thermal mode into a platform
+- * profile based on the support level of the interface.
++ * profile based on the support level of the interface. Then save the thermal
++ * mode in current_mode.
+  *
+  * Return: 0 on success, or an error code.
+  */
+
 -- 
-Punnay Sharma <punnaysharma805@gmail.com>
+2.98.0
