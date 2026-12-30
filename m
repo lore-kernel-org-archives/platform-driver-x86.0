@@ -1,45 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.220.129.60
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798609822;
-	b=PRrUlbH4nSqqb3QVhQcSPFQyhPcEGgQrnzjzxfh5gUXzz9DhKKkA2hAaGZcE/SoaLTmb
-	 usum3LGpceW50oG+2/mQP4yql7c959TQedqIfURAzh1o4r+gNTtisAMC7l8sObbDV7zIv
-	 gRgyuBFI18rYlozbY1ssIKtIBWeOyHl8Rl0xqgy9CNdwBkyFxB1S83CBuMBhFCldM2QwC
-	 FkalaV2QcjVXw6OwALV2Q56YSyJauccHZYwaPriWFsTqQY5b8YAGi2VHXgdaS/BAzqubV
-	 ra5ussjgyPp3xj6oxZltSCRJ+i1K6+047l2E+35+nU42o8ZvtTMJiow94NWgFgZ8nPQ==
+	t=1798624778;
+	b=viyuD6UItFmuapXkI8PrJIHtttprstmdqi+zMpI6A9p0cQmzsnocCuJFdkp5vUkEIm7/
+	 bxu+Fasb6R6mwMIy5zKTUCf+0+LD3fcm6+sqVnWKndHQPCQ6RqM6CN+GZh8pBgaVkR9M8
+	 7tRDOlinTcqhkw2FPoShCjlfm86V2ZcnMT04Vwz1A0MwGxeFf3kanCrNzOjHeU1CN/y7w
+	 6QpnfdNDefEl8F8Zz6zVi0sRdJS/l6Nh1UTFOOtHXF1nxc9Av7ziiPVClywP5m86EJyeh
+	 bF32iwGs6luzINIftcFQSR2G6JhoQ5FgyQ3QsJvefldS988AgXscT0+DXrqZ6t3OjNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798609822;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=DiXejJguswyfr+XEPPdlgflwZCb5jBqiofDZtPWj3ro=;
-	b=Tk1WtSZ8W30w/3uLcD1Wykhng6aKMk8aNgHUHRCmJzCoI20FYcOTu7rh1WQUN2ASbMb4
-	 YM0d7bmHlzveFee05GkkHzCoA85oaeQj6j6qAvif7Y+WI6cc0yYJ96/eUOPtmu1W5nFlV
-	 g9HhnS/JGmSR1Cp9EdTlowAN1jrdsC8dDm6j30pFoG4IuzjSXq2KN5V5SY3wrIQEet8F6
-	 hZKDbObEO3r9Y4VqoVv+mnO1PIMd6hxeluo1uKAWu5EwlQwc/wXb68Mm+MWyCG6eQ9FG0
-	 /bLWUZ7eG0J3WIPmaH2lIXoLGVlE1Fyr3ksVNlDbhpp45JXZTSLP6lLKJ30p2ZB+XUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624778;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
+	 References:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-UID:X-Rspamd-UID;
+	bh=3vO/AOEub5+UcZ4ipSPRFWMNPMGw4WVon6SiD1Qxphk=;
+	b=iDZIl+/XFzqPysCGLaz4yYUCAu/WtZemnPody71pQsyQ1jObQPdeI7Gl0PMXg9Cw0wDI
+	 Yzqd01MT5AWbdLgqBHQjMWt3+N41u5a/P7XD3IDD98W4uk80+sg2J7X/zJ/E9Gk4dCRjj
+	 abxGw4CSiqoYQekHmIvpwM6Wj+k7ryE7flynivefWGtAGh9jV+agJ8Ov7b3PWSDngaIAg
+	 yNCoTV+wrVHVADn/KfSK4gsch7H5c0oUtNZ+hU6eU5DWEMGmpJoskP+xpsGF7JnGYbsbC
+	 j28qwkVfNNNl3CD9F8JB2OMIe5Ib9OSheJzGjPEhkTZC+l+GAqJ5df5K7k7wU1L67KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinsec.com.cn;
-	spf=pass smtp.mailfrom=kylinsec.com.cn;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=f-seidel.de;
+	spf=pass smtp.mailfrom=f-seidel.de;
+	dkim=pass header.d=f-seidel.de header.i=@f-seidel.de header.a=rsa-sha256 header.s=DKIM001 header.b=KARDTTS5;
+	arc=none smtp.remote-ip=85.220.129.60
+Received: from smtp052.goneo.de (smtp052.goneo.de [85.220.129.60])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFA5606A31F;
-	Wed, 30 Dec 2026 05:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CFA5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
-X-QQ-mid: esmtpsz18t1798609753tb8ba2fcc
-X-QQ-Originating-IP: QyBjtuMSqWE0QDh+eCpftdKyXDtmMm6AUEN/A58kdXc=
-Received: from localhost ( [175.0.188.152])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 30 Dec 2026 13:49:00 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 12272116414128444262
-EX-QQ-RecipientCnt: 10
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC1D606A31F;
+	Wed, 30 Dec 2026 09:59:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AC1D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=f-seidel.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=f-seidel.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=f-seidel.de header.i=@f-seidel.de header.a=rsa-sha256 header.s=DKIM001 header.b=KARDTTS5
+Received: from hub1.goneo.de (hub1.goneo.de [85.220.129.52])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by smtp5.goneo.de (Postfix) with ESMTPS id 35DF624097E;
+	Wed, 30 Dec 2026 10:59:28 +0100 (CET)
+Received: from hub1.goneo.de (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by hub1.goneo.de (Postfix) with ESMTPS id 9AA0C240307;
+	Wed, 30 Dec 2026 10:59:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=f-seidel.de; s=DKIM001;
+	t=1798624766;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=3vO/AOEub5+UcZ4ipSPRFWMNPMGw4WVon6SiD1Qxphk=;
+	b=KARDTTS5JIm3wb5fV+Fjkeq9qXSOLC16ic3gY7qWp2C/idcUK83KPj6PJL7D2aeEcfS6nv
+	pezCmPStuyU0kU2uM/QzvLkNMhfaswNg2DgQwLCaLQRQ8rW+/c9KtZZoel/YLfmBn/4sc7
+	seru6Fmc3Lx4mJeH5bIqDbnpM+k8hfiK4Qjv/dUrKey6VMYd/MQ1ZBD1adV/lSccG4i8F0
+	p7Doq0crskJLUxoJWo7u64vEgoRcLGlFlRouEtWGVAYLYQn9/tN1g9tQE5kE8prttAU00q
+	E6pIQ3rDlSSoOKOVJfgBLUScvg+nIT5eThKh/IsYwMMk1SGEfPfZLr2kRN+xEg==
+Received: from [192.168.0.208] (business-090-187-000-221.90.187.pools.vodafone-ip.de [90.187.0.221])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by hub1.goneo.de (Postfix) with ESMTPSA id 5A1D22401DE;
+	Wed, 30 Dec 2026 10:59:26 +0100 (CET)
+Message-ID: <39abcbde-789a-4f5f-8601-bb0b13b95e9f@f-seidel.de>
+Date: Wed, 30 Dec 2026 10:59:25 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -48,212 +74,91 @@ List-Subscribe: <mailto:platform-driver-x86+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] platform/x86: hdaps: Hold hdaps_mtx when changing the
+ axis inversion
+Content-Language: de-DE
+To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Praneeth Balasubramanian <praneethb2002@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org,
+ LKML <linux-kernel@vger.kernel.org>, stable@vger.kernel.org
+References: <20261204184825.1686301-1-praneethb2002@gmail.com>
+ <a4db767f-0df1-afaf-f63e-f5e831634fa6@linux.intel.com>
+From: Frank Seidel <frank@f-seidel.de>
+Autocrypt: addr=frank@f-seidel.de; keydata=
+ xsFNBGjw0pABEADXI6VGigs8sX5+ZiGQXlkyknzf2VB3LqBGvroM4GMXKsk1YobBNMT6s1IR
+ Jhrt2A/6zLCHWZOb84h0Tynv/CxWxh9O6eZujCq4S4kN3dPMecBpTXOrtP1Ctp56TRTBmG0E
+ SdCJC/lxzgDmzMLsY6SYj1iKnoSMKyR4HhFgFZJKU+8f57NwCmb2mA3hMQZEsf3PnrQOWlJ7
+ jwiBAPapqt4N/VDJuGIxSYKV+NHIQtR0zliMrsaueBjVNW/7Hf09StEZj3qyc+3Y82nEPAQX
+ eIk7SsaolVGvUAKaaL/rU4R9wB+s0bDCvlLIdLpYeKzI3b5q6RBlQEnPQwcv945a1sdt9zaA
+ V2jjtiBwJw2GQ7OVRieLLM2phX2IyO6UiBIXC6tFZpRYD+nEcSSynU+rOICCsKOJkLMR3tvf
+ h0J1aritqmf22q7UfTBEZGKmx5bfnhaT7+ToXGIzVIJLj97dClfnb/fVivgWompuXfcR7QhE
+ MFdRRT7hLigDv8VDOpHjFWDU8w0QKdoaZsPF9iIyimgHZWNo6vdb+jxrnS3rc4ACYJ3ykaaI
+ r11tv6gwCTRwmhr/esoHL0F3ZtgjU2aqLHCPH1UvIMUOLL5zL8fmSHfj/LbUqPbOrb/G5y1s
+ SsSiuSGVTbUimBKHVD3j4DUNYKfmEdmk7MCJcx02v4d3AQ7EUwARAQABzSBGcmFuayBTZWlk
+ ZWwgPGZyYW5rQGYtc2VpZGVsLmRlPsLBjQQTAQgANxYhBE1QvELl465UZBCJrmAAIuOutp8Y
+ BQJo8NKRBQkHhM4AAhsDBAsJCAcFFQgJCgsFFgIDAQAACgkQYAAi4662nxjehg//chELeqdK
+ PIYxI9hu1X8lxRjuLPyUxRFIiGwxx7wgrl+GQJKcB6F+g56WWHkXQMcnXqbIQNrGdzruNe0Y
+ H+QnZnnUc0Qqokw6f05VTBFiVEb7CTspG1wVjDcpUVoQ9OoBZ/ZI5t6ptahzC160YczhSBxN
+ hpxAeeTDya+ZH3u/3hXoxn2KYYO9CZ34HoSM6qX35xuW66Re4aKd37LMYgKKA188v2OEWERX
+ xiaWpQs4phf3p1XrieZ6RFnDvqzWvnHQWT1vGeUqkSTQlPaA0X8gMF8q8cAd5piDwpv4Hvg0
+ yXc7F/3iQq5Ec+UlVec/bTkDD8Iviw+RF7MaOnS9UHKETQvpFVslybmLpPp23EgVDb+1gaqK
+ 7x9iPC7CHaWPVg7e8y18gVS9jEnhJflUNsi1ncJM0tDx4hqUbUPd01NUG+xokEgIXrOHm0cq
+ HMXndtoFqk0QCLgcywdPC0XFC9D+Z54kzlf4vlz87tFtS6RsQpN2Z00qQpANxTI+rKZfp7fz
+ rnq+/F5p13ko+OQmBBNk2PkKzKlouEuAoD1Uxkch0OHgaGupRqzR6jC0w91N4ms//ZxtyrS6
+ urefXeoJBpeMHjH5AQYdj/rnl3gdj8kdz+wvomqvDfMAdF1S392KZoric2jygd5bFKAZtP0w
+ /e3O1umZU0NFqHF/BKPUFRojxL/OwU0EaPDSkgEQANXKpTNuiNBlOyoyocGRewTLR5ArM/mm
+ uUjuUo4pVWqGv7IO74znFV5KNPDVFVrKXzDtoSNpyOauo3pTpEDeKrRdXgBBl7nZhD9vAuih
+ HnK/+CmI1jcNmw+i1XRw/gfpW1LsvOve+RntjevmkIpmf2SjeMEjpNdAC8H9Tp/Hrei4fDSN
+ Y/qJ56r10ypKtdvpXnNeR0uN4sKx8aYlI3BrvuDCyC6geODuWH7QLHMIvJbMmcTr5cfUwCf/
+ qEnalcGXAOGPd9Vgi3zWlgRrk4NM2goxI2WrCA7UyOetCvFnFI+zTibUNORJcX2A1gabXepO
+ 2u/q17qFzRTojMS/WmOrmHqbLEOto7DAjKPFLJDG4KU5Za5f78QmgNuA0KQvv5lQeqzro9HR
+ YyvOoDx6H6LAdSorqjS/Sp719UNrxa1TbyvkkfIZ4lsmj4e1/XNTeIRDXb03KmTAyHToyJhA
+ whqfUX51yeCvZlNOE8ombAFw/iYv0RUMvORDLO2FmX9V0kzZCKcnQAreQdi1w2QWO4QDJVja
+ Wu9wDWC2HrjfyDZRXl+9U9jDf0QlICAkRKtXCSM9KvFHr3DbydqEr1Mu9AyQsBnqYta6PMft
+ E4kz9RclWh7DVOc/f3powEmyLSO/3dRrC8MzkL8O55qFf+sddxKucUFRBrA8JUc65AcFnNyI
+ BFNtABEBAAHCwXwEGAEIACYWIQRNULxC5eOuVGQQia5gACLjrrafGAUCaPDSkwUJB4TOAAIb
+ DAAKCRBgACLjrrafGBtUD/9PynEs4zA28YK3d0fkq39TiNfWSvN/W8HJ3vt/PjfD7poU0BZA
+ rWgwoTJvgbDzFwACumLiZ2RwV5v3ojtqcbmr+flhoRf/misXV3rtGdogAz8BWQuzDiaC5oYh
+ viZ3MtSMpV2wqA0ujMSBMaF1MZx7HEpSORQNiFdsI5Mh5lSZmPVR25D3Bnr09uVv8SdETmNX
+ tjY7bzQs+Z7BnmOh3ySQYz0UyHCyL/q9pHncgk7zEOv9h6tggjQSRqn4DcgDg8btsvRCR/+3
+ IyfDBsa3hf/nDOAgX5idURTkRR2CGFDMvCbnyE7SYezjWWrC+uN/t+ey6ueuWrrBYVuKxqqo
+ 2mnqWs3Ww/ND5+GtMenhxuVlLtgC3z4Cgb4gBSzaed+MfXgRoxG1FyHmawOGL2RGhfslVBDo
+ 66Hyche7QoRiZQreRzYT9XU7zQuU9RklmHjp03z7S6TLainngZDWvSuDWNr7zP4tBbZsOqMd
+ N/BC670B5mV6ifWK4K9QdIJbBGqvol3rTICWjFvDPfDNXPoz9c29qDhZZDAM1T09fI/i5ao6
+ 8o1j/GUOCFZEgtNcdIrVb/NtnlL5F5nz9pm6Kz+Utl5IxHF/QnAZ0j4Ei0+ISLJrpcmz3has
+ c+lMeaBXSbmWxd+xTIeVfE5rgzmqjMSPvWU+gin/IlxybReVaBgYEeCBpg==
+In-Reply-To: <a4db767f-0df1-afaf-f63e-f5e831634fa6@linux.intel.com>
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 30 Dec 2026 13:48:40 +0800
-Message-Id: <DNXTXMTEPTB2.2HYVEJLN8PW65@kylinsec.com.cn>
-Cc: "ilpo.jarvinen" <ilpo.jarvinen@linux.intel.com>, "ikepanhc"
- <ikepanhc@gmail.com>, "mpearson-lenovo" <mpearson-lenovo@squebb.ca>,
- "derekjohn.clark" <derekjohn.clark@gmail.com>, "hansg" <hansg@kernel.org>,
- "platform-driver-x86" <platform-driver-x86@vger.kernel.org>, "linux-kernel"
- <linux-kernel@vger.kernel.org>, "stable" <stable@vger.kernel.org>
-Subject: Re: [PATCH v3] platform/x86: ideapad-laptop: Fix DYTC profile
- use-after-free
-From: "Luo Qiu" <luoqiu@kylinsec.com.cn>
-To: "Rong Zhang" <i@rong.moe>, "luoqiu" <luoqiu@kylinsec.com.cn>
-X-Mailer: aerc 0.22.1-0-g43ddce806469
-References: <F06BA9926C942537+20261228023508.182979-1-luoqiu@kylinsec.com.cn> <179856897108.738135.6184790180406564112.b4-review@b4>
-In-Reply-To: <179856897108.738135.6184790180406564112.b4-review@b4>
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MmGQh6kTA06XbemSpLSA5Lf8+eCNlryvuRhkJjn8E2Y8IEU5r0fLaQnf
-	dRtmPil2edUx/mzb7KYl3ES1Sbea5vEYVFELn7/z81CYnmrO962KyyhooS5+aI8Q9bgrGs1
-	QgWlhQlkA+dZKCS68KINz7o3pVfq3l4L1GKXXFmccRndh5UPkj72BLndt3km3mFcMd5zrvH
-	sAR3Ul69DwuwRbGXabzv+wDZtuNtXam4iAm5tQHkKjgVKKIXMswAYMqXDyKiVpXGTrQT1Xy
-	PPI3LlIF+GmUwmmsgmr7/V1myTqFIQKxhftyRMD65WGYjKg+Ew4ZRQQjfcozTLLb383TdJ5
-	nTaoLsozO8z2jYneO3XBpZgknzEgVTugRN40fElO8ULG3+oomFPQcvgyub+mx/LrQcWuzOf
-	uKb06RqZeorDs9XszS+qGLyQs4jshkTOvQ54waikO2vDEOjoZb0aCUK+QSNGLumk67GDMQz
-	eBprb+hDp4rPuEdzn6I+HoKyDzRJlFe7Ig/9shBRfpiVvqCs+YOou3J43pm3hJ+0x3Zolr4
-	RKvU2zt1Hg4ryPFpbZDI9BxyJY7CWn+iFd/iN0tr6yLLKCuauk5rBSqJjZsLXHc9ZgE+3g0
-	2H2Truwsi67Jgv7hFcub9p0RXJnDShuSE73ta3mTRr25HwWZomactobjnx7D997srIhkJtn
-	Ju2gDa/afiK86zVVHgruqN76dclaElq9hkvpvbgjeYBFXloZm65MZGhp+zJyTOu8Y4ttdx5
-	jOp5xkYJjrMgES8wFqbH4BBTxRzV4GH8btWMttVDEdl1hOAqSgXgubp+sUg0DEwbmrLfRx8
-	L63ad/wlZDsttoH5/zxcSKjOkmnEdltmFSZrgjMWtDWRhhLImIK4aWvT3wyRKEqt02EfqBQ
-	w97o41URMEysQvFQAoxYKiT1UbKyarOPwsbaHW00qN7VTAd5vPl1Nh7wq1CCDcTv0RJHOuX
-	AdtQk9dgfkFAle/tlZVVLCC76uVxMB0gXFWg5ncZCZSBgiqERuYmgj+z7Ec2yIA5r6bGtCq
-	xdgDn6PNwUb1oPThWY6ZIGc7hSDjeSd7PjcdiYTwaKjBD0cqwFOd72TqlCuScFV1xddS7YQ
-	R8FQ/LhM8hFcxMSCK131DA=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-RECHKSPAM: 0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-UID: da4a8a
+X-Rspamd-UID: d76f86
 
-On Wed Dec 30, 2026 at 2:29 AM CST, Rong Zhang wrote:
-> Hi Luo,
->
-> Thanks for working on this.
->
-> On Mon, 28 Dec 2026 10:35:08 +0800, Luo Qiu wrote:
->> ideapad_dytc_profile_exit() is called from both
->> ideapad_acpi_remove() and the probe failure path. It destroys
->> priv->dytc->mutex and frees priv->dytc, but the platform profile
->> device is registered with devm_platform_profile_register().
->>=20
->> Devres cleanup runs after the driver remove callback, so the profile
->> device remains registered after its drvdata has been freed. A concurrent
->> read of its profile sysfs attribute then calls into the driver with the
->> stale pointer:
->>=20
->>   BUG: KASAN: slab-use-after-free in dytc_profile_get+0xb1/0xe0 [ideapad=
-_laptop]
->>=20
->>   Call Trace:
->>     dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
->>     profile_show+0xe4/0x1d0
->>     dev_attr_show+0x4a/0x90
->>     sysfs_kf_seq_show+0x29e/0x4a0
->>=20
->>   Allocated by task 411:
->>     ideapad_acpi_add+0xd1f/0x2420 [ideapad_laptop]
->>=20
->>   Freed by task 7150:
->>     kfree+0x1c7/0x500
->>     ideapad_acpi_remove+0x148/0x3d0 [ideapad_laptop]
->>     device_release_driver_internal+0x35c/0x560
->>     unbind_store+0xde/0x100
->>=20
->> Subsequent reads through the stale drvdata also observe corrupted
->> values. They trigger WARN_ON(val >=3D PLATFORM_PROFILE_LAST) in
->> get_class_profile() and fail with -EINVAL.
->>=20
->> Keep the DYTC allocation and mutex lifetime under devres with
->> devm_kzalloc_obj() and devm_mutex_init(). Register the platform profile
->> last so reverse-order devres cleanup unregisters it before destroying th=
-e
->> mutex and freeing dytc.
->>=20
->> The caller continues probing when DYTC setup fails. Wrap the optional
->> setup in a devres group and release the group on error so partially
->> initialized resources are cleaned up without a custom devres callback.
->>=20
->> Fixes: 0d882fae334b ("platform/x86: ideapad-laptop: Use devm_platform_pr=
-ofile_register()")
->> Cc: stable@vger.kernel.org
->> Suggested-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
->> Link: https://lore.kernel.org/4130b5c2-34e8-8a3f-562a-a39f64a314b7@linux=
-.intel.com
->> Signed-off-by: Luo Qiu <luoqiu@kylinsec.com.cn>
->> ---
->> Changes in v3:
->> - Use devm_kzalloc_obj() and devm_mutex_init() and remove the custom
->>   devres release callback.
->> - Wrap the optional DYTC setup in a devres group, release the group on
->>   failure, and remove it on success because ideapad_acpi_add() logs the
->>   error and continues probing.
->
-> I am not in favor of the extra gotos.
->
-> Could you try (on top of your patch, untested, feel free to add my
-> Co-developed-by and Signed-off-by):
->
-> diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platf=
-orm/x86/lenovo/ideapad-laptop.c
-> index 9c1bcb1b4405..510bc1186619 100644
-> --- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-> +++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-> @@ -1203,11 +1203,13 @@ static const struct platform_profile_ops dytc_pro=
-file_ops =3D {
->  	.profile_set =3D dytc_profile_set,
->  };
-> =20
-> +DEFINE_FREE(ideapad_release_dr_group, struct ideapad_private *,
-> +	    if (_T) devres_release_group(&_T->platform_device->dev, _T));
-> +
-Hi Rong,
+On Fri, Dec 11, 2026 at 04:53:16PM +0200, Ilpo Järvinen wrote:
+> Hi,
+> 
+> Thanks for the patch. I've now applied this to the review-ilpo-next 
+> branch.
 
-Thanks for the DEFINE_FREE()/__free() suggestion. I am preparing v4 and
-have a formatting question about the cleanup expression.
+Thanks Praneeth, and thanks Ilpo for picking it up.
 
-The concise form is:
+I've reviewed the change: hdaps_invert_store() was the only caller of
+hdaps_calibrate() that did not hold hdaps_mtx, unlike
+hdaps_calibrate_store() and hdaps_mousedev_poll(). Taking the mutex
+around the update and the recalibration matches the documented locking
+rule and closes the race. No objections from my side; I did not
+runtime-test the patch, so no Tested-by.
 
-  DEFINE_FREE(ideapad_release_dr_group, struct ideapad_private *,
-              if (_T) devres_release_group(&_T->platform_device->dev, _T))
+> It would be also useful, in addition to this, add lockdep_assert() calls 
+> to functions that explain their context only in a comment, so any other 
+> violation can be caught by lockdep.
 
-This matches existing usage in files such as include/linux/tsm.h and
-include/linux/i3c/master.h, but checkpatch --strict reports:
+Agreed. Making the locking rule enforceable as
+lockdep_assert_held(&hdaps_mtx) in hdaps_calibrate() and the internal __*
+helpers would let lockdep catch any other violation.
 
-  WARNING: Statements should start on a tabstop
-  ERROR: trailing statements should be on next line
+Acked-by: Frank Seidel <frank@f-seidel.de>
 
-Splitting the if statement onto two lines reduces this to only:
-
-  CHECK: Alignment should match open parenthesis
-
-Using a small helper function makes checkpatch --strict completely clean,
-but adds a five-line helper for a single if statement.
-
-Which form would you prefer for v4? I would prefer to keep the code concise
-unless checkpatch cleanliness is required.
-
-Thanks
->  static int ideapad_dytc_profile_init(struct ideapad_private *priv)
->  {
->  	struct device *dev =3D &priv->platform_device->dev;
->  	struct ideapad_dytc_priv *dytc;
-> -	void *devres_group;
->  	int err, dytc_version;
->  	unsigned long output;
-> =20
-> @@ -1239,41 +1241,35 @@ static int ideapad_dytc_profile_init(struct ideap=
-ad_private *priv)
->  		return -ENODEV;
->  	}
-> =20
-> -	devres_group =3D devres_open_group(dev, NULL, GFP_KERNEL);
-> +	void *devres_group __free(ideapad_release_dr_group) =3D
-> +		devres_open_group(dev, priv, GFP_KERNEL);
-> +
->  	if (!devres_group)
->  		return -ENOMEM;
-> =20
->  	dytc =3D devm_kzalloc_obj(dev, *dytc);
-> -	if (!dytc) {
-> -		err =3D -ENOMEM;
-> -		goto err_release;
-> -	}
-> +	if (!dytc)
-> +		return -ENOMEM;
-> =20
->  	err =3D devm_mutex_init(dev, &dytc->mutex);
->  	if (err)
-> -		goto err_release;
-> +		return err;
-> =20
->  	dytc->priv =3D priv;
-> =20
->  	/* Create platform_profile structure and register */
->  	dytc->ppdev =3D devm_platform_profile_register(dev, "ideapad-laptop",
->  						     dytc, &dytc_profile_ops);
-> -	if (IS_ERR(dytc->ppdev)) {
-> -		err =3D PTR_ERR(dytc->ppdev);
-> -		goto err_release;
-> -	}
-> +	if (IS_ERR(dytc->ppdev))
-> +		return PTR_ERR(dytc->ppdev);
-> =20
-> -	devres_remove_group(dev, devres_group);
-> +	devres_remove_group(dev, no_free_ptr(devres_group));
->  	priv->dytc =3D dytc;
-> =20
->  	/* Ensure initial values are correct */
->  	dytc_profile_refresh(priv);
-> =20
->  	return 0;
-> -
-> -err_release:
-> -	devres_release_group(dev, devres_group);
-> -	return err;
->  }
-> =20
->  /*
-
-
+--
+Frank
