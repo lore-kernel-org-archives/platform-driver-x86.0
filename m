@@ -1,71 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.220.129.60
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624778;
-	b=viyuD6UItFmuapXkI8PrJIHtttprstmdqi+zMpI6A9p0cQmzsnocCuJFdkp5vUkEIm7/
-	 bxu+Fasb6R6mwMIy5zKTUCf+0+LD3fcm6+sqVnWKndHQPCQ6RqM6CN+GZh8pBgaVkR9M8
-	 7tRDOlinTcqhkw2FPoShCjlfm86V2ZcnMT04Vwz1A0MwGxeFf3kanCrNzOjHeU1CN/y7w
-	 6QpnfdNDefEl8F8Zz6zVi0sRdJS/l6Nh1UTFOOtHXF1nxc9Av7ziiPVClywP5m86EJyeh
-	 bF32iwGs6luzINIftcFQSR2G6JhoQ5FgyQ3QsJvefldS988AgXscT0+DXrqZ6t3OjNg==
+	t=1798625975;
+	b=iiw2AyX8VQ7cXzdSttqjRstR1MzOkN/uTcSZRF+kUoSa5oHz9PeefzGQ0RRy63GvhKI8
+	 LOd7vVl/UTnEkfVcZRTxxsp/QMcEn1gTq2OhutMS/ctPdCQLrHVqtCQhk83yKwRlnNiS3
+	 yEXdQpLMICiLjJY7lr9QeuhBitrnfTJ9I5QTg9KO6g7X3W73oM4pCMf0ze4vzh3rr9KSA
+	 27+WM/vfWGnSlNGqDPPbjFPS97tfghjl2OXuu6aCTUNuZtFlWmIgGwC58bYWaeoR2MRyd
+	 HLE08ewswwtHSPz/KBUwfWRm/X5bNHKHHXVUObgKLI0MB1Q+JiSF3DAw8bkEVFlQkYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624778;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
-	 References:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-UID:X-Rspamd-UID;
-	bh=3vO/AOEub5+UcZ4ipSPRFWMNPMGw4WVon6SiD1Qxphk=;
-	b=iDZIl+/XFzqPysCGLaz4yYUCAu/WtZemnPody71pQsyQ1jObQPdeI7Gl0PMXg9Cw0wDI
-	 Yzqd01MT5AWbdLgqBHQjMWt3+N41u5a/P7XD3IDD98W4uk80+sg2J7X/zJ/E9Gk4dCRjj
-	 abxGw4CSiqoYQekHmIvpwM6Wj+k7ryE7flynivefWGtAGh9jV+agJ8Ov7b3PWSDngaIAg
-	 yNCoTV+wrVHVADn/KfSK4gsch7H5c0oUtNZ+hU6eU5DWEMGmpJoskP+xpsGF7JnGYbsbC
-	 j28qwkVfNNNl3CD9F8JB2OMIe5Ib9OSheJzGjPEhkTZC+l+GAqJ5df5K7k7wU1L67KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798625975;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MaSPrkigw4pxuiSXW+TkvxlVJX9Z4AWp+5tbXUHIW5E=;
+	b=0OqaMGXlxG9uiXotVfd81jL8UqX27yxKoQRVQLdQwzWOgBEJ410HZEkZ36RK3bBQUr6H
+	 7ExcVbq4LLq9t7KLc7QxZ31t/gYu6+nSlw1UP4osNUZX9o7s+VCbhaA4jkem3q+0zkWHm
+	 WAz5v8LJMPWIAKY54uy9VVcP3APwXCPk8DgOsexo9DcBXE7DHeFliUPmVFyla/RI9FvPS
+	 S8qH8nznZCQMx58JyTzrSt5S8syHypOB8AWjxq8pole3QDWITiQs3OEgqmESq960oZoH3
+	 rFNySmYkrU1n3XdiMIlsv69gLYqREO/0kD07khHQhfTSPie+6uBopJKKOM1E6G8AdAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=f-seidel.de;
-	spf=pass smtp.mailfrom=f-seidel.de;
-	dkim=pass header.d=f-seidel.de header.i=@f-seidel.de header.a=rsa-sha256 header.s=DKIM001 header.b=KARDTTS5;
-	arc=none smtp.remote-ip=85.220.129.60
-Received: from smtp052.goneo.de (smtp052.goneo.de [85.220.129.60])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=psRF4HXu;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC1D606A31F;
-	Wed, 30 Dec 2026 09:59:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AC1D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=f-seidel.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=f-seidel.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19E2606A689
+	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 10:19:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F19E2606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=f-seidel.de header.i=@f-seidel.de header.a=rsa-sha256 header.s=DKIM001 header.b=KARDTTS5
-Received: from hub1.goneo.de (hub1.goneo.de [85.220.129.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by smtp5.goneo.de (Postfix) with ESMTPS id 35DF624097E;
-	Wed, 30 Dec 2026 10:59:28 +0100 (CET)
-Received: from hub1.goneo.de (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by hub1.goneo.de (Postfix) with ESMTPS id 9AA0C240307;
-	Wed, 30 Dec 2026 10:59:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=f-seidel.de; s=DKIM001;
-	t=1798624766;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=3vO/AOEub5+UcZ4ipSPRFWMNPMGw4WVon6SiD1Qxphk=;
-	b=KARDTTS5JIm3wb5fV+Fjkeq9qXSOLC16ic3gY7qWp2C/idcUK83KPj6PJL7D2aeEcfS6nv
-	pezCmPStuyU0kU2uM/QzvLkNMhfaswNg2DgQwLCaLQRQ8rW+/c9KtZZoel/YLfmBn/4sc7
-	seru6Fmc3Lx4mJeH5bIqDbnpM+k8hfiK4Qjv/dUrKey6VMYd/MQ1ZBD1adV/lSccG4i8F0
-	p7Doq0crskJLUxoJWo7u64vEgoRcLGlFlRouEtWGVAYLYQn9/tN1g9tQE5kE8prttAU00q
-	E6pIQ3rDlSSoOKOVJfgBLUScvg+nIT5eThKh/IsYwMMk1SGEfPfZLr2kRN+xEg==
-Received: from [192.168.0.208] (business-090-187-000-221.90.187.pools.vodafone-ip.de [90.187.0.221])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by hub1.goneo.de (Postfix) with ESMTPSA id 5A1D22401DE;
-	Wed, 30 Dec 2026 10:59:26 +0100 (CET)
-Message-ID: <39abcbde-789a-4f5f-8601-bb0b13b95e9f@f-seidel.de>
-Date: Wed, 30 Dec 2026 10:59:25 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=psRF4HXu
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3282db206d3so12022996eec.0
+        for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 02:19:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798625974; x=1799230774; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MaSPrkigw4pxuiSXW+TkvxlVJX9Z4AWp+5tbXUHIW5E=;
+        b=psRF4HXuYIG/XhGOvMiWgKegLmihGbm2zBTqWS4j62Lv6urXbh/26e3yMZB/nk6p26
+         yui0SaxPorwvQK3rkvp7lxOBKrlU4l5jlHRFJUWaExkkZUeI0eNLLzxB2AhyU3t0/9Mn
+         k1y6JyrH9I39HFFxJAF8BiEogOOG9QEaKg90nfiDKmTgujNFQXDS2UyJST6qJuU6HIrh
+         Mlh078GcqsQ6OcFXRB0BPGvytYj74TUWsB5TYbc6swXba7QQfcCr6ER+cQbGQlYcxw1O
+         qlieyBjHfGWtRQiui4Zlo6cirnN0rtM8SXMd/S/JX1fu1LCEx+rMiw6oVv9jZHAluToy
+         aMOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798625974; x=1799230774;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MaSPrkigw4pxuiSXW+TkvxlVJX9Z4AWp+5tbXUHIW5E=;
+        b=bwVPfwNt/LW8TD7+gRMDhHG2y0dewoh5wftYGQzl0OS5iSEpRwL8dbHrhZann/IoZp
+         06Y1yfjHqF4e55Z+y+nXhdVs6JAXukU8nVdVtMBnbguP+BfczrbxuTettqCBWf27sauj
+         AgsEApcrTh3/RfMhk7ucUuEDuyXWj2jn9LOuLGyUEovpOCOakIOUH97JB2zVpCEHHRVl
+         tPxKwgX55gmhwp98YBMAdS50qZ/qSu8G4LuIcrY8z4ceh2WqDIi405KQTuSctOVksReh
+         R1ZImhpAjHhQQZT1tCZ4yhc76NPZcXBW5RpbAMB9CbxCpZPBYDNigOMYDAUC/rBx1xmL
+         cBtg==
+X-Forwarded-Encrypted: i=1; AL+hErGyy9LiL+h/6m9wgTZsfxQjZDJAsfiyqunnmxBbfmaq2QVQjjcCKGbPaj+zg+vwBRUmn7j/wX2pRBvheag9QNW5WK4U@vger.kernel.org
+X-Gm-Message-State: AB4q+uHn1AB6fCU8dawUskMPI7Cdu8pMPDh0La0QhM7B0UkrDQ0gqwza
+	NZZOmlM8k3AbfZo5ZzguOaeOE/zPr39599VckV2euTr4JTPEjKB+hgW6
+X-Gm-Gg: AZFdTZcYu5VYzq1u5IhQ8Qf/JHiLsyeMPi+WfjEH1MkwXBfCiLuhuOQ0D9SoSmJhrCZ
+	cVwUeJIhbcyC+zr6rfu4C4H9jaY97U/zKCoLplV+lbPPMCHcBdE3cRUcenHGJBemstVfCoRctTI
+	+ZjjfzN5mK0aS6n1gBaJCuI/o1pQpZ+xrDa1nLW0JXMa4s5LqbflZ6F8k7eCTQc2qspHRkG7U7a
+	4n/k52asQGLbpiZivkvgYgA75ihg/H25fwPL4s9uXnldhEqLWL0UGl5+LthNjK2mA9tWt4HC9p/
+	U35jLtkuta1kc+7kYjwbF/u0lcCvc+GImU0W8wmqdH/MoVHvpjmTPIZRhgXZXXa+lXRqLFo6f5O
+	NWla3nFz11mJ7+ENrh1glUV+PDPsBaDMmLAlR1uqvMsgeblZRX2dvZAaerpzNPUtRYEexmxWI7z
+	a08LqNlIMg+4jTlxio3rWX7Ta4r3e/FNRNGbYNRROBIQGd5kd2YCPRPyYXBLIMSNtWL7S0Ntc55
+	bPd9qUYOZuibaXmoAa3yj+o8ZkMKRviYTpP4Ow3+O6sum1hviC4rktm4/QOdEF+AH+S5kG0u6O4
+	NhS7em8QNJkv3S2SOP5zSr8CA2u1TQsEW1YRllMQSI7fz180kaPp/UAqF1/gelmpod+xRXtCyxX
+	TlxhADu+kiF7F9LSlTc7E6ICV04FN2bYFyvV1+EiihII/F9qGbcU=
+X-Received: by 2002:a05:7300:80c2:b0:38d:1580:d24c with SMTP id 5a478bee46e88-38d15813734mr33376153eec.21.1798625973904;
+        Wed, 30 Dec 2026 02:19:33 -0800 (PST)
+Received: from usa.lan ([2407:8700:0:53bd:e4dc:a0df:7a61:4333])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm60526041eec.27.2026.12.30.02.19.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 02:19:33 -0800 (PST)
+From: Alan Almeida <alan241093@gmail.com>
+To: teackot@gmail.com
+Cc: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	platform-driver-x86@vger.kernel.org,
+	Alan Almeida <alan241093@gmail.com>
+Subject: [PATCH] platform/x86: msi-ec: Add MSI GF63 Thin 9SCXR EC firmware
+Date: Wed, 30 Dec 2026 15:49:04 +0530
+Message-ID: <20261230101904.54513-1-alan241093@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -75,90 +97,41 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/x86: hdaps: Hold hdaps_mtx when changing the
- axis inversion
-Content-Language: de-DE
-To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Praneeth Balasubramanian <praneethb2002@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org,
- LKML <linux-kernel@vger.kernel.org>, stable@vger.kernel.org
-References: <20261204184825.1686301-1-praneethb2002@gmail.com>
- <a4db767f-0df1-afaf-f63e-f5e831634fa6@linux.intel.com>
-From: Frank Seidel <frank@f-seidel.de>
-Autocrypt: addr=frank@f-seidel.de; keydata=
- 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
-In-Reply-To: <a4db767f-0df1-afaf-f63e-f5e831634fa6@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-UID: da4a8a
-X-Rspamd-UID: d76f86
 
-On Fri, Dec 11, 2026 at 04:53:16PM +0200, Ilpo Järvinen wrote:
-> Hi,
-> 
-> Thanks for the patch. I've now applied this to the review-ilpo-next 
-> branch.
+The MSI GF63 Thin 9SCXR (board MS-16R4) uses EC firmware 16R4EMS2.102,
+which the driver does not recognize, so battery charge thresholds are
+not available on this laptop.
 
-Thanks Praneeth, and thanks Ilpo for picking it up.
+Add the firmware version to CONF1. Its charge control settings, the only
+part of the configuration the driver currently uses, match those the
+out-of-tree msi-ec driver uses for this firmware.
 
-I've reviewed the change: hdaps_invert_store() was the only caller of
-hdaps_calibrate() that did not hold hdaps_mtx, unlike
-hdaps_calibrate_store() and hdaps_mousedev_poll(). Taking the mutex
-around the update and the recalibration matches the documented locking
-rule and closes the race. No objections from my side; I did not
-runtime-test the patch, so no Tested-by.
+Tested on this laptop by building the patched driver for a 7.0 kernel,
+with the battery hook function names adapted to that version. The driver
+loads, and setting the end threshold to 80 reads back as 70/80.
 
-> It would be also useful, in addition to this, add lockdep_assert() calls 
-> to functions that explain their context only in a comment, so any other 
-> violation can be caught by lockdep.
+The missing entry was found, and this patch and changelog were written,
+with the help of Claude Code (claude-opus-5-6).
 
-Agreed. Making the locking rule enforceable as
-lockdep_assert_held(&hdaps_mtx) in hdaps_calibrate() and the internal __*
-helpers would let lockdep catch any other violation.
+Link: https://github.com/MControlSuite/msi-ec/issues/511
+Signed-off-by: Alan Almeida <alan241093@gmail.com>
+---
+ drivers/platform/x86/msi-ec.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Acked-by: Frank Seidel <frank@f-seidel.de>
+diff --git a/drivers/platform/x86/msi-ec.c b/drivers/platform/x86/msi-ec.c
+index aad2fbdda..1b2901dd7 100644
+--- a/drivers/platform/x86/msi-ec.c
++++ b/drivers/platform/x86/msi-ec.c
+@@ -123,6 +123,7 @@ static const char * const ALLOWED_FW_1[] __initconst = {
+ 	"17F2EMS1.106",
+ 	"17F2EMS1.107",
+ 	"16U8EMS2.100", // MSI GL65 Leopard 9SCXK
++	"16R4EMS2.102", // MSI GF63 Thin 9SCXR
+ 	NULL
+ };
+ 
+-- 
+2.43.0
 
---
-Frank
