@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.75.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798640822;
-	b=ZQZsVEIWrdpZl7alUggBVElcDsRMOjiAOBuTWaBjOif0VMBo/aneg0IDtHHNDmbApr5b
-	 RG1ZSOAfDrLK0GbXran1xrzieWMry/heHrX6VPQ2UzAWzj3WbQ1e9mTOmYnPHJLVYmcdM
-	 FH5yqtOvVOsWJ+L5TS521SAFQEqJHjDpbA3Cdyxc10ZjYQR/VKreSJ4MC7CVip+sU88r7
-	 duxLjUfITBMg1n5BJ9Rp2mabhGYJ1I/rd2vykvVhysoI0FGrYbzsMKE65rR9H0/VhKQ3Q
-	 YtEy7cxJ+5WJvXqDZA+qYXYTDqQJGDz/cE+oOHzXBqzp6H02VvJ+weUy8WBJgsOqlhA==
+	t=1798640869;
+	b=d3HPoOkwXneNmZrPD4InQgVNwqZKfNGQY4riB9cgaP0EoSwyfaatfwyaJvXaogGUCFX9
+	 FEYCxW3DJUckcZYsdg8To/1DYKNXuOiBjbcAEAIBWuAIT0PmQVxMM8crXZMmvgJ5Sp+BZ
+	 4kfsXqAHnQwby3sxDd9soNp/8t/5v2xvvA9mi+FxiYzpPjPjsZqRna27uT5hXN3HE7Sx3
+	 6EHyr4vAZORmq4GUy5gOkaeU2WIlrgooyt4d1D2pI86d/OcO/MapkhmY1IXChBRRuzxiw
+	 kd/86zamNI0ovTsPp45XiOPJ95bIPs9o6t/ne1FTk0YLg3VaQeKG0dY9cyjHnoHqJ+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798640822;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Info-Out:X-Proofpoint-GUID:X-JNJ;
-	bh=PpB6PWfaJaGR+P371snMGpGNwuryjAhs7UU01+Mg+po=;
-	b=EgxgY012cJoT+tx22Rxak7VY6UUwQL3fewxaDkjiRDGqr+89Lmm8Lv38m1SRnsBaDwEs
-	 Sa3nUYeoCPVGfe1NTofcedGBboHwHKHFaCnfretuusxl+w+FLkb3g/M67KB6i36zmeZ+L
-	 RlJ2H7LbvdM+374FRIZP7QCE4LRcRlpa8UbvC9V88+daXQ/l0BEZ39xGhh8DoB9JIEAT+
-	 5xdsQib04LupWL51sqNI8GOZGTPOKUfA3DykQ/MEIWInKtvGCESVtE1anuab4Mo27wvUi
-	 HZp9b2mxtF7CwMn7/wLBm+9X6XG2Xe2tl5/7cf60Ab9Yd0VP/TpXV9BxaaI0s9aDLyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798640869;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:
+	 Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=mcyeIHQKKW0XRvBbb+Zowh7O9lKnGld2INKlyGySOrQ=;
+	b=PY9g+2bG3047Pw4Lz/RsFukAZnbekISDcWzf2vhSyv6acOglNlrOdwt9UemCbZQRqv90
+	 bTWeXanC69x5YQMV/8InLX1prsQI0pPnFGoJJXXeQoRjvztc/xW4GSx9ISqS9EQ3t42Ca
+	 jc/fhoVASbQaHt6aBLdR86DAxDp9md2Bz9q+lAQ1MsdwzsXA3u+cDCcjzi2D7gBvuOHCd
+	 CRSpicBShOzjPDBa7Ry5/dS9Ssu8Gsk1kuFOFu+gyV+3t/avUgWvOUKmJ5rEIIgLH1jcw
+	 PUx+OkbiJGuffPCa3g9Gj2qcFPtmp1we9anfkVxGW2CdfSXf2cNbPW/xHhQpVlqgl3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ciderboi.xyz;
-	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=rln+ku5t;
-	arc=none smtp.remote-ip=57.103.75.52
-Received: from outbound.ms.icloud.com (ms-2006g-snip4-10.eps.apple.com [57.103.75.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=kylinsec.com.cn;
+	spf=pass smtp.mailfrom=kylinsec.com.cn;
+	arc=none smtp.remote-ip=54.207.22.56
+Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26C4B606A682
-	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 14:27:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26C4B606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=rln+ku5t
-Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-3a-60-percent-11 (Postfix) with ESMTPS id CAA2F1800158;
-	Wed, 30 Dec 2026 14:26:59 +0000 (UTC)
-X-ICL-RepId: 01a2c758-de23-7406-8dfe-458b3c2a16b4
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798640821; x=1830176821; bh=PpB6PWfaJaGR+P371snMGpGNwuryjAhs7UU01+Mg+po=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=rln+ku5tLq6E6l9a/W1SovMk+pKBpSjYnd09sQNi2R943ILB+z2eS7MiiyOezLyFSEd1C/t+B9IzSs5zP9hZkgIrZkj4PFoP8LyEKzSCthMvXEvXHXE+DV9kUHfOyMWH6kg9XhOnQUUEGVSb+5LPZRy6WrB7AI/MHDaSvd7ftyO5uX9EpChFJXhvPTbHhAeqcBdLuFovQ49LtIZnbNiy795NBMM2TzljXkZTMk5BKaaZ1+ixtON9MswpTi4/dOsyPwAKoNzzkFjdYp76YpLAfReHH1bcsC74yOSbpvZHcjyHhxRn4ls7Eu7OfnS5fMNfmiWRJrZl/ftoxhHqFvunIw==
-mail-alias-created-date: 1729973774170
-Received: from omnibook.tail82b8b.ts.net (unknown [17.156.208.39])
-	by p00-icloudmta-asmtp-us-west-3a-60-percent-11 (Postfix) with ESMTPSA id 2B5CA1800168;
-	Wed, 30 Dec 2026 14:26:56 +0000 (UTC)
-From: Nitya Naman <me@ciderboi.xyz>
-To: Jorge Lopez <jorge.lopez2@hp.com>
-Cc: Muhammad Bilal <meatuni001@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CD6606A31F;
+	Wed, 30 Dec 2026 14:27:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4CD6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
+X-QQ-mid: zesmtpgz9t1798640804tc31ac6ef
+X-QQ-Originating-IP: GYQTK/Xx7E13hhflR0bx8Ui14sXxVzFJ/2P5CjjIiDw=
+Received: from yoga14s ( [113.246.117.9])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 30 Dec 2026 22:26:41 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 10547750851877755690
+From: Luo Qiu <luoqiu@kylinsec.com.cn>
+To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Ike Panhc <ikepanhc@gmail.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Rong Zhang <i@rong.moe>,
+	Hans de Goede <hansg@kernel.org>
+Cc: platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/2] platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
-Date: Wed, 30 Dec 2026 19:56:40 +0530
-Message-ID: <20261230142640.4846-3-me@ciderboi.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230142640.4846-1-me@ciderboi.xyz>
-References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
- <20261230142640.4846-1-me@ciderboi.xyz>
+Subject: [PATCH v4] platform/x86: ideapad-laptop: Fix DYTC profile use-after-free
+Date: Wed, 30 Dec 2026 22:26:22 +0800
+Message-ID: <EFE29470181B5E10+20261230142622.2566-1-luoqiu@kylinsec.com.cn>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -68,483 +60,196 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA1NSBTYWx0ZWRfX7yK7qcSCZ3th
- uX3l+ki7trpZ6ZZHYzOjvhE7QYzzmVSVUGOB9jeUrqRCf+1r4oh7NrKVDyN+3Cl3fVr8c0wQYoc
- QwyRboiTMEeBYR/UxgVUNJx//TsbFbE=
-X-Proofpoint-ORIG-GUID: jwxnMvK9IT0s4NnVSw9OgLK8JnVlgqjf
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA1NSBTYWx0ZWRfX4JMxw3R3yQNJ
- 6J8FhzPCa3+cNFe/NguqBwBZCkHtB/xJJH9XiJ79NH883JJJcz7N8w1UEzUAtcBEhSbpHEXontl
- TGKcNKeukn1/vwI1eEaacH9H4ZQW3jREGXh0Mswc1Nj0ZwWfeyzL6G4WUUxRvXadHa4YiXTaQQR
- gj85dQ/8C43Jfs6q22bk1tJSwsWJV3qniFijmKkJYjkEcarig/jeC2eYv2pkzafDNAsecZ0ZKQP
- gATypgmL50druUh13PwSoTbcrBGAVCMlhCJDz/+QpSUmBwqqABCnHysiT4N1sMVHIlFBLyrdmvN
- qSFwr3rfYW5x0jMH6dOWtS4QwpD4VZ01ibkmNqRkphtB0kMcm786Z5iqZQHmjU=
-X-Authority-Info-Out: v=2.4 cv=X6LHu2Te c=1 sm=1 tr=0 ts=6b3514b4
- cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
- a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22
- a=871Mr51So83XRmefo0B0:22 a=SUtkaYZUAAAA:8 a=2UG1HgzyW6Kr8lEJGRoA:9
- a=h1_--Z1uHpqHRtDfDhuu:22
-X-Proofpoint-GUID: jwxnMvK9IT0s4NnVSw9OgLK8JnVlgqjf
-X-JNJ: AAAAAAABrQkOIxTTcVgFyn31Rz9zssHNtFffl4f/9azC0RMOGPQ9zujX1uNe3txKX7ZT3B
- NqVBBEBo/T6m5HyaGgvXRqb8gTdEnjUecKsAahpoet8f9G2V8SdibyDcRywYaZ9j5OJ69j
- x6t8zFC5s2xT6o6q8EeamRkrxJtVb8e/5n69DDi1CmTx8s1sXyeU2hBKWgMOt9ASqZ3QDH
- yHF0ArLAnZ+wVbamC0n8+ydoHdc7Plw3J6p0v4GJJXCPkT/w0cYfyxtGGJfsdEXlF4IYxC
- b3N59UdRPoAVIvO2+5a7bNsbjD1lnynenj03WdOuZyLw671CIXvyZboZ3/QPKJeeZmzD/F
- B2R/q4zik5E1RkOF7F+BDOd0DL2ocRqijTTf4rhfIk4WXFHkF4tRKdyr9VIjOMyAVRxohZ
- 5qwUKxsPe4h29dPcrORIrjw8R/IyThrsEfWLxPvQ7XXHsiXGoMIXYh3h9s6Ff1yLbBdCgT
- 8FhzZFo5CnvUDpvN+8TKRfv16jv+BggvVEUNQM4zxiXGmgsbQRxr2fsKWsc9wOTxqJVYAv
- 7EqHeZmIgNAD144fBdDhjJB0WsZ/ptWZQVVvOuaJElAnTWwjOTbRa4wL0kXRGjUK1CuQcF
- DXJN64VjoQIU5ob7/6bFGwQhY4v8KqbSDXKqVa7wvKJe3Q6BZXj7HcpODNL0pvf4Qc7xle
- LVSH+hlY+vd7Lqrm/iKYsaUFdyHjcbTyh441RYOjWq4qbSZYFAEXsb1StV0jZQZHkmi+Xr
- Yzp8mi9DAKFgIoWDiIx83PX9/EntfO46gHah4EwfH2x5pPegW4I6Prb7uYDKnwUd7TuXys
- +LXgjYulsrHQk47FweeEwBT63LV52lQj1RhkzA3j4NA0Mg==
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MCgjijbiu62ThJkUqYiYWTxLVwYvp+mGIquxVs5kseidPPIWLqROlD1w
+	zwwAPORCc3COyX6reWEtOEoduz92xtu5yktL0EpSLfH7NNTckYu3o+M+0/PKkOyL/1HU5I3
+	lTRl/X+XEKNldwKYD+9DsgQLDw5XpC9pV+oU1c6Zumtlbl9nk9DAyvDxWy+BnOyf1WXpSd9
+	2RQBcu3YpKxwCzoshZkEVGS/jnokA6AXCN9HF3Z/Opl5yAAKIbHx2qqe+hbUxV27K7IoLcE
+	mIgzfb6R8Av1vAeEhJJw+pg7Qb1UYJ3KwrZWFX7wXZ4CrSkX7dL9fU67aIvNF1fSBZkhuMk
+	H/b8M7iXdeTRpm+1q0xKMH5xVT5M2om698gl8Vx+TWdcNaKi7R4wlf8H4LkYIuEsUbdsVAw
+	y1c9+vZqKd0FVNSPE+Mhoc5fE97yYEl1NWTAc3AC8D3xPVye+sVhl3eYwBNmJlcp4TRq6e9
+	ZKBhdNcU6I8muaIOmxCdQh9TMDM6NUTpPKp8pOxPxtuB4P/E1LvfLjjKJkU5rrWGYp7Xmse
+	ea/oCLQZlhlg4kTwQapUXN3DKCIvVgY5W9SHG5pr1loi5WJSyNjyKxffnpfuM9ym6iXcwi3
+	RuJlvyMAg94xJOxbQEoQlHLMQZW5cPHggWaLjeckXBwNY9ECa9nt0t/dnIo5M+IuzcDOGSE
+	msGkCJ0emxG/hzIATLPUO+0I7rDVYijBgkgoVMzMP7Td9TTULvdfev8+NcH+fRHQRWj+5it
+	7MKDCW5ygk3lE9QpM2sAExRGTT0LoSOHXuwiAEifBrTa8bSRxOeeHoBDE+EnFH8oTNrnD+1
+	XqrgVtek35pxC/pgM8tSf7evQunEezfKEpLfhJFmn+QVLFZWwAlE//Kc/cIGZFHUS9yTRCW
+	Sb5wV2niyf5Kyb6WWQylEeHlyyPHHpLdRSoAJuGBiz6ByenWbbRnbWngPpxqDPpMXx85HfL
+	v6I1xNyIA5A69w5Cq95b4JVGNXh8tKWMF7qVv9Ul1erz7FDpiYJ+ZM7/+Ccchc1WWAihstL
+	PciS1Kx90Tan1ncu/cvnaIhYbMZSp3/rKMpM4c+/1b39gkV5Sf2I29Pl0zeRYX6IFTjZbz+
+	U/L0AYJIx/WIHsHoBfRNuaItfq9uwfEbQ==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-RECHKSPAM: 0
 
-HP firmware packages mix two ACPI string encodings. Values produced by
-ACPI buffer-to-string conversion are "0xNN" tokens, but package literals
-and values produced by ACPI ToString() are plain ACPI strings.
+ideapad_dytc_profile_exit() is called from both
+ideapad_acpi_remove() and the probe failure path. It destroys
+priv->dytc->mutex and frees priv->dytc, but the platform profile
+device is registered with devm_platform_profile_register().
 
-The hex-token decoder skips chunks it cannot parse and succeeds if any
-5-byte chunk parses as hex, so a plain string like "Enabled" is
-partially decoded as garbage. Validate that the entire input consists
-of "0xNN" tokens separated by spaces or commas before using the decoder.
-Those are the formats emitted by ACPICA implicit buffer-to-string
-conversion and ToHexString, and the decoder already accepted both due to
-its five-byte step. Add hp_convert_acpi_string() returning char * or
-ERR_PTR(); it calls hp_convert_hexstr_to_str() only for validated
-hex-token strings and otherwise copies the input unchanged. The decoder
-is now only called from the wrapper, so make it static.
+Devres cleanup runs after the driver remove callback, so the profile
+device remains registered after its drvdata has been freed. A concurrent
+read of its profile sysfs attribute then calls into the driver with the
+stale pointer:
 
-Use the wrapper for all package string fields: attribute names,
-enumeration strings and possible values, integer and string values,
-ordered-list values and elements, password encodings, and common
-prerequisites. Also compare eloc instead of elem in the ordered-list
-and password string guards so a zero prerequisites_size cannot
-pre-convert those fields before their dedicated handling. Stop leaking
-the converted value when kstrtoint() rejects an integer attribute's
-VALUE string.
+  BUG: KASAN: slab-use-after-free in dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
 
-Tested on HP OmniBook X Flip 14-fm0 (8D9F, BIOS F.30): 32 enumeration
-attributes and 21 string attributes enumerate; Battery Health Manager
-reads and writes, and the Setup Password authentication object is
-created.
+  Call Trace:
+    dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
+    profile_show+0xe4/0x1d0
+    dev_attr_show+0x4a/0x90
+    sysfs_kf_seq_show+0x29e/0x4a0
 
-Signed-off-by: Nitya Naman <me@ciderboi.xyz>
+  Allocated by task 411:
+    ideapad_acpi_add+0xd1f/0x2420 [ideapad_laptop]
+
+  Freed by task 7150:
+    kfree+0x1c7/0x500
+    ideapad_acpi_remove+0x148/0x3d0 [ideapad_laptop]
+    device_release_driver_internal+0x35c/0x560
+    unbind_store+0xde/0x100
+
+Subsequent reads through the stale drvdata also observe corrupted
+values. They trigger WARN_ON(val >= PLATFORM_PROFILE_LAST) in
+get_class_profile() and fail with -EINVAL.
+
+Move the DYTC allocation and mutex lifetime under devres to match the
+platform profile lifetime. The allocation, mutex, and platform profile are
+then registered in that order, so reverse-order devres cleanup unregisters
+the profile before destroying the mutex and freeing the DYTC allocation.
+
+The caller continues probing when DYTC setup fails. Use a devres group and
+scope-based cleanup to release partially initialized resources on failure.
+On success, remove the group marker so the resources stay under devres
+until driver detach or probe cleanup.
+
+Fixes: 0d882fae334b ("platform/x86: ideapad-laptop: Use devm_platform_profile_register()")
+Cc: stable@vger.kernel.org
+Suggested-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Link: https://lore.kernel.org/4130b5c2-34e8-8a3f-562a-a39f64a314b7@linux.intel.com/
+Co-developed-by: Rong Zhang <i@rong.moe>
+Signed-off-by: Rong Zhang <i@rong.moe>
+Signed-off-by: Luo Qiu <luoqiu@kylinsec.com.cn>
 ---
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  | 102 +++++++++++++++---
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |   2 +-
- .../x86/hp/hp-bioscfg/enum-attributes.c       |  20 ++--
- .../x86/hp/hp-bioscfg/int-attributes.c        |  12 +--
- .../x86/hp/hp-bioscfg/order-list-attributes.c |  22 ++--
- .../x86/hp/hp-bioscfg/passwdobj-attributes.c  |  26 +++--
- .../x86/hp/hp-bioscfg/string-attributes.c     |  11 +-
- 7 files changed, 134 insertions(+), 61 deletions(-)
+Changes in v4:
+- Replace the goto-based devres group rollback with a DEFINE_FREE() and
+  __free() cleanup helper, as suggested by Rong Zhang.
+- Release the devres group automatically on error and remove it with
+  no_free_ptr() after successful initialization.
+- Update the commit message to describe the final resource lifetime and
+  cleanup behavior, and add Rong Zhang as a co-developer.
 
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-index b945e14..c500d6f 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-@@ -9,6 +9,7 @@
+v3: https://lore.kernel.org/F06BA9926C942537+20261228023508.182979-1-luoqiu@kylinsec.com.cn/
+v2: https://lore.kernel.org/DA72EC727754554D+20261225162842.4041-1-luoqiu@kylinsec.com.cn/
+v1: https://lore.kernel.org/E3DE35B39E153ADC+20261122133456.48054-1-luoqiu@kylinsec.com.cn/
+
+Tested on hardware:
+- Lenovo Yoga 14s ACH 2021
+
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 55 ++++++++------------
+ 1 file changed, 23 insertions(+), 32 deletions(-)
+
+diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
+index 692408886933..cd6625a4aed9 100644
+--- a/drivers/platform/x86/lenovo/ideapad-laptop.c
++++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
+@@ -1143,8 +1143,13 @@ static const struct platform_profile_ops dytc_profile_ops = {
+ 	.profile_set = dytc_profile_set,
+ };
  
- #include <linux/firmware_attributes.h>
- #include <linux/fs.h>
-+#include <linux/hex.h>
- #include <linux/module.h>
- #include <linux/kernel.h>
- #include <linux/printk.h>
-@@ -399,7 +400,7 @@ static int hp_alloc_attributes_data(int attr_type)
- 	}
- }
- 
--int hp_convert_hexstr_to_str(const char *input, u32 input_len, char **str, int *len)
-+static int hp_convert_hexstr_to_str(const char *input, u32 input_len, char **str, int *len)
++DEFINE_FREE(ideapad_release_dr_group, struct ideapad_private *,
++	    if (_T) devres_release_group(&_T->platform_device->dev, _T))
++
+ static int ideapad_dytc_profile_init(struct ideapad_private *priv)
  {
- 	int ret = 0;
- 	int new_len = 0;
-@@ -456,6 +457,78 @@ int hp_convert_hexstr_to_str(const char *input, u32 input_len, char **str, int *
- 	return ret;
- }
++	struct device *dev = &priv->platform_device->dev;
++	struct ideapad_dytc_priv *dytc;
+ 	int err, dytc_version;
+ 	unsigned long output;
  
-+/**
-+ * hp_is_hexstr() - Check if a string is a sequence of hex-byte tokens
-+ * @input: String to check
-+ * @input_len: Length of @input
-+ *
-+ * ACPI buffer-to-string conversion emits each buffer byte as a two-digit
-+ * hexadecimal number prefixed with "0x". Implicit conversion separates the
-+ * tokens with spaces, while ToHexString uses commas.
-+ *
-+ * Return: true if the whole string follows one of those formats.
-+ */
-+static bool hp_is_hexstr(const char *input, u32 input_len)
-+{
-+	u32 i;
-+
-+	if (!input_len)
-+		return false;
-+
-+	for (i = 0; i < input_len; ) {
-+		if (input_len - i < 4 ||
-+		    input[i] != '0' ||
-+		    (input[i + 1] != 'x' && input[i + 1] != 'X') ||
-+		    hex_to_bin(input[i + 2]) < 0 ||
-+		    hex_to_bin(input[i + 3]) < 0)
-+			return false;
-+
-+		i += 4;
-+		if (i == input_len)
-+			break;
-+
-+		if (input[i] != ' ' && input[i] != ',')
-+			return false;
-+		i++;
-+	}
-+
-+	return true;
-+}
-+
-+/**
-+ * hp_convert_acpi_string() - Convert an ACPI package string to plain text
-+ * @input: ACPI string contents
-+ * @input_len: Length of @input
-+ *
-+ * HP BIOS packages encode strings either as "0xNN" tokens separated by
-+ * spaces or commas (ACPI buffer-to-string conversion and ToHexString) or
-+ * as plain ACPI strings (literals and ACPI ToString() results). A string
-+ * is only passed to the hex-token decoder when the entire input follows
-+ * the token format; everything else is copied unchanged.
-+ *
-+ * Return: allocated string, or ERR_PTR() on failure.
-+ */
-+char *hp_convert_acpi_string(const char *input, u32 input_len)
-+{
-+	char *str = NULL;
-+	int len = 0;
-+	int ret;
-+
-+	if (!input)
-+		return ERR_PTR(-EINVAL);
-+
-+	if (hp_is_hexstr(input, input_len)) {
-+		ret = hp_convert_hexstr_to_str(input, input_len, &str, &len);
-+		if (!ret)
-+			return str;
-+		if (ret != -EINVAL && ret != -EFAULT)
-+			return ERR_PTR(ret);
-+	}
-+
-+	str = kmemdup_nul(input, input_len, GFP_KERNEL);
-+	return str ? str : ERR_PTR(-ENOMEM);
-+}
-+
- /**
-  * hp_get_common_data_from_package() - Parse the package elements shared
-  * by every attribute type (PATH..SECURITY_LEVEL)
-@@ -485,7 +558,7 @@ int hp_get_common_data_from_package(union acpi_object *obj, int obj_count,
- 				    int *elem, int *eloc, u32 int_value,
- 				    char **str_value, struct common_data *common)
- {
--	int value_len;
-+	char *prereq;
- 	int reqs;
- 	int size;
- 
-@@ -531,14 +604,13 @@ int hp_get_common_data_from_package(union acpi_object *obj, int obj_count,
- 				return -EINVAL;
- 			}
- 
--			if (hp_convert_hexstr_to_str(obj[*elem + reqs].string.pointer,
--						     obj[*elem + reqs].string.length,
--						     str_value, &value_len))
-+			prereq = hp_convert_acpi_string(obj[*elem + reqs].string.pointer,
-+							obj[*elem + reqs].string.length);
-+			if (IS_ERR(prereq))
- 				continue;
- 
--			strscpy(common->prerequisites[reqs], *str_value);
--			kfree(*str_value);
--			*str_value = NULL;
-+			strscpy(common->prerequisites[reqs], prereq);
-+			kfree(prereq);
- 		}
- 		if (size)
- 			*elem += size - 1;
-@@ -726,7 +798,6 @@ static int hp_init_bios_package_attribute(enum hp_wmi_data_type attr_type,
- 	struct kset *temp_kset;
- 
- 	char *str_value = NULL;
--	int str_len;
- 	int ret = 0;
- 
- 	/* Take action appropriate to each ACPI TYPE */
-@@ -759,15 +830,14 @@ static int hp_init_bios_package_attribute(enum hp_wmi_data_type attr_type,
- 		temp_kset = bioscfg_drv.main_dir_kset;
- 
- 	/* convert attribute name to string */
--	ret = hp_convert_hexstr_to_str(elements[NAME].string.pointer,
--				       elements[NAME].string.length,
--				       &str_value, &str_len);
--
--	if (ret) {
-+	str_value = hp_convert_acpi_string(elements[NAME].string.pointer,
-+					   elements[NAME].string.length);
-+	if (IS_ERR(str_value)) {
-+		ret = PTR_ERR(str_value);
-+		str_value = NULL;
- 		pr_debug("Failed to populate integer package data. Error [0%0x]\n",
- 			 ret);
--		kfree(str_value);
--		return ret;
-+		goto pack_attr_exit;
+@@ -1176,45 +1181,34 @@ static int ideapad_dytc_profile_init(struct ideapad_private *priv)
+ 		return -ENODEV;
  	}
  
- 	if (!str_value || !str_value[0]) {
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-index 8a3e21c..6d4b4ef 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-@@ -486,7 +486,7 @@ size_t hp_calculate_security_buffer(const char *authentication);
- void *hp_ascii_to_utf16_unicode(u16 *p, const u8 *str);
- int hp_get_integer_from_buffer(u8 **buffer, u32 *buffer_size, u32 *integer);
- int hp_get_string_from_buffer(u8 **buffer, u32 *buffer_size, char *dst, u32 dst_size);
--int hp_convert_hexstr_to_str(const char *input, u32 input_len, char **str, int *len);
-+char *hp_convert_acpi_string(const char *input, u32 input_len);
- int hp_encode_outsize_for_pvsz(int outsize);
- int hp_enforce_single_line_input(char *buf, size_t count);
- void hp_set_reboot_and_signal_event(void);
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-index 8e0cd2d..b4c2d48 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-@@ -128,7 +128,6 @@ static int hp_populate_enumeration_elements_from_package(union acpi_object *enum
- 							 int instance_id)
- {
- 	char *str_value = NULL;
--	int value_len;
- 	u32 size = 0;
- 	u32 out_values = 0;
- 	u32 int_value = 0;
-@@ -146,11 +145,9 @@ static int hp_populate_enumeration_elements_from_package(union acpi_object *enum
- 		switch (enum_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
- 			if (eloc != PREREQUISITES && eloc != ENUM_POSSIBLE_VALUES) {
--				ret = hp_convert_hexstr_to_str(enum_obj[elem].string.pointer,
--							       enum_obj[elem].string.length,
--							       &str_value, &value_len);
--				if (ret) {
--					kfree(str_value);
-+				str_value = hp_convert_acpi_string(enum_obj[elem].string.pointer,
-+								   enum_obj[elem].string.length);
-+				if (IS_ERR(str_value)) {
- 					str_value = NULL;
- 					continue;
- 				}
-@@ -219,17 +216,18 @@ static int hp_populate_enumeration_elements_from_package(union acpi_object *enum
+-	priv->dytc = kzalloc_obj(*priv->dytc);
+-	if (!priv->dytc)
++	void *devres_group __free(ideapad_release_dr_group) =
++		devres_open_group(dev, priv, GFP_KERNEL);
++	if (!devres_group)
+ 		return -ENOMEM;
  
- 			for (pos_values = 0; pos_values < size && pos_values < MAX_VALUES_SIZE;
- 			     pos_values++) {
-+				union acpi_object *value_obj;
+-	mutex_init(&priv->dytc->mutex);
++	dytc = devm_kzalloc_obj(dev, *dytc);
++	if (!dytc)
++		return -ENOMEM;
+ 
+-	priv->dytc->priv = priv;
++	err = devm_mutex_init(dev, &dytc->mutex);
++	if (err)
++		return err;
 +
- 				if (elem + pos_values >= enum_obj_count) {
- 					pr_err("Error enum-objects package is too small\n");
- 					enum_data->possible_values_size = out_values;
- 					return -EINVAL;
- 				}
++	dytc->priv = priv;
  
--				ret = hp_convert_hexstr_to_str(enum_obj[elem + pos_values].string.pointer,
--							       enum_obj[elem + pos_values].string.length,
--							       &str_value, &value_len);
--				if (ret) {
--					kfree(str_value);
-+				value_obj = &enum_obj[elem + pos_values];
-+				str_value = hp_convert_acpi_string(value_obj->string.pointer,
-+								   value_obj->string.length);
-+				if (IS_ERR(str_value)) {
- 					str_value = NULL;
- 					continue;
- 				}
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
-index 07654e8..3ba7f8d 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
-@@ -141,7 +141,6 @@ static int hp_populate_integer_elements_from_package(union acpi_object *integer_
- 						     int instance_id)
- {
- 	char *str_value = NULL;
--	int value_len;
- 	int ret;
- 	u32 int_value = 0;
- 	int elem;
-@@ -159,11 +158,12 @@ static int hp_populate_integer_elements_from_package(union acpi_object *integer_
- 		switch (integer_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
- 			if (elem != PREREQUISITES) {
--				ret = hp_convert_hexstr_to_str(integer_obj[elem].string.pointer,
--							       integer_obj[elem].string.length,
--							       &str_value, &value_len);
--				if (ret)
-+				str_value = hp_convert_acpi_string(integer_obj[elem].string.pointer,
-+								   integer_obj[elem].string.length);
-+				if (IS_ERR(str_value)) {
-+					str_value = NULL;
- 					continue;
-+				}
- 			}
- 			break;
- 		case ACPI_TYPE_INTEGER:
-@@ -185,7 +185,7 @@ static int hp_populate_integer_elements_from_package(union acpi_object *integer_
- 		case VALUE:
- 			ret = kstrtoint(str_value, 10, &int_value);
- 			if (ret)
--				continue;
-+				break;
- 
- 			integer_data->current_value = int_value;
- 			break;
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
-index ccb1ea0..607e5e4 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
-@@ -133,7 +133,6 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
- 							  int instance_id)
- {
- 	char *str_value = NULL;
--	int value_len = 0;
- 	int ret;
- 	u32 int_value = 0;
- 	int elem;
-@@ -141,7 +140,6 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
- 	int eloc;
- 	char *tmpstr = NULL;
- 	char *part_tmp = NULL;
--	int tmp_len = 0;
- 	char *part = NULL;
- 	struct ordered_list_data *ordered_list_data = &bioscfg_drv.ordered_list_data[instance_id];
- 
-@@ -152,12 +150,13 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
- 
- 		switch (order_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
--			if (elem != PREREQUISITES && elem != ORD_LIST_ELEMENTS) {
--				ret = hp_convert_hexstr_to_str(order_obj[elem].string.pointer,
--							       order_obj[elem].string.length,
--							       &str_value, &value_len);
--				if (ret)
-+			if (eloc != PREREQUISITES && eloc != ORD_LIST_ELEMENTS) {
-+				str_value = hp_convert_acpi_string(order_obj[elem].string.pointer,
-+								   order_obj[elem].string.length);
-+				if (IS_ERR(str_value)) {
-+					str_value = NULL;
- 					continue;
-+				}
- 			}
- 			break;
- 		case ACPI_TYPE_INTEGER:
-@@ -220,11 +219,12 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
- 			 * Ordered list data is stored in hex and comma separated format
- 			 * Convert the data and split it to show each element
- 			 */
--			ret = hp_convert_hexstr_to_str(order_obj[elem].string.pointer,
--						       order_obj[elem].string.length,
--						       &tmpstr, &tmp_len);
--			if (ret)
-+			tmpstr = hp_convert_acpi_string(order_obj[elem].string.pointer,
-+							order_obj[elem].string.length);
-+			if (IS_ERR(tmpstr)) {
-+				tmpstr = NULL;
- 				goto exit_list;
-+			}
- 
- 			part_tmp = tmpstr;
- 			part = strsep(&part_tmp, COMMA_SEP);
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-index 7110c8b..081fd43 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-@@ -225,7 +225,6 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
- 						      int instance_id)
- {
- 	char *str_value = NULL;
--	int value_len;
- 	int ret;
- 	u32 size;
- 	u32 int_value = 0;
-@@ -244,12 +243,15 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
- 
- 		switch (password_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
--			if (PREREQUISITES != elem && PSWD_ENCODINGS != elem) {
--				ret = hp_convert_hexstr_to_str(password_obj[elem].string.pointer,
--							       password_obj[elem].string.length,
--							       &str_value, &value_len);
--				if (ret)
-+			if (PREREQUISITES != eloc && PSWD_ENCODINGS != eloc) {
-+				union acpi_object *str_obj = &password_obj[elem];
+ 	/* Create platform_profile structure and register */
+-	priv->dytc->ppdev = devm_platform_profile_register(&priv->platform_device->dev,
+-							   "ideapad-laptop", priv->dytc,
+-							   &dytc_profile_ops);
+-	if (IS_ERR(priv->dytc->ppdev)) {
+-		err = PTR_ERR(priv->dytc->ppdev);
+-		goto pp_reg_failed;
+-	}
++	dytc->ppdev = devm_platform_profile_register(dev, "ideapad-laptop",
++						     dytc, &dytc_profile_ops);
++	if (IS_ERR(dytc->ppdev))
++		return PTR_ERR(dytc->ppdev);
 +
-+				str_value = hp_convert_acpi_string(str_obj->string.pointer,
-+								   str_obj->string.length);
-+				if (IS_ERR(str_value)) {
-+					str_value = NULL;
- 					continue;
-+				}
- 			}
- 			break;
- 		case ACPI_TYPE_INTEGER:
-@@ -313,16 +315,20 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
- 		case PSWD_ENCODINGS:
- 			size = min_t(u32, password_data->encodings_size, MAX_ENCODINGS_SIZE);
- 			for (pos_values = 0; pos_values < size; pos_values++) {
-+				union acpi_object *str_obj;
-+
- 				if (elem + pos_values >= password_obj_count) {
- 					pr_err("Error elem-objects package is too small\n");
- 					return -EINVAL;
- 				}
++	devres_remove_group(dev, no_free_ptr(devres_group));
++	priv->dytc = dytc;
  
--				ret = hp_convert_hexstr_to_str(password_obj[elem + pos_values].string.pointer,
--							       password_obj[elem + pos_values].string.length,
--							       &str_value, &value_len);
--				if (ret)
-+				str_obj = &password_obj[elem + pos_values];
-+				str_value = hp_convert_acpi_string(str_obj->string.pointer,
-+								   str_obj->string.length);
-+				if (IS_ERR(str_value)) {
-+					str_value = NULL;
- 					break;
-+				}
+ 	/* Ensure initial values are correct */
+ 	dytc_profile_refresh(priv);
  
- 				strscpy(password_data->encodings[pos_values], str_value);
- 				kfree(str_value);
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-index c433b67..6a95d55 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-@@ -136,7 +136,6 @@ static int hp_populate_string_elements_from_package(union acpi_object *string_ob
- 						    int instance_id)
- {
- 	char *str_value = NULL;
--	int value_len;
- 	int ret = 0;
- 	u32 int_value = 0;
- 	int elem;
-@@ -154,12 +153,12 @@ static int hp_populate_string_elements_from_package(union acpi_object *string_ob
- 		switch (string_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
- 			if (elem != PREREQUISITES) {
--				ret = hp_convert_hexstr_to_str(string_obj[elem].string.pointer,
--							       string_obj[elem].string.length,
--							       &str_value, &value_len);
+ 	return 0;
 -
--				if (ret)
-+				str_value = hp_convert_acpi_string(string_obj[elem].string.pointer,
-+								   string_obj[elem].string.length);
-+				if (IS_ERR(str_value)) {
-+					str_value = NULL;
- 					continue;
-+				}
- 			}
- 			break;
- 		case ACPI_TYPE_INTEGER:
+-pp_reg_failed:
+-	mutex_destroy(&priv->dytc->mutex);
+-	kfree(priv->dytc);
+-	priv->dytc = NULL;
+-
+-	return err;
+-}
+-
+-static void ideapad_dytc_profile_exit(struct ideapad_private *priv)
+-{
+-	if (!priv->dytc)
+-		return;
+-
+-	mutex_destroy(&priv->dytc->mutex);
+-	kfree(priv->dytc);
+-
+-	priv->dytc = NULL;
+ }
+ 
+ /*
+@@ -2491,8 +2485,6 @@ static int ideapad_acpi_add(struct platform_device *pdev)
+ 	ideapad_backlight_exit(priv);
+ 
+ backlight_failed:
+-	ideapad_dytc_profile_exit(priv);
+-
+ 	for (i = 0; i < IDEAPAD_RFKILL_DEV_NUM; i++)
+ 		ideapad_unregister_rfkill(priv, i);
+ 
+@@ -2520,7 +2512,6 @@ static void ideapad_acpi_remove(struct platform_device *pdev)
+ 				   ideapad_acpi_notify);
+ 
+ 	ideapad_backlight_exit(priv);
+-	ideapad_dytc_profile_exit(priv);
+ 
+ 	for (i = 0; i < IDEAPAD_RFKILL_DEV_NUM; i++)
+ 		ideapad_unregister_rfkill(priv, i);
 -- 
-2.56.1
+2.98.0
 
