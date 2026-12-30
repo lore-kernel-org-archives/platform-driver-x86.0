@@ -1,67 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.79.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659521;
-	b=Y8aqgfxZn57VJo4vWhpjx6bEC2+uD4RJLi6VSG8xb3ZgegnhKQSRj2ISkD7yHR+fB+Bq
-	 m0IOYjaJHb3aGdHXPaQR6xaw+90EM7+FW6/+S9T0dFm8CS9Nd+n1RzbmHg9wUFLvG8qFf
-	 G/A2O9S4FQcoBCkMyc+xvp+DEzdeGXJypPTbvbF4m63xTDAfjwn0KgOGARsg4nfuJoaP7
-	 PmBFLVc6cmW9qVIGdT7Ffs4Sd+YlQN7ALL3Ojx/Hsrsx8iTaY12Lxj38kPgtRvS4iM8Rs
-	 DMc4OzYf17hNDINPdhuU0KyeteQca58VX2gpGT2wdDvCyIYYT2c+/XlkeFwpTS9TuuQ==
+	t=1798661943;
+	b=cdrRX920fImFUHkIBVcsOCv3/+TzdWdPFmEQOJEgW6wOG8u84L+2rxTp2NAxjok1H1FQ
+	 mldCIYv4Cu5uuFAV4GpdlE2Ah9MM/wzINFyruoj+LGTjzgnRIGP2Art6Mp6aTlLXESIeP
+	 cU7K2z+Hbt5zaqrhdNTMG+TbsC04bPAGY2K+CWnQjhH3EmJ05o6Ijnn/HEHjsnCgUg2jc
+	 QCk5HvGsb8oZRfOKynowE2F74j5a46TVHv8asn0DhALirEF1e6obhELjy/iasOPRdQ/+z
+	 nZJsOBQa+XJUjv0MA9glOYJk2gEtfHEUXdSO/aUAuRHjlrkA+QnfYo9+/TUAfR7kdbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659521;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=u1HqfGyNLjCSEJ4cL05ZQQUO6G4hKI3vZaQXNt8f6iQ=;
-	b=LHTqbmFujF9QXW77O22+fGjoMaej3n2GyNByW17OxP3lXi06FeN7leCYI6kAt2SysM6d
-	 XE+JtczsM86sjY+5r+WLwyt5LPeshauJRKZFZ8IE/8DTKxRtHE84A4wmt93qUnyx1etls
-	 VG+1tA9jCO23BwpcAy1tHSGojokHVPeGogKA0a648vJzwNQnhaTk/DAJmcCymjuAzAfIb
-	 SJPKFwM+JY7w0V5YK+TYzYfurlMGOLPEroygUrD5CJoePWp69rFqsSC6azRY5RtAIFt3y
-	 qOCw+mFL72CH6S7yYoD0Pb3ExzMx8gRvXucKoKFFAff4bQbF7ItHdLSWEvdH3OD88BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661943;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=23XCUB1A4PvWuWaohJaV78gzd3yOsMb5d47S7pmpfcU=;
+	b=wEPvAWyImQAMAx7h2/8pDdS0ogROhqzgsrmwriXJgZBgMEJAPzYogLG3I/F7Gh2Gg/t/
+	 afGC80O05vqii8Lt9fMD28qGZUzGipHk3vIf/U+afjBeauemF4rm3QFC9mjD+Cz+Szufl
+	 ceaWf+XC4OT3G+ATrvFppeK+FrrcBtJD2y9Qgyiwp3Yo3YreonMD8ibJL81Z7Rwsxdat1
+	 IOKRwuPnX3lSoX7kcLobq9dHAMTelPOvONc+ainPYrIajA2himrCPSpJoalvlTw9CDWqx
+	 DbkyvVjnzLYqd3hMYpqjVf8fiLKNj8KCpHQStA2amld3tqEa0cpVL0T5jTjQB3kgGfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ciderboi.xyz;
-	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=ZfgAclCR;
-	arc=none smtp.remote-ip=57.103.79.7
-Received: from outbound.st.icloud.com (st-2005a-snip4-4.eps.apple.com [57.103.79.7])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=msCx2XjM;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045AE606A683
-	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 19:38:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 045AE606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DEA5606A31F;
+	Wed, 30 Dec 2026 20:19:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DEA5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=ZfgAclCR
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-8 (Postfix) with ESMTPS id E231618001EB;
-	Wed, 30 Dec 2026 19:38:37 +0000 (UTC)
-X-ICL-RepId: 01a2c876-2d86-7b13-bfaf-f72d4fbd032f
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798659520; x=1830195520; bh=u1HqfGyNLjCSEJ4cL05ZQQUO6G4hKI3vZaQXNt8f6iQ=; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version:x-icloud-hme; b=ZfgAclCRz8WggM61BelnQ9dvHUozlc9kTaHHQ5lgsfOuKRsAayvgJIlBmt7BgC3B2f3pYjiBNtlyc73LOiTFGeNJ2YsCb7J3ctrcwSmIkqzYPawjHErksDffZQhtQSMkR6eOdu3kxd1j+Z/Mm42Xojw0jB3NyK99qPGL7bBRoPw8pGyiSQwfBj9g8spcYQTpVwMGGR0XTjXHsgt9ixcXwXGfRQlVnsxrXQk0n9jfMSkIFVmcxO0wo776mqUC3hMJaR2mXyHGTikGuncP/hebOS2a9tIwO8gylseJxRL7w8Su2T4n+kNQAzYxkF0/ySjkC6fPtNYNlxtKpPsgFtuTyQ==
-mail-alias-created-date: 1729973774170
-Received: from [192.168.29.197] (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-8 (Postfix) with ESMTPSA id 2A2CA18001E3;
-	Wed, 30 Dec 2026 19:38:34 +0000 (UTC)
-From: Nitya Naman <me@ciderboi.xyz>
-To: Muhammad Bilal <meatuni001@gmail.com>
-Cc: Jorge Lopez <jorge.lopez2@hp.com>, Hans de Goede <hansg@kernel.org>,
- Ilpo =?utf-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 7/7] platform/x86: hp-bioscfg: Propagate package
- attribute parsing errors
-Date: Thu, 31 Dec 2026 01:08:34 +0530
-Message-ID: <179865951472.67580.3511907571894273140@ciderboi.xyz>
-In-Reply-To:
- <CADqcGB=OKaAPNW+cpqNxaVdNr9VpH3QAuWbhxujcY9ogq50fgg@mail.gmail.com>
-References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
- <20261230175347.19935-1-me@ciderboi.xyz>
- <20261230175347.19935-8-me@ciderboi.xyz>
- <CADqcGB=OKaAPNW+cpqNxaVdNr9VpH3QAuWbhxujcY9ogq50fgg@mail.gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=msCx2XjM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798661943; x=1830197943;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=23XCUB1A4PvWuWaohJaV78gzd3yOsMb5d47S7pmpfcU=;
+  b=msCx2XjM14tJEK4dU3X1qYjEJXYS4O2OD28hmKj3tFtM0NtXSlg6P1yN
+   phGWLNroaRHd/tftLiliWrNX0fFAy1/RRp+cAt95XqZejaS1M3DaEOXtM
+   O4Bip8mWolY1/sBwnNI3ZIaz3f4Z1blX6uJq5AR3Bulc9Ur7/WbsGPK4l
+   rVbiDBdIAepJIuzw6FOLOFi1RRIZw0CLNbowSY7FLjhhxNY7otk7e0gl0
+   f7TSMWbqMKq9n/QV+yeAUQxNx2CK3IQidM1R4hLBcbnWzfxPjuv7KZCHi
+   bznRyZ9VVDiBBsYqEl8gXPnYFhJ8I6kPaVAraUwAjnvm0wGRp3swpDNv+
+   w==;
+X-CSE-ConnectionGUID: HHyaelDMRFCbgDLB/ayWQw==
+X-CSE-MsgGUID: 126tojIzRoWekz1OcdBPEQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7653995"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7653995"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 12:19:02 -0800
+X-CSE-ConnectionGUID: K3omNZg/TSCncITQiCFJQQ==
+X-CSE-MsgGUID: FMtiCEQuQHeEtgOzSYjdiw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="20628503"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.114])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 12:18:59 -0800
+Date: Wed, 30 Dec 2026 22:18:56 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, rafael@kernel.org,
+	linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+	lenb@kernel.org, i@rong.moe, dmitry.torokhov@gmail.com,
+	jekhor@gmail.com, bartosz.golaszewski@oss.qualcomm.com,
+	dakr@kernel.org
+Subject: Re: [PATCH v9 3/3] platform/x86: x86-android-tablets: Add Yoga Book
+ haptics
+Message-ID: <azVnMJRU8EBdK0Gn@ashevche-desk.local>
+References: <20261229231729.1593026-5-mauriziocasciano7@gmail.com>
+ <20261229231729.1593026-8-mauriziocasciano7@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -71,55 +83,141 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Proofpoint-ORIG-GUID: D0IRSbJGm_m7du7CJG9BFUdWE09lUOCs
-X-Proofpoint-GUID: D0IRSbJGm_m7du7CJG9BFUdWE09lUOCs
-X-Authority-Info-Out: v=2.4 cv=HqHjiETS c=1 sm=1 tr=0 ts=6b355dbe
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
- a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=kibvr5HLtuNvmma_iept:22 a=th0q2FIQvm5gKUiVmdG8:22 a=AOZNT5iQPN0OHKWjVlYA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3NiBTYWx0ZWRfX8/0UzBok8rcu
- fBBx9XLt+2Da040P6o5W7nDFik8VwguGPI9ei1058NB3EDCKT1RpgtGqlwH7rJMAPKeoiGmKCup
- +xJuD+gsJx+MxWhBePRYmwhyS91Q1VwPte1FWJRSJH/KZriMaTbB1dqIidqZrVmrQURsfogAOtR
- n/hLggUCMj8KQ/wKqGmgYXF0kmYz/mpfNbsl82G0RL3aPoQO7KsGYeCZ356ASuxffU9rrFPuymY
- h6pdy3cuiqS1SC9v/wdOisIoOsxgTBkJ+M0a17vuftbFBBqN1hf2UG5017uhM8W8RDYnbtRhV9S
- TH/Dc0fK18RCg2w2BQlUDl0ztRYbShmuxR2mEYgfReeFpDAcEavGRqj94UgReU=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3NiBTYWx0ZWRfX9OaKW/QHtS/H
- vGlimgKvHwsrrNqjLhPx0yHaTQKDvmd9sl7yphPiQqE7RdMBRpI7Dy84g7btN5tqHvNEsYUn38+
- EzYO+ewPnao4p0ZoFvQEqgptv00yLpI=
-X-JNJ: AAAAAAABLIFjzDPAEEd38ZZkCMN1qHxz9buGsAMEya3hoUzehsiZ+DE/zhRaW3sL/gBUJC
- b/tZyFdEnWttsyEfwFFF/4HJqgK5w/37Uk6DJA/qMB3/DYr99L1Q129r0eTIbXvX9cA5Lk
- dKBOGlvSlTC+ulFRhLivXBwuI8B8Hk4Tsz5Cbg5PXaZo4Wbw+6W6za8sFHMSWRP3iocbJ4
- vQOlriOqu0ufwjYSkgv/ENYBHY13RPc5nubKAYHSNJZyBCXoC5G+MDRPkUTBN7y1AMN7Fq
- WW1Uxto0mVBOG3GhPm/l1PsGJkoSnR9oNYW4lu40jvNyyMsFw66CR7Mb5BKxzDSrBcykms
- xmVrLJb4YakgNiF3SZz5YkAECQustfaNMvim16M1LVHCsKMhQ9X+MMqw/ztz/QqqZyAqIp
- /U2kdOMgYMG5IG9TN926aE2XJh6o7ttooZrpg5O3aA8QCQHHNDgywtwDnEq9Uc7WSGhFxZ
- 3UmVlr1U8MgRfcbUCxlFUBa/R4NpK6iudRv92jz5q5K+5si6ObAIAxuXjegsjGKZIQ3BVA
- KHliUQYLtwX8BicfCpMzfryjNn0jBlPpuO3bJYo0QUszdUJXKm6snWdSEZAiC6p2GpH7iH
- TS1T55LJASsL9Z7cLBvMcUI4/5crn3xyS0FlibWMyiid7JyWIV4i9lo/OH6deGpdFm3w3s
- QyhP9ILHUEUeI3paeGNhlwT4NM8Fs/b8FXpXSJ/d9KWuV9pwQSZkIdMWsBLF8wlmA8A+bn
- FcfHFu6kIvCpBkqqD6fLXkGuPZvCqvcgbhjnaspo8rMgF5GETX9l5u0NSb4Jy2jqwcSycg
- 90PNilZEJk5fjNz8HXQShEKuVxAMjv0ICCrNZTMfdd9UyNI7sjvLUc+vIRzA+4NJ8ZtDbn
- V4R93yyG461tPL2EUIkMuXlDiUvllXr+rrCjbXRUK/2nq3H1/zNbmHrOZkm9bn9keYbAmM
- C7z9vVitRrgvzcC1qpJxe/g6QrMkwLmqW/eaj+M84ksLgbkWqPagPPna47xLgE4Faf+noN
- hDT1DyR2GHhDS6E0HRO0sPgpe0IpRN18avlONgrRSM005QG8PTD7835OPvIQcKSSp17gVC
- LkapFlvaUWjQ4cHWCto71gZQBk0J7ckCJATDK9vS5g1pD/hy2Db95/VHX2Nco5ICdm4iZH
- PXzifWCxID0c3yOKfHtHOtVAGrTBw1b/9azoVD2jZ7QFQ29KEjX4Tqvb3EeXz3WVWHgC+O
- 7mTk+LPrvHagRVvfb9wHdWAd
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229231729.1593026-8-mauriziocasciano7@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 30, 2026 at 11:53:28PM +0500, Muhammad Bilal wrote:
-> This drops attributes that are registered today. Any -EIO/-EINVAL from
-> the parsers now removes the whole attribute, which goes against
-> b0e2af3ec94e and 40e10e6cc8f7.
->
-> Only fail on -ENOMEM, keep what was parsed otherwise.
->
-> The kobject cleanup should be its own patch.
+On Wed, Dec 30, 2026 at 12:17:32AM +0100, Maurizio Casciano wrote:
+> Describe the two DRV2604L controllers under the Halo keyboard as
+> I2C clients with their enable GPIOs, LRA calibration mode and rated
+> voltage. This supplies the missing properties before drv260x probes.
+> 
+> Match the X91F and X91L product names exactly as in the ACPI quirk
+> to avoid claiming addresses still owned by firmware on other models.
+> 
+> Register each actuator and its GPIO supplier in the board init hook.
+> Requiring every Cherryview controller or both I2C adapters would
+> prevent the fuel gauge on I2C1 from registering if one were missing.
+> Check the firmware UID because ACPI instance numbers can shift.
+> Serialize motor registration and removal with the DesignWare
+> controller driver. Take its device lock before looking up the
+> adapter or client so controller unbind cannot remove the same
+> client concurrently.
+> 
+> Yauhen Kharuzhy previously described the actuator wiring and client
+> names for the Yoga Book. Use the 1800 mV setting tested on the X91L
+> and leave the overdrive clamp at the driver default.
 
-Agreed. I will rework this to propagate only -ENOMEM and keep the
-existing partial-parse behavior for -EINVAL/-EIO, and split the kobject
-cleanup into a separate patch.
+...
 
-Thanks,
-Nitya
+> Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+> Link: https://lore.kernel.org/r/20260611-x86-tablets-yogabook-v3-1-de407672e4df@gmail.com/
+> Link: https://lore.kernel.org/r/b92b6bf7-a4ad-4c72-82ba-d96a84f2b38a@kernel.org/
+
+Please, do not put unreferred Link tags. What are they for? How the reader will
+know they bring some useful information?
+
+...
+
+> +	for (i = 0; i < ARRAY_SIZE(lenovo_yb1_vibrators); i++) {
+
+	for (unsigned int i = 0; i < ARRAY_SIZE(lenovo_yb1_vibrators); i++) {
+
+> +		info = &lenovo_yb1_vibrators[i];
+> +		if (ACPI_FAILURE(acpi_get_handle(NULL, info->adapter_path, &handle)))
+> +			continue;
+> +
+> +		/* A missing controller can shift the INT33FF instance numbers. */
+> +		struct device *gpio __free(put_device) =
+> +			acpi_bus_find_device_by_name(lenovo_yb1_vibrator_gpios[i][0]->name);
+> +		if (!gpio || !acpi_dev_uid_match(to_acpi_device(gpio), i + 1))
+> +			continue;
+> +
+> +		ret = x86_gpio_secondary_fwnode_init(dev, lenovo_yb1_vibrator_gpios[i]);
+> +		if (ret) {
+> +			dev_warn(dev, "No enable GPIO for %s: %d\n",
+> +				 info->board_info.dev_name, ret);
+> +			continue;
+> +		}
+> +
+> +		struct device *controller __free(put_device) =
+> +			bus_find_device(&platform_bus_type, NULL, handle, device_match_acpi_handle);
+
+Don't we have something to match the GPIO controller by fwnode?
+
+> +		if (!controller)
+> +			continue;
+> +
+> +		/* Controller removal waits for outstanding adapter references. */
+> +		guard(device)(controller);
+
++ blank line here.
+
+> +		adap = i2c_acpi_find_adapter_by_handle(handle);
+> +		if (!adap) {
+> +			dev_warn(dev, "No adapter for %s\n", info->board_info.dev_name);
+> +			continue;
+> +		}
+
+I'm not sure I understand the magic happens below. Why do we need this check?
+
+> +		if (adap->dev.parent != controller) {
+> +			put_device(&adap->dev);
+> +			continue;
+> +		}
+
+> +		client = i2c_new_client_device(adap, &info->board_info);
+> +		put_device(&adap->dev);
+> +		if (IS_ERR(client)) {
+> +			dev_warn(dev, "Failed to register %s: %pe\n",
+> +				 info->board_info.dev_name, client);
+> +			continue;
+> +		}
+> +
+> +		lenovo_yb1_controllers[i] = no_free_ptr(controller);
+> +	}
+
+...
+
+> +static void lenovo_yb1_x91_exit(void)
+> +{
+> +	const struct software_node *node;
+> +	struct i2c_client *client;
+> +	int i;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(lenovo_yb1_vibrators); i++) {
+
+	for (unsigned int i = 0; i < ARRAY_SIZE(lenovo_yb1_vibrators); i++) {
+
+> +		struct device *controller __free(put_device) = lenovo_yb1_controllers[i];
+> +
+
+No blank line here as this is part of the check (it's not regular definition of
+the variable).
+
+> +		if (!controller)
+> +			continue;
+> +
+> +		lenovo_yb1_controllers[i] = NULL;
+> +
+> +		/* The controller may already have unregistered its clients. */
+> +		guard(device)(controller);
+
++ blank line, so it's easier to see the guard()().
+
+> +		node = lenovo_yb1_vibrators[i].board_info.swnode;
+> +		client = i2c_find_device_by_fwnode(software_node_fwnode(node));
+> +		if (client) {
+> +			i2c_unregister_device(client);
+> +			put_device(&client->dev);
+> +		}
+> +	}
+> +}
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
