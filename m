@@ -1,64 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.79.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.79.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659524;
-	b=czFT2zj8Yua/XD5/+VLdP/BKd7efeCgUUNnG3muTyNOUpQU/LJE8dQ+Nap0edos7WJml
-	 nthTCdHxuT2n3Z/zca6J7PHXAO08k3KvP/0nU7/j1/t9cPfncYlmGIeWyfblO1ZvYtj0t
-	 ThQw5hKuqES8aAybnQ6bn6w20OrsFQ2sJySm8gN3XB31yPt9ExgZYpi7yBLXoLzTqGWsc
-	 Uxq05tBlyYsOEklPawzaB8YbHZtX1Wi2fDAsiZI3AKB9hMvlfe98dX5oEsF13b2A8OlVX
-	 9GjMqcl7W0SwMmXahn0OQo7lc3Nvqfog25n8Q3LpwS8HsOdI3dSwd5/46unwlLFvDqw==
+	t=1798659521;
+	b=Y8aqgfxZn57VJo4vWhpjx6bEC2+uD4RJLi6VSG8xb3ZgegnhKQSRj2ISkD7yHR+fB+Bq
+	 m0IOYjaJHb3aGdHXPaQR6xaw+90EM7+FW6/+S9T0dFm8CS9Nd+n1RzbmHg9wUFLvG8qFf
+	 G/A2O9S4FQcoBCkMyc+xvp+DEzdeGXJypPTbvbF4m63xTDAfjwn0KgOGARsg4nfuJoaP7
+	 PmBFLVc6cmW9qVIGdT7Ffs4Sd+YlQN7ALL3Ojx/Hsrsx8iTaY12Lxj38kPgtRvS4iM8Rs
+	 DMc4OzYf17hNDINPdhuU0KyeteQca58VX2gpGT2wdDvCyIYYT2c+/XlkeFwpTS9TuuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659521;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
 	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Authority-Info-Out:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=maSzNQ0cDyEhbzUywkfzNdnCrcw8I0wA7QZVQQqfcJE=;
-	b=OmAC9jMV2zP+/ua8Hi9n3YtYIVB/xp0OWk7cNp0HC0dTTawQcxjhyyRgJfsVJhCE6WEV
-	 DR/MU2NbMQy/0U5OO4q4Sy9CjbeYVW4WUfAPLYCQxTYkEH5f8ZUrkqPLuuKygJ9Z+xCBd
-	 8l2Dv7blHg5Sw2GymPQYSvqdHt9VlKttXm8S3jfrb60y8Nh1Q+uC5kfNAC7bd/44lYWBr
-	 7ifo194O3u+/7pkHwbXjutMfPSyoi6zsgWZDbMoxmAvnOeQkjf1BBhAvNbN1kp+DGMSRq
-	 UsoIKuxsip2ErLYRtNtBysKzaNtISrOcVbIcpGQM3CbUHl00Tumz9M8bt3lZCGiHJdQ==
+	 MIME-Version:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-JNJ;
+	bh=u1HqfGyNLjCSEJ4cL05ZQQUO6G4hKI3vZaQXNt8f6iQ=;
+	b=LHTqbmFujF9QXW77O22+fGjoMaej3n2GyNByW17OxP3lXi06FeN7leCYI6kAt2SysM6d
+	 XE+JtczsM86sjY+5r+WLwyt5LPeshauJRKZFZ8IE/8DTKxRtHE84A4wmt93qUnyx1etls
+	 VG+1tA9jCO23BwpcAy1tHSGojokHVPeGogKA0a648vJzwNQnhaTk/DAJmcCymjuAzAfIb
+	 SJPKFwM+JY7w0V5YK+TYzYfurlMGOLPEroygUrD5CJoePWp69rFqsSC6azRY5RtAIFt3y
+	 qOCw+mFL72CH6S7yYoD0Pb3ExzMx8gRvXucKoKFFAff4bQbF7ItHdLSWEvdH3OD88BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ciderboi.xyz;
 	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=QgfvrwSF;
-	arc=none smtp.remote-ip=57.103.79.92
-Received: from outbound.st.icloud.com (st-2005e-snip4-10.eps.apple.com [57.103.79.92])
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=ZfgAclCR;
+	arc=none smtp.remote-ip=57.103.79.7
+Received: from outbound.st.icloud.com (st-2005a-snip4-4.eps.apple.com [57.103.79.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78136606A68A
-	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 19:38:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78136606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045AE606A683
+	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 19:38:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 045AE606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=QgfvrwSF
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=ZfgAclCR
 Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-8 (Postfix) with ESMTPS id 0CC6318000BF;
-	Wed, 30 Dec 2026 19:38:43 +0000 (UTC)
-X-ICL-RepId: 01a2c876-41d7-70a3-bfe5-4580b8b1db3f
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798659523; x=1830195523; bh=maSzNQ0cDyEhbzUywkfzNdnCrcw8I0wA7QZVQQqfcJE=; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version:x-icloud-hme; b=QgfvrwSFS2RJNDaShljIphO6vWy7Ihcnr2B329sVHE7/wDdpH728BlcYRgUY3WgkNcWrn50fzPFf3d5hWPitgJIa88IHEjhZbYOaxPW/fx/wcH0mNC2OJ4NdotI+znbHAfvcoEcoDIlM9f+gfVWgWu1zppXDOkFwr2opkgZ3wYgIC0KSnfhYWUbX83QFlfHZjIjt5NOOkdO5RzfbHNDUlyTU52uagBrm8eaYsVjgRXs7GiQ8+DQM1qmk5Q+eZnMQvFqTRi86Gqp2QH4AjJk+FjimMUIzQp+sV/FX7wN2j+zDJD/PjKbKohh6sNJ4pSvHQrfOo/+kqmgrN+1xGUmVyg==
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-8 (Postfix) with ESMTPS id E231618001EB;
+	Wed, 30 Dec 2026 19:38:37 +0000 (UTC)
+X-ICL-RepId: 01a2c876-2d86-7b13-bfaf-f72d4fbd032f
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798659520; x=1830195520; bh=u1HqfGyNLjCSEJ4cL05ZQQUO6G4hKI3vZaQXNt8f6iQ=; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version:x-icloud-hme; b=ZfgAclCRz8WggM61BelnQ9dvHUozlc9kTaHHQ5lgsfOuKRsAayvgJIlBmt7BgC3B2f3pYjiBNtlyc73LOiTFGeNJ2YsCb7J3ctrcwSmIkqzYPawjHErksDffZQhtQSMkR6eOdu3kxd1j+Z/Mm42Xojw0jB3NyK99qPGL7bBRoPw8pGyiSQwfBj9g8spcYQTpVwMGGR0XTjXHsgt9ixcXwXGfRQlVnsxrXQk0n9jfMSkIFVmcxO0wo776mqUC3hMJaR2mXyHGTikGuncP/hebOS2a9tIwO8gylseJxRL7w8Su2T4n+kNQAzYxkF0/ySjkC6fPtNYNlxtKpPsgFtuTyQ==
 mail-alias-created-date: 1729973774170
 Received: from [192.168.29.197] (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-8 (Postfix) with ESMTPSA id B254A18003A5;
-	Wed, 30 Dec 2026 19:38:40 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-8 (Postfix) with ESMTPSA id 2A2CA18001E3;
+	Wed, 30 Dec 2026 19:38:34 +0000 (UTC)
 From: Nitya Naman <me@ciderboi.xyz>
 To: Muhammad Bilal <meatuni001@gmail.com>
 Cc: Jorge Lopez <jorge.lopez2@hp.com>, Hans de Goede <hansg@kernel.org>,
  Ilpo =?utf-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
  platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 0/7] platform/x86: hp-bioscfg: Handle plain ACPI
- strings in BIOS packages
-Date: Thu, 31 Dec 2026 01:08:40 +0530
-Message-ID: <179865952027.67580.13242215369788669352@ciderboi.xyz>
+Subject: Re: [PATCH v10 7/7] platform/x86: hp-bioscfg: Propagate package
+ attribute parsing errors
+Date: Thu, 31 Dec 2026 01:08:34 +0530
+Message-ID: <179865951472.67580.3511907571894273140@ciderboi.xyz>
 In-Reply-To:
- <CADqcGBkwy4taSQ7gvCucnWtDHoY2CTz+-XeJudNCHFD7JvRRJA@mail.gmail.com>
+ <CADqcGB=OKaAPNW+cpqNxaVdNr9VpH3QAuWbhxujcY9ogq50fgg@mail.gmail.com>
 References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
  <20261230175347.19935-1-me@ciderboi.xyz>
- <CADqcGBkwy4taSQ7gvCucnWtDHoY2CTz+-XeJudNCHFD7JvRRJA@mail.gmail.com>
+ <20261230175347.19935-8-me@ciderboi.xyz>
+ <CADqcGB=OKaAPNW+cpqNxaVdNr9VpH3QAuWbhxujcY9ogq50fgg@mail.gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: platform-driver-x86@vger.kernel.org
@@ -70,50 +71,55 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Authority-Info-Out: v=2.4 cv=ZoB4uN7G c=1 sm=1 tr=0 ts=6b355dc3
+X-Proofpoint-ORIG-GUID: D0IRSbJGm_m7du7CJG9BFUdWE09lUOCs
+X-Proofpoint-GUID: D0IRSbJGm_m7du7CJG9BFUdWE09lUOCs
+X-Authority-Info-Out: v=2.4 cv=HqHjiETS c=1 sm=1 tr=0 ts=6b355dbe
  cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
  a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
  a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=kibvr5HLtuNvmma_iept:22 a=n4j2meYs4cM6Nswp5Wgl:22 a=kP4751j9pBZnYVB4uJIA:9
+ a=kibvr5HLtuNvmma_iept:22 a=th0q2FIQvm5gKUiVmdG8:22 a=AOZNT5iQPN0OHKWjVlYA:9
  a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: USyCas_PPTyF7S9Z6OAKwXkSNnSYMZeu
-X-Proofpoint-ORIG-GUID: USyCas_PPTyF7S9Z6OAKwXkSNnSYMZeu
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3NiBTYWx0ZWRfX6r4CFjo4P0YE
- vCzyezqXJUCw1H1l4nyLZJNZsmdcBw0QgVrUkGudm+A16dYrca1FBoQ3L4HIB21Mdb4kpoo3mRW
- xgJJQuljQeykZ30DA5wYWGOz2EYSqTU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3NiBTYWx0ZWRfX44g3o1ZZIL0s
- zgwSw6bdHH9iKCYKMfSfZ6N3/QQsSsN1loY8Og+G4K9IbqBWq6NKurR2OSy46ydo6uB+dMZbSbR
- EdnhfwsVMSQaN3t7ox7SxJRThDwuN+TSrXz5jVt5S/pParC1yaw5HjijitTxDDDfzf3SHJLfrwa
- OXufKkZLB2WJMNniyPB6w8yyn4ySqCXXV/5dDYMUvgMR7Okg0qRVJDEN1KE3AI/mgWf6CZ6MkD+
- ec1nUqeuNalnNyAtluF29TNDFyB0vaGCNiR72MdY2rHHxrF8HEWneKfLooQv7b8phM8YGkY7kr7
- CsSzmDqoXtGxeRfZodfaNfyKknnXEW//Wmv1+gP48aEdlE/UXK2p90JkDFXc3I=
-X-JNJ: AAAAAAABLDK4t/nvG1pCb4fLvU3jN99N97Y7rMAEClvc1J6rH0zOY1eR25xygAuGDV7fCX
- xznqi2p8BZcHYCASrVbwj1BCVIq2MP9FA1Q7dPXK4mPkQ4kmS+vQeWTy7PykXcpHq2Ko7D
- j1/S5vswTgzlzSq2tzqvZbzfU0sNWHcI/jvipVtgDpeRXwqJcRlIo67cOtVKBYD7YvWw9x
- h4+k3wEm8ha03z9zDuzeb4pEmZGG4FAeijXrAL+YpmCTOD5XT1tjhYHtzUu0+skVD1gfKO
- M8hDdyaErL3Syaz1v37GVDzdDKKkfpXCCFJdnCgzvO4YbCU4PQDywwd1fPSZ087EdecDUe
- AyqQU8bMFYCrslNCNbAopCSukh+UKpQboRjYpTL9ZE5KTnwr2y0j1d+2iyaF96MsgGUQcg
- yetKrxWFbq4e+KVzAR6vIaIaB3EzCPYjAiz7L7pjGpN7G3W8E5Linm+ii9Q84UBdaiFa4Y
- Xm7fY4n6MgUU1TkPKFfn2vfgMsJLTK8/ZOwQEL/i6+JI/viJ9LohN9Ti9zXmSNc/U3793x
- LoQkicn1sPRmy3IlvSr+rE5AHBQujvEXzHCe/9MCVsNWr1iBQ79FBoL/qBMo+3NKe4nFaU
- sM0O8kr4RabnE9x/4+etaYpXp6jZ9F1MynQXEybjzYlkph7zPX5OB4HbxtG2AUEQScNQTP
- HrmVYf3MXP96H9myOI9ngX/NvGjoR1qpD0wWXv+XAmFcbgvxZxDWVVpJOe/xXdPaS77v2y
- vmbouhuJPAHrpTgcEkaFgJK2fUMoeudqe/ROAWZZ7exfa+nAMY1IzwArF5oqPbW5th2w==
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3NiBTYWx0ZWRfX8/0UzBok8rcu
+ fBBx9XLt+2Da040P6o5W7nDFik8VwguGPI9ei1058NB3EDCKT1RpgtGqlwH7rJMAPKeoiGmKCup
+ +xJuD+gsJx+MxWhBePRYmwhyS91Q1VwPte1FWJRSJH/KZriMaTbB1dqIidqZrVmrQURsfogAOtR
+ n/hLggUCMj8KQ/wKqGmgYXF0kmYz/mpfNbsl82G0RL3aPoQO7KsGYeCZ356ASuxffU9rrFPuymY
+ h6pdy3cuiqS1SC9v/wdOisIoOsxgTBkJ+M0a17vuftbFBBqN1hf2UG5017uhM8W8RDYnbtRhV9S
+ TH/Dc0fK18RCg2w2BQlUDl0ztRYbShmuxR2mEYgfReeFpDAcEavGRqj94UgReU=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3NiBTYWx0ZWRfX9OaKW/QHtS/H
+ vGlimgKvHwsrrNqjLhPx0yHaTQKDvmd9sl7yphPiQqE7RdMBRpI7Dy84g7btN5tqHvNEsYUn38+
+ EzYO+ewPnao4p0ZoFvQEqgptv00yLpI=
+X-JNJ: AAAAAAABLIFjzDPAEEd38ZZkCMN1qHxz9buGsAMEya3hoUzehsiZ+DE/zhRaW3sL/gBUJC
+ b/tZyFdEnWttsyEfwFFF/4HJqgK5w/37Uk6DJA/qMB3/DYr99L1Q129r0eTIbXvX9cA5Lk
+ dKBOGlvSlTC+ulFRhLivXBwuI8B8Hk4Tsz5Cbg5PXaZo4Wbw+6W6za8sFHMSWRP3iocbJ4
+ vQOlriOqu0ufwjYSkgv/ENYBHY13RPc5nubKAYHSNJZyBCXoC5G+MDRPkUTBN7y1AMN7Fq
+ WW1Uxto0mVBOG3GhPm/l1PsGJkoSnR9oNYW4lu40jvNyyMsFw66CR7Mb5BKxzDSrBcykms
+ xmVrLJb4YakgNiF3SZz5YkAECQustfaNMvim16M1LVHCsKMhQ9X+MMqw/ztz/QqqZyAqIp
+ /U2kdOMgYMG5IG9TN926aE2XJh6o7ttooZrpg5O3aA8QCQHHNDgywtwDnEq9Uc7WSGhFxZ
+ 3UmVlr1U8MgRfcbUCxlFUBa/R4NpK6iudRv92jz5q5K+5si6ObAIAxuXjegsjGKZIQ3BVA
+ KHliUQYLtwX8BicfCpMzfryjNn0jBlPpuO3bJYo0QUszdUJXKm6snWdSEZAiC6p2GpH7iH
+ TS1T55LJASsL9Z7cLBvMcUI4/5crn3xyS0FlibWMyiid7JyWIV4i9lo/OH6deGpdFm3w3s
+ QyhP9ILHUEUeI3paeGNhlwT4NM8Fs/b8FXpXSJ/d9KWuV9pwQSZkIdMWsBLF8wlmA8A+bn
+ FcfHFu6kIvCpBkqqD6fLXkGuPZvCqvcgbhjnaspo8rMgF5GETX9l5u0NSb4Jy2jqwcSycg
+ 90PNilZEJk5fjNz8HXQShEKuVxAMjv0ICCrNZTMfdd9UyNI7sjvLUc+vIRzA+4NJ8ZtDbn
+ V4R93yyG461tPL2EUIkMuXlDiUvllXr+rrCjbXRUK/2nq3H1/zNbmHrOZkm9bn9keYbAmM
+ C7z9vVitRrgvzcC1qpJxe/g6QrMkwLmqW/eaj+M84ksLgbkWqPagPPna47xLgE4Faf+noN
+ hDT1DyR2GHhDS6E0HRO0sPgpe0IpRN18avlONgrRSM005QG8PTD7835OPvIQcKSSp17gVC
+ LkapFlvaUWjQ4cHWCto71gZQBk0J7ckCJATDK9vS5g1pD/hy2Db95/VHX2Nco5ICdm4iZH
+ PXzifWCxID0c3yOKfHtHOtVAGrTBw1b/9azoVD2jZ7QFQ29KEjX4Tqvb3EeXz3WVWHgC+O
+ 7mTk+LPrvHagRVvfb9wHdWAd
 
-On Wed, Dec 30, 2026 at 11:54:41PM +0500, Muhammad Bilal wrote:
-> Is the zero-length CreateField workaround from v1 still needed for the
-> F.30 results? If so, say it in the changelog.
+On Wed, Dec 30, 2026 at 11:53:28PM +0500, Muhammad Bilal wrote:
+> This drops attributes that are registered today. Any -EIO/-EINVAL from
+> the parsers now removes the whole attribute, which goes against
+> b0e2af3ec94e and 40e10e6cc8f7.
 >
-> Please wait for review comments before sending the next version.
+> Only fail on -ENOMEM, keep what was parsed otherwise.
+>
+> The kobject cleanup should be its own patch.
 
-Yes, it is still needed for F.30: the WMID SSDT (unchanged between
-F.20 and F.30) issues zero-length CreateField operations in WQBC/WQBE,
-so the F.30 results rely on the separate ACPICA zero-length CreateField
-fix (the local test override only clamps the zero-length CreateField).
-I will document that dependency in the cover changelog.
-
-I will wait for the remaining review comments before sending the next
-version.
+Agreed. I will rework this to propagate only -ENOMEM and keep the
+existing partial-parse behavior for -EINVAL/-EIO, and split the kobject
+cleanup into a separate patch.
 
 Thanks,
 Nitya
