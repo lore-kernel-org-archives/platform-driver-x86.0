@@ -1,52 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798649675;
-	b=r8l7i5EBkFsa6SBZsg46+EkUaC8fjiNtZy+a9JDWzyD8SiUXOGxE5lZ74LNRPafN5e9g
-	 Dg+ziY8zw2jSQVNuT8xsyot9giCkefkRL04l5QD+cp1NZj/VLs0o4Amlo8p5z0xEbvgYT
-	 prAzvdQRr73uRky6Lo946G0wlmHzGHNOx/nwnWeo7RohwRrT3dJhX1NAQp5Eme+tsJ4rM
-	 VdLhRTUOYmkV3gAWGsqTbi+25Xviod8Ya5iDUhCOsDWoZQ1krZ8E5SM+OW00GN50Di2/F
-	 aSowEHtQUI4/+FTj5DMGRb3AQ+ghdMQQufb5VsVX86XFNLpe7sJpO5k20RsuGtR9Q3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798649675;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
-	bh=HNSnVxc5smX+bYUXj8h6FkpoVWaII8FjQ93jRqGxstg=;
-	b=rRsYS4IMbSdZY/mcwTFRLD1IeKO5P0WJR4RINQshrnEEpW4kklniO+srk0b82j62H1tS
-	 ahQF4rhkyFciHqRhz0sgHqzu0z3YENGKSWUPpalcKa8oEATkbIqG9/eep03ILFhFXnUQd
-	 6Gvf4BLEihRYyvpf8QkN7sXsKcjYguyaRiBaqzW5/e8CZg/uLNoAIWVo90EFd5ZtxAEhA
-	 vhp0fJwwA6WN1t35jkBBdAutsB9DG+vCCLUqh0W9ceSytC4AgW7Pw+94c+d6oqpyjR3vv
-	 vICAyP8bK3B3QDq5TcmrAOUTtit9p56uaBvMGFOdaKvhnTaMpuIp8mbG4ybzf98jh9A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=H1N35pGd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798650113;
+	b=I3pB8FhWd9vj6MBM+nY5/71KFXvTlMEZ7akw4+R/EeJWOiuSCaIchkG4m9SwPNdzutRx
+	 Qw2IaIXOKEeEDfZuYz9kC6cWWm7pQrOR4TPFCbftHWA+dtCZY1GBKphny38hqxlFVY5Fb
+	 1CZbcJZ6qdluyOGsFPwkh3ua5VpbxT1rMAR1gDE2OG6ML9FtyC8jn1IvPd37FrydyvW5M
+	 7Kx60ObT/noWVoaKi6qJzZH44RQ19/9jnwRdv9RQ4JmxC+kW3XvnC3ctEHM1I+06FRGj0
+	 J6WtqQK6oLtZcL5W7Rvws28u30rYLwRkgAA8z0xGKd48Nh9Ea6aIYqC9EO/+qzqRsiQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798650113;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=34Q3I0oawu7NCIhMERpacj4a78lWB4Fc/QRiIcy2CHM=;
+	b=S4wh6f5fl+xtWJ2bY5ZWxBsJgt99bbsztjqOHaVfYb2NjYrEbyedUZU/tvHZJzJ/Nbwm
+	 P4lJ40hlfi4BfUXjvM0Zku1Y45vqH/gMOPhuyr8wVDiy1cXmUa/8rMmGXysFQ+r+V2pyK
+	 hQ4R2eu3HB0U4hZcdoert/Ei7Jxf7bvBSiHl118zhCXQ/nRcizMUStcHV1Hh3m/WgUN5D
+	 5gVMl2LfBYvAEmP8xDazlvBckP0e3aVgMSk83XvPWlZAslosJCetfw2YFuwxA30G8utT4
+	 jLYxiocpTup3AIYxKeO7WlNScG5THXIawaYfLLHkhXbt4yaT/3tpH+t5+XaqBFHBMaA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9GL6vrf;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07594606A31F;
-	Wed, 30 Dec 2026 16:54:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07594606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE69606A31F
+	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 17:01:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE69606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=H1N35pGd
-ARC-Seal: i=1; a=rsa-sha256; t=1798649645; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=bhGG+Sw0hSbDaiM4fYJ/j5Hp2rpZusHE9vwX3YXRCynMQjutDWWmUt3lqmaZjOmyHQr5reLhxQSkCg3r9gPMWYGZNUuje7A736JFa5j5wT76f0GUl3JOnR3MRVY4zXs+XvQMjdOb/RKdz0elUmaC5TEDTXks4ueLu20K6WXNDQk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798649645; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=HNSnVxc5smX+bYUXj8h6FkpoVWaII8FjQ93jRqGxstg=; 
-	b=cixgw8PcyxV8q8444FUk5E/2heFS9Wy3kZoDPHSpM0OwvJS4zDOWov0zXRR4Ulxh3QrZWgZgjYzP/yIuEQ9i1arMJKR1OnGlsQmrA/uZUTIP1WmLc4lxbTEMsGebYQYjic/qQKF0E8DzY92KuOBCHgWgApWttk7fxtk3AXqHknc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=H1N35pGdhbxjesqn0NWuGb+cOr8GgXnXuIkpeKqejOhEnSsGNCjnPZcCuuesv5IeznjyoywJkVuoTtbz3Sj9NHad96AjfG6Pn4TzEsvk8fg7NppIywOKyVq5wI7xXoPOrKDOa9GpDhQ88CZ+fY5LBWgDmp+EA4gy2MpiiAyeBhQORG1bB0qNAgVGnxp66kmtznF36Z5gap/4CQXn4QzFcCpTkEu/URb6thqPoR7P4PghK/ksKGYqeAoWXOWoFXLhY4ynq/h1onCOM2nClI2j4/7hVtwqBoT8ufWdy089Th4bkTnJadJSvmT0/4e0r/20y4wyXhhvZx7+6GPL2oJypg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=HNSnVxc5smX+bYUXj8h6FkpoVWaII8FjQ93jRqGxstg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798649643667237.37753216168664;
-	Wed, 30 Dec 2026 08:54:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9GL6vrf
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bb73499772so4774255a91.0
+        for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 09:01:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798650112; x=1799254912; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=34Q3I0oawu7NCIhMERpacj4a78lWB4Fc/QRiIcy2CHM=;
+        b=f9GL6vrfrQLLhgMpOQAOkblcfrWZUt16wJkAqffn4BewhGSiskA131liDwIITm5uLK
+         iQy5vTY1WjCEqHSRjyR8CAKj+0mDt+M3q/YnzohzpXNshk6+W9ayOw2l3OguiX3USguC
+         2Ut+TN+EN2XtPBSj1rFj/qOSg61v6xt/yNFm7JtZ0BehC9i+VHVMRWuL5jzzKfQkl69V
+         9OjYIca/yFHYGRNDJ9VRzCdQm+zsb8xAfalekesdKk3sYfB4lESBLRG2n8cOT92azAIJ
+         FWGlBNc47O7AMAohGRkWYfCGfDgOao9IWNYtX5cSf0Qt2I5WA9bxHKHNMpRQ4x0oEXJU
+         9aKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798650112; x=1799254912;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=34Q3I0oawu7NCIhMERpacj4a78lWB4Fc/QRiIcy2CHM=;
+        b=wC6wCEba15bO6FVLvyUIGRNEorGLhw2GHzI0GRlUDSE7Y2/MNdO6Fkp40s7JUiwQea
+         BnAYM8V3ylOt1XFjcPEabyU3utRNr0rYG9czF6wwgxuWxjIp9wh5eCnVgCdvqXLQy9Er
+         LICNrvbMUg5DLxZ4Bmyut1xfN3NQbwEYORbXDDIt19XI4Fi5beExXvV78hMhUzjpx+oG
+         HYO9p+VpOqi50KRB4bbMp8YmMjaE+elLmMKzARBn3EL6rSIYzOWNhAgehi1RfPZENsMM
+         qDAmUERSKA0rtZwrK+t1DAbIz2kXX1SCXbGDKgmIFjLE87WB8EbMlSmlnG/m663hjwIC
+         4yHA==
+X-Forwarded-Encrypted: i=1; AL+hErFCFaf26xs2paIzkTgS4mSxidYUi4MjxDlkh45cUd+JZh36hQ0ASWKw03pcIxnp2tpByqslyHTdIWaWNGFdA8d+tZTS@vger.kernel.org
+X-Gm-Message-State: AB4q+uGy18lWAv9WkvmH2ItSld4Xxatv63t1xqnmhoU2LMXYGQHBbNvL
+	wgNl8nlG71hw1bXp3zQnNcvE+L/3gNHZd+FPOZOs8pOS1ObTyn6+AC9L
+X-Gm-Gg: AZFdTZdZnIq7QkIqDx4kkT8BZu3g73N7wbLafB95Ja0bWNqrpn8Hx2309NXLKO1WfDO
+	Aag361G5ok00cgBTeTWnMNIC1j1vqwIzimq3T/5wcssA6S7SCSo2IPvF5wqEYLX7ME96xrK2g5r
+	DFlP5w6qKprczd0T/asliWpXg9KTR0JXjQr802hSe4yqe9DUqvhYx83lbeba7/HguUKw/3HHGiy
+	U+pM319WY80LdotQ3fk4seo0tkMMfpuHQgyBDvVSQwzZbd7dPME1wAOecPHQcx8st/G74WEQlKk
+	o2+7HBhEl2IWdzs9Sl1FSTHL8ZWh6WkhixCBbQX1QEqR4RJSPhOlWD1OmRKVsIuiJvyXVUvqB5s
+	Fxc9WocbMIMX6fcID+7oyjfH6HYVTDWQQZdyoKa27D10C2TN0SfLVU7p8cjY9c/e8vcZEKKJgpD
+	jzNpXcGVpvozFGvxrBJL1dZUvvyUH4GaoWLHUBIodK6bxuBD3wHXW6Trw1rkbwZnX2naDG9DYiD
+	JKyxjt1FlzDnfmm5wyrqoKhAFpZsVYsGmei98ztCuybMktCiAwIg1Fo+h1RL48lb/ykgSicpzDp
+	Ou4rEqhYbO/szjhg3FBUhXxhpyRC/f5esO/DUBgl5gmaGN2bC4YMd34=
+X-Received: by 2002:a17:90b:1c84:b0:3b9:edda:ebb7 with SMTP id 98e67ed59e1d1-3bbbaeb7b09mr22905280a91.7.1798650111848;
+        Wed, 30 Dec 2026 09:01:51 -0800 (PST)
+Received: from cachyos-x8664 ([2001:f73:5b20:3500:336f:6cb1:7d7c:24e6])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc919094a3sm18045461a91.2.2026.12.30.09.01.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 09:01:51 -0800 (PST)
+From: kero22 <mega5575@gmail.com>
+To: kuurtb@gmail.com
+Cc: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	platform-driver-x86@vger.kernel.org,
+	Dell.Client.Kernel@dell.com
+Subject: [PATCH] platform/x86: alienware-wmi: Fix legacy AlienFX runtime LED control
+Date: Thu, 31 Dec 2026 02:01:28 +0900
+Message-ID: <20261230170128.5818-1-mega5575@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -56,70 +96,49 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Preserve sensor presence
- on transient errors
-From: Rong Zhang <i@rong.moe>
-To: Tom Hu <huxiaoying@kylinos.cn>
-Cc: =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Hans de Goede <hansg@kernel.org>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J . Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
- platform-driver-x86@vger.kernel.org, ibm-acpi-devel@lists.sourceforge.net, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261230131424.3285025-1-huxiaoying@kylinos.cn>
-References: <20261230131424.3285025-1-huxiaoying@kylinos.cn>
-Date: Thu, 31 Dec 2026 00:53:52 +0800
-Message-Id: <179864963270.1183290.815984509013227095.b4-review@b4>
-X-Mailer: b4 0.17-dev-106ec
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 
-Hi Tom,
+Legacy AlienFX LED control does not work on an Alienware X51 R2
+after the LED control refactoring.
 
-Thanks for working on this.
+legacy_wmi_update_led() initializes legacy_args.state to zero
+and compares it against LEGACY_RUNNING, which is defined as 1.
+Consequently, the runtime WMI control path is never reached.
 
-On Wed, 30 Dec 2026 21:14:24 +0800, Tom Hu <huxiaoying@kylinos.cn> wrote:
-> lapsensor_get() and palmsensor_get() clear *present before evaluating the
-> ACPI method.  lapsensor_refresh() and palmsensor_refresh() pass
-> &has_lapsensor and &has_palmsensor as that argument, so one transient ACPI
-> error clears the feature flag permanently and prevents any later refresh.
-> 
-> Only update the presence output after the query has succeeded.
-> 
-> Fixes: 1ac09656bded ("platform/x86: thinkpad_acpi: Add palm sensor support")
-> Signed-off-by: Tom Hu <huxiaoying@kylinos.cn>
-> ---
->  drivers/platform/x86/lenovo/thinkpad_acpi.c | 2 --
->  1 file changed, 2 deletions(-)
->
-> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> index 10330deb71f8..6a71bf8c8fc4 100644
-> --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> @@ -10398,7 +10398,6 @@ static int lapsensor_get(bool *present, bool *state)
->  {
->  	int output, err;
->  
-> -	*present = false;
->  	err = dytc_command(DYTC_CMD_GET, &output);
->  	if (err)
->  		return err;
-> @@ -10413,7 +10412,6 @@ static int palmsensor_get(bool *present, bool *state)
->  	acpi_handle psensor_handle;
->  	int output;
->  
-> -	*present = false;
->  	if (ACPI_FAILURE(acpi_get_handle(hkey_handle, "GPSS", &psensor_handle)))
->  		return -ENODEV;
->  	if (!acpi_evalf(psensor_handle, &output, NULL, "d"))
+Check priv->lighting_control_state instead, preserving the zero
+state argument for normal runtime LED operations.
 
-IMO the original design is confusing and broken. Could you refactor
-lapsensor_get() and palmsensor_get() to make them no longer touches
-has_*? The latter should only be manipulated by the callers of the
-former.
+Tested on an Alienware X51 R2 with BIOS A12 using:
+- CachyOS 6.18.68-1 LTS (GCC 16.2.1)
+- CachyOS 7.4.0-6 (Clang 23.1.7)
 
+Both the front Alienware logo and side LEDs respond to RGB
+changes after loading the patched module.
+
+ChatGPT assisted with source code analysis, disassembly,
+the proposed fix, and drafting this changelog.
+Hardware testing was performed by the submitter.
+
+Fixes: 21cc9dee7d0b ("platform/x86: alienware-wmi: Refactor LED control methods")
+Cc: stable@vger.kernel.org
+Signed-off-by: kero22 <mega5575@gmail.com>
+---
+ drivers/platform/x86/dell/alienware-wmi-legacy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/platform/x86/dell/alienware-wmi-legacy.c b/drivers/platform/x86/dell/alienware-wmi-legacy.c
+index 4a84a2f..906a2af 100644
+--- a/drivers/platform/x86/dell/alienware-wmi-legacy.c
++++ b/drivers/platform/x86/dell/alienware-wmi-legacy.c
+@@ -31,7 +31,7 @@ static int legacy_wmi_update_led(struct alienfx_priv *priv,
+ 	struct acpi_buffer input;
+ 	acpi_status status;
+ 
+-	if (legacy_args.state != LEGACY_RUNNING) {
++	if (priv->lighting_control_state != LEGACY_RUNNING) {
+ 		legacy_args.state = priv->lighting_control_state;
+ 
+ 		input.length = sizeof(legacy_args);
 -- 
-Thanks,
-Rong
+2.98.0
 
