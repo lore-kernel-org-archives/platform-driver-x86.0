@@ -1,99 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798635949;
-	b=GZGk3Jk+nuMJjJ/j8qbaooMJn/Jk8ZoGqYqKW65hmy3KWceOAe86+t/F7cI+LpekVMyG
-	 n0lijHbdHu1HXcMrba9+YNmUfDGmjYhR5U+w/2MRRf+trvuCJ5IqUGuyWJk6lL1gipSsm
-	 HhB7xIhf/18p+66bPvsRBsNEyi164/3oO+q+3bmBOB6p/HqvMl8rnDp6MMXfK8Xw03oxb
-	 T6PO5tRImkdcI6BBK8t9CAXVv7oAHcpTk+m7CybCZ0/wJ0HzpXuhQD/Jd8GvpbvND9HE3
-	 ZbOTQ8eX29YxFNOw/TeMsIJU6xG2DG+wTH1Ymn0+4yUuhEPVvjDIH8n4w5q2gp0nY5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635949;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=PxmR/nXuYPHzuvED6tVWaInHu3jfZH7CsN7aY4/Oww0=;
-	b=fOrDCeMJzApvQuXsttFjZfqtpANynfqGtwCRHEBd27oY5gTvkc6R5KIHItpWL5Gb7Ma4
-	 aXXfWVpAPCJe6tuUHISz8/YkjnJFFVIniNqXBmFnOLnMcA4JnAcQV15JJnXqlcmhY4S3/
-	 S3/eki7fCmtq38ahjzakLWO5kNrBKCU+lasGRqCccqeL2rGuNjc5QbOx6siBJT3j5bF95
-	 CTbZC+ypaOOwx5OPy3MKeWKQUIjDroiNDmNZRIyNXG5Gb9tgJG6IThxs6yvkqEM+BTNDj
-	 GeT0JFdAAlMdkFG/q92oGjb28tFPBVrIoA/gbHZdpgvTs9ylIUg1LiLdjwlqvSSauQQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dI1vyz/l";
-	arc=fail smtp.remote-ip=209.85.222.43
-Received: from mail-ua1-f43.google.com (mail-ua1-f43.google.com [209.85.222.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.201
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798636062;
+	b=pFARitjKG2qWMM2JHew/7NbYQOWCX0Mcb0DbjP1oAWsinMCa3l3AmKDZLI4oXEqZEE1w
+	 0iUbFuo0m4klOsR8jdK2VOGWgdFxqqKPKBvxhs1UDBnd4FxdUJbOMnTf8+bZH+Iyprcg+
+	 t7GaKqZ4SVZD4NCIx4vjjGADzz26lrPWSppQfxjVc88p6+AHOwJET2croBwbGkXk50qin
+	 Kr/246o5mX6Xb056g20qs16TEznzpsStNzrbFM7ATywbucRqbs1nekpahemVFKP+AuR0z
+	 9aKtrW9xvC7iOUjmkVXIh0wYD3Hpz4Y2xXMQFMKhOnqOG5MJjXFJDnhtlgpHY9hDYeQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636062;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-JNJ;
+	bh=IHGdfGb+oyYATydkMmAx+if+uluVTTMydvMVOg9dI4Y=;
+	b=XmUZg55zYEDR/4tLYgCw4w5PuXA/9vszUZLmya8ZBlU64qIHDnM2AB+3t65F34oVJDeL
+	 QoxrpXrsoatRstk3Ybkrns+xTsFftxBxrdGpm9qhsLFj/kOoRSLZhhUGdp0ZtE1oWkN5Q
+	 F/sq9a/TGiJykDkwgEK1mIx4T68myd/vN7i3c4uyulHo1C6gSNCr4Ds/wB8Udf8ijPnq7
+	 YAjXII99CCXsP0PA89sj5/agnl4A3Mxq/zkbNQCiw0Per609F/Xg3AB3DA9+Uq2tPbXzD
+	 vhXcrKZzSzGAA6DkmTMSNg3fM5IFKrHZw9aaHZeGc3zkXtUP0Nc17/e0A61pB3nNeGg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ciderboi.xyz;
+	spf=pass smtp.mailfrom=ciderboi.xyz;
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=Yw5kZdER;
+	arc=none smtp.remote-ip=57.103.77.201
+Received: from outbound.st.icloud.com (st-2003e-snip4-11.eps.apple.com [57.103.77.201])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EC9606A335
-	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 13:05:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76EC9606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A99E606A335
+	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 13:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A99E606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dI1vyz/l
-Received: by mail-ua1-f43.google.com with SMTP id a1e0cc1a2514c-97ca72f2cd9so3837221241.2
-        for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 05:05:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798635948; cv=none;
-        d=google.com; s=arc-20260327;
-        b=F7UfWdlB4/VJ/4efz2EmbPqHiZZkonfM5OmN4hJABt9kANcpwri4Viv+j1YUhV5H+E
-         IBYpjgYbH0vd8yoEKEN+FCH0V2+n4XM0Atq+XRSYCPgLRnMokJUbM07mG7+M6bZHDx4j
-         LvnopXYdCazBI7j8FuobJ+rJZgvxFpgXe+fWc/JR5Gw0AEPgag+vJSSHCZz02yFe51HH
-         hd0AQ8ILi9aHzfCACMFfj1/6Ouesmm3EZToXLkwg2vHCNbkTxRCXgZO9dehBEjXemPsy
-         EfjLpnACwrKWkwO9YBHxhNEcuAXiCGZCEhWpLvVNcxjPFX+Zbso5Tkn2GqYv2pL6dRnY
-         dFcQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=PxmR/nXuYPHzuvED6tVWaInHu3jfZH7CsN7aY4/Oww0=;
-        fh=iyMWr+lwm3/Gu6sq4nBda9v3oNpgSMmNbhE6M9+kTJM=;
-        b=smJwYS+M63aOcpvju6PDehNzuMaXiJh3iWoC8+S6kAmWTv7dAenn9lgygI5Foqeydt
-         2FJ0+pA+DSLh6d/AcXH+VoHWzl1liqfLivnPQRxCnnIyv1NlYdVwB59yj/D/1YisIBWL
-         QhFywd8ToJ81CAjREh/lcb4BFUkzwfclmGqxL1ghF9pSKcdYlvEkd/BfifrYl4myBVim
-         g9t9QGy9DYDGJB4FjO50pL9U4PHf/WbD6z9sjR1cC/NMtjsrVE9lHS7fP6GJ2y6kVRqN
-         9R4eLGGBSUCT8UGfQiZL6/wkvTueLdjxtYZ/X7F3FkafKWp5vJZ2GYkcTQs33wZN1V7b
-         rNlA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798635948; x=1799240748; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PxmR/nXuYPHzuvED6tVWaInHu3jfZH7CsN7aY4/Oww0=;
-        b=dI1vyz/lPO1wwXjed6GMx4oVg7zY4ehyeGx8ilbyIPU7R4BgpOy8Pua/HPECJrrZlA
-         RrljluKOSaq2C2x4uThgenyMD9TY9maPJq3h5tMXQql3El62FMwOan1/Eyq51BucA4HC
-         ZWKVlWggu1iSawHM3RMGkO/Fx0x7Ab8SQZtQ2qF7PyU0tReX2E0inDNd4SE17zO8f0KX
-         Bk8DNwIob/9YsS0yE/a4aksGNyW5bYlryHaW0WzSMNzRX3tyZaR0J5B5Ae/WwP1Qov02
-         r7yXGKWUWm+AGQB6p9ZZ89aRMUss5EuWuV1fwM+mRbJexFsS4byKIouraa5t+NTar8Es
-         /BHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798635948; x=1799240748;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PxmR/nXuYPHzuvED6tVWaInHu3jfZH7CsN7aY4/Oww0=;
-        b=GjnOJzZscoC1sG6KbUJkoYanhe87ZC/jo/G07kjki1BJELzZeDWEsUfU9XU4b1LI2e
-         dDooWUebvOVyHN9gFwuclnIZM9Pjw7AfJSyXPe7gr/I4MTm/X7GFqOQenVtmeZxxxyFl
-         5MCrxYbCybTCXL3/ni5QtwOQfBXupo20Wi3+bi2I1mHGGRijv1x9lH+MlhH1jwoGWDA6
-         Hw+pCtaPZhVGeCyV6aec3LYrU+iy9mx1R0l1S99GKQoVqjLLFFA3dtPB7etP6KmNkv1w
-         wZjq0Q2SiP46sdTFxit1muKr3qB1huryoKJCAIVCDxBS8nBQXnD2Za9b0UYW++9ilLSo
-         phtA==
-X-Forwarded-Encrypted: i=1; AL+hErFywxYy9pl8HmA3JmadIi611zs/YycWvoUsaAS6kgw5bJYrf0oHwkvhhxvdeM03a5tcP6odz8AZWitZWbDPx0XON25n@vger.kernel.org
-X-Gm-Message-State: AB4q+uExSoqRHx+aKJecaac+njrB1HYrhcsyhm4gmeW5CTHgx0qILul4
-	+KRLm22GnGCJLbEPntiVu/wTLBgn4cS3WFbrKCxX8E32/P3kR0jewaJmrCkqRhfw42UzUvyLc0A
-	E3OcVvUHwcwPulNohYMuzQ8YCvrQVQ5Q=
-X-Gm-Gg: AZFdTZf/ZUQiqJ8GxUlR8LYOUlFgADerEOwG+mhUKEvSLwhXo8NH64fvTHtbrtL/hcS
-	aUssDc11UC+dTNgrSzS8AIkIxnrSuoQNFtjFeBXRfthjAtDHTC5ptEabrjRq1h9R5RXCbKzV3fB
-	2pJEZpbhdx6h2Hptr5whS7JWEZp1xNMYQmkc0NPG9rd7w3c0ylnbT2y84kFPdLzX4j4A/Uxw02f
-	8k8aYt0ROu840BL7jdghaKCDKl2HLjmCD43+KANUin8kNZeU+6gO0VXzVKRYNooq5d2QMmG3cUo
-	lH4f84S/UjFoQJ1HO/Z9knybmv0e8YWanWRX0mVKBEmXeMXTtf3c4d1RdoyeFXuS9cOaJ1e5D4A
-	A0xz4FGPFKbdcnCSv87pAfG2PisWRsdnkToiUxaQVLvC6nMVo8a68QSUxA/Mbrvjf2ebBGJHC78
-	R8MeANccXXgYrhM4vnM1N+1Pg2gRAuakIp8ZHlJ8zRbBQaOPdfvp2Lw25tYaP7Khb9g1pi8g+bd
-	9azg7ybzv98hFLGPsnOnNM=
-X-Received: by 2002:a05:6122:e149:b0:5f1:c955:e7f3 with SMTP id
- 71dfb90a1353d-5f1f4c04066mr7808735e0c.15.1798635948204; Wed, 30 Dec 2026
- 05:05:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=Yw5kZdER
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPS id F3ADD18002BB;
+	Wed, 30 Dec 2026 13:07:39 +0000 (UTC)
+X-ICL-RepId: 01a2c710-3d28-74cd-8aa9-d341d9567c6e
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798636060; x=1830172060; bh=IHGdfGb+oyYATydkMmAx+if+uluVTTMydvMVOg9dI4Y=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=Yw5kZdERQ2BrOZ7vnxqyPJNGSZxexJ5/KjCDo+5br8S7j+Daqqr5lumswZZskaHRyilHwIOPFwWwnrY2KUYHppu9lNG9ZBPQpj9yStmQe1u2w0Zob4ql8c8YLUrLj7PQPgq0RJPb8V5ag8DaWREDUgdfOwHfXjltZUQXj1t6wXpWKB8s87CMHLTVYlBOe9IbgHa0wjndbGKaEpD/gbllfUUvJCq6MhxlwJJDmdMwY2LKj06ZZGgBw0Q1vyI1bvxyWuwmpVBdFk6qa56zbBorbDD+q/7V0vDEEgOXEnhG9z1sdG4piIUzel38pVWrpMFJDA1KnCfvN9BDCO2T/x0Olw==
+mail-alias-created-date: 1729973774170
+Received: from omnibook.tail82b8b.ts.net (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPSA id E3AFF18000B5;
+	Wed, 30 Dec 2026 13:07:36 +0000 (UTC)
+From: Nitya Naman <me@ciderboi.xyz>
+To: Jorge Lopez <jorge.lopez2@hp.com>
+Cc: Muhammad Bilal <meatuni001@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
+Date: Wed, 30 Dec 2026 18:37:21 +0530
+Message-ID: <20261230130723.7088-1-me@ciderboi.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
+References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -103,68 +67,64 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-Date: Wed, 30 Dec 2026 14:05:35 +0100
-X-Gm-Features: Aa3M54rnDX8OHQDeKlp3YV96C73VjxueROwZ-0_yifxENN7TK6h5r3UoEguPX14
-Message-ID: <CAO7O_xhP4dOAH3YQRCEXrz6wYRbgpXQe1HUuw1XHnwmC8R0g9Q@mail.gmail.com>
-Subject: [RFC] software node: stale gpiochip link after parent node removal
-To: Bartosz Golaszewski <brgl@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: Linus Walleij <linusw@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: 4nsa90HbJFVpcmJUtCIAHkrmYy6apYXm
+X-Authority-Info-Out: v=2.4 cv=aev0Dhot c=1 sm=1 tr=0 ts=6b35021c
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22
+ a=yaxh6YJ_awPas7vOTcGR:22 a=hOPg-ZHV_WUMHFWa1fIA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA1MCBTYWx0ZWRfX/YTJvuG52Rpo
+ GF63lURJLEepbs861QCtZJFR43oiYkDL9+JppPfnake0zx4uGF34y5EhlCO6qt4P5LYeL8W7URZ
+ R4P241sHI2XnQSiQvGeEXg+S0HXFhySgXIWQRIikUT45xBajZpfQLl4qx++scqEbqkyLQWqpcqU
+ R24hu79cww3wNelhrwKgvSB/ADHnp5ItruWnX3SacH7mXTJsNYVrMSiTpECTQAh10eJ5khRzdkG
+ bLMs7RluMAjNsEtAVcK1YX93W1incY8hJPkfHERCgVjzkfqZOYq7Aj/QubTTkmvA78jwX8WlGlf
+ z4GxMPCBBxO4+/0rddntv5DbgDiKFrj4ufYcWputNlDUb/bzTgPy0fOvDD7fp0=
+X-Proofpoint-ORIG-GUID: 4nsa90HbJFVpcmJUtCIAHkrmYy6apYXm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA1MCBTYWx0ZWRfX58uXq8g9Yi7P
+ KUZKZ1pDeVbxPbY/Xn/i66NXKPekV7OOzEqM0PfrPUz02GNgszvns536T7XmxXhqG/OAGcDlWkU
+ y++Q5w9SsHvcPlPwjcix3a/yd5oIUjU=
+X-JNJ: AAAAAAAB28TbmKm6sFZ9nqUBdrnogBmDPTaiIkoOPs+4rFe/2XB5CtfOl5S6Ck4CON/npl
+ bIezFju1/CyonPZzeiZpQ9Yfg3KhB5SgGWrXOMDP8DyROJ2HGeKLsqd0aHk2PfWmw/Kw6h
+ weKFFRumPKefZ9UT1K8UFEd7tpa/9G0GiK3Xwq0cBFsdTjFphWgolB/CgapH3OCdF2bi5g
+ s36w2WmE8Xf5r42Yc9MI9oXzBwx8kNRYfYNdR8UHcJg5txVmUeNxYqB3ActJKYihx+1P7s
+ b/r5NK8IdcTGrrQYeYbH2mkzcgCLRHV4IDkd5BgUEtGye3Quud93D86D6dx3BpN0YgTWoj
+ llr5VAGPL269KmrBBDk85xmc0ZXhidxD7zuHcMeykp5Ug59bJZ07tkZU/Cce4MWanFDV91
+ 3FZ3Nec2KoiPHMpYXCqeT6P/j1MU3BVW2/18t2i/vwNP4a1ev61DO0RfYsWEtSK1Tl3mrD
+ esNDlmSnG9kp/aZo8LSu7ElQQfBJfvewljwk+xHQUacZHIMXqpT8ozT3k9fuufYF0kNOLV
+ omr3HesnE5OP9YqyICBMoiwzb2qWHtXEPx39J6Wpa41jTBwYmHAMBlfLXr95/gmxYzHbK4
+ BSORVgJ4hRwy1seteqLruGNFjspv+Ml6F8K8NcnhlO+dhXVgqee20ClPWLZRC3q3RDkci2
+ sLbwCg22BA5o0A2jC8tpIxnhPa+RB6b/LAzWmwMhyyYt3Oc5dV9j9XTTQlmuLGOfFbkx4x
+ IGvEjH8lZXve+vOnykUPjUZan1a3uUaFDyHBxwDpEPxMKG39KIXJ+D4eAQglW0ATXXYBA2
+ Wsy4KG+X7WLb8Mq22KxY0eh4Ut3A3e+FfDyqUs/v19/+Sk4TvCcDDRqSWzTsubiIHHO//f
+ hVyvmOdqk2kAhtYHFwkFn/agBhIqyLjBrTfEghS7CaD1Is9fzsCE/jnFO2MvOfNSa4lYuF
+ K/+1yaizfQzIhhisB8FqWZThf2XyHwIKSadgTyQ7wH4LqvNlh1n3uVya/UXj80uzUilXMW
+ UCiu1efNV6L/dxny4/SDrTmbsrPwsMe6bqVckHJ0hv+UI0gJ7+vWp/pHEZFJCCbbZtXwpy
+ 2b9CgXMRtUxDYPCNVZfxIOElL0zVNe9sX5B2y+d7Lu2Gst97sQTa4xzWRKXyE/pAWjlvYi
+ RAVYfsfhmHUDDbAfIK+XUWUn7gyiHtIPef7A6V7ZVVYDIGY7z3A/55DKKBgILo1b+Iu5Xq
+ 0hfGPZmUeJc4kzdZ8sYSqYSFzeQ6m+lTm6rm1+bLyF9erR7A7fk=
 
-Hi all,
+ERR_PTR: done, hp_convert_acpi_string() returns char * or ERR_PTR().
 
-Is it valid to call device_remove_software_node() on a GPIO controller
-while a gpiochip sharing its primary fwnode is still registered?
+On other devices: hp_convert_hexstr_to_str() is unchanged and always
+tried first. The plain copy only happens when it returns -EINVAL/-EFAULT,
+so any payload that decoded before takes the exact same path. This
+matches ACPICA: implicit buffer-to-string conversion produces
+space-separated 0xNN tokens (exconvrt.c), while ToString() copies raw
+buffer bytes (exoparg2.c, AML_TO_STRING_OP). The attribute-type/element-
+index ifs from v2 are gone; the wrapper is used for package string fields
+that can contain either encoding.
 
-While testing Yoga Book X91 haptics [1] in KVM, I found that if a GPIO
-controller driver rebinds while x86-android-tablets is loaded, unloading
-the tablet module leaves the controller's software node registered.
-On the next module load, registering that node fails with -EEXIST and
-one actuator is missing.
+Nitya Naman (2):
+  platform/x86: hp-bioscfg: Skip unparseable enumeration elements
+  platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
 
-I reduced this to a one-line mock gpiochip on an ACPI platform device,
-without the tablet or actuator drivers. The test module stays loaded
-and keeps both descriptors alive. The parent starts with no secondary
-node. With gc.parent set to the parent and gc.fwnode unset, the
-sequence is:
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  | 57 ++++++++++++++-----
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |  1 +
+ .../x86/hp/hp-bioscfg/enum-attributes.c       | 18 +++---
+ .../x86/hp/hp-bioscfg/string-attributes.c     | 11 ++--
+ 4 files changed, 60 insertions(+), 27 deletions(-)
 
-    device_add_software_node(parent, &node);
-    gpiochip_add_data(&gc, NULL);
-    device_remove_software_node(parent);
-    gpiochip_remove(&gc);
+-- 
+2.56.1
 
-After the third call, the parent's software_node link is gone, but
-/sys/kernel/software_nodes/yb-order-test/gpiochip0 still resolves.
-After the fourth call, that symlink is dangling and
-software_node_fwnode(&node) still returns non-NULL. This happened in
-all three runs. Swapping the last two calls cleaned up the node in
-all three controls.
-
-My reading of 47c288728a64 is that gpiochip_choose_fwnode() returns
-the parent's fwnode and software_node_notify() takes a reference for
-the child. Once the parent clears the shared secondary pointer,
-dev_to_swnode() can no longer find that node when the child reaches
-software_node_notify_remove(). I haven't traced the refcounts directly.
-
-In separate X91 guest tests, all eight cases with the child still
-present at board unload retained the node. Removing the child first
-allowed all 80 control reloads to succeed. I haven't reproduced this
-on physical hardware.
-
-If this ordering is supported, should the software node core retain
-the association it needs for the matching remove notification? Or
-should a gpiochip inheriting its parent's fwnode avoid acquiring a
-separate notification reference in the first place?
-
-If the caller must guarantee child-first teardown, how should a board
-driver that adds the secondary node but doesn't own the gpiochip
-meet that requirement?
-
-[1] https://lore.kernel.org/r/20261229231729.1593026-5-mauriziocasciano7@gmail.com/
-
-With Best Regards,
-Maurizio Casciano
