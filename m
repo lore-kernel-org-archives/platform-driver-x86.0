@@ -1,92 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.91.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798650113;
-	b=I3pB8FhWd9vj6MBM+nY5/71KFXvTlMEZ7akw4+R/EeJWOiuSCaIchkG4m9SwPNdzutRx
-	 Qw2IaIXOKEeEDfZuYz9kC6cWWm7pQrOR4TPFCbftHWA+dtCZY1GBKphny38hqxlFVY5Fb
-	 1CZbcJZ6qdluyOGsFPwkh3ua5VpbxT1rMAR1gDE2OG6ML9FtyC8jn1IvPd37FrydyvW5M
-	 7Kx60ObT/noWVoaKi6qJzZH44RQ19/9jnwRdv9RQ4JmxC+kW3XvnC3ctEHM1I+06FRGj0
-	 J6WtqQK6oLtZcL5W7Rvws28u30rYLwRkgAA8z0xGKd48Nh9Ea6aIYqC9EO/+qzqRsiQ==
+	t=1798650169;
+	b=nzR+qpXm7jOgX6MCLb4GFk229bhY/CrcQieJDmKWeDPkzrfHTdKvP9fR20aCsZZf35R2
+	 /zPEKkauEgsTJAQ8ic//9Eyz3xSMvgLef4HXAHZ7na77RpxavZhg2zYXXJcUMtmRXNVyU
+	 o0scRrt2GxAX7iMZD0NDVItj6uXUaoUnhKFr19ewqLGVExpZ8a8IRbO+H3qCmQrvtdvU+
+	 9kdgWs22H9fZE7ne6TfNXYIsli24A2lBSLOVMsHzWANGyfUvGHUDolMTlgsMxce0jff10
+	 1j1WmeTarwhXuBNw1MrRfkhAfi8cH62++RGHp8OZwt4Fgz5iCTx4+vPzeOPStjWt/Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798650113;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=34Q3I0oawu7NCIhMERpacj4a78lWB4Fc/QRiIcy2CHM=;
-	b=S4wh6f5fl+xtWJ2bY5ZWxBsJgt99bbsztjqOHaVfYb2NjYrEbyedUZU/tvHZJzJ/Nbwm
-	 P4lJ40hlfi4BfUXjvM0Zku1Y45vqH/gMOPhuyr8wVDiy1cXmUa/8rMmGXysFQ+r+V2pyK
-	 hQ4R2eu3HB0U4hZcdoert/Ei7Jxf7bvBSiHl118zhCXQ/nRcizMUStcHV1Hh3m/WgUN5D
-	 5gVMl2LfBYvAEmP8xDazlvBckP0e3aVgMSk83XvPWlZAslosJCetfw2YFuwxA30G8utT4
-	 jLYxiocpTup3AIYxKeO7WlNScG5THXIawaYfLLHkhXbt4yaT/3tpH+t5+XaqBFHBMaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798650169;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Info-Out:X-JNJ;
+	bh=g/7qIobTFWCmQ0gonCLgDw+xT0B3UJjWhYjJW8lzk6c=;
+	b=h8CvAiQrhgyicxkJR5Ssy+39eR7tFg9UxFUhMJDyS0/b1MHlkkLULQ46jX0HfwDV0Imm
+	 mDqiRBSR0fLysquFaMLT/ORfc/5dI5cVx5ixbV2glgDWVgKh9drLSKjrpJMwo1Jhi+nxh
+	 26GgrpM6ymsxsU0nq903dL3amLM4ZICloB/mnLN5DPNEj6ugm03ZHKS/qTUTBvbyv+4V6
+	 ziPUmsgtBlcd6+d+EOZfhmI+zwLWxaCxJmn5HLR46La34AjAbmBG8D7Aazf9S+TcvJleI
+	 CAdTOh0L2V12PypH71CU44SLzjC+IDyCvXuv6al47b00Dn6G7NTabuQIV0oOX65e37A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9GL6vrf;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ciderboi.xyz;
+	spf=pass smtp.mailfrom=ciderboi.xyz;
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=p+1reRaK;
+	arc=none smtp.remote-ip=57.103.91.53
+Received: from outbound.ci.icloud.com (ci-2001d-snip4-11.eps.apple.com [57.103.91.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE69606A31F
-	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 17:01:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE69606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77216606A31F
+	for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 17:02:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77216606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9GL6vrf
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bb73499772so4774255a91.0
-        for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 09:01:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798650112; x=1799254912; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=34Q3I0oawu7NCIhMERpacj4a78lWB4Fc/QRiIcy2CHM=;
-        b=f9GL6vrfrQLLhgMpOQAOkblcfrWZUt16wJkAqffn4BewhGSiskA131liDwIITm5uLK
-         iQy5vTY1WjCEqHSRjyR8CAKj+0mDt+M3q/YnzohzpXNshk6+W9ayOw2l3OguiX3USguC
-         2Ut+TN+EN2XtPBSj1rFj/qOSg61v6xt/yNFm7JtZ0BehC9i+VHVMRWuL5jzzKfQkl69V
-         9OjYIca/yFHYGRNDJ9VRzCdQm+zsb8xAfalekesdKk3sYfB4lESBLRG2n8cOT92azAIJ
-         FWGlBNc47O7AMAohGRkWYfCGfDgOao9IWNYtX5cSf0Qt2I5WA9bxHKHNMpRQ4x0oEXJU
-         9aKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798650112; x=1799254912;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=34Q3I0oawu7NCIhMERpacj4a78lWB4Fc/QRiIcy2CHM=;
-        b=wC6wCEba15bO6FVLvyUIGRNEorGLhw2GHzI0GRlUDSE7Y2/MNdO6Fkp40s7JUiwQea
-         BnAYM8V3ylOt1XFjcPEabyU3utRNr0rYG9czF6wwgxuWxjIp9wh5eCnVgCdvqXLQy9Er
-         LICNrvbMUg5DLxZ4Bmyut1xfN3NQbwEYORbXDDIt19XI4Fi5beExXvV78hMhUzjpx+oG
-         HYO9p+VpOqi50KRB4bbMp8YmMjaE+elLmMKzARBn3EL6rSIYzOWNhAgehi1RfPZENsMM
-         qDAmUERSKA0rtZwrK+t1DAbIz2kXX1SCXbGDKgmIFjLE87WB8EbMlSmlnG/m663hjwIC
-         4yHA==
-X-Forwarded-Encrypted: i=1; AL+hErFCFaf26xs2paIzkTgS4mSxidYUi4MjxDlkh45cUd+JZh36hQ0ASWKw03pcIxnp2tpByqslyHTdIWaWNGFdA8d+tZTS@vger.kernel.org
-X-Gm-Message-State: AB4q+uGy18lWAv9WkvmH2ItSld4Xxatv63t1xqnmhoU2LMXYGQHBbNvL
-	wgNl8nlG71hw1bXp3zQnNcvE+L/3gNHZd+FPOZOs8pOS1ObTyn6+AC9L
-X-Gm-Gg: AZFdTZdZnIq7QkIqDx4kkT8BZu3g73N7wbLafB95Ja0bWNqrpn8Hx2309NXLKO1WfDO
-	Aag361G5ok00cgBTeTWnMNIC1j1vqwIzimq3T/5wcssA6S7SCSo2IPvF5wqEYLX7ME96xrK2g5r
-	DFlP5w6qKprczd0T/asliWpXg9KTR0JXjQr802hSe4yqe9DUqvhYx83lbeba7/HguUKw/3HHGiy
-	U+pM319WY80LdotQ3fk4seo0tkMMfpuHQgyBDvVSQwzZbd7dPME1wAOecPHQcx8st/G74WEQlKk
-	o2+7HBhEl2IWdzs9Sl1FSTHL8ZWh6WkhixCBbQX1QEqR4RJSPhOlWD1OmRKVsIuiJvyXVUvqB5s
-	Fxc9WocbMIMX6fcID+7oyjfH6HYVTDWQQZdyoKa27D10C2TN0SfLVU7p8cjY9c/e8vcZEKKJgpD
-	jzNpXcGVpvozFGvxrBJL1dZUvvyUH4GaoWLHUBIodK6bxuBD3wHXW6Trw1rkbwZnX2naDG9DYiD
-	JKyxjt1FlzDnfmm5wyrqoKhAFpZsVYsGmei98ztCuybMktCiAwIg1Fo+h1RL48lb/ykgSicpzDp
-	Ou4rEqhYbO/szjhg3FBUhXxhpyRC/f5esO/DUBgl5gmaGN2bC4YMd34=
-X-Received: by 2002:a17:90b:1c84:b0:3b9:edda:ebb7 with SMTP id 98e67ed59e1d1-3bbbaeb7b09mr22905280a91.7.1798650111848;
-        Wed, 30 Dec 2026 09:01:51 -0800 (PST)
-Received: from cachyos-x8664 ([2001:f73:5b20:3500:336f:6cb1:7d7c:24e6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc919094a3sm18045461a91.2.2026.12.30.09.01.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 09:01:51 -0800 (PST)
-From: kero22 <mega5575@gmail.com>
-To: kuurtb@gmail.com
-Cc: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com,
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=p+1reRaK
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-60-percent-8 (Postfix) with ESMTPS id 2B9E9180010F;
+	Wed, 30 Dec 2026 17:02:47 +0000 (UTC)
+X-ICL-RepId: 01a2c7e7-7f80-751f-8e41-8eeb4a060be4
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798650167; x=1830186167; bh=g/7qIobTFWCmQ0gonCLgDw+xT0B3UJjWhYjJW8lzk6c=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=p+1reRaKAFaz5UroWvGW9C5ofuak8nHCFzMqwXTV40k8+N0X2K7w/HsECnjlLbUlMHHD8bI6qHWiGwt7XFCw7XYUrgdZ8ldVP8hJAy8Nm1+ugylWdboh4XfBp1kB9PcnW4e6qFlfOCdGbf5VtL1rf3CGnCBLpshw85x/e7gwT34Bgl1D9kiDvZVcspRQfFo56Gbhc6ZEoEoqku9HDYtaMEu7/PhYqK511fLYiwntkx0twTKmKYFVWmTkJtsOV5UvNe3MeEq5bEXgRlMogAXRSPOLq6RVw1Yu+JtFa1O6OhSxeqMFD0z5I7JLV13Vdp79PM72b6SMfZqJaDjhGt/8oQ==
+mail-alias-created-date: 1729973774170
+Received: from omnibook.tail82b8b.ts.net (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-60-percent-8 (Postfix) with ESMTPSA id 7CE05180351F;
+	Wed, 30 Dec 2026 17:02:44 +0000 (UTC)
+From: Nitya Naman <me@ciderboi.xyz>
+To: Jorge Lopez <jorge.lopez2@hp.com>
+Cc: Muhammad Bilal <meatuni001@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	platform-driver-x86@vger.kernel.org,
-	Dell.Client.Kernel@dell.com
-Subject: [PATCH] platform/x86: alienware-wmi: Fix legacy AlienFX runtime LED control
-Date: Thu, 31 Dec 2026 02:01:28 +0900
-Message-ID: <20261230170128.5818-1-mega5575@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v8 0/5] platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
+Date: Wed, 30 Dec 2026 22:32:27 +0530
+Message-ID: <20261230170232.8405-1-me@ciderboi.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
+References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -97,48 +68,69 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: WVivx-Vdtkqyg87pzh7CjGbhjXZaArx2
+X-Proofpoint-GUID: WVivx-Vdtkqyg87pzh7CjGbhjXZaArx2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NSBTYWx0ZWRfX4TDDjKYa1PkS
+ 8GSzRlGgmI69nWIMBDYIcbYzyMYYuaKvNaQI09MEHCF2OulxvDfX5CwAJkPpocaScq+Zjd1KWoH
+ I3/AnQCm741Ot9o95+R2knWp0itOIsA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NSBTYWx0ZWRfX+ejE/WUaqDeu
+ EPv1jjlbL5iYgBEoKY6xP2M4nwTzxR8jMRDnTdwZZ4YOg24pTc5igaXveDYF0MUuBjCe5HCJ0VJ
+ 8cIwB5FavZs9EKmD9ogGeXTsiAxwrW8XgkmM/gtjqIeaMqaZxGSlxm66N+HBA8kzyeze3pbgVS1
+ zFcaiDpezP4qDU2mEcwHSElY0yGG3pi9EkrZ8/DqqeD2OEcyq0KeQzaw3WN3h2aqbPQ0Qc+O6WR
+ 59vqWX90rTxZKxAIFU98z4hYsp/owadQ+A5r/vgzpND/rVXFeIfFNsna0SM6thvAd3X5OJzr20c
+ h4uMYxx4prnCJgYqg+BT795kyAsJvvjTwOIcW3qFGLykA6/vloVNIRSojtTt+0=
+X-Authority-Info-Out: v=2.4 cv=AOfP0WMl c=1 sm=1 tr=0 ts=6b353937
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22
+ a=6uOZW5gG_GFTgJ11RZm6:22 a=Dic9aeqFGkbUvOKGieEA:9
+X-JNJ: AAAAAAABGB9zuIPaZSFU+MWzjCIuoiUuBE+QZ9racZ+P56TX7UBSUx++5oZwBizzidzdw1
+ 5C5rLPY7X+FMBrB83JXbxilILoePoQfrpBVC3x4M+I8R2MrefPqKv1cvg3Sq7V3gHWkKbA
+ GN2K4owt1OjdeCfFOSNDcsTbeJFeI4NDFBTlmk+x5PBIg3wBYf9Y4QbMubuowIo667ji5U
+ w7oKUf9huZhfBkzt4ZuRtMiWHAPiDEzRwf0fE3d+wM0KVW83DAvSMZ8ImvZjbi5LbIKu+p
+ c3T/4cht+6L1I35n2jQQQAhyr+qFRCn0jdQTOBmqAr9kpuGQT8M92+No06D2UZKvfp2Trj
+ emBOzSKN8m/mS/or91XMBbkNg62cn6UBnn0E5AOQ2vvwy+1VCiL23k13VsicZcgXOJaqU6
+ 8oqYngjCNbPDvCvMqOgUCLFztGgusOtAughVpsp/MHp9voz8j4kOLoV4I/18T5Qk90Wtik
+ TTb3f2TDMSSXPX6ZJ4MJ7ujpCDYxnpDJoXd7ks9kTeUaK8jDYP+5lIxyuBONcy7QoY7e2w
+ M35dlHB+BR8kKnojsrW0z0jKPDQMAuilud4YR83vk0UqPjuSI6WCziqTsw4CXZlPo0peHF
+ ZCWYsZlFf39znPkTsth9uLALAQHo2jt3E9jB78NKvYk6o/pRYcrt8CgfF8IdNfmUqYDE6s
+ rRkSteu5YEZaHn1V9sx0T765qXDHYEnONPFeXIh5c18gRoqxngWpIEdT7A6JS/Wa9dd3dS
+ MpsR1GMEijB/9BEhP1N1phBkgD968EHRHuHO9gktPSMNZFgvsIgzYt5jxuusmSRUHwReeE
+ DhUEwa7E8KC42Awz/wLeYvMRQfK8P+VWvfmizWvPNxZJfupWGtjD5fR6y6z0oaGT5sjK7u
+ daxOMxlW5W670ZEKMVGyEX1I0xf0FqswI/qhNMv9kNlztjKZp5N5JKBor7R1QEeZ0P6ZZp
+ 6rsqkXW7VCUm5L5gZWzTYKyU81qCy6YtUfnZ0FPwdIuBkUBrNSbGXfEGPTBPZoWoM7rBIb
+ 8Xkjo80WHxQKMZyWZ4TPRZVrjKrSZdAQak46fG0MGHVgwpx0xZo/zXgIrbuVKpp30y8T/9
+ aFC5+vleAZX8+NH4AYx6CzBbRnp5AcsdBG/LMHaQ/ASHIKXBWCWZ7957NBKdP7x4yM/yrO
+ Sjz7h68ave8gR3qYizorhVe3YtGZkQYTt+d+slKe149KZ0052QJnTql5hf8msupcHS8xiA
+ BV6Y7ARBtmwSVPMCWErWsVDiFG4F4LrA1hPmQXe2FmVtW1WzONpu
 
-Legacy AlienFX LED control does not work on an Alienware X51 R2
-after the LED control refactoring.
+v8: Sashiko v7 findings fixed.
 
-legacy_wmi_update_led() initializes legacy_args.state to zero
-and compares it against LEGACY_RUNNING, which is defined as 1.
-Consequently, the runtime WMI control path is never reached.
+- 1/5: propagate -ENOMEM from enumeration decoding instead of skipping.
+- 3/5: PSWD_ENCODINGS skips non-string elements without dropping later
+  entries, compacts valid encodings and stores the real count; fix the
+  bioscfg.c Fixes tag to 0e0619a13da7.
+- 5/5: clear ordered_list->elements_size before exit_list on error or
+  empty elements string, and propagate -ENOMEM from the wrapper in
+  enumeration/password parsing.
 
-Check priv->lighting_control_state instead, preserving the zero
-state argument for normal runtime LED operations.
+Nitya Naman (5):
+  platform/x86: hp-bioscfg: Skip unparseable enumeration elements
+  platform/x86: hp-bioscfg: Compare eloc in package string guards
+  platform/x86: hp-bioscfg: Check element types in multi-element string
+    fields
+  platform/x86: hp-bioscfg: Fix integer VALUE string leak
+  platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
 
-Tested on an Alienware X51 R2 with BIOS A12 using:
-- CachyOS 6.18.68-1 LTS (GCC 16.2.1)
-- CachyOS 7.4.0-6 (Clang 23.1.7)
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  | 125 +++++++++++++++---
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |   4 +-
+ .../x86/hp/hp-bioscfg/enum-attributes.c       |  57 +++++---
+ .../x86/hp/hp-bioscfg/int-attributes.c        |  16 +--
+ .../x86/hp/hp-bioscfg/order-list-attributes.c |  29 ++--
+ .../x86/hp/hp-bioscfg/passwdobj-attributes.c  |  46 +++++--
+ .../x86/hp/hp-bioscfg/string-attributes.c     |  15 +--
+ 7 files changed, 208 insertions(+), 84 deletions(-)
 
-Both the front Alienware logo and side LEDs respond to RGB
-changes after loading the patched module.
-
-ChatGPT assisted with source code analysis, disassembly,
-the proposed fix, and drafting this changelog.
-Hardware testing was performed by the submitter.
-
-Fixes: 21cc9dee7d0b ("platform/x86: alienware-wmi: Refactor LED control methods")
-Cc: stable@vger.kernel.org
-Signed-off-by: kero22 <mega5575@gmail.com>
----
- drivers/platform/x86/dell/alienware-wmi-legacy.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/platform/x86/dell/alienware-wmi-legacy.c b/drivers/platform/x86/dell/alienware-wmi-legacy.c
-index 4a84a2f..906a2af 100644
---- a/drivers/platform/x86/dell/alienware-wmi-legacy.c
-+++ b/drivers/platform/x86/dell/alienware-wmi-legacy.c
-@@ -31,7 +31,7 @@ static int legacy_wmi_update_led(struct alienfx_priv *priv,
- 	struct acpi_buffer input;
- 	acpi_status status;
- 
--	if (legacy_args.state != LEGACY_RUNNING) {
-+	if (priv->lighting_control_state != LEGACY_RUNNING) {
- 		legacy_args.state = priv->lighting_control_state;
- 
- 		input.length = sizeof(legacy_args);
 -- 
-2.98.0
+2.56.1
 
