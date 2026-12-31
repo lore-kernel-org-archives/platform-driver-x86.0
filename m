@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798747216;
-	b=yWIOy8zZjXCCj+2gLx3vxTOFm+gSuNhu/OVPeLZolCe7m4b8eX96LnCJCLTLoo3utgvJ
-	 w0DVVWathnx0nyiXlxBk2ytdRg8NY3Hbza0q91Ld4aQ3hvdfnWnsPRlFSO4L1i265TQaO
-	 4nZbO2fIGjMllwMwio0xaIMIjN7Ta4Tgs/msYDvFijfgpCAEnm8ZreAHmwgd1bXrIovUj
-	 e+rDnxle1KDqS+6ETTDpzZMaalf6nJh8e7/AP6Cm+r+tb4u2oD6CuY3jlOJ2O9WpdQVgS
-	 6NbdGfC5Bc8YjUS+YyRQSut2bnORIumjDVHhCbxh1IgoHUYHhWWHOKncQ20I8EMSFPg==
+	t=1798752050;
+	b=Bwu62x5QA1fJ56WpetNlt+XcXQ/ZWh20a1LYbS8zuBMKjLOS18LcQHO4bQeIDXj0LnJ8
+	 dHzbhNeXyumkmCClfts4Olf30PQhDTscAj20fDpdPtoRRT6puaX0sd6nFOzlahal9nClN
+	 /l6Fdlw7Qmom0oFpB5/5G4kHASJNP+9R0KLbUn2AI9Wh22Vo8EZFglqS2MxCJgLyXmp09
+	 auPmXiZa2cMKmr5peyvtfAnMml7EPYBv8U9JP16hJzAFnG9eOxQXyUIl5af5s3KKUk7Hq
+	 cwF8X5/20hbERe9yD21Co0QlKcnXxUPnIjSAGU9c6Ka/r5MpxozqeHrJGe5Qo5NVxYQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798747216;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vs4Qe9VWH5I/CxdklOIIvrQLiCj3GJ9QEQBnZbedJ70=;
-	b=oofsPNnRjmmJLiBGkuOZfm9spy0yhjupJH3iUnEUPecjppcBFmht0DuEZDOC2I91FhOb
-	 QZ0UsqGplLXsTBCZYm8gxKthWepMHQOLlOscm/gGAwXurVY7Z64pmBsBENY/Vd3orNRbu
-	 wIVwQBHBuDwiTuIQC4sS79j+CyNHxQoBt2spIg0xoLit19kqRPVAF2Mngm68b1OYsUmYU
-	 hOC4VaxHfgcB84Mtha0MrwnMorm/S1Y2+Ch5FMZUwcsjZQvf0DNBRnSzhJuAOWChgLiw4
-	 aTSu6fzWGP2NSCrUrlGxyvgKoSoEq6CDj3xjx+XI2pDTY5L1xDJBkOgsVy/qM20rJdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798752050;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=A+drzNys54vXZY/yjHlhYH4l0tKwSZUKgjoPH7mlBxE=;
+	b=cCKXlnCCtCh79DxaCsoTnf+y2n30EiZp58d+HMkQwNsSkwUwF60JDG5ZYSJP+MQLxC7D
+	 oiUafJ3k7KwOpIS82VfCPmsSqHi7/xvX1rMtzUysEF3VdggyL9kh/3g7r309uSYGxrOQV
+	 FemgbTgQxl7O57Dt0JIJYy19l4iE8jYw8okdfJYDreAhuliroGkS44jiKKGwNJLm5qHPZ
+	 ja1Z/obXjgN6e9+PBrFE1iOjOQvtMmogP+M07++Pdb8+zJgZvgOa2iTsYTI+jFM36RgfV
+	 cAGCFvjwl1UaytXiTylRfNhlVpYrLXiJBcARxcR+L2N2PJoXv6GlNbrJGGSmFRC0G1Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JferzYhK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F27606A686
-	for <platform-driver-x86@vger.kernel.org>; Thu, 31 Dec 2026 20:00:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JferzYhK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798747215;
-	b=BOzi8zCNnPnwbTI+0+PKQdGxaubxQpRRXTcBH91fVWcsvjTWL57/tV/RmSLLGNpmY260
-	 +cSkJBhm2PeOJKDv5OXwHHLNbdFMSyL6t/rPtJc1w7AmMd5LY9wik1Z8tkxPiHuZZj1Ni
-	 gkYep5G/GdFJKbSwhPn/U4U9dq73fe+oAj5UqhnIop1lTxtN2KxB3EGLoafIZikPP6nVQ
-	 vdrj3uAm+JDIq9KqxEBpoleaasWHj2PS+Cm3k8hAyFkXoQCHu0sZm/ri6cARPFJFvpGG+
-	 eIR84x7D0+Tw48PZ9GiuEJJTB0rsEJxUIvbKZ3APrQ8wuN8UCho78QKoCEzDPFYOgtQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798747215;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vs4Qe9VWH5I/CxdklOIIvrQLiCj3GJ9QEQBnZbedJ70=;
-	b=VAmAH7bXNzV/rfxkuEUqbfJvHyU6pUUizWvvnqfJ2rZ8RQZQQi2xFE7Cu07jqVYNEOWJ
-	 G+JvZqo8SUg9r69hz75H90LqQDfC8jTtSLKpRDMncHQd71joOdO89J4xEdclX1mnAKkY6
-	 NLtlzMyQdlPEQakJHpvxck1KGsp/p0zc3Mo8J4tmsKJT7PGUa+EqgVhMWTRKSSgiaJB6u
-	 EJbbemUKz5MrwBvSQeK0bcoVeMRv0uGZWIg/T9fa0ssbEQOrTneHKUYhUnJw9ZqQbRLw1
-	 Ia9r+QNeQVh7tfLWC36LvQdRdczg7b4s5Ory0Fg9x3ikLm8O1jdLQMxy0f13GWwbsWw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umL3+Hjg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AE5761F000D1;
-	Thu, 31 Dec 2026 20:00:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798747215;
-	bh=vs4Qe9VWH5I/CxdklOIIvrQLiCj3GJ9QEQBnZbedJ70=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JferzYhK4TBqq8fO4G6TH6a7UzgdEFaJvXX+nPaSlVQOeoZ7U5ORgD3TWKdxHtGL/
-	 aL+SInoSMWVVU+gZQY7JD9x2HREG1nG1JMlcPG2wm8TC5OZpTgCTOFHCP1mgcSOD8/
-	 pB0mVr861+WwS2VaAsf/Qaf3qBeVE39PvzIazkzB2Vs72JOYYPPLzECc6x96d5etOO
-	 MapH0JY0LwSxuOITqYnTBRiVg9U5AIGR3N/xFM12JlrbzsfXXyoI4uFvVMNJmq2Jec
-	 m5h66lHDJBpJcexPIxdKt4mdm/vK5WPvJcbwvU3wHfjy5wBryB4+jHXXnUkx4UwM83
-	 YeIsgG2Q3Uybw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 382E554ECC;
-	Thu, 31 Dec 2026 20:00:14 +0000 (UTC)
-From: Jiatao Shen via B4 Relay <devnull+qq2524715857.gmail.com@kernel.org>
-Date: Fri, 01 Jan 2027 04:00:15 +0800
-Subject: [PATCH v2 3/3] platform/x86: bitland-mifs-wmi: add EC keyboard
- backlight support on TM2107
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D4E606A31F
+	for <platform-driver-x86@vger.kernel.org>; Thu, 31 Dec 2026 21:20:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3D4E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umL3+Hjg
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1d4b727daso4436332a12.1
+        for <platform-driver-x86@vger.kernel.org>; Thu, 31 Dec 2026 13:20:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798752049; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TkoDhjStiHpFtERBUXij8NUUTLRJ1WygsbdFA6qMqJ+vHZW36D0B1iNrT4Las9NZRa
+         v/dGqR/eZTx57S8Iwkg/r6QBvbJz97m4NvyhQ5gCNhdsmQGS1Rxsx5320TI/n/NK9Wsb
+         F1oax4oLaB/iIC5FwWd/ZQlTQJphpffoSbYykh0Cb9fjKeeidlv+glOmOpsvG5tVDPid
+         HoUsk84jv7Bp/euRfxOqpl3EmElDW1ISSOaKeFt6PMk6YnpSz1QtIi4GMd7rMqc1UCwi
+         6ISvgGyGuCVbtS8raNsq+W9vrOomChJTQObgcc57EAS75vbRBLVY0U6PJJKpL6912ATe
+         SWTg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=A+drzNys54vXZY/yjHlhYH4l0tKwSZUKgjoPH7mlBxE=;
+        fh=D7xK/9V8lrHc8VX7NacW8eLTHz6rXp/PyPXuz6tRwJs=;
+        b=gACZfmlGzR7nG3BkS9kmFM8KsAqU0eVCKdu1CTOqF39aDxvtvvYepNHd3B4AV/l/hp
+         nSfpTaSihdH9PrcA+E2KByrd79+iWY9KlziUu5ssYap9tH97OW6wvQEqBTLM7zpIM3dH
+         Rf1ZSFa1moU6V5fzNEYVstL0K3lEFhVmL3u3DTo4GlRYhr8BdzgAJdquK+VAbcU5oRLk
+         JYksFDs8MGMY7g/Cj9sGq66aAFyntEenuuoIy39X8LxJyMoCBd7Bpjvwu4Aagf5YAU0p
+         31uLdK9kT1CgFzoU2hsahPDel2k/NSMxzkPN64pfE6alXfI2IlsaRaGBiYinvWDKr+bh
+         /OIQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798752049; x=1799356849; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=A+drzNys54vXZY/yjHlhYH4l0tKwSZUKgjoPH7mlBxE=;
+        b=umL3+HjgfthsYRgR27hq96SFUER8FWNM9lH7ZKWjkqGtO/Dp4Ztut76uLbVOS5w9wD
+         LPPZG35A8Tisak9Es1yBPzewX6FQCEbt2Ti2Z8hGfapC2jLCtxOFbvyYyTYx8gIUWELa
+         3avBAx+61rovVc85L+Cf8usL8s0iV3A/3ZSGBrH9YAFjqnpQlxi6fY5okgJ3mZ5vLCw2
+         F4Y+HvdOkf/qMpQQPwtrpZ92HnBZZdIB7ukzxAPlJ/uxPgYKE2WcUdDJ5gFYbnlOetrW
+         JRJ1mHzMSMdLV86D6D5qWMUbln0Eygh5Uj2MfqV7l5DkGZajr5Lj1wASH/PNfgbgnfkp
+         IvIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798752049; x=1799356849;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A+drzNys54vXZY/yjHlhYH4l0tKwSZUKgjoPH7mlBxE=;
+        b=KTmds0RS32LSe8Khk5RUoCWsdepb26X7pAIFz4MDBFpu1zucpnEmc9RqMsk7YPJyZd
+         DlYSFvHYYVG6SuEZVCRo85GQah3FFfRUFmAEJO/2XmAsmxws41QIAa3eu3QmgVsy0XD9
+         730qZz4dOdVNSGCA9BaBWB7mUrbougv9X2Fw7KxsQ6+V0mHxVL5cmjsKepivEL+425wS
+         DxJhiOc8QDLvbxu8iSJO7yCivs0G1AB6O6NoN71DbWFTlOpE7mjCM9pEayuozsr0nlGG
+         CF7SYcjxeWbfyj/05uN/Z3DiSlJy87foCmtJHpYVoLl0YKY3NYURw2aPtpV70GXVwGG8
+         NsuA==
+X-Forwarded-Encrypted: i=1; AL+hErGwXnVM67m/alQUUZXvp4DkyFu+21w4a/gCgvrdMBChG5TrsVfo28LVWgZ4AbiP1vIA9kf0iYuo+CauQSUsbT6DsbvO@vger.kernel.org
+X-Gm-Message-State: AB4q+uHiaIvVj9YBU6w1Z0HV28Jj1Ows7YsN+ePdgkk7mdMBSaNoea26
+	K6F+q/cSGi9PPO3iayP5mrjvlXRmEjwfV79wYyzC2v+9pCGkM7sUMpWlCUd9wnsOWpMLOQR1mi9
+	BVtXZDX/75HvroFgp/K0EX2wFGm8/bWA=
+X-Gm-Gg: AZFdTZd8/B02+eEb7ZcYhae1MUbpDud3UpnDN9qokPPtpnxPw7G18Ut56mehboWJk8b
+	mHYFUs3iNL3a+2JukRlBN/0FzHifcTHRtgFkzWoLgCQxbZSjK4iNgQn0IhuB9EUQg6QShBwW7RG
+	1njFECcFOqq8Eerb/tO+3lfUMUXkHl4hwpqs5RAg81SJYQUxoIsvN4Bq6hd2iqkPXNyHRgUxpxM
+	2b8RZRCmtWkUyo+zaeT1a74/JbUOB028yBJcswJMWZNbSov6apphsqvr/BgzE49P/C8jvyDaomn
+	YW55UdzG8nOaUxkbIPoNDApQHAPAKNJKYPyZiX8UeFsOxgOwb7zsPy9nJBJU4HWA9uuG5B/mSAW
+	Rbfxsg5K0o6uguEqThw/ZaFV+nY1SKBEbyDwPVWTHp8zluPkeRQlgmeWJFmU=
+X-Received: by 2002:a05:6a21:392:b0:42f:2d4f:1e00 with SMTP id
+ adf61e73a8af0-43067aeb8f0mr20222995637.1.1798752048994; Thu, 31 Dec 2026
+ 13:20:48 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -83,440 +104,308 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-b4-tm2107-v2-v2-3-61f924defe97@gmail.com>
-References: <20270101-b4-tm2107-v2-v2-0-61f924defe97@gmail.com>
-In-Reply-To: <20270101-b4-tm2107-v2-v2-0-61f924defe97@gmail.com>
-To: Mingyou Chen <qby140326@gmail.com>, 
- Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Matias Civadda <matias.civadda2342001@gmail.com>, 
- platform-driver-x86@vger.kernel.org, Jiatao Shen <qq2524715857@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798747212; l=14071;
- i=qq2524715857@gmail.com; s=20261231; h=from:subject:message-id;
- bh=gWsas/repWS9w/cJBQePS2TsBVJK/hv8Kb0CAgE5TWE=;
- b=cgabRurzISWoiHWcLhXG+6kha+76l/gxnQCZiQ3iABkcfsOZmMHC/p59wqCYh8U3ucP80CMDp
- nAfHb1j4KsdDaSuAQ/M46SDmKMxamS1aZaop26TcU11gOXaEcVZss/C
-X-Developer-Key: i=qq2524715857@gmail.com; a=ed25519;
- pk=k8NTtf5jd3wGCxmLoIfVpRGejbu2lFbrCMZrMtodEDY=
-X-Endpoint-Received: by B4 Relay for qq2524715857@gmail.com/20261231 with
- auth_id=2067
-X-Original-From: Jiatao Shen <qq2524715857@gmail.com>
-Reply-To: qq2524715857@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <83eea112546b652876fd338b3c7a45b6a7a12202.camel@rong.moe>
+ <20261227202939.20557-1-punnaysharma805@gmail.com> <82c5aba7e9013aa66f2fee3bf8be34bcc68405ad.camel@rong.moe>
+In-Reply-To: <82c5aba7e9013aa66f2fee3bf8be34bcc68405ad.camel@rong.moe>
+From: Derek John Clark <derekjohn.clark@gmail.com>
+Date: Thu, 31 Dec 2026 13:20:37 -0800
+X-Gm-Features: Aa3M54odytAUaKKn_2JVAFF7oljpURbkS6DUu3Oc9iziv5fVTpK-7LDvgTcO8AA
+Message-ID: <CAFqHKTmUAkzpexb9mbU75y8xEuMgLS+f6uo6wXkAfoxryyXcUQ@mail.gmail.com>
+Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan curve support
+To: Rong Zhang <i@rong.moe>
+Cc: Punnay Sharma <punnaysharma805@gmail.com>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
+	Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, Hans de Goede <hansg@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	platform-driver-x86@vger.kernel.org, Jia Ston <ston.jia@outlook.com>, 
+	Aditya Dash <mradityadash@gmail.com>, Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Jiatao Shen <qq2524715857@gmail.com>
+On Tue, Dec 29, 2026 at 10:56=E2=80=AFAM Rong Zhang <i@rong.moe> wrote:
+>
+> Hi Punnay,
+>
+> On Mon, 2026-12-28 at 01:59 +0530, Punnay Sharma wrote:
+> > Hi Rong,
+> >
+> > On Thu, 2026-12-24 at 21:21 +0800, Rong Zhang wrote:
+> > > Did you mean the read-only driver will not expose pwmX_auto_pointY_te=
+mp
+> > > for the time being?
+> >
+> > I only meant pwmX_auto_channels_temp. Also, I am skeptical about
+> > read-only pwmX_auto_pointY_pwm without the temperatures. For now, I
+> > prefer returning -EBUSY while the firmware runs another thermal mode,
+> > as it doesn't use the stored curve then.
+> >
+> > I have come up with 3 choices which I think are appropriate:
+> >
+> > 1. Only pwmX_auto_pointY_pwm, and the temperatures later.
+> > 2. Also pwmX_auto_pointY_temp, with the temperatures of one sensor.
+> > 3. Also pwmX_auto_channels_temp, to choose the sensor.
 
-On the AMD TIMI Redmi Book Pro 14 2022 (TM2107, BIOS RMARB4B0P*), MIFS
-WMI function 0x1200 (WMI_FN_RGB_KB_BRIGHTNESS) is not implemented by
-the firmware, so no keyboard backlight LED is registered, and the F10
-backlight key only produces WMI event 0x05.
+i.e. https://github.com/torvalds/linux/blob/master/drivers/hwmon/abituguru.=
+c#L1079-L1130
+> > Based on my research, Legion Toolkit and LenovoLegionLinux both call
+> > sensor 4 the CPU and sensor 5 the GPU, but they don't agree on sensor 1=
+.
+> > We need to know what sensor 1 is, and if the EC uses all sensors of a
+> > fan or only one.
+>
+> For the time being (i.e., before write support lands), I am OK with
+> option 2. If we take this approach, I slightly prefer to sensor 4.
 
-The backlight level lives in the low nibble of EC RAM offset 0x12,
-declared in the DSDT EC0 ERAM OperationRegion as KBBL (4 bits, followed
-by KBPM, KBRV and KBMD in the same byte). Disassembly of the EC firmware
-(A28S_P_111) shows:
-- KBBL (bits 0..3) drives the backlight PWM:
-  - 0x08: off
-  - 0x02: low (50% duty)
-  - 0x04: high (100% duty)
-  - 0x01: auto (EC follows the ambient light sensor)
-- F10 cycles auto -> low -> high -> off in KBBL (preserving bits 4..7)
-  and raises WMI event 0x05, whose payload SSDT7 derives from KBBL
-  (0x80, 0x05, 0x0a, 0x00).
-- KBPM (bit 4) and KBRV (bits 5..6) are unused in both DSDT and EC
-  firmware; KBMD (bit 7) is only read at runtime by the EC (to skip the
-  backlight idle timeout while on AC) and never modified by the EC
-  after initialization, so preserving bits 4..7 on ec_read()/ec_write()
-  does not race with runtime EC updates.
+Hi all,
+Just catching up on this thread after taking some time off for the holidays=
+.
 
-Expose it the way thinkpad_acpi exposes its keyboard backlight since
-commit 98cb5733b225 ("platform/x86: thinkpad_acpi: Add a keyboard
-backlight auto-mode trigger"):
-- an LED class device with max_brightness 2 (off, low, high);
-- the auto mode as a private hardware-control trigger,
-  "bitland-kbd-auto": while it is active, reading brightness returns
-  -ENODATA, and writing a brightness leaves auto mode;
-- on WMI event 0x05, read KBBL back, report the new level through
-  brightness_hw_changed and, with CONFIG_LEDS_TRIGGERS_HW_CHANGED,
-  switch the trigger in or out when F10 enters or leaves auto mode;
-- if the EC is already in auto mode at probe, make the trigger the
-  default one.
+I'm hesitant to make a decision without more information to back it
+up. It is unclear in the docs if the firmware will accept a new sensor
+ID, or if it only uses the sensor ID as some sort of
+validation/indexing for the EC memory location. If it is the former I
+lean towards 3. I did a cursory search in the kernel and there is some
+precedent for using pwmY_auto_channels_temp as a selector rather than
+as a strict bitmask.
+https://github.com/torvalds/linux/blob/master/drivers/hwmon/abituguru.c#L10=
+79-L1130
 
-Only the ACPI-declared EC region is accessed, through ec_read() and
-ec_write(), and bits 4..7 are preserved. The backend is used only with
-the RMARB4B0P DMI entry, and only after a probe-time consistency check
-verifies that \_SB.PCI0.LPC0.EC0.KBBL exists, matches
-ec_read(0x12) & 0x0f, and holds one of the four known levels; otherwise
-the WMI path is kept.
+The spec docs leave the question ambiguous, as they seem to indicate
+the get/set methods are by both fan ID and sensor ID. but nothing
+explicitly states you can use arbitrary sensors or if they are strict
+parings. If anyone is able to test this (or point me to an existing
+valid test) that would be of great help.
 
-Do not set LED_CORE_SUSPENDRESUME for this backend: the LED core would
-write brightness 0 on suspend and the cached brightness on resume,
-silently leaving auto mode while the trigger stays attached. Restore the
-cached EC level on resume instead, as thinkpad_acpi does.
+From the doc:
+"Discription : Get/Set Fan Table according to FanID and SensorID"
 
-Select LEDS_TRIGGERS in Kconfig for the auto-mode trigger.
+Either way we'll need to read the current sensor before we can write.
+To make like easier for userspace we might also think about adding a
+non-standard _index to describe the different sensor names if we do
+end up adding overrides. I also don't see anything in the spec about
+looking up valid sensors, though, My concern is if some other piece of
+software has already set a non-standard sensor we will have no way to
+know about it in the sysfs if that isn't exposed.
 
-Tested on TIMI Redmi Book Pro 14 2022 (Ryzen 7 6800H, TM2107, BIOS
-RMARB4B0P1111, EC 1.17):
-- probe-time ACPI KBBL vs ec_read(0x12) consistency check succeeds;
-- brightness 0/1/2 writes KBBL 0x08/0x02/0x04, the upper bits (0x80)
-  stay intact; larger values are clamped to 2 by the LED core;
-- writing "bitland-kbd-auto" to trigger writes KBBL 0x01 and brightness
-  reads return -ENODATA; writing a brightness or "none" leaves auto mode;
-- F10 cycling: brightness_hw_changed follows (1, 2, 0), and the trigger
-  switches to bitland-kbd-auto when the EC enters auto mode and back to
-  none when it leaves it (CONFIG_LEDS_TRIGGERS_HW_CHANGED=y);
-- loading the driver with the EC already in auto mode selects the
-  trigger by default;
-- s2idle suspend/resume (rtcwake -m mem): both manual brightness 2
-  (KBBL 0x04) and auto mode (KBBL 0x01, trigger [bitland-kbd-auto])
-  are preserved intact across suspend and resume;
-- platform_profile and the WMI hotkeys are unaffected.
+> >
+> > Mark, Derek, could you clarify this? Is there any documentation?
 
-Note: Developed with Google Antigravity (Gemini) assistance (ACPI/EC
-firmware analysis, patch drafting, and review); all changes were
-reviewed, built, and tested on hardware by the submitter.
+ Here's some of the data you all have been asking about.
+(The poor/vague grammar is from the docs themselves after Lenovo's translat=
+ion.)
 
-Signed-off-by: Jiatao Shen <qq2524715857@gmail.com>
----
- drivers/platform/x86/Kconfig            |   1 +
- drivers/platform/x86/bitland-mifs-wmi.c | 250 +++++++++++++++++++++++++++++++-
- 2 files changed, 249 insertions(+), 2 deletions(-)
+For LENOVO_FAN_TABLE_DATA:
 
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index e30ef9a..1f3ddf4 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -118,6 +118,7 @@ config BITLAND_MIFS_WMI
- 	depends on LEDS_CLASS
- 	depends on POWER_SUPPLY
- 	default REDMI_WMI if REDMI_WMI
-+	select LEDS_TRIGGERS
- 	select PLATFORM_PROFILE
- 	select INPUT_SPARSEKMAP
- 	help
-diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-index af8b738..686672e 100644
---- a/drivers/platform/x86/bitland-mifs-wmi.c
-+++ b/drivers/platform/x86/bitland-mifs-wmi.c
-@@ -25,6 +25,7 @@
- #include <linux/kernel.h>
- #include <linux/leds.h>
- #include <linux/limits.h>
-+#include <linux/lockdep.h>
- #include <linux/module.h>
- #include <linux/notifier.h>
- #include <linux/platform_profile.h>
-@@ -47,7 +48,18 @@
- #define BITLAND_MIFS_GUID	"B60BFB48-3E5B-49E4-A0E9-8CFFE1B3434B"
- #define BITLAND_EVENT_GUID	"46C93E13-EE9B-4262-8488-563BCA757FEF"
- 
-+#define TM2107_EC_KBBL_REG	0x12
- #define TM2107_EC_STNM_REG	0x7e
-+
-+/* Keyboard backlight levels in the low nibble of ERAM.KBBL */
-+#define TM2107_KBBL_MASK	GENMASK(3, 0)
-+#define TM2107_KBBL_AUTO	0x01
-+#define TM2107_KBBL_LOW		0x02
-+#define TM2107_KBBL_HIGH	0x04
-+#define TM2107_KBBL_OFF		0x08
-+
-+#define TM2107_KBD_AUTO_TRIGGER	"bitland-kbd-auto"
-+#define TM2107_ACPI_KBBL	"\\_SB.PCI0.LPC0.EC0.KBBL"
- #define TM2107_FUNR_STNM	0x16
- #define TM2107_STNM_DEFAULT	0
- #define TM2107_STNM_BALANCED	1
-@@ -112,6 +124,7 @@ struct bitland_mifs_quirks {
- 	bool return_code_at_end;
- 	bool skip_ac_type_check;
- 	bool ec_acpi_profile;
-+	bool ec_kbd_backlight;
- };
- 
- static const struct bitland_profile_entry default_profile_entries[] = {
-@@ -152,6 +165,7 @@ static const struct bitland_mifs_quirks tm2107_amd_quirks = {
- 	.return_code_at_end = true,
- 	.skip_ac_type_check = true,
- 	.ec_acpi_profile = true,
-+	.ec_kbd_backlight = true,
- };
- 
- static const struct bitland_profile_entry tm2135_profile_entries[] = {
-@@ -346,6 +360,9 @@ struct bitland_mifs_wmi_data {
- 	bool has_kb_mode;
- 	bool has_fan_boost;
- 	bool use_ec_profile;
-+	bool use_ec_kbd_led;
-+	u8 kbd_ec_level;		/* Cached KBBL level, protected by lock */
-+	struct led_trigger kbd_auto_trigger;
- };
- 
- static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
-@@ -490,6 +507,218 @@ static int tm2107_ec_profile_set(struct bitland_mifs_wmi_data *data, u8 val)
- 	return 0;
- }
- 
-+static bool tm2107_kbbl_level_valid(u8 level)
-+{
-+	switch (level) {
-+	case TM2107_KBBL_AUTO:
-+	case TM2107_KBBL_LOW:
-+	case TM2107_KBBL_HIGH:
-+	case TM2107_KBBL_OFF:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static int tm2107_ec_kbd_get_level(u8 *level)
-+{
-+	u8 val;
-+	int ret;
-+
-+	ret = ec_read(TM2107_EC_KBBL_REG, &val);
-+	if (ret)
-+		return ret;
-+
-+	val &= TM2107_KBBL_MASK;
-+	if (!tm2107_kbbl_level_valid(val))
-+		return -EPROTO;
-+
-+	*level = val;
-+	return 0;
-+}
-+
-+static bool tm2107_ec_kbd_supported(u8 *level)
-+{
-+	unsigned long long acpi_val;
-+	acpi_handle handle;
-+	u8 ec_val;
-+
-+	if (ACPI_FAILURE(acpi_get_handle(NULL, TM2107_ACPI_KBBL, &handle)))
-+		return false;
-+
-+	if (ACPI_FAILURE(acpi_evaluate_integer(handle, NULL, NULL, &acpi_val)))
-+		return false;
-+
-+	if (tm2107_ec_kbd_get_level(&ec_val))
-+		return false;
-+
-+	if (acpi_val != ec_val)
-+		return false;
-+
-+	*level = ec_val;
-+	return true;
-+}
-+
-+static int tm2107_ec_kbd_set_level(struct bitland_mifs_wmi_data *data, u8 level)
-+{
-+	u8 val;
-+	int ret;
-+
-+	lockdep_assert_held(&data->lock);
-+
-+	/* KBBL shares its byte with KBPM, KBRV and KBMD; preserve them */
-+	ret = ec_read(TM2107_EC_KBBL_REG, &val);
-+	if (ret)
-+		return ret;
-+
-+	ret = ec_write(TM2107_EC_KBBL_REG, (val & ~TM2107_KBBL_MASK) | level);
-+	if (ret)
-+		return ret;
-+
-+	data->kbd_ec_level = level;
-+	return 0;
-+}
-+
-+/* LED brightness 0, 1, 2 -> KBBL level */
-+static const u8 tm2107_kbbl_levels[] = {
-+	TM2107_KBBL_OFF,
-+	TM2107_KBBL_LOW,
-+	TM2107_KBBL_HIGH,
-+};
-+
-+static enum led_brightness tm2107_kbbl_to_brightness(u8 level)
-+{
-+	switch (level) {
-+	case TM2107_KBBL_LOW:
-+		return 1;
-+	case TM2107_KBBL_HIGH:
-+		return 2;
-+	default:
-+		/* Auto mode is not a brightness level; report it as off. */
-+		return LED_OFF;
-+	}
-+}
-+
-+static int tm2107_kbd_led_set(struct led_classdev *led_cdev,
-+			      enum led_brightness value)
-+{
-+	struct bitland_mifs_wmi_data *data =
-+		container_of(led_cdev, struct bitland_mifs_wmi_data, kbd_led);
-+	unsigned int idx = value;
-+
-+	if (idx >= ARRAY_SIZE(tm2107_kbbl_levels))
-+		return -EINVAL;
-+
-+	guard(mutex)(&data->lock);
-+
-+	return tm2107_ec_kbd_set_level(data, tm2107_kbbl_levels[idx]);
-+}
-+
-+static enum led_brightness tm2107_kbd_led_get(struct led_classdev *led_cdev)
-+{
-+	struct bitland_mifs_wmi_data *data =
-+		container_of(led_cdev, struct bitland_mifs_wmi_data, kbd_led);
-+	u8 level;
-+
-+	guard(mutex)(&data->lock);
-+
-+	if (tm2107_ec_kbd_get_level(&level))
-+		return LED_OFF;
-+
-+	return tm2107_kbbl_to_brightness(level);
-+}
-+
-+static struct led_hw_trigger_type tm2107_kbd_auto_trigger_type;
-+
-+static int tm2107_kbd_auto_trigger_activate(struct led_classdev *led_cdev)
-+{
-+	struct bitland_mifs_wmi_data *data =
-+		container_of(led_cdev, struct bitland_mifs_wmi_data, kbd_led);
-+
-+	guard(mutex)(&data->lock);
-+
-+	return tm2107_ec_kbd_set_level(data, TM2107_KBBL_AUTO);
-+}
-+
-+static bool tm2107_kbd_auto_trigger_hw_offloaded(struct led_classdev *led_cdev)
-+{
-+	struct bitland_mifs_wmi_data *data =
-+		container_of(led_cdev, struct bitland_mifs_wmi_data, kbd_led);
-+
-+	guard(mutex)(&data->lock);
-+
-+	return data->kbd_ec_level == TM2107_KBBL_AUTO;
-+}
-+
-+/* Called on WMI_EVENT_KBD_BRIGHTNESS, after the EC has changed KBBL */
-+static void tm2107_kbd_notify_change(struct bitland_mifs_wmi_data *data)
-+{
-+	struct led_classdev *led_cdev = &data->kbd_led;
-+	bool was_auto, is_auto;
-+	u8 level;
-+
-+	guard(mutex)(&data->lock);
-+
-+	if (tm2107_ec_kbd_get_level(&level))
-+		return;
-+
-+	/* Ignore events that do not change the level */
-+	if (level == data->kbd_ec_level)
-+		return;
-+
-+	was_auto = data->kbd_ec_level == TM2107_KBBL_AUTO;
-+	is_auto = level == TM2107_KBBL_AUTO;
-+	data->kbd_ec_level = level;
-+
-+	if (is_auto != was_auto && led_cdev->hw_control_trigger)
-+		led_trigger_notify_hw_control_changed(led_cdev, is_auto);
-+
-+	led_classdev_notify_brightness_hw_changed(led_cdev,
-+						  tm2107_kbbl_to_brightness(level));
-+}
-+
-+static int tm2107_kbd_led_register(struct bitland_mifs_wmi_data *data,
-+				   struct led_init_data *init_data)
-+{
-+	struct led_classdev *led_cdev = &data->kbd_led;
-+	struct device *dev = &data->wdev->dev;
-+	int ret;
-+
-+	led_cdev->max_brightness = ARRAY_SIZE(tm2107_kbbl_levels) - 1;
-+	led_cdev->brightness_set_blocking = tm2107_kbd_led_set;
-+	led_cdev->brightness_get = tm2107_kbd_led_get;
-+	led_cdev->brightness = tm2107_kbbl_to_brightness(data->kbd_ec_level);
-+	/*
-+	 * No LED_CORE_SUSPENDRESUME: the LED core would write brightness 0
-+	 * on suspend and the cached brightness on resume, silently leaving
-+	 * auto mode with the trigger still attached. The cached EC level is
-+	 * restored on resume instead.
-+	 */
-+	led_cdev->flags = LED_BRIGHT_HW_CHANGED | LED_REJECT_NAME_CONFLICT;
-+
-+	data->kbd_auto_trigger.name = TM2107_KBD_AUTO_TRIGGER;
-+	data->kbd_auto_trigger.trigger_type = &tm2107_kbd_auto_trigger_type;
-+	data->kbd_auto_trigger.activate = tm2107_kbd_auto_trigger_activate;
-+	data->kbd_auto_trigger.hw_offloaded = tm2107_kbd_auto_trigger_hw_offloaded;
-+
-+	ret = devm_led_trigger_register(dev, &data->kbd_auto_trigger);
-+	if (ret) {
-+		/* Basic backlight control keeps working without auto mode */
-+		dev_warn(dev, "keyboard backlight auto-mode trigger unavailable: %d\n",
-+			 ret);
-+	} else {
-+		led_cdev->flags |= LED_TRIG_HW_CHANGED;
-+		led_cdev->trigger_type = &tm2107_kbd_auto_trigger_type;
-+		led_cdev->hw_control_trigger = data->kbd_auto_trigger.name;
-+
-+		/* F10 also works before the driver is loaded */
-+		if (data->kbd_ec_level == TM2107_KBBL_AUTO)
-+			led_cdev->default_trigger = data->kbd_auto_trigger.name;
-+	}
-+
-+	return devm_led_classdev_register_ext(dev, led_cdev, init_data);
-+}
-+
- static int laptop_profile_get(struct device *dev,
- 			      enum platform_profile_option *profile)
- {
-@@ -703,6 +932,14 @@ static int bitland_mifs_wmi_resume(struct device *dev)
- 	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
- 	int ret;
- 
-+	if (data->use_ec_kbd_led) {
-+		guard(mutex)(&data->lock);
-+
-+		ret = tm2107_ec_kbd_set_level(data, data->kbd_ec_level);
-+		if (ret)
-+			dev_warn(dev, "Failed to restore keyboard backlight: %d\n", ret);
-+	}
-+
- 	/* Skip event device, or nothing was saved on suspend */
- 	if (!data->pp_dev || !data->profile_saved)
- 		return 0;
-@@ -1100,7 +1337,9 @@ static int bitland_notifier_callback(struct notifier_block *nb,
- 
- 	switch (action) {
- 	case BITLAND_NOTIFY_KBD_BRIGHTNESS:
--		if (data_ctx->kbd_led.dev) {
-+		if (data_ctx->use_ec_kbd_led) {
-+			tm2107_kbd_notify_change(data_ctx);
-+		} else if (data_ctx->kbd_led.dev) {
- 			brightness = data;
- 			led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
- 								  *brightness);
-@@ -1235,7 +1474,14 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
- 	}
- 
- 	/* Register keyboard LED only when supported by firmware */
--	if (bitland_mifs_fn_supported(drv_data, WMI_FN_RGB_KB_BRIGHTNESS)) {
-+	if (drv_data->quirks->ec_kbd_backlight &&
-+	    tm2107_ec_kbd_supported(&drv_data->kbd_ec_level)) {
-+		ret = tm2107_kbd_led_register(drv_data, &init_data);
-+		if (ret)
-+			return ret;
-+
-+		drv_data->use_ec_kbd_led = true;
-+	} else if (bitland_mifs_fn_supported(drv_data, WMI_FN_RGB_KB_BRIGHTNESS)) {
- 		drv_data->kbd_led.max_brightness = 3;
- 		drv_data->kbd_led.brightness_set_blocking = laptop_kbd_led_set;
- 		drv_data->kbd_led.brightness_get = laptop_kbd_led_get;
+The data structure:
+UINT16 Mode;
+UINT16 Fan_Id;
+UINT32 FanTable_Len;
+UINT16 FanTable_Data[FanTable_Len]
+UINT32 Sensor_ID;
+UINT32 SensorTable_Len;
+UINT16 SensorTable_Data[SensorTable_Len];
+UINT8 StartOnlyUpwardAdjustNumber; //The starting order that can only
+be adjusted upwards is the first order,  such as 6
+UINT8 EndOnlyUpwardAdjustNumber; //The ending order that can only be
+adjusted upwards is the order,   such as 10
+UINT16 CurrentFanMaxSpeed; // default fan Max Speed
+UINT8 DesignMaxFanSpeedNumber;//From which order is the maximum
+designed fan speed
+UINT8 Reserved; //Reserved
+UINT16 CurrentFanMinSpeed;  // default fan Min Speed
+UINT16 FanSpeedStep;
+UINT16 MaxSensorTemperature;
+UINT16 MinSensorTemperature;
+UINT16 SensorTemperatureStep
 
--- 
-2.98.0
+UINT16 Fan_Id:
+1: CPU Fan ID
+2: GPU Fan ID
+3: GPU Power Fan ID
+4: System Fan ID
+5: Memory Fan ID
 
+UINT8 Sensor_ID:
+1 Thermistor CPU Sensor
+2 Thermistor GPU Sensor
+3 Thermistor Ambient Sensor
+4 CPU DTS Sensor
+5 GPU DTS Sensor
+6 GPU Power
+7 CPU Power
+8 Thermistor battery charger Sensor
+9 DGPU VRAM Sensor
+10 Near CPU Power Sensor
+11 Memory Sensor
 
+For LENOVO_FAN_TEST_DATA
+The data structure:
+UINT32 NumOfFans;
+UINT32 FanId [NumOfFans]
+UINT32 FanMaxSpeed[NumOfFans];
+UINT32 FanMinSpeed[NumOfFans];
+
+example:
+UINT32 NumOfFans =3D 3;
+UINT32 FanId [1,2,4]
+1: CPU Fan ID
+2: GPU Fan ID
+3: GPU Power Fan ID
+4: System Fan ID
+5: Memory Fan ID
+UINT32 FanMaxSpeed[5400, 5400, 9000];
+UINT32 FanMinSpeed[1900, 1900, 2000];
+
+For OTHER's GET method:
+Discription :  Get the current Sensor temperature based on SensorID
+Parameters :
+IDs =3D 0x05010000 Thermistor CPU Sensor
+IDs =3D 0x05040000 CPU DTS Sensor
+IDs =3D 0x05050000 GPU DTS Sensor
+uint32 value : temperature
+
+Additionally, here is the full device table for DEVICEID_SENSOR 0x05
+for use with OTHER
+
+Feature ID 5 reports the following firmware sensors. FeatureID selects
+the sensor, TypeID 0x0000 is the current reading and TypeID 0x0001 is
+the _PSV trip temperature.
+
++-----------+--------+-----------------------------------------------+
+| FeatureID | TypeID | Description                                     |
++-----------+--------+-----------------------------------------------+
+| 0x00      | 0x0001 | Thermal zone _PSV temperature                   |
++-----------+--------+-----------------------------------------------+
+| 0x01      | 0x0000 | Thermistor CPU sensor temperature               |
+| 0x01      | 0x0001 | Thermistor CPU sensor _PSV temperature          |
++-----------+--------+-----------------------------------------------+
+| 0x02      | 0x0000 | Thermistor GPU sensor temperature               |
+| 0x02      | 0x0001 | Thermistor GPU sensor _PSV temperature          |
++-----------+--------+-----------------------------------------------+
+| 0x03      | 0x0000 | Thermistor ambient sensor temperature           |
+| 0x03      | 0x0001 | Thermistor ambient sensor _PSV temperature      |
++-----------+--------+-----------------------------------------------+
+| 0x04      | 0x0000 | CPU DTS sensor temperature                      |
+| 0x04      | 0x0001 | CPU DTS sensor _PSV temperature                 |
++-----------+--------+-----------------------------------------------+
+| 0x05      | 0x0000 | GPU DTS sensor temperature                      |
+| 0x05      | 0x0001 | GPU DTS sensor _PSV temperature                 |
++-----------+--------+-----------------------------------------------+
+| 0x06      | 0x0000 | CPU power sensor                                |
+| 0x06      | 0x0001 | CPU power sensor _PSV                           |
++-----------+--------+-----------------------------------------------+
+| 0x07      | 0x0000 | GPU power sensor                                |
+| 0x07      | 0x0001 | GPU power sensor _PSV                           |
++-----------+--------+-----------------------------------------------+
+| 0x08      | 0x0000 | Thermistor battery charger sensor temperature   |
+| 0x08      | 0x0001 | Thermistor battery charger sensor _PSV temp     |
++-----------+--------+-----------------------------------------------+
+| 0x09      | 0x0000 | VRAM sensor temperature                         |
+| 0x09      | 0x0001 | VRAM sensor _PSV temperature                    |
++-----------+--------+-----------------------------------------------+
+| 0x0A      | 0x0000 | Near CPU power temperature                      |
+| 0x0A      | 0x0001 | Near CPU power _PSV temperature                 |
++-----------+--------+-----------------------------------------------+
+| 0x0B      | 0x0000 | Memory sensor temperature                       |
+| 0x0B      | 0x0001 | Memory sensor _PSV temperature                  |
++-----------+--------+-----------------------------------------------+
+| 0x0C      | 0x0000 | E-pump power sensor temperature                 |
+| 0x0C      | 0x0001 | E-pump power sensor _PSV temperature            |
++-----------+--------+-----------------------------------------------+
+| 0x0D      | 0x0000 | E-pump voltage                                  |
++-----------+--------+-----------------------------------------------+
+| 0x0E      | 0x0000 | E-pump current                                  |
++-----------+--------+-----------------------------------------------+
+
+I'll try to get my head around the state of the in flight PRs over the
+next few days so I can have more useful direct feedback.
+
+Enjoy the new years celebrations.
+- Derek
+
+> Alternatively, we can choose option 3 so that the answer to this doesn't
+> block anything.
+>
+> >
+> > > Adding a new component binding should anyway take up a dedicated comm=
+it
+> > > :-)
+> >
+> > Done, binding lenovo-wmi-fan is its own patch now ;-)
+> >
+> > > > - 16 of the 32 dumps with Fan Method have no Fan Test Data, but
+> > > >   Capability Data 00 says that the speed can be set. [...]
+> > > >   So I'd show fanX_min and fanX_max for these fans, but no
+> > > >   fanX_target and no pwmX.
+> > >
+> > > Ack.
+> >
+> > I found one more machine during the research where the new range is
+> > wrong: the Legion Go (83E1). It has no Fan Test Data, so the driver
+> > would take fanX_min and fanX_max from its Fan Table Data. But that
+> > table is the same as the one of a LOQ 15APH8 (LYCN50WW), so the
+> > Legion Go would show the fan range of a LOQ, 0-5200 RPM.
+> >
+> > I looked at 10 dumps of the Legion Go (all dumps are on my page [1]):
+> >
+> > - On 9 of them, the driver can detect that the Fan Table Data is wrong,
+> >   because Fan_Get_Table returns 10, 20, 30, ..., 100 in SensorTable
+> >   there. Then it doesn't show fanX_min, fanX_max and the auto points.
+> > - On the oldest BIOS (N3CN26WW), the driver can't detect it, because
+> >   Fan_Get_Table returns levels there, like on a LOQ. So the driver stil=
+l
+> >   shows 0-5200 RPM. Reading pwmX_auto_pointY_pwm only gives -ENODATA,
+> >   because GetThermalMode doesn't return anything on this BIOS.
+> >
+> > Is it OK for you if this one old BIOS shows the wrong range? A fix now
+> > means one more commit in the series for you guys to review. If it's not
+> > OK, I'll add the quirk table from your other mail now. Otherwise I'll
+> > add it together with write support.
+>
+> I am OK with both options. It's just harmless -ENODATA noise, which
+> really doesn't matter.
+>
+> >
+> > Two more things about the range:
+> >
+> > - The Legion 5 15AHP10 (RGCN27WW) has two maximums in Fan Test Data,
+> >   5400 and 4383 RPM, and the firmware picks one of them. But its Fan
+> >   Table Data goes up to 4600 or 5400 RPM. As we take the higher maximum=
+,
+> >   a laptop with 4383 RPM will show 4600 or 5400 RPM in fanX_max, and
+> >   users can also set that speed. I forgot this case while typing my
+> >   last mail.
+>
+> IMO it's harmless to request a higher RPM.
+>
+> > - On my LOQ, 0-255 in pwmX means 1900-5400 RPM with your v2, but
+> >   0-5400 RPM with my patch, because Fan Table Data starts at 0. So
+> >   pwm1 =3D 128 changes from 3600 to 2700 RPM. I think both series shoul=
+d
+> >   go into the same release, so that users don't see this change.
+>
+> Now that my series is unlikely to enter v7.5 anyway, I am OK with
+> integrating yours into mine. I'd still suggest you send it on-list first
+> (with proper prerequisites metadata), so that we can check the reviews
+> from others as well as Sashiko before the final integration.
+>
+> >
+> > > Ack. Our driver(s) are just shims between hwmon and WMI. If the WMI
+> > > methods do not provide an approach to verify the data's validity, we
+> > > simply trust whatever the firmware reports.
+> >
+> > Personally, sometimes I feel like our driver(s) are just a combination
+> > of quirk entries xD, but it is fun.
+>
+> Yeah, that's the situation of any platform-specific code. X86 ACPI/WMI
+> platform drivers are the least quirky ones among them.
+>
+> It turns out we live in a quirky world!
+>
+> Thanks,
+> Rong
+>
+> >
+> > [1] https://punnay299.github.io/lenovo-fans/
+> >
+> > Thanks,
+> > Punnay
