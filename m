@@ -1,101 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798738880;
-	b=wS7bfr2TMw3AYYJEr34u5aGHa3kvAgd+bbhO2YQlgJWVLLozV7M3Av8+MmznilAHfdCk
-	 miTmnw9lEALKdxN7ZHlt6W11ZoU8FMxBisEc0uBz14jPYYscT/ZzPtuFzZlx7OISXSWGV
-	 3RO6vteuN4ikbefcUcjFE9XnhEAMJdbKT58CT1m4UtVdb7HAW702K1OqydVvbiGk3xINw
-	 qUlP33CRvyh0EuCebemhOb7BtJenS6eyxBGASwcSC4HALOewKvg2EH5aRDw1Dcc1rqUK4
-	 BVxLDreNfI+doX8YVM1ZcSxBxn2/nyeVpOBWIZGLxT9NocnucYfuryF3WF1JAB5xeUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738880;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fvw1RcCnGgLTQe7qytTKuGnLneJ2sjsWKlT5K49kvwg=;
-	b=EVG64TjO0I3OX0/OeIRJ2WQXJ2ihXA5tkCfStTNiEHXEbx7Mk/SyxEFMJlR6zoOWKMAi
-	 DZHfj1YtYhAdU6W8Gh/c/ykIbmlq5gfuTklBbc+tftk0+GsMB26IIRQtipArv7EmWvlBF
-	 UsNfya3KSpfRjAvvQaNiOvAkMC5/4ddA2sENb8gGpCoYTchjts7wH+ix2abIY/VBk/Oet
-	 d3JRI3pbtx6jV1CoFq0am8eyFeYWkH9IMlPqhtmBgOIYovKHAglfdPt5SAE25gZu/8ArK
-	 KVJQaX7YEusZwl5qCW2RVUk5VgHZLi74zxz8gisszYBM4JEVFZStoAFMlCAwgm9CR5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xPo4wWJi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798746060;
+	b=1HBOXH2NL6reAXJMxWujzoxJOw8v9ctUog0XiodMEkVUFrHXDokv9bFJvqsX7NvsHRNp
+	 ZHR5A9e5GSWqh2E5Yx2mJAfFr+bifnoKdiPS/lLaaB1mA7fjWZVEQ6Ju0kWWufdrV0kuG
+	 gePsEX8sDdrke2IeTkbwJsZNT7vdMc6LAqxOX0PXUSmAV/5dbmpBbCeANZ1ieoBl/9Nd7
+	 ErOipHyRLXPFCCZnjWVgaGdVn6FFh8biSwxh6RzXTpMT2etUEBSpu/VuJ3PED18BtNpsT
+	 VAc3JyDbc2VSuZTOj0QPzD6sxkTMt2PAUxmVfX9ruAOhT2OMKIocuCJTTyPByHxr91w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746060;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:Received:Message-ID:From:To:Cc:Subject:
+	 Date:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=L2IDq2enqHGmxWmyWahn5hkRjoBBmt267IAL4SqVvIQ=;
+	b=s99AykNJ/WK6ZlU55HXDMdH1VgGPM5uspdRYsUKk8L9V5tF4ZKvS68kM5cwugvU2SZ+z
+	 ywjVwJMS2u52P5ZFpkcssDnTvlIoA57MHy3m2ZmBRp6z/4w9gxFmGTGHMpy5BjlSFPpqh
+	 Ni1U5WbRoCgEbPFz3RUxbq/X46SKq3xrMdxBPwUgGsS1cLyg23CRvt3TLvBrckHLUWwL4
+	 BasovQcizxPfKzD1AgPWwwsrAjV8C0gt8GcnM2y6j5PM7okWBNdmhleodx9AXI8vM5DHZ
+	 Tfy9Xpy9BPMnq3IH5omdvIPuizINsCXsx9HeGibM4ESqtcOBIGADG7ttiatUN3MKLXQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=robsoncassiano.software;
+	spf=pass smtp.mailfrom=cf-bounce.robsoncassiano.software;
+	dkim=pass header.d=robsoncassiano.software header.i=@robsoncassiano.software header.a=rsa-sha256 header.s=cf-bounce header.b=Ol3h5K1B;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=ese1Tig+;
+	arc=none smtp.remote-ip=104.30.16.97
+Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD70606A683
-	for <platform-driver-x86@vger.kernel.org>; Thu, 31 Dec 2026 17:41:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AD70606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E51E606A31F
+	for <platform-driver-x86@vger.kernel.org>; Thu, 31 Dec 2026 19:40:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E51E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=robsoncassiano.software
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.robsoncassiano.software
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xPo4wWJi
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6d27e65e629so13090444a12.0
-        for <platform-driver-x86@vger.kernel.org>; Thu, 31 Dec 2026 09:41:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798738879; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QB9R2p/1Yh5beADErivh0jnG8fe2a765pfEUMAq1r2tzChUV423iwFVHU0xhObva4I
-         1tqvmkKTs40N8TnmXo4nXN/Q4AJcsOyKCTnSbYZM++/G/Al1anmhzEG9Wnh0LWjvXit5
-         Q9WThzIcB8kSf59QcYmnhI8S8U796btwPjRMseALbKB6+fHj9hLHvHcjBO8Fq5RwaLAg
-         lRx19EO0URkSRJSDp26vgzla0Lr7rBXKFCkBp4xVHTs3dgXYbF7thsMScAOg3b2hDXcE
-         Rtq3gVbyaG4pVLzK/OgY/5xTRgRA7/aRlAIqdAT0YmbeFu/J6PRmWsGAmUEoKQMxZLr3
-         Ix4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=fvw1RcCnGgLTQe7qytTKuGnLneJ2sjsWKlT5K49kvwg=;
-        fh=LkOCnIW9cASlVEkHGLNLuejj0yldSZP74zr1UPFtW2Q=;
-        b=G4Up0T5X578VBQLVQGR0QndO0DPiE38ndjmH8Rym6Z0m69nRJVv+4mi6BM/Yy2yON6
-         2n19j4oq8G6N1koENeVPbgBJa1LuIiDW6mKrXTDZ5l/HO6oFJbnnbhAnwRcroPSEbbq/
-         zQGa+vQdwNIy5qCAObsxzOWY/tTmwixg3oeCJ5yBYjz/+OQJO36cfkakNkem3JWBd0Zc
-         v6RAM+I+NicsOscGeI1L2BQ67FhdZK9S0dsWBawnvG/maOxLjbK9ekF6dgfEWBcju/Rz
-         57q3QtRAruYzkITCEWEbUqmHNK1gPvDsxQfx4cEaHxCFAQaqF2C5ZkmrV+XM5eMH6jSU
-         7OLA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798738879; x=1799343679; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fvw1RcCnGgLTQe7qytTKuGnLneJ2sjsWKlT5K49kvwg=;
-        b=xPo4wWJiFnzTOsju+G5zEluQGF3sJ43lS/QAIMpBeRkLKfGzl+a5uA08gu49KrhBVC
-         5YNPi26QNUss0V0hET0wWjGDGwIG5/t5QQJsdd/F3XxGWXQHw1wVr3YJ4CVEuWM2gq7G
-         eHLUCK+azgMw6IZaP88x3MNBytthMYLiGt0LsVxpqFKQWyd2QHuJhqwJDCL+QYHdgl8R
-         ZbMSJ1I6Dtumaf2b6GlCXQZzjmP0j/x7Nv06iS7DPdy7/H3AYfq5pTYN8XGFaNIJxMVq
-         eTDcrkVHE0CoNp7s74gwRB4UbDZQ2GAkA4GO1RySsw3nmZboLiLKrb5qSeIMKSMMXIt0
-         Up8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798738879; x=1799343679;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fvw1RcCnGgLTQe7qytTKuGnLneJ2sjsWKlT5K49kvwg=;
-        b=N0kmpRwVyJVYj3oYh08ZOlJ6zit0mjN1BGcdtzPPHpEqlcoUhZZ9LOkOa//j1i5RNz
-         FdmE9pdQD0BoNlyZUeOaO1oVK4V1Bs4FPufEFY0NVlqsR16tAoq5IU5VugAcmIHZpkVh
-         IjCCpA7ZiwBAn6XdqaOlp7eGF8ybnpH4flKUsDER2O+Rh8NQPDdITwPuQsvg3vlBtt8r
-         TeI2Cl9tWi5PhOXhAGlNPvMAm50nEbmSIasXdhwv4ADxC/f0BOlpgwVvDhGDE7yvFbKv
-         FWKiV+f6IM5AsHexYWo5g+y566fbiCnCqETecqVFhA6EURqCV8Rj8fOMcx/Ybuf2qXFT
-         arpg==
-X-Forwarded-Encrypted: i=1; AL+hErGJyPrmqQ3TwDrxPOM8RBQDJq9TdF0jSUB7MNalLs7RoeDVqOscyArTE7oEzvQFjRoR3siva9nBSys7PQXCPsDV1o9H@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwiPXTXH6wgqnHpFoIY8wPO/KvvCv7sz59CpGffzi1JnpKpHA0
-	bpYZqk3FlZsgfyTxyx9sIFgmxLq7ju2EoTnEiukI2UEgzItDE2yevFnduA9T9je06nzwExVy7Am
-	SZ3YauxAZYTTQuGH2bf7peXwsRiDCecQ=
-X-Gm-Gg: AZFdTZdLvoc4MCMqjYxoFchtClp8SjiHIJ4XQed4hcVO96+6o647cvckjCFUx8iCB/Y
-	C/3xvbFKJLSFpI0dhDb/2n2As3+37ziPkP5lpwX41c8nVY5WW8TFCqdfK/2kjf6NmMfEnaJwb2w
-	fQcgQnYQWLPE5B3EiQ4tEd90g5fEcKQaWQ83yk1f6sD25X1FXmyaARhOiLEZX8ap6eOoTc6gJBX
-	GenbdO5WLBuB4k9ZPLh2xpcm5gx65MG0aXfwEf5dB5Mktpq4jEF4qjFhQECMU8wTv3xHidPhJiD
-	t3CvFK9/zzWixXmKwTJgP9vPxVNoXiGWl15lmCunZJi47PhQUT/KXJAGFtyow/0RX51PV+6CIP9
-	oQS5W03i/n8kNP5+Afrir8+MuMvWev4Yg2ZMXJvbwksmCuWNK0bnHmGf8cGC28kbUYITQqEyTkO
-	z2VojBQURWi8D9kUz4Nwwpof+aG8tjlZ9pA67MDth30tMzCjZPdDO9aMl2ai/oGCM=
-X-Received: by 2002:a05:6402:3511:b0:6d4:6896:c6cf with SMTP id
- 4fb4d7f45d1cf-6d46896c99fmr13327138a12.18.1798738878636; Thu, 31 Dec 2026
- 09:41:18 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=robsoncassiano.software header.i=@robsoncassiano.software header.a=rsa-sha256 header.s=cf-bounce header.b=Ol3h5K1B;
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=ese1Tig+
+DKIM2-Signature: i=1; m=1; t=1798746059; d=robsoncassiano.software; mf=PGIx
+	YXVrc3V2N2w3eGM0ZGM0amludDdtdXprZHJoaXVxNjJkamRyb2Ftd3N2NXhiMndqaHFAY2Yt
+	Ym91bmNlLnJvYnNvbmNhc3NpYW5vLnNvZnR3YXJlPg==; rt=PHBsYXRmb3JtLWRyaXZlci14
+	ODZAdmdlci5rZXJuZWwub3JnPg==; s=cf-bounce:rsa-sha256:L40Z85yHmnGMH0lyQyp3
+	24G4XCL10Mk5a7OH3WOw1RNVzkaAEhOFYrxXipMPYaiUm9FgVffhQLZ/fJguNje3Vr4XH/Sy
+	enllcVQNvbIpem9jB7maW+ib1qfKRn3QcjZ6a5Gg7hXD821HF8zjmwfY+lr6pkUqOSrtTWp+
+	M3fT/jOYoV3AgpIglqHJi1pGhZcny26p6YARUn+MFpVaipqoy+ipDTj8WboehDqQZcsa1AEU
+	/cDVk6n9H2nhFP+j1DsXh+HB4wiB83GXHO2maEAkWokfIRkQ4gyqkWyUGA8ce+a/qRqM2ifE
+	WG20646L0PrpsrNIdjsTwA24a5wcw/Qjhw==;
+Message-Instance: m=1; h=sha256:SEK6r9Tz34LdNYctPibylyH61WFLXc7T0Lspa/9A
+	emU=:KpEyuZMnsm0NZTRdxIVbTRm6Vg9VybR4qCrnGfWGX7U=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=robsoncassiano.software; c=relaxed/relaxed;
+	h=Date:Subject:Cc:To:From:Feedback-ID:from:reply-to:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1798746059; x=1799350859; bh=
+	L2IDq2enqHGmxWmyWahn5hkRjoBBmt267IAL4SqVvIQ=; b=Ol3h5K1BjsV7ireFPU+aPLviLDN
+	4j5jYVYBH6LEXsAYFcZl9KQZOZo9vT6SD+MXEHLrQRHuI6LVNFc44oiDRMjt8ysvm+bu1S7/B8N
+	UUSFOhN7SLTbAxFw8kWqTxsCxQUQO1GbVfwa9s3oGJu8GaUsc8eIw6KQFLEETp6IEF+fbQ9sh0d
+	OQcz54S9EvvzAYtObbBxmvAGSBnsW6IFwNTOQ0XwcwiKZZ/bZUyIzh10yROITnhthaPqjbWQ2BB
+	gECfIMMMabMiLQ4+mBBGvtzued8+n+MuwOcjaKoYOzALvIR4kf/xVDa3TKHw6YWd61UQNvBgr1P
+	s7A89jvlD3vO/0A==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=Date:Subject:Cc:To:From:Feedback-ID:from:reply-to:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1798746059; x=1799350859; bh=
+	L2IDq2enqHGmxWmyWahn5hkRjoBBmt267IAL4SqVvIQ=; b=ese1Tig+L+qsib8a7FGyPN4dU4g
+	VGyF7Nb1xbbTpbnfEn5wSWAOsVpqyO2vj1kSmQFDXMlIIYYGSeOSOmzQde86CG5ecHnlOmE+Lig
+	lWr7zUeL082EqdGqP8OJwtjDfEn5nANmnUpUV2y+20q+kfJCK28F6QhmgAFb+iGAB0ODH1KfH3c
+	9wYmJXaddCSmQonUX7zTvEMvSjIWsiC+uVTiahx7swU68odTMQBLMIofKjznJKxtFPh6jqdTe8O
+	ikVbzGM33Y8W8JCb/37bcUHgjb5SqAKsfV3GOvdDrArgPtoj/WlkyUpifvMj11mBl8m0BeNgTvf
+	yhiNMadfiduKWjg==;
+Feedback-ID: robsoncassiano.software:5:5:Cloudflare
+Received: from authenticated-submission.invalid
+        by mx.cloudflare.net (Cloudflare Email Submission) with ESMTPSA id LiWv4IxA7zKN; Thu, 31 Dec 2026 19:40:50 +0000
+Message-ID: <8483YivCRk0gvdubbt9SM0WR4p8wdMS872l2@robsoncassiano.software>
+From: Robson Cassiano <linux@robsoncassiano.software>
+To: josh@joshuagrisham.com,
+	hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Robson Cassiano <linux@robsoncassiano.software>
+Subject: [PATCH] platform/x86: samsung-galaxybook: Fix use of input device in ACPI notify handler
+Date: Thu, 31 Dec 2026 16:40:26 -0300
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -105,23 +91,112 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261231222258.78200-1-muhammad.bilal@linux.dev>
-In-Reply-To: <20261231222258.78200-1-muhammad.bilal@linux.dev>
-From: Muhammad Bilal <meatuni001@gmail.com>
-Date: Fri, 1 Jan 2027 03:25:07 +0500
-X-Gm-Features: Aa3M54pSVWqvW8uyhM9rD13IHOlFW2bJ6c_MaVg6ezudvFzZ0UYJvKP6Z4naWrk
-Message-ID: <CADqcGBnQ1VuWm1RNKHG4x=M5+HQKHTJsLFf33ddzTRDurDK0rw@mail.gmail.com>
-Subject: Re: [PATCH] MAINTAINERS, mailmap: update Muhammad Bilal's email address
-To: Muhammad Bilal <muhammad.bilal@linux.dev>
-Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, jorge.lopez2@hp.com, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 10:39=E2=80=AFPM Muhammad Bilal
-<muhammad.bilal@linux.dev> wrote:
->
-> I now use my linux.dev address for kernel work. Update the HP BIOSCFG
-> entry and map the old address to the new one.
+The ACPI notify handler is installed at the start of probe, before the
+input device is allocated and before the hotkey work items are
+initialized. Since it started to handle the hotkey notifications, a mic
+mute (0x6e) or camera (0x6f) notification that arrives during probe
+dereferences a NULL input device:
 
-Acked-by: Muhammad Bilal <meatuni001@gmail.com>
+  BUG: kernel NULL pointer dereference, address: 0000000000000028
+  Workqueue: kacpi_notify acpi_os_execute_deferred
+  RIP: 0010:input_event+0x5d/0x140
+   galaxybook_acpi_notify+0x86/0x180 [samsung_galaxybook]
+
+The devres order makes removal wrong as well: the handler is removed only
+after the input device has been freed and the work items have been
+cancelled, so a notification in that window uses the freed input device
+or queues work again.
+
+Install the handler as the last step of probe. Everything it uses then
+exists before it can run, and devres removes it first.
+acpi_remove_notify_handler() waits for running handlers, so nothing can
+queue work after it has been cancelled.
+
+Notifications that arrive before the end of probe are now ignored.
+
+Both cases were reproduced in QEMU with a mock SAM0429 device whose CSFI
+method raises notification 0x6e, once while the keyboard backlight is
+being enabled and once while it is turned off during removal. Without
+this change the first one oopses and the second one hangs with slab
+poisoning enabled; with it, both complete.
+
+Also tested on a Galaxy Book3 360 (NP750QFG, SAM0429) with Linux 7.4:
+repeated load and unload, the camera hotkey and the performance mode
+hotkey work. The mic mute hotkey produced no event from this driver on
+that model, so the crash itself was only reproduced in QEMU.
+
+The bug was found, and this patch, its changelog and the reproducer were
+written, with Claude Code (claude-opus-5-6), by asking it to review the
+drivers used by a Galaxy Book3 360 (NP750QFG).
+
+Fixes: 90dc96c61be3 ("platform/x86: samsung-galaxybook: Handle ACPI hotkey notifications")
+Signed-off-by: Robson Cassiano <linux@robsoncassiano.software>
+---
+ drivers/platform/x86/samsung-galaxybook.c | 32 ++++++++++++++++-------
+ 1 file changed, 23 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/platform/x86/samsung-galaxybook.c b/drivers/platform/x86/samsung-galaxybook.c
+index 9e4f5de..6f3d073 100644
+--- a/drivers/platform/x86/samsung-galaxybook.c
++++ b/drivers/platform/x86/samsung-galaxybook.c
+@@ -1321,6 +1321,19 @@ static void galaxybook_acpi_remove_notify_handler(void *data)
+ 				   galaxybook_acpi_notify);
+ }
+ 
++static int galaxybook_acpi_install_notify_handler(struct samsung_galaxybook *galaxybook)
++{
++	acpi_status status;
++
++	status = acpi_install_notify_handler(galaxybook->acpi->handle, ACPI_ALL_NOTIFY,
++					     galaxybook_acpi_notify, galaxybook);
++	if (ACPI_FAILURE(status))
++		return -EIO;
++
++	return devm_add_action_or_reset(&galaxybook->platform->dev,
++					galaxybook_acpi_remove_notify_handler, galaxybook);
++}
++
+ static void galaxybook_acpi_disable(void *data)
+ {
+ 	struct samsung_galaxybook *galaxybook = data;
+@@ -1343,15 +1356,6 @@ static int galaxybook_acpi_init(struct samsung_galaxybook *galaxybook)
+ 	if (err)
+ 		return err;
+ 
+-	status = acpi_install_notify_handler(galaxybook->acpi->handle, ACPI_ALL_NOTIFY,
+-					     galaxybook_acpi_notify, galaxybook);
+-	if (ACPI_FAILURE(status))
+-		return -EIO;
+-	err = devm_add_action_or_reset(&galaxybook->platform->dev,
+-				       galaxybook_acpi_remove_notify_handler, galaxybook);
+-	if (err)
+-		return err;
+-
+ 	err = galaxybook_enable_acpi_notify(galaxybook);
+ 	if (err)
+ 		dev_dbg(&galaxybook->platform->dev, "failed to enable ACPI notifications; "
+@@ -1434,6 +1438,16 @@ static int galaxybook_probe(struct platform_device *pdev)
+ 		return dev_err_probe(&galaxybook->platform->dev, err,
+ 				     "failed to initialize i8042_filter\n");
+ 
++	/*
++	 * The notify handler uses the input device and the hotkey work items, so
++	 * it must be installed after they are set up and removed before they go
++	 * away.
++	 */
++	err = galaxybook_acpi_install_notify_handler(galaxybook);
++	if (err)
++		return dev_err_probe(&galaxybook->platform->dev, err,
++				     "failed to install ACPI notify handler\n");
++
+ 	return 0;
+ }
+ 
+
+base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
+-- 
+2.98.0
+
+
