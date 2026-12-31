@@ -1,102 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798682313;
-	b=YzGWFm5zHqW766fPohaObC1CNGmfpM+nw+m9ZcTMvUIGBmBWSC2OVm0b4biinv/aqbrI
-	 bioyx5Xqug5HyOwus5OcMWV92zNXiPtFWTzewk+Vp1PdJXJFFOtorRkY6mjToFC+Y4A35
-	 mtTbdKrM6mw/+M1BfMzH0uCdDm4eT+QC3lrvqV9G8h7Bo5tVRhuXwPeu0Mimt677bV29W
-	 T9w6d3ALA+mySwum9m77xn/Vb8483QPJ6bvHBQq0+lPCNzXtUWvDjK30eL6ZNuaY8nVKL
-	 /pts+ZU67kUAelE367JctVyFfYwjn6yfKWcgVZbDNBovvHI5of3Hw35+q2v7gct46bA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682313;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fN1iap6xjs1XAEpivPEpJpo3z/nG6SZibokSAVBHotk=;
-	b=Br5anIMdEfmrFHiZmQxkpY4EC5saDRgBgq444+Ok+OWOwIFxlAyS6OrPKmIq1gTYW//n
-	 HTMN21/kKpCJ73z2hJDlBnnoUbFWo/dlv84sp6mQnoS0vkXnmiS6r7Vm2rNKKsfmvSxcs
-	 KMhIDi7TDx9KMh7fCfXRIOavX6vjJ0JLFM15VFFSzMO9kekqEkfTsZU/gH36pTYuBvsut
-	 oWq5efxcnt4f9+HiCVMLITzfYFxnoviELNu49O3GfNbeb0L6Gq6LIdllg9twsOoF7LWPE
-	 GsxCSg9fOQ6hzg6maM2xuEJUSC89Vj7VJ7M3znNFEAPo4nqyPQyThzObHbeBKf/S9cQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b1eRR3a9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=204.220.183.29
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798683625;
+	b=vllUj+rhOVGFx/f+n5kgAybpZGdwSebMO19iwdXmV+l2p3Arw5KrQcuhOZBC3Lr5sdrt
+	 w3OV5Qn+Ckdo44E6Ns8buoRb2Gl464UL7Exrvs1w2eht3Y7bPKpclcTJO8qZuLRMp1lNh
+	 CVDQLFIDUSPwgxLGikp2n/SqN5AVb4F+M53ddbwrzD55NrZRpmq46SDAr9m3icwZD07Is
+	 ttJcq+lnIrwuqS+Qv2ZFKyDHtZ+NOn2pWCxKMVvOfI7GkvbBQ4HVA+e7oOkHX6XkOGeam
+	 u7BvO6TmGArhmIIRMAerw039RV8ea0dFdPAvoHCpx5pQAexk+nlHjW2NPdPv0tVxCvQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683625;
+	h=DMARC-Filter:DKIM-Signature:X-Mailgun-Sid:Received:
+	 X-Mailgun-Sending-Ip:Sender:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rHQ4uU0oOdcpfi1wd0TIcKaaJCIlGbQnco+r7kSVrE0=;
+	b=Vg/vllsVzfWX0F6Vq9oNTlf/wQemj6vHar0UrBnYVdM3vLeWY2T91R2gsIO5fHdElXZV
+	 CDG1Wsm1mjEpksxJwvtrntrRlIhRX00H/An2wPWlUCrmyqN8lSEsqektNmVh/Rj8weUUc
+	 YEGb1iwChVHour3XcdxRb/k0Naqw9Qwn5zQWFHRnRTVpfblIAHUnt1AEi2V+heT8vu+Ez
+	 zhY9yXkkMgjfJVzSG+ZaDKutjjaON9vfHH7cHDtWkp+zCJ6hCVcMs/RAlnoojHYpsSD8t
+	 HK8bjsZ7CS+lp6yChUWqhjNAKCyIXxoOLOKt13P17F1MInvpFhrg6od2ev88DQ5du6w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=equiv.tech;
+	spf=pass smtp.mailfrom=equiv.tech;
+	dkim=pass header.d=equiv.tech header.i=@equiv.tech header.a=rsa-sha256 header.s=pdk2 header.b=YzR+FOZ3;
+	arc=none smtp.remote-ip=204.220.183.29
+Received: from k29.k3ae2098.use4.send.mailgun.net (k29.k3ae2098.use4.send.mailgun.net [204.220.183.29])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D2C606A31F
-	for <platform-driver-x86@vger.kernel.org>; Thu, 31 Dec 2026 01:58:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07D2C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B45DA606A683
+	for <platform-driver-x86@vger.kernel.org>; Thu, 31 Dec 2026 02:20:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B45DA606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=equiv.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=equiv.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b1eRR3a9
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c598f0c533fso1074348966b.0
-        for <platform-driver-x86@vger.kernel.org>; Wed, 30 Dec 2026 17:58:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798682311; cv=none;
-        d=google.com; s=arc-20260327;
-        b=J0bRKI+LymhA9dI72dKNCtkNU1CUUmFDpX3rpytWv3u9Dc3Mj81jU/VTV/+2pwujTU
-         YoYvykuFDlSq4EJJyNVJG1Blp4sgWkAiQwm+RZJxYwexRAUuk90UCzxNCBcep6MfLPqD
-         nxR08KL4Gc84QWb0ZNwVswB+BgA1Nl7biuRN4Yh9o3lfXAQ+BEL+ZCEJcQDTDEWi842D
-         NKn4Sd3vAGVpcRTVr+PZUdFEoF5Y7VBeE0xh/aEVOuXeCWpQLSBo3hNGJVJ2WIEwdVUT
-         /Cd4Nf6LNHsweddoxDfLelJMWMwvLL34bIo/M0G5vg8WoFGz+TclqvHPcAHKI2mbFazv
-         Vuxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=fN1iap6xjs1XAEpivPEpJpo3z/nG6SZibokSAVBHotk=;
-        fh=izDqarv/3/A1Pxw/f3PMyoZyruVcBbYWxCidMHVRLzo=;
-        b=AZAq+bVVIv1AckjN0cPu2ogHaMhwa0HOKZp3L9FXCLFhjfquYEo1PqHCFQb4jQHYcT
-         fQbpGZcWmqhO3xwoTFDuli61pxJEyvFYnPYHVzraNz+fjGElJdwv6z/aorvYVdNgjxdx
-         WZsbZCzJWpWQdfGG5kKno8Or4WcgqC39gWm8bAbHN4qpeK41KaH6yKNLBg+CjuVzufcP
-         osTgu3J92HX8j7H8PAKXzCOZ9XyTUqdbl9jRzIKE6+WKIeNs8zOtONl6+6HIMdJ4pHyt
-         OpG3ubMNygrMXJOIR6qnT34KfDBFn6zaoptzyz1ZRFNDMVt8BSJfruhIqOE/7iiFvTdZ
-         0yTA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798682311; x=1799287111; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fN1iap6xjs1XAEpivPEpJpo3z/nG6SZibokSAVBHotk=;
-        b=b1eRR3a90QXJi8+BY/5sXXkpk7+nWn+VNUl9IYDYCuIukp6Lumjo6io3GCnrflb1Qt
-         fws07oJ1TqWfymYNdpMgI9tgUYnK6LUHud9zeZxbKgXab5xaEpS5y4Jkb1f/1yK99xJn
-         mKUZ6f2omOrX/1pJ7y5a8H8LF2ctDkeqUsKwcEMG3+oVo+DYk68rmYn0nkDW6AlCe99y
-         JLZXWyQygKlDlOmfYhFEPNObzZ9LO4kqTSUD5U5gM1KSvEB9yiJoCU3jkJzTJMf3kcmN
-         BnsFVHlJloReATFllh2SXvkO+c67BuBukJwoHr7sr109ivQPE1iMVmLAUuP06V40uwNo
-         qTcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798682311; x=1799287111;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fN1iap6xjs1XAEpivPEpJpo3z/nG6SZibokSAVBHotk=;
-        b=Lg49p8nJJlNj+Fv5MlJLqw6GEdeQjbGccVSsvHFnq2iMxddU+kVOK90+44M5ojj2L7
-         khQJEEhplxS+dkTDTMWbTaz81Qb2xz10yOBZEdgrXAiwd62G3NAEEuICGSWPteme+EHm
-         HCQKu1G+xb+VxEiMjYrx4V4wPvftZclCbkvJKPynMMJ8c+XTRBw1O/8IkHXODsLc19lC
-         m+W9kRPeFxYj8yyc/saXa8wrcZ+qK/Gz6PvjzgYw2ci1xLrgjGBM3xVDhbpx/jXImuJa
-         8EAs+E8Fk9FYhOT1zfjDSm5QG54X53OehF++UFuwwyBe2yxjAxsihP4VUuTQOerLjVlz
-         sOwA==
-X-Forwarded-Encrypted: i=1; AL+hErFCMM41+JuYC8yVke0cYPJHA1o5F71J2IEHIkpNAP/GxzpzIMU4Acy2BPtXg3WMeBzm+KI/vsiukz1ORahJhtmDNw8N@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFlBV6Zgo+oNcX05chssfKSe/H2aBsJtPCN+/Z8jxeBRvWdpxm
-	+FHvTOk9mnK9vJybXaqWYMj8nYdxWv9c/zkkZ+0lkNV2V2G0sBCd3/obL3I/XH5IouYclylixQg
-	wZ/FRNmU33NcdfQioSmMiA53cnw126w==
-X-Gm-Gg: AZFdTZf0H5GazrbwXmUJU9/dLWMI1vor38R0bntC6bS5sJs6ftUm73GgHg5e9IxalDd
-	axbLZlU1CZI/IvzlazGFAUnGSV/vOZDfXoxBZ7NgyNy6SR4Aot+6Kz+jIH56XbaUwC9vM8pgwOA
-	BDgxtGbqatMOJu4kpbF51ZT63TPRzNwYiAvpQwtw28lyYvpfUd3C2Nz8a21ozBH1pJ/c+jsu7ia
-	a5EkaNcccdN8MQd07zx2vkwund4+xBvkB3AZpQgDr/OTtRNEC6dBrgMu4oFfyJeSN6PNjxxscRx
-	Ps48QqNvMfcQnO6BZn6CBh4dkaCDiSXndFxtUsRMGUEKopSDCCU9AX9fDKkHEJOa3rxSBiJ0oIS
-	EIMgjwpXD0C1VVWpfF5+7JGskdmedWBXyhdv989ACto1TFSnPV3469D4tk/bhVGNi8L6RYD1BAh
-	3Jg+MGZ6+b+7wn4nUKl2vdK9MnCv3nMbJlcaRGOYslh8G38MnkW5w0vZEO1rk3e8XQjAM18wz7g
-	/wLlIJSaIZgqsbLAbFIBgOGOync4k9prwHP5qw9L37l50OqXnZsLzQR8Rfv/Q==
-X-Received: by 2002:a17:907:72d0:b0:c59:9ce4:d701 with SMTP id
- a640c23a62f3a-c59ea961098mr1347062366b.49.1798682311230; Wed, 30 Dec 2026
- 17:58:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=equiv.tech header.i=@equiv.tech header.a=rsa-sha256 header.s=pdk2 header.b=YzR+FOZ3
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=equiv.tech; q=dns/txt; s=pdk2; t=1798683622; x=1798690822;
+ h=In-Reply-To: Content-Type: MIME-Version: References: Message-ID: Subject: Subject: Cc: To: To: From: From: Date: Sender: Sender;
+ bh=rHQ4uU0oOdcpfi1wd0TIcKaaJCIlGbQnco+r7kSVrE0=;
+ b=YzR+FOZ3SPlPKhb1wHPNKGZkmrLz/EceTW4lTMMskZlqWurZrQaZNpPfOqZzJOvGJEvnuN+G08LMVKPrUt2JWRHe1dnwlbgudqhmaD6YTHTCLKtQKYiQiESyuizn+A+8IA5ZDinBcvQpPcBg/oEDJxiJq3Fl/2e+/7sYVOOgFn/vaHfhwDOvQCagd2WlZQBQsfYNvcfCoV98TAaJV0pn/wOCxJaqsaxlUiNVVwc/HMOHghxvVRmBWUvZv9OzQFjdnmmif4QkBePtnzTJWTKNsyUeMAl4btVyqF8a6aTs/xWejz9jMwmqUpvneyUsaQo+YfHhRQM0YhEzPgciLF/FWw==
+X-Mailgun-Sid: WyI0MzAwNyIsInBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnIiwiOTNkNWFiIl0=
+Received: from mail.equiv.tech (equiv.tech [142.93.28.83]) by
+ 1793bcf55fa195ecc70240e9bbe93710249821c370aa8fce52f5aa6cc3a8a518 with SMTP id
+ 6b35bbe6b35a0cbdcf59a8f6 (version=TLS1.2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256); Thu, 31 Dec 2026 02:20:22 GMT
+X-Mailgun-Sending-Ip: 204.220.183.29
+Sender: james@equiv.tech
+Date: Wed, 30 Dec 2026 18:20:21 -0800
+From: James Seo <james@equiv.tech>
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: sebastian.englbrecht@kabelmail.de, linux@roeck-us.net,
+	linux-hwmon@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+	ilpo.jarvinen@linux.intel.com, hansg@kernel.org
+Subject: Re: [RFC PATCH v3 1/2] platform/x86: hp-wmi: Rework event handling
+Message-ID: <azW75b80NmF5eZld@equiv.tech>
+References: <20261229150337.21311-1-W_Armin@gmx.de>
+ <20261229150337.21311-2-W_Armin@gmx.de>
+ <azWGWAJezZNYMaJG@equiv.tech>
+ <eaefcdfb-71b8-426f-b965-08bf3ff531d3@gmx.de>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -106,91 +64,83 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-asus-wmi-vivo-fullspeed-v1-1-e637b66da9ee@gmail.com>
- <7e8b178e-64c7-47ff-b91e-2446bf5b96f9@ghoul.dev> <CAPb8o-Dcx2H8MYaUCytom6d4VCDMbmkX1YXaGKnfFD6zK4AjBQ@mail.gmail.com>
- <20261218154822.1756868-1-lsobala1@gmail.com> <470e6fbf-9488-4c4a-871e-0fbfac0ddbde@ghoul.dev>
- <20261219201532.2864245-1-lsobala1@gmail.com>
-In-Reply-To: <20261219201532.2864245-1-lsobala1@gmail.com>
-From: "hejtmanek.jaroslav" <hejtmanek.jaroslav@gmail.com>
-Date: Thu, 31 Dec 2026 01:58:19 +0000
-X-Gm-Features: Aa3M54rwHY8uZFXfrlilVGNl12tITqG3oZcYaagprIPUlHMiTOMeVKBWUS1VzIY
-Message-ID: <CAPb8o-AuA4+O2tNOp7nbAVvrja_2QeO5wi_c5NQ23DDdpNTfLA@mail.gmail.com>
-Subject: Re: [PATCH] platform/x86: asus-wmi: support Vivobook full-speed fan
- via pwm1_enable
-To: =?UTF-8?Q?=C5=81ukasz_Sobala?= <lsobala1@gmail.com>
-Cc: Ahmed Yaseen <yaseen@ghoul.dev>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-	Mario Limonciello <superm1@kernel.org>, Corentin Chary <corentin.chary@gmail.com>, 
-	"Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
-	Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	=?UTF-8?B?RnLDqWTDqXJpYyBBaW1l?= <frederic.aime@gmail.com>, 
-	David Dietrich <d.dietrich@vortex2d.net>, platform-driver-x86@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <eaefcdfb-71b8-426f-b965-08bf3ff531d3@gmx.de>
 
-I badly described some stuff in the v2 submission. Please also note:
-I've since tested a normal graphical boot on my M1807HA with v2
-backported to Arch's packaged 7.3.11-arch1-2 kernel. SDDM started
-automatically and I logged into Plasma Wayland without a freeze.
+On Thu, Dec 31, 2026 at 12:03:54AM +0100, Armin Wolf wrote:
+>> Out of curiosity, is this the only known instance of two WMI drivers trying to
+>> bind to the same GUID so far?
+> 
+> AFAIK yes, but there exists a _possible_ conflict between uniwill-laptop and
+> eeepc-wmi because both use the same WMI event GUID. However this case is
+> special and both drivers target different machines (Uniwill-based vs ASUS),
+> so the issue does not exist in the real world.
 
-The freeze I mentioned occurred while testing an earlier draft on a
-locally built upstream kernel (7.4.0-asus-v2-g0c5a63b74cc4, based on
-f69035c81d74). I suspect a regression in the newer tree, but the
-kernel configuration and driver revision also differed, so this
-comparison doesn't isolate the cause.
+OK. In the past I had considered adding support for multiple legacy WMI event
+handlers to the WMI core, but it seemed inelegant to add new legacy-only
+functionality for just this one driver. Adding hp-wmi-event makes sense for now.
 
-Cheers, Jerry.
+>>> diff --git a/drivers/hwmon/hp-wmi-sensors.c b/drivers/hwmon/hp-wmi-sensors.c
+>>> index 54550b2ae9c6..3a97b054994f 100644
+>>> --- a/drivers/hwmon/hp-wmi-sensors.c
+>>> +++ b/drivers/hwmon/hp-wmi-sensors.c
+>>> 
+>>>   	err = populate_event_from_wobj(dev, &event, wobj);
+>>> -	if (err) {
+>>> -		dev_warn(dev, "Bad event data (ACPI type %d)\n", wobj->type);
+>>> +	if (err)
+>>>   		goto out_free;
+>>> -	}
+>> 
+>> I'd like to keep this warning in case there are any really weird machines out
+>> there. Maybe change the format specifier from %d to %u since acpi_object_type
+>> is a u32 (my bad).
+> 
+> This would print a warning message each time a hp-wmi event is received on
+> machines there the WMI event GUID issues such events. I advise strongly
+> against this.
 
-On Sat, 19 Dec 2026 at 20:15, =C5=81ukasz Sobala <lsobala1@gmail.com> wrote=
-:
->
-> Hi Yaseen,
->
-> On Sat, 19 Dec 2026 11:36:06 +0000, Ahmed Yaseen wrote:
-> > I agree with the max-power approach in this case, and it would cover
-> > both your devices, assuming UX5406SA also ties power profile to fan
-> > curve settings the same way. Correct me if I'm wrong on that.
->
-> It does. I set mode 3 on the UX5406SA through the asus-nb-wmi
-> debugfs interface:
->
->   # cd /sys/kernel/debug/asus-nb-wmi
->   # echo 0x00110019 > dev_id; echo 3 > ctrl_param; cat devs
->   DEVS(0x110019, 0x3) =3D 0x1
->
-> and checked:
->
-> - The EC switched to its full-speed fan profile.
-> - The CPU power limits (MMIO RAPL) changed to PL1 33 W / PL2 37 W.
->   In balanced they are 22/37 W.
->
-> One difference from Jaroslav's description: on this Intel machine the
-> firmware does not set the power limits itself. Mode 3 selects an entry
-> in the BIOS's Intel DTT policy, and on Linux thermald applies it.
-> Without thermald, only the fans would change.
->
-> Also, "full speed" isn't a fixed fan speed. At 43 C the fans
-> stayed off in mode 3. It is a fan curve with higher RPM targets (9000
-> and 9500 RPM at the top, against 8000 and 8500 RPM in Performance),
-> which the EC regulates to.
->
-> One more detail from the ASUS service that may matter for max-power.
-> In my last mail I listed some DSTS(0x00110019) bits as not traced yet.
-> Bit 24 is relevant: on models that set it, the service
-> refuses Performance and Full speed on battery, or at or below a charge
-> threshold (40 % by default), and switches back to Standard when that
-> happens. That fits the max-power wording about AC power, so on such
-> models a driver could offer max-power only on AC. None of the six
-> models mentioned so far sets bit 24, and the UX5406SA allows
-> Full speed on battery. The other bits are for the Windows UI: the
-> name of mode 0, the default mode, the Fn+F hint, and separate fan
-> modes on AC and battery.
->
-> I can also read the EC state live on this machine (active fan
-> profile, fan RPM and duty, CPU power limits), so I can check what a
-> v2 does beyond sysfs.
->
-> As before, an AI coding assistant (Claude Code, Claude Opus 5.5) helped
-> me with the reverse engineering and with drafting this reply.
->
-> Thanks,
-> =C5=81ukasz
+From what I remember when parsing through the Linux Hardware Database, I didn't
+think this was likely in the real world. Non-business-class machines on which
+hpqBEvnt is 95F24279-4D7B-4334-9387-ACCDC67EF61C don't have
+HPBIOS_BIOSNumericSensor at 8F1F6435-9F42-42C8-BADC-0E9424F20C9A, so
+hp-wmi-sensors would never have loaded on them in the first place.
+
+The possible corner case I had in mind was if a machine had WMI object fields in
+HPBIOS_BIOSEvent in a different order, as is already the case with fields in
+HPBIOS_BIOSNumericSensor. And unlike consumer machines that use hpqBEvnt for
+lots of things, HPBIOS_BIOSEvent is probably more rare (on my test machines I
+trigger it manually by physically disconnecting the CPU fan).
+
+> IMHO has the maintainer of the WMI driver core i say that submitting the WMI
+> event data for the hp-wmi-sensors driver inside a ACPI_BUFFER will very
+> likely not happen on any machine, because the manual marshaling of WMI
+> strings inside the ACPI firmware would be prohibitively complex.
+
+Yes. So one possibility might be to print the warning only if wobj->type is
+not ACPI_TYPE_BUFFER.
+
+>>> -	err = wmi_install_notify_handler(HP_WMI_EVENT_GUID,
+>>> -					 hp_wmi_notify, state);
+>>> -	if (err) {
+>>> -		dev_info(dev, "Failed to subscribe to WMI event\n");
+>>> +	if (!hp_wmi_event_device_exists())
+>>>   		return false;
+>>> -	}
+>> 
+>> Same with this info message, to detect if HPBIOS_BIOSEvent should exist but
+>> comes from a different GUID than 95F24279-4D7B-4334-9387-ACCDC67EF61C on a
+>> particular machine.
+> 
+> OK
+> 
+> In fact a user of such a machine has already surfaced on the mailing list. I
+> would like to leave it up to you to add support for this event,
+> because i have no hardware to test the driver in any way.
+
+No problem, I can do that once hp-wmi-event is added.
+
+Just some thoughts on that: it makes sense to me to handle the second GUID
+(2B814318-4BE8-4707-9D84-A190A859B5D0) there, and probably also move validation
+of hpqBEvnt/HPBIOS_BIOSEvent there from hp-wmi/hp-wmi-sensors.
