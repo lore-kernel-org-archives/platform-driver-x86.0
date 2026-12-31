@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=204.220.183.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.255.244.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683625;
-	b=vllUj+rhOVGFx/f+n5kgAybpZGdwSebMO19iwdXmV+l2p3Arw5KrQcuhOZBC3Lr5sdrt
-	 w3OV5Qn+Ckdo44E6Ns8buoRb2Gl464UL7Exrvs1w2eht3Y7bPKpclcTJO8qZuLRMp1lNh
-	 CVDQLFIDUSPwgxLGikp2n/SqN5AVb4F+M53ddbwrzD55NrZRpmq46SDAr9m3icwZD07Is
-	 ttJcq+lnIrwuqS+Qv2ZFKyDHtZ+NOn2pWCxKMVvOfI7GkvbBQ4HVA+e7oOkHX6XkOGeam
-	 u7BvO6TmGArhmIIRMAerw039RV8ea0dFdPAvoHCpx5pQAexk+nlHjW2NPdPv0tVxCvQ==
+	t=1798713180;
+	b=iFaA0dWZq5OgRhiTiwogAPWjPMz+rmSruSw4TptxAaxBgCjuB64ry5GoeId4k/0MY3aU
+	 AWxBYQiJzS0W6vGB0SEvJMFdocJ2DXpRx7nzmjNcqvdvJJoBMInrpNuaPM8fd+zC9C51l
+	 k6KJab4ozS0dc7bo40ziYUJs+BePd7HAguijuVIonSfrEIlvzI9YzXuX1HbTha8oaCpU1
+	 DU2NkRkhq8uRrJSgYCwsDMkM974QK6EcOYtVye7sLATl+/HVUzpiDpcKuJ9UH1YURgoH0
+	 sc7HB4FbsfLKWY5PE/aI7O4u6cdqL/06fqCWge9oRHAxEf25IA9pF2mZ/P8dTpgKYww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683625;
-	h=DMARC-Filter:DKIM-Signature:X-Mailgun-Sid:Received:
-	 X-Mailgun-Sending-Ip:Sender:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rHQ4uU0oOdcpfi1wd0TIcKaaJCIlGbQnco+r7kSVrE0=;
-	b=Vg/vllsVzfWX0F6Vq9oNTlf/wQemj6vHar0UrBnYVdM3vLeWY2T91R2gsIO5fHdElXZV
-	 CDG1Wsm1mjEpksxJwvtrntrRlIhRX00H/An2wPWlUCrmyqN8lSEsqektNmVh/Rj8weUUc
-	 YEGb1iwChVHour3XcdxRb/k0Naqw9Qwn5zQWFHRnRTVpfblIAHUnt1AEi2V+heT8vu+Ez
-	 zhY9yXkkMgjfJVzSG+ZaDKutjjaON9vfHH7cHDtWkp+zCJ6hCVcMs/RAlnoojHYpsSD8t
-	 HK8bjsZ7CS+lp6yChUWqhjNAKCyIXxoOLOKt13P17F1MInvpFhrg6od2ev88DQ5du6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798713180;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Greylist:X-Virus-Scanned:X-Virus-Status;
+	bh=PIq1/OAdxAXzX1vMpsB8qMRn2WoccBM6eE1ATv/Cn4k=;
+	b=nut6pmbyE7SdZEpT9CcjS0xDgPHaaIr30VgFt/gHntHclRW+0sV0RLl4KcoVpM2Y6DiH
+	 rs4zxEVl2EHupNQ0NrL2rDts3YTwJ2hvGoswnHHGf9Cy08nHEBgV+wxsIbUC/2MqbJix4
+	 ip8/U1824sT/+ezUeUDGxf8i/yefQfZ5rFvidMbyOLihSsRXjkG+7h5O3egQ80KWdnJD3
+	 1FVVRdpvTwz4Toyoen55mnfJwWmqMTHMG5FznXHG1eYokpA5CHjxWHtvxdJi+Zm9bxzpJ
+	 qo69spTwS5PTFaX0KpfDRgHtIw2ZmhoHTq4oTG/BD7/kclvbQmYkuFU8nz/L2MPkNZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=equiv.tech;
-	spf=pass smtp.mailfrom=equiv.tech;
-	dkim=pass header.d=equiv.tech header.i=@equiv.tech header.a=rsa-sha256 header.s=pdk2 header.b=YzR+FOZ3;
-	arc=none smtp.remote-ip=204.220.183.29
-Received: from k29.k3ae2098.use4.send.mailgun.net (k29.k3ae2098.use4.send.mailgun.net [204.220.183.29])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES128-GCM-SHA256 (128/128 bits))
+	dmarc=pass header.from=gzt.si;
+	spf=pass smtp.mailfrom=gzt.si;
+	dkim=pass header.d=gzt.si header.i=@gzt.si header.a=rsa-sha256 header.s=default header.b=fYS78162;
+	arc=none smtp.remote-ip=84.255.244.189
+Received: from mail.gzt.si (mail.gzt.si [84.255.244.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B45DA606A683
-	for <platform-driver-x86@vger.kernel.org>; Thu, 31 Dec 2026 02:20:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B45DA606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=equiv.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=equiv.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EDA8606A31F
+	for <platform-driver-x86@vger.kernel.org>; Thu, 31 Dec 2026 10:32:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EDA8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gzt.si
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gzt.si
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=equiv.tech header.i=@equiv.tech header.a=rsa-sha256 header.s=pdk2 header.b=YzR+FOZ3
-DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=equiv.tech; q=dns/txt; s=pdk2; t=1798683622; x=1798690822;
- h=In-Reply-To: Content-Type: MIME-Version: References: Message-ID: Subject: Subject: Cc: To: To: From: From: Date: Sender: Sender;
- bh=rHQ4uU0oOdcpfi1wd0TIcKaaJCIlGbQnco+r7kSVrE0=;
- b=YzR+FOZ3SPlPKhb1wHPNKGZkmrLz/EceTW4lTMMskZlqWurZrQaZNpPfOqZzJOvGJEvnuN+G08LMVKPrUt2JWRHe1dnwlbgudqhmaD6YTHTCLKtQKYiQiESyuizn+A+8IA5ZDinBcvQpPcBg/oEDJxiJq3Fl/2e+/7sYVOOgFn/vaHfhwDOvQCagd2WlZQBQsfYNvcfCoV98TAaJV0pn/wOCxJaqsaxlUiNVVwc/HMOHghxvVRmBWUvZv9OzQFjdnmmif4QkBePtnzTJWTKNsyUeMAl4btVyqF8a6aTs/xWejz9jMwmqUpvneyUsaQo+YfHhRQM0YhEzPgciLF/FWw==
-X-Mailgun-Sid: WyI0MzAwNyIsInBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnIiwiOTNkNWFiIl0=
-Received: from mail.equiv.tech (equiv.tech [142.93.28.83]) by
- 1793bcf55fa195ecc70240e9bbe93710249821c370aa8fce52f5aa6cc3a8a518 with SMTP id
- 6b35bbe6b35a0cbdcf59a8f6 (version=TLS1.2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256); Thu, 31 Dec 2026 02:20:22 GMT
-X-Mailgun-Sending-Ip: 204.220.183.29
-Sender: james@equiv.tech
-Date: Wed, 30 Dec 2026 18:20:21 -0800
-From: James Seo <james@equiv.tech>
-To: Armin Wolf <W_Armin@gmx.de>
-Cc: sebastian.englbrecht@kabelmail.de, linux@roeck-us.net,
-	linux-hwmon@vger.kernel.org, platform-driver-x86@vger.kernel.org,
-	ilpo.jarvinen@linux.intel.com, hansg@kernel.org
-Subject: Re: [RFC PATCH v3 1/2] platform/x86: hp-wmi: Rework event handling
-Message-ID: <azW75b80NmF5eZld@equiv.tech>
-References: <20261229150337.21311-1-W_Armin@gmx.de>
- <20261229150337.21311-2-W_Armin@gmx.de>
- <azWGWAJezZNYMaJG@equiv.tech>
- <eaefcdfb-71b8-426f-b965-08bf3ff531d3@gmx.de>
+	dkim=pass (1024-bit key) header.d=gzt.si header.i=@gzt.si header.a=rsa-sha256 header.s=default header.b=fYS78162
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gzt.si; s=default;
+	t=1798713170; bh=MsJOLu2GlgowtFV59q4uU4R/IUqvXTfefCUmFDWQhYc=;
+	h=From:To:Cc:Subject:Date:From;
+	b=fYS78162UIkfI8kOEO6Ty7uVbqwJ6E/q3MHJmYQfPRNz4ksLXkC6GjmNFQdErTYMi
+	 F8jymJu8aBWYnhLUuRlS7jyGkZwoXZrC6W9nk9f2IAEp2YonB8FNgtOS9cO7DTn04r
+	 BxAqYVJO7x8GT4Ziruz9l7RvhsXfF3pyohfG38p0=
+Received: from MagicQ.lan (rtr.gzt.si [10.10.0.1])
+	by mail.gzt.si (Postfix) with ESMTPSA id 241392C537D;
+	Thu, 31 Dec 2026 11:32:50 +0100 (CET)
+From: =?UTF-8?q?Ga=C5=A1per=20Doljak?= <gasper@gzt.si>
+To: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org,
+	regressions@lists.linux.dev,
+	=?UTF-8?q?Ga=C5=A1per=20Doljak?= <gasper@gzt.si>
+Subject: [RFC PATCH] platform/x86: hp-wmi: Restore tablet state on HP TouchSmart tm2
+Date: Thu, 31 Dec 2026 11:32:43 +0100
+Message-ID: <20261231103243.7968-1-gasper@gzt.si>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -64,83 +61,84 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <eaefcdfb-71b8-426f-b965-08bf3ff531d3@gmx.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Greylist: Sender succeeded SMTP AUTH, not delayed by milter-greylist-4.6.4 (mail.gzt.si [0.0.0.0]); Thu, 31 Dec 2026 11:32:50 +0100 (CET)
+X-Virus-Scanned: clamav-milter 1.4.6 at Postar
+X-Virus-Status: Clean
 
-On Thu, Dec 31, 2026 at 12:03:54AM +0100, Armin Wolf wrote:
->> Out of curiosity, is this the only known instance of two WMI drivers trying to
->> bind to the same GUID so far?
-> 
-> AFAIK yes, but there exists a _possible_ conflict between uniwill-laptop and
-> eeepc-wmi because both use the same WMI event GUID. However this case is
-> special and both drivers target different machines (Uniwill-based vs ASUS),
-> so the issue does not exist in the real world.
+The HP TouchSmart tm2 Notebook PC with board 1486 reports SMBIOS
+chassis type 10 (Notebook), despite being a convertible.
 
-OK. In the past I had considered adding support for multiple legacy WMI event
-handlers to the WMI core, but it seemed inelegant to add new legacy-only
-functionality for just this one driver. Adding hp-wmi-event makes sense for now.
+The current hp_wmi_get_tablet_mode() implementation rejects this
+chassis type with -ENODEV. Consequently, userspace can no longer
+read the tablet state from the hp-wmi sysfs attribute to determine
+screen orientation.
 
->>> diff --git a/drivers/hwmon/hp-wmi-sensors.c b/drivers/hwmon/hp-wmi-sensors.c
->>> index 54550b2ae9c6..3a97b054994f 100644
->>> --- a/drivers/hwmon/hp-wmi-sensors.c
->>> +++ b/drivers/hwmon/hp-wmi-sensors.c
->>> 
->>>   	err = populate_event_from_wobj(dev, &event, wobj);
->>> -	if (err) {
->>> -		dev_warn(dev, "Bad event data (ACPI type %d)\n", wobj->type);
->>> +	if (err)
->>>   		goto out_free;
->>> -	}
->> 
->> I'd like to keep this warning in case there are any really weird machines out
->> there. Maybe change the format specifier from %d to %u since acpi_object_type
->> is a u32 (my bad).
-> 
-> This would print a warning message each time a hp-wmi event is received on
-> machines there the WMI event GUID issues such events. I advise strongly
-> against this.
+Restore the legacy HPWMI_HARDWARE_QUERY bit 2 lookup for this
+specific machine using a DMI quirk in tablet_show().
 
-From what I remember when parsing through the Linux Hardware Database, I didn't
-think this was likely in the real world. Non-business-class machines on which
-hpqBEvnt is 95F24279-4D7B-4334-9387-ACCDC67EF61C don't have
-HPBIOS_BIOSNumericSensor at 8F1F6435-9F42-42C8-BADC-0E9424F20C9A, so
-hp-wmi-sensors would never have loaded on them in the first place.
+Restrict the fallback to the sysfs attribute to avoid changing
+SW_TABLET_MODE input event reporting or behavior on other models.
 
-The possible corner case I had in mind was if a machine had WMI object fields in
-HPBIOS_BIOSEvent in a different order, as is already the case with fields in
-HPBIOS_BIOSNumericSensor. And unlike consumer machines that use hpqBEvnt for
-lots of things, HPBIOS_BIOSEvent is probably more rare (on my test machines I
-trigger it manually by physically disconnecting the CPU fan).
+Tested on HP TouchSmart tm2, board 1486, BIOS F.25:
+- Ubuntu 5.15.0-217-generic: works without patch.
+- Ubuntu 6.8.0-163-generic: fails without patch, works with patch.
+- Ubuntu 7.0.0-56-generic: fails without patch, works with patch.
 
-> IMHO has the maintainer of the WMI driver core i say that submitting the WMI
-> event data for the hp-wmi-sensors driver inside a ACPI_BUFFER will very
-> likely not happen on any machine, because the manual marshaling of WMI
-> strings inside the ACPI firmware would be prohibitively complex.
+The patch applies cleanly to the platform-drivers-x86 for-next
+tree at 47c288728, but has not been built or runtime-tested
+against that tree.
 
-Yes. So one possibility might be to print the warning only if wobj->type is
-not ACPI_TYPE_BUFFER.
+ChatGPT was used to investigate the regression, compare driver
+implementations, propose the DMI quirk and draft this changelog.
+Testing was performed by the submitter on physical hardware.
 
->>> -	err = wmi_install_notify_handler(HP_WMI_EVENT_GUID,
->>> -					 hp_wmi_notify, state);
->>> -	if (err) {
->>> -		dev_info(dev, "Failed to subscribe to WMI event\n");
->>> +	if (!hp_wmi_event_device_exists())
->>>   		return false;
->>> -	}
->> 
->> Same with this info message, to detect if HPBIOS_BIOSEvent should exist but
->> comes from a different GUID than 95F24279-4D7B-4334-9387-ACCDC67EF61C on a
->> particular machine.
-> 
-> OK
-> 
-> In fact a user of such a machine has already surfaced on the mailing list. I
-> would like to leave it up to you to add support for this event,
-> because i have no hardware to test the driver in any way.
+Fixes: 520ee4ea1cc6 ("platform/x86: hp-wmi: Fix SW_TABLET_MODE detection method")
+Signed-off-by: Gašper Doljak <gasper@gzt.si>
+---
+ drivers/platform/x86/hp/hp-wmi.c | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-No problem, I can do that once hp-wmi-event is added.
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index 2c242b121..c8b54ed01 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -1463,10 +1463,33 @@ static ssize_t dock_show(struct device *dev, struct device_attribute *attr,
+ 	return sysfs_emit(buf, "%d\n", value);
+ }
+ 
++/*
++ * Older HP TouchSmart convertibles use the legacy hardware
++ * query and predate the convertible SMBIOS chassis type.
++ */
++static const struct dmi_system_id hp_wmi_legacy_tablet_quirks[] = {
++	{
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Hewlett-Packard"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "HP TouchSmart tm2 Notebook PC"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "1486"),
++		},
++	},
++	{ }
++};
++
+ static ssize_t tablet_show(struct device *dev, struct device_attribute *attr,
+ 			   char *buf)
+ {
+-	int value = hp_wmi_get_tablet_mode();
++	int value;
++
++	if (dmi_check_system(hp_wmi_legacy_tablet_quirks)) {
++		value = hp_wmi_read_int(HPWMI_HARDWARE_QUERY);
++		if (value >= 0)
++			value = !!(value & BIT(2));
++	} else {
++		value = hp_wmi_get_tablet_mode();
++	}
+ 
+ 	if (value < 0)
+ 		return value;
+-- 
+2.43.0
 
-Just some thoughts on that: it makes sense to me to handle the second GUID
-(2B814318-4BE8-4707-9D84-A190A859B5D0) there, and probably also move validation
-of hpqBEvnt/HPBIOS_BIOSEvent there from hp-wmi/hp-wmi-sensors.
