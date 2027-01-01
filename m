@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798806157;
-	b=DHFTslh2rnNvFGCjSN/Kr8a8I/KBpuVXdv0Rk3tLT/C6IQX4wmjC8BQoYW3FGUIJJSVT
-	 n9ucFfxfQyC6sardWiXQCxOX3Lt//4npkJ1lnPxnSiuTUcOxihIEXO7BN75lHmNJ/d3WY
-	 GVGY72W5A/Og/+1RMaTiJF1qpiiamDSn01Nj00/wp7woHF+YAkIK8P5vp0Ms4MhDGvAJ8
-	 5AGambiLrDc4j//Maejy6mApAHdgMl+uEcGtDuZ6sTv4Q7XfkD2kofLFFaL0nT1kGiUfX
-	 g0n1MD1UmgOT6qcT+z+2HGG7wMD0L7yfgDt5MiqodNMJ6xAC6ryObmzWnaEaa5egNNg==
+	t=1798806488;
+	b=raCFW6F/f4ZQfECL6OKbtEKXTa8qUTkKIQ5FuwXg1l0LH6O4XHQ87KjjrTbaFG0F/p6z
+	 m4JVrTYo5WoNMRyQhsTJ/9Ez/XGn59S3eOT/lclQonetrgm6njTdyQjlqmpZfWunnhylW
+	 ST8qG7/cU9tIKPR2uxX/1CEKHkv8hP3q/Jimm3W7fv6KqWOidSfmaUMUyQCM9hzDC3hTG
+	 ypauyNDysmP3TtTct324PGe//eCxNk8z/ShUQIB7TMEDpxWloS6ZVyb8qeLVrc8kAxq6C
+	 rsXAgKa9SS2rWGj6SxxgjzqbjwvMvUQrWEck72cI7EDv0VKG0qYXsUjQy/lzvyT7klw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798806157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798806488;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=ncNAdPMms0svt5mg2s3ETxEZmP1iJafcbQXh685eOys=;
-	b=FuX6s336WrKPUmxrPBFChbpgFBJR0D5sPhKEoYspA42tr2ocoh6f5cepP+t4zIUIXWaP
-	 nhliyNpN6ZiV5ybpoltgeApqImddBSSS2bwCkEhnxH4Io6w4dJN3pfWXktQz/9O8gQWMV
-	 r+EXh8tNFrhbgsAKCg7vSThLc3t86Z+vUYsSTW5M8D7W7/mPZBiP2m1zPk2oCVI9mtFuL
-	 VBxCKVvNgODyQlG+0kVJVnUla0oQw6xvd9WYNbKSItyFbqUXy0jBFCgYrHTblg2yZwg7h
-	 4dc/ZQbOgBBzsrK8MxCJBlKbkHvmYtbBtca4DK8nh1FjH5W2vev+tLf80TEmgI09S/A==
+	bh=Djkfk3Y+/QX0SJ2nUAhDIh+kDurXG1jXEQaUWazPJSs=;
+	b=bXF1URInZYGLqE4wwlmOaRgWaoamxWkGr1qV+KmW6tMc6lkrX93bay8XZlD+AphMDKsS
+	 Vtha7/a144EucAu/Sr8/p9/yEGWLPNC7wdnbx3koDwARaBD9cfitE9ArpB2FjL+bGy3zI
+	 Iuwgt4PWHYa2bly1yTN/ymY3DBIyw10nuUCLjzmB07/sUkD9rxnO9SAQvBKPpXkisp3S8
+	 PhXehXsTkKCOTMdBEWbuRbMrwugwMcqb2zw9Cikc32EqfEhvBk4DSa/IWv/lPuxj7zoYJ
+	 7VrSPptZ8ubXuJfoFHMR0v/kvpT5diI1evicPyqTZOPJXzrW66Hstvi6gsVVtfyCDzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQLdYpC5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTe3ohoz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA779606A31F
-	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 12:22:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C84606A31F;
+	Fri,  1 Jan 2027 12:28:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQLdYpC5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990E61F000C4;
-	Fri,  1 Jan 2027 12:22:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTe3ohoz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5CAB1F000C4;
+	Fri,  1 Jan 2027 12:28:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798806157;
-	bh=ncNAdPMms0svt5mg2s3ETxEZmP1iJafcbQXh685eOys=;
+	s=k20260515; t=1798806488;
+	bh=Djkfk3Y+/QX0SJ2nUAhDIh+kDurXG1jXEQaUWazPJSs=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oQLdYpC5eHpaehzEhow86nJ3r23jOk0wlAQ6uzU+v3XCjMUueAc8Sxakb1kvMixn7
-	 iiL9a9vnibakydoFR33fKhsCGu62V04h1fABgUyEAHRY2wOJGRMhd3kZTJUSvXsjaZ
-	 QafD1k4NKryl+SioQr4IJKm6oz6QDTc9SUZNzGdRzgjqXVdTinHlGpXLTFEiXa2FPT
-	 2vDOk8Es71NqhFgSSDei+tY+BqrZlSeCFtdkO1aGcbsgqb20C5pdBnHOisVwTsC21l
-	 lSVhlbrkIx+LlYi7NIqEtWXj4+MBuPyL3NP0R1QtFdRfYvdsg7XEiBF0yjIb5l0odt
-	 Yd8mz10Yg2FKQ==
-Message-ID: <c376e34f-c3f5-4e04-a13f-5e1ee8e8a9c1@kernel.org>
-Date: Fri, 1 Jan 2027 13:22:33 +0100
+	b=VTe3ohozN/FGn5+jpqlMm7HsebZGo0in00yIr72qu6SmSrWG91Vn5pdguUKtXBpMB
+	 KnqxlXOtXoOxr1dv8GccB5lgBVtv8gypb3uwch5o3uDHXMI/atUbHSDbJoeUsqwV5n
+	 dPpvjk4X7nGqc4lfUTt8Zk1dYCMnIkt8lLDBhTqCB2n3mbYEYEirpPrnOhpduK9SuC
+	 9VNrAJ42E0lzAFFBVetEkJA+h4tUGr072ibn7qlFjc64qseVwbEC9VBXZs6+wDQLei
+	 s4uxVD6R25xhNNMcmwpvpaHZhF3DMErQjNRHoeSVrqzcU2G9Y2X0QnQ1Ymji05RNdM
+	 07bxfGM9SxakQ==
+Message-ID: <fda2be1c-28a2-4de7-afa5-6e6b9679fbda@kernel.org>
+Date: Fri, 1 Jan 2027 13:28:04 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -52,49 +52,67 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Accept unknown mode for type
- 4 multi mode
-To: Ramon Zumstein <ramon.zumstein@gmail.com>, mpearson-lenovo@squebb.ca
-Cc: derekjohn.clark@gmail.com, i@rong.moe, hmh@hmh.eng.br,
- ilpo.jarvinen@linux.intel.com, platform-driver-x86@vger.kernel.org,
- ibm-acpi-devel@lists.sourceforge.net, benjamin.berg@intel.com
-References: <20261231122639.61581-1-ramon.zumstein@gmail.com>
- <30322743-3520-4841-8be6-0591d0f053a7@kernel.org>
- <CAPyb7qXTyfQB=Mi=7xKpMsJAEPbvQs_cWiF8TRXTzyZJXjZw0w@mail.gmail.com>
+Subject: Re: [PATCH v9 3/3] platform/x86: x86-android-tablets: Add Yoga Book
+ haptics
+To: Maurizio Casciano <mauriziocasciano7@gmail.com>,
+ ilpo.jarvinen@linux.intel.com, rafael@kernel.org
+Cc: linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+ lenb@kernel.org, i@rong.moe, dmitry.torokhov@gmail.com, jekhor@gmail.com,
+ andriy.shevchenko@linux.intel.com, bartosz.golaszewski@oss.qualcomm.com,
+ dakr@kernel.org
+References: <20261229231729.1593026-5-mauriziocasciano7@gmail.com>
+ <20261229231729.1593026-8-mauriziocasciano7@gmail.com>
+ <7535d3ca-39c7-45a3-9d86-a91298a0edca@kernel.org>
+ <CAO7O_xgmx1QuC5KOShJL9YdXa_86UfvAz8-T_sjCUB4AO-ON2w@mail.gmail.com>
 From: Hans de Goede <hansg@kernel.org>
 Content-Language: en-US, nl
-In-Reply-To: <CAPyb7qXTyfQB=Mi=7xKpMsJAEPbvQs_cWiF8TRXTzyZJXjZw0w@mail.gmail.com>
+In-Reply-To: <CAO7O_xgmx1QuC5KOShJL9YdXa_86UfvAz8-T_sjCUB4AO-ON2w@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hi,
 
-On 1-Jan-27 14:05, Ramon Zumstein wrote:
-> [Resending as plain text, the list rejected my HTML mail. Sorry for the noise.]
-> 
+On 31-Dec-26 14:55, Maurizio Casciano wrote:
 > Hi Hans,
 > 
-> On Thu, Dec 31, 2026, Hans de Goede wrote:
->> I think it would be better in this case to just not report a
->> SW_TABLET_MODE switch as part of the thinkpad_acpi input-device at all.
+> Thanks. I dropped the DMI change, set .gpiochip_type to
+> X86_GPIOCHIP_CHERRYVIEW and added both motors to the existing X91
+> I2C client array. I tested this with the reviewed supplier fix and
+> your ACPI patch. Both motors and the fuel gauge worked on the X91L
+> after suspend and resume.
 > 
-> Happy new year, and thanks for the quick feedback! That absolutely
-> makes sense. The E14 Gen 2 is a normal clamshell, but it does currently
-> advertise SW_TABLET_MODE.
+> I also saw two failures in KVM with mock providers:
 > 
-> My only concern is that the Yoga 370, a real convertible, was also
-> reported to return 0 after a cold boot:
-> https://www.spinics.net/lists/ibm-acpi-devel/msg04411.html
-> 
-> So for v2 I would skip the switch only if GMMS returns 0 for type 4 and
-> the DMI chassis type is not 31 (Convertible) or 32 (Detachable). The
-> E14 Gen 2 reports 10 (Notebook), so the switch would be skipped there.
-> I tested this on my E14 Gen 2, and the switch is no longer reported.
-> 
-> Does that sound OK, or would you prefer to check only one of the two?
+> - If I2C4 is absent at probe, registering the second motor fails and
+>   the common cleanup removes the gauge on I2C1. With the original
+>   board driver on the same kernel the gauge stays registered.
 
-Only skipping advertising of SW_TABLET_MODE on models where the chassis
-type is not 31 or 32 sounds good to me.
+i2c-clients getting unregistered if a bus is missing happens on all
+x86-android-tabelts supported devices which register i2c-client on
+multiple busses in practice this is not a concern because the busses
+are always there. If for some reason a bus is missing there is
+something seriously broken and there are bigger problems than
+the missing fuel-gauge.
+
+> - If a GPIO provider binds after board setup, both motors initially
+>   work. After unloading x86_android_tablets, the corresponding node
+>   remains registered and the first reload fails with -EEXIST.
+
+We already concluded that the GPIO provider Kconfig option should
+be changes from "tristate" to "bool" so that it is always builtin,
+so the GPIO provider can never register later. So this is also
+not a problem.
+
+> I haven't seen either failure during normal startup on the tablet.
+> Would you prefer to keep the board patch as described.
+
+Yes I would prefer to keep the board patch as described. As for
+investigating the errors. If things work correctly with the GPIO
+provider builtin then everything is ok.
+
+If x86_android_tablets unload + reload does not work with the GPIO
+provider builtin, I wonder if the problem is being caused by patch
+1/3 since last time I checked this on another board it worked fine.
 
 Regards,
 
