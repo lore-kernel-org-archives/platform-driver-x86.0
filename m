@@ -1,104 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798812576;
-	b=JacNYAbWhdPg6j5oglHJR+FSPx+4YJ9pfIITU8aKXCptcPGdP7wi1e54aIKD7YJvtPtc
-	 BaBTqPDDQj/vsPJdHTX6QKrar3aD2KXdeVCp1Clxm0H2WaO+6ZHPu1Yj2rLhRLVnObUkr
-	 ReGxkT3avn5h7HtVoX12/FNTEbUwQ0dNutPN6WEpFpm9nnnhbJb/BDKj5ebcUtGG5DF0G
-	 2yp7G8CGGSPY2nRf4Ynxy0Ncw1u40ZqyBGnJqrR9nXrEI4WNXrgDdMIwqmWgFWk41N+aY
-	 M7nJ9pLOyxkCEjXpX5CKJ+XQeTfbWbhgvkCpmp9IMmDsk+z0dBAmU1/oSc8VeXdEFVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798812576;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:From:In-Reply-To:References:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=JOyAz8OCKhaEW0caeUpOvOKlZMJ1OnadOZKpu4QKjyc=;
-	b=VZgkUKw32Rg1t+3z+AyXHn3dhsm4xDTrptgIAYqdhY9JAL6h3qRBLkgPMmi31Ywv05Gl
-	 8pfPwy30BFFp1sB+J7EOiCueN+wvaIJII/QiCn05DrYvUFZYrmI90FWvuTq5ugwK640BA
-	 kwTkcFyUV5mtgW+IPzfXl8GIxxKvEppp8TKeI8LTQlCafeyK8jhKBX3C8Dj1PofbqfbNY
-	 WlWXWZlq3JUIMQsWDnoe3cu0IYDMYtxM3bJqXxkvP5viY8BQM7RJNuMs33BFz/aqFQZbG
-	 wyvFPSEGX6qi4GA86Y3twbpvwDLgXzeuILikOkO7LUZ7X/bELILeiHUVgMbSPcAVq3w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798812593;
+	b=jdzLlZ8ToI5FyF88mRKdmGp1Yoc6fMcWk8xjMsxenJ9pOPCpHctfhY5L4mUP/gQ0Lr0I
+	 IxsploBL7oHazFSGl6RDTU8qf9rZmj5kj62RIF3Zo3NWO1OmBCsd9T4MUbnRt9kYxLc3e
+	 aR7Ct8Ip0E/34H7ZHMylK88pZuLAVYHQyMmxoCUHZUr6lSXsCjyq727lAGaV2HlD2sDwD
+	 GnSXHKv/QEGAksT2bhnxXSeL1GWA1EU9ud7waG3QW0IHOWwAYhEYln1C/pVnKWLadeqF3
+	 SGCnfRubzGLKuhwlghgWaHd2Q7TXTnKy6iM3gYBaP2RZQ+5/Ox6PXJMtCd3FEWK1ujg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798812593;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=WOpd65qlb/nn//RbhrrGahcNScuUPcaWn0PxGEr+tbk=;
+	b=ZLD2OxpnjkxsC8bj9lf4Sa5eVmgdkRMB6xC8ObfKtVb5rEMJ7gnKoEpLwbbR4TzZkjoq
+	 X3orz4g988EUsK95viz1+Bq9rhcXT6QQKe+kJWVhZLNnUPIG4M3Bi4ZkLcqBmilEikrbU
+	 Udb4MtBX+EsSGVu3xgR8vZZ6iu1Q3Z92PoJoAy3r0dmgojnUBD5haj83TRwAG8Rn5wskZ
+	 RNEfrYdRxe+apmrUtqoKkn/QOJPF/KCmrmjr1gSNxtjfQASoRQ5u5jfgcd3yl67K25PQB
+	 8FgVduVp791YVaqomoQrYVEiRJCE8UzUO5X6EeQWWCeE1YUXkAakLZWpY2lrLPF74qA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=joshuagrisham.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XbXZt3Rx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.45
-Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA4B606A683
-	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 14:09:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FA4B606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE4B1606A31F
+	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 14:09:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE4B1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshuagrisham.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XbXZt3Rx
-Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7dd7794a8faso4846011137.0
-        for <platform-driver-x86@vger.kernel.org>; Fri, 01 Jan 2027 06:09:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798812575; cv=none;
-        d=google.com; s=arc-20260327;
-        b=d0MtKWJPWcTqA//hRC2Ax3SHk3DHRACySXkHyVVNWDinfZPumB1ulQPkB16mNa4Oz9
-         LxRr8oeej3IR+GOcJGiuxTWWU6jYqF/KgARAPXiDuy37BNl1hh4T39Nah6vlz2wNJyrW
-         SCcxep3g7TySTBywlc0yzYvb6ZpMGypMjVSUpI/I/JzEzsJWQeeFz3MHVL0NzzFewxcd
-         N8Fb2HenLlvkHBvOTtxqdvfzj6sM8a59IBYoI8jUEmqBaTW6kjwRDljdDZmZtUgdPl3I
-         MRRXJHRTEsWfjurHmZiZdEUqH0ls2lUTAo6BwhcpI7NHiUn1zGRo7Vyn1gTXD3GPryzr
-         j3XQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:references:in-reply-to:from:mime-version
-         :dkim-signature;
-        bh=JOyAz8OCKhaEW0caeUpOvOKlZMJ1OnadOZKpu4QKjyc=;
-        fh=lX+U845h8ZcCeiDpLkdYSjlfTiyRHZMnY+/HWo522Sk=;
-        b=EBywvQUwgRkWY8TP4mhwyXQBh9NUaHGtoEhg+aLqy+0oc7UO3YSzFI0uwSTRDtwAQo
-         AONw8fUgHoUx7i0lX7z5uTxEQ8KEA1WZ3ElsNI4JpYk7r8hNUaviCo9yzjlvyyZ8F7Dv
-         hQCg3P9c2rZ/5Ze2y+lGKzvrflAWL/NpdwxWDmATPeh7K61ZhnfOsFe3SIQ8n/8jBPHU
-         OXMDQx8rCVEygQfFnwjdKNPAH19sj5D7hMPjbyU0bwnGraSnELN1KXno+ttHeys4BZgV
-         Wf0IfNRmhgi9L97VPyG5IzOvDCbQtPfz1OqsVt/bO4HoJ2AngwOtNZfz47BAtiCbpTik
-         IOEA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798812575; x=1799417375; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:references:in-reply-to:from
-         :mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JOyAz8OCKhaEW0caeUpOvOKlZMJ1OnadOZKpu4QKjyc=;
-        b=XbXZt3RxHPhscW70ikSgCp4YEeaI/qVJi/Bv8AdfM9JfOoNlpmBQbfPGnG5mrFSvnA
-         NUipr7wj0kQ1M4OVaFqnLfVZG5iV70XlwCAKUaMytcej5+eKmvJZ1AwwRwk6BjH9h0dS
-         DSOCq6+MBTgmUG4498keoRoY1e9z6ZYLrN1RxnBnK8PEfshb05meiwiC7pBWpgEu9aGE
-         5G+zEleZ+QPYgdHl79qyJiHRzfH1LaruuU/FQOUDdEYVFqVab208PA7h6USFnmCWIC9K
-         ci6Jbhsfvzy6irp171qwDdkXCF1G0ACAhkkTY9DaMUXMB2nkZWLLpAv/oWszWLw0Cz0m
-         WZOA==
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5607be82928so145083061cf.1
+        for <platform-driver-x86@vger.kernel.org>; Fri, 01 Jan 2027 06:09:52 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798812575; x=1799417375;
-        h=content-type:to:subject:message-id:date:references:in-reply-to:from
-         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JOyAz8OCKhaEW0caeUpOvOKlZMJ1OnadOZKpu4QKjyc=;
-        b=eAUw6q87MehAbY6LVU1LIH36CDz003WeuG2r4QIgPCsCdDxn8H+ilnkLY/EbjlYbjt
-         IgFWC3Vsehod+Bb1mByNcVdYWJsmRWu1PQIUAkdwAh1YH+xTcd7feUU5eutgmpIsRKh5
-         VkpXJFkc8dIRCXcKSvsdSW+NTZLdUwrLdy4qcCPzy1x5g8jAtdrm2OsUxeviwNdC6RLU
-         +Nl4FT1KWQn3s+U+8fz1DvnMw9oODLILETetFhY+RdG3CSm9Y4xiRCWPT+lMgRdLm9ho
-         u6OdRrnm2qZQ5tmQziIPhw71yCgqyiisPPgaZcG3iXLachzzZ0UL4hpK6Oz2M/45v8WX
-         PE8Q==
-X-Forwarded-Encrypted: i=1; AL+hErEIIMpP9rWBe9DGRYOO/Oe++cmLaAK0hipWplJ9ZfK3wiHsvdlyodOuuE5X2Nhj3/cERwtmKBRwxFIIpaQ2JyliIs8v@vger.kernel.org
-X-Gm-Message-State: AB4q+uGveATCDOs1cwBWOEskrbNuJoIinO4Bof+DNbhc8h2teK0In0KQ
-	oheAmrrGeSBIpngiOG3PCbCLuQcFLXvsSz3/+vCEGup5iKlu3C6A9pQsjGOzc6qaapT0MxuOcgq
-	cj5jS9y3CxI5IrOcHV5g1i8llSkAs2PXXCg==
-X-Gm-Gg: AZFdTZco5mFnyWF6xgK7O7Gw7hXEUQXF/mPW4LRMLX9FrywB416yjsTohakElGehJTf
-	TmSYnG92DibvsDlb+2d1dLTyJhlWkbPg0QYHLDJ3IJCM9rJf1Gdm5xmwbfJE9ftt424fNUnTRSm
-	7r5a1bcToF+fsBGUli16hnGI4u/LyVvtTw4gIchHESNJKP7mMWAo75wxih3W/a1kSU7kFIbqqA6
-	UcOlFxDirJjZGOOJOZcjsvMKKAbms3tiZQ8gv56tcudd4A189ESuK9hLkFmYxKFyrgj0S5fVWY/
-	fC/Q7j8c4S5U+6pTTC5Z+xBLAIvTA2cB6K1cA7P+EUYdtrj0iNw2zT7qtZAL2qW5y62UtQDSXm2
-	gRlR4P5VpaZkNsb3CVLIum9Af7A/JUvG7OPMSS8oCdzwa6fmLLrXk08WEYfB2viE3jdFL5qPIBH
-	W7PM4l5wMbNaCMNxZm08Mh814EBSdmwdZOeFFq
-X-Received: by 2002:a05:6102:5049:b0:7da:c675:10cc with SMTP id
- ada2fe7eead31-7ddc005af7bmr10352655137.21.1798812574933; Fri, 01 Jan 2027
- 06:09:34 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 1 Jan 2027 06:09:34 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 1 Jan 2027 06:09:26 -0800
+        d=1e100.net; s=20260707; t=1798812592; x=1799417392;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WOpd65qlb/nn//RbhrrGahcNScuUPcaWn0PxGEr+tbk=;
+        b=R0p7l2TJxaX//u2tZRexFfoScgywD6lcpXGPHJFXkP9Mp8JJfsl9i64VMwKw5wLqut
+         0COvTlDyU8OikMDQejSkohjvWFEfQNwrQr74fKSCe+rD6Fc9vK1EZfZl7hRBsQDdQdDy
+         /vh1bb84AMTMfDdHlDo4FF/nbQtnWJ370gtDd1RQE3/gY1RChML6wjeeuu4cEWtRE8b6
+         GpJ6AvkCEI6UDq8fzcnrMewbHA79hsC2dU7zXqB9EAXmIOWJ5iCugp6lDEohnrrxq32m
+         tBqHTfs0BMUBpeAR9cmmrq6H9/jOyu9YgAUmArViFN4IVUJntBUqgf88ytKEeeiwOH7Z
+         9aDg==
+X-Forwarded-Encrypted: i=1; AL+hErEd8bYMcjFbR+/wyF+eyrSl5vtVghrFnjxmOee5tmbtRIHSpJ54oFgSfmEsPghqBFCfgrHv8Yuo7POG/FDdZXB9AN1m@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1V6/JfXFxGeiBAiLFu5mB7K6nNQtIbzswq4xVemtIGEHWz7A4
+	w27zSMaAeJyL4qIzV4uJpmAFjhjUmZcMZe+t/pEDY6IO8Hq8It946VD3erXQcSro
+X-Gm-Gg: AZFdTZdmLU0GTilHNC3sDKsnbHP2spN/O+LUSCoe9N/rciBINIvwc/HX4tf/tFS5Kx3
+	lNcTxKsyS/o1WhOXa+huKI5FJTUu3xHbD6Y94BW6JBxk0PivgHK1p+av8xBGYbZrpnMg2yvV0MJ
+	UBbp/fsWZNE811iFEzQlbyib2obchNhafkT7sqFAhjLRI3qNW2qddMw7dlPzSpRH3mxbMWVfpCf
+	yiAIV6mKTSvXc8HnSc6vfUqpFtw3MHwX6XOnYwbcoK4sRQ8/87NdQCY6nlNcFrpsxEGgV43d36F
+	luawNRi/ifdnoKMzdIMDhoPYItH5r2CH7sbPoCBVJ766ADuRDCffdww1l9RR2MRpalzrtpPfCT2
+	SOZ+ulWj1LQkyAsJ5EXXblYWxPjJFDLcMhJ+7URF9tRVU7CLYL8wmnw8Uf1jzEp9ktjE0mS1r4C
+	kMUWTHAp3W8+m8ik3VR1nw+8/3uydfOQcRupTTHcAA26G4n2gOWQtHvnW71RTj9QBUm3vDm0+9F
+	PxLok2Nu+poMxcdYsY1VN2UQsD+bBoP3OAOi9zV0TWhZybjl42liV8rfXW0dTXxrPyP4fqlHZjQ
+	yIiVSWzho8dDB4hHKbgXaZUKr2UAfDoE6eHw+rtDdspJ6jl7G0psKk+1JW51ySjs9rfRKEkLjmc
+	CcRdBSb0PmVZVsKrzag==
+X-Received: by 2002:a05:622a:44c:b0:560:20a9:723f with SMTP id d75a77b69052e-5608f5142aemr556200341cf.73.1798812591673;
+        Fri, 01 Jan 2027 06:09:51 -0800 (PST)
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com. [209.85.160.177])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a698462sm323646091cf.29.2027.01.01.06.09.51
+        for <platform-driver-x86@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 01 Jan 2027 06:09:51 -0800 (PST)
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5607be82928so145082881cf.1
+        for <platform-driver-x86@vger.kernel.org>; Fri, 01 Jan 2027 06:09:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE17tO/YNuOJCwjklDmfhDmtx5yNfampBr5CNxaUjqBH1puYhNbam+IUii/OHky8YZuestRgv34SaPlky+mQxY6FLXo@vger.kernel.org
+X-Received: by 2002:a05:622a:1a93:b0:560:8e21:f54d with SMTP id
+ d75a77b69052e-5608f4d4e5cmr576736111cf.29.1798812591161; Fri, 01 Jan 2027
+ 06:09:51 -0800 (PST)
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -108,45 +81,73 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Fri, 1 Jan 2027 06:09:24 -0800
-From: mauriziocasciano7@gmail.com
-In-Reply-To: <CAKWEGV5at7YfBzJUC5SbFRxj5ju2buF=SPNkUXpVydGE2tY8pw@mail.gmail.com>
-References: <20261229231729.1593026-5-mauriziocasciano7@gmail.com>
- <20261229231729.1593026-8-mauriziocasciano7@gmail.com> <7535d3ca-39c7-45a3-9d86-a91298a0edca@kernel.org>
- <CAO7O_xgmx1QuC5KOShJL9YdXa_86UfvAz8-T_sjCUB4AO-ON2w@mail.gmail.com> <CAKWEGV5at7YfBzJUC5SbFRxj5ju2buF=SPNkUXpVydGE2tY8pw@mail.gmail.com>
-Date: Fri, 1 Jan 2027 06:09:34 -0800
-X-Gm-Features: Aa3M54oBqHHcvlCD-yBhpp9KoMn19nnDMNjw_I4LMFtGyFuqHdUBatI9k8z2W9s
-Message-ID: <CAO7O_xgxP_xUZmHKmTM7boyCGtekaEotzSZwU9nrM5YWozVuyQ@mail.gmail.com>
-Subject: Re: [PATCH v9 3/3] platform/x86: x86-android-tablets: Add Yoga Book haptics
-To: linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org
+References: <20270101060736.804104-1-holybaechu@gmail.com>
+In-Reply-To: <20270101060736.804104-1-holybaechu@gmail.com>
+From: Joshua Grisham <josh@joshuagrisham.com>
+Date: Fri, 1 Jan 2027 15:09:40 +0100
+X-Gmail-Original-Message-ID: <CAMF+KeaORCVSHAkks5PAiaM51Lx3_MWyRgE7wpmk4KMr3vL+MQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qO-1UGeooVwZe4SdAOjCRtf8qHag4h3GCPdZl1pzTKUh_hF3hREeniGrE
+Message-ID: <CAMF+KeaORCVSHAkks5PAiaM51Lx3_MWyRgE7wpmk4KMr3vL+MQ@mail.gmail.com>
+Subject: Re: [PATCH] platform/x86: samsung-galaxybook: Cache charge end threshold
+To: holybaechu <holybaechu@gmail.com>
+Cc: Joshua Grisham <josh@joshuagrisham.com>, Hans de Goede <hansg@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	platform-driver-x86@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Yauhen,
+Hi,
 
-> but I also cannot understand why just registering drv2604l nodes and properties
-> like this was done in
-> https://lore.kernel.org/all/20260611-x86-tablets-yogabook-v3-1-de407672e4df@gmail.com/
-> is not enough... This approach simply worked for me and looks clear.
+Thank you for the patch, and for measuring this so carefully!
 
-I agree that the board description can be that simple. I added the
-extra code in v9 to keep the fuel gauge working if I2C4 was missing.
-As Hans pointed out, that isn't a configuration we need to handle.
+Den fre 1 jan. 2027 kl 07:07 skrev holybaechu <holybaechu@gmail.com>:
+>
+> Reading charge_control_end_threshold calls the CSFI ACPI method, which
+> triggers an SMI. On my Galaxy Book6 Pro (NT960XJG), this stops all CPUs
+> for 2.6 to 6.2 ms.
+>
 
-My concern with the X91 part of your v3 was probe ordering. It adds
-properties to the I2C clients after ACPI has created them. If drv260x
-probes first, it fails to read the mandatory "mode" property. Adding
-the properties later doesn't by itself trigger another probe.
+I see the same thing on my Galaxy Book2 Pro (NP950XED): 20 reads of
+charge_control_end_threshold gave 20 SMIs and took about 2.2 ms each.
+With your patch there were none, and a read took about 0.2 ms. New values
+were also read back correctly after writing. So I think caching the value
+makes sense.
 
-In my local revision I've dropped the custom registration code.
-Hans' ACPI quirk skips enumeration of the two DRV2604 clients, so we
-can put both in the existing X91 I2C client array with the properties
-in place at probe time. I've used your wiring and device names.
+[...]
+> but without the suspend and resume changes, since the driver has no resume
+> handler there. Those were only tested in QEMU with a mock SAM0430 device.
 
-With the GPIO supplier fix in 1/3, both motors and the fuel gauge
-worked on my X91L after suspend and resume.
+Could you test suspend and hibernation on your Book6 Pro with the current
+driver, which has the resume handler? So far that part has only been
+tested in QEMU.
 
-Thanks for your original patch and for following up.
+> Assisted-by: Claude:claude-opus-5-6
 
-With Best Regards,
-Maurizio Casciano
+This tag is no longer used, and checkpatch complains about it. The
+explanation that you have in the notes is enough.
+
+> This applies on top of "platform/x86: samsung-galaxybook: Skip unchanged
+> charge end threshold":
+
+Thank you for basing it on that one! As my patch is a bug fix and doesn't
+depend on yours, I think it can go in on its own while we work out the
+details here.
+
+Since you already had it applied when you tested: if you would like to,
+you're welcome to reply to that patch with a Tested-by. Only if you want
+to, of course!
+
+> +static int galaxybook_suspend(struct device *dev)
+[...]
+> + galaxybook->suspended = true;
+> + galaxybook->charge_threshold_valid = false;
+
+I would like this part to be simpler. Do we need galaxybook_suspend() and
+the suspended flag? If galaxybook_resume() just clears
+charge_threshold_valid when it finishes, also when it returns early, then
+anything that was cached before or during resume is dropped. That should
+cover hibernation too, as the restored system also runs
+galaxybook_resume(). The worst case I can see is one old value reported
+while the system is resuming. Or is there a case that I'm missing?
+
+Best regards,
+Joshua
