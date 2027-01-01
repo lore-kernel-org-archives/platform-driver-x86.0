@@ -1,76 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764691;
-	b=1nL8L5pgONcxz84XvMrThF8VkA3jyEkJqgA1f8UTa9C+SQbWa/potvsQzIV3JHC7qA9U
-	 sVIla4K6kIP5iuS6EhdNJkFTiHbVZ6O7ts0OpZaAaYblIPNziE7e0gmwk9oBcUojl0U4g
-	 +9X8WOJItgdMrMpXDayUa2B87NKPAPGphmBndnEKOv7A596jeaEt81Hvvzt2H38QPt6os
-	 1mbhNCCjiB/fyVqXJ2e61nBZSNVZl4eDvQBMyW4YewGRk0maZCiDyAsB0vTSFnAw5UgOO
-	 rxf89Mm8bQulYOxOwVMc9UedTKi3Xjy9l/p5dPD83toliufisSx11OY3psngKA5srFg==
+	t=1798765206;
+	b=ot0BT/q9Y/ZjOVDxESK2ifO7KHPcbwonoEKyrLQAr9rwb+0eQFChn0dd+PJ7WM2MEw72
+	 rBpIqm9CsmJvep1gHPFgWd9zIoPZfc0afgVgU27QW/egCNcGh4irSJBj0vqELk7cgSZ1F
+	 uDy7lBqSq70lfnuzlu1eC5Sp5ZwKScycXLcmRAhzGqTo0UniptpdUlZUpmkKylJAt5Rdc
+	 uj12vB/5aJAJzwIstO+i8UCFX+RxM0e0DNeejNx1MOEalXIe8T4rxndeZmyQcQa/oWz4b
+	 wyg+llW22GFiABQMKRWwDtHWzWJA2JFsv7evDf+vkDN0ri9/c5UlpNH8clbltgrzW1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764691;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=UfzMsnA+QAwbbeoIGMMYeqXrRohllG3gVPCxB/trpns=;
-	b=4sfc9geGGZMkwSKxbFesgD1hRZR0DMS+vAVVoihvO2ukXGy1EB9vpfvRPvJ3PLM/EQMM
-	 Iwtbel/GDZ/mBU4j7r76Sn7wwPWkUmCaGCz+jsnD1NQlusdZXpV3i6TeOIdcGBP2KkfrX
-	 WeNmuN2O6ziS2SwUXViLtFWMWjQgul9kLgDAUwsx2tyWvdUrqMkyzxyQJTxGQxG1aIgsU
-	 DA1Kem0Fxkr0NdZLnbhbSqpa1OqiIJavYC0f7uI6Sn6MimyZHBqzVIE9L//f3DpYKuim7
-	 7+04p5wZ/ghBODm1Vpm4o0CHGJl4620j5QrQ6hYeb25lrIzL0bA1ZW0rLXfrimU//VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798765206;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lt5sGvasKCRnwJDitTdx9yw9wSWD4Sk/UPd7RP5IQVg=;
+	b=P6Vii6MOLVs/Uups3UtfyKqBvudNBcaAlQDU9HtLKzrP8bvnbrTGvoHhUazXfawngKx4
+	 UEfRcrrA7gTaSHuQr8fYSjV8pSlBfqDfZuzi/nm7NGuUMQUoEyp+mUH/oIXE5Hvgva7yt
+	 LLHJR21zd74q+RwvOXdjHLWNFc/HdFS7qpDqkNyJscohuqORvAy4YwRv/d7KjUNTtXOds
+	 pwgdqk103NNCsnkgT0WPgfiuc68/Kcr/ztEoDBbCrMzmCrj0MYnmOrkI+UnKH2ldGuZO3
+	 QDqlwKXhwanLFMvT5aN0rAz1GoBzSkVxflxKdu1xDtnIFOTg7sHj8jpsKkxfJN8AxHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WlQ8kmYd;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aKY9ReAQ;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA52606A31F;
-	Fri,  1 Jan 2027 00:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCA52606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E56D3606A31F
+	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 01:00:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E56D3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WlQ8kmYd
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aKY9ReAQ
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bf3f0d44e6so17666915e9.1
+        for <platform-driver-x86@vger.kernel.org>; Thu, 31 Dec 2026 17:00:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798764691; x=1830300691;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=UfzMsnA+QAwbbeoIGMMYeqXrRohllG3gVPCxB/trpns=;
-  b=WlQ8kmYd7/S+5O6ktr1BFawuQAYEMhyBN4TJLr18QJm5ZiXeHvapPG3q
-   xw2Sya7zsjPCg3eN+i/iALwcjfSljj2m8vkofi3aG3Ne2rFUX7HY/rcFl
-   ibcz5ngDZBVoYGuWWUOXroDjHtdu719QWu+uuvmpHAiVWFu+ITYpNeBt2
-   sjhs9pBsTLjatLbjglc8dlt0XerdFGD80VspdGTbkWEq6caZvInZKmcDu
-   xugekze4MzLbM0S5Cnd+PsAWaezhC5LZXCSTTa1THYpc6wpuFCgOpCWik
-   ihjdLZGRoNw0XkLZFKPVGbsLhle+xxXZz2SmW8OORFiLX+XPMv2owtv2z
-   A==;
-X-CSE-ConnectionGUID: k62YY47AQ+aS76zvj3V3jw==
-X-CSE-MsgGUID: r01+AAzMT+OETNkJvFNhEw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7648332"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7648332"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 16:51:30 -0800
-X-CSE-ConnectionGUID: PGrwd7m8SdOlUKxUtW7nhQ==
-X-CSE-MsgGUID: otbYX1sbRpuM2ZBNTi5bug==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="21293207"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.167])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 16:51:27 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 1 Jan 2027 02:51:24 +0200 (EET)
-To: Jacob Robertson <jdrober98@gmail.com>
-cc: dan.scally@ideasonboard.com, sakari.ailus@linux.intel.com, 
-    Hans de Goede <hansg@kernel.org>, linux-media@vger.kernel.org, 
-    platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH] platform/x86: int3472: Add board data for Panasonic
- CF-33 Mk1
-In-Reply-To: <20261231172441.3932-1-jdrober98@gmail.com>
-Message-ID: <62fb3abc-674f-43df-46f9-d83faa175e7a@linux.intel.com>
-References: <20261231172441.3932-1-jdrober98@gmail.com>
+        d=gmail.com; s=20260707; t=1798765204; x=1799370004; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lt5sGvasKCRnwJDitTdx9yw9wSWD4Sk/UPd7RP5IQVg=;
+        b=aKY9ReAQmqjIiUa1y3CgFkt5S8/C2itKhW/r/5G8OeJGShVqQUNOkW/+WtTgJfbxhQ
+         gVDMtNTWXC84WivFAatqtC3y5hIA7sp+dT6XJ7h0xGSRWN5Wb9AZ1YRKZfZtoangPSIr
+         ZBPUZ9qbMESGNszWST6GNUWFEDQzKSLuvyeP13Rny1qmcw9aqd713YLdEB2d+AqLXVqL
+         h8JJqHCrCG/NT7EzZw6nMUmsT0LshV/YVkLCShwMH5YJYxGgtdk0Ux8SFah+vr3lhmWz
+         /h9cz7t9sennW/gDaA+LwkvIJsUGps4+auVldrucG8VzS6zo/PU/oRwk2IX7SyOFT3It
+         HFUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798765204; x=1799370004;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lt5sGvasKCRnwJDitTdx9yw9wSWD4Sk/UPd7RP5IQVg=;
+        b=1s22LcjUF9yZJISr9u+36YtU58XbcIsuSxWDZRVOVVJjtWNbfVOw2J1XXPsNlBGNHi
+         Ct8Rt2//8p5Hdy3IehIkYIeX7p1lYc93mQCPX0OAiwjV9aDGe+YDD+cjh41e225KPVG8
+         ziTdbC71KF3QvSJ7qmfTH1kok7BbCF6Q5MF20R8kMUXAxjQThNIxnFPGB6XPrQardRjV
+         2VDQfnnaSZ1gDE0vzpi5zP0qZioA4gl23jYLjCyWCt1/v494Etn6UElCRpmABCC+ntGw
+         wr5O7xcjdsHeROCg4+zwj5FRLrdfPFHl3imOL+JnuMwxvlHHAbF6468hxeEuBO+lnZut
+         Bf1Q==
+X-Forwarded-Encrypted: i=1; AL+hErHG0DFyq9qjMwtMZidCSJ7iOSrcMfOIMAT0jJ3sg18EJJeKKZ+/3SGGn2m9ec9m5O/WO9mJlCms0lhx/nxTelt41Rxt@vger.kernel.org
+X-Gm-Message-State: AB4q+uGakWr+QFKZtsqBux9pg3LtpMFEJfHNdaHEhCpJiU3nUfjQUWzJ
+	c/igHbq2HVZa7SwTRJS6XmYhnzvnsK76I2Wf+z4iImH+WxQk2Jjzv9bR
+X-Gm-Gg: AZFdTZcVRt7BmtaVlP1dsLOqPgAeLiiJG7Yn0hrsmuHavpETlqipU2amdobpit7vsOQ
+	A+YR2xeXSRWDDKrXBIq1La0CqLOCQ1qgZQy+X31jeEUQiyKbqPWHDJhls/7Vva3YdRMnQvL2D1i
+	aOEZZXmx/fcRQbS8haz8H5ICEkxgZ83inT7AzzJ08GZV+NCUQU30S7yb3VqWJoSEUIk8xPIvTIS
+	A+1C69KeYX0G+ePzwEHLPeKmrbi6xxYzumsLUH3aoN4limkFMuEXp8s4+MqKmPDiMYW8gPk0t4+
+	/fLFML5BtLZn9xhM3PIIXt06Y7wRB1lcQy+RXq/eKq30DF8zc776Ay6/tGrB0mR81q+6YkkGw43
+	z16fB3f3DvIURcsUC+WRJkgraRn7uOvZAyk7GINcAryNyzs2g236WvgjSVJOO7KcyPgDgL8v+aT
+	3/TEb1uQN6HquKRffFpSWhn8ImrQ240mRtaQ94fWePkE3FzJs0Tq+FmIkhbkcBvqJDpn3szCftr
+	ifHWgTjmlmyDzY3Glef1Up8VEf4r/ABoLGwEI2//jctVfI4SInairJonl7TLBT/V+hbdEMGCJOL
+	CLmGmIJybrM1epiQns3AngaT+OWeaBUX5E5G9T3QraVkvOiYAcu2hoXxjIwO2g==
+X-Received: by 2002:a05:600c:8b17:b0:4bd:7fd6:e23d with SMTP id 5b1f17b1804b1-4bdcf88fadamr505632355e9.4.1798765203868;
+        Thu, 31 Dec 2026 17:00:03 -0800 (PST)
+Received: from localhost.localdomain ([94.252.74.13])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1202828165e9.2.2026.12.31.17.00.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 17:00:03 -0800 (PST)
+From: Oleg Keri <okerixx@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	oe-kbuild-all@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kernel test robot <lkp@intel.com>
+Subject: [PATCH] platform/arm64: lenovo-yoga-slim7x-gen11-ec: add __must_hold() annotations
+Date: Fri,  1 Jan 2027 01:59:54 +0100
+Message-ID: <20270101005954.307198-1-okerixx@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -80,162 +99,76 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Thu, 31 Dec 2026, Jacob Robertson wrote:
+slim7x11_ec_command() and the helpers built on it run with ec->lock
+held. Annotate them with __must_hold() so that the compiler can check the
+callers, as must_hold.cocci asks.
 
-> The Panasonic CF-33 Mk1 is missing board data for the TPS68470 PMIC. This is required to power the OV8858 rear camera sensor and DW9714 VCM. Add table entries to configure the regulators and GPIOs.
+No functional change.
 
-Please wrap this properly.
+Fixes: f6f1e70a9d24 ("platform/arm64: add Lenovo Yoga Slim 7x Gen 11 EC driver")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261231223132.H9vkHgG0-lkp@intel.com/
+Signed-off-by: Oleg Keri <okerixx@gmail.com>
+---
+ drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
---
- i.
+diff --git a/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c b/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
+index 2db46fbf1f75..306bd4c9b9a2 100644
+--- a/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
++++ b/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
+@@ -69,6 +69,7 @@ struct slim7x11_ec {
+ 
+ static int slim7x11_ec_command(struct slim7x11_ec *ec, u8 cmd, u8 arg0, u8 arg1,
+ 			       u8 resp[SLIM7X11_EC_RESP_LEN])
++	__must_hold(&ec->lock)
+ {
+ 	u8 req[SLIM7X11_EC_REQ_LEN] = { cmd, arg0, arg1 };
+ 	int ret;
+@@ -92,6 +93,7 @@ static int slim7x11_ec_command(struct slim7x11_ec *ec, u8 cmd, u8 arg0, u8 arg1,
+ }
+ 
+ static int slim7x11_ec_ram_read(struct slim7x11_ec *ec, u8 addr, u8 *val)
++	__must_hold(&ec->lock)
+ {
+ 	u8 resp[SLIM7X11_EC_RESP_LEN];
+ 	int ret;
+@@ -105,6 +107,7 @@ static int slim7x11_ec_ram_read(struct slim7x11_ec *ec, u8 addr, u8 *val)
+ }
+ 
+ static int slim7x11_ec_ram_write(struct slim7x11_ec *ec, u8 addr, u8 val)
++	__must_hold(&ec->lock)
+ {
+ 	u8 resp[SLIM7X11_EC_RESP_LEN];
+ 
+@@ -112,6 +115,7 @@ static int slim7x11_ec_ram_write(struct slim7x11_ec *ec, u8 addr, u8 val)
+ }
+ 
+ static int slim7x11_ec_fan_read(struct slim7x11_ec *ec, long *rpm)
++	__must_hold(&ec->lock)
+ {
+ 	u8 resp[SLIM7X11_EC_RESP_LEN];
+ 	int ret;
+@@ -211,6 +215,7 @@ static enum led_brightness slim7x11_ec_kbd_led_get(struct led_classdev *led)
+ }
+ 
+ static int slim7x11_ec_kbd_led_level(struct slim7x11_ec *ec, u8 level, u8 *old)
++	__must_hold(&ec->lock)
+ {
+ 	u8 raw;
+ 	int ret;
+@@ -294,6 +299,7 @@ static const struct hwmon_chip_info slim7x11_ec_chip_info = {
+ };
+ 
+ static int slim7x11_ec_fn_lock_toggle(struct slim7x11_ec *ec)
++	__must_hold(&ec->lock)
+ {
+ 	u8 raw;
+ 	int ret;
 
-> 
-> Signed-off-by: Jacob Robertson <jdrober98@gmail.com>
-> ---
->  .../x86/intel/int3472/tps68470_board_data.c   | 108 ++++++++++++++++++
->  1 file changed, 108 insertions(+)
-> 
-> diff --git a/drivers/platform/x86/intel/int3472/tps68470_board_data.c b/drivers/platform/x86/intel/int3472/tps68470_board_data.c
-> index 3710b485e0f0..4e8b94df199c 100644
-> --- a/drivers/platform/x86/intel/int3472/tps68470_board_data.c
-> +++ b/drivers/platform/x86/intel/int3472/tps68470_board_data.c
-> @@ -364,6 +364,88 @@ static const struct tps68470_regulator_platform_data intel_nvl_tps68470_pdata =
->  	},
->  };
->  
-> +/* Settings for Panasonic CF-33-1 Rugged Tablet */
-> +
-> +static struct regulator_consumer_supply int3477_core_consumer_supplies[] = {
-> +	REGULATOR_SUPPLY("dvdd", "i2c-INT3477:00"),
-> +};
-> +
-> +static struct regulator_consumer_supply int3477_ana_consumer_supplies[] = {
-> +	REGULATOR_SUPPLY("avdd", "i2c-INT3477:00"),
-> +};
-> +
-> +static struct regulator_consumer_supply int3477_vcm_consumer_supplies[] = {
-> +	REGULATOR_SUPPLY("vcc", "i2c-INT3477:00-VCM"),
-> +};
-> +
-> +static struct regulator_consumer_supply int3477_vsio_consumer_supplies[] = {
-> +	REGULATOR_SUPPLY("dovdd", "i2c-INT3477:00"),
-> +};
-> +
-> +static const struct regulator_init_data panasonic_cf33_1_tps68470_core_reg_init_data = {
-> +	.constraints = {
-> +		.min_uV = 1200000,
-> +		.max_uV = 1200000,
-> +		.apply_uV = true,
-> +		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
-> +	},
-> +	.num_consumer_supplies = ARRAY_SIZE(int3477_core_consumer_supplies),
-> +	.consumer_supplies = int3477_core_consumer_supplies,
-> +};
-> +
-> +static const struct regulator_init_data panasonic_cf33_1_tps68470_ana_reg_init_data = {
-> +	.constraints = {
-> +		.min_uV = 2815200,
-> +		.max_uV = 2815200,
-> +		.apply_uV = true,
-> +		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
-> +	},
-> +	.num_consumer_supplies = ARRAY_SIZE(int3477_ana_consumer_supplies),
-> +	.consumer_supplies = int3477_ana_consumer_supplies,
-> +};
-> +
-> +static const struct regulator_init_data panasonic_cf33_1_tps68470_vcm_reg_init_data = {
-> +	.constraints = {
-> +		.min_uV = 2815200,
-> +		.max_uV = 2815200,
-> +		.apply_uV = true,
-> +		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
-> +	},
-> +	.num_consumer_supplies = ARRAY_SIZE(int3477_vcm_consumer_supplies),
-> +	.consumer_supplies = int3477_vcm_consumer_supplies,
-> +
-> +};
-> +
-> +static const struct regulator_init_data panasonic_cf33_1_tps68470_vio_reg_init_data = {
-> +	.constraints = {
-> +		.min_uV = 1800600,
-> +		.max_uV = 1800600,
-> +		.apply_uV = true,
-> +		.always_on = true,
-> +	},
-> +};
-> +
-> +static const struct regulator_init_data panasonic_cf33_1_tps68470_vsio_reg_init_data = {
-> +	.constraints = {
-> +		.min_uV = 1800600,
-> +		.max_uV = 1800600,
-> +		.apply_uV = true,
-> +		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
-> +	},
-> +	.num_consumer_supplies = ARRAY_SIZE(int3477_vsio_consumer_supplies),
-> +	.consumer_supplies = int3477_vsio_consumer_supplies,	
-> +};
-> +
-> +static const struct tps68470_regulator_platform_data panasonic_cf33_1_pdata = {
-> +	.reg_init_data = {
-> +		[TPS68470_CORE] = &panasonic_cf33_1_tps68470_core_reg_init_data,
-> +		[TPS68470_ANA] = &panasonic_cf33_1_tps68470_ana_reg_init_data,
-> +		[TPS68470_VCM] = &panasonic_cf33_1_tps68470_vcm_reg_init_data,
-> +		[TPS68470_VIO] = &common_tps68470_vio_reg_init_data,
-> +		[TPS68470_VSIO] = &panasonic_cf33_1_tps68470_vsio_reg_init_data,
-> +	},
-> +};
-> +
->  static struct gpiod_lookup_table surface_go_int347a_gpios = {
->  	.dev_id = "i2c-INT347A:00",
->  	.table = {
-> @@ -406,6 +488,15 @@ static struct gpiod_lookup_table intel_nvl_tps68470_gpios = {
->  	}
->  };
->  
-> +static struct gpiod_lookup_table panasonic_cf33_1_int3477_gpios = {
-> +	.dev_id = "i2c-INT3477:00",
-> +	.table = {
-> +		GPIO_LOOKUP("tps68470-gpio", 9, "reset", GPIO_ACTIVE_LOW),
-> +		GPIO_LOOKUP("tps68470-gpio", 7, "powerdown", GPIO_ACTIVE_LOW),
-> +		{}
-> +	}
-> +};
-> +
->  static const struct property_entry int3472_tps68470_daisy_chain_gpio_props[] = {
->  	PROPERTY_ENTRY_BOOL("daisy-chain-enable"),
->  	{ }
-> @@ -464,6 +555,15 @@ static const struct int3472_tps68470_board_data intel_nvl_tps68470_board_data =
->  	},
->  };
->  
-> +static const struct int3472_tps68470_board_data panasonic_cf33_1_tps68470_board_data = {
-> +	.dev_name = "i2c-INT3472:05",
-> +	.tps68470_regulator_pdata = &panasonic_cf33_1_pdata,
-> +	.n_gpiod_lookups = 1,
-> +	.tps68470_gpio_lookup_tables ={
-> +		&panasonic_cf33_1_int3477_gpios,
-> +	},
-> +};
-> +
->  /* Settings for Dell Latitude 5285 2-in-1 */
->  
->  /*
-> @@ -692,6 +792,14 @@ static const struct dmi_system_id int3472_tps68470_board_data_table[] = {
->  		},
->  		.driver_data = (void *)&dell_5285_tps68470_board_data,
->  	},
-> +	{
-> +		.matches = {
-> +			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Panasonic Corporation"),
-> +			DMI_EXACT_MATCH(DMI_PRODUCT_NAME,"CF-33-1"),
-> +		},
-> +		.driver_data = (void *)&panasonic_cf33_1_tps68470_board_data,
-> +
-> +	},
->  	{ }
->  };
->  
-> 
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.56.1
 
