@@ -1,77 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798812395;
-	b=X6SeY86SCROsWouZfjpCkmiJGR3VnSlPoALlG8+tqw4yoHlC3iXuyNImZPRJFZ892v8N
-	 /POyX4wvsuAM4JwO/beSb3gEGJ+LfvSIknqgoEBvkkqMzqUlbi7sTZ55ANoICKm2KLvMh
-	 q2N8VcW8P9JxAy2JIJethC2wecRjy/F2PpjPa57KvZu5lRtutXCWC+Dvb9Ibh4/TtnnGG
-	 a+MYJdsyNIAgPaNcRa5ZvpYC91B+O3U7onbMudmtGwt5SC9RWJObyqEdkBQ9TSMVZXqvt
-	 xHoYOaFZ2CiVDJJnq48tQd07il0QrJCte2gsw1To5mdZTvIazpBnNIaLqhdH78RJujg==
+	t=1798812464;
+	b=ZR+oIPFUpZ7oXBWbIM+E69YcID2q2KGCJ7+/fawUHHTm7TP0tZEo9J1rj306Csqt0D6/
+	 +8TvS2FWLRCYEKDeXRiUWTe+xfSE1oXL56TNx5ZBj8hhisRtuLBxVi4i+6eIw5SoV5Ou+
+	 XtZwXiYgan7SLPrZnfKz0ptcDpLJ2GpAE+SjB7YUXHAoGWjFuPemUYIC2LLYyYmhN6ArE
+	 Sqk7+wvLelEXUNIuv6p5g/myldMJ/JwLVwawIr0o3+qe+28/5wyUQj69Ptmftxiknzyk8
+	 tdgDS8RvpAmWZwnf6BVsik19I1vN+fAkkV1qhcwe9MDR8Jhxusj5/62+ySVu4X19bow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798812395;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=f7QEUAbfUiJBvK28VRsxSoMSUCBkVq6B2RU4l+MLq6g=;
-	b=Q4QlTH8fO/HqrVU49CMVvho+qSBvsdF43JuBM9LArqz2IO/3VmmVTl87WEwLcXJnInXh
-	 BjzNlrh4+kiGk2uNiHcUzPQ8e4oRKKfG50ByjjCFQg5Xm9b2XiZn0PlY4gHVj72SLhen6
-	 AMmIhFEj74zyzlY2g7TJKQbGgVvWuhAnTOOY7vjLgnpWmZ0pS9v5c/AjuG8EFwtFo7Emh
-	 nEy6qN18XWNsoU6mSvxFAgFJmM68OtgzpZ4ennwz6FzR0VJeZeh+zNzEPtbdNdo+9iEI3
-	 cKkHR2MfjDxvUzEuEvaTHl0QonrfuOpz5G+u1cyJoZzgB+vUTaHtHqkwzRIiJ/O0A2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798812464;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=suebiIHTxDXsfHGk2TpdJEco/gxNPAFjKHnZyvdOVCw=;
+	b=sZBZC11wk2QDGo+DyO6cYOZ89jYtLf+wqgOP0QVEER3+pgfbD+ZhWBJOMT2VgDPJ1EMF
+	 avfMhWP5vnnG2ucl9BbSdGf+WU+sP+PLzpXxtJW66ZcaNyYKZLyRGAmii38Rt26Xg9RWe
+	 sXfGoeX4FH+EQGF8/rDuAYu4rSyi2y83m7DtRwSEtCZQjwebhvUo9wQ8KbwlDa16zR2Jb
+	 HnFMeW15WsR1adbl4z+SgOY6Jz/G+ty8xP3UFnjxHgPacMqxBacfHgFBbCV51ChewJqw+
+	 bp2wtIsEHFtPDVfXuNqbqOAMO3a9eablUdZglvFCE4BCH/7HOwvXc5CWAtZyQvQbo3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=joshuagrisham.com;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LvObG1aV;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D984A606A31F
-	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 14:06:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D984A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshuagrisham.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B69606A31F
+	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 14:07:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B69606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-95157d59e0cso943758985a.2
-        for <platform-driver-x86@vger.kernel.org>; Fri, 01 Jan 2027 06:06:34 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LvObG1aV
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b9c0600071so5834771a91.1
+        for <platform-driver-x86@vger.kernel.org>; Fri, 01 Jan 2027 06:07:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798812463; x=1799417263; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=suebiIHTxDXsfHGk2TpdJEco/gxNPAFjKHnZyvdOVCw=;
+        b=LvObG1aV30pPUMDNOjiWEMK5r4jVpJhn2OH6w3mY9Zni5mXypzBhCk1znU0n9nCEvd
+         975o3O6R/DbuGvvh33FsqoaXpCVFTq39fDgG6jtd+4d5wgr83CabSgdWiDmGXKDpjgw5
+         y7xSjqjRUKDUbQx6UDp3OikyyWJXxQAmHq49xAaEs3xhmfsHz40+FKIWa1UcJdqEZpc1
+         Xghp7J6EjGjd0Vyb2RuMHlXLJs8EtK4jU1Bd7fI29wJUKH7soyaMfE7HWWW8LsbfS3Hk
+         HQCEhHUxPnrcwCipfaapmLcuutNWCIzNB3pMLmgmK4xhrTRrTwoQJtVCNK297HDM0p8L
+         5jCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798812394; x=1799417194;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=f7QEUAbfUiJBvK28VRsxSoMSUCBkVq6B2RU4l+MLq6g=;
-        b=EUqRlwG5/3MHvDnPVNxeX2MGJ4bhZlYf/6LzcRoGjWRKKrzrLa7iwWdQrfBvfcgLk2
-         znzzOMMCjfgDjcC8LcbgDRnd1Wky+9tnfeUZpCd+Jh+BiwMSWecyUjKGaGXVt9Yz8Aak
-         4pqdsT4jhHkJ8t1D9jfAZ44ybPVObVysmQ+S57RmFhFZ4AgKxCJ99J97xspKJAoeesrZ
-         ET8cqSY2ocPncVISwcTUwKVfGIrWiSUo7toKdv6XYi/ItS1S5s8g6Id8lUfIzCrL84nM
-         d4Jic+qOsJoJDx4a+JtSm3mdXHNjztY5ae3pcR0fODiyNHWrII3py379wazJuWqBECQ3
-         39nw==
-X-Forwarded-Encrypted: i=1; AL+hErFZmK+uwXYjvMF8/mzfFJnZGIq35Qc6X75Ld5mAYoRjYP+5C2aGptmsEHjk/r346qTg9AUsmzggN8jK/lOAmuFcz0tW@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwcQ+PwyVITQWR//whCDINbBWkEe9ohuPpeq+39JNmJdOMTGiS
-	zDSTwKDdXzBjvgNa4Qg1kvriAIrfAariIU56+9DQD7T6rHCZBHT4TjBDnRw9q6/S
-X-Gm-Gg: AZFdTZdAGQp68hhZtNr6x442XgtdTPxGBGHYfvoleFjC+/QsZnN8GqQAm0ih3hiafoW
-	N0p+zWdg8SQ0edGm+cEyyjLqveEF9Ne2/sM7bce9oNTJDraKQ3eMhMTw6h0Zddgn07xM6/D6cqs
-	AVBVqZH6K6oUnAZaRo3dHV0eOkL4O29w5sKc2iXvvxjGX86PClQTjozEfK9Bty58X2jDXv4FxH9
-	BdZz5NXCCPJaR4VjRURpi2/CAgCdDhmOSOdjj2grcn24QHFuCMhQ+HdXF/6q85UgxlKjC79SUO/
-	1AoU/FOQVAiwH6PLWRKdTivEOI9EbzFRBAuG3J0L4rPlUHj/M4pIMCo2jWYoXfPTPb1b3PMhkMq
-	/f4yRgXR5dGRdI/WKAMMZiVpIJ0KEopb5rRuVrVXZIVTRF5Hw67OmEbTCdFICFZBYzLszjwOXIA
-	hawkOTiTfleg5b7oFkICvM8CDj8uFqfdKHgdJsPZsO5GZPqrvRhUCoY3a+74yXBXDz2izqsoAJg
-	0EG0cJd/NBIGFS+ypKKX6CRmxyiSJed9FrkNw6uBMmYz3tHu/4rbnghNzPboAPGrzdWv59ODPLX
-	+m2Jdcuj6LEaeb3KSJ2yHdee+zNqnaQ9gakUeUlE4zvR/tte11PZWoe87y2ZJYyRo2hqRgMD3HR
-	sXNR7qxjfg0NsnB44sw==
-X-Received: by 2002:a05:620a:448f:b0:949:70ec:7e76 with SMTP id af79cd13be357-9562784233fmr5456852885a.1.1798812393620;
-        Fri, 01 Jan 2027 06:06:33 -0800 (PST)
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com. [209.85.222.172])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm3044278485a.26.2027.01.01.06.06.33
-        for <platform-driver-x86@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 01 Jan 2027 06:06:33 -0800 (PST)
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-94c9138f7edso1110615085a.1
-        for <platform-driver-x86@vger.kernel.org>; Fri, 01 Jan 2027 06:06:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHBZpz31hUnGqeSBf7jbDPU51x34SSsv1DfLnkGzvPKIza9bzvQo1XoYcz1LNsejunSwJyZQRjqE8kWt71CVDU/+wXA@vger.kernel.org
-X-Received: by 2002:a05:620a:4542:b0:939:5cd5:e243 with SMTP id
- af79cd13be357-95627842368mr5745595985a.6.1798812392916; Fri, 01 Jan 2027
- 06:06:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798812463; x=1799417263;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=suebiIHTxDXsfHGk2TpdJEco/gxNPAFjKHnZyvdOVCw=;
+        b=D3UHfyTMvy42PNSYdteFH5xrRi8CshWKCuWtNqjBxsLfE8bDi+Ix49v8K/RARLNUBr
+         7GOeboc3JpyUVOGQ8qhwOFeVXt7LbSmVDsy/un+pQDUIFt/bNUAOWHCduZcSmb7P9o5t
+         tMWD3m0luuKRMSWNtXzCGt45qQ378sjNae/adZMw530352fvDn2O7rzDQgNpS7+1eAjB
+         8PNCSlSuqRgZHTu4J8mcr6KTAZS8UdQ99e121O+QPgR5vn3soTw8ZZMG1I4qa3eAQr4c
+         upDY1CCMtCPn45d7PhLQNDbVHPI8Ntx6E5ISKzpvyhCqvr7aCaR+nCPfpU9crZzBxXCJ
+         Zx4A==
+X-Forwarded-Encrypted: i=1; AL+hErHXHQe84Y5R6VKp00aBnSE72i/vmGpTYK66VfZzjUhUIADiSKd+kkZC0yvA0iKQqc1wxPrkw9sJwKDSvgerf8MRDaBv@vger.kernel.org
+X-Gm-Message-State: AB4q+uEeE11bkWMoPxwXXsJVhqGXvJ/xicqSncx7PikHfEI4dOVvvP2V
+	7d3FL+coswg2Grg7j3RICP4AZ+lNtec01WHs3OvGlOpgkDp5xFHqD9XI
+X-Gm-Gg: AZFdTZef6MfpXcuKWcJhJC1JZlObBTO1aUOAyUYEuzDrrVd2NwifjGQwr8nB2iVBvLN
+	MB2hHtyyRMEZUAaZaWkxr7kcluDQs9NAmB6jrf4KVx2WxARoBs2oqdPf6bCqlX3k0hOaEOQifGs
+	s1PyF8vSZ/7HdlID16TwustaL5jBjM0UI1nhaQOb7umS+5+1pnq0FVgvfOB4vXryxnBg545gNUy
+	lv/UH3NdtODLZK7+WzfC8f4xh0ev9nONyPu2bqe8pLStUuB/X4fWkC8aRd7kMvH/KbyaWUscYhX
+	dYsVB5u4B2CChxrCYpHc8m4kITVbVYwvi9j6zFsM4Ukd8715lmGZMt3tMi4fXdK82+ET8kSvXsr
+	huuZiei0B9fTz5pAsxjsfzGfCZnnSEvaFhXVtj10cDVf3rCGGseCvS2q4P8VxtAIrUY8sXsYnex
+	A6rDjhofdN2eNgISR4G3jlya780Vd4lnDrj1zivzZtUz4XlU9RkECKiJ6KhC6eJ7DkABCmETL5A
+	8eX8SVOLfHxeDUUohhQ18d6yeRq90lyq6/Ng+6vLUqMA3Ap4XNs7SBNtR8Zcd7DAWUVaxvI1mPl
+	MjxDAww2+5saxQdjxTPHUVYaWm6ElCz8L1+I0nVmqvuBzZ2YN4vtoW7yoykqfpcWUKRCwhGaLuR
+	XB/wDQsya68kujC+1
+X-Received: by 2002:a17:90b:17ca:b0:3bc:adaf:99e3 with SMTP id 98e67ed59e1d1-3bcadafa278mr8908354a91.60.1798812463005;
+        Fri, 01 Jan 2027 06:07:43 -0800 (PST)
+Received: from localhost ([2401:4900:1c70:74bf:43cd:5a20:384d:3b08])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc08e62bd5sm45015481a91.9.2027.01.01.06.07.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 06:07:42 -0800 (PST)
+From: Punnay Sharma <punnaysharma805@gmail.com>
+To: Derek John Clark <derekjohn.clark@gmail.com>
+Cc: Rong Zhang <i@rong.moe>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Vladyslav Karpenko <karpenkovladyslav227@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org,
+	Jia Ston <ston.jia@outlook.com>,
+	Aditya Dash <mradityadash@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	linux-hwmon@vger.kernel.org
+Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan curve support
+Date: Fri,  1 Jan 2027 19:37:28 +0530
+Message-ID: <20270101140728.500731-1-punnaysharma805@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <CAFqHKTmUAkzpexb9mbU75y8xEuMgLS+f6uo6wXkAfoxryyXcUQ@mail.gmail.com>
+References: <CAFqHKTmUAkzpexb9mbU75y8xEuMgLS+f6uo6wXkAfoxryyXcUQ@mail.gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -81,63 +107,80 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <8483YivCRk0gvdubbt9SM0WR4p8wdMS872l2@robsoncassiano.software>
-In-Reply-To: <8483YivCRk0gvdubbt9SM0WR4p8wdMS872l2@robsoncassiano.software>
-From: Joshua Grisham <josh@joshuagrisham.com>
-Date: Fri, 1 Jan 2027 15:06:21 +0100
-X-Gmail-Original-Message-ID: <CAMF+Keaf6h+-iN=hL+E2Kpiox-jJ-UeQwF9d_GWtmZFMgeUkOg@mail.gmail.com>
-X-Gm-Features: Aa3M54r4bNjsvG7gi69U6XVmYARJ72_cYYz5F7Z3bMGmXOmDqRI1wbEK9ACVeks
-Message-ID: <CAMF+Keaf6h+-iN=hL+E2Kpiox-jJ-UeQwF9d_GWtmZFMgeUkOg@mail.gmail.com>
-Subject: Re: [PATCH] platform/x86: samsung-galaxybook: Fix use of input device
- in ACPI notify handler
-To: Robson Cassiano <linux@robsoncassiano.software>
-Cc: josh@joshuagrisham.com, hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Robson,
+Hi All,
 
-Thank you for the patch, and for the careful description of how you
-reproduced it! And thanks again for the NP750QFG DSDT.
+Happy New Year!!
 
-Den tors 31 dec. 2026 kl 20:41 skrev Robson Cassiano
-<linux@robsoncassiano.software>:
->
-> The ACPI notify handler is installed at the start of probe, before the
-> input device is allocated and before the hotkey work items are
-> initialized. Since it started to handle the hotkey notifications, a mic
-> mute (0x6e) or camera (0x6f) notification that arrives during probe
-> dereferences a NULL input device:
->
->   BUG: kernel NULL pointer dereference, address: 0000000000000028
->   Workqueue: kacpi_notify acpi_os_execute_deferred
->   RIP: 0010:input_event+0x5d/0x140
->    galaxybook_acpi_notify+0x86/0x180 [samsung_galaxybook]
->
-> The devres order makes removal wrong as well: the handler is removed only
-> after the input device has been freed and the work items have been
-> cancelled, so a notification in that window uses the freed input device
-> or queues work again.
->
-> Install the handler as the last step of probe. Everything it uses then
-> exists before it can run, and devres removes it first.
-> acpi_remove_notify_handler() waits for running handlers, so nothing can
-> queue work after it has been cancelled.
->
-> Notifications that arrive before the end of probe are now ignored.
->
+I did some holiday testing on my LOQ 15IRX10 (BIOS R3CN44WW) and some
+research, and I have some more points to discuss, based on Derek's
+comments.
 
-You are right about both cases. Installing the handler last, so that it is
-also removed first, is the right fix. The notifications that are now
-ignored during probe should not matter.
+On Thu, 2026-12-31 at 13:20 -0800, Derek John Clark wrote:
+> It is unclear in the docs if the firmware will accept a new sensor
+> ID, or if it only uses the sensor ID as some sort of
+> validation/indexing for the EC memory location.
 
-I tested it on my Galaxy Book2 Pro (NP950XED, SAM0429) with 7.3.6 and the
-current driver, together with the two pending charge threshold patches.
-Loading and unloading it several times worked without errors, and the
-performance mode, keyboard backlight and camera keys still work.
+Neither one, the firmware just ignores the sensor ID. I checked the AML
+of 45 dumps from my collection: 33 from Legion and LOQ laptops, 10 from
+the Legion Go and 2 from the Legion Go S.
 
-Reviewed-by: Joshua Grisham <josh@joshuagrisham.com>
-Tested-by: Joshua Grisham <josh@joshuagrisham.com>
+On all of them, Fan_Get_Table returns the same table, no matter which
+fan ID or sensor ID you pass. Fan_Set_Table only uses the ten fan
+levels, and on 12 dumps also the thermal mode. It ignores the IDs and
+the temperatures, so they never get to the EC.
 
-Best regards,
-Joshua
+For example, SFAN (line 13183) and GFAN (line 13125) on the Legion Go
+[1] and WMAB (line 49548) on the Legion Pro 7 16IRX8H [2] never use the
+IDs.
+
+Now coming to the tests on my LOQ: I read the fan table with 112
+different pairs of fan ID and sensor ID, and it was always the same.
+Then I wrote the same fan levels 16 times with different IDs and
+temperatures, and the fan table in the EC didn't change. I also sent
+20 C for all ten temperatures. The fans didn't speed up, so the EC on my
+LOQ doesn't use the temperatures that I send.
+
+> My concern is if some other piece of software has already set a
+> non-standard sensor we will have no way to know about it [...]
+
+On these dumps, that can't happen with these two methods. Other software
+can set the fan levels with them, but it can't pick a sensor or set its
+own temperatures.
+
+> If it is the former I lean towards 3.
+
+With option 3, I think writing to pwmX_auto_channels_temp would do
+nothing in the firmware. It would only change which temperatures the
+driver shows.
+
+After my tests, I like option 2 more. pwmX_auto_pointY_temp would show
+the temperatures of sensor 4. Fan 2 usually only has sensor 5, so if a
+fan doesn't have sensor 4, the driver would show the first sensor it has
+in Fan Table Data. Is that OK with everyone?
+
+I also found two more things on my LOQ:
+
+- A temperature is the end of its point, not the start. Points 3 and 4
+  of sensor 4 are 64 and 71 C, and the fans only sped up after the CPU
+  got hotter than that. The AML of the LOQ 15IRH8 [3] (line 138515) fits
+  this, but the one of the LOQ 15AHP10 [4] doesn't seem to. So I won't
+  put it in the documentation. Derek, do Lenovo's docs say anything
+  about it?
+- A fan can also follow a sensor that isn't listed for it. In Fan Table
+  Data, fan 2 only has sensor 5. But when I heated up only the CPU, both
+  fans sped up together, at the temperatures of sensor 4.
+
+Derek, thanks for the sensor list! Btw, CPU power and GPU power (6 and
+7) are swapped between your two lists, but no issue :) My dumps only use
+1, 4 and 5 in Fan Table Data.
+
+[1] https://github.com/hhd-dev/hwinfo/blob/master/devices/legion_go/acpi-N3CN39WW/decoded/dsdt.dsl
+[2] https://github.com/linuxhw/ACPI/blob/master/Notebook/Lenovo/Legion/Legion%20Pro%207%2016IRX8H%2082WQ/AD748CA8B13D
+[3] https://github.com/linuxhw/ACPI/blob/master/Notebook/Lenovo/LOQ/LOQ%2015IRH8%2082XV/2941E20C751F
+[4] https://github.com/johnfanv2/LenovoLegionLinux/issues/650
+
+Thanks,
+Punnay ^.^
