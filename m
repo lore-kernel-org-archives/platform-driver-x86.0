@@ -1,81 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798776577;
-	b=AGaLFUntpRuvdoo/6tf7oaWRPOQAT/V95MosUjUa1sfcjjo6eNJE4fPn5SDump6YgeGN
-	 8D+Evl9bcOpkS0z/ncXtttWZ4JPAQyBuwIz8txhFs8M8HZao5xAKD7nDR7ALvkGzyK58F
-	 5CJoDaZP50a+ChNiGRxICVzRa5To50YSlCaZiLVDdxFSaOSnn1+XZwJOzgAqlD567AXW0
-	 I8pQ3QD8MEnF8uM+5kInuMDvkCHRsiwnyiSCQOBMD53dm8aaxtNETdBQJLdQM0VPpWeWL
-	 JmphzL409GqcFS4ouvtaP0ebkb6YgETE4jk6O7iFiO4P8UIZyW+eJLWrCVo0gBfaeZQ==
+	t=1798783664;
+	b=b3lcujEOkksWyHYWKWF3+oMHA2L3UkMWa4bGiWm+0zXxHp8nI5aVB9ltigWFe+szX63m
+	 YOzS6KW9IyEE96RL9PnCxLkUUJ/3zgKbHaIPc6PhaTB9eG4+EXLRk7ryMHkH+CYY5xi+I
+	 TjPt+GMz9HNAxzUAePFARFzBHKdNWQHWAgnVl9hqb61ycBXmrk2fzD9ualxHLDk/suh6W
+	 9iO3g9HAD8bepK6ldWY5OpWQCqOFZS2J+1bsWC/l12PTtUDEJihoG1tp1cOuIf8t0C3Di
+	 JpOYpWdpZ1e/T+dWOcJe83UsoSyemQABQxMPdYOYHZoZ0MU+tEd7w1HlxnfZL0Lwrcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798776577;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=LdP3N8VAx0L4kHLRvIhQAb+hl+rIXtgTK8dMosWzzUk=;
-	b=NVl2hoB5OokgyQa7mXqJLZZF5Uc61RTFtVEh17SklRvwpaCQXlEiLkYcA4P9UvzC41hb
-	 o2btofW5yJg/h9lv5820G23He5Mrn1Ui3dAVTDUXRFX3wQ6un5Ogjm9AiFoi0o1Y8/rvk
-	 IhcfAhDqaIVCsViHa01TojmiPVzQFk8I7X70HCmwAxWpYssyEgRL7Ubh4aNi1+p4KCyhA
-	 DEoWEiWyMw+dlveCH8DDQdD78lgcD7xYW/5nHEBPaJmgB3v49/myFyzHXedjZiafAJtca
-	 v2pvWGH/XctXj+JdI5tS6MD/cPNmEheD4F1I+gi+kX5kIszspf+b3xqn3xZCdzVZmxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798783664;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=D8jxK3eYTdd8SJRaXPy9I6RkTe9bCqLmbtZDLXOGlKo=;
+	b=01RXGvYTsHFd+lPM4mZVl72lSi2FbZ0C6e1TW7lsdkOA0yNTHdk/tff35Rwrt9I7wxC0
+	 MImTm/fXCF9DFJWpPouBVsgS6mDUaBL5EN4mxDvxgpR/UgN0IvSUmt5LfRQiJvaIUjBCu
+	 qPhKy4cwW/6brAYC7h/uvbJeIC6MACnoRGsgkAXwDPAkzYOMECSZ17cJp7QujcBZrlHJ1
+	 kpZ2m1KbrZ27Cdh/zjkiFKxPddcqsoESMFfxqBq5NyzoVQBjbHEjM7TJJLwpCxN4i7pHM
+	 8xHSDRSK4DoiyaCKprYNSlqgkSRX0tEp2G2yyQFButh+8K0x7OU61/Asb9lGIF36rAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="D4FOvT4/";
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xNe/j/8K";
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BACC606A31F;
-	Fri,  1 Jan 2027 04:09:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BACC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A7A0606A31F
+	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 06:07:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A7A0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D4FOvT4/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xNe/j/8K
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38d03109f4cso2009673eec.0
+        for <platform-driver-x86@vger.kernel.org>; Thu, 31 Dec 2026 22:07:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798776576; x=1830312576;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=LdP3N8VAx0L4kHLRvIhQAb+hl+rIXtgTK8dMosWzzUk=;
-  b=D4FOvT4/xQI2Ha6M23A2mYF0DI/mabv7/dBpOcGVEYsfVRdp8bixjliC
-   AqjgMrNnHHlWZuZ/kAwHwhUvmXv1DvCZAZ9VmxPMp0Nmx2Tlv8esIhhOH
-   m16M5uckmocpMxT3SFEDH2+FPyhNBMvqIhMTDnuRCAlHvhscwrofS+dLQ
-   7x+F4BpT0EOwzqUkNy5mSxwvpSBLc7FeTqNFy5AL8hEum4vyqsWBtn5Bn
-   0qQtbGz0PD4xpRcpzKWH0N09fwMRNY+1o7G9e4oZ4LXClu2REqhoGl9p0
-   bZobYXB7wR/n7e/CgHEbLwqCOU3JfaXz/DSvCigtO4acaZaNxNuZbu5sf
-   Q==;
-X-CSE-ConnectionGUID: xR+y3xJJRpinnbkgG9wU8Q==
-X-CSE-MsgGUID: RjFvKkJ4QxyA4wi/pdyQdQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7597064"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7597064"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 20:09:36 -0800
-X-CSE-ConnectionGUID: p+C0UuNpSwG95M47yvCaSw==
-X-CSE-MsgGUID: tKYJ4e2PRmiWGtcwhwEJ0A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="17794033"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 20:09:34 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjTxL-000000000nX-3QXe;
-	Fri, 01 Jan 2027 04:09:31 +0000
-Date: Fri, 1 Jan 2027 05:08:51 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jacob Robertson <jdrober98@gmail.com>, dan.scally@ideasonboard.com,
-	sakari.ailus@linux.intel.com
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com, linux-media@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH] platform/x86: int3472: Add board data for Panasonic
- CF-33 Mk1
-Message-ID: <20270101050426.1vjjv7uB-lkp@intel.com>
-References: <20261231172441.3932-1-jdrober98@gmail.com>
+        d=gmail.com; s=20260707; t=1798783663; x=1799388463; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D8jxK3eYTdd8SJRaXPy9I6RkTe9bCqLmbtZDLXOGlKo=;
+        b=xNe/j/8KVf0heKLG2jZiONDKWobfik1oQlxr70Htm/uXuDYffAWW1Yrdz4/17EnjEk
+         RhYDALaa4FPY7YOnRpDqtHI8QZbTHWceIioAUH28LVybKgc4tePrNdcPx5fRAF9s9ha2
+         Eq95IkJmO1GIyX3nDBqZ9DAbO8N7qkOS8BHvlufbL9xl0yxK/PXv9OSMNTUJ58iI0Shb
+         +LAlP+M99MRUqhS2O9M0DQu4NGkPh9tfz5iFrJNKfkpb1093GOglZEHHZyfrEnOr+IIZ
+         prYqn8VGI+ew3a3cTq025qn5k1+MElG/pGtJCY24pVCEV5y6nsBpAv9KRb9Dl1guYn9a
+         oSvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798783663; x=1799388463;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D8jxK3eYTdd8SJRaXPy9I6RkTe9bCqLmbtZDLXOGlKo=;
+        b=mqk2n9TJzo8f7RSjoCCMm4hROWtHh5Ja4cuHdackbPy39z3eB5uBvUfmi1ngvvppuW
+         ymkO2Et7+dtcJRSmt4x1eV5tYRzsGpEq6vFzuESZR76kkpgSqhFeiEg+dP0G77m8eNap
+         heeHKp4O4oOSyVuoWMQVEskjRg9nQQ9BHm9VZyoperlRMyEADOE1CNjfILt7KT1WP3Ok
+         z2UqyYVJ/Ft+JqYnsLD2ttv/+5nAz6AlhptqMqRqAVxuDLSr8uFOY5ZQelTtaZ8KqE+P
+         Vh77GfU95MqYoxNlnEE76oeTCrxueMOrAWkT/6IDQzqBBbGmn20JfmqmaGns4pmUzO+x
+         SLKw==
+X-Forwarded-Encrypted: i=1; AL+hErEEhuky8VSoTGlwiWhJmhweNzGQpzvxJwR4fSQtMyIaOOAC//6WkPIQ5MdXkGmzMDdPdKnAsh5rtvEr1SydHRIPKhHP@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFu8S7dAAoEA/lGQFfD7QBwTQfNHG/8AvepIIbHj+1BV1Jh0IB
+	i8DiV2smzg7a14kxOQ1mjMCxDUaigKIuvQjXq9+35OhecgVoyzUW7VHX
+X-Gm-Gg: AZFdTZeN6m/kzz+yPf+9CbmrQHCw+lv3lFlPB0kxK0w1SIqiyZmOxi4BBGPTQCmSO+A
+	JYYSOFC29Om9Qc57O8e2Es8uv2aj+sgd81U6gNlSFsVngqTDRSarTqjZnrx+ihXVqAHCLRHo8zK
+	A0TN1ae2rFtYqYZTDbfyQ9abFFTDTjAss1YoWu46VrBAbVG8rfJ6sFfQ6COVu6DMiy/a4TaMGvY
+	mXPbBfhpBdyIJdJ3HfOq/QHhNfcNvHd+MQWKU2Vyaeu0WFRRRfa/hq72C3ub5THoPoRSsdOd/JZ
+	apYEBX2TO7obiQjGasMMJKChS4zfOEFrxZxfRbQM/ntY9qPHNglpZjUDCWfJFOKSJqj2aKOT7VX
+	8/eqsZmTwE9kp/uEDLqmig3Ds4xTEI2OkUyM/bTPurub2SYSHs+Q6gejaBWv1P047rZ/5SH39wK
+	sp6wRbm/OFrUbQtrEgXtbnTGVsWK3Zp4ALDSEEVdLGH08ACvvKHcE0LjNzVpSNx3ffRJJZwpN1z
+	Al1/FqHl7rzhfZz+xJyUL5jdJqRKuIfJPnOtNTH9WweD9EEGxfjsgWMJzJpYrH6Ut7MnbUeMl+H
+	AN6X4RkjtOV2JzYe4MUnxIIwtp2CH3JhjGjfBjTXAid3ErVKWjaXSI75bFv2S8Srw0nNWHg4tsq
+	S1/1qBwcPqy7UhepWnsX6RxZIvwC6DcK5fUFWk8btVdfFFgVtfPSdWAOg3uIzJ84LwtE4PtwFC+
+	DYvZzpHMo3u94=
+X-Received: by 2002:a05:7300:e686:b0:382:61d0:f375 with SMTP id 5a478bee46e88-38b18205cbfmr50670226eec.7.1798783663019;
+        Thu, 31 Dec 2026 22:07:43 -0800 (PST)
+Received: from laptop.tailnet.hchu.me ([175.242.198.51])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm72160883eec.26.2026.12.31.22.07.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 22:07:42 -0800 (PST)
+From: holybaechu <holybaechu@gmail.com>
+To: Joshua Grisham <josh@joshuagrisham.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org,
+	holybaechu@gmail.com
+Subject: [PATCH] platform/x86: samsung-galaxybook: Cache charge end threshold
+Date: Fri,  1 Jan 2027 15:07:36 +0900
+Message-ID: <20270101060736.804104-1-holybaechu@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -85,56 +98,164 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231172441.3932-1-jdrober98@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Jacob,
+Reading charge_control_end_threshold calls the CSFI ACPI method, which
+triggers an SMI. On my Galaxy Book6 Pro (NT960XJG), this stops all CPUs
+for 2.6 to 6.2 ms.
 
-kernel test robot noticed the following build warnings:
+The power supply core reads every battery property whenever it sends a
+change uevent or the uevent file is read, and i3status reads that file on
+every refresh by default. With small audio buffers, a single stall is
+enough to cause a dropout.
 
-[auto build test WARNING on sailus-media-tree/master]
-[also build test WARNING on linus/master v7.4 next-20261229]
-[cannot apply to sailus-media-tree/streams]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Cache the threshold when it is read. Drop the cached value on every write,
+since some devices don't keep what was written. Don't cache anything
+between suspend and the end of resume, since another OS may change the
+threshold while the system is hibernated. Writes still check the current
+value on the device first.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jacob-Robertson/platform-x86-int3472-Add-board-data-for-Panasonic-CF-33-Mk1/20261231-112441
-base:   git://linuxtv.org/sailus/media_tree.git master
-patch link:    https://lore.kernel.org/r/20261231172441.3932-1-jdrober98%40gmail.com
-patch subject: [PATCH] platform/x86: int3472: Add board data for Panasonic CF-33 Mk1
-config: x86_64-rhel-10.3-rust (https://download.01.org/0day-ci/archive/20270101/20270101050426.1vjjv7uB-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101050426.1vjjv7uB-lkp@intel.com/reproduce)
+The downside is that if something else changes the threshold at runtime,
+reads return the old value until the next write or suspend.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101050426.1vjjv7uB-lkp@intel.com/
+SMIs per CPU on the Galaxy Book6 Pro, counted with MSR_SMI_COUNT:
 
-All warnings (new ones prefixed by >>):
+                             before  after
+  10 threshold reads             10      0
+  10 uevent file reads           10      0
+  5 change uevents                5      0
 
->> drivers/platform/x86/intel/int3472/tps68470_board_data.c:419:41: warning: unused variable 'panasonic_cf33_1_tps68470_vio_reg_init_data' [-Wunused-const-variable]
-     419 | static const struct regulator_init_data panasonic_cf33_1_tps68470_vio_reg_init_data = {
-         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   1 warning generated.
+Reads also returned the new value after writing 80 and then 100.
 
+This was tested on v7.4 with "Skip unchanged charge end threshold" applied,
+but without the suspend and resume changes, since the driver has no resume
+handler there. Those were only tested in QEMU with a mock SAM0430 device.
 
-vim +/panasonic_cf33_1_tps68470_vio_reg_init_data +419 drivers/platform/x86/intel/int3472/tps68470_board_data.c
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: holybaechu <holybaechu@gmail.com>
+---
 
-   418	
- > 419	static const struct regulator_init_data panasonic_cf33_1_tps68470_vio_reg_init_data = {
-   420		.constraints = {
-   421			.min_uV = 1800600,
-   422			.max_uV = 1800600,
-   423			.apply_uV = true,
-   424			.always_on = true,
-   425		},
-   426	};
-   427	
+Notes:
+    This applies on top of "platform/x86: samsung-galaxybook: Skip unchanged
+    charge end threshold":
+    https://patchwork.kernel.org/project/platform-driver-x86/patch/20261229145707.368069-1-josh@joshuagrisham.com/
+    
+    Claude found the cause, wrote the patch and ran the QEMU tests. I tested it
+    on my Galaxy Book6 Pro and reviewed the patch.
 
+ drivers/platform/x86/samsung-galaxybook.c | 54 ++++++++++++++++++++---
+ 1 file changed, 49 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/platform/x86/samsung-galaxybook.c b/drivers/platform/x86/samsung-galaxybook.c
+index 4ef581187..b9f92d45b 100644
+--- a/drivers/platform/x86/samsung-galaxybook.c
++++ b/drivers/platform/x86/samsung-galaxybook.c
+@@ -56,6 +56,11 @@ struct samsung_galaxybook {
+ 	struct input_dev *input;
+ 
+ 	struct acpi_battery_hook battery_hook;
++	/* block in case charge threshold is read and written in multiple threads */
++	struct mutex charge_threshold_lock;
++	bool charge_threshold_valid;
++	bool suspended;
++	u8 charge_threshold;
+ 
+ 	u8 profile_performance_modes[PLATFORM_PROFILE_LAST];
+ };
+@@ -453,9 +458,21 @@ static int galaxybook_battery_ext_property_get(struct power_supply *psy,
+ 	if (psp != POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD)
+ 		return -EINVAL;
+ 
+-	err = charge_control_end_threshold_acpi_get(galaxybook, &value);
+-	if (err)
+-		return err;
++	guard(mutex)(&galaxybook->charge_threshold_lock);
++
++	/*
++	 * CSFI stalls every CPU for several milliseconds on some devices, and
++	 * the power supply core reads this property for each battery uevent
++	 */
++	if (!galaxybook->charge_threshold_valid) {
++		err = charge_control_end_threshold_acpi_get(galaxybook,
++							    &galaxybook->charge_threshold);
++		if (err)
++			return err;
++		galaxybook->charge_threshold_valid = !galaxybook->suspended;
++	}
++
++	value = galaxybook->charge_threshold;
+ 
+ 	/*
+ 	 * device stores "no end threshold" as 0 instead of 100;
+@@ -495,6 +512,11 @@ static int galaxybook_battery_ext_property_set(struct power_supply *psy,
+ 	if (value == 100)
+ 		value = 0;
+ 
++	guard(mutex)(&galaxybook->charge_threshold_lock);
++
++	/* the device may not keep the written value, so the next read must ask it */
++	galaxybook->charge_threshold_valid = false;
++
+ 	/*
+ 	 * rewriting the same value repeatedly can drain the battery on AC power;
+ 	 * only write the value if it is different from the current one
+@@ -550,6 +572,10 @@ static int galaxybook_battery_threshold_init(struct samsung_galaxybook *galaxybo
+ 	u8 value;
+ 	int err;
+ 
++	err = devm_mutex_init(&galaxybook->platform->dev, &galaxybook->charge_threshold_lock);
++	if (err)
++		return err;
++
+ 	err = charge_control_end_threshold_acpi_get(galaxybook, &value);
+ 	if (err) {
+ 		dev_dbg(&galaxybook->platform->dev,
+@@ -1447,6 +1473,19 @@ static int galaxybook_probe(struct platform_device *pdev)
+ 	return 0;
+ }
+ 
++static int galaxybook_suspend(struct device *dev)
++{
++	struct samsung_galaxybook *galaxybook = dev_get_drvdata(dev);
++
++	guard(mutex)(&galaxybook->charge_threshold_lock);
++
++	/* the threshold may change until resume has finished, so do not cache it */
++	galaxybook->suspended = true;
++	galaxybook->charge_threshold_valid = false;
++
++	return 0;
++}
++
+ /*
+  * The firmware forgets that the ACPI device and its features were enabled
+  * when the system is restored from hibernation, after which every CSFI call
+@@ -1462,7 +1501,7 @@ static int galaxybook_resume(struct device *dev)
+ 					    GB_ACPI_METHOD_ENABLE_ON);
+ 	if (ACPI_FAILURE(status)) {
+ 		dev_warn(dev, "failed to re-enable ACPI device on resume\n");
+-		return 0;
++		goto out;
+ 	}
+ 
+ 	err = galaxybook_enable_acpi_notify(galaxybook);
+@@ -1485,10 +1524,15 @@ static int galaxybook_resume(struct device *dev)
+ 			dev_dbg(dev, "failed to re-enable block_recording, error %d\n", err);
+ 	}
+ 
++out:
++	mutex_lock(&galaxybook->charge_threshold_lock);
++	galaxybook->suspended = false;
++	mutex_unlock(&galaxybook->charge_threshold_lock);
++
+ 	return 0;
+ }
+ 
+-static DEFINE_SIMPLE_DEV_PM_OPS(galaxybook_pm_ops, NULL, galaxybook_resume);
++static DEFINE_SIMPLE_DEV_PM_OPS(galaxybook_pm_ops, galaxybook_suspend, galaxybook_resume);
+ 
+ static const struct acpi_device_id galaxybook_device_ids[] = {
+ 	{ "SAM0426" },
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.98.0
+
