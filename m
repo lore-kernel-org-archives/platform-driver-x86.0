@@ -1,69 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798786044;
-	b=MH8gozZTASiqwNh3XpA9IMpB5vTM/vF9gqTU1ff/J3i0GcwdBT3hHraQlUdGTQXqzJoM
-	 jhdJm2TtX0iF/+ZdF6/bFk12OIs6Kq4/RNLDzWGHhFoMT83E3o6zq+2cqrnjfTqpIwlS9
-	 iWz4KYZ/ccevqJ9zaNtyI7/k2DCNi7nHfZ1lkNzxYDnvNGdd413Z/T6tTjNgLF20crC2y
-	 fsysnRGdGk1kIorItw0IS3C6CRPQe5UuI5ztbq24h+xeoqOzOUI+zbqhA79Rv0vf+S5zc
-	 7cALWSnTtn0DQH4jPyPFXuZ5nJRafVAzthq5hMkIIxt9vcUq4aFEJvVdO2ak/u4bwpA==
+	t=1798787475;
+	b=esE1GcAiJHzd1clxs5/NHEb93sVo7K69xoB053CTwAQTmLHkmI1V7V09H3BaZbP5+bYM
+	 7nStwsLzJl5mUgogkH2wNGVpkekHep7EODQDhPzZtMNNJWGSk5Zs86X8+6+Yboyey+HMr
+	 nHQuAcNLCnnLQtKZAlPjJ5uCbTyvvfwBafUBrhlo1tSzUO6Ys6M72EOk7XsygxZs2oCcA
+	 RNgONJbMhnmsb7nrAUww9vhiKWSj9Sj7QKYDRoPsOD3p71rCcUwGXDTW+8P0qyiIZd8yy
+	 AOLdXpzSMXadaqHZ4ZMxIXojAAT4RBDEzLXhq+n7YOksFn2B9MbX7tfakd0a1+4ynnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798786044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798787475;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tYCb2CYPiyUFeTsNMPPuN/ArmzqL7Ixzw7J03EVBOHU=;
-	b=ltQ7qOe0Gwox50NtRajnitaoP4lUrbSSouW4bzG1Mj44p3vsSMz4ZrQ+0DirSpNw6ISO
-	 KYVZ8lG++X4PzMTSjE9MHnCYuhPPpEsKa0jcJJfxaI3VVeU+jwd+MKopDBCeIWRRTIimM
-	 4X7JM+yR2r7UyF4AU+vwGOhDqtIbM1IbjaEKUpQ6QPetTL5rUiAZiJQf+zB9G79+jgEr9
-	 pRwpJz6ygvTscpyFBN7meZz8NGj1yF7DCkVcXAevh0cm2m/lxhKL1A4Zx42oL/HHmyPf7
-	 H0hRXgWV0zpqV9FyJa8OJgecuH6da9THo0sGa9DgbLHvwKzZ6MJWk+XeUDfNK6U5H/g==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=iGHObU0oJAbIoTucQaOzmqwg302L+Yb8hpEMHCkVcGg=;
+	b=3wzg9y6xKgC75Ysq0xYHbXC95rmQVQ6NI7IB2cfP49vZJHydKpLGQO43BB/NUMy4MUi3
+	 9uR5kgueIomMUnUnIgzl4GSYQ4XEU0yFndxcEMnpPzLu6ZVZ3kb/JmAsQTbqrsZ4NFgHQ
+	 SWrrEQOmBSjd5G2+3e7//zAqpI3wtzgBTgeV7qT2XzbBy7ZfMciD7LGjcXCJkxs3LGPjO
+	 kteLBmfUbMSFfmu/UlFKKmc5sFrOSi+NKyxtnz5fVZvqoN5nut6z5YkeclRfSQNMj2U18
+	 Tw0A1Fegs1gWG3FGjUl8DIXAvlWtDUAg4/Y/772pLp5IkjhJTNIMYTkLBmatKXaFxtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BItVzxii;
-	arc=none smtp.remote-ip=91.218.175.81
-Received: from out-81.mta0.migadu.com (out-81.mta0.migadu.com [91.218.175.81])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WPudOjvp;
+	arc=none smtp.remote-ip=95.215.58.140
+Received: from out-140.mta1.migadu.com (out-140.mta1.migadu.com [95.215.58.140])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E117606A31F
-	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 06:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E117606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81148606A31F
+	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 07:11:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81148606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BItVzxii
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WPudOjvp
 X-Envelope-To: platform-driver-x86@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gMIoZ2lLmAhKgcFC+zBnp6WJPG8DhfNd7wK3ZrqqZo8=;
+DKIM-Signature: a=rsa-sha256; bh=9OykCca+XLhPTkKwThTrTQHqT3dTw9UND120Z2toTto=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798786041; v=1; x=1799390841;
- b=BItVzxiii3T/WZ01+E0ihUpLFFQx+GVh3pl9rEjSI63ssIEc9hfs3EaqfAT5kh3JZPezU3uV
- vMoQ9hOXEuWUcB9ZyCF6PH1MnNRZVEfOt8WDH5lxLScGM/HVSrrMokH8T2+06SAAIFYVY9nCU1m
- fvzeh7FQ4ueGHBwTWylsgs88=
+ t=1798787471; v=1; x=1799392271;
+ b=WPudOjvp8yVdwXONEGA2/oqiSi9KekNDGALkKr4tIa1rCirT/8jcvNenXBTMWNWRGocPRpOG
+ ESke8ce7AdtwM0mWP1D2DPmZhkyxmP0A1EUIn+3F3e/+MQ3XAnvTdF+dbJ3U032nBPVs1Z8xWt0
+ Q+/vW2pmUQjhoGE21W6vjodE=
 X-Envelope-To: platform-driver-x86@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f0619739c5dbf0c5;
-	Fri, 01 Jan 2027 06:47:21 +0000
-X-Mizu-Trace-ID: f0619739c5dbf0c5
+Received: by smtp.migadu.com with ESMTPS id 514437a27082d444;
+	Fri, 01 Jan 2027 07:11:11 +0000
+X-Mizu-Trace-ID: 514437a27082d444
 X-Migadu-Flow: FLOW_OUT
 From: Muhammad Bilal <muhammad.bilal@linux.dev>
-To: prasanth.ksr@dell.com,
+To: Shyam-sundar.S-k@amd.com,
 	hansg@kernel.org,
 	ilpo.jarvinen@linux.intel.com
-Cc: mario.limonciello@amd.com,
-	divya.bharathi@dell.com,
-	Dell.Client.Kernel@dell.com,
+Cc: Sanket.Goswami@amd.com,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Muhammad Bilal <muhammad.bilal@linux.dev>,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] platform/x86: dell-wmi-sysman: fix heap overflow in populate_security_buffer()
-Date: Fri,  1 Jan 2027 11:46:58 +0500
-Message-ID: <20270101064658.62772-3-muhammad.bilal@linux.dev>
+Subject: [PATCH] platform/x86/amd/pmf: fix deadlock between open and unregister
+Date: Fri,  1 Jan 2027 12:11:02 +0500
+Message-ID: <20270101071102.79461-1-muhammad.bilal@linux.dev>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20270101064658.62772-1-muhammad.bilal@linux.dev>
-References: <20270101064658.62772-1-muhammad.bilal@linux.dev>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -75,47 +70,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-current_password_store() updates the password without wmi_priv.mutex, so
-it can grow between calculate_security_buffer() and
-populate_security_buffer():
+amd_pmf_cdev_unregister() calls misc_deregister() with pmf_util_lock
+held. misc_open() calls amd_pmf_open() with misc_mtx held, which takes
+pmf_util_lock:
 
-  BUG: KASAN: slab-out-of-bounds in populate_security_buffer+0x8b/0xe0
-  Write of size 511 at addr ffff888006618ac8 by task init/57
+  WARNING: possible circular locking dependency detected
+  init/1 is trying to acquire lock:
+  (pmf_util_lock){+.+.}-{4:4}, at: amd_pmf_open+0x13/0x40
+  but task is already holding lock:
+  (misc_mtx){+.+.}-{4:4}, at: misc_open+0x53/0x3b0
 
-Take the mutex in current_password_store().
+An open() racing with unbind hangs both tasks, and every later misc
+device open with them.
 
-Tested in QEMU with KASAN, with an SSDT providing the WMI methods.
+Use pmf_util_lock only for pmf_dev_handle and call misc_register() and
+misc_deregister() without it.
+
+Tested in QEMU with lockdep, with util.c built into a test module.
 Not tested on real hardware.
 
-Fixes: e8a60aa7404b ("platform/x86: Introduce support for Systems Management Driver over WMI for Dell Systems")
+Fixes: 98432eec3180 ("platform/x86/amd/pmf: Add util layer and userspace character device interface")
 Cc: stable@vger.kernel.org
 Signed-off-by: Muhammad Bilal <muhammad.bilal@linux.dev>
 ---
- .../platform/x86/dell/dell-wmi-sysman/passobj-attributes.c    | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/platform/x86/amd/pmf/util.c | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/platform/x86/dell/dell-wmi-sysman/passobj-attributes.c b/drivers/platform/x86/dell/dell-wmi-sysman/passobj-attributes.c
-index 79b8f1e34e16..954728554ae2 100644
---- a/drivers/platform/x86/dell/dell-wmi-sysman/passobj-attributes.c
-+++ b/drivers/platform/x86/dell/dell-wmi-sysman/passobj-attributes.c
-@@ -6,6 +6,8 @@
-  *  Copyright (c) 2020 Dell Inc.
-  */
+diff --git a/drivers/platform/x86/amd/pmf/util.c b/drivers/platform/x86/amd/pmf/util.c
+index 1f092d571efe..c17bcc56af4f 100644
+--- a/drivers/platform/x86/amd/pmf/util.c
++++ b/drivers/platform/x86/amd/pmf/util.c
+@@ -183,19 +183,25 @@ int amd_pmf_cdev_register(struct amd_pmf_dev *dev)
+ {
+ 	int ret;
  
-+#include <linux/cleanup.h>
-+#include <linux/mutex.h>
- #include "dell-wmi-sysman.h"
- 
- enum po_properties {IS_PASS_SET = 1, MIN_PASS_LEN, MAX_PASS_LEN};
-@@ -61,6 +63,8 @@ static ssize_t current_password_store(struct kobject *kobj,
- 		target = wmi_priv.current_system_password;
- 	if (!target)
- 		return -EIO;
+-	guard(mutex)(&pmf_util_lock);
+-	pmf_dev_handle = dev;
++	scoped_guard(mutex, &pmf_util_lock)
++		pmf_dev_handle = dev;
 +
-+	guard(mutex)(&wmi_priv.mutex);
- 	memcpy(target, buf, length);
- 	target[length] = '\0';
+ 	ret = misc_register(&amd_pmf_util_if);
+-	if (ret)
+-		pmf_dev_handle = NULL;
++	if (ret) {
++		scoped_guard(mutex, &pmf_util_lock)
++			pmf_dev_handle = NULL;
++	}
  
+ 	return ret;
+ }
+ 
+ void amd_pmf_cdev_unregister(void)
+ {
+-	guard(mutex)(&pmf_util_lock);
+-	if (pmf_dev_handle)
+-		misc_deregister(&amd_pmf_util_if);
+-	pmf_dev_handle = NULL;
++	scoped_guard(mutex, &pmf_util_lock) {
++		if (!pmf_dev_handle)
++			return;
++		pmf_dev_handle = NULL;
++	}
++
++	misc_deregister(&amd_pmf_util_if);
+ }
 -- 
 2.98.0
 
