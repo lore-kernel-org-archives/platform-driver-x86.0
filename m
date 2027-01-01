@@ -1,95 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798842352;
-	b=Lrs9iiLlwPaC+hpMIZ/cSQCjgIY2stTQfsYUTN1viScsNv7lvRitwiDYYL/SSNwEGPkH
-	 U75b1U7p3YXQyUUjt9jjwRIC3gilO8C1nF5OnI2XHg0qW6c4Gvk9+X6ACw3c567MXAH5o
-	 X3sQG9eYrQj/WLBs634joBwpnrPyJ+PuSTpL+ZPR7GaoQa+qedfSM46+rpvmIvPbLCmv/
-	 Gnumtx4aaHib6XzZbIMFXs6w1eX7eo+Y2I6E/0tKitrC4HXfdOma7Wrq+evUCdNox+XM0
-	 FVqs/bIxDzQYsfupiw2KPoOVvi/QE2AY6QGmOEsrcs699rwcvgV31dq+naUOc34BIMg==
+	t=1798844143;
+	b=QVt2cAorJf4J+atvuPeVrcUiWl87MsB5v7NZFvq04Sr0AOJ6iMlsWb1xcrJb7W00Jvc6
+	 GfLC8RvTckDcSgiwTp7K8Hai6s/+v5lsHzEvkVhLfPL/BQUJdawtRfSP03fJUlSQvEov6
+	 R9cjpqYjJl2pJoi0oJqXfigvqtqocG3oZSPnRTfFwq3oPIKPcz7CKNI36cPlU3rXrJrVc
+	 BS34rF9I92VDROaaa02RdpFRdCIg5xusAC/EUT7KLPaeJx1mfYKoq9z1j6RQNY8fHZbq2
+	 My0s2vVgLvta1f8Xazisqa/YjpsAB6P935s32c2Ra2qFb4fhCQYId/HstQ1CzYqP+CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798842352;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=gpvrjjbHURELQ08Qjke7EYgXe4dmXeI8e2+h7InuXPA=;
-	b=zkEFacwTlVkwa/kFfxy5XejVtD0TvsvkmH/EiExZo/GNV0RcFnYnty4pwz7gKm+2rJ3/
-	 aXJ2zOZqUh6fkrF2OTGhgCJjm9KP6dGUG4aHKe9da+KeGK2M1/X1qz/zAf0Gf2FHigAaH
-	 N87Y8Pjk0cgVm1g8R2bAATdEPNoHRGRbL4okFLCQhhWfwH8lDjN8UAv5pBIjB+xwVWmuZ
-	 yf2KNzYVWzgRqU4pzAeacvrsUhEnExOZm0sOGv6HN76vdKkvlhxKm1KVpRMh+cp2Hhi6R
-	 4EFzmQYIIM8Vl5/sB83+V/M2NlSl8UH/Q2jgDdKdjLnFhDllucX8afO+Nf8mRPq2PZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798844143;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=caVs/3I7P8Ew/ynrGE6UN0gSegcnpTEz8ZnuPEwoCU8=;
+	b=etOPtyOk6XUyN04mPt+VTGLcXP8jK07CoICQR2UOats2JhjNWMdNkq5QY+nU1dYzyEoQ
+	 5AqOR+DtK7/sQoYXMg3gDJbIiqjQ+ZfF1f+DTjmreMZsRV0wRdLTrIotjnOtSzOMZVy/4
+	 O4BXf7kgGRiXzHF3xL9OyHBNcgYSoShu4QuR0vK+A2tEjpfCy2kB3yk7/jTAI8qiI2h6a
+	 /5JrSeXnPLTx8tcnOZ4Fb/eej5WjxPf601PfIiAFmqoTNL4tNjHtXUbkTkdZWfrO712RT
+	 Quxgu0ZoqvzrY82daF4IwMz32x4mmhiAskRsBxdf8dpSoSawo84mh3nnrDEyP42dX6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DK4TaiNj;
-	arc=none smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b="KcxT7/k5";
+	arc=none smtp.remote-ip=212.227.17.21
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E53606A31F
-	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 22:25:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52E53606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8795C606A31F
+	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 22:55:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8795C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DK4TaiNj
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b92f9a2d8dso60093237b3.1
-        for <platform-driver-x86@vger.kernel.org>; Fri, 01 Jan 2027 14:25:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798842351; x=1799447151; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gpvrjjbHURELQ08Qjke7EYgXe4dmXeI8e2+h7InuXPA=;
-        b=DK4TaiNjGSEZL5nhhp6C8EONGX8/dhV+PX2NU4WD4hx9CZjZfTmK+FaLsw/PxGBE/c
-         NeMTY+SJm3E6rxxtNXR3MWqY4I6ii8G3DwtWWnGXZMjaUjNmp/iuEkywGcRqhh+1bWq0
-         GOpt8oHs7qjQhy1AxAV/LV7qvf4Ic4geC8TLRNmXa4X7sGx7qVcm7Y25zV0i0Cw/dIWf
-         nC3ASpHc1drxMa3OCWh9uWqNUQ/AeaLdXIEMC77GwD4PKdnOaRF0rhtUpBggMX9hzEdg
-         VacPx985yvVQBu8qUpn9xgrAr1Zx5ktYmIgPa8hvv7AomqhHZOdfe4GbxjasGME00mcn
-         VrPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798842351; x=1799447151;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gpvrjjbHURELQ08Qjke7EYgXe4dmXeI8e2+h7InuXPA=;
-        b=g3U2MH+w0ZyQ5auTpzxXzDDoVUS1xJSsLCSVFbk3aelvWNOBSQvFR4kzsermjbSeFs
-         TEg7x+UL0ToLUGmSKAfDfasQ+qNYw6vfFMXuMbBwiLpsaiLXacmQSUDwB7EAYCZosjIL
-         /SnA/q1IKBwYEbjI82K+Ymwo5bEMSQlfJgXT8/t6iVepledHITRsrYTSF/EXqqCBEe3J
-         zB/1PaBWJtQC/DIEzjU9N8FgpKMLvePXn7h4LlNsVFCybDxd4nR34I8RbgoH3xUJY4gf
-         umbbeZtrtuFrwQbICibKY4T6+mWhT+pJSVKPnsA908MRzafa2w8721lvmohsUWcIBhol
-         H/mw==
-X-Forwarded-Encrypted: i=1; AL+hErGa1gQTPkMfaIeUUqEoVmyr4NIQZOt1XUeK8mn0L0Oof8Mw7JiiV976a6j9z2Y0nZOWoO6neyuKcFbrsGDicJjU5ifG@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7avmBqPYznz77ieen7t5z0C0yTwGU6ausaQklgDDP2lIALiKJ
-	PhuvUpQZnBwTT2LNYvTWAF5QZ9XEx/G/mQ3PPpT+jqdDGJW32ML3xOVc
-X-Gm-Gg: AZFdTZcBHlSIQodEeJKjaRKPd/xC35ANw0rwqBKvI2qad6oIewOmy0KoDYWd2k/uhLM
-	RgESkXzREriiWeMvlBPydXP2U51wXyTAcga2yWL+kOXEw0LlYibYK7LotQFJco4VCDc4Wq1EjlA
-	Ymms3AtCXciHQ0zERsfkaYd8tFjlu9Z9LnCisxVWSOKk8Ak8igQ7vYdJrFre3M3x+G2zi4EerF8
-	o9f9EOKi7xlSyhmQPwQgBD8T1xpXcC/j9YCG8NWIEZRCcCq/kCek7WEnYoHtEhFAgD+di7PMUHJ
-	C1ThtzRE1CaKmtUDBQ7PScIAihVQQr76wcq4seQ9Hp9JgH2aJvMUtJqaXB1I2+vHkQLs6opRccz
-	M/UZfyijmCpbirCEID089RBeLayInf/t7aa/g10flgQ2Pi1G6qbu3dfnCDapFKmhyH1Lo6mcup2
-	KNz9VZ7iEYjyKD5RSFhFoA2Wp+ODHjlMfwuK1I/HrU9e02ztL9uHr082UfGxZEOvkGo0JVyFsEN
-	K309uFlhegndXPmCFbF23zIb2DCcnUnRpV5zVungqhSL+yG74TmohuMrIJDhEOXmEVSaPx6t/Jv
-	bnZgPh3WOs98xQNIOw==
-X-Received: by 2002:a05:690c:61c2:b0:8b0:a01e:2ce2 with SMTP id 00721157ae682-8b911a3d3a3mr115722017b3.15.1798842351340;
-        Fri, 01 Jan 2027 14:25:51 -0800 (PST)
-Received: from localhost ([2602:f656:7::72])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b929f951cdsm123862317b3.7.2027.01.01.14.25.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 14:25:50 -0800 (PST)
-Date: Sat, 2 Jan 2027 06:25:49 +0800
-From: Mingyou Chen <qby140326@gmail.com>
-To: qq2524715857@gmail.com
-Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
-	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	Matias Civadda <matias.civadda2342001@gmail.com>, platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] platform/x86: bitland-mifs-wmi: use EC/ACPI
- thermal profile backend on TM2107
-Message-ID: <azgnVQS7oO7Pz-p_@qby-laptop>
-References: <20270101-b4-tm2107-v2-v2-0-61f924defe97@gmail.com>
- <20270101-b4-tm2107-v2-v2-2-61f924defe97@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=KcxT7/k5
+DKIM2-Signature:  i=1; m=1; t=1798844140;
+ mf=PFdfQXJtaW5AZ214LmRlPg==;
+ rt=PHBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnPg==;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:d+G3stjWm4WFBxlgX8oaxsJ8EUtm
+   eFAy8hb7O3PpK9fz0Bg0NPvchikQ7W1wJdwppEHikYJpLWDliro8onzyQNaMp4T3E781zspwqX2
+   iImPcQpQlcJrJ0if2ltctKHIUrCFlIh9HYTKOrRdggAltSkvi6bLZ+RAQaclsaW6HsRMZjm5j5C
+   hfSFToefIGOR7xV+boKMkSU3NlQoXofY2C9eo7Xbx6tyzRXoy1uIRUbHylzBM7ZynjGx6kUzpyx
+   hY7oHX5s2dv3mkKYOSwMncYHJIh1iwPIvVIpv1jyQg1bnEwZns0yRfc592wRx32Zc7oHMoWRVwU
+   6tQflZ1dYcnYLg==;
+Message-Instance:  m=1;
+ h=sha256:
+   z8qo++xa6JD3mqS/9DdNA0eS/eS521mbig7Jb+zfAPs=:
+   Kbcu9feb1uEQuE3CxcxPE7EIwv7JuJr5J1SeEQQq2nk=,
+  sha512:
+   VumSKcWeEhWKmeAevXALyAC0BlB75vkOJ9HNZUPgcGbZohU9hyXgIw7TOf2Es7IDRozVQE3/pdkO5DvN7KozNQ==:
+   nwbN569jm6aA8pcJ6W4qcXcHg1g1UgN+UmhO4QszhvLyd8+UoKroB0TxTH/Uy/AHDu8p1XIH4+vNWo7Ol9enJg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1798844135; x=1799448935; i=w_armin@gmx.de;
+	bh=caVs/3I7P8Ew/ynrGE6UN0gSegcnpTEz8ZnuPEwoCU8=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=KcxT7/k5LvEWzvN7x061dnZUbjSbUqW/pDb+OEBWnpUj8OipCZZks+SSsflW8ini
+	 cO2Vfb2Q+20lkHSKolwDyh6zY+R028pijRmO7QoZehvzDWaufIR2wbvO1Zc6aOri9
+	 tkJJ2ZB9J421hCOO4aMUBuXB8HI7UMQxqjvXx4MuJw8emBcS4bhfLFGgOHMK7EKah
+	 +pMxsAfCn2Zal5srs2wAXrCgW4jOhff2PnUdN8UDnV1uc24XUqJF8yt0eK7idNLLx
+	 JGuyAMGRstVfLnD3CBAfpW2CViQkaoBoLTINPc/d87S5vTE6O08g7PiTbw8N2QogK
+	 0lsTRHxhPUt5yqBfxg==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1N4QsY-1yTZqa0YYY-00rIzr; Fri, 01
+ Jan 2027 23:55:34 +0100
+Message-ID: <890d8c9e-1349-4566-b727-272c3c8dd7a4@gmx.de>
+Date: Fri, 1 Jan 2027 23:55:32 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -99,326 +81,212 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20270101-b4-tm2107-v2-v2-2-61f924defe97@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v3 1/2] platform/x86: hp-wmi: Rework event handling
+To: James Seo <james@equiv.tech>
+Cc: sebastian.englbrecht@kabelmail.de, linux@roeck-us.net,
+ linux-hwmon@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+ ilpo.jarvinen@linux.intel.com, hansg@kernel.org
+References: <20261229150337.21311-1-W_Armin@gmx.de>
+ <20261229150337.21311-2-W_Armin@gmx.de> <azWGWAJezZNYMaJG@equiv.tech>
+ <eaefcdfb-71b8-426f-b965-08bf3ff531d3@gmx.de> <azW75b80NmF5eZld@equiv.tech>
+Content-Language: en-US
+From: Armin Wolf <W_Armin@gmx.de>
+In-Reply-To: <azW75b80NmF5eZld@equiv.tech>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V03:K1:NBlhalQpolPHCowetzg5ITwU2vnFYkQy9UtHc3AuySFeLm+WFky
+ A5pxK86LW+G+Mmrfie+UIb48u9UtcWSV+d28dNvQ02AQmYKR1nKmO0qFqlcVYhE8L1bfcgv
+ +v0+nV0W5CfeWsC8Efq0I5+Ye5b3DaduBoPTC7P66NB1RYkmWf1OLRnApp7Z0/zsIjUsJcD
+ bV/K52/9hBk8F+m0CzZ6Q==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:7hD2O44lElM=;rnHcVHM2edr0tsNnVjD79Hjm6D6
+ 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
+ 9wOkt1YwnU2lkRoXAB/Df3bYpmCE6m7HI
 
-On 27/01/01 04:00AM, Jiatao Shen via B4 Relay wrote:
-> From: Jiatao Shen <qq2524715857@gmail.com>
-> 
-> Commit da028623c2a7 ("platform/x86: bitland-mifs-wmi: Fix TM2107 profile
-> handling") fixed MIFS return_code_at_end parsing on the TIMI Redmi Book
-> Pro 14 2022 (TM2107), allowing WMI function 0x0800
-> (WMI_FN_SYSTEM_PER_MODE) to return 0x8000 instead of -EIO.
-> 
-> However, live power measurements and inspection of the official
-> RMARB4B0P1111 BIOS SMM modules and ACPI tables show that WMI 0x0800 does
-> not actually control runtime thermal/power limits on this firmware:
-> - In OemWMISmmCallback.efi, 0xFB00/0x0800 writes 0/1/2 to offset 0x24F
->   of the UEFI Setup NVRAM variable (causing unnecessary SPI flash writes
->   on every toggle), calls OemOdmSmmService[+0x60], ignores its return
->   status, and unconditionally returns 0x8000.
-> - In OemODMSmmServiceDriver.efi (protocol GUID
->   d6ca51d1-6e56-4359-9aca-663a247d39cd), +0x60 (and +0x68..+0x88) are
->   stubbed to return EFI_UNSUPPORTED.
-> - Consequently, changing profiles via WMI leaves the real APU wattage
->   unchanged and out of sync with Fn+K.
-> 
-> In DSDT and SSDT7 (XMCC2107), runtime thermal profiles are implemented
-> via EC RAM offset 0x7E (ERAM.STNM, a dedicated 8-bit field) and ACPI
-> \_SB.PCI0.LPC0.EC0.HPTC():
-> - 2 = low-power   (HAC1 -> SDTP: STPL 15W, SPPT 20W, FPPT 35W)
-> - 1 = balanced    (HAC1 -> SDTP: STPL 35W, SPPT 50W, FPPT 60W)
-> - 3 = performance (HAC1 -> SDTP: STPL 48W, SPPT 54W, FPPT 65W)
-> Pressing Fn+K (_Q24 -> EV20(0x16)) reads \_SB.PCI0.LPC0.EC0.FUNR(0x16)
-> (STNM), cycles STNM (3 -> 2 -> 1 -> 3), writes STNM directly in AML,
-> calls HPTC(), and emits WMI event 0x16 (WMI_EVENT_PERFORMANCE_PLAN_ALT).
-> Neither HPTC() nor any other ACPI method writes STNM, so updating the
-> profile requires ec_write() on STNM before calling HPTC().
-> 
-> Add a dedicated DMI entry for AMD Ryzen TM2107 variants above the
-> existing TM2107 entry (preserving existing behavior for non-RMARB4B0P
-> variants such as Intel RMAAD4B0P*), guarded by:
-> 1. Exact DMI vendor/product/board match plus BIOS version prefix
->    "RMARB4B0P";
-> 2. acpi_has_method() checks for both FUNR and HPTC;
-> 3. Probe-time consistency check verifying FUNR(0x16) == ec_read(0x7e) <= 3.
-> If the safety check fails, skip registering platform_profile rather than
-> writing to an unverified EC offset or wearing Setup NVRAM via WMI 0x0800.
-> Add the ACPI_EC Kconfig dependency required for ec_read()/ec_write().
-> 
-> Tested on TIMI Redmi Book Pro 14 2022 (Ryzen 7 6800H, TM2107, BIOS
-> RMARB4B0P1111):
-> - power-saver (STNM=2): ~11W APU, ~1.15 GHz CPU, 1209 MHz iGPU
-> - balanced    (STNM=1): 35W STPL / 60W boost, 2200 MHz iGPU
-> - performance (STNM=3): 44-53W APU, ~3.0 GHz CPU, 2200 MHz iGPU
-> - Fn+K cycles STNM and immediately synchronizes platform_profile,
->   power-profiles-daemon, amd-pstate-epp, and KDE PowerDevil.
-> 
-> Note: Developed with Google Antigravity (Gemini) assistance (BIOS/ACPI
-> analysis, patch drafting, and review); all changes were reviewed, built,
-> and tested on hardware by the submitter.
-> 
-> Signed-off-by: Jiatao Shen <qq2524715857@gmail.com>
-> ---
->  drivers/platform/x86/Kconfig            |   1 +
->  drivers/platform/x86/bitland-mifs-wmi.c | 144 ++++++++++++++++++++++++++++++--
->  2 files changed, 139 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-> index 8097f51..e30ef9a 100644
-> --- a/drivers/platform/x86/Kconfig
-> +++ b/drivers/platform/x86/Kconfig
-> @@ -111,6 +111,7 @@ config GIGABYTE_WMI
->  
->  config BITLAND_MIFS_WMI
->  	tristate "Bitland MIFS (MiInterface) WMI driver"
-> +	depends on ACPI_EC
->  	depends on ACPI_WMI
->  	depends on HWMON
->  	depends on INPUT
-> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-> index bdd14b2..af8b738 100644
-> --- a/drivers/platform/x86/bitland-mifs-wmi.c
-> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
-> @@ -10,6 +10,7 @@
->  #include <linux/acpi.h>
->  #include <linux/array_size.h>
->  #include <linux/bits.h>
-> +#include <linux/cleanup.h>
->  #include <linux/container_of.h>
->  #include <linux/dev_printk.h>
->  #include <linux/dmi.h>
-> @@ -23,6 +24,7 @@
->  #include <linux/input/sparse-keymap.h>
->  #include <linux/kernel.h>
->  #include <linux/leds.h>
-> +#include <linux/limits.h>
->  #include <linux/module.h>
->  #include <linux/notifier.h>
->  #include <linux/platform_profile.h>
-> @@ -45,6 +47,15 @@
->  #define BITLAND_MIFS_GUID	"B60BFB48-3E5B-49E4-A0E9-8CFFE1B3434B"
->  #define BITLAND_EVENT_GUID	"46C93E13-EE9B-4262-8488-563BCA757FEF"
->  
-> +#define TM2107_EC_STNM_REG	0x7e
-> +#define TM2107_FUNR_STNM	0x16
-> +#define TM2107_STNM_DEFAULT	0
-> +#define TM2107_STNM_BALANCED	1
-> +#define TM2107_STNM_LOW_POWER	2
-> +#define TM2107_STNM_PERFORMANCE	3
-> +#define TM2107_ACPI_FUNR	"\\_SB.PCI0.LPC0.EC0.FUNR"
-> +#define TM2107_ACPI_HPTC	"\\_SB.PCI0.LPC0.EC0.HPTC"
-> +
->  enum bitland_mifs_operation {
->  	WMI_METHOD_GET	= 0xFA00,
->  	WMI_METHOD_SET	= 0xFB00,
-> @@ -100,6 +111,7 @@ struct bitland_mifs_quirks {
->  
->  	bool return_code_at_end;
->  	bool skip_ac_type_check;
-> +	bool ec_acpi_profile;
-The driver is designed to be general, you said ec_acpi_profile here but
-hardcoded TM2107 paths in the subsequent logic.
->  };
->  
->  static const struct bitland_profile_entry default_profile_entries[] = {
-> @@ -127,6 +139,21 @@ static const struct bitland_mifs_quirks tm2107_quirks = {
->  	.skip_ac_type_check = true,
->  };
->  
-> +static const struct bitland_profile_entry tm2107_amd_profile_entries[] = {
-> +	{ PLATFORM_PROFILE_LOW_POWER,   TM2107_STNM_LOW_POWER },
-> +	{ PLATFORM_PROFILE_BALANCED,    TM2107_STNM_BALANCED },
-> +	{ PLATFORM_PROFILE_BALANCED,    TM2107_STNM_DEFAULT, .no_set = true },
-> +	{ PLATFORM_PROFILE_PERFORMANCE, TM2107_STNM_PERFORMANCE },
-> +};
-> +
-> +static const struct bitland_mifs_quirks tm2107_amd_quirks = {
-> +	.profile_entries = tm2107_amd_profile_entries,
-> +	.num_profile_entries = ARRAY_SIZE(tm2107_amd_profile_entries),
-> +	.return_code_at_end = true,
-> +	.skip_ac_type_check = true,
-> +	.ec_acpi_profile = true,
-> +};
-> +
->  static const struct bitland_profile_entry tm2135_profile_entries[] = {
->  	{ PLATFORM_PROFILE_LOW_POWER,		0x02 },
->  	{ PLATFORM_PROFILE_BALANCED,		0x01 },
-> @@ -170,6 +197,15 @@ static const struct bitland_mifs_quirks tm2424_quirks = {
->  };
->  
->  static const struct dmi_system_id bitland_mifs_dmi_table[] = {
-> +	{
-> +		.matches = {
-> +			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "TIMI"),
-> +			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Redmi Book Pro 14 2022"),
-> +			DMI_EXACT_MATCH(DMI_BOARD_NAME, "TM2107"),
-> +			DMI_MATCH(DMI_BIOS_VERSION, "RMARB4B0P"),
-> +		},
-> +		.driver_data = (void *)&tm2107_amd_quirks,
-> +	},
->  	{
->  		.matches = {
->  			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "TIMI"),
-> @@ -292,7 +328,7 @@ struct bitland_fan_notify_data {
->  
->  struct bitland_mifs_wmi_data {
->  	struct wmi_device *wdev;
-> -	struct mutex lock;		/* Protects WMI calls */
-> +	struct mutex lock;		/* Protects WMI and EC/ACPI calls */
->  	struct mutex profile_lock;	/* Serializes profile changes */
->  	struct led_classdev kbd_led;
->  	struct notifier_block notifier;
-> @@ -309,6 +345,7 @@ struct bitland_mifs_wmi_data {
->  	bool has_gpu_mode;
->  	bool has_kb_mode;
->  	bool has_fan_boost;
-> +	bool use_ec_profile;
->  };
->  
->  static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
-> @@ -378,6 +415,81 @@ static bool bitland_mifs_fn_supported(struct bitland_mifs_wmi_data *data,
->  	return bitland_mifs_wmi_call(data, &input, NULL) == 0;
->  }
->  
-> +static int tm2107_ec_funr_get(u8 *val)
-> +{
-> +	union acpi_object arg = {
-> +		.integer = {
-> +			.type = ACPI_TYPE_INTEGER,
-> +			.value = TM2107_FUNR_STNM,
-> +		},
-> +	};
-> +	struct acpi_object_list args = {
-> +		.count = 1,
-> +		.pointer = &arg,
-> +	};
-> +	unsigned long long res;
-> +	acpi_status status;
-> +
-> +	status = acpi_evaluate_integer(NULL, TM2107_ACPI_FUNR, &args, &res);
-> +	if (ACPI_FAILURE(status) || res > U8_MAX)
-> +		return -EIO;
-> +
-> +	*val = (u8)res;
-> +	return 0;
-> +}
-> +
-> +static bool tm2107_ec_profile_supported(void)
-> +{
-> +	u8 funr_val, ec_val;
-> +
-> +	if (!acpi_has_method(NULL, TM2107_ACPI_FUNR) ||
-> +	    !acpi_has_method(NULL, TM2107_ACPI_HPTC))
-> +		return false;
-> +
-> +	if (tm2107_ec_funr_get(&funr_val))
-> +		return false;
-> +
-> +	if (ec_read(TM2107_EC_STNM_REG, &ec_val))
-> +		return false;
-> +
-> +	return funr_val == ec_val && ec_val <= TM2107_STNM_PERFORMANCE;
-> +}
-> +
-> +static int tm2107_ec_profile_get(struct bitland_mifs_wmi_data *data, u8 *val)
-> +{
-> +	guard(mutex)(&data->lock);
-> +
-> +	return tm2107_ec_funr_get(val);
-> +}
-> +
-> +static int tm2107_ec_profile_set(struct bitland_mifs_wmi_data *data, u8 val)
-> +{
-> +	union acpi_object arg = {
-> +		.integer = {
-> +			.type = ACPI_TYPE_INTEGER,
-> +			.value = val,
-> +		},
-> +	};
-> +	struct acpi_object_list args = {
-> +		.count = 1,
-> +		.pointer = &arg,
-> +	};
-> +	acpi_status status;
-> +	int ret;
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	ret = ec_write(TM2107_EC_STNM_REG, val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	status = acpi_evaluate_object(NULL, TM2107_ACPI_HPTC, &args, NULL);
-> +	if (ACPI_FAILURE(status))
-> +		return -EIO;
-> +
-> +	return 0;
-> +}
-> +
->  static int laptop_profile_get(struct device *dev,
->  			      enum platform_profile_option *profile)
->  {
-> @@ -388,15 +500,23 @@ static int laptop_profile_get(struct device *dev,
->  		.function = cpu_to_le16(WMI_FN_SYSTEM_PER_MODE),
->  	};
->  	struct bitland_mifs_output_head_rc result;
-> +	u8 mode_val;
->  	size_t i;
->  	int ret;
->  
-> -	ret = bitland_mifs_wmi_call(data, &input, &result);
-> -	if (ret)
-> -		return ret;
-> +	if (data->use_ec_profile) {
-> +		ret = tm2107_ec_profile_get(data, &mode_val);
-> +		if (ret)
-> +			return ret;
-> +	} else {
-> +		ret = bitland_mifs_wmi_call(data, &input, &result);
-> +		if (ret)
-> +			return ret;
-> +		mode_val = result.data[0];
-> +	}
->  
->  	for (i = 0; i < quirks->num_profile_entries; i++) {
-> -		if (quirks->profile_entries[i].wmi_val == result.data[0]) {
-> +		if (quirks->profile_entries[i].wmi_val == mode_val) {
->  			*profile = quirks->profile_entries[i].profile;
->  			return 0;
->  		}
-> @@ -473,6 +593,9 @@ static int bitland_profile_set(struct bitland_mifs_wmi_data *data,
->  	if (!entry)
->  		return -EOPNOTSUPP;
->  
-> +	if (data->use_ec_profile)
-> +		return tm2107_ec_profile_set(data, entry->wmi_val);
-> +
->  	if (!entry->battery &&
->  	    (profile == PLATFORM_PROFILE_PERFORMANCE ||
->  	     profile == PLATFORM_PROFILE_BALANCED_PERFORMANCE)) {
-> @@ -1069,8 +1192,17 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  	drv_data->has_fan_boost = drv_data->has_fan_speeds ||
->  				  bitland_mifs_fn_supported(drv_data, WMI_FN_MAX_FAN_SWITCH);
->  
-> +	if (drv_data->quirks->ec_acpi_profile) {
-> +		drv_data->use_ec_profile = tm2107_ec_profile_supported();
-> +		if (!drv_data->use_ec_profile)
-> +			dev_warn(&wdev->dev,
-> +				 "TM2107 EC/ACPI profile check failed, skipping\n");
-> +	}
-> +
->  	/* Register platform profile only when supported by firmware */
-> -	if (bitland_mifs_fn_supported(drv_data, WMI_FN_SYSTEM_PER_MODE)) {
-> +	if (drv_data->use_ec_profile ||
-> +	    (!drv_data->quirks->ec_acpi_profile &&
-> +	     bitland_mifs_fn_supported(drv_data, WMI_FN_SYSTEM_PER_MODE))) {
->  		drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME,
->  								  drv_data,
->  								  &laptop_profile_ops);
-> 
-> -- 
-> 2.98.0
-> 
-> 
+Am 31.12.26 um 03:20 schrieb James Seo:
+
+> On Thu, Dec 31, 2026 at 12:03:54AM +0100, Armin Wolf wrote:
+>>> Out of curiosity, is this the only known instance of two WMI drivers trying to
+>>> bind to the same GUID so far?
+>> AFAIK yes, but there exists a _possible_ conflict between uniwill-laptop and
+>> eeepc-wmi because both use the same WMI event GUID. However this case is
+>> special and both drivers target different machines (Uniwill-based vs ASUS),
+>> so the issue does not exist in the real world.
+> OK. In the past I had considered adding support for multiple legacy WMI event
+> handlers to the WMI core, but it seemed inelegant to add new legacy-only
+> functionality for just this one driver. Adding hp-wmi-event makes sense for now.
+
+Yes, i plan on removing the legacy handler API in the future.
+
+>>>> diff --git a/drivers/hwmon/hp-wmi-sensors.c b/drivers/hwmon/hp-wmi-sensors.c
+>>>> index 54550b2ae9c6..3a97b054994f 100644
+>>>> --- a/drivers/hwmon/hp-wmi-sensors.c
+>>>> +++ b/drivers/hwmon/hp-wmi-sensors.c
+>>>>
+>>>>    	err = populate_event_from_wobj(dev, &event, wobj);
+>>>> -	if (err) {
+>>>> -		dev_warn(dev, "Bad event data (ACPI type %d)\n", wobj->type);
+>>>> +	if (err)
+>>>>    		goto out_free;
+>>>> -	}
+>>> I'd like to keep this warning in case there are any really weird machines out
+>>> there. Maybe change the format specifier from %d to %u since acpi_object_type
+>>> is a u32 (my bad).
+>> This would print a warning message each time a hp-wmi event is received on
+>> machines there the WMI event GUID issues such events. I advise strongly
+>> against this.
+>  From what I remember when parsing through the Linux Hardware Database, I didn't
+> think this was likely in the real world. Non-business-class machines on which
+> hpqBEvnt is 95F24279-4D7B-4334-9387-ACCDC67EF61C don't have
+> HPBIOS_BIOSNumericSensor at 8F1F6435-9F42-42C8-BADC-0E9424F20C9A, so
+> hp-wmi-sensors would never have loaded on them in the first place.
+
+Actually Sebastian owns a machine with both hp-wmi-sensors and hp-wmi support.
+
+> The possible corner case I had in mind was if a machine had WMI object fields in
+> HPBIOS_BIOSEvent in a different order, as is already the case with fields in
+> HPBIOS_BIOSNumericSensor. And unlike consumer machines that use hpqBEvnt for
+> lots of things, HPBIOS_BIOSEvent is probably more rare (on my test machines I
+> trigger it manually by physically disconnecting the CPU fan).
+
+If the WMI object fields are in a different order, then the ACPI type of the payload
+would still be ACPI_TYPE_PACKAGE.
+
+>> IMHO has the maintainer of the WMI driver core i say that submitting the WMI
+>> event data for the hp-wmi-sensors driver inside a ACPI_BUFFER will very
+>> likely not happen on any machine, because the manual marshaling of WMI
+>> strings inside the ACPI firmware would be prohibitively complex.
+> Yes. So one possibility might be to print the warning only if wobj->type is
+> not ACPI_TYPE_BUFFER.
+
+AFAIK the hp-wmi-sensor driver needs ACPI_TYPE_PACKAGE, so warning on !ACPI_TYPE_BUFFER
+would warn every time a valid event is received by the hp-wmi-sensors driver?
+
+If a WMI event with a buffer payload is received, then hp-wmi will handle it and complain
+if it looks fishy. If we receive a package payload, the hp-wmi-sensors will do the parsing
+and verification.
+
+Thanks,
+Armin Wolf
+
+>>>> -	err = wmi_install_notify_handler(HP_WMI_EVENT_GUID,
+>>>> -					 hp_wmi_notify, state);
+>>>> -	if (err) {
+>>>> -		dev_info(dev, "Failed to subscribe to WMI event\n");
+>>>> +	if (!hp_wmi_event_device_exists())
+>>>>    		return false;
+>>>> -	}
+>>> Same with this info message, to detect if HPBIOS_BIOSEvent should exist but
+>>> comes from a different GUID than 95F24279-4D7B-4334-9387-ACCDC67EF61C on a
+>>> particular machine.
+>> OK
+>>
+>> In fact a user of such a machine has already surfaced on the mailing list. I
+>> would like to leave it up to you to add support for this event,
+>> because i have no hardware to test the driver in any way.
+> No problem, I can do that once hp-wmi-event is added.
+>
+> Just some thoughts on that: it makes sense to me to handle the second GUID
+> (2B814318-4BE8-4707-9D84-A190A859B5D0) there, and probably also move validation
+> of hpqBEvnt/HPBIOS_BIOSEvent there from hp-wmi/hp-wmi-sensors.
+>
