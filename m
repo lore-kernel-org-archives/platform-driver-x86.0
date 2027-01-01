@@ -1,64 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798787475;
-	b=esE1GcAiJHzd1clxs5/NHEb93sVo7K69xoB053CTwAQTmLHkmI1V7V09H3BaZbP5+bYM
-	 7nStwsLzJl5mUgogkH2wNGVpkekHep7EODQDhPzZtMNNJWGSk5Zs86X8+6+Yboyey+HMr
-	 nHQuAcNLCnnLQtKZAlPjJ5uCbTyvvfwBafUBrhlo1tSzUO6Ys6M72EOk7XsygxZs2oCcA
-	 RNgONJbMhnmsb7nrAUww9vhiKWSj9Sj7QKYDRoPsOD3p71rCcUwGXDTW+8P0qyiIZd8yy
-	 AOLdXpzSMXadaqHZ4ZMxIXojAAT4RBDEzLXhq+n7YOksFn2B9MbX7tfakd0a1+4ynnQ==
+	t=1798788430;
+	b=r+n4PRVPNlFyjhOXwR3vULAmzi5glhTLLZ92Zgo2oYIQE3fz/4LrHMY7TZ+ww1L6az48
+	 GbjrRve7hqA5EU1xdCXjJinlI8xIcdh6erzvWwFEKao6PUcDcVIWh4nDRohTZEFHj/L7B
+	 Etz0a0LM8Fi4ypm5sulb0JsahtXI6AFgriHsnBwy3yvEI/IRNSZeo35ee6OY/W383seZD
+	 3ARtXvNgCxemDMY2lTKFka4iBLbix9JQLMWVe8ZA4eGEeHzqe97uPFcCf7LFQYFzqxDrA
+	 wuTpXjjPA5pUPYY/aovvhfTe/qCmvvsW04TAzVAVJxIlVfy8LqqJ3ookCxrZDpTqoLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798787475;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=iGHObU0oJAbIoTucQaOzmqwg302L+Yb8hpEMHCkVcGg=;
-	b=3wzg9y6xKgC75Ysq0xYHbXC95rmQVQ6NI7IB2cfP49vZJHydKpLGQO43BB/NUMy4MUi3
-	 9uR5kgueIomMUnUnIgzl4GSYQ4XEU0yFndxcEMnpPzLu6ZVZ3kb/JmAsQTbqrsZ4NFgHQ
-	 SWrrEQOmBSjd5G2+3e7//zAqpI3wtzgBTgeV7qT2XzbBy7ZfMciD7LGjcXCJkxs3LGPjO
-	 kteLBmfUbMSFfmu/UlFKKmc5sFrOSi+NKyxtnz5fVZvqoN5nut6z5YkeclRfSQNMj2U18
-	 Tw0A1Fegs1gWG3FGjUl8DIXAvlWtDUAg4/Y/772pLp5IkjhJTNIMYTkLBmatKXaFxtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798788430;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:From:To:Cc:Subject:Date:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=afiB77vweeV+rWtthInDUpPY4DxB+5RR5S0IE26za1k=;
+	b=YqI7aNDZosVEIlrCDQJ3m/dJxG7Y7K75iHltR/5lgfNhF/hY98QG21mJs4BH1JdfLDJP
+	 P3uF2l+AJrQlvyzWWE6nPwa6HZCu6Rma0ZtpOXrglMsuV9uPmSdfqHVxPygcoW2stUYJy
+	 F+pZ7MUTJHbmOvnH2yNnQBJEiqX4k5qPy5obYHDAAHljGTpHU3PAXOlzWu710z8ky8C6S
+	 MklSGU9mQoc9LDB+WADJR6ryJ/TBowagZU7BVrpTYkbrAldUmSAA+MSBaWftOT6cP3Ww4
+	 oZMYn3I/PGV6w6Zr2v9pzcr3zk4LuMCBxawcarufL200tCWsktlccsNUiYdX7pTTxBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WPudOjvp;
-	arc=none smtp.remote-ip=95.215.58.140
-Received: from out-140.mta1.migadu.com (out-140.mta1.migadu.com [95.215.58.140])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HDztS7gM;
+	arc=none smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81148606A31F
-	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 07:11:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81148606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08CEE606A31F
+	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 07:27:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08CEE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WPudOjvp
-X-Envelope-To: platform-driver-x86@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=9OykCca+XLhPTkKwThTrTQHqT3dTw9UND120Z2toTto=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798787471; v=1; x=1799392271;
- b=WPudOjvp8yVdwXONEGA2/oqiSi9KekNDGALkKr4tIa1rCirT/8jcvNenXBTMWNWRGocPRpOG
- ESke8ce7AdtwM0mWP1D2DPmZhkyxmP0A1EUIn+3F3e/+MQ3XAnvTdF+dbJ3U032nBPVs1Z8xWt0
- Q+/vW2pmUQjhoGE21W6vjodE=
-X-Envelope-To: platform-driver-x86@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 514437a27082d444;
-	Fri, 01 Jan 2027 07:11:11 +0000
-X-Mizu-Trace-ID: 514437a27082d444
-X-Migadu-Flow: FLOW_OUT
-From: Muhammad Bilal <muhammad.bilal@linux.dev>
-To: Shyam-sundar.S-k@amd.com,
-	hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: Sanket.Goswami@amd.com,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Muhammad Bilal <muhammad.bilal@linux.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH] platform/x86/amd/pmf: fix deadlock between open and unregister
-Date: Fri,  1 Jan 2027 12:11:02 +0500
-Message-ID: <20270101071102.79461-1-muhammad.bilal@linux.dev>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HDztS7gM
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3c3a4fd22deso66544451fa.3
+        for <platform-driver-x86@vger.kernel.org>; Thu, 31 Dec 2026 23:27:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798788428; x=1799393228; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:date:subject:cc
+         :to:from:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=afiB77vweeV+rWtthInDUpPY4DxB+5RR5S0IE26za1k=;
+        b=HDztS7gMeaVxnA1LifveHPJJ0t6x+QuySWCyC/L6H/r4H7b7S+gh9uGkoxDt9EZ/oj
+         vQ0n4aeH0Erk54KcU+zorUov5x0FmvazEqB22OixeWCXFI/mOXNhgXsdZ+wlYAXuzrFm
+         P1wNOrdJ8xHgKF+hQt/6IOYlfEnOiyqMz7UL6O2fLfZfQk/7FNjfRjfmgLvEfwQY6Cqj
+         FcTodx2+r6LwCWjipwrrVCgAxskbr1rCaxh0a7o4iEGGjStt5UhnNEClBEHWV2wrlU2D
+         iW8ixGzIs3RdBDGTj0+LfktILk7VsgX6hiEAuWXEk8I63s1IABFzJO18EPfNQI3nDlo/
+         jy3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798788428; x=1799393228;
+        h=mime-version:content-transfer-encoding:content-type:date:subject:cc
+         :to:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=afiB77vweeV+rWtthInDUpPY4DxB+5RR5S0IE26za1k=;
+        b=TTsK0U/22Y9jieLzD4hsLtOdigGoRzfZTI7JtvbkXffQ5tGq+77ua9dA271mtjrk6Y
+         Nv1gnD6LCjOGvvNkKX0KURkUeiw/YOBgtWcNtgsZ3EL0KJRQ5GNa5RAOjzubWL6hGyFZ
+         sYljxpk61+pOFvPWT6IDDFysjD5E6agzzK+Cg80nvjhVrA6vgBCx9z7VsjGhdsOB3+MV
+         fYy4hVpWZNgSLF3Oij3L6ZkiiJzW+b60ej+h505sopdhX88BB9bUNzY9G8blJI4T0EaZ
+         /4jHFft7/q7lMVtZ4ku1CDtjdAgYkzIKM3dikKL7Y0xh36nQxf/molLeAMKw/hBNTv2H
+         bP+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFDEufLxb2y5ruOeUQvTzUw6maqHm1vlJpZsVwSDsilv7kEocXkXBNtHxqcJUT7d5cHI7rOwAea9q7Y/OEGYdDLWBns@vger.kernel.org
+X-Gm-Message-State: AB4q+uEToELYQvuQtk7kbr0gM5tiVJywba7khzg9JMTeh+TZlD+7aXjB
+	9bJQjLwrmT/JfZpQgjurTqEpjRqtR/YvEhQqxeaMvCVfJTSphxLe73OF9amYllXw
+X-Gm-Gg: AZFdTZerutKw6oUXJgNIHrqq6ClhkwdB4ukV7kR2577O5U4ebkFrxLUiUoF/dWxpTgM
+	C7KYXNnU5IoUJeLsC/kVmo3joTPGP95Q9UNzOeZZbGdpeEtQ7J9ozlut46vjdx+JhQk5tvuOT7D
+	fpR7a/UFDetaInJ1ROth7rP4W/y33xDU+btylaHRb3Pw9MsauMzgzUngX/2WiEtTOhRA04Azj9X
+	5JBrma3QZm76+XH4XuSUwWsybW9yWHR6IzJjYyzeQGllZ7e8UgS7G1sc+mWkpUfosVPp9RuPlMv
+	N/s2DheZI4IX8tvuaXS1rlw6qYSjHteWbvhNfwIQnX7M1lvAVTXr3Vs/YmKECpjm/35zj9rAaqa
+	vevCfbc8+Mkk3w6AXLKEJ3F2ZMEb5Zo0QLl6/BGwQx10JPXLRaFO36/sYMCRNnQ96zJx4d91TZt
+	TwG0prSDk8hwzoCDgbntGU7JXN1YIIF/tiMgBr+AQzn51/QAmKpeHHMmTxxYhNGt0eBXSdEEU+g
+	g3wHSX9eNqpepJ8mFjOc7/rzRPMA+qWsO15FdsHArVx9C/Gyq8lCa4uOu+IoNYhKoP5CZY+b5sM
+	dRrswRLEpfgTN8olv9wfYwZwhnMSzeuQcZPfxLHy5+a6wYcQHYAxy9iRGCwzujZwBdroymAZ
+X-Received: by 2002:a05:651c:508:b0:3c6:414c:a545 with SMTP id 38308e7fff4ca-3c6414cb32amr52352001fa.2.1798788427883;
+        Thu, 31 Dec 2026 23:27:07 -0800 (PST)
+Received: from furude-honor-fmixx.local ([178.204.38.172])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bfc3b6cfaasm78739511fa.3.2026.12.31.23.27.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 23:27:07 -0800 (PST)
+Message-ID: <6b37554b.1fcfb6c3.34e928.fcd5@mx.google.com>
+From: Ruzal Daminov <daminovruzal7@gmail.com>
+To: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+ Ilpo =?utf-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ platform-driver-x86@vger.kernel.org
+Subject: [PATCH] platform/x86/amd/pmc: Add s2idle quirk for HONOR FMI-XX
+Date: Fri, 01 Jan 2027 10:27:06 +0300
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -68,72 +97,107 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-amd_pmf_cdev_unregister() calls misc_deregister() with pmf_util_lock
-held. misc_open() calls amd_pmf_open() with misc_mtx held, which takes
-pmf_util_lock:
+The HONOR FMI-XX (M1030, Ryzen 7 8845HS, KIOXIA BG5, BIOS 1.09) spends
+about 11 seconds in the noirq resume phase on deep s2idle resumes in
+testing when AMD IOMMU translation is enabled.
 
-  WARNING: possible circular locking dependency detected
-  init/1 is trying to acquire lock:
-  (pmf_util_lock){+.+.}-{4:4}, at: amd_pmf_open+0x13/0x40
-  but task is already holding lock:
-  (misc_mtx){+.+.}-{4:4}, at: misc_open+0x53/0x3b0
+During the NVMe D3cold->D0 transition, the ACPI power resource
+\_SB.PCI0.GPP1.P0NV._ON checks the EC MSFG bit at 0xfe0b037e. Firmware
+sets this bit while suspended, so _ON calls RPCF and UPWD; UPWD writes
+0xE3 to I/O port 0xB0. A kprobe trace shows the same task resumes
+10.832 seconds later, and every slow resume logs an NVMe IO_PAGE_FAULT
+at 0x58edc000 in a firmware-reserved region. This is consistent with
+the firmware SMI handler issuing DMA to that address while the default
+translated IOMMU domain rejects it and the handler waits for a timeout.
+The power-resource transition serializes concurrent PCI resume callbacks,
+including xhci and thunderbolt, for the duration.
 
-An open() racing with unbind hangs both tasks, and every later misc
-device open with them.
+Clear the MSFG bit in the existing AMD PMC s2idle restore quirk before
+the D0 transition, so P0NV._ON skips the RPCF/UPWD SMI path. This
+mirrors the Lenovo FCH_PM_SCRATCH s2idle quirk and keeps IOMMU
+translation enabled instead of forcing passthrough or disabling D3cold.
 
-Use pmf_util_lock only for pmf_dev_handle and call misc_register() and
-misc_deregister() without it.
+Tested on one HONOR FMI-XX (M1030, BIOS 1.09) with mainline
+v7.4-22618-g98540d5e5c12, using the same source and config for
+unpatched and patched kernels and five valid 8-second rtcwake s2idle
+cycles each:
+- unpatched: noirq resume median 10967 ms (worst 11465 ms), total
+  resume median 12533 ms (worst 13029 ms), one IO_PAGE_FAULT at
+  0x58edc000 per cycle;
+- patched: noirq resume median 160 ms (worst 161 ms), total resume
+  median 1716 ms (worst 1720 ms), no IO_PAGE_FAULT and no new errors in
+  the captured per-cycle dmesg;
+- iommu.passthrough=3D1 on the unpatched kernel (two cycles): noirq
+  resume median 157 ms, total resume median 1719 ms, no IO_PAGE_FAULT.
+The patched kernel logs "Using s2idle quirk to avoid HONOR FMI-XX
+platform firmware bug" at boot. Only s2idle on one unit with BIOS 1.09
+and short 8-second cycles was tested; S3, long-duration suspends/soak,
+other SKUs and other BIOS revisions were not tested.
 
-Tested in QEMU with lockdep, with util.c built into a test module.
-Not tested on real hardware.
-
-Fixes: 98432eec3180 ("platform/x86/amd/pmf: Add util layer and userspace character device interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Muhammad Bilal <muhammad.bilal@linux.dev>
+Assisted-by: DeepSeek:deepseek-v4.1-flash-1214
+Signed-off-by: Ruzal Daminov <daminovruzal7@gmail.com>
 ---
- drivers/platform/x86/amd/pmf/util.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+Scope and testing notes:
 
-diff --git a/drivers/platform/x86/amd/pmf/util.c b/drivers/platform/x86/amd/pmf/util.c
-index 1f092d571efe..c17bcc56af4f 100644
---- a/drivers/platform/x86/amd/pmf/util.c
-+++ b/drivers/platform/x86/amd/pmf/util.c
-@@ -183,19 +183,25 @@ int amd_pmf_cdev_register(struct amd_pmf_dev *dev)
- {
- 	int ret;
- 
--	guard(mutex)(&pmf_util_lock);
--	pmf_dev_handle = dev;
-+	scoped_guard(mutex, &pmf_util_lock)
-+		pmf_dev_handle = dev;
-+
- 	ret = misc_register(&amd_pmf_util_if);
--	if (ret)
--		pmf_dev_handle = NULL;
-+	if (ret) {
-+		scoped_guard(mutex, &pmf_util_lock)
-+			pmf_dev_handle = NULL;
-+	}
- 
- 	return ret;
- }
- 
- void amd_pmf_cdev_unregister(void)
- {
--	guard(mutex)(&pmf_util_lock);
--	if (pmf_dev_handle)
--		misc_deregister(&amd_pmf_util_if);
--	pmf_dev_handle = NULL;
-+	scoped_guard(mutex, &pmf_util_lock) {
-+		if (!pmf_dev_handle)
-+			return;
-+		pmf_dev_handle = NULL;
-+	}
-+
-+	misc_deregister(&amd_pmf_util_if);
- }
--- 
-2.98.0
+This adds a DMI-scoped quirk to the existing AMD PMC s2idle restore
+quirk framework for a firmware bug on HONOR FMI-XX. It clears bit 0 of
+the EC MSFG register at 0xfe0b037e in restore_early before
+dpm_resume_noirq evaluates P0NV._ON. It does not disable the IOMMU,
+change the default IOMMU domain, or disable NVMe D3cold; it only avoids
+the platform firmware SMI path that times out under IOMMU translation.
+The same quirk mechanism is already used for the Lenovo FCH_PM_SCRATCH
+flag, and amd_pmc_skip_nvme_smi_handler() already documents this class
+of NVMe SMI resume delay.
 
+The unpatched/patched comparison used the same mainline source tree and
+config (kernelrelease 7.4.0-s2idle-test+), with five valid rtcwake -m mem
+-s 8 s2idle cycles per kernel, measured from kernel dmesg timestamps and
+embedded PM durations. The iommu.passthrough=3D1 check on the unpatched
+kernel was a two-cycle causal confirmation, not a proposed workaround.
+The patched kernel reached deep s2idle on all five cycles, kept the NVMe
+device in D0 with no IO_PAGE_FAULT, and had no new error lines in the
+captured per-cycle dmesg. Pre-existing boot-time ACPI BIOS errors and
+ath11k regulatory warnings remain in the boot log. btrfs device stats
+showed zero I/O/corruption errors and a 64 MiB raw read from
+/dev/nvme0n1 succeeded.
+
+Not verified: other BIOS versions, other FMI-XX revisions, S3 suspend,
+long-duration suspends or soak testing, or patched-kernel testing on the
+stock 7.3.11-2-omarchy kernel. Only one FMI-XX unit with BIOS 1.09 and
+short 8-second rtcwake cycles was tested. No Fixes tag is included
+because this is a new platform quirk for a firmware bug rather than a
+regression introduced by a kernel commit.
+
+diff --git a/drivers/platform/x86/amd/pmc/pmc-quirks.c b/drivers/platform/x86=
+/amd/pmc/pmc-quirks.c
+index 26a9388319af..f9173e83f4df 100644
+--- a/drivers/platform/x86/amd/pmc/pmc-quirks.c
++++ b/drivers/platform/x86/amd/pmc/pmc-quirks.c
+@@ -25,6 +25,11 @@ static struct quirk_entry quirk_s2idle_bug =3D {
+ 	.s2idle_bug_mmio =3D FCH_PM_BASE + FCH_PM_SCRATCH,
+ };
+=20
++/* HONOR FMI-XX EC MSFG (Modern Standby Flag) register */
++static struct quirk_entry quirk_s2idle_bug_msfg =3D {
++	.s2idle_bug_mmio =3D 0xfe0b037e,
++};
++
+ static struct quirk_entry quirk_spurious_8042 =3D {
+ 	.spurious_8042 =3D true,
+ };
+@@ -420,6 +425,14 @@ static const struct dmi_system_id fwbug_list[] =3D {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "16U70Q"),
+ 		}
+ 	},
++	{
++		.ident =3D "HONOR FMI-XX",
++		.driver_data =3D &quirk_s2idle_bug_msfg,
++		.matches =3D {
++			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "FMI-XX"),
++		}
++	},
+ 	{}
+ };
+=20
