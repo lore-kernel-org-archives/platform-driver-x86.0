@@ -1,103 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798840296;
-	b=XagWJI6aLx9kj6K4pTE+4eYXZvrJlDgtJ/SaIEmOf6wJCqTnny4aA2wPt3tB+lHjF+Mv
-	 N/6NxQBjzrQEfCOpddUfBN0J4LwpfiZRjGnw96VdF4mhzZsOihOUpvoOCDINf+jrCfEmJ
-	 sv/dJT77OsPnwC0oXsj5W9ESbgiexLzvv/9RJx8unWUSkhO8/5WFS/YNrloM9x5zI+G7r
-	 7wP6KDIcjm+jI5FvCEHs1z/xtTfJ5BE+wOrlQsRXBbHpHemHgbeOE81GEb+eWGA/j4WGB
-	 i5TMiQdqM67vw9gbawZ7V7aBrjgredYeIHnSOxl8dmLCcqBvcJLfNiG9PQ5G665pEhg==
+	t=1798842196;
+	b=qDg5d86sJnWnooR6tzBHTyj7yRFLedOc2Apa8wZvkOs70dD79wP8oDLG+kBhR/T9o622
+	 2iFPOXHKXlUwJRPz/EycyKJSKuv+Fb2D3RSdltKOP86RI0pEwOixrpYYhM2fM3h08IANY
+	 Q3BrVhtPtwqhb4co2iHsIOt2+EyS70ZWQaof1x6vKvyY6fRHmYUvsrps2XGQu2n+f5px0
+	 g/zHaoPA0n058UAUAX421oj4uKM5hkKWBOE6F6UP49V5+L474zU4f38Jm4VUl5Q2OhTug
+	 WovpaH/UUdGvPY0ExJbV+tc74oT/gdMmQcfApS18wY39PLyPqJNlO2li112dMFmtM2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798840296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798842196;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1bTuTE6v6t8eKl3Ch5uncYMDlKU1ExkyjMJZ46RRO08=;
-	b=jHSAAgFsd9I32iQUc0gfZ0M6zuSjJjcpF/IMU/so/peIndCsQ82EvYY6Q3t7eJztrn90
-	 y0EhFmbN0JNZucJtZBmBuSgLAslPnPiZuGZIG7N08vTljfzOmFttaHdOz/Cl5oBuQyyWA
-	 29wYBJSJY3Uc5MnBYUMlI0yr+B4aQ/Q2l3r6TtWMNe6dHeh3ok+wtHIF4TnivhDgwIC5n
-	 921eT3sm/JJI8GMpuhBk1PoD6A78KZky8CQwJwb2nh0Bc4yvlyLorS2ANbjUnx4N1rvpt
-	 I5Kjp7zozYyOmxOvs1S7iT/nFxmJYDk9XMUOrOBc2l8lbAQW4J14KjiNN55r5nISzMA==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=QsvTqsE/NLxGL3bzSfkM2qkgBZJOfCJGl2/n6DfsYwE=;
+	b=D9J5dtWeyNO4VyCZsPYfRbsJaLY2flL+34zI53jijE30nL8b0+aTvfcbLVOczH0+8slH
+	 ibg1PKnSLuhRI33s6E8XN5YSzbIXTxnJnXYk+Oy4Sd2oMmiV8xtTQl2LM1L2kb4RcFG3q
+	 wkA+10IuTaKojB5jyniwgt+cqHhqXLqeRFEmvSwdhdab96kc4YKCv4/8b3+SgsEOMCSRl
+	 YaKKmtbUehPHmIKI+A4O2urwFXeikU/B5kDNGmELxIliwMwaQ/HxXQ1luCfX8eVH4D40n
+	 tp28KQKsGJAoJTw4m1/pZHDrGYPcosFgjF/PH0Oh+fFnvpMPJ0HbQnjtYnwmEByAjeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aonVDPWu;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JjEZOZnE;
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56597606A683
-	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 21:51:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56597606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F95B606A31F
+	for <platform-driver-x86@vger.kernel.org>; Fri,  1 Jan 2027 22:23:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F95B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aonVDPWu
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so30793685e9.2
-        for <platform-driver-x86@vger.kernel.org>; Fri, 01 Jan 2027 13:51:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JjEZOZnE
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b7d25a7276so69046517b3.3
+        for <platform-driver-x86@vger.kernel.org>; Fri, 01 Jan 2027 14:23:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798840295; x=1799445095; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1bTuTE6v6t8eKl3Ch5uncYMDlKU1ExkyjMJZ46RRO08=;
-        b=aonVDPWu7E2xf97xOi+nWPO1PA9CuuSnwNk39aEgE5ZT8VPj7HhGVGGuk+gYECvU1C
-         svb1KsBXPWkNBXVyueNFbU2PbFaNBHDjUiYU/dxVOtwdL+nV5sxgLM9wpZ+33FrKBboZ
-         E86ialbqAoqS79ZaNbNyLcPEoeypM09Ty48uHz12h/kwgrfefQ+Haiufm+ypZGyRP0T1
-         hK1eEa7+sdWGtAxfVO+Ex9iBsfFYXplXsgBR+gSgYYrTguVs0ZIKT5aSHRWiAAzkFzlF
-         jI4NkWovDa9tnsD0dSlt2QO5QKne9hXt4aFa71nsPubG24suK93ICXKbKRxRSFJxsS0s
-         Sefw==
+        d=gmail.com; s=20260707; t=1798842194; x=1799446994; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QsvTqsE/NLxGL3bzSfkM2qkgBZJOfCJGl2/n6DfsYwE=;
+        b=JjEZOZnEYKoC/WY/aSIQTu9zpWY01RisMMgJD+nwlkUDERXD9jydcgims+GGo514tw
+         /j2Qq63DEDuuR17VjsK0WPtdFWkLiJZ0u+hYunAQZZdWMWJjR8XmTSNhbiHQ0p546Fk2
+         iOF+9BwJPsQTcedW2P0WAlCaik02rVqfUCx14NzaTtRwmMbfRw6EBiVvxXutnWwm2eEN
+         Y6iciK4osFlwDS791aFiiJWewBl3r2wZ4RwFBli5fJtumcI83/0RgiRQ3Uf95FHk/ayg
+         qaCqD+vJU89wmu2F1rMSrILGkJ77wuUQY8YpOaVOBY1+6NUqnZBgOfvpa2pcuWmRNJcq
+         blag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798840295; x=1799445095;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1bTuTE6v6t8eKl3Ch5uncYMDlKU1ExkyjMJZ46RRO08=;
-        b=zNG63u87UFyw9TgZPyNA1XaLzsXFbQq9VgJJLYN70R/OiNgSF09wmxY7yiatL2M7uz
-         Jc/A0amOFZFOldC80pP2adCpIQcO8NSWaSDJi/LaQiCb4VrPq0AtbtYXqJg2lB1I03xm
-         MsV7J0Tm3Kar9TJQ4uV3c65Ad0Uoq+PEPrdMzGBVaGBNnaq4SoekjqZ4fkV1VVxyHgTz
-         oU/T1x9vlbaGn2fmLf4Mu7DlUtNU/NDX/ujeYp++08QO2tGYb1eOt+nKafKJxFUCpqn1
-         XnFGQDCgcf8jJxDZLc1xbeMs6AQyYl6X+f7GhOV9a13nuNmteSHDsKhXMOx253sHg+x8
-         2oLw==
-X-Forwarded-Encrypted: i=1; AL+hErF1Id2cGN3+Zb+eHkvzO7I6In41kRbN2ccXL92ko//rZ8LolQCZCPOYPushZqSRcr/U+VZ3AKHg1flVcNzxs5eRb68u@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+dhzJvrsasH5agS3pOeUH70ezUenJxOEYbQ6WQhbohWmqsRgp
-	+6Tb3gNGk1JKaPSuqbeyH2MGG/4ujHjBrGfAcUQIF+MtCUurz7Fs0tIt
-X-Gm-Gg: AZFdTZcWueumqFA8/yPA0jHKnNB8b7AAIUUhzYfT6W5AIyiV/NR+FR26eyCBZUxizdm
-	KfA7853aj0tTTQ+yrAE08kFvTUgekHNLbQ8FNGhawR8Cc8BvFrIn3Q7v5ZrIGfsMidOKUUCAdKk
-	R48AbWYUW+E0aAz58kicl5R/Q1Z8745df9sQduVmwROUbnd1zy47yKrxzCcb5DjeW0CDs9bCw02
-	ok1QYIBx5dJGaM4XSBwXkrNFtBeIDAYyJOnaaTac1cNE6HQAXymh107EpdSvRjP0RGGhV8vRCk+
-	Ut/46kslVY83gs4WOjXA9bO7MajW4IpJb4dXQiPlNBkAxnabPjOdWq7TWgVh32mfMchktMWVmu2
-	jBc/rwXcN8maGR7a9cKp8PaLDx+uAR0AGqzTuFzFUdewJxluPrDOHhmui2LeKjWdTuFbJMqA/P2
-	mwWticjvkYKhr234MjtgZFl7lN1LluT2XINcaG23F8dN1lKeiLSy3dFPUm0qJIFtVc71ROxBdfY
-	PyC2WmQ8NTsS19icETNMQIDljMjEn4X8036WJ0O/Gb/IqSEBDvVFcSrJB8ZxQHUwaifTEs3VvXA
-	JSz7KuELDIJinDV/glxBEtRks2FtH4pa4pMl8St73BbXJWe3UJ5Sv2qQXH/0qtIQoqXEUXvXumr
-	vw0Zvh7VaI0epuYFqpxGccDgBl+62XXwKpTM=
-X-Received: by 2002:a05:600c:a06:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bdcf8b5dc6mr490187845e9.24.1798840294651;
-        Fri, 01 Jan 2027 13:51:34 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8013:8f63:31aa:646a:d6be:36ad])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm872161115e9.7.2027.01.01.13.51.31
+        d=1e100.net; s=20260707; t=1798842194; x=1799446994;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QsvTqsE/NLxGL3bzSfkM2qkgBZJOfCJGl2/n6DfsYwE=;
+        b=viL9K3yvbSBLN7tn8hbHZeu1YOYGn3Iy1k5XuyeHb7GpEefBLAfGpOFkvSN11ZGdDm
+         rAB5p4wJ9PuYUiCz2ohUNGcdewFmqpMuR0WvOC3EDxXA00ecgnruxqcpQm0PLbzGM/XK
+         FbBNBgPZQmrVoQM1d65DZqTq5OY9EIC2NZW5GF0ZwtPZZ7HfVaS4TV3QOdkCISGcx5T+
+         eja7moZaTxmlR3FpV0b5bAk8WRUL3Nk09EPvlLlT1dKQFdaww+HPO/XCKSDajzy3jtcB
+         VdJBSwg4hIitYC3b4MMj4P3fUbFLwxxfJ3SwuMgziR9WhRIOkNcVPgqxY1F9+gNHjH78
+         zn8Q==
+X-Forwarded-Encrypted: i=1; AL+hErGc7WznKVSzAZIMfS80RmHpLOm4X8r1PYcuxo6JkWTtdjVvSHK51tyRDeL+ZdaWWCv4I1Lx2DeX2hwbe0+TxqZokR94@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqYZ6RfJ3RLGNiL1iHQmfqb6Nw4o+9GrLjQiSIIaqDfLxR9skB
+	39Yi6VGx+AJFgvwUr7FzcFswHazwtfCqG7SmhNDySBlMR22OiaytgpT4
+X-Gm-Gg: AZFdTZfkEoyKI6abOC1jY3PYuxX3BimfIOxISsjDnVrEJMpo8KyLs+/8aU2ZyUsdKjm
+	9aULn4U9vn5BvuJy+RVfoIMj0fTveMn5Q9sYH3Ti+UbGIDIa5xJvc09Y5k3xeawQJGKodRNfEvP
+	JKG9MU5xdfnmkiUhhWQ23TWdOjgXkS2rIenOhGvWLmTlzcQw6OEAd0HC7TD73yzar2crdtr7Ap6
+	mfzDlpQQHfD11f4zu/hc3kuLMilygQ71JuDKxKMxFswvucBKC3Ls56gm7aeAOTLhPDjNRkqTU4j
+	vCsn5rw+AxhdjbLMx1k+IJNVucYvhpgcG9SUQBQ+ay/jAG2EsDNtNIybcuCQ2+A3Jbw9GxO+1ja
+	JJnLHnMShgBSMKvt6upTYfG67Sq+kzrNWk8j+1B4oqL3TJ2/X4AXMz4UPtd0bp6HoPzAXkOr9mH
+	Sg9OLBHXIbfTVhHh0zNJPe6MHD4/Sb/O2clzxb/ihXCUh51Y0kXR06JznTX1GsCpny5u6mEZn47
+	OLyk0fntS1aQL7xXoZhDGR4hvPa4T+vjEHoWOI68hQawISqUzesYXJbTMz6hSjWEB8eWfJIJYnH
+	GwvyEg4jfVNF058P
+X-Received: by 2002:a05:690c:3588:b0:8b9:3d8e:18fb with SMTP id 00721157ae682-8b93d8e1aedmr68035107b3.47.1798842194525;
+        Fri, 01 Jan 2027 14:23:14 -0800 (PST)
+Received: from localhost ([2602:f656:7::72])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2d3fdcesm177419867b3.4.2027.01.01.14.23.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 13:51:33 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	rafael@kernel.org
-Cc: linux-acpi@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	lenb@kernel.org,
-	i@rong.moe,
-	dmitry.torokhov@gmail.com,
-	jekhor@gmail.com,
-	andriy.shevchenko@linux.intel.com,
-	bartosz.golaszewski@oss.qualcomm.com,
-	dakr@kernel.org
-Subject: [PATCH v10 3/3] platform/x86: x86-android-tablets: Add Yoga Book haptics
-Date: Fri,  1 Jan 2027 22:51:24 +0100
-Message-ID: <20270101215120.1106701-8-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20270101215120.1106701-5-mauriziocasciano7@gmail.com>
-References: <20270101215120.1106701-5-mauriziocasciano7@gmail.com>
+        Fri, 01 Jan 2027 14:23:14 -0800 (PST)
+Date: Sat, 2 Jan 2027 06:23:11 +0800
+From: Mingyou Chen <qby140326@gmail.com>
+To: qq2524715857@gmail.com
+Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
+	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	Matias Civadda <matias.civadda2342001@gmail.com>, platform-driver-x86@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] platform/x86: bitland-mifs-wmi: probe optional
+ WMI features before exposing them
+Message-ID: <azgj-Yjsc3sm149i@qby-laptop>
+References: <20270101-b4-tm2107-v2-v2-0-61f924defe97@gmail.com>
+ <20270101-b4-tm2107-v2-v2-1-61f924defe97@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -107,98 +99,314 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20270101-b4-tm2107-v2-v2-1-61f924defe97@gmail.com>
 
-The Windows Yoga Book firmware omits the actuator properties needed
-by drv260x. Add both DRV2604L clients to the X91 board data and use
-the Cherryview GPIO nodes for their enable lines.
+On 27/01/01 04:00AM, Jiatao Shen via B4 Relay wrote:
+> From: Jiatao Shen <qq2524715857@gmail.com>
+> 
+> Currently bitland-mifs-wmi unconditionally registers platform_profile,
+> hwmon (fan1-3 and CPU temperature), and kbd_backlight LED devices, and
+> attaches the laptop sysfs attribute group (gpu_mode, kb_mode, fan_boost)
+> to both the control WMI device and the event WMI device.
+> 
+> On systems whose firmware implements only a subset of MIFS functions
+> (such as the TIMI Redmi Book Pro 14 2022 / TM2107 with BIOS RMARB4B0P1111,
+> whose SMM dispatcher only implements 0x0800..0x0C00):
+> - Querying hwmon or kb_mode fails with -EIO; querying gpu_mode fails
+>   with -EOPNOTSUPP.
+> - laptop_kbd_led_get() returns -EIO (-5) as enum led_brightness, which
+>   is assigned directly to kbd_led.brightness as 4294967291 and causes
+>   repeated dmesg errors ("Setting an LED's brightness failed (-5)").
+> - Control sysfs attributes (gpu_mode, kb_mode, fan_boost) are also
+>   erroneously exposed on the WMI event device (46C93E13-...).
+> 
+> Probe each optional WMI feature with a read-only GET call during control
+> device probe before registering or exposing it:
+> - Probe WMI_FN_SYSTEM_PER_MODE before registering platform_profile.
+> - Probe WMI_FN_FAN_SPEEDS and WMI_FN_CPU_THERMOMETER independently and
+>   use hwmon_ops.is_visible to expose only supported sensor channels (and
+>   skip registering hwmon if neither is supported).
+> - Probe WMI_FN_RGB_KB_BRIGHTNESS before registering kbd_backlight, and
+>   have laptop_kbd_led_get() return LED_OFF instead of a negative errno
+>   on WMI errors.
+> - Probe WMI_FN_GPU_MODE, WMI_FN_RGB_KB_MODE, and WMI_FN_MAX_FAN_SWITCH
+>   (falling back to fan speed support for write-only fan_boost), and use
+>   attribute_group.is_visible_const to hide unsupported attributes and
+>   all control attributes on the WMI event device.
+> - Guard notifier callbacks when optional devices are not registered.
+> 
+> Tested on TIMI Redmi Book Pro 14 2022 (TM2107, BIOS RMARB4B0P1111):
+> unsupported hwmon, kbd_backlight, gpu_mode, kb_mode, and fan_boost are
+> cleanly omitted on both WMI devices with zero dmesg errors.
+> 
+> Note: Developed with Google Antigravity (Gemini) assistance (firmware
+> analysis, patch drafting, and review); all changes were reviewed, built,
+> and tested on hardware by the submitter.
+> 
+> Signed-off-by: Jiatao Shen <qq2524715857@gmail.com>
+> ---
+>  drivers/platform/x86/bitland-mifs-wmi.c | 172 +++++++++++++++++++++++---------
+>  1 file changed, 127 insertions(+), 45 deletions(-)
+> 
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+> index e0f7911..bdd14b2 100644
+> --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> @@ -301,8 +301,14 @@ struct bitland_mifs_wmi_data {
+>  	struct device *hwmon_dev;
+>  	struct device *pp_dev;
+>  	const struct bitland_mifs_quirks *quirks;
+> +	enum bitland_wmi_device_type dev_type;
+>  	enum platform_profile_option saved_profile;
+>  	bool profile_saved;
+> +	bool has_fan_speeds;
+> +	bool has_cpu_temp;
+> +	bool has_gpu_mode;
+> +	bool has_kb_mode;
+> +	bool has_fan_boost;
+Good catch! I didn't even think of that.
+If we can determine whether the probing method is supported across all machines
+by checking its return value, we can remove some of the quirk items that are about to be introduced.
 
-Use the wiring and client names described by Yauhen Kharuzhy [1].
-Select LRA calibration with a rated voltage of 1800 mV as tested
-on the X91L and keep the default overdrive clamp.
-
-Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Link: https://lore.kernel.org/r/20260611-x86-tablets-yogabook-v3-1-de407672e4df@gmail.com/ [1]
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
----
-OpenAI Codex assisted with the code, validation and description.
-
- .../platform/x86/x86-android-tablets/lenovo.c | 45 ++++++++++++++++++-
- 1 file changed, 44 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/platform/x86/x86-android-tablets/lenovo.c b/drivers/platform/x86/x86-android-tablets/lenovo.c
-index e45188094f030..8e1c3b48e25bb 100644
---- a/drivers/platform/x86/x86-android-tablets/lenovo.c
-+++ b/drivers/platform/x86/x86-android-tablets/lenovo.c
-@@ -26,6 +26,8 @@
- #include <linux/rmi.h>
- #include <linux/spi/spi.h>
- 
-+#include <dt-bindings/input/ti-drv260x.h>
-+
- #include "shared-psy-info.h"
- #include "x86-android-tablets.h"
- 
-@@ -262,7 +264,31 @@ const struct x86_dev_info lenovo_yogabook_x90_info __initconst = {
- 	.init = lenovo_yb1_x90_init,
- };
- 
--/* Lenovo Yoga Book X91F/L Windows tablet needs manual instantiation of the fuel-gauge client */
-+/* Lenovo Yoga Book X91F/L (Windows) */
-+static const struct property_entry lenovo_yb1_right_vibrator_props[] = {
-+	PROPERTY_ENTRY_U32("mode", DRV260X_LRA_MODE),
-+	PROPERTY_ENTRY_U32("library-sel", DRV260X_LIB_EMPTY),
-+	PROPERTY_ENTRY_U32("vib-rated-mv", 1800),
-+	PROPERTY_ENTRY_GPIO("enable-gpios", &cherryview_gpiochip_nodes[0], 79, GPIO_ACTIVE_HIGH),
-+	{ }
-+};
-+
-+static const struct software_node lenovo_yb1_right_vibrator_node = {
-+	.properties = lenovo_yb1_right_vibrator_props,
-+};
-+
-+static const struct property_entry lenovo_yb1_left_vibrator_props[] = {
-+	PROPERTY_ENTRY_U32("mode", DRV260X_LRA_MODE),
-+	PROPERTY_ENTRY_U32("library-sel", DRV260X_LIB_EMPTY),
-+	PROPERTY_ENTRY_U32("vib-rated-mv", 1800),
-+	PROPERTY_ENTRY_GPIO("enable-gpios", &cherryview_gpiochip_nodes[1], 47, GPIO_ACTIVE_HIGH),
-+	{ }
-+};
-+
-+static const struct software_node lenovo_yb1_left_vibrator_node = {
-+	.properties = lenovo_yb1_left_vibrator_props,
-+};
-+
- static const struct x86_i2c_client_info lenovo_yogabook_x91_i2c_clients[] __initconst = {
- 	{
- 		/* BQ27542 fuel-gauge */
-@@ -273,12 +299,29 @@ static const struct x86_i2c_client_info lenovo_yogabook_x91_i2c_clients[] __init
- 			.swnode = &fg_bq25890_supply_node,
- 		},
- 		.adapter_path = "\\_SB_.PCI0.I2C1",
-+	}, {
-+		.board_info = {
-+			.type = "drv2604l",
-+			.addr = 0x5a,
-+			.dev_name = "drv2604l.0",
-+			.swnode = &lenovo_yb1_right_vibrator_node,
-+		},
-+		.adapter_path = "\\_SB_.PCI0.I2C1",
-+	}, {
-+		.board_info = {
-+			.type = "drv2604l",
-+			.addr = 0x5a,
-+			.dev_name = "drv2604l.1",
-+			.swnode = &lenovo_yb1_left_vibrator_node,
-+		},
-+		.adapter_path = "\\_SB_.PCI0.I2C4",
- 	},
- };
- 
- const struct x86_dev_info lenovo_yogabook_x91_info __initconst = {
- 	.i2c_client_info = lenovo_yogabook_x91_i2c_clients,
- 	.i2c_client_count = ARRAY_SIZE(lenovo_yogabook_x91_i2c_clients),
-+	.gpiochip_type = X86_GPIOCHIP_CHERRYVIEW,
- };
- 
- /* Lenovo Yoga Tablet 2 1050F/L's Android factory image has everything hardcoded */
+Here's a bitflag based solution btw:
+https://lore.kernel.org/r/179719980520.5549.2292672714148569646.wujie-hpt-v7-2@gmail.com
+>  };
+>  
+>  static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
+> @@ -361,6 +367,17 @@ static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
+>  	return 0;
+>  }
+>  
+> +static bool bitland_mifs_fn_supported(struct bitland_mifs_wmi_data *data,
+> +				      enum bitland_mifs_function fn)
+> +{
+> +	struct bitland_mifs_input input = {
+> +		.operation = cpu_to_le16(WMI_METHOD_GET),
+> +		.function = cpu_to_le16(fn),
+> +	};
+> +
+> +	return bitland_mifs_wmi_call(data, &input, NULL) == 0;
+> +}
+> +
+>  static int laptop_profile_get(struct device *dev,
+>  			      enum platform_profile_option *profile)
+>  {
+> @@ -664,8 +681,24 @@ static const struct hwmon_channel_info *laptop_hwmon_info[] = {
+>  	NULL
+>  };
+>  
+> +static umode_t laptop_hwmon_is_visible(const void *drvdata,
+> +				       enum hwmon_sensor_types type,
+> +				       u32 attr, int channel)
+> +{
+> +	const struct bitland_mifs_wmi_data *data = drvdata;
+> +
+> +	switch (type) {
+> +	case hwmon_temp:
+> +		return data->has_cpu_temp ? 0444 : 0;
+> +	case hwmon_fan:
+> +		return data->has_fan_speeds ? 0444 : 0;
+> +	default:
+> +		return 0;
+> +	}
+> +}
+> +
+>  static const struct hwmon_ops laptop_hwmon_ops = {
+> -	.visible = 0444,
+> +	.is_visible = laptop_hwmon_is_visible,
+>  	.read = laptop_hwmon_read,
+>  	.read_string = laptop_hwmon_read_string,
+>  };
+> @@ -703,7 +736,7 @@ static enum led_brightness laptop_kbd_led_get(struct led_classdev *led_cdev)
+>  
+>  	ret = bitland_mifs_wmi_call(data, &input, &res);
+>  	if (ret)
+> -		return ret;
+> +		return LED_OFF;
+>  
+>  	return res.data[0];
+>  }
+> @@ -853,7 +886,31 @@ static const struct attribute *const laptop_attrs[] = {
+>  	&dev_attr_fan_boost.attr,
+>  	NULL,
+>  };
+> -ATTRIBUTE_GROUPS(laptop);
+> +
+> +static umode_t laptop_attr_is_visible(struct kobject *kobj,
+> +				      const struct attribute *attr, int idx)
+> +{
+> +	struct device *dev = kobj_to_dev(kobj);
+> +	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
+> +
+> +	if (data->dev_type != BITLAND_WMI_CONTROL)
+> +		return 0;
+> +
+> +	if (attr == &dev_attr_gpu_mode.attr)
+> +		return data->has_gpu_mode ? attr->mode : 0;
+> +	if (attr == &dev_attr_kb_mode.attr)
+> +		return data->has_kb_mode ? attr->mode : 0;
+> +	if (attr == &dev_attr_fan_boost.attr)
+> +		return data->has_fan_boost ? attr->mode : 0;
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct attribute_group laptop_group = {
+> +	.attrs_const = laptop_attrs,
+> +	.is_visible_const = laptop_attr_is_visible,
+> +};
+> +__ATTRIBUTE_GROUPS(laptop);
+>  
+>  static const struct key_entry bitland_mifs_wmi_keymap[] = {
+>  	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_OPEN_APP, 1, 0), { KEY_PROG1 } },
+> @@ -920,22 +977,26 @@ static int bitland_notifier_callback(struct notifier_block *nb,
+>  
+>  	switch (action) {
+>  	case BITLAND_NOTIFY_KBD_BRIGHTNESS:
+> -		brightness = data;
+> -		led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
+> -							  *brightness);
+> +		if (data_ctx->kbd_led.dev) {
+> +			brightness = data;
+> +			led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
+> +								  *brightness);
+> +		}
+>  		break;
+>  	case BITLAND_NOTIFY_PLATFORM_PROFILE:
+> -		platform_profile_notify(data_ctx->pp_dev);
+> +		if (data_ctx->pp_dev)
+> +			platform_profile_notify(data_ctx->pp_dev);
+>  		break;
+>  	case BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE:
+>  		if (data_ctx->pp_dev)
+>  			platform_profile_cycle();
+>  		break;
+>  	case BITLAND_NOTIFY_HWMON:
+> -		fan_info = data;
+> -
+> -		hwmon_notify_event(data_ctx->hwmon_dev, hwmon_fan,
+> -				   hwmon_fan_input, fan_info->channel);
+> +		if (data_ctx->hwmon_dev) {
+> +			fan_info = data;
+> +			hwmon_notify_event(data_ctx->hwmon_dev, hwmon_fan,
+> +					   hwmon_fan_input, fan_info->channel);
+> +		}
+>  		break;
+>  	}
+>  
+> @@ -960,6 +1021,7 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  		return -ENOMEM;
+>  
+>  	drv_data->wdev = wdev;
+> +	drv_data->dev_type = dev_type;
+>  
+>  	ret = devm_mutex_init(&wdev->dev, &drv_data->lock);
+>  	if (ret)
+> @@ -995,46 +1057,66 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  		return input_register_device(drv_data->input_dev);
+>  	}
+>  
+> -	/* Register platform profile */
+> -	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
+> -							  &laptop_profile_ops);
+> -	if (IS_ERR(drv_data->pp_dev))
+> -		return PTR_ERR(drv_data->pp_dev);
+> +	/* Probe optional sysfs attribute capabilities */
+> +	drv_data->has_fan_speeds = bitland_mifs_fn_supported(drv_data, WMI_FN_FAN_SPEEDS);
+> +	drv_data->has_cpu_temp = bitland_mifs_fn_supported(drv_data, WMI_FN_CPU_THERMOMETER);
+> +	drv_data->has_gpu_mode = bitland_mifs_fn_supported(drv_data, WMI_FN_GPU_MODE);
+> +	drv_data->has_kb_mode = bitland_mifs_fn_supported(drv_data, WMI_FN_RGB_KB_MODE);
+> +	/*
+> +	 * WMI_FN_MAX_FAN_SWITCH may be write-only on some firmware, so keep
+> +	 * fan_boost exposed whenever fan speed reporting is supported.
+> +	 */
+> +	drv_data->has_fan_boost = drv_data->has_fan_speeds ||
+> +				  bitland_mifs_fn_supported(drv_data, WMI_FN_MAX_FAN_SWITCH);
+> +
+> +	/* Register platform profile only when supported by firmware */
+> +	if (bitland_mifs_fn_supported(drv_data, WMI_FN_SYSTEM_PER_MODE)) {
+> +		drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME,
+> +								  drv_data,
+> +								  &laptop_profile_ops);
+> +		if (IS_ERR(drv_data->pp_dev))
+> +			return PTR_ERR(drv_data->pp_dev);
+> +
+> +		if (bitland_has_battery_entries(drv_data->quirks)) {
+> +			drv_data->ac_notifier.notifier_call = bitland_ac_notify;
+> +			ret = register_acpi_notifier(&drv_data->ac_notifier);
+> +			if (ret)
+> +				return ret;
+> +
+> +			ret = devm_add_action_or_reset(&wdev->dev,
+> +						       bitland_ac_notifier_unregister,
+> +						       &drv_data->ac_notifier);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +	}
+>  
+> -	if (bitland_has_battery_entries(drv_data->quirks)) {
+> -		drv_data->ac_notifier.notifier_call = bitland_ac_notify;
+> -		ret = register_acpi_notifier(&drv_data->ac_notifier);
+> -		if (ret)
+> -			return ret;
+> +	/* Register hwmon only when fan speed or CPU temperature is supported */
+> +	if (drv_data->has_fan_speeds || drv_data->has_cpu_temp) {
+> +		drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
+> +									   "bitland_mifs",
+> +									   drv_data,
+> +									   &laptop_chip_info,
+> +									   NULL);
+> +		if (IS_ERR(drv_data->hwmon_dev))
+> +			return PTR_ERR(drv_data->hwmon_dev);
+> +	}
+>  
+> -		ret = devm_add_action_or_reset(&wdev->dev,
+> -					       bitland_ac_notifier_unregister,
+> -					       &drv_data->ac_notifier);
+> +	/* Register keyboard LED only when supported by firmware */
+> +	if (bitland_mifs_fn_supported(drv_data, WMI_FN_RGB_KB_BRIGHTNESS)) {
+> +		drv_data->kbd_led.max_brightness = 3;
+> +		drv_data->kbd_led.brightness_set_blocking = laptop_kbd_led_set;
+> +		drv_data->kbd_led.brightness_get = laptop_kbd_led_get;
+> +		drv_data->kbd_led.brightness = laptop_kbd_led_get(&drv_data->kbd_led);
+> +		drv_data->kbd_led.flags = LED_CORE_SUSPENDRESUME |
+> +					  LED_BRIGHT_HW_CHANGED |
+> +					  LED_REJECT_NAME_CONFLICT;
+> +		ret = devm_led_classdev_register_ext(&wdev->dev, &drv_data->kbd_led,
+> +						     &init_data);
+>  		if (ret)
+>  			return ret;
+>  	}
+>  
+> -	/* Register hwmon */
+> -	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
+> -								   "bitland_mifs",
+> -								   drv_data,
+> -								   &laptop_chip_info,
+> -								   NULL);
+> -	if (IS_ERR(drv_data->hwmon_dev))
+> -		return PTR_ERR(drv_data->hwmon_dev);
+> -
+> -	/* Register keyboard LED */
+> -	drv_data->kbd_led.max_brightness = 3;
+> -	drv_data->kbd_led.brightness_set_blocking = laptop_kbd_led_set;
+> -	drv_data->kbd_led.brightness_get = laptop_kbd_led_get;
+> -	drv_data->kbd_led.brightness = laptop_kbd_led_get(&drv_data->kbd_led);
+> -	drv_data->kbd_led.flags = LED_CORE_SUSPENDRESUME |
+> -				  LED_BRIGHT_HW_CHANGED |
+> -				  LED_REJECT_NAME_CONFLICT;
+> -	ret = devm_led_classdev_register_ext(&wdev->dev, &drv_data->kbd_led, &init_data);
+> -	if (ret)
+> -		return ret;
+> -
+>  	drv_data->notifier.notifier_call = bitland_notifier_callback;
+>  	return devm_blocking_notifier_chain_register(&wdev->dev,
+>  						     &bitland_notifier_list,
+> 
+> -- 
+> 2.98.0
+> 
+> 
