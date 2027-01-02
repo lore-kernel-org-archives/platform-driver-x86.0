@@ -1,105 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.171
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798868450;
-	b=HSHSigNUuBZviPKBqo2bW75CUH7H4ZoUtw2sU5OyHbTbsg2khJP+mQG1kWg3kiGOHdU8
-	 5zt3pME8tBfwbyPGng2GBU0iYiDNBUjKYDymxwDqt2HF6IIZr9bl6kTsA+VpnPT1cVelL
-	 ae8IG1Ie+VrnHwXNIOPmHMQX6zOD+suiNhbO/BBuBWJShHmxYEvH+2sHZFbLnUK9yI0/n
-	 3rreemia8bUJ8T7HUszqUXm+rXZQggxvL1Xc92qhmAbm8xZqoVi11CYCLP39aB9XOgqKe
-	 4r+SlbilZ/Nbz3YRah1knK22+w8lbMnQSms/YdpG5fAqPC+pc1gJEqhLV/HDZP6tu+g==
+	t=1798868451;
+	b=3YZXKRIp132ZgF1u8MxhYSqAsTfS6KWoo6Gq6PTI65IY39wEq/DFFXPPZNqQHDfQclu0
+	 kh14FRFBI2+TFWzDULkgrFag9gLN9ecmt3BUH9FVMWEJcssq2QGKx7yEtaP2yLG62HN6U
+	 kBl02PLnb66XbZObrBUuVPpv8m3NUhy61ajgWDTJAfqo5dRSPn9ihXBklkYFSsYf9imhP
+	 wk3JWjuedXp/A9Ekm2sxdnQ0FVA7X6AG91rAgQCbZITSiQxMH2SBnURwkSsrNWJR4ZesW
+	 kZtyQBdlkN9180H/IDZ7FWiTnpXrPcMCEhK+JYnF09nYpRe1IoI+B5Ou+lxNoUucdbw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798868450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798868451;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Content-Type;
-	bh=HDcxZsJzmyhwNfFZw8ZUMOoHaLicSF+iwOh1hLADmNo=;
-	b=AJwWlKNM25MqBUqB7FsXsmb1AjOtcVzzu2vscedF9jzykkFhGv5dhkyNeTeol9AVrysX
-	 LyewNv/uW0nlvMODwqo0q+tv36PtJMDctyZpgnV/Mh+fdKel5xaTZPnnEndNgtAxDrUkG
-	 ER6UDnMPhOrsae+PhGSwKquoJQ4wBmgW3VguWewJEsrFb3BwWJtR+hPOw+GFLmMMq88ZU
-	 BcZfr48w+qLld0t/o4L2EBfxlAURwm6ECemQ1Y+tiN2++1FbhXXDbw1qLrsY3fLdag1/C
-	 QXJWMjK5UM2onSSnGrL5UMNMdKjvxpTFHmjK+lHWn04BZUy9LzNIUqVetOeQ/5J2dWA==
+	bh=2JSMEIlzen4eDJB1ldGTd4Hh8p2shIHVu16lfIbQK6Q=;
+	b=IP5NZcTndp+OvupbEmpJCdyUMFAcJ25Z1oQ3plLuI0AtbCcorMIHSPd4gYxSwWiuBKfD
+	 Y7tpdDNUfT1xHXbztSUoMmL/+CkgaMQAjyAhjoglJrgW09xdRGgXo9NfHulb+IC++m0Sk
+	 LzB8FhsbyJuy9G8BgmY/kqnFSt1pOkAagGR8HwBFHxZn8FbbyBjPAQd2wc3WuPaK7I6y+
+	 sfIdzuZfY/fBd/d2kolVTkG1HGwd/zCrGJl0M3ye9AAEqhPRs6OqY42zeLtkvtQN6ck1z
+	 w1Nat/KdrHO9mcjaSmo2h30gNYSi0fU6EiDD8Bh2lwBOHT1Wa1zU+XLbLAkaZqkN8aA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T9bmsb0Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.43
-Received: from mail-oa1-f43.google.com (mail-oa1-f43.google.com [209.85.160.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0dQewh+M;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.171
+Received: from mail-oi1-f171.google.com (mail-oi1-f171.google.com [209.85.167.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A25606A685
-	for <platform-driver-x86@vger.kernel.org>; Sat,  2 Jan 2027 05:40:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58A25606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F74E606A684
+	for <platform-driver-x86@vger.kernel.org>; Sat,  2 Jan 2027 05:40:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F74E606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T9bmsb0Y
-Received: by mail-oa1-f43.google.com with SMTP id 586e51a60fabf-52fcd0a00efso1708241fac.1
-        for <platform-driver-x86@vger.kernel.org>; Fri, 01 Jan 2027 21:40:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798868449; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0dQewh+M
+Received: by mail-oi1-f171.google.com with SMTP id 5614622812f47-5863053fbfdso5602383b6e.1
+        for <platform-driver-x86@vger.kernel.org>; Fri, 01 Jan 2027 21:40:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798868450; cv=none;
         d=google.com; s=arc-20260327;
-        b=qX+gMiuCzoYgRGB0a52p5h+mNmVqHh5mu5KBgI6WqouNztoxKg3UNCUC1wSadnmeE1
-         k3znskncnXAnos9W//pFYHvgz7vTgBjB21CwkhTYSuPMH/sJddiFzNXLWF4ujkK7Q+xU
-         97O1xcz2kXfl/5qdgg9FCnXW2/LgDCo+ksT6jMj5DTGsUOBrheXkqw4Pz7PW+bZsapvx
-         w9NxGyipmSNB9YWB1iDQF0dFjwNdq811cufxU/lppMwB0KYmauapy41m9E7Tt+xb9RCA
-         83VwkaumrJAqSc4oDfsTleZMhQbJiUu4xlVu6haJx/5XRLXJLyjR4oNxW55SAnI5N9rv
-         iNoQ==
+        b=Cwqy0t9KNj0dy3Elwbg8VieIPq3Ib3/okoZgejlt0GTAhwwsl7BgAsPmttt02tW1Mp
+         zueIhE6sa4zgDjU23bb2CaSZAD7QZnWP0WUCvdFq2BC7393IGZSDIBq/HzQ6w13LbF3F
+         lg39vD24JT7HFF46v726E+51nk9hdB7UZwfRqzNeDQHNCKHDqz+xuP8B3qpGCaxP+N2C
+         K8S788vEBj2UHtmiPb0vL5K8KfsQCHGC4/dCTq1QRLi4Q8DP8eq+E4XE10lsYc1v1f5K
+         ijlzfx/Pr0ZtgXFQb0kC/pP5EMk+0ZS26hOaacpVN0gNeBdGXLWieOG9tS76skIhq+9i
+         5OHQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=to:subject:message-id:date:from:mime-version:references:in-reply-to
          :dkim-signature;
-        bh=HDcxZsJzmyhwNfFZw8ZUMOoHaLicSF+iwOh1hLADmNo=;
-        fh=FMTlzCaal3Ym2AOYAPLTxfz88uRnbef4dJMNWmsuZ80=;
-        b=on2EWsfdk+60hoJwJV8rGHWs3n6Zas3jgk5navuMd043YDMiztL9gO3VN0jpmJT1zr
-         KO9S1j275/66IKjmolxslydcA44zPxn9CXkZd2MqE1zPz+TMzgqqx88Za6q/OnqEInnr
-         boEtofP2IvLdhWPVFQS0cQhmUjQVYjP9E4+Cxb799QwA40SUQWLmZO3Ch6c+fPOHZj/Y
-         fxbstYqNQv38JZ0rYCj3NbGY5mOMvt7BrNk3Tz0N/ZN/ERlp8nJdCfE2CXShy5DQXdgK
-         BQCEhI0qsZ3eyZJ6qmY+EjElRO4/JTu/6Qn9eeycLirajR3gQZ8Nu0jpbbwpQICNNBLH
-         jYsA==;
+        bh=2JSMEIlzen4eDJB1ldGTd4Hh8p2shIHVu16lfIbQK6Q=;
+        fh=8uwOtSJ5tm7bSTRpsf1HDcUYLlQcTAiLkAD37VtONfo=;
+        b=VOXJSf9/DoWxx60VkLdj0oVsf5BlUX4+klmERdAFeLZ0DwFqqecWFvPN5Me0yL8U/E
+         xQOOs5s1A59gSvCGsqFCKWwOlW2twPAPgLowwu/ZD34Rl3E89DjgYsZs6nIZv1/h3m7P
+         ZgACpu3BlFetJwU/D0QBJbiU2osyIVxwHK2ecZ2sDzi/e33WLpgA3G92mFA+LkYzOYyH
+         N6ycHK3Fe9Qx9q8qFHSdQpd6nT34nOmbAlwM5BCV6ovB1wYjpN8IbAn2nKfwshiiZG4E
+         ArX5YKgZNJrB10Nbm36xJKLhfv9B2H1fbuzmCmFBHJ7Dw1G0RjMI9Tsosgmp7JB6SAPv
+         2cSg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798868449; x=1799473249; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798868450; x=1799473250; darn=vger.kernel.org;
         h=content-type:to:subject:message-id:date:from:mime-version
          :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HDcxZsJzmyhwNfFZw8ZUMOoHaLicSF+iwOh1hLADmNo=;
-        b=T9bmsb0YQ/Dad0EvYXn9+0ZlCrAX/CzfNLxbJ0/Qm1ImV7ZfkJuMG684Ad27lKkSm8
-         geCrYaaV31gExV9kzE/FL5JNCkddD1LLxuQDJ6zxa0LbTmgiXMtJSG8SnFFoGHNMdt5j
-         wCWE/9fr3yO5lqglUQkrglaZqas/u81SOTHCMmAJWD7C+PrvXwWpL/zXxP3udtGEopIr
-         ZhL3qIu+CilcAaJ9GaYEN4Uy1lebClgEBxOT4N+x0vvMqipnApYWbOu2kuYI7buN18hk
-         5SUn2+U36ekRvgBjurM50a2770V0NrkmqLGd/BXV98XFWT0223aqDoqW1qZwVrSgDpBw
-         3r5A==
+        bh=2JSMEIlzen4eDJB1ldGTd4Hh8p2shIHVu16lfIbQK6Q=;
+        b=0dQewh+MdBUoleVAjvTW2ifZOSwlOzSirxJrkB2A96gcQT+vbOiWwPKip/zsuLCo+6
+         6DnWSUDnHUX3+odKd2uZcOmu6PHnK3OoQRs1qd/HpumbtnTPupxBisCLyfYfbB1iqdgj
+         oe+cqF2GzRyeItfLFe8qFsJdivE3JBDMOChL1kVGvdeTMI7nf6dXxtF3R046E9Mo/XEq
+         m6nZVZw3/Q+YKaxwgubIRVSudzHPCGBGYNwfpewYHXH02KY0UIX/lsUVt5ThhIQvvzhG
+         y4RUE2sXkw8bGN8SC16DUMC9CW0RuZJhGDAXEW+ozoDdx3caFA1hNVZ1u317BYhZLCC0
+         4Kzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798868449; x=1799473249;
+        d=1e100.net; s=20260707; t=1798868450; x=1799473250;
         h=content-type:to:subject:message-id:date:from:mime-version
          :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=HDcxZsJzmyhwNfFZw8ZUMOoHaLicSF+iwOh1hLADmNo=;
-        b=Bl2VMVgYlXfwSaiNONZhmYR3zuI48Ut88A4CvQeFSO+L2UJuzC4nPQwDTmJDdZQEyT
-         Yo0dlWut2kdfPlJMNbEP5RMAL3uzAYvzSDOu6JKc07IEfW3EZ2VamUxVa8IxrziVop35
-         gYcA6iQHDv4HMSIlI3tsBpmoHWih9/o5cCVrRI188zm8UBdaBOz7qeOxZPVn1jMt8EbC
-         alXL3hN6tdUFgjRjfoIps47/rScqgLYAU6PA8gZBAaFSFhlhlRtuD0rXQrwdyR1VBSju
-         rzblEBcTX7iqvZyZJ4WT+sm30DfuzwwcVrWHPjOvu5Lln/e8ZfER7AOk1i7li7rNS1I8
-         PVDQ==
-X-Forwarded-Encrypted: i=1; AL+hErHpz9lnFOb0mbOxQuwQyz3gB1aDcmTD60g6YcCXWwF4X8rLJDtpD9BZ9UeedGwTH12X2vKNND/33qQmjMeapvX0EsTE@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQ6LPJvn4ctjfzGfhwNv5oSuCVcqkEz8/jfqRrw+vZNYKh3u1r
-	F85pE2Hy9BCkwKRyiv7L9WmwMFZIhRF2y2kiWy8NmAaCtVufloGMTpyRfBefrFVs7o+CmEQkTAV
-	JOn+d40kwntLzFMSrQnrcDKo+/dP6N5o=
-X-Gm-Gg: AZFdTZfBM3hYZu2nCmENTqfTwlZ3LDarBvdUp5z45C6zBfJrGERgun/Lusbhme1gX4Q
-	s3xx6HEMNMH2A7iJh1IUZsjNtntazq0Z3VaZkiSH7povNg8nd91Ki/4hhY3b8zRaPfylh/IOl8v
-	fGHojAhYFBjQ/uiQW0zOpNXA41myqFndJa/YXS+xDXEU1YLCLtlWRIduP0oygbdeUQPbpiAql9w
-	ERctb2dE8pSgLDLPVswiboNNakoyhSa9Ree8uf0KZPe5SK7f6ZMR5g5qO9wdlWKd8J+ePOCD438
-	uodNUmJj6eT0Yo/Vf+4MK9YiiMgrq25fYpekXXFFJKTRWQ4QZk6joFowUnl1eCGYhnW5cZDSzCp
-	OWotQ9vm8jporaP8RQAO2QqGJ86FXNKSp44O+aIFFuFO7vspSNl1WTPFgbycVwpWGxMCosBGwZm
-	2mWXE=
-X-Received: by 2002:a05:6808:c121:b0:588:9171:c763 with SMTP id
- 5614622812f47-5899b58ef78mr28435620b6e.9.1798868448764; Fri, 01 Jan 2027
- 21:40:48 -0800 (PST)
+        bh=2JSMEIlzen4eDJB1ldGTd4Hh8p2shIHVu16lfIbQK6Q=;
+        b=MpbZsNLQzQGtxLbe+uwJQt/cy3nPOOkExPmVg29JnKaxxHu0/kAheF6Q7/1dra2kf5
+         F1UBTJol0fIbSTfgwbXU8w38LyexA8AK1wvzkt8pzQNh8eyCHKqFzTQMzdSG3Hmp6Qlm
+         WDMPpU9ZbLaxAsu+gXfmqa5DgmKYQeVDrff5KvhcjGkRDZeShOKl26ltr/YJ93aHgn2n
+         YRGzz+Sx1KD6WnRM1QJ7BsY9SgGIHjoiapLL+QsPRLQSWTl5VFMMt+aUv+aU7F3/dZmi
+         9hhb+CuFVy6kizoDHWc7z9A2tj1bjwjSTSPeY57VEjnOep/gQ0L8RdopV5j/ya7TBZkY
+         EGlQ==
+X-Forwarded-Encrypted: i=1; AL+hErGoaWprpzMfLcEXQmB1HmKDoG7QpdNq9VIwdD9ISIkyEAqRt6T+jqNjsX0Bujpo/B+YFB+UO4AjUU8haAfIbnfS/7mI@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZ2rB9/V251G+KsAx8ITzOZFSt7KF4xUDdmSoXb3ktSo1E7PPM
+	lBKsQa7APgmGvS2eEHXKe6DZ0wN4hRupVX24w5oCQd7MJLJAeLr+Rr+vjwE1jTm6ycATu6fXEEO
+	xaw7vxKw6OP+/A3y3cfe4suYsOrRZBJY=
+X-Gm-Gg: AZFdTZeOMncl9JYYfl8/NPAMssXzQXFGNdgpA6zzRCBmg+uMALFvkFj4aje6gBJvxY+
+	Qm96ubvHPWN45c0XGqsKELmgKV5SDP57ZSMbP2H1y4GmbBtk3oPDMuAyBaxp7o8hMst7kCpvGKz
+	eykcKJDYGPuGbFmRX9ugvPl2wOdEJYQ4IGCzu3Uk9OPkeRgKgIJgvC8jdVp/+Js+nP7BDbY43YC
+	cn/iL7paIP/W6NA8X4ncd2Mp5RCOCsGqHoorLFU+q9zRrvXosbs9Lkp/OSD5p77Rj/LRgCga9Z8
+	TkA/pf70uhB9Hy9EerHFb31qfOmA/QZ3DYRXWI2VRQdRLLnI+qJapkZm4xIcKUOct9o8pDdEekq
+	s5gO+bKKFAONuCb6EuAHn7BfL9lONB5phGVZRY+CzVveXq/umWQISnmopu0n/dPN1vliuoF1swJ
+	2NKw==
+X-Received: by 2002:a05:6808:6714:b0:595:7102:f471 with SMTP id
+ 5614622812f47-5957102f7e8mr12364579b6e.0.1798868449893; Fri, 01 Jan 2027
+ 21:40:49 -0800 (PST)
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 1 Jan 2027 21:40:48 -0800
-In-Reply-To: <azgj-Yjsc3sm149i@qby-laptop>
+ HTTPREST; Fri, 1 Jan 2027 21:40:49 -0800
+In-Reply-To: <azgnVQS7oO7Pz-p_@qby-laptop>
 References: <20270101-b4-tm2107-v2-v2-0-61f924defe97@gmail.com>
- <20270101-b4-tm2107-v2-v2-1-61f924defe97@gmail.com> <azgj-Yjsc3sm149i@qby-laptop>
+ <20270101-b4-tm2107-v2-v2-2-61f924defe97@gmail.com> <azgnVQS7oO7Pz-p_@qby-laptop>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -110,37 +110,29 @@ List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: Jiatao Shen <qq2524715857@gmail.com>
-Date: Fri, 1 Jan 2027 21:40:48 -0800
-X-Gm-Features: Aa3M54qPPMgxQTxB0BG9I256wVTJNENk6JD3G-DQjl3_tLyGoiYl5YJxlZyeGaU
-Message-ID: <CABSrMejkTOmPKmS=0Yoq5Q1V7X6fnT5gwj9+qAk_jSjBoAn4tQ@mail.gmail.com>
-Subject: Re: [PATCH v2 1/3] platform/x86: bitland-mifs-wmi: probe optional WMI
- features before exposing them
+Date: Fri, 1 Jan 2027 21:40:49 -0800
+X-Gm-Features: Aa3M54oaXnHknrdftKZsiRqXZ8L2u9cGbWUKi7Xu5giUebg7UZxL5xfZ_l1LaTg
+Message-ID: <CABSrMegEEqR9pD2i6Yb-CW7qtrOiRALjD53wnaH8gFGSUu-L=g@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] platform/x86: bitland-mifs-wmi: use EC/ACPI
+ thermal profile backend on TM2107
 To: Mingyou Chen <qby140326@gmail.com>, qq2524715857@gmail.com, 
 	Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, 
 	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
 	Matias Civadda <matias.civadda2342001@gmail.com>, platform-driver-x86@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-> Good catch! I didn't even think of that.
-> If we can determine whether the probing method is supported across
-> all machines by checking its return value, we can remove some of the
-> quirk items that are about to be introduced.
-> Here's a bitflag based solution btw:
-> https://lore.kernel.org/r/179719980520.5549.2292672714148569646.wujie-hpt-v7-2@gmail.com
+> The driver is designed to be general, you said ec_acpi_profile here
+> but hardcoded TM2107 paths in the subsequent logic.
 
-Makes sense. Looking at Bozhen's v7 series, switching to a
-BITLAND_FEATURE_* bitmask is cleaner, and WUJIE15 PRO HPT also shows a
-bug in my v2 patch: it supports WMI_FN_FAN_SPEEDS (2 fans) without
-fan_boost, so my `has_fan_speeds || probe(WMI_FN_MAX_FAN_SWITCH)`
-fallback would falsely expose fan_boost there. Bozhen's per-model
-bitland_hwmon_config is also still needed for fan count/labels.
+Good point. I've refactored this locally for v3 to use a data-driven
+`struct bitland_ec_profile_config` in `bitland_mifs_quirks` (and the
+same `struct bitland_ec_kbd_config` pattern for patch 3/3), resolving
+the ACPI methods/field relative to `ec_get_handle()` so there are no
+hardcoded TM2107 paths in the helpers and the handles are guaranteed to
+belong to `first_ec`.
 
-For v3 I'll switch to the BITLAND_FEATURE_* bitmask, probe
-WMI_FN_MAX_FAN_SWITCH directly instead of falling back to fan speeds,
-and guard BITLAND_NOTIFY_HWMON with BITLAND_FEATURE_FAN_SPEEDS.
-
-Could you check on a fan_boost-capable machine whether WMI_METHOD_GET
-(0xFA00) on WMI_FN_MAX_FAN_SWITCH (0x1400) returns 0x8000? If 0x1400 is
-write-only on firmware (or if any model returns 0x8000 for an
-unimplemented function), we can combine runtime probing with a quirks
-bitmask for those cases.
+I'll also fix two other bugs in v3: keeping the EC write after
+`bitland_pp_check_capability()` in `bitland_profile_set()` so the AC
+check stays intact, and rolling back the EC register if `set_method`
+fails. Will wait a bit for any comments from Ilpo/Hans/Matias before
+sending v3.
