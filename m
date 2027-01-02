@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798848950;
-	b=nnWPAVEyI3fnulhGLOOLCVYEJk8Oo2sGd0M+zt9Obaf+REO2KvbKXdkL4cv71D+gCloO
-	 YfDRPj+qJQgezFh/WWQ9Lsq0CerJdSbS41tanTcldECX0puz008F7widmFW2kxm8fTrI8
-	 sQbU6AbVFM3AOIWP2XPdwXnTvES9F6Z3If0F0a9JS2fpqc7EcjeiNKmyyfnovy4YmJVbl
-	 6OeLii7T+VRakIctIX0tUuQWmiVtgo5LeeV+t3jT+9vgD/vnAbgrDDjG3bGbYLvp35FeP
-	 IRF6OAwyXu/0Q296cId9HeyphBfg1WXmL6MS38dVGIb5wnxnFP/H9FkCQaRl8H+DF6g==
+	t=1798848951;
+	b=SDdFH8LLDs9kHLI9vZW+tq1XZt8/gRanZNMvEwsVhJn4tINXrg9jCh+Jzj5EOsnGFLWJ
+	 i59U8G0c2sAHgUPrPsgniGHLVlgkuxsQMn7QtLm1hLwLEaOBgpb+Waj1ak1YYen/tGi3n
+	 MQZ4yjDziMKRXLaSr41ImgoNW9cg5N8+jqWlAlV1tFqwBWiv9OKIw5mMpytX2cqKxu+CL
+	 gSTn4gT1H2XYsRIIAs9umA87x1N4ezbpcqtXV/aDyzaFCz1b1rXtEZGjeZx4Wh6Blo9rk
+	 m96N8GjMymgCeo+cRK2EzXVKP7mGGM6V9RyoH9JSZKWV/L4eo3owT9vPQns1S4EqRLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798848950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798848951;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=KYTJReGcq6tlMcETCHFZ1O9jGieXM2efWy1FiOAsKNo=;
-	b=3WQKRFBKtvz5TpeU3w+t9ymYJ2IzjLAvLnwKz20sma0n8odFHGLL32Xi09psTTE8Fdgc
-	 u2uJx/+ZewVsvhWXAaGBFpbcIjozp203ghdEMT4OQYJtvi71ChFtCEk5Bi+ZnHRgwuCcB
-	 Vp4Br53OO0eCbARwaUiHo0nvoV2AeDqgUrrJgb/YHtK5QNJgFGZQ09/Gx9dNoPptD+B4W
-	 hiiz3JD606369OKWUEbXLWQoDcVtl5VrIwPAK1GMgbZtMLt1S7i7K1iTF66IvNTp9gxgS
-	 QKShVIohbLk0DvtpmhugvnfkeaOTlH7igNCrU75hgCDgKk5vJv/OHaP7r05kks1rdzg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vla8HnOCFhfh6/KIGaudI0FM3bZrj5Q4mF+YiHtgK30=;
+	b=Ga5+ms7tRfPn7fV4ldDkxj1oDj9n6KTJUCJQRcXlC/hQ3PtYTeVxUWfkkHeEvvtOKdRi
+	 DuFW+/CaAeGjhqz1SLDTrJ4uszoblwXr4QrKzFryQuUGWpdcb/tFlXZFX877okbpKEG5M
+	 MMnlLsVqCrk++jSAZLo6PF62yJqjf/QiVwPGZvUyrraeiYJO87dzQ+t4L56qdd88DaGnI
+	 ywM2h0LY93stkXDNH5XGUbBNzMIeJMgPACE0utgMBy5e7RVJ8fGpewxj9Jz/cmTJq5CHp
+	 cvy5AFWn4hav4MA8Q14+zwptZ52DHVKPFwyD4YJTRiq+cGfZ18KUEbdF9dAiU5u+shA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nuGre7Io;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iq3ROhyP;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C7F2606A31F
-	for <platform-driver-x86@vger.kernel.org>; Sat,  2 Jan 2027 00:15:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C7F2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6BDC606A31F
+	for <platform-driver-x86@vger.kernel.org>; Sat,  2 Jan 2027 00:15:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6BDC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nuGre7Io
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f221208dadso150521f8f.2
-        for <platform-driver-x86@vger.kernel.org>; Fri, 01 Jan 2027 16:15:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iq3ROhyP
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so60689455e9.1
+        for <platform-driver-x86@vger.kernel.org>; Fri, 01 Jan 2027 16:15:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798848948; x=1799453748; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KYTJReGcq6tlMcETCHFZ1O9jGieXM2efWy1FiOAsKNo=;
-        b=nuGre7Ioe58PHuxGfF8dwer2XMMOOngZAMn/fgTU2MUg3iGCvQzh8ks/sF8Ey4sC5V
-         xDloTuTGn40f8/As2cVm2sOFxSf7v7J2Ihp+NOg3a3k7kMrynTPkW3Lj+kIt8ygzx81J
-         Ha8ty0qd4/BeOmcmZhqCbVrZGoD6C8zS/pjll2P9mf8DRchvApd2yGWnUyvXEnxOg8V/
-         7PFRREdzAqIFPaVWAXMtiKX7ukz9+xteDlAnI2FVZ5Fg9eV4AYhn98LFhhwocRj38st/
-         D/TO0NW/iR9CgHgtifaM14AFq+1DYXoFl4cJgecCJ7i/CwiWWpHS1lPsCusPvt0RCHhT
-         7t6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798848948; x=1799453748;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798848949; x=1799453749; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KYTJReGcq6tlMcETCHFZ1O9jGieXM2efWy1FiOAsKNo=;
-        b=UqjZSMMT/InAiQ+l+wnshUGWVmeASiA8rJc0MBZhPEXHLxVapn/ljKgvwJwqpRmRau
-         3fGYS6qJ+KWNXVV2PojjvnKk14aV5T9fSHG7R1CZsV6v34rOU0gllsHb8xTKamNoLk0Y
-         Y7uXIfcZY+hfNd/lvaoCnpw22/g16yZo13lTChAmmoRxx9O1Z7pj3qJadv1NdB6od9oN
-         LdeMmNZ2C/xKWIyScPlCK4t0/CLrxa19M5kOYlZKmSUgo6+5hPSdt7T8LjA6/fpS3lzF
-         mtDXb55gT7BLU4V3aT+pldARRH3Sk1+DRUO+qzOqzmqvsyXwYMRaUbjzSQC/M/Drqw4B
-         BVcA==
-X-Gm-Message-State: AB4q+uEnAogselYdMro9nMZom5CNKtWVxa5A2NLfLwfKENpI/mpHQUdT
-	3HFKK8WGj9buFbHaqR9Jmz4h53T+ITScnP0YCstxCrEzv+pBqrVteVvr
-X-Gm-Gg: AZFdTZdUBZauIfz7PwZaHJzlzl5GeGVQoB8lEIOMPbRKGFQSHBsamHL0K92PM9uPKft
-	eJpuRM6cMiGQRax2bTNaIOJT1ONUZ8Euc+bLmODm/FMsHKrGH88Q8gw5d/GiD4GG4BxFp7iv2l8
-	aiUrPctn6RcIfOqFqItGtbUr8A8z5rbgblGj6W/RUOST8b1wgNROEgb0X5FwUA4VvjP8jRL9NlS
-	30qP6HDLnL/MUWrwtE3eWLQDm93iV9M1kUqHyX2VVzMXLZhDOQU7Qac4rmrFP+KeFGeBzIRsJIH
-	xth1nCPmtq/G1J+4o/ksuuCvfX00n0ZBiXI9QqQU+wsZA09HUZwINMVMIt5wI1DyQ76z9ySRo5q
-	WJQDT+ZWjz1DbqiVSW67rDNXxb2XuexhnJw2TCXuzDigKhFZd5+m/bx4AUKg+Kcisj5bjE+bi6m
-	cUBPq0dfapm7UJ58+GlfGO8+pUIT82C2yJy3+Np0xkWoF8Gqu2pOYw88PpkeTyYIaXi3n+K9mM8
-	A85BBXpVplMjkrbJuiBxetpnz5LIGS34rF8nQX11ndXMTGnptGXSnzgJ9GW/Al1JCCyIIr+FRpm
-	8vODGp8nZOMBdFnVqLLsp8Bfwmi38lK8RvaEX5FGGqzpaN9x
-X-Received: by 2002:a05:6000:2511:b0:4f1:4fa6:62a1 with SMTP id ffacd0b85a97d-4f14fa66314mr41424143f8f.29.1798848948211;
-        Fri, 01 Jan 2027 16:15:48 -0800 (PST)
+        bh=vla8HnOCFhfh6/KIGaudI0FM3bZrj5Q4mF+YiHtgK30=;
+        b=iq3ROhyPPAmnbilxPrbV+Gv4zgrr59U2H9MElXJDl8XAlWLrtZTgYgiOaguxURN9AA
+         f1/2SK+IxDmz+hxqP0mEGVJ279jD3Ge2A/Z5TtJVxH+cZL3ZTp0jjAPmxE1+RByQg6aU
+         KXmSadYb4rXkJNTK92yZtrc9ivDpemA1EWo3zSZI//z8KUBdRa6juWVjpOZpQRcT6qYr
+         IYObEzrxKzbFjhj2vQkyOAIrhUhsMwD/5B96P3V8zjW0EfeCuD36ucuX1DlILEJhQdOQ
+         JlfXTys3EEcVD/264LHdG/Cumvekz5Yk3hYJtwMP69Yy2cxlEzpzjJ2gtjR5HD6KmNOr
+         q3fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798848949; x=1799453749;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vla8HnOCFhfh6/KIGaudI0FM3bZrj5Q4mF+YiHtgK30=;
+        b=dT39WSXvw5ppWmQN0tKD2y1AgIekyriYgkSLuQhFxYmQearD1z89gYkL2+S3p8i+yU
+         X2ErpNRUPnfGGCWJx2BoE9oq52UVS1Ssri4Md+CgC+gbRDFbXysEM6wWqcKlhmABLl5W
+         vZM4TaTtA12SfwCrLp513RQalrPpdJAobdB88JgvkT8UkZRQrY7Bp7xMuAJ3HYit90ps
+         ZKyaazKhfRV990fBebboJkfOA7QPZOmB9YqvvVOWvs+Lelr4WYG83Wr8GWIcnxmnYm5s
+         vl0dPhuuNWUTJMmK28h6yDQu7/myB3gRikIOfbobyTXe0oCeqe+bELQ0BgDxnyk8bYns
+         PqjQ==
+X-Gm-Message-State: AB4q+uFrbkjnaFeRhpEVw/hlxYfTbrkp4QVXoKb+8TkcjzMvS2tY9eVV
+	brXAO05Q9swp3qek9Fwq6whWyUmFnmv+hPqVtgVrBd25XHz3bmzUdLIm
+X-Gm-Gg: AZFdTZdJ5YZmQnDYWaB7q7LI6K9fIIoZMYJKo8SGVQid7adErOSXhqPQI/Id0ZYB2Pq
+	jZ5nUdvwXMUUGVPiZwPLi8ccS7AyLbQuhj7tqTeRbpId/CSp0cmoggwWQyclwyFTgvvaGrcLCRM
+	JoinfJmIfDX6faGfLGoBphz3rXFgd0B+rKG2zO2L4gTxUvRicQ7tLzDbb2M2DfNh4o/9oEK5R6a
+	wGjikBdf1JD1sL04VPo3bHMv1g3gZtFVoA5wnMSNfBWtmBOKaLsPVKZyuuWWLk1KEgP/5RdjyVi
+	NFOnxPvmlgI8z8vlelupJJCNnt/QxXhdc+I6gbNAvGzKU9M2KSHPXu3Tbr3/UZQXOdW82yI14zy
+	9oc83V6OLXc9P1SUO0LE6NF+aNwMtdhjgoUbUlo5TyjrDw5j2Y79jS8Ef5bDfimQ2pPnjcVyB1V
+	MNYRxAQimP6oTgXb3L3SoLoWMnMXtJ+kKHDFaKgtxrduSuwtoB5oFIa8qh+j6uZWuS1Lj7WUKMM
+	R5flkiF7PfxWMNN07VhwhcYSgTPzRqz9yAp5+2iXheDR8UIhB+rUzePbdQxIH79Cb2ygROc6++o
+	0LajQRbG/s+zFiiIJkN06ZBvY6wCCmeNGQA9QQcYWTflCTkt/ORwF+3YesGIftCATdhkbg==
+X-Received: by 2002:a05:600c:3501:b0:4bc:1cc8:9500 with SMTP id 5b1f17b1804b1-4bdccf635a4mr606161155e9.15.1798848949028;
+        Fri, 01 Jan 2027 16:15:49 -0800 (PST)
 Received: from arch-portable ([2a0c:16c2:500:c50::b4a9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm61864786f8f.45.2027.01.01.16.15.47
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm61864786f8f.45.2027.01.01.16.15.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 16:15:47 -0800 (PST)
+        Fri, 01 Jan 2027 16:15:48 -0800 (PST)
 From: future_undefined <evgenijantonenkov456@gmail.com>
 To: Nikita Kravets <teackot@gmail.com>,
 	Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 Cc: platform-driver-x86@vger.kernel.org,
 	future_undefined <evgenijantonenkov456@gmail.com>
-Subject: [PATCH 0/2] platform/x86: msi-ec: Add GF76 12UC support and mute LEDs
-Date: Sat,  2 Jan 2027 03:14:19 +0300
-Message-ID: <20270102001421.78855-1-evgenijantonenkov456@gmail.com>
+Subject: [PATCH 1/2] platform/x86: msi-ec: Add support for MSI Katana GF76 12UC
+Date: Sat,  2 Jan 2027 03:14:20 +0300
+Message-ID: <20270102001421.78855-2-evgenijantonenkov456@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20270102001421.78855-1-evgenijantonenkov456@gmail.com>
+References: <20270102001421.78855-1-evgenijantonenkov456@gmail.com>
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -96,47 +100,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds support for the MSI Katana GF76 12UC (MS-17L4) and
-exposes the EC-controlled mute and micmute LEDs on MSI laptops.
+Add firmware version 17L4EMS1.112 to the ALLOWED_FW_13 list, enabling
+battery charge thresholds via the existing CONF13 configuration on the
+MSI Katana GF76 12UC.
 
-Patch 1 adds firmware version 17L4EMS1.112 to the ALLOWED_FW_13 list.
-The machine matches the existing CONF13 configuration, which enables
-battery charge threshold control.
+Tested on MSI Katana GF76 12UC (board MS-17L4).
 
-Patch 2 registers "platform::mute" and "platform::micmute" LED class
-devices with the audio-mute and audio-micmute default triggers. Both
-LEDs use the per-firmware EC addresses and bit index already present in
-the configuration table. The LED bits share EC registers with other
-functions, so writes use a read-modify-write cycle to preserve the
-remaining bits. brightness_get() reads the actual EC state, and the two
-LEDs are registered independently so a failure to register one does not
-prevent the other from working. MSI_EC now selects NEW_LEDS and
-LEDS_CLASS.
+Signed-off-by: future_undefined <evgenijantonenkov456@gmail.com>
+---
+ drivers/platform/x86/msi-ec.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-LED registration is enabled for all configurations with valid LED
-addresses in the existing table; testing was performed on MSI Katana
-GF76 12UC (MS-17L4, firmware 17L4EMS1.112):
-
-- battery charge thresholds work via CONF13;
-- both LEDs toggle through EC writes and follow the audio-mute and
-  audio-micmute triggers;
-- both LED states are preserved across S3 suspend/resume.
-
-Build-tested with W=1; checkpatch.pl --strict reports no issues.
-
-A note on tooling: OpenCode, using DeepSeek V4.1 Flash 1214, was used
-to review the code, suggest minor fixes, and draft this cover letter.
-The majority of the code was written by the author, who reviewed and
-tested all changes and is responsible for them.
-
-future_undefined (2):
-  platform/x86: msi-ec: Add support for MSI Katana GF76 12UC
-  platform/x86: msi-ec: Add mute and micmute LED support
-
- drivers/platform/x86/Kconfig  |   5 +-
- drivers/platform/x86/msi-ec.c | 119 ++++++++++++++++++++++++++++++++++
- 2 files changed, 123 insertions(+), 1 deletion(-)
-
+diff --git a/drivers/platform/x86/msi-ec.c b/drivers/platform/x86/msi-ec.c
+index aad2fbdda..6d402ee6b 100644
+--- a/drivers/platform/x86/msi-ec.c
++++ b/drivers/platform/x86/msi-ec.c
+@@ -1059,6 +1059,7 @@ static const char * const ALLOWED_FW_13[] __initconst = {
+ 	"1594EMS1.109", // MSI Prestige 16 Studio A13VE
+ 	"17L1EMS1.107", // MSI Katana GF76 11UEK
+ 	"17L1EMS1.103", // MSI Pulse GL76 11UEK
++	"17L4EMS1.112", // MSI Katana GF76 12UC
+ 	NULL
+ };
+ 
 -- 
 2.98.0
 
