@@ -1,90 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798874487;
-	b=J8wxR9bGBUDKX1QjU9JM1R58miiiWYbhGz+7HI3cUwrJbM0GvOgnGygU+lgHFvDdmLMe
-	 NO51Gtf6fRORLKkh2IM662yZwTewJCsVDRbO0HdsRZcYg1ldSuFLX3aMcexeidwlEotMO
-	 alJwnWYpWsp4bBSrFT+P+JYEnRbWH/mZ+kLWXXwnmFwf+9BloWUe21R9fB9NuHFydNtIK
-	 87UBMJm6mxl3mid2zx/N1lGFQCS2Tzfk5EJ064hG79aym8SmJA40ZnnOWVrI4poIWZ4sV
-	 ZIZ3J7NN0Y71f2dFeiV4yOI1g+IQRJ2m0ZAD+mxkUXQKStU5ziUSLcivaIMPPnMEDWw==
+	t=1798890321;
+	b=hUIc1HZtrpCA9JyQgOhZUIZVSQoELrGITH+22wnN0XL/MfYajwmRf4nq8oRwuSMllyJJ
+	 xMKjLC9UHh8+0FqI7Z9eeSz4m54FDN1MoKmbY4Mia4iQLyTRJyLz44VPjiSuAIhPINMEs
+	 9pGJ8iWIfZPVXqwhpavP28FfQoTBecPXBPvA7Wxq6s+EaujymwG3gpqqUEKPU8aYX7Dkm
+	 uWae0qLdRo56Yg4/opq4Nag6adp57ZHgXATuJpNCscPwt3GQauhkdesy0Q3TapTY8V/lp
+	 4rHS0CvLP1afbV8eUbuSu3f8N6LMpnUMCy1DfgOycocTp59DIznUWDO21mjojmKP2LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798874487;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wx8bxMDAY6TpxgMVPgsMOJd5jS5uK5gBt+2UWnAEM6k=;
-	b=Ip2zVXbcV3BiFoDfwVM5aWrUtRH8Zt9BjFYu4veQQETImo0DHTYsDhsL92FvoERBthPn
-	 PsZ7yj+I6I9iFkJOy+aciqUW2U8fTy0vVY36/wr8wzK9W9fm6eroyE9el6z334qS7kTIg
-	 Jh9XEJ26IXhJb1NmVBfVJgCZiFOl72xqx7wrG8DBN68DmL8qD2VbxDRtIg9Cc4Orx1ye3
-	 eAiIKZXLqy3BOffzh6GsZcLESGU8CeEk0xFRQ/zFzX8YD1ad+LJEu2ZYBMwSv4hY+DQbi
-	 UcXvH4XdbSAkF4H8SRnhVIZmlkk13rUTtninbU/50Ugl8+zWNSfAIHN2/hgdZGNcTHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798890321;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JXIAm/Gg55ysqJ1ggVst9G4C94teJbiRqNBQkAPHmAA=;
+	b=NNtCxVTsEcVE9AD9wGDT+PgcI7p+6d7euehFOlTbPpxCKYXuuZMJBxfWmnlr5tLg0fn5
+	 /IMrm7oaNjL1vSkL3ZXcCALV0CNieclbjwp1Dabs2rZeOLKKRxoysBzzXpYMScKF06FTR
+	 YzySc5xtkhKt/DJmLcE3pcbFLvRfW/cWyXz2dq87pgdzQqQC0/0LgJTvjY07jl5Zh15fK
+	 FfgdKuTYWlTKimEagsOloyrSqpsvdLBuL8GxOtWFIObV4ZQByO8cKSU+rZK1XJy94y5U6
+	 1TyQov6KxBuL3rWty0ATWGCQZ6Q57wUUT5Yh4D/91Ob6+T1wK+1hCNyqFn+5MHcijfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=faMJHt+b;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dmarc=none header.from=vdwaa.nl;
+	spf=pass smtp.mailfrom=vdwaa.nl;
+	dkim=pass header.d=vdwaa.nl header.i=@vdwaa.nl header.a=rsa-sha256 header.s=fm2 header.b=StOU8n5a;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SQM83WQq;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA64606A31F;
-	Sat,  2 Jan 2027 07:21:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA64606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D940C606A685
+	for <platform-driver-x86@vger.kernel.org>; Sat,  2 Jan 2027 11:45:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D940C606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=vdwaa.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vdwaa.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=faMJHt+b
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 75DD340E04A9;
-	Sat,  2 Jan 2027 07:21:17 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id W5GqYDAsbl61; Sat,  2 Jan 2027 07:21:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1798874471; bh=Wx8bxMDAY6TpxgMVPgsMOJd5jS5uK5gBt+2UWnAEM6k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=faMJHt+b5TJ2jGQffFoAyrwHXcbAc4j8E8pUTSVtVzqcSaTGScN2zwkoB+N/1VAo2
-	 le5P6/sO/ntSVtQzWO9Co7G4oojDX+fLpHB11/5NoWKUH1ovdAs34wEqA0TOEUxUAn
-	 aSPOE3Hf7p8+YKUo3NBwiwEE395c++eY507fu6S1/4KlwFPs7wuJChgnwnx1dyFFZj
-	 b/RRjxaU0hL9sCgKIeyNU/vTtcr43R5Z0u3k8oY23o9OZVcCDQSLTszJBTrwQJtvxy
-	 9jFUQcuuMyGl5fPlQfiAVqqKeE/hkSNQdX6rcFKkcQS58rocz2HcJk1cUn9zi+FDNY
-	 RIdJGSO/zJGYpTqbPtefWgaa5KIO7fl24WuJXmNrHM7hTIP+rtBVA09Y+ZBe8THoOm
-	 Md/iKZPoLdwq4aUrGDW75sT0ANfLPMJ+w2yu2zGOrGR1wpoHqzB9ok0hwBoofiNbCw
-	 wKHjxN4+AMAiSLTtcqg59Ta742/q7sy9CEawshxPXBpmD8sPNbkpf+4l7LWELu0ly1
-	 0rDXsTrFu9VoiE2+vjsw4vZwdxi/hfE3ogAmEVJ63KVPVOnqZmtBZAT6gKgtbxTSii
-	 IoAFD2ef4sGmcGSizhUjqtbsYFRQp5E2rmdAmwdPhOuxR2RWbssoK1OQywlwDNjhWk
-	 lpIIKfudVloIHdaVMebsGNOg=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 35CC040E01B5;
-	Sat,  2 Jan 2027 07:20:59 +0000 (UTC)
-Date: Fri, 1 Jan 2027 23:20:55 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: x86-ML <x86@kernel.org>
-Cc: Sohil Mehta <sohil.mehta@intel.com>,
-	Sean Christopherson <seanjc@google.com>,
-	LKML <linux-kernel@vger.kernel.org>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"Luck, Tony" <tony.luck@intel.com>, linux-acpi@vger.kernel.org,
-	kvm@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-crypto@vger.kernel.org, iommu@lists.linux.dev,
-	platform-driver-x86@vger.kernel.org
-Subject: [PATCH] x86/cpu: Make AMD uarch detection better
-Message-ID: <20270102072055.GBazilVyz3GY5i8bBj@fat_crate.local>
-References: <20261022040047.GDatmKb9L_fwqBGQ0_@fat_crate.local>
- <auDBUQQ9Ympsobkh@google.com>
- <20261028044653.GBauF-PdTS6gsOOozC@fat_crate.local>
- <auIBRhu4Zs3UgsQ7@google.com>
- <20261028153458.GBauIWIhGKCYhaxl2_@fat_crate.local>
- <20261029175611.GEauOIu-Xi9_DGVXKe@fat_crate.local>
- <2a6f9c90-a6a3-4b4b-a77b-9a3b99d66d4a@intel.com>
- <20261031015500.GGauVKdGNWuqeo0MG_@fat_crate.local>
- <c9984c6e-9829-4e47-a1d1-50886ad9a83d@intel.com>
- <20261031053259.GKauV9i_VyDoLdMlwl@fat_crate.local>
+	dkim=pass (2048-bit key, unprotected) header.d=vdwaa.nl header.i=@vdwaa.nl header.a=rsa-sha256 header.s=fm2 header.b=StOU8n5a;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SQM83WQq
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id D05E4EC0086
+	for <platform-driver-x86@vger.kernel.org>; Sat,  2 Jan 2027 06:45:18 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Sat, 02 Jan 2027 06:45:18 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vdwaa.nl; h=cc
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1798890318;
+	 x=1798976718; bh=JXIAm/Gg55ysqJ1ggVst9G4C94teJbiRqNBQkAPHmAA=; b=
+	StOU8n5aWdcNonUQ2O7hbQ4raGTMiFIlz8NcqvdUVzG7owJX0172dMBWuurwSYG2
+	z4SMcx6XtRYokISl4cboCeP54LoRT7tt4LNf05vlKIhCU+XUD1g7Y3/6DQyB6f41
+	3PznISjd8wIEA4cQFDEqMirCATFWwjKEo3cwRXVkn0kPpPIgBcscZ4eaAuk9ePbZ
+	DPDEtD5WUCFyACLcTB4fbDaGfaId1qG0tWBCKtkbs85zd7+Afa9nMuw9OnpqlJpI
+	bKrhMZ8wcHAzErvxExh3L0yKPk/UgJk2VNx1XYWO5j12FG6NQlh9KV2hGLU7iFAY
+	hlFCegGG/gzd2inQq7Z+kA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798890318; x=1798976718; bh=J
+	XIAm/Gg55ysqJ1ggVst9G4C94teJbiRqNBQkAPHmAA=; b=SQM83WQqQMlWZPKeH
+	Phrf263a1X0is76Xz5v4dxJO1ByiXU8JmKv5ochhWwCld0/Ug8t8wjNijuhKl4Ed
+	4XnA0OC1xi+qdOD0dO09eAEulatE65scyXcMV8mPFT1N0iyzB8lW4jUajZ19Lrf1
+	RG/nPKpZnp8OLKwihPD79C+q7xdtpAzH7DLD5VhaFHY6C8WI9oxk7f6XV7jdKJ9/
+	4Vrozzzk2OEEidytS8lYfZP7JpE9o/+zOWvZn88rUpmaqTamySIJx0Hp2rD6RRc/
+	28BwC4MglaHImkW9dpHxMZPhB0Kir957azz9bmN+7J2Y+JJAf9bJpP1lIsaIblEP
+	ebbmQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=vdwaa.nl a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798890318; d=vdwaa.nl;
+	mf=PGplbGxlQHZkd2FhLm5sPg==;
+	rt=PHBsYXRmb3JtLWRyaXZlci14ODZAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm2:rsa-sha256:U1Eu0PJseSQLbOB0Ii9OAnKAYeTZv0KUomlkn34pGDTo/bS
+	toiaTyHBy4BSx+eeUjt6rnzdTz3zI7zWS5oiivQ8oCxpQf5vKFua70zuVZlW2NUa
+	K4eiccNvBK8b57Lg4a9yb48ODZZRmGEXE18LfvWGFsFuFMxKNKhj+V+m1QFNa4oF
+	p//wjSnmzkc++GQyd2ikHGCDWrcR99YsPTgsi76cQcjN2eLOHzU2Kzll2eNkngZL
+	Rja0FNeIfMjj1jsUoIpgO6gU6EGsuFydZ48oIVira2+rbjzTqefvTg/jhRPlLUE0
+	xEXGLadMgKvumE1EBPH2xPNMxzGj8To8VaDDX8Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=autocrypt,content-language,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:xh8/6OeZma/sX7U0v7Mz+xPEZZczEVWToP9fep0Bje0=:sg1alGRhVJPAj0KzFZaJQxXTnswJ/BPFF7BRKdSdJDI=;
+X-ME-Sender: <xms:TuM4a05ff04y55U_kdcrIUA01O5H10o0IXgSXV8_zdEIfsUlRWlJhQ>
+    <xme:TuM4a828YwJP26X7tYW3FlcmmxLZtYKaGkgU6waXsyQvCSEs5B-Ahe4yD5GgPfaIy
+    NXdDUnTo_XjvQntGZNtHnyVzPHxgb7phvCo14d3JhqyW4C9scMS3s4>
+X-ME-Received: <xmr:TuM4a5H8Ne_qMvKa64luHivTmDZeryIQ8Nz65mlPZpEDveR9hsWiQW6sBwxKFu5_cEodAJbvbtq7RPYnSUd5SQCmnlYd>
+X-ME-Proxy-Cause: dmFkZTECGT156WkmB1Sfq/MDE8iVq2HdBz7btgKvNrXf+UwuUsyBbsiRQXuqoulWw7wU1X
+    ruB29I0zCeFCo1pdd0bAbH6XhAkLF64/ZPJC+HZomJp6pfDaw7SiFAD2j50WBzjC6hs2xT
+    OjYnRY7XgSjGkMtWCDGAYecKpB0ScYxHhtI49IjH2QGfnaLLSR9Wiv0lKJsCbyMnjqWCE/
+    HO7gU3pM4Yx6LOOuFTXIWciel2smLC6UFf/XGBFML3cuIyYPKkLx6x+RwPyj0TsY+FgJ0n
+    4eoZ+Ud6yZRKpFg7Q4XxdBa83JMoE+7V/RFNU8ZmHwXYqIdHPSTPi9aiDqEhjzmdOP2lHH
+    RkerSBA36ViOTS12iZbP5cStnYFp3a/WrMj7b1ThJRC9UNR2bdN0Kty9seFDvp006n752R
+    hv4qfB+ZHlRBRKH24LQuK06f9isUmFIvdpBdZebA0fHu3JO+NXD71Tx1a5VfOlQELj20Ld
+    efUJjoU6KQP5tHXvp0GXxpfTafjXDLSIe+DVbKWe2zo+VnBlM4Lla7ZXzPRyn6XE1dCzDJ
+    UdQ1jCbOy/KulB7wHwlXlu5jJh6ZU1/Vr4XYAFW5WIZ0X+4i4T/oPU3NNfhM05cDAWISYl
+    bkvmW9hFnaIZyjFgGTnA4kLav32+Dlb2z8tF/Jso5Ksf078w9k3PxQMjRuEQ
+X-ME-Proxy: <xmx:TuM4a-RQCFcVODqJHy2SydcT4qOA-MamuKDg1Hc00mlK_m7UyjXalQ>
+    <xmx:TuM4a4A-jHLHUySIIPdZv_9_txqxYn6ZIut112mPgaZCRPr6LwwUpg>
+    <xmx:TuM4a22JiCX1bmBCm34W6xDvGlnxYNL211gXmFWQeS6kBJ-tkNRrZg>
+    <xmx:TuM4a-V6FextACBkIdnX-NsZxVdPYgjTH4akP9mC1J8KweJL-sC6Kg>
+    <xmx:TuM4a1ahArP4ScxsF3yPYTOJewKNxIW-ws8AarC_F-FqYPdGQufgUmMd>
+Feedback-ID: i2d0446dd:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA for
+ <platform-driver-x86@vger.kernel.org>; Sat,
+ 2 Jan 2027 06:45:18 -0500 (EST)
+Message-ID: <bdb62612-5d96-4500-9a2d-766623896a92@vdwaa.nl>
+Date: Sat, 2 Jan 2027 12:45:16 +0100
 X-Mailing-List: platform-driver-x86@vger.kernel.org
 List-Id: <platform-driver-x86.vger.kernel.org>
 List-Post: <mailto:platform-driver-x86@vger.kernel.org>
@@ -94,530 +120,252 @@ List-Unsubscribe: <mailto:platform-driver-x86+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:platform-driver-x86+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261031053259.GKauV9i_VyDoLdMlwl@fat_crate.local>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] platform/x86: acer-wmi-battery: Add battery
+ calibration and ANV16-71 support
+To: platform-driver-x86@vger.kernel.org
+References: <20261228104039.47556-1-qapkyy3@gmail.com>
+Content-Language: en-US
+From: Jelle van der Waa <jelle@vdwaa.nl>
+Autocrypt: addr=jelle@vdwaa.nl; keydata=
+ xsBNBE6QLAIBCAC3O6LmF+GKvOh7IV00TG+EKAQHAwjESnHGJOW58lKK7eAYn62ZM1uy0+6h
+ yCMu5PD7+ND6U1gcgTTHYwNK8AaJt7yY4FRssgdcJk59uJBwROZtllotClJ893CuB6Wgr68b
+ 07gIRbENYrB8rEoGfpUG//8/ep7sY8PS03jnFb4ll6mPlUE2oQVdYOlXgF4f9qkkIi4SQeE2
+ MTuERaOrDuUNDlroJ7Yfx3J/rL5Qjn578/TKCAxg0pns6VIA/P9spRGmLhT4zP+OxZXeSZme
+ IxcwFdJJXHr4oGaZvqe1yHlMmKR98rrIfPWhkw2Ls/XIZIxf6prT0XyczbzBnC2y1JyNABEB
+ AAHNIkplbGxlIHZhbiBkZXIgV2FhIDxqZWxsZUB2ZHdhYS5ubD7CwHsEEwECACUCGwMGCwkI
+ BwMCBhUIAgkKCwQWAgMBAh4BAheABQJUX8WhAhkBAAoJEMBghjN8UHc+mFwH/jjN+Qob4O36
+ YiieajRwVLGuYdUDt9Z655oQYU8V4qbWf2tjUtqTYXrxLnaY6xQoYouRz9yFbh9dIKZb67ir
+ 7AeVgCOtWVesGxAlGH6EY5JBZcsN0v0ScsivqQAv/Mv+4HK+XM57YlyRagD8tkprYskioWHg
+ OwQfXAO6nlm4BJHWO9bHJUMgiGs7I190IKQG7iLBnJuGjsOFuy5KTLpnv+w7twmz0H+pkUPe
+ jVHfJlJWdN4v1PigpgpjOR6ZepSIggMk7dHsa6GNLUOzi61yYVFe60+EGXhwyJIqSt56a4oR
+ jMUcXaOugGr+JwC8Eq7Pg2+aFk+8fbe0oUzZJucHGnDOwE0ETpAsAgEIAK4Usb7B00WRxCZG
+ HtM973F7V4OhOKv4kZKduxtu71bVUZsTuzn4h+m8guJ51uY/I2icUrN9gJG5aEzRqPuQi2L7
+ KmZUjs3pscZWgUgiT8UZFDR6RuQ4k3CcWobsRCjYZdSblSZ8ccrLJE7xSbwKMXjAh2PEiaQT
+ lS6wQbn6mHv4y3H9QVHs7+jXbmfHCxnVcwLqRmpuegSmezDaL5TlSc102voiXinhrWEZUvAB
+ KDh6VuJ/60Y6zelCXVsEjRaApz90iXY1nifLhkHM8B2wG7Pum3V3X0Y0QTVD+z3EL1iq5mFu
+ epKp//IOeeJN5iwHcRSJGy2s1oOzjRDyPv6v1AUAEQEAAcLAXwQYAQIACQUCTpAsAgIbDAAK
+ CRDAYIYzfFB3PvDuB/0dI13hSYHW27c2Rq8BaGbIhXYYETtPD5B25/P1JJ5OQZkPmVq+vSHw
+ uzUaDZHy3ZcwE+xFXzlkwXGdWos07JUGo74zV3HfeZxVEPv0HB9ACqQVU/JKjLZNj2SfhgzL
+ 4F+O4Zgdsf0YaZG09F5PbMvbhoCZLfAaKWz/4fLEfhrDJLhrphUyPDXosn0UxPkDv0iiixn4
+ V+bEZ5/wd8dRWi58R/iND+gRGsBREm5SpzdhnsarwoX6YdsQ449379enDNUN7jV4C3Gkon2s
+ VwI2ZZbS10cY8rFSAV/CJA2E9daRoz40DI0tgXgLBAVhy7y5HWZJsDZexU0HFKJfkDi7RUPj
+In-Reply-To: <20261228104039.47556-1-qapkyy3@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Add a uarch generation-based enum of AMD uarches with which range checks
-of CPU microarchitectures can be done. This is much better than the
-X86_FEATURE_ZEN* artificial feature flags which wouldn't allow such
-range checks and are generally clumsy to handle.
+On 12/28/26 11:40, Mulky Fauzan wrote:
+> Expose POWER_SUPPLY_PROP_CALIBRATE on health mode devices whose firmware
+> reports calibration support, and document it in sysfs-class-power.
 
-Keep it simple and refrain from adding all kinds of helpers and so on
-glue as it is not really necessary. The X86_FEATURE_ZEN* defines get
-converted to reserved flag bits because they're part of the x86 cpuid
-db:
+Thanks for the patch, I was planning to continue working on this later 
+this year but you beat me to it :)
 
-  https://gitlab.com/x86-cpuid.org/x86-cpuid-db
+> Calibration needs a full charge, so Long_Life is turned off when it
+> starts and cannot be selected while it is active. External power is
+> required.
+<snip>
 
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Link: https://lore.kernel.org/r/20261022040047.GDatmKb9L_fwqBGQ0_@fat_crate.local
----
- arch/x86/events/amd/core.c               |  6 ++--
- arch/x86/events/amd/ibs.c                |  3 +-
- arch/x86/include/asm/cpu_device_id.h     |  8 ++---
- arch/x86/include/asm/cpufeatures.h       | 12 +++----
- arch/x86/include/asm/processor.h         | 16 ++++++++-
- arch/x86/kernel/acpi/cppc.c              |  6 ++--
- arch/x86/kernel/cpu/amd.c                | 43 +++++++++++-----------
- arch/x86/kvm/svm/avic.c                  | 10 ++----
- drivers/cpufreq/amd-pstate.c             | 46 ++++++++++++++----------
- drivers/crypto/ccp/sev-dev.c             |  9 +++--
- drivers/iommu/amd/init.c                 |  9 ++---
- drivers/platform/x86/amd/pmc/mp1_stb.c   |  5 +--
- tools/arch/x86/include/asm/cpufeatures.h | 12 +++----
- 13 files changed, 100 insertions(+), 85 deletions(-)
+>   		Valid values: 0 - 100 (percent)
+>   
+> +What:		/sys/class/power_supply/<supply_name>/calibrate
+> +Date:		December 2026
+> +Contact:	platform-driver-x86@vger.kernel.org
+> +Description:
+> +		Start or cancel a firmware battery calibration cycle. Writing
+> +		1 starts calibration and 0 cancels it. Reading returns whether
+> +		calibration is active. This describes acer-wmi-battery; other
+> +		drivers (e.g. sc27xx_fuel_gauge) interpret this attribute
+> +		differently.
+> +
+> +		On acer-wmi-battery, starting calibration requires external
+> +		power and turns off the "Long Life" charge type, which is not
+> +		restored automatically. Selecting "Long Life" while calibration
+> +		is active fails with EBUSY.
+> +
+> +		Access: Read, Write
+> +
+> +		Valid values: 0, 1
 
-diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
-index fc00cd6d8ea6..0f59f550edd4 100644
---- a/arch/x86/events/amd/core.c
-+++ b/arch/x86/events/amd/core.c
-@@ -291,13 +291,13 @@ static const u64 amd_zen4_perfmon_event_map[PERF_COUNT_HW_MAX] =
- 
- static u64 amd_pmu_event_map(int hw_event)
- {
--	if (cpu_feature_enabled(X86_FEATURE_ZEN4) || boot_cpu_data.x86 >= 0x1a)
-+	if (boot_cpu_data.x86_uarch >= AMD_UARCH_ZEN4)
- 		return amd_zen4_perfmon_event_map[hw_event];
- 
--	if (cpu_feature_enabled(X86_FEATURE_ZEN2) || boot_cpu_data.x86 >= 0x19)
-+	if (boot_cpu_data.x86_uarch >= AMD_UARCH_ZEN2)
- 		return amd_zen2_perfmon_event_map[hw_event];
- 
--	if (cpu_feature_enabled(X86_FEATURE_ZEN1))
-+	if (boot_cpu_data.x86_uarch >= AMD_UARCH_ZEN1)
- 		return amd_zen1_perfmon_event_map[hw_event];
- 
- 	return amd_perfmon_event_map[hw_event];
-diff --git a/arch/x86/events/amd/ibs.c b/arch/x86/events/amd/ibs.c
-index 611880837e61..5ce1e82ae1e4 100644
---- a/arch/x86/events/amd/ibs.c
-+++ b/arch/x86/events/amd/ibs.c
-@@ -421,7 +421,8 @@ static int perf_ibs_init(struct perf_event *event)
- 		config |= (ldlat - 1) << IBS_OP_LDLAT_THRSH_SHIFT;
- 
- 		config |= IBS_OP_LDLAT_EN;
--		if (cpu_feature_enabled(X86_FEATURE_ZEN5))
-+
-+		if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN5)
- 			config |= IBS_OP_L3MISSONLY;
- 	}
- 
-diff --git a/arch/x86/include/asm/cpu_device_id.h b/arch/x86/include/asm/cpu_device_id.h
-index c62d8fae52c3..50ea0eefcd06 100644
---- a/arch/x86/include/asm/cpu_device_id.h
-+++ b/arch/x86/include/asm/cpu_device_id.h
-@@ -5,13 +5,13 @@
- /*
-  * Can't use <linux/bitfield.h> because it generates expressions that
-  * cannot be used in structure initializers. Bitfield construction
-- * here must match the union in struct cpuinfo_86:
-+ * here must match the union in struct cpuinfo_x86:
-  *	union {
-  *		struct {
-  *			__u8	x86_model;
-  *			__u8	x86;
-  *			__u8	x86_vendor;
-- *			__u8	x86_reserved;
-+ *			__u8	x86_uarch;
-  *		};
-  *		__u32		x86_vfm;
-  *	};
-@@ -19,11 +19,11 @@
- #define VFM_MODEL_BIT	0
- #define VFM_FAMILY_BIT	8
- #define VFM_VENDOR_BIT	16
--#define VFM_RSVD_BIT	24
-+#define VFM_UARCH_BIT	24
- 
- #define	VFM_MODEL_MASK	GENMASK(VFM_FAMILY_BIT - 1, VFM_MODEL_BIT)
- #define	VFM_FAMILY_MASK	GENMASK(VFM_VENDOR_BIT - 1, VFM_FAMILY_BIT)
--#define	VFM_VENDOR_MASK	GENMASK(VFM_RSVD_BIT - 1, VFM_VENDOR_BIT)
-+#define	VFM_VENDOR_MASK	GENMASK(VFM_UARCH_BIT - 1, VFM_VENDOR_BIT)
- 
- #define VFM_MODEL(vfm)	(((vfm) & VFM_MODEL_MASK) >> VFM_MODEL_BIT)
- #define VFM_FAMILY(vfm)	(((vfm) & VFM_FAMILY_MASK) >> VFM_FAMILY_BIT)
-diff --git a/arch/x86/include/asm/cpufeatures.h b/arch/x86/include/asm/cpufeatures.h
-index 303467a498b8..c9731a53cb3f 100644
---- a/arch/x86/include/asm/cpufeatures.h
-+++ b/arch/x86/include/asm/cpufeatures.h
-@@ -74,8 +74,8 @@
- #define X86_FEATURE_CYRIX_ARR		( 3*32+ 2) /* "cyrix_arr" Cyrix ARRs (= MTRRs) */
- #define X86_FEATURE_CENTAUR_MCR		( 3*32+ 3) /* "centaur_mcr" Centaur MCRs (= MTRRs) */
- #define X86_FEATURE_K8			( 3*32+ 4) /* Opteron, Athlon64 */
--#define X86_FEATURE_ZEN5		( 3*32+ 5) /* CPU based on Zen5 microarchitecture */
--#define X86_FEATURE_ZEN6		( 3*32+ 6) /* CPU based on Zen6 microarchitecture */
-+// reserved, was: #define X86_FEATURE_ZEN5		( 3*32+ 5) /* CPU based on Zen5 microarchitecture */
-+// reserved, was: #define X86_FEATURE_ZEN6		( 3*32+ 6) /* CPU based on Zen6 microarchitecture */
- #define X86_FEATURE_RMPOPT		( 3*32+ 7) /* Support for AMD RMPOPT instruction */
- #define X86_FEATURE_CONSTANT_TSC	( 3*32+ 8) /* "constant_tsc" TSC ticks at a constant rate */
- /* free: was #define X86_FEATURE_UP	( 3*32+ 9) * "up" SMP kernel running on UP */
-@@ -314,10 +314,10 @@
- #define X86_FEATURE_SRSO_ALIAS		(11*32+25) /* AMD BTB untrain RETs through aliasing */
- #define X86_FEATURE_IBPB_ON_VMEXIT	(11*32+26) /* Issue an IBPB only on VMEXIT */
- #define X86_FEATURE_APIC_MSRS_FENCE	(11*32+27) /* IA32_TSC_DEADLINE and X2APIC MSRs need fencing */
--#define X86_FEATURE_ZEN2		(11*32+28) /* CPU based on Zen2 microarchitecture */
--#define X86_FEATURE_ZEN3		(11*32+29) /* CPU based on Zen3 microarchitecture */
--#define X86_FEATURE_ZEN4		(11*32+30) /* CPU based on Zen4 microarchitecture */
--#define X86_FEATURE_ZEN1		(11*32+31) /* CPU based on Zen1 microarchitecture */
-+// reserved, was: #define X86_FEATURE_ZEN2		(11*32+28) /* CPU based on Zen2 microarchitecture */
-+// reserved, was: #define X86_FEATURE_ZEN3		(11*32+29) /* CPU based on Zen3 microarchitecture */
-+// reserved, was: #define X86_FEATURE_ZEN4		(11*32+30) /* CPU based on Zen4 microarchitecture */
-+// reserved, was: #define X86_FEATURE_ZEN1		(11*32+31) /* CPU based on Zen1 microarchitecture */
- 
- /* Intel-defined CPU features, CPUID level 0x00000007:1 (EAX), word 12 */
- #define X86_FEATURE_SHA512		(12*32+ 0) /* SHA512 instructions */
-diff --git a/arch/x86/include/asm/processor.h b/arch/x86/include/asm/processor.h
-index ba2e8b71a39a..71331d8ab5ec 100644
---- a/arch/x86/include/asm/processor.h
-+++ b/arch/x86/include/asm/processor.h
-@@ -77,6 +77,19 @@ enum x86_topology_cpu_type {
- 	TOPO_CPU_TYPE_UNKNOWN,
- };
- 
-+/*
-+ * Ordered list of uarches so that range etc checks can work.
-+ */
-+enum amd_uarch {
-+	AMD_UARCH_UNKNOWN = 0,
-+	AMD_UARCH_ZEN1,
-+	AMD_UARCH_ZEN2,
-+	AMD_UARCH_ZEN3,
-+	AMD_UARCH_ZEN4,
-+	AMD_UARCH_ZEN5,
-+	AMD_UARCH_ZEN6
-+};
-+
- struct cpuinfo_topology {
- 	// Real APIC ID read from the local APIC
- 	u32			apicid;
-@@ -145,7 +158,8 @@ struct cpuinfo_x86 {
- 			__u8	x86;
- 			/* CPU vendor */
- 			__u8	x86_vendor;
--			__u8	x86_reserved;
-+			/* AMD: CPU uarch number */
-+			__u8	x86_uarch;
- 		};
- 		/* combined vendor, family, model */
- 		__u32		x86_vfm;
-diff --git a/arch/x86/kernel/acpi/cppc.c b/arch/x86/kernel/acpi/cppc.c
-index 1c6bf56c3215..814878a9e545 100644
---- a/arch/x86/kernel/acpi/cppc.c
-+++ b/arch/x86/kernel/acpi/cppc.c
-@@ -257,7 +257,7 @@ int amd_get_effective_highest_perf(unsigned int cpu)
- 	 * the highest performance level is set to 196.
- 	 * https://bugzilla.kernel.org/show_bug.cgi?id=218759
- 	 */
--	if (cpu_feature_enabled(X86_FEATURE_ZEN4)) {
-+	if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN4) {
- 		switch (boot_cpu_data.x86_model) {
- 		case 0x70 ... 0x7f:
- 			return CPPC_HIGHEST_PERF_PERFORMANCE;
-@@ -268,7 +268,7 @@ int amd_get_effective_highest_perf(unsigned int cpu)
- 
- 	/* detect if running on heterogeneous design */
- 	if (cpu_feature_enabled(X86_FEATURE_AMD_HTR_CORES)) {
--		if (cpu_feature_enabled(X86_FEATURE_ZEN5) &&
-+		if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN5 &&
- 		    cpu_data(cpu).topo.cpu_type == TOPO_CPU_TYPE_PERFORMANCE)
- 			return CPPC_HIGHEST_PERF_PERFORMANCE;
- 
-@@ -301,7 +301,7 @@ int amd_get_max_frequency(unsigned int cpu)
- 	enum x86_topology_cpu_type type = cpu_data(cpu).topo.cpu_type;
- 	const struct amd_max_freq *max_freq = NULL;
- 
--	if (cpu_feature_enabled(X86_FEATURE_ZEN6) &&
-+	if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN6 &&
- 	    cpu_feature_enabled(X86_FEATURE_AMD_HTR_CORES))
- 		max_freq = &max_freq_zen6_client;
- 
-diff --git a/arch/x86/kernel/cpu/amd.c b/arch/x86/kernel/cpu/amd.c
-index 9ce59bd94067..1ba328dfede8 100644
---- a/arch/x86/kernel/cpu/amd.c
-+++ b/arch/x86/kernel/cpu/amd.c
-@@ -366,8 +366,7 @@ static void bsp_determine_snp(struct cpuinfo_x86 *c)
- 		 * instruction.
- 		 */
- 		if (!cpu_has(c, X86_FEATURE_HYPERVISOR) &&
--		    (cpu_feature_enabled(X86_FEATURE_ZEN3) ||
--		     cpu_feature_enabled(X86_FEATURE_ZEN4) ||
-+		    (c->x86_uarch >= AMD_UARCH_ZEN3 ||
- 		     cpu_feature_enabled(X86_FEATURE_RMPREAD)) &&
- 		    snp_probe_rmptable_info()) {
- 			cc_platform_set(CC_ATTR_HOST_SEV_SNP);
-@@ -408,20 +407,20 @@ static void tsa_init(struct cpuinfo_x86 *c)
- 	if (cpu_has(c, X86_FEATURE_HYPERVISOR))
- 		return;
- 
--	if (cpu_has(c, X86_FEATURE_ZEN3) ||
--	    cpu_has(c, X86_FEATURE_ZEN4)) {
-+	if (c->x86_uarch >= AMD_UARCH_ZEN3 &&
-+	    c->x86_uarch <= AMD_UARCH_ZEN4) {
- 		if (x86_match_min_microcode_rev(amd_tsa_microcode))
- 			setup_force_cpu_cap(X86_FEATURE_VERW_CLEAR);
- 		else
- 			pr_debug("%s: current revision: 0x%x\n", __func__, c->microcode);
- 	} else {
--		if (!cpu_has(c, X86_FEATURE_ZEN5)) {
-+		if (c->x86_uarch != AMD_UARCH_ZEN5) {
- 			setup_force_cpu_cap(X86_FEATURE_TSA_SQ_NO);
- 			setup_force_cpu_cap(X86_FEATURE_TSA_L1_NO);
- 		}
- 	}
- 
--	if (!cpu_has(c, X86_FEATURE_ZEN5))
-+	if (c->x86_uarch != AMD_UARCH_ZEN5)
- 		setup_force_cpu_cap(X86_FEATURE_TSA_FILL_NO);
- }
- 
-@@ -485,13 +484,13 @@ static void bsp_init_amd(struct cpuinfo_x86 *c)
- 		switch (c->x86_model) {
- 		case 0x00 ... 0x2f:
- 		case 0x50 ... 0x5f:
--			setup_force_cpu_cap(X86_FEATURE_ZEN1);
-+			c->x86_uarch = AMD_UARCH_ZEN1;
- 			break;
- 		case 0x30 ... 0x4f:
- 		case 0x60 ... 0x7f:
- 		case 0x90 ... 0x91:
- 		case 0xa0 ... 0xaf:
--			setup_force_cpu_cap(X86_FEATURE_ZEN2);
-+			c->x86_uarch = AMD_UARCH_ZEN2;
- 			break;
- 		default:
- 			goto warn;
-@@ -502,11 +501,11 @@ static void bsp_init_amd(struct cpuinfo_x86 *c)
- 		switch (c->x86_model) {
- 		case 0x00 ... 0x0f:
- 		case 0x20 ... 0x5f:
--			setup_force_cpu_cap(X86_FEATURE_ZEN3);
-+			c->x86_uarch = AMD_UARCH_ZEN3;
- 			break;
- 		case 0x10 ... 0x1f:
- 		case 0x60 ... 0xaf:
--			setup_force_cpu_cap(X86_FEATURE_ZEN4);
-+			c->x86_uarch = AMD_UARCH_ZEN4;
- 			break;
- 		default:
- 			goto warn;
-@@ -519,13 +518,13 @@ static void bsp_init_amd(struct cpuinfo_x86 *c)
- 		case 0x40 ... 0x4f:
- 		case 0x60 ... 0x7f:
- 		case 0xd0 ... 0xd7:
--			setup_force_cpu_cap(X86_FEATURE_ZEN5);
-+			c->x86_uarch = AMD_UARCH_ZEN5;
- 			break;
- 		case 0x50 ... 0x5f:
- 		case 0x80 ... 0xaf:
- 		case 0xc0 ... 0xcf:
- 		case 0xd8 ... 0xef:
--			setup_force_cpu_cap(X86_FEATURE_ZEN6);
-+			c->x86_uarch = AMD_UARCH_ZEN6;
- 			break;
- 		default:
- 			goto warn;
-@@ -1092,16 +1091,14 @@ static void init_amd(struct cpuinfo_x86 *c)
- 	if (c->x86 >= 0x17)
- 		init_amd_zen_common();
- 
--	if (boot_cpu_has(X86_FEATURE_ZEN1))
--		init_amd_zen1(c);
--	else if (boot_cpu_has(X86_FEATURE_ZEN2))
--		init_amd_zen2(c);
--	else if (boot_cpu_has(X86_FEATURE_ZEN3))
--		init_amd_zen3(c);
--	else if (boot_cpu_has(X86_FEATURE_ZEN4))
--		init_amd_zen4(c);
--	else if (boot_cpu_has(X86_FEATURE_ZEN5))
--		init_amd_zen5(c);
-+	switch (c->x86_uarch) {
-+	case AMD_UARCH_ZEN1:	init_amd_zen1(c);	break;
-+	case AMD_UARCH_ZEN2:	init_amd_zen2(c);	break;
-+	case AMD_UARCH_ZEN3:	init_amd_zen3(c);	break;
-+	case AMD_UARCH_ZEN4:	init_amd_zen4(c);	break;
-+	case AMD_UARCH_ZEN5:	init_amd_zen5(c);	break;
-+	default: break;
-+	}
- 
- 	/*
- 	 * Enable workaround for FXSAVE leak on CPUs
-@@ -1331,7 +1328,7 @@ void amd_check_microcode(void)
- 	if (boot_cpu_data.x86_vendor != X86_VENDOR_AMD)
- 		return;
- 
--	if (cpu_feature_enabled(X86_FEATURE_ZEN2))
-+	if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN2)
- 		on_each_cpu(zenbleed_check_cpu, NULL, 1);
- }
- 
-diff --git a/arch/x86/kvm/svm/avic.c b/arch/x86/kvm/svm/avic.c
-index 1a184d167fb5..58c739641886 100644
---- a/arch/x86/kvm/svm/avic.c
-+++ b/arch/x86/kvm/svm/avic.c
-@@ -1268,15 +1268,11 @@ static bool __init avic_want_avic_enabled(void)
- {
- 	/*
- 	 * In "auto" mode, enable AVIC by default for Zen4+ if x2AVIC is
--	 * supported (to avoid enabling partial support by default, and because
--	 * x2AVIC should be supported by all Zen4+ CPUs).  Explicitly check for
--	 * family 0x1A and later (Zen5+), as the kernel's synthetic ZenX flags
--	 * aren't inclusive of previous generations, i.e. the kernel will set
--	 * at most one ZenX feature flag.
-+	 * supported (to avoid enabling partial support by default, and
-+	 * because x2AVIC should be supported by all Zen4+ CPUs).
- 	 */
- 	if (avic == AVIC_AUTO_MODE)
--		avic = boot_cpu_has(X86_FEATURE_X2AVIC) &&
--		       (cpu_feature_enabled(X86_FEATURE_ZEN4) || boot_cpu_data.x86 >= 0x1A);
-+		avic = boot_cpu_has(X86_FEATURE_X2AVIC) && boot_cpu_data.x86_uarch >= AMD_UARCH_ZEN4;
- 
- 	if (!avic || !npt_enabled)
- 		return false;
-diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
-index aafafddc68f4..ec2257de4100 100644
---- a/drivers/cpufreq/amd-pstate.c
-+++ b/drivers/cpufreq/amd-pstate.c
-@@ -209,7 +209,7 @@ static int __init dmi_matched_7k62_bios_bug(const struct dmi_system_id *dmi)
- 	 * broken BIOS lack of nominal_freq and lowest_freq capabilities
- 	 * definition in ACPI tables
- 	 */
--	if (cpu_feature_enabled(X86_FEATURE_ZEN2)) {
-+	if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN2) {
- 		quirks = dmi->driver_data;
- 		pr_info("Overriding nominal and lowest frequencies for %s\n", dmi->ident);
- 		return 1;
-@@ -2322,27 +2322,35 @@ static bool amd_cppc_supported(void)
- 	 * debugging purposes. Besides, it may still be possible for
- 	 * the driver to work using the shared-memory mechanism.
- 	 */
--	if (!cpu_feature_enabled(X86_FEATURE_CPPC)) {
--		if (cpu_feature_enabled(X86_FEATURE_ZEN2)) {
--			switch (c->x86_model) {
--			case 0x60 ... 0x6F:
--			case 0x80 ... 0xAF:
--				warn = true;
--				break;
--			}
--		} else if (cpu_feature_enabled(X86_FEATURE_ZEN3) ||
--			   cpu_feature_enabled(X86_FEATURE_ZEN4)) {
--			switch (c->x86_model) {
--			case 0x10 ... 0x1F:
--			case 0x40 ... 0xAF:
--				warn = true;
--				break;
--			}
--		} else if (cpu_feature_enabled(X86_FEATURE_ZEN5)) {
-+	if (cpu_feature_enabled(X86_FEATURE_CPPC))
-+		goto skip;
-+
-+	switch (boot_cpu_data.x86_uarch) {
-+	case AMD_UARCH_ZEN2:
-+		switch (c->x86_model) {
-+		case 0x60 ... 0x6F:
-+		case 0x80 ... 0xAF:
-+			warn = true;
-+			break;
-+		}
-+		break;
-+	case AMD_UARCH_ZEN3:
-+	case AMD_UARCH_ZEN4:
-+		switch (c->x86_model) {
-+		case 0x10 ... 0x1F:
-+		case 0x40 ... 0xAF:
- 			warn = true;
-+			break;
- 		}
-+		break;
-+	case AMD_UARCH_ZEN5:
-+		warn = true;
-+		break;
-+	default:
-+		break;
- 	}
- 
-+skip:
- 	if (warn)
- 		pr_warn_once("The CPPC feature is supported but currently disabled by the BIOS.\n"
- 					"Please enable it if your BIOS has the CPPC option.\n");
-@@ -2368,7 +2376,7 @@ static void __init amd_pstate_init_epp_values(void)
- 	const struct amd_pstate_epp_soc *soc;
- 
- 	if (!id || !id->driver_data) {
--		if (cpu_feature_enabled(X86_FEATURE_ZEN6) &&
-+		if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN6 &&
- 		    cpu_feature_enabled(X86_FEATURE_AMD_HTR_CORES))
- 			pr_warn_once("No EPP tunings found for platform\n");
- 		return;
-diff --git a/drivers/crypto/ccp/sev-dev.c b/drivers/crypto/ccp/sev-dev.c
-index 12b7474f623b..5d54b3f5807b 100644
---- a/drivers/crypto/ccp/sev-dev.c
-+++ b/drivers/crypto/ccp/sev-dev.c
-@@ -3586,12 +3586,15 @@ static int get_v2_svn(struct sev_device *sev)
- static bool sev_firmware_allows_es(struct sev_device *sev)
- {
- 	/* Documented in AMD-SB-3023 */
--	if (boot_cpu_has(X86_FEATURE_ZEN4) || boot_cpu_has(X86_FEATURE_ZEN3))
-+	switch (boot_cpu_data.x86_uarch) {
-+	case AMD_UARCH_ZEN3:
-+	case AMD_UARCH_ZEN4:
- 		return get_v1_svn(sev) < 0x1b;
--	else if (boot_cpu_has(X86_FEATURE_ZEN5))
-+	case AMD_UARCH_ZEN5:
- 		return get_v2_svn(sev) < 0x4;
--	else
-+	default:
- 		return true;
-+	}
- }
- 
- int sev_firmware_supported_vm_types(void)
-diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
-index f2b5e8f5e181..a090d511392c 100644
---- a/drivers/iommu/amd/init.c
-+++ b/drivers/iommu/amd/init.c
-@@ -1763,13 +1763,8 @@ static int __init init_iommu_from_acpi(struct amd_iommu *iommu,
-  */
- static bool __init amd_iommu_force_max_dev_table(void)
- {
--	if (boot_cpu_data.x86 >= 0x17 && boot_cpu_data.x86 <= 0x1a) {
--		if (cpu_feature_enabled(X86_FEATURE_ZEN6))
--			return false;
--		else
--			return true;
--	}
--	return false;
-+	return boot_cpu_data.x86_uarch >= AMD_UARCH_ZEN1 &&
-+	       boot_cpu_data.x86_uarch <= AMD_UARCH_ZEN5;
- }
- 
- /* Allocate PCI segment data structure */
-diff --git a/drivers/platform/x86/amd/pmc/mp1_stb.c b/drivers/platform/x86/amd/pmc/mp1_stb.c
-index af9ecec532f0..c76afaddfbbd 100644
---- a/drivers/platform/x86/amd/pmc/mp1_stb.c
-+++ b/drivers/platform/x86/amd/pmc/mp1_stb.c
-@@ -245,7 +245,7 @@ static const struct file_operations amd_stb_debugfs_fops_v2 = {
- 
- static void amd_stb_update_args(struct amd_pmc_dev *dev)
- {
--	if (cpu_feature_enabled(X86_FEATURE_ZEN5))
-+	if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN5) {
- 		switch (boot_cpu_data.x86_model) {
- 		case 0x44:
- 			dev->stb_arg.msg = AMD_GNR_REGISTER_MESSAGE;
-@@ -254,6 +254,7 @@ static void amd_stb_update_args(struct amd_pmc_dev *dev)
- 			return;
- 		default:
- 			break;
-+		}
- 	}
- 
- 	dev->stb_arg.msg = AMD_S2D_REGISTER_MESSAGE;
-@@ -266,7 +267,7 @@ static bool amd_is_stb_supported(struct amd_pmc_dev *dev)
- 	switch (dev->cpu_id) {
- 	case AMD_CPU_ID_YC:
- 	case AMD_CPU_ID_CB:
--		if (cpu_feature_enabled(X86_FEATURE_ZEN5) && boot_cpu_data.x86_model == 0x44)
-+		if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN5 && boot_cpu_data.x86_model == 0x44)
- 			dev->stb_arg.s2d_msg_id = 0x9B;
- 		else
- 			dev->stb_arg.s2d_msg_id = 0xBE;
-diff --git a/tools/arch/x86/include/asm/cpufeatures.h b/tools/arch/x86/include/asm/cpufeatures.h
-index 303467a498b8..c9731a53cb3f 100644
---- a/tools/arch/x86/include/asm/cpufeatures.h
-+++ b/tools/arch/x86/include/asm/cpufeatures.h
-@@ -74,8 +74,8 @@
- #define X86_FEATURE_CYRIX_ARR		( 3*32+ 2) /* "cyrix_arr" Cyrix ARRs (= MTRRs) */
- #define X86_FEATURE_CENTAUR_MCR		( 3*32+ 3) /* "centaur_mcr" Centaur MCRs (= MTRRs) */
- #define X86_FEATURE_K8			( 3*32+ 4) /* Opteron, Athlon64 */
--#define X86_FEATURE_ZEN5		( 3*32+ 5) /* CPU based on Zen5 microarchitecture */
--#define X86_FEATURE_ZEN6		( 3*32+ 6) /* CPU based on Zen6 microarchitecture */
-+// reserved, was: #define X86_FEATURE_ZEN5		( 3*32+ 5) /* CPU based on Zen5 microarchitecture */
-+// reserved, was: #define X86_FEATURE_ZEN6		( 3*32+ 6) /* CPU based on Zen6 microarchitecture */
- #define X86_FEATURE_RMPOPT		( 3*32+ 7) /* Support for AMD RMPOPT instruction */
- #define X86_FEATURE_CONSTANT_TSC	( 3*32+ 8) /* "constant_tsc" TSC ticks at a constant rate */
- /* free: was #define X86_FEATURE_UP	( 3*32+ 9) * "up" SMP kernel running on UP */
-@@ -314,10 +314,10 @@
- #define X86_FEATURE_SRSO_ALIAS		(11*32+25) /* AMD BTB untrain RETs through aliasing */
- #define X86_FEATURE_IBPB_ON_VMEXIT	(11*32+26) /* Issue an IBPB only on VMEXIT */
- #define X86_FEATURE_APIC_MSRS_FENCE	(11*32+27) /* IA32_TSC_DEADLINE and X2APIC MSRs need fencing */
--#define X86_FEATURE_ZEN2		(11*32+28) /* CPU based on Zen2 microarchitecture */
--#define X86_FEATURE_ZEN3		(11*32+29) /* CPU based on Zen3 microarchitecture */
--#define X86_FEATURE_ZEN4		(11*32+30) /* CPU based on Zen4 microarchitecture */
--#define X86_FEATURE_ZEN1		(11*32+31) /* CPU based on Zen1 microarchitecture */
-+// reserved, was: #define X86_FEATURE_ZEN2		(11*32+28) /* CPU based on Zen2 microarchitecture */
-+// reserved, was: #define X86_FEATURE_ZEN3		(11*32+29) /* CPU based on Zen3 microarchitecture */
-+// reserved, was: #define X86_FEATURE_ZEN4		(11*32+30) /* CPU based on Zen4 microarchitecture */
-+// reserved, was: #define X86_FEATURE_ZEN1		(11*32+31) /* CPU based on Zen1 microarchitecture */
- 
- /* Intel-defined CPU features, CPUID level 0x00000007:1 (EAX), word 12 */
- #define X86_FEATURE_SHA512		(12*32+ 0) /* SHA512 instructions */
--- 
-2.53.0
+This should use POWER_SUPPLY_PROP_CHARGE_BEHAVIOUR instead, and not a 
+custom property. HP and Lenovo laptops already use this, CALIBRATE is 
+only use in one fuel gage driver.
+
+> +
+>   What:		/sys/class/power_supply/<supply_name>/charge_type
+>   Date:		July 2009
+>   Contact:	linux-pm@vger.kernel.org
+> diff --git a/drivers/platform/x86/acer-wmi-battery.c b/drivers/platform/x86/acer-wmi-battery.c
+> index ecdd7a347203..fbc2dd5a21b0 100644
+> --- a/drivers/platform/x86/acer-wmi-battery.c
+> +++ b/drivers/platform/x86/acer-wmi-battery.c
+> @@ -1,10 +1,11 @@
+>   // SPDX-License-Identifier: GPL-2.0-or-later
+>   /*
+> - * acer-wmi-battery.c: Acer battery health control driver
+> + * acer-wmi-battery.c: Acer battery calibration and health control driver
+>    *
+>    * This is a driver for the WMI battery health control interface found
+>    * on some Acer laptops.  This interface allows to enable/disable a
+> - * battery charge limit ("health mode") and exposes the battery temperature.
+> + * battery charge limit ("health mode"), exposes the battery temperature and
+> + * battery calibration mode.
+>    *
+>    * Based on acer-wmi-battery https://github.com/frederik-h/acer-wmi-battery/
+>    *
+> @@ -17,11 +18,13 @@
+>   #include <linux/byteorder/generic.h>
+>   #include <linux/cleanup.h>
+>   #include <linux/compiler_attributes.h>
+> +#include <linux/device.h>
+>   #include <linux/dmi.h>
+>   #include <linux/init.h>
+>   #include <linux/kernel.h>
+>   #include <linux/limits.h>
+>   #include <linux/module.h>
+> +#include <linux/mutex.h>
+>   #include <linux/power_supply.h>
+>   #include <linux/slab.h>
+>   #include <linux/types.h>
+> @@ -45,7 +48,7 @@
+>   
+>   static bool force;
+>   module_param_unsafe(force, bool, 0);
+> -MODULE_PARM_DESC(force, "Enable health mode control without checking for supported devices");
+> +MODULE_PARM_DESC(force, "Enable health mode control without checking for supported devices\n");
+
+Please revert this, it was intentionally removed.
+
+>   struct get_battery_health_control_status_input {
+>   	u8 battery_no;
+> @@ -80,6 +83,9 @@ struct acer_wmi_battery_data {
+>   	struct acpi_battery_hook hook;
+>   	struct wmi_device *wdev;
+>   	const struct power_supply_ext *battery_ext;
+> +	/* Serializes health and calibration mode changes */
+> +	struct mutex lock;
+> +	bool calibration_supported;
+>   };
+>   
+>   static bool health_mode __ro_after_init;
+> @@ -103,8 +109,8 @@ static int acer_wmi_battery_get_information(struct acer_wmi_battery_data *data,
+>   	return 0;
+>   }
+>   
+> -static int acer_wmi_battery_get_health_control_status(struct acer_wmi_battery_data *data,
+> -						      bool *health_mode)
+> +static int acer_wmi_battery_get_health_control(struct acer_wmi_battery_data *data,
+> +				    struct get_battery_health_control_status_output *status)
+>   {
+>   	/*
+>   	 * Acer Care Center seems to always call the WMI method
+> @@ -129,10 +135,25 @@ static int acer_wmi_battery_get_health_control_status(struct acer_wmi_battery_da
+>   
+>   	struct get_battery_health_control_status_output *status_output __free(kfree) = output.data;
+>   
+> -	if (!(status_output->function_list & HEALTH_MODE))
+> +	*status = *status_output;
+> +
+> +	return 0;
+> +}
+> +
+> +static int acer_wmi_battery_get_health_control_status(struct acer_wmi_battery_data *data,
+> +						      bool *state, u8 mode)
+> +{
+> +	struct get_battery_health_control_status_output status;
+> +	int ret;
+> +
+> +	ret = acer_wmi_battery_get_health_control(data, &status);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!(status.function_list & mode))
+>   		return -EINVAL;
+>   
+> -	*health_mode = status_output->function_status[0] > 0;
+> +	*state = status.function_status[mode - 1] > 0;
+>   
+>   	return 0;
+>   }
+> @@ -156,12 +177,79 @@ static int acer_wmi_battery_set_health_control(struct acer_wmi_battery_data *dat
+>   		return ret;
+>   
+>   	struct set_battery_health_control_output *status_output __free(kfree) = output.data;
+> +
+
+Please drop this newline
+
+>   	if (le16_to_cpu(status_output->ret) != 0)
+>   		return -EIO;
+>   
+>   	return 0;
+>   }
+>   
+> +static int acer_wmi_battery_set_calibration(struct power_supply *psy,
+> +					    struct acer_wmi_battery_data *data,
+> +					    bool enable)
+> +{
+> +	struct get_battery_health_control_status_output status;
+> +	bool disable_health;
+> +	bool tmp;
+> +	int ret;
+> +
+> +	if (enable && power_supply_is_system_supplied() <= 0)
+> +		return -EBUSY;
+
+None of the other drivers have this hard requirement and let the 
+firmware decide. This also does not prevent a user from plugging the 
+charger
+
+> +
+> +	guard(mutex)(&data->lock);
+> +
+> +	ret = acer_wmi_battery_get_health_control(data, &status);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* The charge limit would keep the battery from reaching 100% */
+> +	disable_health = enable && (status.function_list & HEALTH_MODE) &&
+> +			 status.function_status[HEALTH_MODE - 1] > 0;
+
+Doesn't the firmware handle this?
+
+> +
+> +	if (disable_health) {
+> +		ret = acer_wmi_battery_set_health_control(data, HEALTH_MODE, false);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	ret = acer_wmi_battery_set_health_control(data, CALIBRATION_MODE, enable);
+> +	tmp = ret && disable_health;
+> +	if (tmp && acer_wmi_battery_set_health_control(data, HEALTH_MODE, true))
+> +		dev_warn(&data->wdev->dev, "Failed to restore health mode\n");
+> +
 
 
--- 
-Regards/Gruss,
-    Boris.
+<snip>
+>   	data->hook.remove_battery = acer_battery_remove;
+> @@ -375,6 +511,12 @@ static const struct dmi_system_id acer_wmi_battery_health_mode_table[] __initcon
+>   			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro ANV15-51"),
+>   		},
+>   	},
+> +	{
+> +		.matches = {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
+> +			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro ANV16-71"),
+> +		},
+> +	},
 
-https://people.kernel.org/tglx/notes-about-netiquette
+This makes sense as a separate patch if "health control" already works 
+for you and doesn't need to be part of this commit.
+
+>   	{
+>   		.matches = {
+>   			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
+> 
+> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+
+Also look at the sashiko comments 
+https://sashiko.dev/#/patchset/20261228104039.47556-1-qapkyy3%40gmail.com
+
